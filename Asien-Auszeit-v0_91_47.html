@@ -527,6 +527,8 @@ html.shlock,html.shlock body{overflow:hidden;overscroll-behavior:none}
 .mdq{display:flex;align-items:center;gap:10px;padding:10px 12px;border-top:1px solid var(--line2)}.mdq:first-child{border-top:0}.mdqb{display:flex;gap:6px;flex:none}.mdqb .btn{padding-left:10px;padding-right:10px}
 .mdqa{width:30px;height:30px;border-radius:15px;display:flex;align-items:center;justify-content:center;flex:none;background:color-mix(in srgb,var(--acc) 18%,transparent);color:var(--acc)}
 .mdqh{font-size:11.5px;font-weight:600;color:var(--ink3);padding:10px 14px 2px;border-top:1px solid var(--line2);text-transform:none}.mdqh:first-child{border-top:0}
+.fmvm{display:grid;grid-template-columns:1fr 1fr;gap:8px 10px}.fmvm label{display:flex;flex-direction:column;gap:4px;font-size:12px;color:var(--ink2)}.fmvm label span{padding-left:2px}.fmvm .fld{margin:0}
+.fmvm{display:flex;align-items:center;gap:10px;margin-top:8px}.fmvm span{width:72px;flex:none;color:var(--ink2);font-size:13px}.fmvm select{flex:1;min-width:0}
 </style></head><body>
 <main id="main"></main>
 <button class="fab" id="fab" data-a="plus" hidden aria-label="Hinzufügen"></button>
@@ -1403,8 +1405,9 @@ function prCands(c){const out=[];S.stages.forEach((st,i)=>{if(st.gap||st.country
    Etappen-Assistent, KI-Zentrale. Arbeitet mit denselben Reisedaten wie 0.81.
    Vor der ersten Änderung eines Tages wird eine Tagessicherung angelegt.
    ====================================================== */
-const APP_VERSION='0.91_46';
+const APP_VERSION='0.91_47';
 const CHANGELOG=[
+ {v:'0.91_47',d:'29.11.2026',items:['Reise-Film: unter „Verkehrsmittel“ jetzt Symbol oder 3D-Modell – echte 3D-Fahrzeuge mit Sonnenlicht, Lackglanz, Spiegelung in den Scheiben und Schatten auf der Karte','Je Verkehrsmittel drei Modelle zur Wahl: Flugzeug (Verkehrsflugzeug, Langstrecken-Jet, Propellermaschine), Auto (Limousine, SUV, Transfer-Van), Bus (Reisebus, Schlafbus, Minibus), Zug (Schnellzug, Diesel-Zug, Nachtzug), Boot (Schnellboot, Longtail-Boot, Dschunke oder passend zum Land). Größe Mittel, Groß oder Sehr groß','In Szene gesetzt: Die Verfolgungsfahrt beginnt mit einem Blick seitlich von vorne aufs Fahrzeug, dann schwingt die Kamera dahinter, pendelt leicht und schwenkt an jedem Foto zur Seite. Überblicksflüge starten nah am Fahrzeug. Das Flugzeug steigt, sinkt und neigt sich in die Kurve, Boote schaukeln und ziehen Kielwasser, auf dem Globus fliegt das 3D-Flugzeug','Unter der Vorschau steht nach Vorschau oder Aufnahme die erreichte Bildrate – so seht ihr, ob euer Handy die 3D-Szenen flüssig schafft']},
  {v:'0.91_46',d:'28.11.2026',items:['Reise-Film: „Kurz schwarz zwischen den Szenen“ ist jetzt ein Schalter unter Extras. Aus = weiche Überblendung von Szene zu Szene, die Fotos stehen dann die volle eingestellte Dauer','Verkehrsmittel zeigen immer in Fahrtrichtung: das Flugzeug dreht sich mit dem Flugbogen, Auto, Bus, Zug und Boot schauen nach links, wenn sie nach links fahren (Bus und Zug jetzt in Seitenansicht)','Neue Einstellung Verkehrsmittel: Symbol oder Realistisch. Realistisch zeigt Flugzeug, Auto, Bus, Zug und Boot von oben, perspektivisch auf der Karte, mit Schatten – das Flugzeug wirft im Flug seinen Schatten auf den Boden, das Boot zieht eine Bugwelle','Neuer Regler „Dauer je Foto beim Transport“ (1–5 s): so lange hält die Verfolgungsfahrt an jedem Foto. Die normale Foto-Dauer gilt weiter für die Fotos der Etappen und Ausflüge']},
  {v:'0.91_45',d:'28.11.2026',items:['Foto-Schnellwahl (Plus-Knopf → Fotos) mit Auswahlliste: Etappe, Ausflug oder Transfer. Ausflüge erscheinen je Etappe mit ihrem Tag; unter „Heute“ stehen während der Reise die Ausflüge des Tages','In der Etappe unten bei der Notiz: neue Zeile „Fotos und Clips“ mit Anzahl je Etappe, Ausflüge und Transfer und Vorschaubildern']},
  {v:'0.91_44',d:'28.11.2026',items:['Plus-Knopf in der Route: neuer Eintrag „Fotos“ – Schnellwahl je Etappe mit „Transfer“ (Fotos von unterwegs) oder „Etappe“, danach öffnet sich direkt die Fotoauswahl. Während der Reise steht die heutige Etappe oben','Film-Symbol oben in der Route farbig hervorgehoben']},
@@ -5223,7 +5226,7 @@ gsDocs=async function(c,key){const ls=await gsGet('docs',c);const remote=new Map
 // Ablauf je Land (Kapitel): Titel → je Etappe Kartenflug → Fotos/Clips der Etappe → Fotos/Clips der Ausflüge. Ende: ganze Route.
 // Gezeichnet wird auf einer Canvas, aufgenommen mit MediaRecorder (Bild + Ton aus Clips und eigener Musik) – in Echtzeit, direkt auf dem Handy.
 const FILM_SZ={'9:16':[720,1280],'16:9':[1280,720]};
-function filmCfg(){S.film=Object.assign({fmt:'9:16',dur:3,off:{},map:true,cap:true,d3:true,zm:'mix',zs:2,tv:2,pv:2,lbl:true,tr:{},blk:true,veh:'sym',tdur:2},S.film||{});if(!S.film.off||typeof S.film.off!=='object')S.film.off={};if(!S.film.tr||typeof S.film.tr!=='object')S.film.tr={};return S.film}
+function filmCfg(){S.film=Object.assign({fmt:'9:16',dur:3,off:{},map:true,cap:true,d3:true,zm:'mix',zs:2,tv:2,pv:2,lbl:true,tr:{},blk:true,veh:'sym',tdur:2,vsz:1.5,vm:{}},S.film||{});if(!S.film.off||typeof S.film.off!=='object')S.film.off={};if(!S.film.tr||typeof S.film.tr!=='object')S.film.tr={};if(!S.film.vm||typeof S.film.vm!=='object')S.film.vm={};return S.film}
 // Tempo: Transporte [Überblicksflug, Verfolgungsfahrt, Halt je Foto] und Stecknadel-Ankunft, je Langsam/Mittel/Schnell
 const FILM_TV=[null,[4.2,8,2.4],[3,5.5,1.8],[2,3.6,1.3]],FILM_PV=[0,2.6,1.7,1];
 const MD_TR='_tr';const filmTrMedia=st=>mdOf(st.id,MD_TR).filter(m=>m.film!==false);
@@ -5301,11 +5304,11 @@ async function filmRun(rec){if(UI.film&&UI.film.run)return;const F=filmCfg();con
   // Aufnahme
   let mr=null,parts=[],mime='';if(rec){mime=mdMime();const st=new MediaStream([...cv.captureStream(30).getVideoTracks(),...dest.stream.getAudioTracks()]);mr=new MediaRecorder(st,mime?{mimeType:mime,videoBitsPerSecond:W*H>900000?6000000:4500000,audioBitsPerSecond:128000}:{});mr.ondataavailable=e=>{if(e.data&&e.data.size)parts.push(e.data)};mr.start(1000)}
   let wl=null;try{wl=await navigator.wakeLock.request('screen')}catch(e){}
-  R.phase='';let t0=performance.now(),paused=0,pAt=null,cur=-1,lastUi=0;if(mus){mus.currentTime=0;mus.play().catch(()=>{})}
+  R.phase='';let t0=performance.now(),paused=0,pAt=null,cur=-1,lastUi=0;R.fr=0;if(mus){mus.currentTime=0;mus.play().catch(()=>{})}
   const vis=()=>{if(document.hidden){if(pAt==null){pAt=performance.now();if(mr&&mr.state==='recording')mr.pause();if(mus)mus.pause();Object.values(VID).forEach(p=>p.then(o=>o&&o.el.pause()))}}else if(pAt!=null){paused+=performance.now()-pAt;pAt=null;if(mr&&mr.state==='paused')mr.resume();if(mus)mus.play().catch(()=>{});const x=P.T[cur];if(x&&x.t==='vid')loadVid(x.m).then(o=>o&&o.el.play().catch(()=>{}))}};
   document.addEventListener('visibilitychange',vis);
   await new Promise(done=>{const frame=async()=>{if(!UI.film||!UI.film.run){done();return}if(pAt!=null){requestAnimationFrame(frame);return}
-    const t=(performance.now()-t0-paused)/1000;R.t=t;if(t>=P.total){done();return}
+    const t=(performance.now()-t0-paused)/1000;R.t=t;R.fr++;if(t>=P.total){done();return}
     let k=cur<0?0:cur;while(k<P.T.length-1&&t>=P.T[k].t0+P.T[k].dur)k++;const x=P.T[k];
     if(k!==cur){if(snap&&cur>=0)snap.getContext('2d').drawImage(cv,0,0);const old=P.T[cur];if(old&&old.t==='vid')loadVid(old.m).then(o=>o&&o.el.pause());cur=k;pre(k+1);if(x.t==='vid'){const o=await loadVid(x.m);if(o){o.el.currentTime=0;o.el.play().catch(()=>{})}}
      if(musG){const duck=x.t==='vid'&&x.m.vol!=='mute';musG.gain.setTargetAtTime(duck?0.18:0.8,ac.currentTime,0.25)}}
@@ -5320,7 +5323,7 @@ async function filmRun(rec){if(UI.film&&UI.film.run)return;const F=filmCfg();con
     requestAnimationFrame(frame)};requestAnimationFrame(frame)});
   document.removeEventListener('visibilitychange',vis);try{wl&&wl.release()}catch(e){}
   if(mus){mus.pause()}Object.values(VID).forEach(p=>p.then(o=>{if(o){o.el.pause();URL.revokeObjectURL(o.el.src)}}));Object.values(BM).forEach(p=>p.then(b=>{try{b&&b.close()}catch(e){}}));
-  const finished=UI.film&&UI.film.run;
+  const finished=UI.film&&UI.film.run;if(R.t>3)UI.filmFps=R.fr/R.t;
   if(mr){const stop=new Promise(r=>mr.onstop=r);mr.stop();await stop;if(finished){const type=(mr.mimeType||mime||'video/webm').split(';')[0];const blob=new Blob(parts,{type});if(UI.filmOut)URL.revokeObjectURL(UI.filmOut.url);UI.filmOut={blob,url:URL.createObjectURL(blob),ext:/mp4/.test(type)?'mp4':'webm',size:blob.size,fmt:F.fmt,dur:P.total,ts:Date.now()};UI.filmJump=1;try{await bkPut('X:film',{ts:UI.filmOut.ts,type,blob,fmt:F.fmt,dur:P.total})}catch(e){}}}
   try{ac.close()}catch(e){}
   UI.film=null;filmUi(true);if(finished&&rec)toast('Der Reise-Film ist fertig – unten teilen oder speichern.',5000)}
@@ -5370,7 +5373,7 @@ function vFilm(){const F=filmCfg();const P=filmPlan();const ds=P.ds;const R=UI.f
  h+=`<div class="card fmcard"><div class="fmwrap ${port?'p':'l'}"><canvas id="filmCv" width="${port?360:640}" height="${port?640:360}"></canvas>${R?'':`<button class="fmplay" data-a="filmPrev" aria-label="Vorschau abspielen">${ic('play',28,2.2)}</button>`}</div>
   <div id="filmProg">${filmProgH()}</div>
   <div class="fmbtns">${R?`<button class="btn" style="flex:1" data-a="filmStop">${ic('x',15,2.2)}${R.rec?'Aufnahme abbrechen':'Vorschau stoppen'}</button>`:`<button class="btn" data-a="filmPrev">${ic('play',14,2.2)}Vorschau</button><button class="btn p" style="flex:1" data-a="filmRec">${ic('film',16)}Video erstellen</button>`}</div>
-  <div class="small mut" style="margin-top:8px;line-height:1.45">≈ ${fmtSec(P.total)} Min. · ${tot} ${tot===1?'Foto':'Fotos'} · ${clips} ${clips===1?'Clip':'Clips'}. Das Video entsteht in Echtzeit – App geöffnet und Bildschirm an lassen.</div></div>`;
+  <div class="small mut" style="margin-top:8px;line-height:1.45">≈ ${fmtSec(P.total)} Min. · ${tot} ${tot===1?'Foto':'Fotos'} · ${clips} ${clips===1?'Clip':'Clips'}. Das Video entsteht in Echtzeit – App geöffnet und Bildschirm an lassen.${UI.filmFps?` Zuletzt ${Math.round(UI.filmFps)} Bilder pro Sekunde${UI.filmFps<22?' – wenn es ruckelt: Verkehrsmittel auf Symbol stellen oder 3D-Kamera aus':''}.`:''}</div></div>`;
  if(O)h+=`<div class="sec" id="fmOut">Fertiges Video<span class="r">${O.ts?dl(new Date(O.ts))+', '+new Date(O.ts).toLocaleTimeString('de-DE',{hour:'2-digit',minute:'2-digit'}):''}</span></div><div class="card" style="padding:12px 14px"><video src="${O.url}#t=1.5" controls playsinline preload="metadata" style="width:100%;max-height:420px;border-radius:12px;background:#000;display:block"></video>
   <div class="small mut" style="margin:8px 2px">${O.fmt} · ${fmtSec(O.dur)} Min. · ${(O.size/1048576).toLocaleString('de-DE',{maximumFractionDigits:1})} MB · ${O.ext.toUpperCase()}</div>
   <div class="fmbtns"><button class="btn p" style="flex:1" data-a="filmShare">${ic('link',15)}Teilen</button><button class="btn" data-a="filmSave">${ic('down',15)}Speichern</button></div><div class="small mut" style="margin:10px 2px 0;line-height:1.45">„Teilen“ öffnet die Auswahl des Handys – z. B. Google Fotos, WhatsApp oder Drive. „Speichern“ legt die Datei in Downloads ab. Das Video bleibt hier, bis ihr ein neues erstellt oder es löscht. <button class="lnk" data-a="filmDel" style="color:var(--err)">Video löschen</button></div></div>`;
@@ -5384,8 +5387,10 @@ function vFilm(){const F=filmCfg();const P=filmPlan();const ds=P.ds;const R=UI.f
   <div class="small mut" style="margin:8px 2px 0;line-height:1.45">${{off:'Fotos stehen still.',in:'Jedes Foto zoomt langsam hinein, mit wechselndem Blickpunkt.',out:'Jedes Foto startet nah und zoomt langsam heraus.',mix:'Wechselt je Foto: hinein, heraus, Schwenk und 3D-Fotokarte. Fotos im anderen Format kommen als gekippte Fotokarte ganz ins Bild.'}[F.zm]||''}</div>
   <div class="lab" style="margin:18px 2px 6px">Tempo der Transporte</div>${seg('fmTv',[['1','Langsam'],['2','Mittel'],['3','Schnell']],F.tv)}
   <div class="lab" style="margin:12px 2px 6px">Tempo der Stecknadeln</div>${seg('fmPv',[['1','Langsam'],['2','Mittel'],['3','Schnell']],F.pv)}
-  <div class="lab" style="margin:12px 2px 6px">Verkehrsmittel</div>${seg('fmVeh',[['sym','Symbol'],['real','Realistisch']],F.veh)}
-  <div class="small mut" style="margin:8px 2px 0;line-height:1.45">${F.veh==='real'?'Flugzeug, Auto, Bus, Zug und Boot von oben auf der Karte, mit Schatten – sie zeigen immer in Fahrtrichtung.':'Rundes Symbol, das in Fahrtrichtung zeigt.'}</div></div>`;
+  <div class="lab" style="margin:12px 2px 6px">Verkehrsmittel</div>${seg('fmVeh',[['sym','Symbol'],['real','3D-Modell']],F.veh)}
+  ${F.veh==='real'?`<div class="lab" style="margin:12px 2px 6px">Größe der Fahrzeuge</div>${seg('fmVsz',[['1','Mittel'],['1.5','Groß'],['2','Sehr groß']],String(F.vsz))}
+  <div class="lab" style="margin:12px 2px 2px">Modelle</div>${[['flight','Flugzeug'],['car','Auto'],['bus','Bus'],['train','Zug'],['boat','Boot']].map(([k,l])=>`<div class="fmvm"><span>${l}</span><select class="fld" data-vm="${k}">${V3MOD[k].map(([id,n])=>`<option value="${id}" ${((F.vm||{})[k]||(k==='boat'?'auto':'A'))===id?'selected':''}>${n}</option>`).join('')}</select></div>`).join('')}`:''}
+  <div class="small mut" style="margin:8px 2px 0;line-height:1.45">${F.veh==='real'?(F.d3?'Echte 3D-Modelle mit Licht, Spiegelung und Schatten. Die Kamera setzt sie in Szene: Start seitlich am Fahrzeug, Verfolgung, Schwenk an jedem Foto; das Flugzeug neigt sich, Boote schaukeln.':'Ohne 3D-Kamera erscheinen die Fahrzeuge gezeichnet von oben – für die 3D-Modelle unter Extras die 3D-Kamera einschalten.'):'Rundes Symbol, das in Fahrtrichtung zeigt.'}</div></div>`;
  h+=`<div class="sec">Kapitel<span class="r">antippen für Fotos je Etappe</span></div><div class="card" style="padding:0">${P.all.map(c=>{const K=filmCounts(c);const on=!F.off[c];return `<div class="fmch${on?'':' off'}"><button class="fmchm" data-a="filmCh" data-k="${c}"><span style="font-size:20px">${flag(c)}</span><span class="sp"><span class="tt" style="display:block">${esc(country(c).name)}</span><span class="ss" style="display:block">${K.ds.length} ${K.ds.length===1?'Etappe':'Etappen'} · ${K.i} ${K.i===1?'Foto':'Fotos'}${K.v?` · ${K.v} ${K.v===1?'Clip':'Clips'}`:''}${K.o?` · ${K.o} abgewählt`:''}</span></span><span class="small num mut">${on?fmtSec(filmDurOf(c,F)):'aus'}</span></button><button class="fmtg${on?' on':''}" data-a="filmTg" data-k="${c}" aria-label="Kapitel ${on?'abwählen':'auswählen'}">${ic(on?'check':'plus',16,2.4)}</button></div>`}).join('')}</div>`;
  h+=`<div class="sec">Extras</div><div class="card" style="padding:0">${[['d3','globe','3D-Kamera: Globus und geneigte Karte'],['map','route','Kartenflug mit Verkehrsmittel'],['lbl','pin','Etappennamen über den Stecknadeln'],['cap','cal','Ort und Datum einblenden'],['blk','film','Kurz schwarz zwischen den Szenen']].map(([k,i,t])=>`<button class="fmch fmx" data-a="filmOpt" data-k="${k}"><span class="ico0">${ic(i,16,2)}</span><span class="sp">${t}</span><span class="fmtg${F[k]?' on':''}">${ic(F[k]?'check':'plus',16,2.4)}</span></button>`).join('')}
   <button class="fmch fmx" data-a="filmMusic"><span class="ico0">${ic('spark',16,2)}</span><span class="sp">Eigene Musik<span class="ss" style="display:block" id="fmMus">Datei vom Handy · bleibt auf diesem Gerät</span></span><span class="chev">${ic('chev',14)}</span></button></div>
@@ -5432,7 +5437,9 @@ Object.assign(window.KIA=window.KIA||{},{
  filmDel:async()=>{const O=UI.filmOut;if(!O)return;try{await bkDel('X:film')}catch(e){}URL.revokeObjectURL(O.url);UI.filmOut=null;UI.keepY=true;render();toast('Video gelöscht.')},
  filmSave:()=>{const O=UI.filmOut;if(!O)return;const a=document.createElement('a');a.href=O.url;a.download=`Asien-Auszeit-2027.${O.ext}`;document.body.appendChild(a);a.click();a.remove();toast('Video wird gespeichert (Downloads).')}});
 // Format umschalten (Segment)
-document.addEventListener('click',e=>{const b=e.target&&e.target.closest&&e.target.closest('[data-g="fmFmt"] button,[data-g="fmZm"] button,[data-g="fmZs"] button,[data-g="fmTv"] button,[data-g="fmPv"] button,[data-g="fmVeh"] button');if(!b||UI.film)return;const F=filmCfg();const k=b.closest('[data-g]').dataset.g;const f={fmFmt:'fmt',fmZm:'zm',fmZs:'zs',fmTv:'tv',fmPv:'pv',fmVeh:'veh'}[k];const v=/fmZs|fmTv|fmPv/.test(k)?+b.dataset.k:b.dataset.k;if(F[f]!==v){F[f]=v;save();setTimeout(()=>{UI.keepY=true;render()},0)}});
+document.addEventListener('click',e=>{const b=e.target&&e.target.closest&&e.target.closest('[data-g="fmFmt"] button,[data-g="fmZm"] button,[data-g="fmZs"] button,[data-g="fmTv"] button,[data-g="fmPv"] button,[data-g="fmVeh"] button,[data-g="fmVsz"] button');if(!b||UI.film)return;const F=filmCfg();const k=b.closest('[data-g]').dataset.g;const f={fmFmt:'fmt',fmZm:'zm',fmZs:'zs',fmTv:'tv',fmPv:'pv',fmVeh:'veh',fmVsz:'vsz'}[k];const v=/fmZs|fmTv|fmPv|fmVsz/.test(k)?+b.dataset.k:b.dataset.k;if(F[f]!==v){F[f]=v;save();setTimeout(()=>{UI.keepY=true;render()},0)}});
+
+document.addEventListener('change',e=>{const el=e.target;if(el&&el.dataset&&el.dataset.vm){const F=filmCfg();F.vm[el.dataset.vm]=el.value;save();toast('Modell gespeichert.',1500)}});
 // ===================== Reise-Film 3D: WebGL-Kamera – Globus, geneigte Karte, Fotokarten =====================
 // Eine WebGL-Canvas in Filmgröße rendert Boden, Globus oder Fotokarte. Die Film-Canvas übernimmt das Bild je Frame
 // und zeichnet Route, Verkehrsmittel und Texte darüber – mit derselben Kamera-Projektion in JS.
@@ -5471,9 +5478,9 @@ function fglUp(t,src,mip){const gl=FGL.gl;gl.bindTexture(gl.TEXTURE_2D,t);gl.tex
  if(mip){gl.generateMipmap(gl.TEXTURE_2D);gl.texParameteri(gl.TEXTURE_2D,gl.TEXTURE_MIN_FILTER,gl.LINEAR_MIPMAP_LINEAR);if(FGL.an)gl.texParameterf(gl.TEXTURE_2D,FGL.an.TEXTURE_MAX_ANISOTROPY_EXT,Math.min(8,gl.getParameter(FGL.an.MAX_TEXTURE_MAX_ANISOTROPY_EXT)))}else gl.texParameteri(gl.TEXTURE_2D,gl.TEXTURE_MIN_FILTER,gl.LINEAR)}
 function fglInit(W,H){if(FGL.gl&&FGL.W===W&&FGL.H===H&&!FGL.gl.isContextLost())return FGL;
  Object.keys(FGL).forEach(k=>delete FGL[k]);
- try{const cv=document.createElement('canvas');cv.width=W;cv.height=H;const gl=cv.getContext('webgl',{preserveDrawingBuffer:true,antialias:true,alpha:true,premultipliedAlpha:true});if(!gl)return null;
+ try{const cv=document.createElement('canvas');cv.width=W;cv.height=H;const gl=cv.getContext('webgl',{preserveDrawingBuffer:true,antialias:true,alpha:true,premultipliedAlpha:true,stencil:true});if(!gl)return null;
   const der=!!gl.getExtension('OES_standard_derivatives');const hp=(der?'#extension GL_OES_standard_derivatives : enable\n#define DER 1\n':'')+'#ifdef GL_FRAGMENT_PRECISION_HIGH\nprecision highp float;\n#else\nprecision mediump float;\n#endif\n';
-  Object.assign(FGL,{gl,cv,W,H,an:gl.getExtension('EXT_texture_filter_anisotropic')||gl.getExtension('WEBKIT_EXT_texture_filter_anisotropic'),
+  Object.assign(FGL,{gl,cv,W,H,hp,an:gl.getExtension('EXT_texture_filter_anisotropic')||gl.getExtension('WEBKIT_EXT_texture_filter_anisotropic'),
    pG:fglPr(gl,F3_VS_G,hp+F3_FS_G),pO:fglPr(gl,F3_VS_Q,hp+F3_FS_O),pC:fglPr(gl,F3_VS_C,hp+F3_FS_C),
    bG:fglBuf(gl,[-3,-3,4,-3,-3,4,4,4]),bQ:fglBuf(gl,[-1,-1,1,-1,-1,1,1,1]),bC:fglBuf(gl,[-.5,-.5,.5,-.5,-.5,.5,.5,.5]),
    tG:fglTex(gl),tW:fglTex(gl),tR:fglTex(gl),tC:fglTex(gl),gV:null,gG:null,cId:null});
@@ -5493,7 +5500,7 @@ function fglGround(V,cam,G){const gl=FGL.gl,P=FGL.pG;fglGlobeUp(G);if(FGL.gV!==V
 // Globus (Kugel per Strahlschnitt im Shader), Kamera blickt auf den Mittelpunkt
 function fGCam(W,H,lat,lon,d,of,ox){const fy=(H>W?44:30)*F3PI/180;const ty=Math.tan(fy/2),tx=ty*W/H;of=of||0;ox=ox||0;const la=lat*F3PI/180,lo=lon*F3PI/180;const cy=Math.cos(lo),sy=Math.sin(lo),cx=Math.cos(la),sx=-Math.sin(la);
  const R=[[cy,sy*sx,sy*cx],[0,cx,-sx],[-sy,cy*sx,cy*cx]];const R9=new Float32Array([R[0][0],R[1][0],R[2][0],R[0][1],R[1][1],R[2][1],R[0][2],R[1][2],R[2][2]]);
- return {W,H,d,of,ox,tx,ty,R9,pr(la2,lo2,alt){alt=alt||1;const v=fSph(la2,lo2);const w=[v[0]*alt,v[1]*alt,v[2]*alt];
+ return {W,H,d,of,ox,tx,ty,R9,R,pr(la2,lo2,alt){alt=alt||1;const v=fSph(la2,lo2);const w=[v[0]*alt,v[1]*alt,v[2]*alt];
   const n=[R[0][0]*w[0]+R[1][0]*w[1]+R[2][0]*w[2],R[0][1]*w[0]+R[1][1]*w[1]+R[2][1]*w[2],R[0][2]*w[0]+R[1][2]*w[1]+R[2][2]*w[2]];
   const z=d-n[2];if(z<=.01)return null;const q=[n[0],n[1],n[2]-d];const A=v3d(q,q),B=2*d*q[2],Cc=d*d-1,Dd=B*B-4*A*Cc;let vis=1;if(Dd>0){const s=(-B-Math.sqrt(Dd))/(2*A);if(s>0&&s<.995)vis=0}
   return [W/2*(1+n[0]/(z*tx)+ox),H/2*(1-(n[1]/(z*ty)+of)),z,vis]}}}
@@ -5579,6 +5586,7 @@ function fGRoute(g,cam,RL,rm,upto,frac,hl,badge){const W=Math.min(cam.W,cam.H),l
  g.strokeStyle='#8FCFC6';g.lineWidth=lw;for(let k=1;k<=Math.min(upto,RL.length-1);k++)stroke(pts(k,1));
  let head=null;if(upto>=0&&upto+1<RL.length&&frac>0){const o=pts(upto+1,frac);stroke(o);head=o[o.length-1]}
  RL.forEach((ll,k)=>{const S=cam.pr(ll[0],ll[1],1);if(!S||!S[3])return;const big=hl&&hl.has(k);g.beginPath();g.arc(S[0],S[1],lw*(big?1.5:1),0,2*F3PI);g.fillStyle=k<=upto||big?'#8FCFC6':'rgba(255,255,255,.65)';g.fill();g.lineWidth=lw*.5;g.strokeStyle='#0b1d27';g.stroke()});
+ if(badge&&head&&head[3]&&frac<1&&v3On()){try{fGVeh(g,cam,RL,rm,upto,frac);return}catch(e){console.warn(e)}}
  if(badge&&head&&head[3]&&frac<1){const o=pts(upto+1,frac);const pv=o[o.length-2];const dir=pv&&pv[3]?Math.atan2(head[1]-pv[1],head[0]-pv[0]):-F3PI/2;fMover(g,rm[upto+1]||'car',head[0],head[1],W*.032,dir,f01(frac*12))}}
 const fAttr=(g,W,H)=>{g.font=`500 ${Math.round(Math.min(W,H)*.018)}px Inter,system-ui,sans-serif`;g.fillStyle='rgba(255,255,255,.55)';g.textAlign='right';g.textBaseline='alphabetic';g.fillText('© OpenStreetMap-Mitwirkende',W-W*.03,H-H*.012);g.textAlign='left'};
 const fGHas=C=>!!(C.G&&(C.G.w||C.G.r));
@@ -5625,11 +5633,12 @@ function f3Map(g,W,H,x,p,C){const V=C.v3&&C.v3[x.c];if(!V)return false;const R=C
  const Pw=f3Pw(V,C,x.c);const B=Pw[ci],A=pi0>=0?Pw[pi0]:B;const dx=B[0]-A[0],dy=B[1]-A[1],L=Math.hypot(dx,dy);const fl=C.rm[ci]==='flight';
  const T=x.dur||3,t=p*T,lead=x.lead||0,mv=x.mv||0,pin=x.pin||1.7;const moving=mv>0&&pi0>=0&&!x.drop&&!x.arr;const pa=f01((t-lead-(moving?mv:0))/pin);
  const D0=Math.max(V.TS*.42,Math.min(V.TS*1.2,L*1.4));const dir=L>1?Math.atan2(dx,dy):0;const dirC=Math.max(-.7,Math.min(.7,dir));let q=1,tg=B,D=D0,pit=52*F3PI/180,bea=dirC*.65;
- if(moving){const u=f01((t-lead)/mv);q=fEase(f01((u-.06)/.88));const qc=fEase(u);tg=[A[0]+dx*qc,A[1]+dy*qc];bea=dirC*.65+.2*(u-.5);pit=(50+6*Math.sin(F3PI*u))*F3PI/180;D=D0*(1+(fl?.38:.16)*Math.sin(F3PI*qc))}
+ if(moving){const u=f01((t-lead)/mv);q=fEase(f01((u-.06)/.88));const qc=fEase(u);tg=[A[0]+dx*qc,A[1]+dy*qc];bea=dirC*.65+.2*(u-.5);pit=(50+6*Math.sin(F3PI*u))*F3PI/180;D=D0*(1+(fl?.38:.16)*Math.sin(F3PI*qc));
+  if(v3On()){const cl=1-fEase(f01(u/.45));const vq=fEase(f01((u-.06)/.88));tg=[A[0]+dx*(qc*(1-cl)+vq*cl),A[1]+dy*(qc*(1-cl)+vq*cl)];D*=1-.62*cl;pit+=10*cl*F3PI/180;bea=bea*(1-cl)+dir*cl}}
  else if(x.arr&&pi0>=0){const d=fEase(f01(t/(lead+pin*.5)));D=D0*(.82+.18*d);pit=(48+4*d)*F3PI/180;bea=dir}
  else{const d=fEase(f01(t/(lead+pin*.45)));D=D0*(3-2*d);pit=(14+40*d)*F3PI/180;bea=-.45*(1-d)}
- bea+=.12*pa;const cam=f3Cam(W,H,tg,D,pit,bea);fglGround(V,cam,C.G);g.drawImage(FGL.cv,0,0);
- f3Route(g,cam,Pw,C.rm,ci,moving?pi0:ci,q,{inC:V.inC,hc:V.TS*.4,pa,names:filmCfg().lbl?C.names:null});return true}
+ bea+=.12*pa;const cam=f3Cam(W,H,tg,D,pit,bea);fglGround(V,cam,C.G);fSky(g,W,H);g.drawImage(FGL.cv,0,0);
+ f3Route(g,cam,Pw,C.rm,ci,moving?pi0:ci,q,{inC:V.inC,hc:V.TS*.4,pa,names:filmCfg().lbl?C.names:null,country:x.c});return true}
 function f3Route(g,cam,Pw,rm,ci,pi,q,o){o=o||{};const W=Math.min(cam.W,cam.H),D=cam.D;const lw=Math.max(3,W*.0062);const fog=w=>1-f01((w-D*1.5)/(D*1.9));const wid=w=>Math.max(.35,Math.min(2.2,D/w));const inC=o.inC,hc=o.hc||1e9;
  const Z=(k,t)=>{const a=Pw[k-1],b=Pw[k];const L=Math.hypot(b[0]-a[0],b[1]-a[1]);const h=rm[k]==='flight'?Math.min(L*.22,hc):0;return [a[0]+(b[0]-a[0])*t,a[1]+(b[1]-a[1])*t,h*4*t*(1-t)]};
  const seg=(k,t1,col,w0,ground)=>{const n=rm[k]==='flight'?28:6;let pv=null;g.strokeStyle=col;for(let s=0;s<=n;s++){const P=Z(k,t1*s/n);const S=cam.pr(P[0],P[1],ground?0:P[2]);if(S&&pv){const w=(S[2]+pv[2])/2;g.globalAlpha=fog(w);g.lineWidth=w0*wid(w);g.beginPath();g.moveTo(pv[0],pv[1]);g.lineTo(S[0],S[1]);g.stroke()}pv=S}g.globalAlpha=1};
@@ -5643,6 +5652,7 @@ function f3Route(g,cam,Pw,rm,ci,pi,q,o){o=o||{};const W=Math.min(cam.W,cam.H),D=
  if(o.names)Pw.forEach((P,k)=>{if(k===ci||(inC&&!inC.has(k))||k>pi)return;const S=cam.pr(P[0],P[1],0);if(!S)return;const a=fog(S[2]);if(a<.2)return;fTag(g,o.names[k],S[0],S[1]-lw*1.4*wid(S[2]),W*.024,a*.92,box)});
  if(Sc&&o.pa>0)fArrive(g,Sc[0],Sc[1],rp,o.pa,o.names?o.names[ci]:null,W*.034,Math.max(.25,Math.cos(cam.pit||.9)));
  if(head&&head.S&&!o.noBadge){const a=q<1?1:1-f01(o.pa*4);const md=rm[ci]||'car';const r=W*.034*Math.max(.75,Math.min(1.35,wid(head.S[2])));const q2=Math.min(1,q+.004),q1=q2-.008;const P1=Z(ci,Math.max(0,q1)),P2=Z(ci,q2);const S1=cam.pr(P1[0],P1[1],P1[2]),S2=cam.pr(P2[0],P2[1],P2[2]);const dir=S1&&S2?Math.atan2(S2[1]-S1[1],S2[0]-S1[0]):-F3PI/2;
+  if(v3On()&&a>0){try{f3Veh(g,cam,md,head.P,P1,P2,a,D,o);return {head,wid,fog}}catch(e){console.warn(e)}}
   if(filmCfg().veh==='real'&&a>0){const P=head.P;let f=[P2[0]-P1[0],P2[1]-P1[1],P2[2]-P1[2]];const fl=Math.hypot(f[0],f[1],f[2])||1;f=f.map(v=>v/fl);let rr=[f[1],-f[0],0];const rl=Math.hypot(rr[0],rr[1])||1;rr=rr.map(v=>v/rl);const Lw=D*(md==='flight'?.06:.085)*(VEH_SZ[md]||1);
    const mk=(z0,ff)=>{const c=cam.pr(P[0],P[1],z0),A=cam.pr(P[0]+ff[0]*Lw*.5,P[1]+ff[1]*Lw*.5,z0+ff[2]*Lw*.5),B=cam.pr(P[0]+rr[0]*Lw*.5,P[1]+rr[1]*Lw*.5,z0);return c&&A&&B?[(A[0]-c[0])*2,(A[1]-c[1])*2,(B[0]-c[0])*2,(B[1]-c[1])*2,c[0],c[1]]:null};
    if(md==='flight'){const M=mk(P[2],f),Ms=P[2]>1?mk(0,[f[0],f[1],0]):null;if(M){fVehReal(g,md,M,a,Ms);return {head,wid,fog}}}
@@ -5675,10 +5685,12 @@ function f3Tr(g,W,H,x,p,C){const V=(C.v3t&&C.v3t[x.i])||(C.v3&&C.v3[x.c]);if(!V)
  const K=filmTrQ(x);const Tm=K[K.length-1][0];const ld=x.lead||.7,tl=x.tail||.7;const t=p*x.dur-ld;const q=fTrQ(K,Math.min(Math.max(t,0),Tm));const z=hh*4*q*(1-q);
  const dir=Math.atan2(dx,dy),fx=dx/L,fy=dy/L;const Dc=Math.max(V.TS*.16,Math.min(V.TS*.55,L*.35));const look=Dc*.18;
  // Kamera: Überblick über die ganze Strecke → hinter das Fahrzeug → Verfolgung → wieder hoch zum Überblick mit allen Fotos
- const Dov=Math.max(V.TS*.42,Math.min(V.TS*1.2,L*1.25)),Mid=[A[0]+dx*.5,A[1]+dy*.5,0];let w=0;if(t<0)w=1-fEase(f01((t+ld*.75)/(ld*.75)));else if(t>Tm)w=fEase(f01((t-Tm)/(tl*.62)));
- const Cv=[A[0]+dx*q+fx*look,A[1]+dy*q+fy*look,z*.85];const tg=[Cv[0]+(Mid[0]-Cv[0])*w,Cv[1]+(Mid[1]-Cv[1])*w,Cv[2]*(1-w)];const D=Dc+(Dov-Dc)*w,pit=62-14*w,bea=dir;
- const cam=f3Cam(W,H,tg,D,pit*F3PI/180,bea);fglGround(V,cam,C.G);g.drawImage(FGL.cv,0,0);
- const r=f3Route(g,cam,Pw,C.rm,ci,pi,Math.max(q,.0001),{inC:V.inC,hc:V.TS*.4,pa:0,names:filmCfg().lbl?C.names:null});
+ const Dov=Math.max(V.TS*.42,Math.min(V.TS*1.2,L*1.25)),Mid=[A[0]+dx*.5,A[1]+dy*.5,0];const r3=v3On();let w=0,hero=0;if(t<0){if(r3)hero=1-fEase(f01((t+ld)/(ld*.95)));else w=1-fEase(f01((t+ld*.75)/(ld*.75)))}else if(t>Tm)w=fEase(f01((t-Tm)/(tl*.62)));
+ // mit 3D-Modell: Kamera beginnt vorne seitlich am Fahrzeug, schwingt hinter es, pendelt leicht und schwenkt an jedem Foto zur Seite
+ let sw=0;if(r3&&t>=0&&t<=Tm){sw=.2*Math.sin(t*.55);for(let k=0;k<x.ph.length;k++){const a0=K[2*k+1][0],a1=K[2*k+2][0];if(t>a0&&t<a1)sw+=.7*Math.sin(F3PI*(t-a0)/(a1-a0))}}
+ const Cv=[A[0]+dx*q+fx*look*(1-hero),A[1]+dy*q+fy*look*(1-hero),z*.85];const tg=[Cv[0]+(Mid[0]-Cv[0])*w,Cv[1]+(Mid[1]-Cv[1])*w,Cv[2]*(1-w)];const D=(Dc+(Dov-Dc)*w)*(r3?.85-.25*hero:1),pit=(r3?58:62)-14*w+18*hero,bea=dir+sw+2.3*hero;
+ const cam=f3Cam(W,H,tg,D,pit*F3PI/180,bea);fglGround(V,cam,C.G);fSky(g,W,H);g.drawImage(FGL.cv,0,0);
+ const r=f3Route(g,cam,Pw,C.rm,ci,pi,Math.max(q,.0001),{inC:V.inC,hc:V.TS*.4,pa:0,names:filmCfg().lbl?C.names:null,country:x.c,veh3:1});
  fTrPhotos(g,W,H,x,K,t,s=>{const S=cam.pr(A[0]+dx*s,A[1]+dy*s,0);return S?[S[0],S[1],r.wid(S[2]),r.fog(S[2])]:null},C);return true}
 // ---------- Fotos: Zoom rein/raus, Schwenk, 3D-Fotokarte ----------
 const FBLUR={};
@@ -5702,6 +5714,147 @@ function filmFx(T,F){const [W,H]=FILM_SZ[F.fmt]||FILM_SZ['9:16'];const z=FILM_ZS
   if(F.zm==='off')k='still';else if(F.zm==='in'||F.zm==='out')k=F.zm;
   else if(ar>1.45||ar<.7)k='card';else{k=mixK[(n+h)%mixK.length];if(k===last)k=mixK[(n+h+1)%mixK.length];if(n%6===5&&last!=='card')k='card'}
   n++;last=k;x.fx={k,z:k==='still'?0:z,ex:.3+.4*((h>>3)%100)/100,ey:.3+.4*((h>>11)%100)/100,dir:(h>>2)&1}})}
+
+// ---------- 3D-Fahrzeuge in der Szene ----------
+function fSky(g,W,H){const gr=g.createLinearGradient(0,0,0,H*.5);gr.addColorStop(0,'#0c1a20');gr.addColorStop(1,'#1b3038');g.fillStyle=gr;g.fillRect(0,0,W,H)}
+// Karte: Modell an Position P (Welt), Richtung aus P1→P2, Größe relativ zur Kameradistanz; leichte Bewegung je Typ
+function f3Veh(g,cam,md,P,P1,P2,a,D,o){const F=filmCfg();const m=v3Model(md,o.country);let f=[P2[0]-P1[0],P2[1]-P1[1],P2[2]-P1[2]];if(Math.hypot(f[0],f[1],f[2])<1e-6)f=[1,0,0];
+ const Lw=D*.085*(VEH_SZ[md]||1)*(+F.vsz||1.5);const s=Lw/m.len;const T=(UI.film&&UI.film.t)||performance.now()/1000;let roll=0,z=P[2];
+ if(md==='flight')roll=Math.sin(T*1.1)*.16;else if(m.boat){roll=Math.sin(T*2.7)*.05;z+=Math.sin(T*5)*Lw*.006}else if(md==='car'||md==='bus')z+=Math.abs(Math.sin(T*9))*Lw*.004;
+ const Mo=v3Pose([P[0],P[1],z],f,[0,0,1],s,roll);const Mw=m.wake?v3Pose([P[0],P[1],0],[f[0],f[1],0],[0,0,1],s,0):null;
+ fglVeh(cam.M,cam.eye,[{m,Mo,Mw,a,shA:md==='flight'?.3:.42}],{fog:[D*1.45,D*3.2]});g.drawImage(FGL.cv,0,0)}
+// Globus: Flugzeug (oder Bus, Boot …) fliegt den Großkreis entlang, im Licht des Globus
+function fGVeh(g,cam,RL,rm,upto,frac){const F=filmCfg();const md=rm[upto+1]||'car';const a=RL[upto],b=RL[upto+1];const w=fAng(a,b);const h=md==='flight'?Math.min(.07,w*.22):.0015;
+ const at=t=>{const ll=fSlerp(a,b,t);const v=fSph(ll[0],ll[1]);const al=1+h*Math.sin(F3PI*t);return [v[0]*al,v[1]*al,v[2]*al]};const P=at(frac),P2=at(Math.min(1,frac+.01)),P1=at(Math.max(0,frac-.01));
+ const m=v3Model(md,null);const s=.028*(VEH_SZ[md]||1)*(+F.vsz||1.5)/m.len;const T=(UI.film&&UI.film.t)||0;const roll=md==='flight'?Math.sin(T*1.1)*.18:0;
+ const R=cam.R;const L0=v3n([-.45,.55,.7]);const sun=[R[0][0]*L0[0]+R[0][1]*L0[1]+R[0][2]*L0[2],R[1][0]*L0[0]+R[1][1]*L0[1]+R[1][2]*L0[2],R[2][0]*L0[0]+R[2][1]*L0[1]+R[2][2]*L0[2]];
+ const eye=[R[0][2]*cam.d,R[1][2]*cam.d,R[2][2]*cam.d];const Mo=v3Pose(P,[P2[0]-P1[0],P2[1]-P1[1],P2[2]-P1[2]],P,s,roll);
+ fglVeh(fGVP(cam),eye,[{m,Mo,a:f01(frac*12)}],{noShadow:true,sun});g.drawImage(FGL.cv,0,0)}
+// ===================== Reise-Film: Verkehrsmittel als echte 3D-Modelle =====================
+// Modelle aus Code (Loft-Flächen in Metern: vorne = +x, links = +y, oben = +z), gerendert in der Film-WebGL-Canvas
+// mit Sonnenlicht, Glanz, Himmelsspiegelung und Schatten auf der Karte. Varianten je Verkehrsmittel wählbar.
+// ---------- Geometrie ----------
+function v3Loft(st,seg,map,caps){seg=seg||24;const P=[],I=[];const R=st.length;
+ st.forEach(s=>{for(let k=0;k<seg;k++){const t=-F3PI/2+k/seg*2*F3PI;const c=Math.cos(t),sn=Math.sin(t);const e=2/(s.n||2);let u=Math.sign(c)*Math.pow(Math.abs(c),e)*s.a,v=Math.sign(sn)*Math.pow(Math.abs(sn),e)*s.b;
+  if(v<0&&s.bw!=null)u*=1+(s.bw-1)*(-v/s.b);P.push(map(s,u+(s.uc||0),v+(s.c||0)))}});
+ for(let r=0;r<R-1;r++)for(let k=0;k<seg;k++){const a=r*seg+k,b=r*seg+(k+1)%seg,c=(r+1)*seg+(k+1)%seg,d=(r+1)*seg+k;I.push(a,b,c,a,c,d)}
+ if(caps!==false)[[0,-1],[R-1,1]].forEach(([r,dir])=>{const cx=[0,0,0];for(let k=0;k<seg;k++){const p=P[r*seg+k];cx[0]+=p[0]/seg;cx[1]+=p[1]/seg;cx[2]+=p[2]/seg}const ci=P.length;P.push(cx);for(let k=0;k<seg;k++){const a=r*seg+k,b=r*seg+(k+1)%seg;dir<0?I.push(ci,b,a):I.push(ci,a,b)}});
+ const N=P.map(()=>[0,0,0]);for(let i=0;i<I.length;i+=3){const a=P[I[i]],b=P[I[i+1]],c=P[I[i+2]];const f=v3x([b[0]-a[0],b[1]-a[1],b[2]-a[2]],[c[0]-a[0],c[1]-a[1],c[2]-a[2]]);for(let j=0;j<3;j++){const n=N[I[i+j]];n[0]+=f[0];n[1]+=f[1];n[2]+=f[2]}}
+ return {P,N:N.map(v3n),I}}
+const v3X=(s,u,v)=>[s.s,u,v];
+const v3Box=(x0,x1,y0,y1,z0,z1,n)=>v3Loft([x0,x1].map(s=>({s,a:(y1-y0)/2,b:(z1-z0)/2,uc:(y0+y1)/2,c:(z0+z1)/2,n:n||8})),12,v3X);
+const v3CylY=(cx,cy,cz,r,w)=>v3Loft([{s:cy-w/2,a:r,b:r,n:2},{s:cy+w/2,a:r,b:r,n:2}],18,(s,u,v)=>[cx+u,s.s,cz+v]);
+const v3CylX=(x0,x1,cy,cz,r0,r1)=>v3Loft([{s:x0,a:r0,b:r0,uc:cy,c:cz,n:2},{s:x1,a:r1,b:r1,uc:cy,c:cz,n:2}],18,v3X);
+// Tragfläche entlang y (Querschnitt x/z); x0 = Vorderkante an der Wurzel
+function v3Wing(root,tip,span,sweep,t0,t1,dih,x0,z0,side,y0){const st=[];for(let k=0;k<=5;k++){const f=k/5,ch=root+(tip-root)*f;st.push({s:f,a:ch/2,b:(t0+(t1-t0)*f)/2,n:2.4,_x:x0-sweep*f-ch/2,_z:z0+dih*f})}
+ return v3Loft(st,14,(s,u,v)=>[s._x+u,side*((y0||0)+s.s*span),s._z+v])}
+// senkrechte Fläche (Leitwerk, Segel) entlang z
+function v3Fin(root,tip,h,sweep,x0,z0,th,y){const st=[];for(let k=0;k<=4;k++){const f=k/4,ch=root+(tip-root)*f;st.push({s:f,a:ch/2,b:th/2*(1-f*.5),n:2.4,_x:x0-sweep*f-ch/2})}return v3Loft(st,12,(s,u,v)=>[s._x+u,(y||0)+v,z0+s.s*h])}
+// ---------- Materialien ----------
+const V3MAT={paint:(c,o)=>Object.assign({c,sp:.9,sh:60,rf:.55},o||{}),glass:(o)=>Object.assign({c:[.05,.08,.1],sp:1.4,sh:120,rf:.9},o||{}),tire:{c:[.06,.06,.07],sp:.15,sh:10,rf:0},chrome:{c:[.75,.78,.8],sp:1.2,sh:80,rf:.6},
+ light:(c)=>({c,em:1}),matte:(c)=>({c,sp:.2,sh:12,rf:.05}),wood:(c)=>({c,sp:.25,sh:20,rf:.04})};
+const v3C=h=>[parseInt(h.slice(1,3),16)/255,parseInt(h.slice(3,5),16)/255,parseInt(h.slice(5,7),16)/255];
+// ---------- Autos ----------
+function v3Wheels(L,xs,y,r,w){xs.forEach(x=>[-1,1].forEach(s=>{L.push([v3CylY(x,s*y,r,r,w),V3MAT.tire]);L.push([v3CylY(x,s*(y+w/2+.005),r,r*.6,.02),V3MAT.chrome])}))}
+function v3Car(kind){const L=[];
+ if(kind==='suv'){const col=v3C('#eef1f2');L.push([v3Loft([{s:-2.35,a:.82,b:.36,c:.8,n:5},{s:-2.2,a:.94,b:.44,c:.84,n:6},{s:1.9,a:.95,b:.42,c:.82,n:6},{s:2.35,a:.86,b:.32,c:.76,n:5}],28,v3X),V3MAT.paint(col)]);
+  L.push([v3Loft([{s:-2.15,a:.86,b:.04,c:1.24,n:5},{s:-2.0,a:.84,b:.36,c:1.56,n:5},{s:.55,a:.84,b:.36,c:1.56,n:5},{s:1.3,a:.86,b:.04,c:1.22,n:5}],28,v3X),V3MAT.glass({tz:1.82,tc:v3C('#2a3035')})]);
+  [-1,1].forEach(s=>L.push([v3Box(-1.7,.5,s*.62,s*.72,1.92,1.98,6),V3MAT.matte([.15,.16,.17])]));v3Wheels(L,[1.45,-1.45],.86,.38,.26);
+  [-1,1].forEach(s=>{L.push([v3Box(2.27,2.37,s*.5,s*.8,.86,.98,6),V3MAT.light([1,.96,.82])]);L.push([v3Box(-2.37,-2.3,s*.55,s*.85,1.0,1.12,6),V3MAT.light([.95,.08,.06])])});return {L,len:4.7,h:2}}
+ if(kind==='van'){const col=v3C('#d9dfe2');L.push([v3Loft([{s:-2.45,a:.86,b:.5,c:.86,n:6},{s:2.1,a:.88,b:.5,c:.86,n:6},{s:2.45,a:.8,b:.35,c:.8,n:4}],28,v3X),V3MAT.paint(col)]);
+  L.push([v3Loft([{s:-2.42,a:.86,b:.05,c:1.36,n:6},{s:-2.35,a:.86,b:.48,c:1.76,n:6},{s:1.1,a:.86,b:.48,c:1.76,n:6},{s:2.05,a:.86,b:.05,c:1.32,n:5}],28,v3X),V3MAT.glass({tz:2.02,tc:col})]);
+  L.push([v3Box(-.25,.3,-.3,.3,2.22,2.46,6),V3MAT.matte([.97,.97,.95])]);L.push([v3Box(-.24,.29,-.31,.31,2.24,2.3,6),V3MAT.matte([.1,.5,.25])]);v3Wheels(L,[1.6,-1.6],.84,.34,.24);
+  [-1,1].forEach(s=>{L.push([v3Box(2.36,2.46,s*.5,s*.8,.88,1.0,6),V3MAT.light([1,.96,.82])]);L.push([v3Box(-2.47,-2.4,s*.55,s*.85,1.1,1.3,6),V3MAT.light([.95,.08,.06])])});return {L,len:4.9,h:2.4}}
+ const col=v3C('#c62b1f');L.push([v3Loft([{s:-2.36,a:.74,b:.24,c:.6,n:3},{s:-2.25,a:.88,b:.34,c:.66,n:4},{s:-1.6,a:.92,b:.37,c:.66,n:5},{s:1.3,a:.92,b:.33,c:.62,n:5},{s:2.05,a:.89,b:.27,c:.58,n:4},{s:2.36,a:.76,b:.17,c:.56,n:3}],30,v3X),V3MAT.paint(col)]);
+ L.push([v3Loft([{s:-1.8,a:.76,b:.03,c:.98,n:4},{s:-1.42,a:.74,b:.22,c:1.15,n:3.4},{s:-1.0,a:.72,b:.27,c:1.18,n:3.4},{s:.25,a:.72,b:.27,c:1.18,n:3.4},{s:.62,a:.74,b:.2,c:1.12,n:3.4},{s:1.25,a:.8,b:.03,c:.93,n:4}],30,v3X),V3MAT.glass({tz:1.37,tc:col})]);
+ v3Wheels(L,[1.42,-1.38],.8,.33,.23);[-1,1].forEach(s=>{L.push([v3Box(2.28,2.37,s*.5,s*.78,.6,.72,6),V3MAT.light([1,.96,.82])]);L.push([v3Box(-2.37,-2.3,s*.48,s*.78,.72,.84,6),V3MAT.light([.95,.08,.06])]);L.push([v3Box(.85,1.0,s*.92,s*1.08,.95,1.05,6),V3MAT.paint(col)])});return {L,len:4.7,h:1.45}}
+// ---------- Busse ----------
+function v3Bus(kind){const L=[];
+ if(kind==='mini'){const col=v3C('#f2c230');L.push([v3Loft([{s:-3.5,a:1.05,b:1.2,c:1.48,n:7},{s:3.0,a:1.05,b:1.2,c:1.48,n:7},{s:3.5,a:.95,b:.95,c:1.3,n:4}],26,v3X),V3MAT.paint(col)]);
+  L.push([v3Loft([{s:-3.2,a:1.062,b:.42,c:2.0,n:12},{s:2.7,a:1.062,b:.42,c:2.0,n:12}],24,v3X),V3MAT.glass()]);L.push([v3Box(3.1,3.42,-.85,.85,1.6,2.35,5),V3MAT.glass()]);
+  v3Wheels(L,[2.3,-2.4],.92,.4,.26);[-1,1].forEach(s=>{L.push([v3Box(3.35,3.5,s*.6,s*.9,.75,.9,6),V3MAT.light([1,.96,.82])]);L.push([v3Box(-3.53,-3.45,s*.7,s*1.0,.9,1.2,6),V3MAT.light([.95,.08,.06])])});return {L,len:7,h:2.7}}
+ const sl=kind==='sleeper';const col=sl?v3C('#ee8433'):v3C('#f4f6f7');
+ L.push([v3Loft([{s:-6,a:1.25,b:1.48,c:1.85,n:10},{s:5.85,a:1.25,b:1.48,c:1.85,n:10},{s:6.05,a:1.2,b:1.4,c:1.85,n:7}],26,v3X),V3MAT.paint(col)]);
+ if(sl){L.push([v3Loft([{s:-5.5,a:1.262,b:.28,c:1.6,n:12},{s:5.2,a:1.262,b:.28,c:1.6,n:12}],24,v3X),V3MAT.glass()]);L.push([v3Loft([{s:-5.5,a:1.262,b:.3,c:2.68,n:12},{s:5.2,a:1.262,b:.3,c:2.68,n:12}],24,v3X),V3MAT.glass()]);
+  L.push([v3Loft([{s:-5.95,a:1.264,b:.09,c:2.13,n:12},{s:5.95,a:1.264,b:.09,c:2.13,n:12}],24,v3X),V3MAT.paint([1,1,1])])}
+ else{L.push([v3Loft([{s:-5.5,a:1.262,b:.55,c:2.25,n:12},{s:5.2,a:1.262,b:.55,c:2.25,n:12}],24,v3X),V3MAT.glass()]);L.push([v3Loft([{s:-5.95,a:1.264,b:.08,c:1.45,n:12},{s:5.95,a:1.264,b:.08,c:1.45,n:12}],24,v3X),V3MAT.paint(v3C('#2a9d8f'))])}
+ L.push([v3Box(5.98,6.07,-1.05,1.05,1.0,3.0,6),V3MAT.glass()]);L.push([v3Box(-6.03,-5.98,-.9,.9,1.9,3.0,6),V3MAT.glass()]);
+ L.push([v3Box(-1.2,1.6,-.8,.8,3.3,3.6,6),V3MAT.matte([.82,.85,.87])]);[-1,1].forEach(s=>L.push([v3Box(5.7,6.2,s*1.25,s*1.45,2.6,2.7,4),V3MAT.tire]));
+ v3Wheels(L,[4.1,-3.6,-4.9],1.1,.5,.32);[-1,1].forEach(s=>{L.push([v3Box(5.95,6.08,s*.75,s*1.1,.6,.78,6),V3MAT.light([1,.96,.82])]);L.push([v3Box(-6.08,-5.98,s*.8,s*1.15,.7,1.0,6),V3MAT.light([.95,.08,.06])])});return {L,len:12.1,h:3.6}}
+// ---------- Züge ----------
+function v3Train(kind){const L=[];const body=kind==='night'?v3C('#b8332e'):v3C('#f2f5f7'),str=kind==='hsr'?v3C('#2a9d8f'):kind==='night'?v3C('#efe2c8'):v3C('#2f5a96');
+ const car=(x0,x1,type)=>{let st=[{s:x0,a:1.6,b:1.7,c:2.3,n:7},{s:x1,a:1.6,b:1.7,c:2.3,n:7}];if(type==='nose')st=[{s:x0,a:1.6,b:1.7,c:2.3,n:7},{s:x1-6,a:1.6,b:1.7,c:2.3,n:7},{s:x1-3,a:1.45,b:1.35,c:2.05,n:4},{s:x1-1,a:.9,b:.9,c:1.6,n:3},{s:x1,a:.2,b:.3,c:1.2,n:2}];
+  if(type==='loco')st=[{s:x0,a:1.55,b:1.75,c:2.35,n:9},{s:x1-.4,a:1.55,b:1.75,c:2.35,n:9},{s:x1,a:1.45,b:1.6,c:2.3,n:6}];
+  const lc=type==='loco'?(kind==='night'?v3C('#8c1f1f'):v3C('#2f5a96')):body;L.push([v3Loft(st,24,v3X),V3MAT.paint(lc)]);
+  const g1=type==='nose'?x1-6.2:type==='loco'?x1-1.2:x1-.8;if(type!=='loco')L.push([v3Loft([{s:x0+.8,a:1.612,b:.42,c:2.65,n:12},{s:g1,a:1.612,b:.42,c:2.65,n:12}],20,v3X),V3MAT.glass()]);
+  L.push([v3Loft([{s:x0+.3,a:1.614,b:.13,c:1.55,n:12},{s:(type==='nose'?x1-5.5:x1-.3),a:1.614,b:.13,c:1.55,n:12}],20,v3X),V3MAT.paint(type==='loco'&&kind!=='night'?v3C('#f2c230'):str)]);
+  if(type==='nose')L.push([v3Loft([{s:x1-4.2,a:1.0,b:.05,c:3.0,n:4},{s:x1-2.6,a:.95,b:.45,c:2.6,n:3}],18,v3X),V3MAT.glass()]);
+  if(type==='loco'){L.push([v3Box(x1-.45,x1-.02,-1.1,1.1,2.6,3.4,6),V3MAT.glass()]);[x0+2,x0+4,x0+6].forEach(x=>L.push([v3CylY(x,0,4.1,.55,1.6),V3MAT.matte([.18,.2,.22])]).length)}
+  [x0+3,x1-(type==='nose'?8:3)].forEach(x=>L.push([v3Box(x-1.6,x+1.6,-1.3,1.3,.15,.75,6),V3MAT.matte([.12,.13,.14])]))};
+ if(kind==='hsr'){car(-24.5,-12.3);car(-12,.2);car(.5,17,'nose');L.push([v3Box(-7,-5,-.15,.15,4.0,4.5,4),V3MAT.matte([.2,.22,.24])])}
+ else{car(-30,-15.4);car(-15,-.4);car(0,16,'loco')}return {L,len:kind==='hsr'?41.5:46,h:4.2}}
+// ---------- Flugzeuge ----------
+function v3Jet(tail,belly,k){k=k||1;const L=[];const R=[[18.9,.02,2.1],[18.4,.9,2.1],[17,1.75,2.05],[14.5,2,2],[-9,2,2],[-13,1.55,2.35],[-16.5,.75,2.9],[-18.6,.18,3.4]];
+ L.push([v3Loft(R.map(([s,r,c])=>({s:s*k,a:r*k,b:r*k*1.02,c:c*k,n:2})),26,v3X),V3MAT.paint([.96,.97,.98],belly?{bz:1.15*k,bc:belly}:null)]);
+ L.push([v3Loft([{s:16.2*k,a:1.62*k,b:.5*k,c:2.75*k,n:3},{s:17.35*k,a:1.25*k,b:.4*k,c:2.55*k,n:3}],18,v3X),V3MAT.glass()]);
+ [-1,1].forEach(s=>{L.push([v3Wing(6.2*k,1.6*k,17*k,9.5*k,.75*k,.18*k,1.6*k,3.2*k,1.2*k,s),V3MAT.paint([.84,.87,.9])]);L.push([v3Fin(1.4*k,.6*k,1.8*k,.9*k,-6.3*k,2.8*k,.12*k,s*17*k),V3MAT.paint(tail)]);
+  L.push([v3Wing(3.6*k,1.4*k,6.2*k,3.2*k,.35*k,.12*k,.5*k,-12.5*k,2.6*k,s),V3MAT.paint([.88,.9,.92])]);L.push([v3CylX(4.3*k,.3*k,s*5.8*k,.3*k,.95*k*(k>1?1.1:1),.8*k),V3MAT.paint([.85,.88,.9])]);L.push([v3CylX(4.35*k,4.25*k,s*5.8*k,.3*k,.78*k,.78*k),V3MAT.matte([.08,.09,.1])])});
+ L.push([v3Fin(5.6*k,2.2*k,6.6*k,4.2*k,-11.6*k,3.1*k,.4*k),V3MAT.paint(tail)]);return {L,len:37.6*k,h:9.7*k,air:1}}
+function v3Prop(){const L=[];const R=[[13.6,.05,1.5],[13.2,.7,1.45],[12,1.3,1.42],[10,1.42,1.4],[-7,1.42,1.4],[-10,1.1,1.65],[-13.4,.25,2.4]];
+ L.push([v3Loft(R.map(([s,r,c])=>({s,a:r,b:r*1.04,c,n:2})),24,v3X),V3MAT.paint([.96,.97,.98])]);L.push([v3Loft([{s:11.6,a:1.15,b:.35,c:2.15,n:3},{s:12.5,a:.85,b:.3,c:1.95,n:3}],16,v3X),V3MAT.glass()]);
+ [-1,1].forEach(s=>{L.push([v3Wing(2.4,1.4,13.5,.3,.42,.16,0,2.4,2.85,s),V3MAT.paint([.9,.92,.94])]);L.push([v3CylX(3.4,-1.6,s*4.1,2.55,.55,.35),V3MAT.paint([.85,.88,.9])]);L.push([v3CylX(3.55,3.5,s*4.1,2.55,1.95,1.95),V3MAT.matte([.12,.13,.14]),.22]);L.push([v3CylX(3.7,3.4,s*4.1,2.55,.18,.25),V3MAT.matte([.2,.22,.24])])});
+ L.push([v3Fin(3.6,2.2,4.6,2.2,-9.6,2.4,.3),V3MAT.paint(v3C('#e76f51'))]);[-1,1].forEach(s=>L.push([v3Wing(2.0,1.1,4.0,.6,.2,.1,0,-11.6,7.0,s),V3MAT.paint([.9,.92,.94])]));return {L,len:27,h:7.2,air:1}}
+// ---------- Boote ----------
+function v3Boat(kind){const L=[];
+ if(kind==='longtail'){L.push([v3Loft([{s:-5,a:.65,b:.45,c:.45,n:3,bw:.4},{s:3,a:.78,b:.5,c:.5,n:3,bw:.35},{s:4.6,a:.35,b:.55,c:.75,n:2.5,bw:.2},{s:5.1,a:.08,b:.42,c:1.08,n:2}],24,v3X),V3MAT.wood(v3C('#8a5a32'))]);
+  L.push([v3Loft([{s:-4.7,a:.55,b:.03,c:.9,n:6},{s:3.2,a:.62,b:.03,c:.96,n:6}],16,v3X),V3MAT.wood(v3C('#6b4423'))]);L.push([v3Box(-2.6,1.6,-.68,.68,1.6,1.68,6),V3MAT.matte(v3C('#2f7fbf'))]);
+  [[-2.4,1],[-2.4,-1],[1.4,1],[1.4,-1]].forEach(([x,s])=>L.push([v3Box(x-.04,x+.04,s*.6-.04,s*.6+.04,.9,1.62,4),V3MAT.matte([.35,.25,.15])]));
+  L.push([v3Box(-5.4,-4.6,-.3,.3,.8,1.3,5),V3MAT.matte([.15,.16,.17])]);L.push([v3Loft([{s:-4.9,a:.05,b:.05,c:.85,n:2},{s:-8.6,a:.05,b:.05,c:.15,n:2}],10,v3X),V3MAT.matte([.2,.2,.2])]);
+  ['#e63946','#f4d35e','#2a9d8f'].forEach((c,i)=>L.push([v3Box(4.55-i*.12,4.65-i*.12,-.12,.12,1.1+i*.05,1.22+i*.05,4),V3MAT.matte(v3C(c))]));return {L,len:10,h:1.7,boat:1,ww:.8}}
+ if(kind==='junk'){L.push([v3Loft([{s:-11,a:2.6,b:1.6,c:1.9,n:4,bw:.6},{s:8,a:3.0,b:1.5,c:1.7,n:4,bw:.55},{s:10.5,a:1.6,b:1.4,c:1.9,n:3,bw:.4},{s:11.5,a:.3,b:1.0,c:2.4,n:2}],26,v3X),V3MAT.wood(v3C('#9b5a2a'))]);
+  L.push([v3Loft([{s:-10.6,a:2.4,b:.05,c:3.25,n:6},{s:9.6,a:2.5,b:.05,c:3.2,n:6}],16,v3X),V3MAT.wood(v3C('#d2ae84'))]);L.push([v3Box(-7.5,1.5,-2.0,2.0,3.2,5.0,8),V3MAT.matte(v3C('#efe8dc'))]);L.push([v3Box(-7.8,1.8,-2.2,2.2,5.0,5.25,8),V3MAT.wood(v3C('#6b3d1c'))]);
+  [[6,9.5],[-1,11],[-8.5,8]].forEach(([x,h])=>{L.push([v3Box(x-.12,x+.12,-.12,.12,3.2,3.2+h+.8,4),V3MAT.matte([.3,.2,.12])]);L.push([v3Fin(5.2,3.4,h,1.4,x+1.2,5.2,.08),Object.assign(V3MAT.matte(v3C('#d0683a')),{tl:.85})])});return {L,len:23,h:16,boat:1,ww:2.6}}
+ L.push([v3Loft([{s:-4,a:1.25,b:.6,c:.55,n:3,bw:.35},{s:1.8,a:1.3,b:.62,c:.58,n:3,bw:.3},{s:3.2,a:1.0,b:.55,c:.68,n:2.6,bw:.15},{s:4.15,a:.18,b:.35,c:.9,n:2}],26,v3X),V3MAT.paint([.97,.98,.99])]);
+ L.push([v3Loft([{s:-3.8,a:1.06,b:.05,c:1.18,n:6},{s:2.2,a:1.08,b:.05,c:1.18,n:6},{s:3.3,a:.5,b:.05,c:1.2,n:4}],18,v3X),V3MAT.wood(v3C('#9e6b3d'))]);
+ L.push([v3Loft([{s:-4,a:1.27,b:.1,c:.78,n:8},{s:3.25,a:1.02,b:.1,c:.86,n:6},{s:4.1,a:.22,b:.1,c:.98,n:4}],22,v3X),V3MAT.paint(v3C('#1f5f8b'))]);L.push([v3Loft([{s:.6,a:.95,b:.02,c:1.25,n:6},{s:.9,a:.9,b:.35,c:1.6,n:6}],18,v3X),V3MAT.glass()]);
+ [[-.4,.5],[-.4,-.5],[-2.6,0]].forEach(([x,y])=>L.push([v3Box(x-.45,x+.45,y-.4,y+.4,1.2,1.5,5),V3MAT.matte([.95,.95,.93])]));[-1,1].forEach(s=>L.push([v3Box(-4.6,-4.0,s*.45-.22,s*.45+.22,.6,1.5,5),V3MAT.matte([.1,.11,.12])]));return {L,len:8.6,h:1.8,boat:1,ww:1.2}}
+function v3Wake(len,w){const P=[],I=[];const tri=(a,b,c)=>{const k=P.length;P.push(a,b,c);I.push(k,k+1,k+2)};const x0=-len/2;
+ [-1,1].forEach(s=>{tri([x0+.4,s*w*.9,.05],[x0-len*2.2,s*len*.95,.05],[x0-len*2.2,s*(len*.95-len*.16),.05]);tri([len*.3,s*w,.05],[x0-len*1.1,s*len*.7,.05],[x0-len*1.1,s*(len*.7-len*.08),.05])});
+ tri([x0-.1,-w*.75,.05],[x0-len*1.8,0,.05],[x0-.1,w*.75,.05]);return {P,N:P.map(()=>[0,0,1]),I}}
+// ---------- Auswahl ----------
+const V3MOD={flight:[['A','Verkehrsflugzeug',()=>v3Jet(v3C('#2a9d8f'))],['B','Langstrecken-Jet',()=>v3Jet(v3C('#1f3c6e'),v3C('#1f3c6e'),1.6)],['C','Propellermaschine',()=>v3Prop()]],
+ car:[['A','Limousine rot',()=>v3Car('sedan')],['B','SUV weiß',()=>v3Car('suv')],['C','Transfer-Van',()=>v3Car('van')]],
+ bus:[['A','Reisebus',()=>v3Bus('coach')],['B','Schlafbus',()=>v3Bus('sleeper')],['C','Minibus',()=>v3Bus('mini')]],
+ train:[['A','Schnellzug',()=>v3Train('hsr')],['B','Diesel-Zug',()=>v3Train('diesel')],['C','Nachtzug',()=>v3Train('night')]],
+ boat:[['auto','Passend zum Land'],['A','Schnellboot',()=>v3Boat('speed')],['B','Longtail-Boot',()=>v3Boat('longtail')],['C','Dschunke',()=>v3Boat('junk')]]};
+const V3CACHE={};
+function v3Model(mode,country){const F=filmCfg();let k=(F.vm&&F.vm[mode])||(mode==='boat'?'auto':'A');if(mode==='boat'&&k==='auto')k=country==='VN'?'C':country==='TH'?'B':'A';
+ const L=V3MOD[mode]||V3MOD.car;const e=L.find(x=>x[0]===k&&x[2])||L.find(x=>x[2]);const id=mode+e[0];if(!V3CACHE[id]){const m=e[2]();if(m.boat)m.wake=v3Wake(m.len,m.ww||1);V3CACHE[id]=m}return V3CACHE[id]}
+// ---------- WebGL ----------
+const V3VS='attribute vec3 aP;attribute vec3 aN;uniform mat4 uVP,uMo;uniform vec3 uSun;uniform float uSh;varying vec3 vN,vW;varying float vMz;void main(){vMz=aP.z;vec4 w=uMo*vec4(aP,1.);if(uSh>.5){w.xyz-=uSun*(w.z/uSun.z);w.z=0.;}vW=w.xyz;vN=(uMo*vec4(aN,0.)).xyz;gl_Position=uVP*w;}';
+const V3FS='varying vec3 vN,vW;varying float vMz;uniform vec3 uCol,uEye,uSun,uHz,uTC,uBC,uWC;uniform float uSp,uShn,uRf,uEm,uSh,uA,uTZ,uBZ,uAl,uTl;uniform vec2 uF;void main(){if(uSh>.5){gl_FragColor=vec4(uWC*uA,uA);return;}\n vec3 col=uCol;float sp=uSp,shn=uShn,rf=uRf;if(uTZ>0.&&vMz>uTZ){col=uTC;sp=.9;shn=60.;rf=.5;}if(uBZ>0.&&vMz<uBZ)col=uBC;\n vec3 N=normalize(vN);vec3 V=normalize(uEye-vW);if(dot(N,V)<0.)N=-N;vec3 L=normalize(uSun);float d=max(max(dot(N,L),0.),abs(dot(N,L))*uTl);vec3 H=normalize(L+V);float s=pow(max(dot(N,H),0.),shn)*sp;\n float fr=pow(1.-max(dot(N,V),0.),3.);vec3 R=reflect(-V,N);vec3 sky=mix(vec3(.22,.26,.28),vec3(.8,.88,.95),smoothstep(-.25,.7,R.z));float hemi=.5+.5*N.z;vec3 amb=mix(vec3(.16,.15,.13),vec3(.3,.34,.38),hemi);\n vec3 c=col*(amb+vec3(1.,.97,.9)*.95*d)+vec3(s)*vec3(1.,.98,.92)+sky*(.06+.94*fr)*rf;c=mix(c,col,uEm);float f=smoothstep(uF.x,uF.y,distance(vW,uEye));c=mix(c,uHz,f);gl_FragColor=vec4(c*uAl,uAl);}';
+function v3Prog(){if(FGL.pV)return FGL.pV;const gl=FGL.gl;const p=gl.createProgram();gl.attachShader(p,fglSh(gl,gl.VERTEX_SHADER,V3VS));gl.attachShader(p,fglSh(gl,gl.FRAGMENT_SHADER,FGL.hp+V3FS));gl.bindAttribLocation(p,0,'aP');gl.bindAttribLocation(p,1,'aN');gl.linkProgram(p);if(!gl.getProgramParameter(p,gl.LINK_STATUS))throw new Error(gl.getProgramInfoLog(p));
+ const U={};for(let i=0;i<gl.getProgramParameter(p,gl.ACTIVE_UNIFORMS);i++){const u=gl.getActiveUniform(p,i);U[u.name]=gl.getUniformLocation(p,u.name)}FGL.mc=new Map();return FGL.pV={p,U}}
+function v3Buf(m){const gl=FGL.gl;let o=FGL.mc.get(m);if(o)return o;const a=new Float32Array(m.P.length*6);m.P.forEach((p,i)=>{a.set(p,i*6);a.set(m.N[i],i*6+3)});const b=gl.createBuffer();gl.bindBuffer(gl.ARRAY_BUFFER,b);gl.bufferData(gl.ARRAY_BUFFER,a,gl.STATIC_DRAW);const ib=gl.createBuffer();gl.bindBuffer(gl.ELEMENT_ARRAY_BUFFER,ib);gl.bufferData(gl.ELEMENT_ARRAY_BUFFER,new Uint16Array(m.I),gl.STATIC_DRAW);o={b,ib,n:m.I.length};FGL.mc.set(m,o);return o}
+// Modell → Welt: P Position, f vorwärts, up grob oben, s Maßstab (Welt je Meter), roll Querneigung
+function v3Pose(P,f,up,s,roll){const x=v3n(f);let y=v3n(v3x(up,x));let z=v3x(x,y);if(roll){const c=Math.cos(roll),sn=Math.sin(roll);const y2=[y[0]*c+z[0]*sn,y[1]*c+z[1]*sn,y[2]*c+z[2]*sn],z2=[z[0]*c-y[0]*sn,z[1]*c-y[1]*sn,z[2]*c-y[2]*sn];y=y2;z=z2}
+ return new Float32Array([x[0]*s,x[1]*s,x[2]*s,0,y[0]*s,y[1]*s,y[2]*s,0,z[0]*s,z[1]*s,z[2]*s,0,P[0],P[1],P[2],1])}
+// Zeichnet Fahrzeuge (mit Schatten auf z=0 und Kielwasser) in eine leere, durchsichtige Ebene der Film-Canvas
+function fglVeh(VP,eye,objs,o){const gl=FGL.gl;const P=v3Prog();o=o||{};gl.viewport(0,0,FGL.W,FGL.H);gl.clearColor(0,0,0,0);gl.clearStencil(0);gl.clearDepth(1);gl.depthMask(true);gl.clear(gl.COLOR_BUFFER_BIT|gl.DEPTH_BUFFER_BIT|gl.STENCIL_BUFFER_BIT);
+ gl.useProgram(P.p);gl.uniformMatrix4fv(P.U.uVP,false,VP);gl.uniform3fv(P.U.uEye,eye);gl.uniform3fv(P.U.uSun,v3n(o.sun||[-.45,-.35,.82]));gl.uniform3fv(P.U.uHz,[.105,.19,.235]);gl.uniform2fv(P.U.uF,o.fog||[1e9,2e9]);gl.uniform1f(P.U.uAl,1);
+ gl.enableVertexAttribArray(0);gl.enableVertexAttribArray(1);gl.enable(gl.BLEND);gl.blendFunc(gl.ONE,gl.ONE_MINUS_SRC_ALPHA);
+ const draw=(m,Mo)=>{const b=v3Buf(m);gl.bindBuffer(gl.ARRAY_BUFFER,b.b);gl.vertexAttribPointer(0,3,gl.FLOAT,false,24,0);gl.vertexAttribPointer(1,3,gl.FLOAT,false,24,12);gl.bindBuffer(gl.ELEMENT_ARRAY_BUFFER,b.ib);gl.uniformMatrix4fv(P.U.uMo,false,Mo);gl.drawElements(gl.TRIANGLES,b.n,gl.UNSIGNED_SHORT,0)};
+ gl.disable(gl.DEPTH_TEST);gl.uniform1f(P.U.uSh,1);
+ if(!o.noShadow){gl.enable(gl.STENCIL_TEST);gl.stencilFunc(gl.EQUAL,0,255);gl.stencilOp(gl.KEEP,gl.KEEP,gl.INCR);gl.uniform3fv(P.U.uWC,[0,0,0]);objs.forEach(ob=>{gl.uniform1f(P.U.uA,(ob.shA||.38)*(ob.a==null?1:ob.a));ob.m.L.forEach(([m])=>draw(m,ob.Mo))});gl.disable(gl.STENCIL_TEST)}
+ objs.forEach(ob=>{if(ob.m.wake&&ob.Mw){gl.uniform3fv(P.U.uWC,[1,1,1]);gl.uniform1f(P.U.uA,.42*(ob.a==null?1:ob.a));draw(ob.m.wake,ob.Mw)}});
+ gl.uniform1f(P.U.uSh,0);gl.enable(gl.DEPTH_TEST);gl.depthFunc(gl.LEQUAL);gl.clear(gl.DEPTH_BUFFER_BIT);
+ objs.forEach(ob=>ob.m.L.forEach(([m,mt,al])=>{gl.uniform3fv(P.U.uCol,mt.c);gl.uniform1f(P.U.uSp,mt.sp||0);gl.uniform1f(P.U.uShn,mt.sh||10);gl.uniform1f(P.U.uRf,mt.rf||0);gl.uniform1f(P.U.uEm,mt.em||0);gl.uniform1f(P.U.uTZ,mt.tz||0);gl.uniform3fv(P.U.uTC,mt.tc||[0,0,0]);gl.uniform1f(P.U.uBZ,mt.bz||0);gl.uniform1f(P.U.uTl,mt.tl||0);gl.uniform3fv(P.U.uBC,mt.bc||[0,0,0]);
+  const A=(al||1)*(ob.a==null?1:ob.a);gl.uniform1f(P.U.uAl,A);gl.depthMask(A>=1);draw(m,ob.Mo)}));
+ gl.depthMask(true);gl.disable(gl.DEPTH_TEST);gl.disable(gl.BLEND);gl.disableVertexAttribArray(1);gl.uniform1f(P.U.uAl,1)}
+const v3On=()=>filmCfg().veh==='real'&&fglOk();
+// Globus: Sicht-Projektion passend zu fGCam (Kamera auf der z-Achse, Bildversatz of/ox)
+function fGVP(cam){const R=cam.R;const fy=(cam.H>cam.W?44:30)*F3PI/180;const P=M4.per(fy,cam.W/cam.H,.01,20);P[8]-=cam.ox;P[9]-=cam.of;
+ const V=new Float32Array([R[0][0],R[0][1],R[0][2],0,R[1][0],R[1][1],R[1][2],0,R[2][0],R[2][1],R[2][2],0,0,0,-cam.d,1]);return M4.mul(P,V)}
 // ---------- Start ----------
 applyTheme();
 (function start(){let raw=null;try{raw=localStorage.getItem(STORE)}catch(e){}
