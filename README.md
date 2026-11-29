@@ -10,13 +10,14 @@ Reiseplanungs-App (PWA). Live: https://dstindl.github.io/travel-manager/
 
 Eine Vollversion lässt sich jederzeit wiederherstellen: Datei aus `releases/` öffnen oder als `index.html` einsetzen.
 
-**Arbeitsversionen** (z. B. 0.91_01, 0.91_02, …) bauen auf der letzten Vollversion auf und werden laufend gepusht. Im Hauptordner liegt nur die jeweils aktuelle Kopie (derzeit `Asien-Auszeit-v0_91_XX.html`).
+**Arbeitsversionen** (z. B. 0.92_01, 0.92_02, …) bauen auf der letzten Vollversion auf und werden laufend gepusht. Im Hauptordner liegt nur die jeweils aktuelle Kopie (derzeit `Asien-Auszeit-v0_92_XX.html`).
 
 | Vollversion | Datum | Datei | Tag |
 |---|---|---|---|
 | 0.81 | 26.11.2026 | releases/Asien-Auszeit-v0_81.html | Commit d372a3a |
 | 0.90 | 26.11.2026 | releases/Asien-Auszeit-v0_90.html | Commit e26ce6b · Neuaufbau: neue Oberfläche, gleicher Datenbestand |
 | 0.91 | 26.11.2026 | releases/Asien-Auszeit-v0_91.html | Commit 9405024 · Verbindungen mit echten Angeboten, Unterkunft/Ausflüge finden (KI), Einreise-Karten, Erinnerungen, Kalender, verschlüsselter Abgleich, Reisehinweise, Wetter, Fahrzeiten, Sicherheitslage, Google-Maps-Import, Testmodus |
+| 0.92 | 29.11.2026 | releases/Asien-Auszeit-v0_92.html | Commit 7a0698e · Reise-Film (Globus/3D-Karten, Nur 3D mit Länder-Banner, 3D-Fahrzeuge, echte Strecken, Musik inkl. eigener Titel, Texte, Vorlagen), Fotos/Videos teilen und zuordnen, Kostenanalyse und Geld neu, Suchen mit echten Preisen (Preis-Dienst), Verbindungen über alle Verkehrsmittel, Route umsortieren |
 
 ## Aufbau der App (ab 0.90)
 
