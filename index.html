@@ -596,6 +596,17 @@ html.shlock,html.shlock body{overflow:hidden;overscroll-behavior:none}
 .mdlbb .btn{flex:1;background:rgba(255,255,255,.13);color:#fff;border-color:transparent}.mdlbb .btn:last-child{flex:none;width:50px;color:#ff8a80}
 .mdlbb .btn.on{background:color-mix(in srgb,var(--acc) 34%,rgba(255,255,255,.08))}
 .mdlb.bare .mdlbh,.mdlb.bare .mdlbf,.mdlb.bare .mdlbn{opacity:0;pointer-events:none}
+/* 0.91_49: Übergänge, Musik */
+.seg.fmg3{display:grid;grid-template-columns:repeat(3,1fr)}
+.fmmu{display:flex;align-items:center;gap:12px;width:100%;text-align:left;color:var(--ink);padding:11px 14px;border-top:1px solid var(--line2)}
+.fmmu:first-child{border-top:0}
+.fmmu .tt{display:block;font-size:14px;font-weight:600}.fmmu .ss{display:block;font-size:12px;color:var(--ink3);line-height:1.35;white-space:normal}
+.fmmu .ico0{width:30px;height:30px;border-radius:15px;display:flex;align-items:center;justify-content:center;background:color-mix(in srgb,var(--ink) 7%,transparent);color:var(--ink2);flex:none}
+.fmmu.on .ico0{background:color-mix(in srgb,var(--acc) 16%,transparent);color:var(--acc)}
+.fmrd{width:20px;height:20px;border-radius:10px;border:2px solid var(--line);flex:none;position:relative}
+.fmmu.on .fmrd{border-color:var(--acc)}.fmmu.on .fmrd::after{content:'';position:absolute;inset:3px;border-radius:50%;background:var(--acc)}
+.fmpl{width:32px;height:32px;border-radius:16px;border:1.5px solid var(--line);display:flex;align-items:center;justify-content:center;color:var(--ink2);flex:none}
+.fmpl svg{fill:currentColor}.fmpl.on{border-color:var(--acc);color:var(--acc);background:color-mix(in srgb,var(--acc) 12%,transparent)}.fmpl.on svg{fill:none}
 </style></head><body>
 <main id="main"></main>
 <button class="fab" id="fab" data-a="plus" hidden aria-label="Hinzufügen"></button>
@@ -1472,9 +1483,9 @@ function prCands(c){const out=[];S.stages.forEach((st,i)=>{if(st.gap||st.country
    Etappen-Assistent, KI-Zentrale. Arbeitet mit denselben Reisedaten wie 0.81.
    Vor der ersten Änderung eines Tages wird eine Tagessicherung angelegt.
    ====================================================== */
-const APP_VERSION='0.91_48';
+const APP_VERSION='0.91_49';
 const CHANGELOG=[
- {v:'0.91_48',d:'29.11.2026',items:['Reise-Film, 3D-Modell: Einstellungen kompakt in einem Block, nur sichtbar bei „3D-Modell“. Neue Größe „Klein“. Modelle als Zeile mit Vorschaubild, Antippen öffnet die Auswahl mit allen Modellen im Bild','Kamera wie auf den Bord-Monitoren: Einstellungen vorne, vorne weit, schräg vorne, seitlich, hinten, schräg hinten, hinten hoch und am Ende die Totale – mit weicher Fahrt dazwischen. Abfolge und Zoom richten sich nach der Strecke (kurz, mittel, lang, Flug), lange Fahrten dauern etwas länger','„Variable Kamerafahrt“ an oder aus (aus = immer von hinten). Ablauf „Abwechslungsreich“, „Ruhig“ (wenige Wechsel) oder „Eigene“ – eure Abfolge je Streckenlänge. An Fotos bremst das Fahrzeug nur ab, kein Schwenk mehr bei jedem Bild','Fotos und Videos: Videos werden auch ohne Dateityp erkannt (z. B. .mov), in jedem Hinzufügen-Menü folgt das Kürzen. Videos tragen überall ein ▶, jedes Bild ein × zum schnellen Entfernen (mit Rückgängig)','Foto antippen: groß im Vollbild, wischen, mit zwei Fingern oder Doppeltipp zoomen, Im Film an/aus, Bearbeiten, Entfernen. Video antippen: Menü mit Vorschau, Ausschnitt im Film (Griffe ziehen), Ton und Reihenfolge','Kapitel im Reise-Film zeigen nur noch die Anzahl Fotos und Videos – alles Weitere eine Ebene tiefer']},{v:'0.91_47',d:'29.11.2026',items:['Reise-Film: unter „Verkehrsmittel“ jetzt Symbol oder 3D-Modell – echte 3D-Fahrzeuge mit Sonnenlicht, Lackglanz, Spiegelung in den Scheiben und Schatten auf der Karte','Je Verkehrsmittel drei Modelle zur Wahl: Flugzeug (Verkehrsflugzeug, Langstrecken-Jet, Propellermaschine), Auto (Limousine, SUV, Transfer-Van), Bus (Reisebus, Schlafbus, Minibus), Zug (Schnellzug, Diesel-Zug, Nachtzug), Boot (Schnellboot, Longtail-Boot, Dschunke oder passend zum Land). Größe Mittel, Groß oder Sehr groß','In Szene gesetzt: Die Verfolgungsfahrt beginnt mit einem Blick seitlich von vorne aufs Fahrzeug, dann schwingt die Kamera dahinter, pendelt leicht und schwenkt an jedem Foto zur Seite. Überblicksflüge starten nah am Fahrzeug. Das Flugzeug steigt, sinkt und neigt sich in die Kurve, Boote schaukeln und ziehen Kielwasser, auf dem Globus fliegt das 3D-Flugzeug','Unter der Vorschau steht nach Vorschau oder Aufnahme die erreichte Bildrate – so seht ihr, ob euer Handy die 3D-Szenen flüssig schafft']},
+ {v:'0.91_49',d:'29.11.2026',items:['Reise-Film, Collagen: an oder aus, Grenze einstellbar (Standard ab 5 Fotos je Etappe). Dann wechseln sich Einzelfoto und Collage aus 2–3 Fotos ab – das Raster (oben groß, nebeneinander, untereinander) richtet sich nach Hoch- und Querformat der Fotos, die Bilder gleiten nacheinander herein','Übergänge wählbar: Überblenden, Schwarz, Schieben, Zoom, Wischen oder Gemischt','Musik aus der App: drei Reise-Stimmungen (Entspannt, Abenteuer, Sonnenuntergang) und „Landestypisch je Land“ – jedes Kapitel klingt nach seinem Land (z. B. Vietnam mit Zither und Bambusflöte, Thailand und Kambodscha mit Ranat-Xylofon und Gong, Indonesien mit Gamelan). Alles wird in der App erzeugt, mit Probehören. Eigene Musikdatei geht weiterhin','Einstellungen des Reise-Films übersichtlicher: Format und Tempo, Fotos und Übergänge, Verkehrsmittel, Musik, Kapitel, Extras']},{v:'0.91_48',d:'29.11.2026',items:['Reise-Film, 3D-Modell: Einstellungen kompakt in einem Block, nur sichtbar bei „3D-Modell“. Neue Größe „Klein“. Modelle als Zeile mit Vorschaubild, Antippen öffnet die Auswahl mit allen Modellen im Bild','Kamera wie auf den Bord-Monitoren: Einstellungen vorne, vorne weit, schräg vorne, seitlich, hinten, schräg hinten, hinten hoch und am Ende die Totale – mit weicher Fahrt dazwischen. Abfolge und Zoom richten sich nach der Strecke (kurz, mittel, lang, Flug), lange Fahrten dauern etwas länger','„Variable Kamerafahrt“ an oder aus (aus = immer von hinten). Ablauf „Abwechslungsreich“, „Ruhig“ (wenige Wechsel) oder „Eigene“ – eure Abfolge je Streckenlänge. An Fotos bremst das Fahrzeug nur ab, kein Schwenk mehr bei jedem Bild','Fotos und Videos: Videos werden auch ohne Dateityp erkannt (z. B. .mov), in jedem Hinzufügen-Menü folgt das Kürzen. Videos tragen überall ein ▶, jedes Bild ein × zum schnellen Entfernen (mit Rückgängig)','Foto antippen: groß im Vollbild, wischen, mit zwei Fingern oder Doppeltipp zoomen, Im Film an/aus, Bearbeiten, Entfernen. Video antippen: Menü mit Vorschau, Ausschnitt im Film (Griffe ziehen), Ton und Reihenfolge','Kapitel im Reise-Film zeigen nur noch die Anzahl Fotos und Videos – alles Weitere eine Ebene tiefer']},{v:'0.91_47',d:'29.11.2026',items:['Reise-Film: unter „Verkehrsmittel“ jetzt Symbol oder 3D-Modell – echte 3D-Fahrzeuge mit Sonnenlicht, Lackglanz, Spiegelung in den Scheiben und Schatten auf der Karte','Je Verkehrsmittel drei Modelle zur Wahl: Flugzeug (Verkehrsflugzeug, Langstrecken-Jet, Propellermaschine), Auto (Limousine, SUV, Transfer-Van), Bus (Reisebus, Schlafbus, Minibus), Zug (Schnellzug, Diesel-Zug, Nachtzug), Boot (Schnellboot, Longtail-Boot, Dschunke oder passend zum Land). Größe Mittel, Groß oder Sehr groß','In Szene gesetzt: Die Verfolgungsfahrt beginnt mit einem Blick seitlich von vorne aufs Fahrzeug, dann schwingt die Kamera dahinter, pendelt leicht und schwenkt an jedem Foto zur Seite. Überblicksflüge starten nah am Fahrzeug. Das Flugzeug steigt, sinkt und neigt sich in die Kurve, Boote schaukeln und ziehen Kielwasser, auf dem Globus fliegt das 3D-Flugzeug','Unter der Vorschau steht nach Vorschau oder Aufnahme die erreichte Bildrate – so seht ihr, ob euer Handy die 3D-Szenen flüssig schafft']},
  {v:'0.91_46',d:'28.11.2026',items:['Reise-Film: „Kurz schwarz zwischen den Szenen“ ist jetzt ein Schalter unter Extras. Aus = weiche Überblendung von Szene zu Szene, die Fotos stehen dann die volle eingestellte Dauer','Verkehrsmittel zeigen immer in Fahrtrichtung: das Flugzeug dreht sich mit dem Flugbogen, Auto, Bus, Zug und Boot schauen nach links, wenn sie nach links fahren (Bus und Zug jetzt in Seitenansicht)','Neue Einstellung Verkehrsmittel: Symbol oder Realistisch. Realistisch zeigt Flugzeug, Auto, Bus, Zug und Boot von oben, perspektivisch auf der Karte, mit Schatten – das Flugzeug wirft im Flug seinen Schatten auf den Boden, das Boot zieht eine Bugwelle','Neuer Regler „Dauer je Foto beim Transport“ (1–5 s): so lange hält die Verfolgungsfahrt an jedem Foto. Die normale Foto-Dauer gilt weiter für die Fotos der Etappen und Ausflüge']},
  {v:'0.91_45',d:'28.11.2026',items:['Foto-Schnellwahl (Plus-Knopf → Fotos) mit Auswahlliste: Etappe, Ausflug oder Transfer. Ausflüge erscheinen je Etappe mit ihrem Tag; unter „Heute“ stehen während der Reise die Ausflüge des Tages','In der Etappe unten bei der Notiz: neue Zeile „Fotos und Clips“ mit Anzahl je Etappe, Ausflüge und Transfer und Vorschaubildern']},
  {v:'0.91_44',d:'28.11.2026',items:['Plus-Knopf in der Route: neuer Eintrag „Fotos“ – Schnellwahl je Etappe mit „Transfer“ (Fotos von unterwegs) oder „Etappe“, danach öffnet sich direkt die Fotoauswahl. Während der Reise steht die heutige Etappe oben','Film-Symbol oben in der Route farbig hervorgehoben']},
@@ -5368,7 +5379,7 @@ gsDocs=async function(c,key){const ls=await gsGet('docs',c);const remote=new Map
 // Ablauf je Land (Kapitel): Titel → je Etappe Kartenflug → Fotos/Clips der Etappe → Fotos/Clips der Ausflüge. Ende: ganze Route.
 // Gezeichnet wird auf einer Canvas, aufgenommen mit MediaRecorder (Bild + Ton aus Clips und eigener Musik) – in Echtzeit, direkt auf dem Handy.
 const FILM_SZ={'9:16':[720,1280],'16:9':[1280,720]};
-function filmCfg(){S.film=Object.assign({fmt:'9:16',dur:3,off:{},map:true,cap:true,d3:true,zm:'mix',zs:2,tv:2,pv:2,lbl:true,tr:{},blk:true,veh:'sym',tdur:2,vsz:1.5,vm:{},vcam:true,cseq:'mix',cs:{}},S.film||{});if(!S.film.off||typeof S.film.off!=='object')S.film.off={};if(!S.film.tr||typeof S.film.tr!=='object')S.film.tr={};if(!S.film.vm||typeof S.film.vm!=='object')S.film.vm={};if(!S.film.cs||typeof S.film.cs!=='object')S.film.cs={};return S.film}
+function filmCfg(){S.film=Object.assign({fmt:'9:16',dur:3,off:{},map:true,cap:true,d3:true,zm:'mix',zs:2,tv:2,pv:2,lbl:true,tr:{},blk:true,veh:'sym',tdur:2,vsz:1.5,vm:{},vcam:true,cseq:'mix',cs:{},col:true,colMin:5},S.film||{});if(!S.film.trn)S.film.trn=S.film.blk===false?'fade':'black';if(!S.film.off||typeof S.film.off!=='object')S.film.off={};if(!S.film.tr||typeof S.film.tr!=='object')S.film.tr={};if(!S.film.vm||typeof S.film.vm!=='object')S.film.vm={};if(!S.film.cs||typeof S.film.cs!=='object')S.film.cs={};return S.film}
 // Tempo: Transporte [Überblicksflug, Verfolgungsfahrt, Halt je Foto] und Stecknadel-Ankunft, je Langsam/Mittel/Schnell
 const FILM_TV=[null,[4.2,8,2.4],[3,5.5,1.8],[2,3.6,1.3]],FILM_PV=[0,2.6,1.7,1];
 const MD_TR='_tr';const filmTrMedia=st=>mdOf(st.id,MD_TR).filter(m=>m.film!==false);
@@ -5385,9 +5396,9 @@ function filmPlan(){const F=filmCfg();const d3=!!F.d3;const ds=stagesDated().fil
    if(trOn){const ph=filmTrMedia(st).filter(m=>m.k!=='v');const a=LLo(prevI),b=LLo(d.i);const km=a&&b?hav(a,b):0;const cl=leg.main==='flight'?'f':km<30?'k':km<300?'m':'l';const mv=tv[1]*{k:.75,m:1,l:1.25,f:1.25}[cl];T.push({t:'tr',i:d.i,prev:prevI,c,leg,ph,km,cap:`${pname(S.stages[prevI])} → ${pname(st)}`,sub:[leg.lab,leg.min?fmtMin(leg.min):'',dl(d.from)].filter(Boolean).join(' · '),mv,hold:+F.tdur||2,lead:1.3,tail:ph.length?2.6:1.1,dur:1.3+mv+ph.length*(+F.tdur||2)+(ph.length?2.6:1.1)});
     filmTrMedia(st).filter(m=>m.k==='v').forEach(m=>T.push({m,t:'vid',c,cap:m.cap||'Unterwegs nach '+pname(st),sub:leg.lab,chip:'📍 Transfer',dur:Math.max(1,mdLen(m))}))}
    if(F.map){const drop=d3&&j===0&&!trOn;const arr=trOn;const mv=prevI!=null&&!trOn&&!drop?tv[0]:0;const lead=drop?1.5:mv?0:.9;T.push({t:'map',i:d.i,prev:prevI,c,cap:pname(st),sub:dates,mode:leg?leg.lab:'',leg,drop,arr,mv,pin,lead,dur:lead+mv+pin})}prevI=d.i;
-   const items=mdOf(st.id,null).filter(m=>m.film!==false).map(m=>({m,cap:m.cap||pname(st),sub:m.cap?pname(st):dates,chip:'📍 '+pname(st)}));
-   exOf(d.i).slice().sort((a,b)=>String(a.planned||'9').localeCompare(String(b.planned||'9'))).forEach(x=>mdOf(st.id,x.id).filter(m=>m.film!==false).forEach(m=>items.push({m,cap:m.cap||x.name,sub:'Ausflug'+(x.planned?' · '+dl(pd(x.planned)):''),chip:'📍 '+pname(st)})));
-   items.forEach(o=>T.push(Object.assign(o,{t:o.m.k==='v'?'vid':'img',c,dur:o.m.k==='v'?Math.max(1,mdLen(o.m)):F.dur})))})});
+   const items=mdOf(st.id,null).filter(m=>m.film!==false).map(m=>({m,g:'st',cap:m.cap||pname(st),sub:m.cap?pname(st):dates,chip:'📍 '+pname(st)}));
+   exOf(d.i).slice().sort((a,b)=>String(a.planned||'9').localeCompare(String(b.planned||'9'))).forEach(x=>mdOf(st.id,x.id).filter(m=>m.film!==false).forEach(m=>items.push({m,g:x.id,cap:m.cap||x.name,sub:'Ausflug'+(x.planned?' · '+dl(pd(x.planned)):''),chip:'📍 '+pname(st)})));
+   filmCol(items.map(o=>Object.assign(o,{t:o.m.k==='v'?'vid':'img',c,dur:o.m.k==='v'?Math.max(1,mdLen(o.m)):F.dur})),F).forEach(o=>T.push(o))})});
  if(T.length)T.push({t:'end',dur:d3?4.2:3.4});filmFx(T,F);let acc=0;T.forEach(x=>{x.t0=acc;acc+=x.dur});return {T,total:acc,all,cs,ds}}
 // ---------- Karte (OpenStreetMap-Kacheln, je Kapitel eine Ansicht) ----------
 const fmx=lon=>(lon+180)/360,fmy=lat=>{const s=Math.sin(Math.max(-85,Math.min(85,lat))*Math.PI/180);return 0.5-Math.log((1+s)/(1-s))/(4*Math.PI)};
@@ -5424,7 +5435,7 @@ function fRoute(g,V,R,upto,frac,cur,rm){// R = [[lat,lon]], bis upto fertig, Abs
 UI.film=null;
 async function filmRun(rec){if(UI.film&&UI.film.run)return;const F=filmCfg();const P=filmPlan();if(!P.T.length)return toast('Noch keine Etappen mit Ort.');
  const [W,H]=FILM_SZ[F.fmt]||FILM_SZ['9:16'];const cv=document.createElement('canvas');cv.width=W;cv.height=H;const g=cv.getContext('2d');
- const R=UI.film={run:1,rec:!!rec,t:0,total:P.total,phase:'Karte wird geladen …',W,H};filmUi();const snap=F.blk?null:document.createElement('canvas');if(snap){snap.width=W;snap.height=H}
+ const R=UI.film={run:1,rec:!!rec,t:0,total:P.total,phase:'Karte wird geladen …',W,H};filmUi();const TRN=F.trn||'black';const mkC=()=>{const c=document.createElement('canvas');c.width=W;c.height=H;return c};const snap=TRN==='black'?null:mkC();const tmp=TRN==='slide'||TRN==='mix'?mkC():null;
  try{// Ansichten je Kapitel vorbereiten
   const ds=P.ds;const LL=i=>stageLL(i);const port=H>W;const pt=port?0.14:0.12,pb=port?0.26:0.24;const views={};const route=ds.map(d=>d.i);const allPts=ds.map(d=>LL(d.i));
   const rm=route.map((i,k)=>{if(!k)return null;const l=filmLeg(S.stages[i]);return l?l.main:'car'});
@@ -5438,12 +5449,13 @@ async function filmRun(rec){if(UI.film&&UI.film.run)return;const F=filmCfg();con
   else{for(const x of TRS){C.v2t[x.i]=await filmView([LL(x.prev),LL(x.i)],W,H,pt,pb);if(!UI.film||!UI.film.run)return}for(const c of P.cs){const L=ds.filter(d=>S.stages[d.i].country===c).map(d=>d.i);const first=P.T.find(x=>(x.t==='map'||x.t==='tr')&&x.c===c);const pts=L.map(LL);if(first&&first.prev!=null)pts.unshift(LL(first.prev));views[c]=await filmView(pts,W,H,pt,pb);if(!UI.film||!UI.film.run)return}
    views._end=await filmView(allPts,W,H,0.12,0.3)}
   // Ton
-  const ac=new AudioContext();await ac.resume();const dest=ac.createMediaStreamDestination();const out=rec?dest:ac.destination;try{const sil=ac.createConstantSource();sil.offset.value=0;sil.connect(dest);sil.start()}catch(e){}let mus=null,musG=null;
-  try{const mu=await bkGet('X:music');if(mu&&mu.blob){mus=new Audio(URL.createObjectURL(mu.blob));mus.loop=true;const sN=ac.createMediaElementSource(mus);musG=ac.createGain();musG.gain.value=0.8;sN.connect(musG);musG.connect(out);if(rec)musG.connect(ac.destination)}}catch(e){}
+  const ac=new AudioContext();await ac.resume();const dest=ac.createMediaStreamDestination();const out=rec?dest:ac.destination;try{const sil=ac.createConstantSource();sil.offset.value=0;sil.connect(dest);sil.start()}catch(e){}let mus=null,musG=null,eng=null;let MM=F.mus;let muF=null;try{muF=await bkGet('X:music')}catch(e){}if(!MM)MM=muF&&muF.blob?'own':'relax';
+  if(MM!=='own'&&MM!=='none'){musG=ac.createGain();musG.gain.value=0.8;musG.connect(out);if(rec)musG.connect(ac.destination);eng=fmusEngine(ac,musG)}
+  try{const mu=MM==='own'?muF:null;if(mu&&mu.blob){mus=new Audio(URL.createObjectURL(mu.blob));mus.loop=true;const sN=ac.createMediaElementSource(mus);musG=ac.createGain();musG.gain.value=0.8;sN.connect(musG);musG.connect(out);if(rec)musG.connect(ac.destination)}}catch(e){}
   // Bilder und Clips vorladen
   const BM=C.BM,VID=C.VID;const keepV=p=>{p.then(v=>p.__v=v);return p};const loadImg=m=>BM[m.id]||(BM[m.id]=keepV((async()=>{try{const v=await bkGet('M:'+m.id);return v&&v.blob?await createImageBitmap(v.blob):null}catch(e){return null}})()));
   const loadVid=m=>VID[m.id]||(VID[m.id]=keepV((async()=>{try{const v=await bkGet('M:'+m.id);if(!v||!v.blob)return null;const el=mdVideoEl(URL.createObjectURL(v.blob));el.muted=false;await mdWait(el,'loadeddata');const sN=ac.createMediaElementSource(el);const gN=ac.createGain();gN.gain.value=m.vol==='mute'?0:m.vol==='orig'?1:0.45;sN.connect(gN);gN.connect(out);if(rec)gN.connect(ac.destination);return {el,gN}}catch(e){return null}})()));
-  const pre=k=>{for(let j=k;j<Math.min(P.T.length,k+4);j++){const x=P.T[j];if(x.t==='img')loadImg(x.m);if(x.t==='vid')loadVid(x.m);if(x.t==='tr')x.ph.forEach(loadImg)}};pre(0);await Promise.all(P.T.slice(0,3).map(x=>x.t==='img'?loadImg(x.m):x.t==='vid'?loadVid(x.m):x.t==='tr'?Promise.all(x.ph.map(loadImg)):null));
+  const pre=k=>{for(let j=k;j<Math.min(P.T.length,k+4);j++){const x=P.T[j];if(x.t==='img')loadImg(x.m);if(x.t==='col')x.ms.forEach(loadImg);if(x.t==='vid')loadVid(x.m);if(x.t==='tr')x.ph.forEach(loadImg)}};pre(0);await Promise.all(P.T.slice(0,3).map(x=>x.t==='img'?loadImg(x.m):x.t==='vid'?loadVid(x.m):x.t==='tr'?Promise.all(x.ph.map(loadImg)):x.t==='col'?Promise.all(x.ms.map(loadImg)):null));
   // Aufnahme
   let mr=null,parts=[],mime='';if(rec){mime=mdMime();const st=new MediaStream([...cv.captureStream(30).getVideoTracks(),...dest.stream.getAudioTracks()]);mr=new MediaRecorder(st,mime?{mimeType:mime,videoBitsPerSecond:W*H>900000?6000000:4500000,audioBitsPerSecond:128000}:{});mr.ondataavailable=e=>{if(e.data&&e.data.size)parts.push(e.data)};mr.start(1000)}
   let wl=null;try{wl=await navigator.wakeLock.request('screen')}catch(e){}
@@ -5453,13 +5465,14 @@ async function filmRun(rec){if(UI.film&&UI.film.run)return;const F=filmCfg();con
   await new Promise(done=>{const frame=async()=>{if(!UI.film||!UI.film.run){done();return}if(pAt!=null){requestAnimationFrame(frame);return}
     const t=(performance.now()-t0-paused)/1000;R.t=t;R.fr++;if(t>=P.total){done();return}
     let k=cur<0?0:cur;while(k<P.T.length-1&&t>=P.T[k].t0+P.T[k].dur)k++;const x=P.T[k];
-    if(k!==cur){if(snap&&cur>=0)snap.getContext('2d').drawImage(cv,0,0);const old=P.T[cur];if(old&&old.t==='vid')loadVid(old.m).then(o=>o&&o.el.pause());cur=k;pre(k+1);if(x.t==='vid'){const o=await loadVid(x.m);if(o){o.el.currentTime=x.m.a||0;o.el.play().catch(()=>{})}}
+    if(k!==cur){if(snap&&cur>=0)snap.getContext('2d').drawImage(cv,0,0);R.tst=filmTrnOf(F,P,k);R.nst=filmTrnOf(F,P,k+1);const old=P.T[cur];if(old&&old.t==='vid')loadVid(old.m).then(o=>o&&o.el.pause());cur=k;pre(k+1);if(x.t==='vid'){const o=await loadVid(x.m);if(o){o.el.currentTime=x.m.a||0;o.el.play().catch(()=>{})}}
      if(musG){const duck=x.t==='vid'&&x.m.vol!=='mute';musG.gain.setTargetAtTime(duck?0.18:0.8,ac.currentTime,0.25)}}
     const p=(t-x.t0)/x.dur;g.globalAlpha=1;g.fillStyle='#000';g.fillRect(0,0,W,H);
     try{filmDraw(g,W,H,x,p,C)}catch(e){if(!R.err){R.err=1;console.warn('Film',e)}}
     const pv=P.T[k-1],nx=P.T[k+1];const glue=(pv&&pv.t==='intro'&&x.t==='title');const glueOut=(x.t==='intro'&&nx&&nx.t==='title');
-    if(snap&&pv&&!glue&&t-x.t0<0.45){g.globalAlpha=1-(t-x.t0)/0.45;g.drawImage(snap,0,0);g.globalAlpha=1}
-    const fa=snap?Math.min(1,k===0?(t-x.t0)/0.3:1,!nx?(x.t0+x.dur-t)/0.3:1):Math.min(1,glue?1:(t-x.t0)/0.3,glueOut?1:(x.t0+x.dur-t)/0.3);if(fa<1){g.globalAlpha=1-fa;g.fillStyle='#000';g.fillRect(0,0,W,H);g.globalAlpha=1}
+    const tst=R.tst||'black';if(snap&&pv&&!glue&&tst!=='black'&&t-x.t0<0.5){try{filmTrnDraw(g,W,H,tst,(t-x.t0)/0.5,snap,tmp,k)}catch(e){}g.globalAlpha=1}
+    const fin=k===0||(tst==='black'&&!glue),fout=!nx||((R.nst||'black')==='black'&&!glueOut);const fa=Math.min(1,fin?(t-x.t0)/0.3:1,fout?(x.t0+x.dur-t)/0.3:1);if(fa<1){g.globalAlpha=1-fa;g.fillStyle='#000';g.fillRect(0,0,W,H);g.globalAlpha=1}
+    if(eng){try{eng.tick(t,x.c||x.t!=='end'||!eng.cur?fmusStyle(F,x,P):eng.cur)}catch(e){}}
     if(musG&&P.total-t<2.2)musG.gain.setTargetAtTime(0,ac.currentTime,0.6);
     const vc=document.getElementById('filmCv');if(vc){const vg=vc.getContext('2d');vg.drawImage(cv,0,0,vc.width,vc.height)}
     if(performance.now()-lastUi>250){lastUi=performance.now();filmProg()}
@@ -5501,6 +5514,7 @@ function filmDraw(g,W,H,x,p,C){const port=H>W;const F=filmCfg();const g3=C.g3&&f
  if(x.t==='end'){const V=C.views._end;if(!V)return;const sc=1+0.04*p;g.save();g.translate(W/2,H/2);g.scale(sc,sc);g.translate(-W/2,-H/2);g.drawImage(V.bg,0,0);
   const R=C.route.map(i=>stageLL(i));fRoute(g,V,R,R.length-1,1,null,C.rm);g.restore();
   fAttr(g,W,H);const ds=C.P.ds;const N=Math.round((ds[ds.length-1].to-ds[0].from)/864e5);fCaption(g,W,H,'Asien-Auszeit 2027',`${N} Tage · ${C.P.all.length} Länder · ${ds.length} Etappen`);return}
+ if(x.t==='col'){fCollage(g,W,H,x,p,C);if(F.cap){fChip(g,W,x.chip,W*0.05,H*0.05);fCaption(g,W,H,x.cap,x.sub)}return}
  if(x.t==='img'){const pr=C.BM[x.m.id];const bm=pr&&pr.__v||null;
   if(bm){fPhoto(g,bm,W,H,p,x.fx,x.m.id)}else{g.fillStyle='#14232b';g.fillRect(0,0,W,H)}
   if(F.cap){fChip(g,W,x.chip,W*0.05,H*0.05);fCaption(g,W,H,x.cap,x.sub)}return}
@@ -5511,7 +5525,7 @@ function filmDraw(g,W,H,x,p,C){const port=H>W;const F=filmCfg();const g3=C.g3&&f
 function filmCounts(c){const ds=stagesDated().filter(d=>!d.gap&&S.stages[d.i].country===c);let i=0,v=0,o=0;ds.forEach(d=>{const st=S.stages[d.i];const tOn=filmTrOn(st);mdOf(st.id).forEach(m=>{if(m.xid===MD_TR&&!tOn)return;if(m.film===false){o++;return}m.k==='v'?v++:i++})});return {ds,i,v,o}}
 function filmDurOf(c,F){const P=filmPlan();return P.T.filter(x=>x.c===c).reduce((a,x)=>a+x.dur,0)}
 function vFilm(){const F=filmCfg();const P=filmPlan();const ds=P.ds;const R=UI.film;const O=UI.filmOut;const [W,H]=FILM_SZ[F.fmt];const port=H>W;
- const N=ds.length?Math.round((ds[ds.length-1].to-ds[0].from)/864e5):0;const tot=P.T.filter(x=>x.t==='img').length,clips=P.T.filter(x=>x.t==='vid').length;
+ const N=ds.length?Math.round((ds[ds.length-1].to-ds[0].from)/864e5):0;const tot=P.T.reduce((a,x)=>a+(x.t==='img'?1:x.t==='col'?x.ms.length:0),0),clips=P.T.filter(x=>x.t==='vid').length;
  let h=backBtn()+head('Reise-Film',[ds.length?`${dl(ds[0].from)} – ${dl(ds[ds.length-1].to)}`:'',`${P.all.length} Länder`,`${ds.length} Etappen`]);
  h+=`<div class="card fmcard"><div class="fmwrap ${port?'p':'l'}"><canvas id="filmCv" width="${port?360:640}" height="${port?640:360}"></canvas>${R?'':`<button class="fmplay" data-a="filmPrev" aria-label="Vorschau abspielen">${ic('play',28,2.2)}</button>`}</div>
   <div id="filmProg">${filmProgH()}</div>
@@ -5525,16 +5539,22 @@ function vFilm(){const F=filmCfg();const P=filmPlan();const ds=P.ds;const R=UI.f
   <div class="small mut" style="display:flex;justify-content:space-between"><span>1,5 s</span><span>6 s</span></div>
   <div class="lab" style="margin:14px 2px 2px;display:flex"><span class="sp">Dauer je Foto beim Transport</span><b id="fmTdL" class="num" style="color:var(--ink)">${String(F.tdur).replace('.',',')} s</b></div><input id="fmTd" type="range" min="1" max="5" step="0.5" value="${F.tdur}" style="width:100%">
   <div class="small mut" style="display:flex;justify-content:space-between"><span>1 s</span><span>5 s</span></div>
-  <div class="lab" style="margin:16px 2px 6px">Foto-Bewegung</div>${seg('fmZm',[['off','Aus'],['in','Rein'],['out','Raus'],['mix','Gemischt']],F.zm)}
+  <div class="lab" style="margin:16px 2px 6px">Tempo der Transporte</div>${seg('fmTv',[['1','Langsam'],['2','Mittel'],['3','Schnell']],F.tv)}
+  <div class="lab" style="margin:12px 2px 6px">Tempo der Stecknadeln</div>${seg('fmPv',[['1','Langsam'],['2','Mittel'],['3','Schnell']],F.pv)}</div>`;
+ h+=`<div class="sec">Fotos und Übergänge</div><div class="card" style="padding:12px 14px"><div class="lab" style="margin:2px 2px 6px">Foto-Bewegung</div>${seg('fmZm',[['off','Aus'],['in','Rein'],['out','Raus'],['mix','Gemischt']],F.zm)}
   ${F.zm!=='off'?`<div class="lab" style="margin:12px 2px 6px">Stärke</div>${seg('fmZs',[['1','Sanft'],['2','Mittel'],['3','Stark']],F.zs)}`:''}
   <div class="small mut" style="margin:8px 2px 0;line-height:1.45">${{off:'Fotos stehen still.',in:'Jedes Foto zoomt langsam hinein, mit wechselndem Blickpunkt.',out:'Jedes Foto startet nah und zoomt langsam heraus.',mix:'Wechselt je Foto: hinein, heraus, Schwenk und 3D-Fotokarte. Fotos im anderen Format kommen als gekippte Fotokarte ganz ins Bild.'}[F.zm]||''}</div>
-  <div class="lab" style="margin:18px 2px 6px">Tempo der Transporte</div>${seg('fmTv',[['1','Langsam'],['2','Mittel'],['3','Schnell']],F.tv)}
-  <div class="lab" style="margin:12px 2px 6px">Tempo der Stecknadeln</div>${seg('fmPv',[['1','Langsam'],['2','Mittel'],['3','Schnell']],F.pv)}
-  <div class="lab" style="margin:12px 2px 6px">Verkehrsmittel</div>${seg('fmVeh',[['sym','Symbol'],['real','3D-Modell']],F.veh)}
+  <div class="lab" style="margin:18px 2px 6px">Collagen</div>${seg('fmCol',[['0','Aus'],['1','An']],F.col?'1':'0')}
+  ${F.col?`<div class="lab" style="margin:12px 2px 2px;display:flex"><span class="sp">ab Fotos je Etappe</span><b id="fmCmL" class="num" style="color:var(--ink)">${F.colMin}</b></div><input id="fmCm" type="range" min="3" max="15" step="1" value="${F.colMin}" style="width:100%"><div class="small mut" style="display:flex;justify-content:space-between"><span>3</span><span>15</span></div>`:''}
+  <div class="small mut" style="margin:8px 2px 0;line-height:1.45">${F.col?`Etappen mit mindestens ${F.colMin} Fotos zeigen abwechselnd ein Einzelfoto und eine Collage aus 2–3 Fotos – der Film wird kürzer und lebendiger. ${(()=>{const n=P.T.filter(x=>x.t==='col').length;return n?`Im Film: ${n} ${n===1?'Collage':'Collagen'}.`:'Im Moment erreicht keine Etappe die Grenze.'})()}`:'Jedes Foto erscheint einzeln.'}</div>
+  <div class="lab" style="margin:18px 2px 6px">Übergänge</div><div class="seg fmg3" data-g="fmTrn">${FILM_TRN.map(([k,l])=>`<button type="button" class="${(F.trn||'black')===k?'on':''}" data-a="seg" data-k="${k}">${l}</button>`).join('')}</div>
+  <div class="small mut" style="margin:8px 2px 0;line-height:1.45">${FILM_TRN_TXT[F.trn||'black']}</div></div>`;
+ h+=`<div class="sec">Verkehrsmittel</div><div class="card" style="padding:12px 14px">${seg('fmVeh',[['sym','Symbol'],['real','3D-Modell']],F.veh)}
   ${F.veh==='real'?fm3dH(F):'<div class="small mut" style="margin:8px 2px 0;line-height:1.45">Rundes Symbol, das in Fahrtrichtung zeigt.</div>'}</div>`;
+ h+=filmMusH(F);
  h+=`<div class="sec">Kapitel<span class="r">antippen für Etappen und Transfers</span></div><div class="card" style="padding:0">${P.all.map(c=>{const K=filmCounts(c);const on=!F.off[c];return `<div class="fmch${on?'':' off'}"><button class="fmchm" data-a="filmCh" data-k="${c}"><span style="font-size:20px">${flag(c)}</span><span class="sp"><span class="tt" style="display:block">${esc(country(c).name)}</span><span class="ss" style="display:block">${K.i} ${K.i===1?'Foto':'Fotos'} · ${K.v} ${K.v===1?'Video':'Videos'}</span></span><span class="small num mut">${on?fmtSec(filmDurOf(c,F)):'aus'}</span></button><button class="fmtg${on?' on':''}" data-a="filmTg" data-k="${c}" aria-label="Kapitel ${on?'abwählen':'auswählen'}">${ic(on?'check':'plus',16,2.4)}</button></div>`}).join('')}</div>`;
- h+=`<div class="sec">Extras</div><div class="card" style="padding:0">${[['d3','globe','3D-Kamera: Globus und geneigte Karte'],['map','route','Kartenflug mit Verkehrsmittel'],['lbl','pin','Etappennamen über den Stecknadeln'],['cap','cal','Ort und Datum einblenden'],['blk','film','Kurz schwarz zwischen den Szenen']].map(([k,i,t])=>`<button class="fmch fmx" data-a="filmOpt" data-k="${k}"><span class="ico0">${ic(i,16,2)}</span><span class="sp">${t}</span><span class="fmtg${F[k]?' on':''}">${ic(F[k]?'check':'plus',16,2.4)}</span></button>`).join('')}
-  <button class="fmch fmx" data-a="filmMusic"><span class="ico0">${ic('spark',16,2)}</span><span class="sp">Eigene Musik<span class="ss" style="display:block" id="fmMus">Datei vom Handy · bleibt auf diesem Gerät</span></span><span class="chev">${ic('chev',14)}</span></button></div>
+ h+=`<div class="sec">Extras</div><div class="card" style="padding:0">${[['d3','globe','3D-Kamera: Globus und geneigte Karte'],['map','route','Kartenflug mit Verkehrsmittel'],['lbl','pin','Etappennamen über den Stecknadeln'],['cap','cal','Ort und Datum einblenden']].map(([k,i,t])=>`<button class="fmch fmx" data-a="filmOpt" data-k="${k}"><span class="ico0">${ic(i,16,2)}</span><span class="sp">${t}</span><span class="fmtg${F[k]?' on':''}">${ic(F[k]?'check':'plus',16,2.4)}</span></button>`).join('')}
+  </div>
   <div class="small mut" style="margin:10px 4px 0;line-height:1.45">Fotos und Videos verknüpft ihr in der Route an Etappe, Ausflug oder Transfer – sie landen automatisch hier. Im Kapitel wählt ihr Fotos ab und fügt Transfers als Verfolgungsfahrt hinzu.</div>`;
  return h};
 function filmProgH(){const R=UI.film;if(!R)return '';const p=R.total?Math.min(1,R.t/R.total):0;return `<div class="small" style="margin:10px 2px 6px;display:flex;justify-content:space-between"><b>${R.phase||(R.rec?'Video wird erstellt …':'Vorschau läuft …')}</b><span class="num mut">${R.phase?'':`${fmtSec(R.t)} / ${fmtSec(R.total)}`}</span></div><div class="prog1"><i style="width:${Math.round(p*100)}%;background:${R.rec?'var(--ki)':'var(--acc)'}"></i></div>`}
@@ -5542,8 +5562,8 @@ function filmProg(){const e=document.getElementById('filmProg');if(e)e.innerHTML
 function filmUi(full){const t=UI.stack[UI.stack.length-1];if(t&&t.k==='film'&&!sheetOpen()){UI.keepY=true;render()}else filmProg()}
 async function filmPoster(){const vc=document.getElementById('filmCv');if(!vc||UI.film)return;const g=vc.getContext('2d');const F=filmCfg();const P=filmPlan();g.fillStyle='#0e2a3a';g.fillRect(0,0,vc.width,vc.height);
  const x=P.T[0];if(!x)return;try{const tmp=document.createElement('canvas');tmp.width=FILM_SZ[F.fmt][0];tmp.height=FILM_SZ[F.fmt][1];filmDraw(tmp.getContext('2d'),tmp.width,tmp.height,x,0.6,{views:{},route:[],P,BM:{},VID:{}});g.drawImage(tmp,0,0,vc.width,vc.height)}catch(e){}
- try{const mu=await bkGet('X:music');const el=document.getElementById('fmMus');if(el&&mu)el.textContent=(mu.name||'Musik')+' · bleibt auf diesem Gerät'}catch(e){}}
-{const r0=render;render=function(){const r=r0.apply(this,arguments);try{const t=UI.stack[UI.stack.length-1];if(t&&t.k==='film'){filmPoster();filmOutLoad();v3ThFill();if(UI.filmJump){UI.filmJump=0;const e=$('#fmOut');if(e)setTimeout(()=>e.scrollIntoView({behavior:'smooth',block:'start'}),150)}const d=$('#fmDur');if(d){d.oninput=()=>{$('#fmDurL').textContent=String(d.value).replace('.',',')+' s'};d.onchange=()=>{filmCfg().dur=+d.value;save();UI.keepY=true;render()}}const d2=$('#fmTd');if(d2){d2.oninput=()=>{$('#fmTdL').textContent=String(d2.value).replace('.',',')+' s'};d2.onchange=()=>{filmCfg().tdur=+d2.value;save();UI.keepY=true;render()}}}}catch(e){}return r}}
+ try{const mu=await bkGet('X:music');const el=document.getElementById('fmMus');if(el&&mu)el.textContent=(mu.name||'Musik')+' · bleibt auf diesem Gerät';if(mu&&!F.mus){F.mus='own';save();UI.keepY=true;render()}}catch(e){}}
+{const r0=render;render=function(){const r=r0.apply(this,arguments);try{const t=UI.stack[UI.stack.length-1];if(t&&t.k==='film'){filmPoster();filmOutLoad();v3ThFill();if(UI.filmJump){UI.filmJump=0;const e=$('#fmOut');if(e)setTimeout(()=>e.scrollIntoView({behavior:'smooth',block:'start'}),150)}const d=$('#fmDur');if(d){d.oninput=()=>{$('#fmDurL').textContent=String(d.value).replace('.',',')+' s'};d.onchange=()=>{filmCfg().dur=+d.value;save();UI.keepY=true;render()}}const d3=$('#fmCm');if(d3){d3.oninput=()=>{$('#fmCmL').textContent=d3.value};d3.onchange=()=>{filmCfg().colMin=+d3.value;save();UI.keepY=true;render()}}const d2=$('#fmTd');if(d2){d2.oninput=()=>{$('#fmTdL').textContent=String(d2.value).replace('.',',')+' s'};d2.onchange=()=>{filmCfg().tdur=+d2.value;save();UI.keepY=true;render()}}}}catch(e){}return r}}
 async function filmOutLoad(){if(UI.filmOut||UI.filmOutChk||UI.film)return;UI.filmOutChk=1;try{const v=await bkGet('X:film');if(v&&v.blob&&!UI.filmOut){const ext=/mp4/.test(v.type||v.blob.type)?'mp4':'webm';UI.filmOut={blob:v.blob,url:URL.createObjectURL(v.blob),ext,size:v.blob.size,fmt:v.fmt||'9:16',dur:v.dur||0,ts:v.ts};const t=UI.stack[UI.stack.length-1];if(t&&t.k==='film'&&!sheetOpen()){UI.keepY=true;render()}}}catch(e){}}
 // 3D-Modell: Größe, Kamera und Modelle – nur sichtbar, wenn „3D-Modell“ gewählt ist
 function fm3dH(F){const vc=F.vcam!==false;const cs=F.cseq||'mix';
@@ -5586,6 +5606,8 @@ Object.assign(window.KIA=window.KIA||{},{
  filmTg:(el)=>{const F=filmCfg();const c=el.dataset.k;if(F.off[c])delete F.off[c];else F.off[c]=1;save();if(sheetOpen())filmChSheet(c);else{UI.keepY=true;render()}},
  filmCh:(el)=>filmChSheet(el.dataset.k),
  filmVm:(el)=>filmVmSheet(el.dataset.k),
+ filmMus:async(el)=>{const F=filmCfg();const k=el.dataset.k;if(k==='own'){let has=null;try{has=await bkGet('X:music')}catch(e){}if(!has){KIA.filmMusic();return}}F.mus=k;save();UI.keepY=true;render();if(k==='own')KIA.filmMusic()},
+ filmMusTry:(el)=>fmusTry(el.dataset.k),
  filmVmSet:(el)=>{const F=filmCfg();F.vm[el.dataset.k]=el.dataset.v;save();closeSheet();UI.keepY=true;render()},
  filmCam:()=>filmCamSheet(),
  filmCsOwn:()=>{const F=filmCfg();F3LEN.forEach(([c])=>{if(!F.cs[c]||!F.cs[c].length)F.cs[c]=((F3PLAN[F.cseq]||F3PLAN.mix)[c][0]).slice()});F.cseq='own';save();filmCamSheet();UI.keepY=true;render()},
@@ -5598,13 +5620,13 @@ Object.assign(window.KIA=window.KIA||{},{
   ${has?`<div class="card" style="padding:12px 14px;margin-bottom:12px"><b>${esc(has.name||'Musik')}</b><div class="small mut">${((has.blob&&has.blob.size||0)/1048576).toLocaleString('de-DE',{maximumFractionDigits:1})} MB</div></div>`:''}
   ${btns(`<button class="btn p" style="flex:1" data-a="filmMusPick">${has?'Andere Datei wählen':'Datei wählen'}</button>`,has?`<button class="btn gh" style="color:var(--err)" data-a="filmMusDel">Entfernen</button>`:`<button class="btn" data-a="close">Abbrechen</button>`)}`)},
  filmMusPick:()=>{let el=document.getElementById('fmIn');if(!el){el=document.createElement('input');el.type='file';el.id='fmIn';el.accept='audio/*';el.style.display='none';document.body.appendChild(el);
-  el.addEventListener('change',async()=>{const f=el.files[0];el.value='';if(!f)return;if(f.size>40*1048576)return toast('Die Datei ist größer als 40 MB.');await bkPut('X:music',{ts:Date.now(),type:f.type||'audio/mpeg',name:f.name,blob:f});closeSheet();toast('Musik gespeichert.');UI.keepY=true;render()})}el.click()},
- filmMusDel:async()=>{try{await bkDel('X:music')}catch(e){}closeSheet();UI.keepY=true;render()},
+  el.addEventListener('change',async()=>{const f=el.files[0];el.value='';if(!f)return;if(f.size>40*1048576)return toast('Die Datei ist größer als 40 MB.');await bkPut('X:music',{ts:Date.now(),type:f.type||'audio/mpeg',name:f.name,blob:f});filmCfg().mus='own';save();closeSheet();toast('Musik gespeichert.');UI.keepY=true;render()})}el.click()},
+ filmMusDel:async()=>{try{await bkDel('X:music')}catch(e){}if(filmCfg().mus==='own'){filmCfg().mus='relax';save()}closeSheet();UI.keepY=true;render()},
  filmShare:async()=>{const O=UI.filmOut;if(!O)return;const f=new File([O.blob],`Asien-Auszeit-2027.${O.ext}`,{type:O.blob.type});try{if(navigator.canShare&&navigator.canShare({files:[f]})){await navigator.share({files:[f],title:'Asien-Auszeit 2027'});return}}catch(e){if(e&&e.name==='AbortError')return}KIA.filmSave()},
  filmDel:async()=>{const O=UI.filmOut;if(!O)return;try{await bkDel('X:film')}catch(e){}URL.revokeObjectURL(O.url);UI.filmOut=null;UI.keepY=true;render();toast('Video gelöscht.')},
  filmSave:()=>{const O=UI.filmOut;if(!O)return;const a=document.createElement('a');a.href=O.url;a.download=`Asien-Auszeit-2027.${O.ext}`;document.body.appendChild(a);a.click();a.remove();toast('Video wird gespeichert (Downloads).')}});
 // Format umschalten (Segment)
-document.addEventListener('click',e=>{const b=e.target&&e.target.closest&&e.target.closest('[data-g="fmFmt"] button,[data-g="fmZm"] button,[data-g="fmZs"] button,[data-g="fmTv"] button,[data-g="fmPv"] button,[data-g="fmVeh"] button,[data-g="fmVsz"] button,[data-g="fmCs"] button');if(!b||UI.film)return;const F=filmCfg();const k=b.closest('[data-g]').dataset.g;const f={fmFmt:'fmt',fmZm:'zm',fmZs:'zs',fmTv:'tv',fmPv:'pv',fmVeh:'veh',fmVsz:'vsz',fmCs:'cseq'}[k];const v=/fmZs|fmTv|fmPv|fmVsz/.test(k)?+b.dataset.k:b.dataset.k;if(F[f]!==v){F[f]=v;save();setTimeout(()=>{UI.keepY=true;render()},0)}});
+document.addEventListener('click',e=>{const b=e.target&&e.target.closest&&e.target.closest('[data-g="fmFmt"] button,[data-g="fmZm"] button,[data-g="fmZs"] button,[data-g="fmTv"] button,[data-g="fmPv"] button,[data-g="fmVeh"] button,[data-g="fmVsz"] button,[data-g="fmCs"] button,[data-g="fmCol"] button,[data-g="fmTrn"] button');if(!b||UI.film)return;const F=filmCfg();const k=b.closest('[data-g]').dataset.g;const f={fmFmt:'fmt',fmZm:'zm',fmZs:'zs',fmTv:'tv',fmPv:'pv',fmVeh:'veh',fmVsz:'vsz',fmCs:'cseq',fmCol:'col',fmTrn:'trn'}[k];const v=k==='fmCol'?b.dataset.k==='1':/fmZs|fmTv|fmPv|fmVsz/.test(k)?+b.dataset.k:b.dataset.k;if(F[f]!==v){F[f]=v;save();setTimeout(()=>{UI.keepY=true;render()},0)}});
 
 document.addEventListener('change',e=>{const el=e.target;if(el&&el.dataset&&el.dataset.csadd){const F=filmCfg();const c=el.dataset.csadd;if(!el.value)return;const L=(F.cs[c]&&F.cs[c].length?F.cs[c]:F3PLAN.mix[c][0]).slice();if(L.length<6)L.push(el.value);F.cs[c]=L;save();filmCamSheet();return}if(el&&el.dataset&&el.dataset.vm){const F=filmCfg();F.vm[el.dataset.vm]=el.value;save();toast('Modell gespeichert.',1500)}});
 // ===================== Reise-Film 3D: WebGL-Kamera – Globus, geneigte Karte, Fotokarten =====================
@@ -6059,6 +6081,131 @@ const v3On=()=>filmCfg().veh==='real'&&fglOk();
 // Globus: Sicht-Projektion passend zu fGCam (Kamera auf der z-Achse, Bildversatz of/ox)
 function fGVP(cam){const R=cam.R;const fy=(cam.H>cam.W?44:30)*F3PI/180;const P=M4.per(fy,cam.W/cam.H,.01,20);P[8]-=cam.ox;P[9]-=cam.of;
  const V=new Float32Array([R[0][0],R[0][1],R[0][2],0,R[1][0],R[1][1],R[1][2],0,R[2][0],R[2][1],R[2][2],0,0,0,-cam.d,1]);return M4.mul(P,V)}
+// ===================== Reise-Film: Collagen, Übergänge, Musik aus der App =====================
+Object.assign(IC,{note:'<path d="M9 18V5l12-2v13"/><circle cx="6" cy="18" r="3"/><circle cx="18" cy="16" r="3"/>'});
+// ---------- Collagen: Etappen mit vielen Fotos zeigen abwechselnd ein Einzelfoto und eine Collage aus 2–3 Fotos ----------
+// Kacheln in Einheiten der freien Fläche [x,y,w,h]; die Wahl fällt auf das Raster, das die Fotos am wenigsten beschneidet
+const COL_LAY={2:{rows:[[0,0,1,.5],[0,.5,1,.5]],cols:[[0,0,.5,1],[.5,0,.5,1]]},
+ 3:{rows:[[0,0,1,1/3],[0,1/3,1,1/3],[0,2/3,1,1/3]],cols:[[0,0,1/3,1],[1/3,0,1/3,1],[2/3,0,1/3,1]],top:[[0,0,1,.58],[0,.58,.5,.42],[.5,.58,.5,.42]],left:[[0,0,.6,1],[.6,0,.4,.5],[.6,.5,.4,.5]]}};
+function colArea(W,H){const port=H>W;const m=Math.min(W,H)*.04;return port?[m,H*.115,W-2*m,H*.66]:[m,H*.15,W-2*m,H*.6]}
+function colLayout(ms,W,H){const A=colArea(W,H);const n=ms.length;const L=COL_LAY[n];if(!L)return null;let best=null;
+ const perms=n===3?[[0,1,2],[1,0,2],[2,0,1]]:[[0,1]];
+ Object.entries(L).forEach(([k,R])=>perms.forEach(pm=>{let loss=0;R.forEach((r,j)=>{const m=ms[pm[j]];const ar=m.w&&m.h?m.w/m.h:1.33;const at=(r[2]*A[2])/(r[3]*A[3]);loss+=(1-Math.min(at/ar,ar/at))*(r[2]*r[3])});if(!best||loss<best.loss)best={k,loss,R,pm}}));
+ return {k:best.k,R:best.R,pm:best.pm}}
+// fasst Fotos einer Etappe zusammen (nur aufeinanderfolgende Fotos derselben Gruppe: Etappe bzw. Ausflug)
+function filmCol(items,F){if(!F.col)return items;const n=items.filter(o=>o.t==='img').length;if(n<(+F.colMin||5))return items;const [W,H]=FILM_SZ[F.fmt]||FILM_SZ['9:16'];const out=[];let run=[];
+ const flush=()=>{let k=0;while(k<run.length){const left=run.length-k;if(k%4===0||left===1){out.push(run[k]);k++;continue}const sz=left>=3?3:2;const g=run.slice(k,k+sz);const ms=g.map(o=>o.m);
+   out.push({t:'col',ms,c:g[0].c,cap:g[0].cap,sub:g[0].sub,chip:g[0].chip,g:g[0].g,lay:colLayout(ms,W,H),dur:Math.round((+F.dur||3)*(sz===3?1.7:1.4)*10)/10});k+=sz}run=[]};
+ items.forEach(o=>{if(o.t==='img'&&(!run.length||run[0].g===o.g))run.push(o);else{flush();if(o.t==='img')run.push(o);else out.push(o)}});flush();return out}
+function fCollage(g,W,H,x,p,C){const bms=x.ms.map(m=>{const pr=C.BM[m.id];return pr&&pr.__v||null});const b0=bms.find(Boolean);
+ if(b0){const bl=fBlur(b0,x.ms[bms.indexOf(b0)].id);const s=Math.max(W/bl.width,H/bl.height)*1.15;g.drawImage(bl,(W-bl.width*s)/2,(H-bl.height*s)/2,bl.width*s,bl.height*s);g.fillStyle='rgba(8,16,20,.5)';g.fillRect(0,0,W,H)}else{g.fillStyle='#14232b';g.fillRect(0,0,W,H)}
+ const L=x.lay||colLayout(x.ms,W,H);if(!L)return;const A=colArea(W,H);const gap=Math.min(W,H)*.018;const rad=Math.min(W,H)*.03;const h0=fH(x.ms[0].id);
+ L.R.forEach((r,j)=>{const bm=bms[L.pm[j]];const m=x.ms[L.pm[j]];const s0=j*.11;const e=fEase(f01((p-s0)/.2));if(e<=0)return;
+  let X=A[0]+r[0]*A[2]+gap/2,Y=A[1]+r[1]*A[3]+gap/2,w=r[2]*A[2]-gap,h=r[3]*A[3]-gap;const dir=(h0>>j)&3;const off=(1-e)*Math.min(W,H)*.08;const dx=dir===0?-off:dir===1?off:0,dy=dir===2?off:dir===3?-off:0;
+  g.save();g.globalAlpha=e;g.translate(dx,dy);g.shadowColor='rgba(0,0,0,.55)';g.shadowBlur=Math.min(W,H)*.03;g.shadowOffsetY=Math.min(W,H)*.008;g.fillStyle='#fff';fRR(g,X-2,Y-2,w+4,h+4,rad+2);g.fill();g.shadowColor='transparent';
+  fRR(g,X,Y,w,h,rad);g.clip();if(bm){const zin=((h0>>(j+3))&1)===1;const z=1.1-.1*(zin?1-p:p);const sc=Math.max(w/bm.width,h/bm.height)*z;const bw=bm.width*sc,bh=bm.height*sc;g.drawImage(bm,X+(w-bw)/2,Y+(h-bh)/2,bw,bh)}else{g.fillStyle='#22343c';g.fillRect(X,Y,w,h)}g.restore()})}
+
+// ---------- Übergänge zwischen den Szenen ----------
+const FILM_TRN=[['fade','Überblenden'],['black','Schwarz'],['slide','Schieben'],['zoom','Zoom'],['wipe','Wischen'],['mix','Gemischt']];
+const FILM_TRN_TXT={fade:'Die nächste Szene blendet weich über die vorige.',black:'Kurz schwarz zwischen den Szenen – ruhig und klar getrennt.',slide:'Die neue Szene schiebt die alte zur Seite, abwechselnd nach links und rechts.',zoom:'Die alte Szene zoomt nach vorn und löst sich auf.',wipe:'Eine schräge Kante wischt die neue Szene ins Bild.',mix:'Wechselt zwischen Schieben, Zoom, Wischen und Überblenden; Karten und Kapitel blenden weich über.'};
+function filmTrnOf(F,P,k){const T=F.trn||'black';if(T!=='mix')return T;const x=P.T[k];if(!x||!/^(img|vid|col)$/.test(x.t))return 'fade';const pv=P.T[k-1];if(!pv||!/^(img|vid|col)$/.test(pv.t))return 'fade';return ['slide','zoom','wipe','fade'][fH('t'+k)%4]}
+// zeichnet den Übergang über das bereits gezeichnete neue Bild; snap = letztes Bild der vorigen Szene
+function filmTrnDraw(g,W,H,st,e,snap,tmp,k){if(e>=1)return;const E=fEase(e);
+ if(st==='fade'){g.globalAlpha=1-e;g.drawImage(snap,0,0);g.globalAlpha=1;return}
+ if(st==='zoom'){g.save();g.globalAlpha=1-E;g.translate(W/2,H/2);const s=1+.28*E;g.scale(s,s);g.drawImage(snap,-W/2,-H/2);g.restore();return}
+ if(st==='slide'){const tg=tmp.getContext('2d');tg.drawImage(g.canvas,0,0);const d=k%2?-1:1;g.fillStyle='#000';g.fillRect(0,0,W,H);g.save();g.globalAlpha=1-.35*E;g.drawImage(snap,-d*W*E*.5,0);g.restore();
+  g.save();g.shadowColor='rgba(0,0,0,.6)';g.shadowBlur=W*.05;g.drawImage(tmp,d*W*(1-E),0);g.restore();return}
+ if(st==='wipe'){const sl=W*.35,x=-sl+(W+sl*2)*E;g.save();g.beginPath();g.moveTo(x,0);g.lineTo(W+sl,0);g.lineTo(W+sl,H);g.lineTo(x-sl,H);g.closePath();g.clip();g.drawImage(snap,0,0);g.restore();
+  g.save();g.strokeStyle='rgba(255,255,255,.85)';g.lineWidth=Math.max(2,W*.006);g.shadowColor='rgba(0,0,0,.5)';g.shadowBlur=W*.02;g.beginPath();g.moveTo(x,0);g.lineTo(x-sl,H);g.stroke();g.restore()}}
+
+// ---------- Musik aus der App: drei Reise-Stimmungen und landestypische Klänge, live mit Web Audio erzeugt (keine Downloads) ----------
+const FMUS=[['relax','Entspannt','ruhige Klangflächen, sanft gezupft','note'],['adv','Abenteuer','treibender Rhythmus, gute Laune','route'],['sun','Sonnenuntergang','warmes E-Piano, Lounge','sun'],['land','Landestypisch je Land','Tonleiter und Instrumente des jeweiligen Landes','globe']];
+// Länder → Klangfarbe; Tonleitern als Halbtöne
+const FMUS_LAND={VN:'zither',CN:'zither',TW:'zither',TH:'mallet',KH:'mallet',MM:'mallet',LA:'khaen',ID:'gamelan',MY:'gamelan',BN:'gamelan',JP:'koto',KR:'koto',IN:'drone',LK:'drone',NP:'drone',BT:'drone',PH:'mallet',SG:'mallet'};
+const FMUS_LNAME={zither:'Zither (Đàn tranh) und Bambusflöte',mallet:'Ranat-Xylofon, Zimbel und Gong',khaen:'Khaen-Mundorgel und Xylofon',gamelan:'Gamelan-Gongs und Metallofone',koto:'Koto und Shakuhachi-Flöte',drone:'Bordun-Klang und gezupfte Laute'};
+const FMS={relax:{vol:1.3,bpm:78,key:62,sc:[0,2,4,5,7,9,11],prog:[[0,4,7,11],[9,12,16,19],[5,9,12,16],[7,11,14,17]],bars:2,pad:1,pluck:'arp8',shk:1,kick:'soft'},
+ adv:{vol:0.72,bpm:112,key:64,sc:[0,2,4,5,7,9,11],prog:[[0,4,7],[7,11,14],[9,12,16],[5,9,12]],bars:1,pad:1,pluck:'arp16',kick:'four',clap:1,hat:'off',bass:'eighth'},
+ sun:{vol:0.85,bpm:88,key:57,sc:[0,2,3,5,7,8,10],prog:[[0,3,7,10,14],[5,8,12,15,19],[8,12,15,19],[7,10,14,17]],bars:2,rhodes:1,bass:'half',hat:'swing',kick:'soft'},
+ zither:{vol:1.25,bpm:70,key:62,sc:[0,2,5,7,9],prog:[[0,7,12],[5,12,17],[7,14,19],[0,7,12]],bars:2,pad:.6,zither:1,flute:1,wood:1},
+ mallet:{vol:1.1,bpm:96,key:60,sc:[0,2,4,7,9],prog:[[0,7,12],[9,16,21],[5,12,17],[7,14,19]],bars:1,pad:.5,mallet:1,ching:1,gong:8,drum:1},
+ khaen:{vol:1.6,bpm:100,key:62,sc:[0,2,5,7,9],prog:[[0,7,12],[5,12,17],[0,7,12],[7,14,19]],bars:2,khaen:1,mallet:.6,drum:1},
+ gamelan:{vol:1.6,bpm:80,key:62,sc:[0,1,3,7,8],prog:[[0,7],[3,10],[0,7],[1,8]],bars:2,gamelan:1,gong:16,kempul:1},
+ koto:{vol:1.6,bpm:64,key:62,sc:[0,1,5,7,10],prog:[[0,7,12],[5,12,17],[1,8,13],[0,7,12]],bars:2,pad:.5,koto:1,flute:.8},
+ drone:{vol:1,bpm:76,key:61,sc:[0,1,4,5,7,8,11],prog:[[0,7,12]],bars:4,drone:1,sitar:1,tabla:1}};
+const mHz=n=>440*Math.pow(2,(n-69)/12);
+function mRng(seed){let s=fH(String(seed))||1;return ()=>{s^=s<<13;s^=s>>>17;s^=s<<5;return ((s>>>0)%100000)/100000}}
+function fmusEngine(ac,dest){const E={ac,styles:{},cur:null,last:-1,noise:null};
+ const comp=ac.createDynamicsCompressor();comp.threshold.value=-18;comp.ratio.value=4;comp.attack.value=.006;comp.release.value=.2;const mk=ac.createGain();mk.gain.value=1.35;const master=ac.createGain();master.gain.value=1.25;master.connect(comp);comp.connect(mk);mk.connect(dest);E.master=master;
+ // Hall: erzeugte Impulsantwort
+ const len=Math.floor(ac.sampleRate*2.4);const ir=ac.createBuffer(2,len,ac.sampleRate);for(let c=0;c<2;c++){const d=ir.getChannelData(c);for(let i=0;i<len;i++)d[i]=(Math.random()*2-1)*Math.pow(1-i/len,3.2)}
+ const rv=ac.createConvolver();rv.buffer=ir;const rvG=ac.createGain();rvG.gain.value=.32;rv.connect(rvG);rvG.connect(master);E.rv=rv;
+ const nb=ac.createBuffer(1,ac.sampleRate,ac.sampleRate);const nd=nb.getChannelData(0);for(let i=0;i<nd.length;i++)nd[i]=Math.random()*2-1;E.noise=nb;
+ E.bus=k=>{if(E.styles[k])return E.styles[k];const gN=ac.createGain();gN.gain.value=0;gN.connect(master);const sN=ac.createGain();sN.gain.value=1;sN.connect(rv);return E.styles[k]={g:gN,s:sN}};
+ // Instrumente: kurze Klänge, die sich selbst abbauen
+ const env=(t,a,d,v,gn)=>{gn.gain.setValueAtTime(0,t);gn.gain.linearRampToValueAtTime(v,t+a);gn.gain.exponentialRampToValueAtTime(.0005,t+a+d)};
+ const osc=(type,f,t,dur,out,v,a,d,det)=>{const o=ac.createOscillator();o.type=type;o.frequency.setValueAtTime(f,t);if(det)o.detune.value=det;const gn=ac.createGain();env(t,a,d,v,gn);o.connect(gn);gn.connect(out);o.start(t);o.stop(t+a+d+.05);return o};
+ const noise=(t,d,v,ft,fq,out)=>{const s=ac.createBufferSource();s.buffer=E.noise;s.playbackRate.value=.8+Math.random()*.4;const f=ac.createBiquadFilter();f.type=ft;f.frequency.value=fq;f.Q.value=.9;const gn=ac.createGain();env(t,.002,d,v,gn);s.connect(f);f.connect(gn);gn.connect(out);s.start(t,Math.random()*.5);s.stop(t+d+.05)};
+ const I={
+  pad(B,ns,t,dur,v){ns.forEach(n=>{const f=ac.createBiquadFilter();f.type='lowpass';f.frequency.value=820;const gn=ac.createGain();gn.gain.setValueAtTime(0,t);gn.gain.linearRampToValueAtTime(v,t+dur*.35);gn.gain.linearRampToValueAtTime(v*.8,t+dur*.8);gn.gain.linearRampToValueAtTime(0,t+dur+.6);f.connect(gn);gn.connect(B.g);gn.connect(B.s);
+   [-7,7].forEach(dt=>{const o=ac.createOscillator();o.type=dt<0?'sawtooth':'triangle';o.frequency.value=mHz(n);o.detune.value=dt;o.connect(f);o.start(t);o.stop(t+dur+.7)})})},
+  pluck(B,n,t,v,br){const f=ac.createBiquadFilter();f.type='lowpass';f.frequency.setValueAtTime(br||3200,t);f.frequency.exponentialRampToValueAtTime(500,t+.5);f.connect(B.g);const s=ac.createGain();s.gain.value=.5;f.connect(s);s.connect(B.s);osc('triangle',mHz(n),t,0,f,v,.004,.9);osc('sine',mHz(n+12),t,0,f,v*.35,.003,.35)},
+  zither(B,n,t,v){const o=ac.createOscillator();o.type='triangle';const f0=mHz(n);o.frequency.setValueAtTime(f0*Math.pow(2,-1.5/12),t);o.frequency.exponentialRampToValueAtTime(f0,t+.09);o.frequency.setValueAtTime(f0,t+.6);o.frequency.linearRampToValueAtTime(f0*1.012,t+1);o.frequency.linearRampToValueAtTime(f0*.994,t+1.4);
+   const lp=ac.createBiquadFilter();lp.type='lowpass';lp.frequency.setValueAtTime(4200,t);lp.frequency.exponentialRampToValueAtTime(700,t+1.2);const gn=ac.createGain();env(t,.004,1.6,v,gn);o.connect(lp);lp.connect(gn);gn.connect(B.g);gn.connect(B.s);o.start(t);o.stop(t+1.7);osc('sine',f0*2,t,0,B.g,v*.25,.003,.4)},
+  mallet(B,n,t,v){const f0=mHz(n);osc('sine',f0,t,0,B.g,v,.002,.45);osc('sine',f0*3.93,t,0,B.g,v*.28,.001,.12);const s=ac.createGain();s.gain.value=.4;s.connect(B.s);osc('sine',f0,t,0,s,v,.002,.4)},
+  bell(B,n,t,v,d){const f0=mHz(n);[[1,1],[2.01,.35],[2.76,.22],[5.4,.08]].forEach(([r,a],i)=>{osc('sine',f0*r,t,0,B.g,v*a,.003,(d||2.2)/(1+i*.6),i?0:0);osc('sine',f0*r,t,0,B.s,v*a*.5,.003,(d||2.2)/(1+i*.6),5)})},
+  gong(B,n,t,v){const f0=mHz(n);const o=ac.createOscillator();o.type='sine';o.frequency.setValueAtTime(f0*1.02,t);o.frequency.exponentialRampToValueAtTime(f0,t+.8);const gn=ac.createGain();env(t,.01,4,v,gn);o.connect(gn);gn.connect(B.g);gn.connect(B.s);o.start(t);o.stop(t+4.1);osc('sine',f0*2.3,t,0,B.s,v*.3,.01,2.5);osc('sine',f0*1.007,t,0,B.g,v*.4,.01,3.5)},
+  rhodes(B,ns,t,v,d){ns.forEach(n=>{const f0=mHz(n);const m=ac.createOscillator();m.frequency.value=f0;const mg=ac.createGain();mg.gain.setValueAtTime(f0*1.1,t);mg.gain.exponentialRampToValueAtTime(f0*.08,t+.6);m.connect(mg);const o=ac.createOscillator();o.type='sine';o.frequency.value=f0;mg.connect(o.frequency);
+   const gn=ac.createGain();env(t,.005,d,v,gn);o.connect(gn);gn.connect(B.g);const s=ac.createGain();s.gain.value=.5;gn.connect(s);s.connect(B.s);o.start(t);m.start(t);o.stop(t+d+.1);m.stop(t+d+.1)})},
+  flute(B,n,t,dur,v){const o=ac.createOscillator();o.type='sine';o.frequency.setValueAtTime(mHz(n)*.985,t);o.frequency.linearRampToValueAtTime(mHz(n),t+.12);const vb=ac.createOscillator();vb.frequency.value=5.2;const vg=ac.createGain();vg.gain.setValueAtTime(0,t);vg.gain.linearRampToValueAtTime(mHz(n)*.012,t+dur*.6);vb.connect(vg);vg.connect(o.frequency);
+   const gn=ac.createGain();gn.gain.setValueAtTime(0,t);gn.gain.linearRampToValueAtTime(v,t+.14);gn.gain.setValueAtTime(v,t+dur*.75);gn.gain.linearRampToValueAtTime(0,t+dur);o.connect(gn);gn.connect(B.g);gn.connect(B.s);o.start(t);vb.start(t);o.stop(t+dur+.05);vb.stop(t+dur+.05);noise(t,.12,v*.18,'bandpass',2400,B.s)},
+  reed(B,ns,t,dur,v){ns.forEach(n=>{const o=ac.createOscillator();o.type='sawtooth';o.frequency.value=mHz(n);const f=ac.createBiquadFilter();f.type='bandpass';f.frequency.value=mHz(n)*3;f.Q.value=1.2;const gn=ac.createGain();gn.gain.setValueAtTime(0,t);gn.gain.linearRampToValueAtTime(v,t+.25);gn.gain.setValueAtTime(v,t+dur-.3);gn.gain.linearRampToValueAtTime(0,t+dur);o.connect(f);f.connect(gn);gn.connect(B.g);gn.connect(B.s);o.start(t);o.stop(t+dur+.05)})},
+  bass(B,n,t,d,v){const f=ac.createBiquadFilter();f.type='lowpass';f.frequency.value=420;f.connect(B.g);osc('triangle',mHz(n),t,0,f,v,.008,d);osc('sine',mHz(n),t,0,B.g,v*.6,.008,d)},
+  kick(B,t,v){const o=ac.createOscillator();o.frequency.setValueAtTime(130,t);o.frequency.exponentialRampToValueAtTime(42,t+.16);const gn=ac.createGain();env(t,.002,.32,v,gn);o.connect(gn);gn.connect(B.g);o.start(t);o.stop(t+.4)},
+  hat(B,t,v,d){noise(t,d||.05,v,'highpass',7500,B.g)},clap(B,t,v){noise(t,.16,v,'bandpass',1600,B.g);noise(t,.2,v*.5,'bandpass',1600,B.s)},shk(B,t,v){noise(t,.09,v,'bandpass',5200,B.g)},
+  wood(B,t,v,hi){osc('sine',hi?1250:880,t,0,B.g,v,.001,.07);osc('triangle',hi?2500:1760,t,0,B.g,v*.3,.001,.03)},
+  drum(B,t,v,lo){const o=ac.createOscillator();o.frequency.setValueAtTime(lo?110:190,t);o.frequency.exponentialRampToValueAtTime(lo?70:140,t+.12);const gn=ac.createGain();env(t,.002,lo?.35:.18,v,gn);o.connect(gn);gn.connect(B.g);o.start(t);o.stop(t+.4);noise(t,.04,v*.25,'bandpass',900,B.g)},
+  drone(B,ns,t,dur,v){ns.forEach((n,i)=>{const o=ac.createOscillator();o.type='sawtooth';o.frequency.value=mHz(n);o.detune.value=i*3;const f=ac.createBiquadFilter();f.type='lowpass';f.frequency.value=900;const gn=ac.createGain();gn.gain.setValueAtTime(0,t);gn.gain.linearRampToValueAtTime(v,t+.8);gn.gain.setValueAtTime(v,t+dur-.4);gn.gain.linearRampToValueAtTime(0,t+dur+.4);o.connect(f);f.connect(gn);gn.connect(B.g);gn.connect(B.s);o.start(t);o.stop(t+dur+.5)})}};
+ // ein 16tel-Schritt eines Stils
+ E.step=(k,s,at)=>{const M=FMS[k];if(!M)return;const B=E.bus(k);const spb=60/M.bpm,st=spb/4;const bar=Math.floor(s/16),q=s%16;const ci=Math.floor(bar/(M.bars||1))%M.prog.length;const ch=M.prog[ci].map(n=>n+M.key);const R=mRng(k+':'+s);const sc=M.sc;const scN=o=>M.key+12+sc[((o%sc.length)+sc.length)%sc.length]+12*Math.floor(o/sc.length);
+  const barLen=st*16*(M.bars||1);const intro=bar<2;
+  if(q===0&&bar%(M.bars||1)===0){if(M.pad)I.pad(B,ch.map(n=>n-12+(n-M.key>12?0:12)),at,barLen,.03*M.pad);if(M.khaen)I.reed(B,[ch[0],ch[1],ch[0]+12],at,barLen,.05);if(M.drone)I.drone(B,[M.key-12,M.key-5,M.key],at,barLen,.05)}
+  if(M.rhodes&&(q===0||q===10)&&!(q===10&&R()<.4))I.rhodes(B,ch.slice(0,4),at+(q?st*.15:0),.065,q?1.1:1.8);
+  if(M.pluck==='arp8'&&q%2===0&&!(intro&&q>8)){if(R()<.85)I.pluck(B,ch[Math.floor(R()*ch.length)]+12+(R()<.3?12:0),at,.07,2600)}
+  if(M.pluck==='arp16'&&!intro){const pat=[0,2,1,2,3,2,1,2];I.pluck(B,ch[pat[q%8]%ch.length]+12+(q>=8&&q%4===3?12:0),at,q%4===0?.07:.045,3800)}
+  if(M.zither&&(q%4===0||(q%2===0&&R()<.35))){const o=Math.floor(R()*7)+2;I.zither(B,scN(o),at,.09)}
+  if(M.koto&&(q%4===0&&R()<.85||q%2===0&&R()<.2)){const o=Math.floor(R()*6)+1;I.zither(B,scN(o),at,.08);if(R()<.3)I.zither(B,scN(o+2),at+st*.5,.05)}
+  if(M.flute&&q===0&&bar%2===1&&!intro){let o=Math.floor(R()*4)+4;const n=1+Math.floor(R()*3);for(let i=0;i<n;i++){I.flute(B,scN(o)+12,at+i*st*4,st*(i===n-1?7:3.6),.05*M.flute);o+=R()<.5?1:-1}}
+  if(M.mallet&&!(intro&&q%4)){const dens=M.mallet>=1?(q%2===0||R()<.45):(q%4===0);if(dens){const o=((Math.floor(s/2)*3)%9)+Math.floor(R()*3);I.mallet(B,scN(o)+(R()<.2?12:0),at,.08*M.mallet)}}
+  if(M.gamelan){if(q%2===0)I.bell(B,scN((s/2)%7+3),at,.045,1.2);if(q%4===2&&R()<.8)I.bell(B,scN(((s*3)%5)+8),at,.035,.7);if(q===8&&M.kempul&&bar%2===1)I.gong(B,M.key-5,at,.09)}
+  if(M.gong&&q===0&&bar%Math.max(1,M.gong/4)===0)I.gong(B,M.key-12,at,.14);
+  if(M.ching&&!intro&&q%4===0)I.hat(B,at,q%8?.025:.04,.3);
+  if(M.drum&&!intro){if(q===0||q===10)I.drum(B,at,.18,1);if(q===4||q===12)I.drum(B,at,.12)}
+  if(M.wood&&!intro&&(q===0||q===6||q===8||(q===14&&R()<.5)))I.wood(B,at,.05,q===6);
+  if(M.tabla&&!intro){if(q===0||q===7||q===10)I.drum(B,at,.16,1);if(q%2===0&&R()<.6)I.wood(B,at,.04,R()<.5)}
+  if(M.sitar&&(q%4===0&&R()<.7||q%2===0&&R()<.25)){const o=Math.floor(R()*7)+1;I.zither(B,scN(o),at,.08)}
+  if(M.kick==='four'&&!intro&&q%4===0)I.kick(B,at,.45);if(M.kick==='soft'&&bar>=4&&(q===0||q===8&&M.bpm>85))I.kick(B,at,.22);
+  if(M.clap&&!intro&&(q===4||q===12))I.clap(B,at,.13);
+  if(M.hat==='off'&&!intro&&q%4===2)I.hat(B,at,.05);if(M.hat==='swing'&&bar>=2&&q%4===0)I.hat(B,at+(q%8?st*.33:0),.035,.09);
+  if(M.shk&&bar>=2&&q%2===0)I.shk(B,at,q%4?.02:.032);
+  if(M.bass==='eighth'&&!intro&&q%2===0)I.bass(B,ch[0]-24,at,st*1.6,.16);if(M.bass==='half'&&(q===0||q===8))I.bass(B,ch[0]-24,at,st*7,.18)};
+ // Zeitplan: wird je Bild mit der Filmzeit aufgerufen und plant ~0,3 s voraus
+ E.tick=(t,k)=>{const M=FMS[k];if(!M)return;if(k!==E.cur){const now=ac.currentTime;if(E.cur&&E.styles[E.cur]){const g0=E.styles[E.cur].g.gain;g0.cancelScheduledValues(now);g0.setValueAtTime(g0.value,now);g0.linearRampToValueAtTime(0,now+1.6)}
+   const B=E.bus(k);B.g.gain.cancelScheduledValues(now);B.g.gain.setValueAtTime(B.g.gain.value,now);B.g.gain.linearRampToValueAtTime(M.vol||1,now+(E.cur?1.6:.3));E.cur=k;E.t0=t;E.last=-1}
+  const st=60/M.bpm/4;const rel=t-E.t0;const s0=Math.max(E.last+1,Math.ceil(rel/st-1e-6));for(let s=s0;s*st<rel+.3;s++){E.step(k,s,ac.currentTime+Math.max(0,s*st-rel));E.last=s}};
+ E.fade=(d)=>{const now=ac.currentTime;master.gain.cancelScheduledValues(now);master.gain.setValueAtTime(master.gain.value,now);master.gain.linearRampToValueAtTime(0,now+d)};
+ return E}
+// Stil zur Filmszene: bei „Landestypisch“ je Kapitel das Land, Intro mit dem ersten Land
+function fmusStyle(F,x,P){const m=F.mus;if(m!=='land')return FMS[m]?m:'relax';const c=x&&x.c||(P&&P.cs&&P.cs[0]);return FMUS_LAND[c]||'mallet'}
+function fmusMode(F){return F.mus||'relax'}
+// Probehören: 12 Sekunden, nochmal tippen stoppt
+async function fmusTry(k){if(UI.musTry){const o=UI.musTry;UI.musTry=null;try{clearInterval(o.iv);o.E.fade(.3);setTimeout(()=>o.ac.close(),400)}catch(e){}if(o.k===k){filmMusUi();return}}
+ const ac=new AudioContext();await ac.resume();const E=fmusEngine(ac,ac.destination);const F=filmCfg();const P=filmPlan();const st=k==='land'?(FMUS_LAND[P.cs[0]]||'mallet'):k;const t0=ac.currentTime;
+ const o=UI.musTry={k,ac,E,iv:setInterval(()=>{const t=ac.currentTime-t0;if(t>12){fmusTry(k);return}E.tick(t,st)},60)};E.tick(0,st);filmMusUi()}
+function filmMusUi(){document.querySelectorAll('[data-a=filmMusTry]').forEach(b=>{const on=UI.musTry&&UI.musTry.k===b.dataset.k;b.classList.toggle('on',!!on);b.innerHTML=ic(on?'x':'play',on?14:13,2.6)})}
+function filmMusH(F){const m=fmusMode(F);const P=filmPlan();const lands=[...new Set(P.cs.map(c=>FMUS_LAND[c]||'mallet'))];
+ const row=(k,t,s,i,tr)=>`<button class="fmmu${m===k?' on':''}" data-a="filmMus" data-k="${k}"><span class="ico0">${ic(i,16,2)}</span><span class="sp"><span class="tt">${t}</span><span class="ss"${k==='own'?' id="fmMus"':''}>${s}</span></span>${tr?`<span class="fmpl" role="button" data-a="filmMusTry" data-k="${k}" aria-label="Probehören">${ic('play',13,2.6)}</span>`:''}<span class="fmrd"></span></button>`;
+ return `<div class="sec">Musik</div><div class="card" style="padding:0">${row('none','Keine Musik','nur Originalton der Videos','x')}${FMUS.map(([k,t,s,i])=>row(k,t,k==='land'?(P.cs.length?P.cs.map(c=>flag(c)).join(' ')+' · '+lands.map(l=>FMUS_LNAME[l].split(' und ')[0]).join(', '):s):s,i,1)).join('')}${row('own','Eigene Musik','Datei vom Handy · bleibt auf diesem Gerät','ul')}</div>
+  <div class="small mut" style="margin:8px 4px 0;line-height:1.45">${m==='land'?'Jedes Kapitel klingt nach seinem Land – Tonleiter, Instrumente und Rhythmus wechseln mit weichem Übergang. ':''}Die Musik entsteht direkt in der App (keine Lieder aus dem Internet, also keine Rechte-Probleme beim Teilen). Während Videos mit Ton wird sie leiser, am Ende blendet sie aus.</div>`}
 // ---------- Start ----------
 applyTheme();
 (function start(){let raw=null;try{raw=localStorage.getItem(STORE)}catch(e){}
