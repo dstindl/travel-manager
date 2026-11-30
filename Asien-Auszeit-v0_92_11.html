@@ -1635,8 +1635,9 @@ function prCands(c){const out=[];S.stages.forEach((st,i)=>{if(st.gap||st.country
    Etappen-Assistent, KI-Zentrale. Arbeitet mit denselben Reisedaten wie 0.81.
    Vor der ersten Änderung eines Tages wird eine Tagessicherung angelegt.
    ====================================================== */
-const APP_VERSION='0.92_10';
+const APP_VERSION='0.92_11';
 const CHANGELOG=[
+ {v:'0.92_11',d:'30.11.2026',items:['Teilen an die App: Fotos ohne Kameradaten (z. B. aus WhatsApp oder bearbeitet, Dateiname nur eine Nummer) landen nicht mehr in „Buchung einlesen“. Als Beleg gelten nur noch Screenshots (PNG oder bildschirmhohes Format) – und sobald Fotos oder Videos dabei sind, fragt die App vorher kurz nach (Reise-Film oder Beleg) statt direkt die Buchungs-Auswertung zu starten']},
  {v:'0.92_10',d:'30.11.2026',items:['Zurück aus Unterblättern: Wer im Reise-Film vom Kapitel zu den Fotos einer Etappe oder eines Transfers geht (und weiter zu einem Video-Ausschnitt), kommt mit Zurück jetzt Schritt für Schritt ins vorige Blatt statt bis zur Film-Seite. Tippen daneben oder Wischen schließt weiterhin alles auf einmal']},
  {v:'0.92_09',d:'30.11.2026',items:['Reise-Film, echte Strecken: neue Auswahl „Straßenverlauf bei Auto und Bus“ – Genau (jede Kurve), Weich (Standard: folgt der Straße ohne Zickzack, kleine Kurven und Serpentinen werden zu ruhigen Bögen) und Sehr weich (nur der große Verlauf). Die Straße bleibt dabei der Anker']},
  {v:'0.92_08',d:'30.11.2026',items:['Reise-Film, Bereich unter dem Video entzerrt: fertiges Video mit Angaben in eigener Zeile und größeren Knöpfen (Herunterladen, Teilen, Löschen), darunter mit Trennlinie Vorschau und Video erstellen, Länge, Fotos und Videos als kleine Kacheln','Schnellwahl als eigener Abschnitt unter der Karte: Name, Filmlänge und Format klar getrennt, die aktive Vorlage mit Häkchen']},
@@ -6641,7 +6642,11 @@ async function mdMp4Meta(file){const r={};try{let o=0;const N=file.size;for(let 
    const x=find('©xyz');if(x>0){const s=new TextDecoder().decode(b.slice(x+4,x+64));const mm=s.match(/([+-]\d{1,2}\.\d+)([+-]\d{1,3}\.\d+)/);if(mm){r.lat=+mm[1];r.lon=+mm[2]}}return r}o+=sz}}catch(e){}return r}
 // Foto für den Film oder Beleg? Kameradaten = Foto; Screenshots, PDFs, E-Mails = Beleg
 function shClass(f,M){const k=mdKind(f);if(k==='v')return 'film';if(k!=='i')return 'beleg';const n=String(f.name||'');if(/screen.?shot|bildschirmfoto|scrnshot|screen-\d/i.test(n))return 'beleg';
- if(M.cam||M.lat!=null)return 'film';if(M.ts&&/jpe?g/i.test(f.type+n))return 'film';if(/^(pxl|img|dsc|dcim|photo|mvimg|vid)[_-]/i.test(n))return 'film';return 'beleg'}
+ if(M.cam||M.lat!=null)return 'film';if(M.ts&&/jpe?g/i.test(f.type+n))return 'film';if(/^(pxl|img|dsc|dcim|photo|mvimg|vid)[_-]/i.test(n))return 'film';
+ // ohne Kameradaten (z. B. aus WhatsApp, bearbeitet, Name nur Nummer): PNG oder bildschirmhohes Format = Screenshot/Beleg, sonst Foto
+ if(/png/i.test(f.type)||/\.png$/i.test(n))return 'beleg';if(M.dim&&Math.max(M.dim[0],M.dim[1])/Math.max(1,Math.min(M.dim[0],M.dim[1]))>=1.95)return 'beleg';return M.dim?'film':'beleg'}
+// Bildmaße ohne Dekodieren (JPEG: SOF-Marker), sonst über ein ImageBitmap
+async function mdDims(f){try{const b=new Uint8Array(await f.slice(0,262144).arrayBuffer());if(b[0]===0xFF&&b[1]===0xD8){let o=2;while(o+9<b.length){if(b[o]!==0xFF){o++;continue}const m=b[o+1];const L=(b[o+2]<<8)|b[o+3];if(m>=0xC0&&m<=0xCF&&m!==0xC4&&m!==0xC8&&m!==0xCC)return [(b[o+7]<<8)|b[o+8],(b[o+5]<<8)|b[o+6]];if(m===0xD8||m===0x01||(m>=0xD0&&m<=0xD7)){o+=2;continue}o+=2+L}}const bm=await createImageBitmap(f);const r=[bm.width,bm.height];try{bm.close()}catch(e){}return r}catch(e){return null}}
 // ---------- Vorschlag: Etappe, Ausflug oder Transfer ----------
 const shKey=T=>!T?'':T.xid===MD_TR?'tr:'+T.sid:T.xid?'ex:'+T.sid+':'+T.xid:'st:'+T.sid;
 const shTgt=k=>{if(!k)return null;const a=k.split(':');return a[0]==='tr'?{sid:a[1],xid:MD_TR}:a[0]==='ex'?{sid:a[1],xid:a[2]}:{sid:a[1],xid:null}};
@@ -6678,10 +6683,10 @@ async function mdSniff(f){try{const b=new Uint8Array(await f.slice(0,32).arrayBu
  if(s(4,4)==='ftyp'){const br=s(8,4);if(/^(heic|heix|hevc|heim|heis|mif1|msf1|avif)$/.test(br))return {k:'i',type:br==='avif'?'image/avif':'image/heic',ext:br==='avif'?'.avif':'.heic'};return br==='qt  '?{k:'v',type:'video/quicktime',ext:'.mov'}:/^3g/.test(br)?{k:'v',type:'video/3gpp',ext:'.3gp'}:{k:'v',type:'video/mp4',ext:'.mp4'}}}catch(e){}return null}
 // ---------- Ablauf ----------
 async function shStart(files,o){o=o||{};const L=[...files];if(!L.length)return;const items=[];
- for(let n=0;n<L.length;n++){let f=L[n];if(L.length>3)toast(`Fotos werden gelesen … ${n+1}/${L.length}`,60000);let kind=mdKind(f);if(!kind){const sn=await mdSniff(f);if(sn){kind=sn.k;try{f=new File([f],(f.name||'datei')+(MD_EXV.test(f.name||'')||MD_EXI.test(f.name||'')?'':sn.ext),{type:sn.type,lastModified:f.lastModified})}catch(e){}}}const F2=f;const M=kind==='v'?await mdMp4Meta(f):kind==='i'?await mdExif(f):{};
+ for(let n=0;n<L.length;n++){let f=L[n];if(L.length>3)toast(`Fotos werden gelesen … ${n+1}/${L.length}`,60000);let kind=mdKind(f);if(!kind){const sn=await mdSniff(f);if(sn){kind=sn.k;try{f=new File([f],(f.name||'datei')+(MD_EXV.test(f.name||'')||MD_EXI.test(f.name||'')?'':sn.ext),{type:sn.type,lastModified:f.lastModified})}catch(e){}}}const F2=f;const M=kind==='v'?await mdMp4Meta(f):kind==='i'?await mdExif(f):{};if(kind==='i'&&!o.film&&!M.cam&&M.lat==null)M.dim=await mdDims(f);
   const it={f:F2,kind,ts:M.ts||null,lat:M.lat??null,lon:M.lon??null,cls:o.film?(kind?'film':'beleg'):shClass(f,M)};it.g0=it.cls;items.push(it)}
  if(L.length>3)hideToast();UI.shr={items,film:items.filter(i=>i.cls==='film'),bk:items.filter(i=>i.cls==='beleg')};
- const R=UI.shr;if(!R.film.length){const bk=R.bk.map(i=>i.f);UI.shr=null;if(!bk.length)return toast('Keine Fotos oder Videos gefunden.');UI.bkPre=null;return bkRun({files:bk})}
+ const R=UI.shr;if(!R.film.length&&!R.bk.some(i=>i.kind)){const bk=R.bk.map(i=>i.f);UI.shr=null;if(!bk.length)return toast('Keine Fotos oder Videos gefunden.');UI.bkPre=null;return bkRun({files:bk})}
  if(R.bk.length)return shSortSheet();shPrep()}
 // Schritt 1: Film oder Beleg (nur bei gemischter Freigabe)
 function shThumbs(a,n){n=n||6;const L=a.slice(0,n);const more=a.length-L.length;return `<div class="shstrip">${L.map(i=>{if(i.kind&&!i.url)i.url=URL.createObjectURL(i.f);return i.kind==='i'?`<span style="background-image:url('${i.url}')"></span>`:i.kind==='v'?`<span><video src="${i.url}#t=0.5" muted playsinline preload="metadata"></video><b>${ic('play',9,2.6)}</b></span>`:`<span class="doc">${ic('note',16,2)}</span>`}).join('')}${more>0?`<span class="more">+${more}</span>`:''}</div>`}
@@ -6692,7 +6697,7 @@ function shSortSheet(){const R=UI.shr;const fi=R.items.filter(i=>i.g0==='film'),
   return `<div class="fgc on shc"><div class="fgh"><span class="fgi">${ic(g==='film'?'img':'wallet',17,2)}</span><span class="sp"><span class="fgt">${cnt(a)}</span><span class="fgs">${sub}</span></span></div>
    <div class="fgb">${shThumbs(a)}<div class="fgr"><div class="fgl">Verwenden für</div><div class="seg shseg2"><button type="button" class="${v==='film'?'on':''}" data-a="shCls" data-k="${g}" data-v="film">${ic('img',14,2)} Reise-Film</button><button type="button" class="${v==='beleg'?'on':''}" data-a="shCls" data-k="${g}" data-v="beleg">${ic('wallet',14,2)} Beleg</button></div>
    <div class="fghint">${v==='film'?'Die App ordnet sie gleich den Etappen, Ausflügen und Transfers zu.':'Läuft wie bisher durch die Buchungs-Auswertung.'}</div></div></div></div>`};
- sheet(`<div class="sht">${R.items.length} Dateien geteilt</div><div class="mut" style="margin:4px 0 14px">Die App hat vorsortiert – mit einem Tipp umstellen.</div>
+ sheet(`<div class="sht">${R.items.length} ${R.items.length===1?'Datei':'Dateien'} geteilt</div><div class="mut" style="margin:4px 0 14px">Die App hat vorsortiert – mit einem Tipp umstellen.</div>
   ${grp(fi,'film',`mit Aufnahmezeit${ts<fi.length?` (${ts} von ${fi.length})`:''}${ll?` · ${ll===fi.length?'alle':ll} mit Ort`:''}`)}${grp(bi,'beleg','ohne Kameradaten – Screenshot, PDF oder E-Mail')}
   ${btns(`<button class="btn p" style="flex:1" data-a="shSortGo">Weiter</button>`,`<button class="btn" data-a="shCancel">Abbrechen</button>`)}`)}
 function shPrep(){const R=UI.shr;R.list=R.items.filter(i=>i.cls==='film'&&i.kind);R.bkF=R.items.filter(i=>i.cls==='beleg').map(i=>i.f);
