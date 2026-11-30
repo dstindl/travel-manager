@@ -759,6 +759,57 @@ body.rselon main{padding-bottom:150px}
 .fmst{display:flex;flex-wrap:wrap;gap:6px;margin-top:14px}
 .fmst span{font-size:12px;font-weight:600;color:var(--ink2);background:var(--chip);border-radius:9px;padding:4px 9px}
 .fmhint{font-size:11.5px;color:var(--ink3);line-height:1.45;margin:8px 2px 0}
+/* Einheitliche Foto-Masken (Etappe → Ausflüge → Transfer) */
+.mlcard{padding:0;overflow:hidden}
+.mlrow{display:flex;align-items:center;border-top:1px solid var(--line2);position:relative}
+.mlcard>.mlrow:first-child,.mlsug>.mlrow:nth-child(2){border-top:0}
+.mlm{flex:1 1 0;min-width:0;display:flex;align-items:center;gap:11px;padding:10px 4px 10px 12px;text-align:left;color:var(--ink)}
+.mlrow.in .mlm{padding-left:30px}
+.mlrow.in:before{content:'';position:absolute;left:25px;top:0;bottom:0;border-left:2px solid var(--line)}
+.mlrow.in.last:before{bottom:50%}
+.mlrow.in:after{content:'';position:absolute;left:25px;top:50%;width:9px;border-top:2px solid var(--line)}
+.mlrow.sel{background:color-mix(in srgb,var(--acc) 7%,transparent)}
+.mlrow.fl{animation:fmfl 1.4s ease 2}
+.mlb{flex:none;width:30px;height:30px;border-radius:15px;display:flex;align-items:center;justify-content:center;font-size:12.5px;font-weight:800;position:relative;z-index:1;background:var(--card)}
+.mlb.st{border:1.8px solid var(--acc);color:var(--acc)}
+.mlb.tr{background:var(--chip);color:var(--ink2);width:26px;height:26px}
+.mlb.ex{background:color-mix(in srgb,#FF9F45 18%,var(--card));color:#FF9F45;width:26px;height:26px}
+.mlb.no{background:color-mix(in srgb,var(--err) 15%,var(--card));color:var(--err);width:26px;height:26px}
+.mlt{flex:1 1 0;min-width:0;display:block}
+.mlt .t{display:block;font-size:14.5px;font-weight:700;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.mlrow.in .mlt .t{font-size:13.5px;font-weight:600}
+.mlt .s{display:block;font-size:12px;color:var(--ink3);margin-top:1px;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.mlc{display:flex;gap:5px;margin-top:5px}
+.mlc span{font-size:11px;font-weight:700;color:var(--ink2);background:var(--chip);border-radius:8px;padding:2px 7px;display:inline-flex;gap:4px;align-items:center}
+.mlc span.no{color:var(--ink3);font-weight:600}
+.mlrb{flex:none;padding:0 12px 0 4px;display:flex;align-items:center}
+.mlra{flex:none;width:34px;height:34px;border-radius:17px;display:flex;align-items:center;justify-content:center}
+.mlra.add{background:var(--accs);color:var(--acc)}
+.mlra.rad{border:2px solid var(--line);width:28px;height:28px}
+.mlra.rad.on{border-color:var(--acc);background:var(--acc);color:var(--acct)}
+.mlra.chev{color:var(--ink3);width:18px}
+.mlsw{flex:none;width:40px;height:24px;border-radius:12px;background:var(--line);position:relative;margin-left:4px;transition:background .2s}
+.mlsw i{position:absolute;left:3px;top:3px;width:18px;height:18px;border-radius:9px;background:#fff;transition:left .2s}
+.mlsw.on{background:var(--acc)}.mlsw.on i{left:19px}
+.mlrow.flat .mlsw{margin-right:12px}
+.mlsug{background:var(--accs);border:1.5px solid color-mix(in srgb,var(--acc) 45%,transparent);border-radius:16px;overflow:hidden;margin-bottom:6px}
+.mlsug .mlrow{border-top:1px solid color-mix(in srgb,var(--acc) 20%,transparent)}
+.mlsug .mlb{background:var(--accs)}
+.mlsugl{font-size:11px;font-weight:700;color:var(--acc);padding:9px 12px 0;text-transform:uppercase;letter-spacing:.04em}
+.mllab{font-size:11.5px;font-weight:700;color:var(--ink3);margin:16px 2px 8px;text-transform:uppercase;letter-spacing:.04em}
+.mlchips{display:flex;flex-wrap:wrap;gap:7px;margin:0 0 10px}
+.mlchip{padding:7px 12px;border-radius:18px;background:var(--chip);font-size:13px;font-weight:600;color:var(--ink2);display:inline-flex;gap:6px;align-items:center}
+.mlchip.on{background:var(--ink);color:var(--bg)}
+.mlchip.off{opacity:.55}
+.mlbar{display:flex;gap:8px;margin:0 0 6px;align-items:center}
+.mlbar .btn.p{flex:1}
+.mlbar .mli{flex:none;width:40px;padding:0;justify-content:center}
+.mlinfo{display:none;font-size:12px;color:var(--ink3);line-height:1.45;margin:6px 2px 4px}
+.mlinfo.on{display:block}
+.mlsec{display:flex;align-items:center;gap:10px;margin:16px 0 8px}
+.mlsec .mlb{width:26px;height:26px;font-size:11px}
+.mlsec .sp{min-width:0;white-space:nowrap;overflow:hidden;text-overflow:ellipsis;font-size:14px}
+.mlsec .mlra{width:30px;height:30px}
 </style></head><body>
 <main id="main"></main>
 <button class="fab" id="fab" data-a="plus" hidden aria-label="Hinzufügen"></button>
@@ -1635,8 +1686,9 @@ function prCands(c){const out=[];S.stages.forEach((st,i)=>{if(st.gap||st.country
    Etappen-Assistent, KI-Zentrale. Arbeitet mit denselben Reisedaten wie 0.81.
    Vor der ersten Änderung eines Tages wird eine Tagessicherung angelegt.
    ====================================================== */
-const APP_VERSION='0.92_11';
+const APP_VERSION='0.92_12';
 const CHANGELOG=[
+ {v:'0.92_12',d:'30.11.2026',items:['Einheitliche Foto-Masken: Route → Fotos hinzufügen, Teilen → Zuordnen, Reise-Film → Kapitel und die Fotos einer Etappe bzw. eines Transfers nutzen jetzt dieselbe Liste – Etappe, darunter eingerückt ihre Ausflüge (orange) und der Transfer zur nächsten Etappe (Fahrzeug), mit denselben Zählern für Fotos und Videos','Oben jeweils dieselbe Länder-Leiste und, wo es passt, ein Kasten „Heute“ bzw. „Vorschlag“. Rechts je nach Aufgabe: + hinzufügen, Kreis auswählen, › öffnen; beim Kapitel schaltet ein Schalter den Transfer in den Film','Fotos einer Etappe: Kopf in derselben Zeilenform, Knöpfe „Fotos und Videos“, „Album“ und ⓘ (Hinweise zum Aufklappen), Abschnitte für Etappe und Ausflüge mit +, unten der Transfer zur nächsten Etappe']},
  {v:'0.92_11',d:'30.11.2026',items:['Teilen an die App: Fotos ohne Kameradaten (z. B. aus WhatsApp oder bearbeitet, Dateiname nur eine Nummer) landen nicht mehr in „Buchung einlesen“. Als Beleg gelten nur noch Screenshots (PNG oder bildschirmhohes Format) – und sobald Fotos oder Videos dabei sind, fragt die App vorher kurz nach (Reise-Film oder Beleg) statt direkt die Buchungs-Auswertung zu starten']},
  {v:'0.92_10',d:'30.11.2026',items:['Zurück aus Unterblättern: Wer im Reise-Film vom Kapitel zu den Fotos einer Etappe oder eines Transfers geht (und weiter zu einem Video-Ausschnitt), kommt mit Zurück jetzt Schritt für Schritt ins vorige Blatt statt bis zur Film-Seite. Tippen daneben oder Wischen schließt weiterhin alles auf einmal']},
  {v:'0.92_09',d:'30.11.2026',items:['Reise-Film, echte Strecken: neue Auswahl „Straßenverlauf bei Auto und Bus“ – Genau (jede Kurve), Weich (Standard: folgt der Straße ohne Zickzack, kleine Kurven und Serpentinen werden zu ruhigen Bögen) und Sehr weich (nur der große Verlauf). Die Straße bleibt dabei der Anker']},
@@ -5389,15 +5441,7 @@ function mdThumb(m,n){return `<button class="mdth${m.film===false?' off':''}${m.
 const mdMini=m=>`<span class="mdmini${m.k==='v'?' v':''}" data-mdt="${m.id}">${m.k==='v'?`<i>${ic('play',8,3)}</i>`:''}</span>`;
 function mdGrid(L){let n=0;return L.length?`<div class="mdgrid">${L.map(m=>mdThumb(m,m.film!==false?++n:0)).join('')}</div>`:''}
 const mdCnt=L=>{const i=L.filter(m=>m.k!=='v').length,v=L.filter(m=>m.k==='v').length;return [i?`${i} ${i===1?'Foto':'Fotos'}`:'',v?`${v} ${v===1?'Video':'Videos'}`:''].filter(Boolean).join(' · ')||'noch nichts'};
-function mdSheet(i,focusX){if(focusX===MD_TR)return mdTrSheet(i);const st=S.stages[i];if(!st)return;const d=stagesDated()[i];const all=mdOf(st.id).filter(m=>m.xid!==MD_TR);const trO=filmTrList().find(o=>o.st.id===st.id);const ex=exOf(i);UI.mdCtx={i};
- const sec=(t,xid,L)=>`<div class="mdsec" ${xid?`data-mdx="${xid}"`:''}><div class="mdsh"><span class="sp">${t}<span class="mut" style="font-weight:500"> · ${mdCnt(L)}</span></span><button class="btn sm" data-a="mdAdd" data-k="${i}" ${xid?`data-x="${xid}"`:''}>${ic('plus',14,2.2)}Hinzufügen</button></div>${mdGrid(L)}</div>`;
- const alb=st.album?`<div class="card" style="margin:0 0 12px;padding:0"><a class="row" href="${esc(st.album)}" target="_blank" rel="noopener" style="text-decoration:none;color:inherit"><div class="ic0">${ic('link',17)}</div><div class="sp"><div class="tt">Google-Fotos-Album öffnen</div><div class="ss">${esc(st.albumName||'verknüpft')}</div></div><span class="chev">${ic('link',14)}</span></a><button class="row" data-a="mdAlb" data-k="${i}" style="border-top:1px solid var(--line2)"><div class="ic0">${ic('pen',16)}</div><div class="sp"><div class="tt">Album-Link ändern</div></div></button></div>`:'';
- sheet(`<i data-mdsheet="${i}" data-mdk="st" hidden></i><div class="sht">Fotos · ${esc(pname(st))}</div><div class="mut" style="margin:4px 0 12px">Etappe ${stageNo()[st.id]} · ${dl(d.from)}–${dl(d.to)} · ${mdCnt(all)}</div>
- <div class="fbtn" style="margin:0 0 10px"><button class="btn sm p" data-a="mdAdd" data-k="${i}">${ic('plus',15,2.2)}Fotos und Videos</button>${st.album?'':`<button class="btn sm" data-a="mdAlb" data-k="${i}">${ic('link',15)}Google-Fotos-Album</button>`}</div>
- <div class="small mut" style="margin:0 2px 12px;line-height:1.45">„Fotos und Videos“ öffnet die Auswahl des Handys – dort sind auch eure Google-Fotos-Alben. Alles hier kommt automatisch in den Reise-Film; Nummern = Reihenfolge. Foto antippen = groß ansehen, Video antippen = Ausschnitt und Ton, × entfernt sofort (mit Rückgängig).</div>
- ${alb}${sec('Etappe',null,mdOf(st.id,null))}${ex.map(x=>sec('Ausflug · '+esc(x.name),x.id,mdOf(st.id,x.id))).join('')}
- ${trO?`<div class="card" style="padding:0;margin-top:12px">${row({icn:trO.leg&&trO.leg.main==='flight'?'plane':(trO.leg?trO.leg.icons[0]:'car'),t:`Fotos vom Transfer ${esc(trO.lab)}`,s:`${esc(pname(trO.pv))} → ${esc(pname(st))} · ${mdCnt(mdOf(st.id,MD_TR))}`,a:`data-a="mdOpen" data-k="${i}" data-x="${MD_TR}"`})}</div>`:''}
- <button class="btn gh" style="width:100%;margin-top:12px" data-a="filmOpen">${ic('film',16)}Zum Reise-Film</button>`);
+function mdSheet(i,focusX){if(focusX===MD_TR)return mdTrSheet(i);const st=S.stages[i];if(!st)return;UI.mdCtx={i};sheet(mlStageH(i));
  if(focusX)setTimeout(()=>{const e=document.querySelector(`#sheet [data-mdx="${focusX}"]`);if(e)e.scrollIntoView({block:'start',behavior:'smooth'})},200)}
 function mdItemSheet(id){const m=mdAll().find(x=>x.id===id);if(!m)return;const i=S.stages.findIndex(s=>s.id===m.sid);const st=S.stages[i];const L=mdOf(m.sid,m.xid);const k=L.indexOf(m);const ex=i>=0?exOf(i):[];const hasTr=!!(st&&filmTrList().some(o=>o.st.id===st.id));
  const vid=m.k==='v';const D=Math.max(.5,m.d||5);UI.mdTrim=vid?{a:m.a||0,b:m.b!=null?Math.min(D,m.b):D,d:D}:null;
@@ -5492,33 +5536,12 @@ function mdLbWire(el){const S0=$('#mdLbS'),im=$('#mdLbI');const P=new Map();let 
 // Zurück (Android, Randwisch) schließt zuerst das große Foto – das Fenster darunter bleibt offen
 {const c0=closeSheet;closeSheet=function(how){if(how==='pop'&&LB.open){const hs=LB.hs;mdLbClose();try{if(hs)history.pushState(hs,'')}catch(_){}return}return c0.apply(this,arguments)}}
 // ---------- Fotos vom Transfer (Zuordnung xid „_tr“ an der Ziel-Etappe) ----------
-function mdTrSheet(i){const st=S.stages[i];if(!st)return;const o=filmTrList().find(x=>x.st.id===st.id);const d=stagesDated()[i];const L=mdOf(st.id,MD_TR);const on=filmTrOn(st);UI.mdCtx={i};
- sheet(`<i data-mdsheet="${i}" data-mdk="tr" hidden></i><div class="sht">Fotos · Transfer ${esc(o?o.lab:'')}</div><div class="mut" style="margin:4px 0 12px">${o?esc(pname(o.pv))+' → ':''}${esc(pname(st))}${o&&o.leg?' · '+esc(o.leg.lab):''} · ${dl(d.from)} · ${mdCnt(L)}</div>
- <div class="fbtn" style="margin:0 0 10px"><button class="btn sm p" data-a="mdAdd" data-k="${i}" data-x="${MD_TR}">${ic('plus',15,2.2)}Fotos und Videos</button></div>
- <div class="small mut" style="margin:0 2px 12px;line-height:1.45">Fotos von unterwegs. Im Reise-Film fährt die Kamera dem Verkehrsmittel hinterher, und an jedem Foto hält sie kurz – das Foto springt groß ins Bild und bleibt danach klein auf der Karte stehen. Videos laufen danach. Nummern = Reihenfolge, × entfernt sofort (mit Rückgängig).</div>
- ${mdGrid(L)}
- <div class="card" style="padding:0;margin-top:12px"><div class="fmch"><div class="fmchm" style="cursor:default"><span class="sp"><span class="tt" style="display:block">Im Reise-Film als Verfolgungsfahrt</span><span class="ss" style="display:block">${on?'dabei – zwischen den Etappen':'nicht dabei'}</span></span></div><button class="fmtg${on?' on':''}" data-a="filmTr" data-k="${st.id}" data-r="md" aria-label="Transfer im Film ${on?'abwählen':'auswählen'}">${ic(on?'check':'plus',16,2.4)}</button></div></div>
- ${btns(`<button class="btn" style="flex:1" data-a="filmOpen">${ic('film',16)}Zum Reise-Film</button>`,`<button class="btn" data-a="close">Fertig</button>`)}`)}
+function mdTrSheet(i){const st=S.stages[i];if(!st)return;UI.mdCtx={i};sheet(mlTrH(i))}
 function trPhBtn(i){const st=S.stages[i];if(!st||!filmTrList().some(o=>o.st.id===st.id))return '';const n=mdOf(st.id,MD_TR).length;return `<span class="mn trpb${n?' on':''}" role="button" aria-label="Fotos vom Transfer" data-a="mdOpen" data-k="${i}" data-x="${MD_TR}">${ic('img',15,2)}${n?`<b>${n}</b>`:''}</span>`}
 function trPhRow(i){const st=S.stages[i];if(!st)return '';const L=mdOf(st.id,MD_TR);if(!L.length)return '';return `<button class="trph" data-a="mdOpen" data-k="${i}" data-x="${MD_TR}"><span style="display:inline-flex;color:var(--ink2)">${ic('img',14,2)}</span><span class="sp">${mdCnt(L)} von unterwegs</span><span class="mdstrip">${L.slice(0,4).map(mdMini).join('')}</span><span class="chev">${ic('chev',13)}</span></button>`}
 {const t0=trMenu;trMenu=function(i){const r=t0.apply(this,arguments);try{const st=S.stages[i];const c=$('#sheet .card');if(c&&st){const L=mdOf(st.id,MD_TR);c.insertAdjacentHTML('afterbegin',row({icn:'img',t:'Fotos vom Transfer',s:L.length?mdCnt(L)+' · für den Reise-Film':'Fotos von unterwegs für den Reise-Film',a:`data-a="mdOpen" data-k="${i}" data-x="${MD_TR}"`}))}}catch(e){}return r}}
 // ---------- Schnellwahl über „+“: Fotos zu Etappe oder Transfer ----------
-function mdQuickSheet(c){const all=stagesDated().filter(d=>!d.gap);if(!all.length)return;const T=iso(today());const cur=all.find(d=>iso(d.from)<=T&&T<iso(d.to))||all.find(d=>iso(d.from)===T);const cs=[...new Set(all.map(d=>S.stages[d.i].country))];
- c=c||UI.mdQc||(cur?S.stages[cur.i].country:(UI.rc&&cs.includes(UI.rc)?UI.rc:cs[0]));if(!cs.includes(c))c=cs[0];UI.mdQc=c;const ty=UI.mdQt||'st';const TR=filmTrList();const no=stageNo();
- const plus=`<span class="mdqa">${ic('plus',15,2.4)}</span>`;const cnt=L=>L.length?' · '+mdCnt(L):'';
- const stR=d=>{const st=S.stages[d.i];const L=mdOf(st.id,null);return row({left:`<div class="stn" style="width:26px;height:26px;font-size:11.5px;margin-right:2px">${no[st.id]}</div>`,t:esc(pname(st)),s:`${dl(d.from)}${d.nights?' – '+dl(d.to):''}${cnt(L)}`,a:`data-a="mdQuick" data-k="${d.i}"`,right:plus,nochev:1})};
- const exR=(d,x)=>{const L=mdOf(S.stages[d.i].id,x.id);return row({icn:'pin',t:esc(x.name),s:`${x.planned?dl(pd(x.planned)):'noch ohne Tag'}${cnt(L)}`,a:`data-a="mdQuick" data-k="${d.i}" data-x="${x.id}"`,right:plus,nochev:1})};
- const trR=o=>{const L=mdOf(o.st.id,MD_TR);return row({icn:o.leg?(o.leg.main==='flight'?'plane':o.leg.icons[0]):'car',t:`${esc(o.lab)} · ${esc(pname(o.pv))} → ${esc(pname(o.st))}`,s:`${esc(o.leg?o.leg.lab:'Transfer')} · ${dl(o.d.from)}${cnt(L)}`,a:`data-a="mdQuick" data-k="${o.d.i}" data-x="${MD_TR}"`,right:plus,nochev:1})};
- const exList=(ds,day)=>{let h='';ds.forEach(d=>{const ex=exOf(d.i).filter(x=>!day||x.planned===day).slice().sort((a,b)=>String(a.planned||'9').localeCompare(String(b.planned||'9')));if(!ex.length)return;h+=`<div class="mdqh">${no[S.stages[d.i].id]} · ${esc(pname(S.stages[d.i]))}</div>`+ex.map(x=>exR(d,x)).join('')});return h};
- const list=ds=>ty==='ex'?exList(ds):ty==='tr'?TR.filter(o=>ds.some(d=>d.i===o.d.i)).map(trR).join(''):ds.map(stR).join('');
- const empty={st:'Keine Etappen.',ex:`In ${esc(country(c).name)} sind noch keine Ausflüge eingeplant.`,tr:`In ${esc(country(c).name)} gibt es keine Transfers.`}[ty];
- const tdy=cur?(ty==='ex'?exList([cur],T):list([cur])):'';const body=list(all.filter(d=>S.stages[d.i].country===c));
- sheet(`<div class="sht">Fotos hinzufügen</div><div class="mut" style="margin:4px 0 12px;line-height:1.45">Wohin gehören die Fotos? Antippen öffnet die Fotoauswahl des Handys – auch mit euren Google-Fotos-Alben.</div>
- <div class="card" style="padding:0;margin-bottom:12px">${row({icn:'spark',t:'Automatisch zuordnen',s:'viele Fotos und Videos auf einmal – Vorschlag nach Aufnahmezeit und Ort',a:'data-a="shAuto"'})}</div>
- ${lbl('Oder selbst wählen: Fotos gehören zu')}<select class="fld" id="mdQt"><option value="st" ${ty==='st'?'selected':''}>Etappe – Fotos vom Ort</option><option value="ex" ${ty==='ex'?'selected':''}>Ausflug</option><option value="tr" ${ty==='tr'?'selected':''}>Transfer – Fotos von unterwegs</option></select>
- ${tdy?`<div class="lab" style="margin:14px 2px 6px">Heute</div><div class="card" style="padding:0">${tdy}</div>`:''}
- <div class="chips wrapc" style="margin:14px 0 10px">${cs.map(k=>`<button type="button" class="chip ${k===c?'on':''}" data-a="mdQc" data-k="${k}">${flag(k)} ${esc(country(k).name)}</button>`).join('')}</div>
- <div class="card" style="padding:0">${body||`<div class="small mut" style="padding:14px">${empty}</div>`}</div>`)}
+function mdQuickSheet(c){if(!stagesDated().some(d=>!d.gap))return;sheet(mlQuickH(c))}
 document.addEventListener('change',e=>{if(e.target&&e.target.id==='mdQt'){UI.mdQt=e.target.value;mdQuickSheet()}});
 function mdStageRow(i){const st=S.stages[i];if(!st)return '';const L=mdOf(st.id);const on=L.filter(m=>m.film!==false);const parts=[];const a=mdOf(st.id,null),t=mdOf(st.id,MD_TR),x=L.filter(m=>m.xid&&m.xid!==MD_TR);
  if(a.length)parts.push('Etappe '+a.length);if(x.length)parts.push('Ausflüge '+x.length);if(t.length)parts.push('Transfer '+t.length);
@@ -5799,18 +5822,7 @@ function filmCamSheet(){const y0=sheetOpen()?$('#sheet').scrollTop:0;const F=fil
    ${own&&L.length<6?`<select class="fld fmcsel" data-csadd="${c}"><option value="">+ Einstellung</option>${Object.keys(F3SHOT).map(k=>`<option value="${k}">${F3SHOT[k][0]}</option>`).join('')}</select>`:''}</div>`}).join('')}
   ${btns(own?`<button class="btn" data-a="filmCsReset">Zurücksetzen</button>`:`<button class="btn" data-a="filmCsOwn">Selbst anpassen</button>`,`<button class="btn p" style="flex:1" data-a="close">Fertig</button>`)}`);if(y0)$('#sheet').scrollTop=y0}
 // Kapitel: Etappen mit Fotos – Abwählen/Hinzufügen über die Fotos der Etappe
-function filmChSheet(c,flash){const ds=stagesDated().filter(d=>!d.gap&&S.stages[d.i].country===c);const F=filmCfg();const TR=filmTrList(c);const trOf=id=>TR.find(o=>o.st.id===id);
- const cnt=L=>{const on=L.filter(m=>m.film!==false);const i=on.filter(m=>m.k!=='v').length,v=on.filter(m=>m.k==='v').length;return `<span class="fmcn">${!L.length?'<span>noch nichts</span>':!on.length?'<span>nichts im Film</span>':`${i?`<span>${ic('img',12,2.2)}${i}</span>`:''}${v?`<span>${ic('play',10,2.6)}${v}</span>`:''}`}</span>`};
- const stRow=d=>{const st=S.stages[d.i];const L=mdOf(st.id).filter(m=>m.xid!==MD_TR);
-  return `<button class="row" data-a="mdOpen" data-k="${d.i}"><div class="stn" style="width:26px;height:26px;font-size:11.5px">${stageNo()[st.id]}</div><div class="sp"><div class="tt">${esc(pname(st))}</div><div class="ss">${dl(d.from)}${d.nights?' – '+dl(d.to):''}</div>${cnt(L)}</div><span class="chev">${ic('chev',14)}</span></button>`};
- const trIc=o=>ic(o.leg?(o.leg.main==='flight'?'plane':o.leg.icons[0]):'car',14,2.1);
- const trRow=o=>{const L=mdOf(o.st.id,MD_TR);
-  return `<div class="fmch fmtr${flash===o.st.id?' fl':''}" data-tr="${o.st.id}"><button class="fmchm" data-a="mdOpen" data-k="${o.d.i}" data-x="${MD_TR}"><span class="fmti">${trIc(o)}</span><span class="sp"><span class="tt" style="display:block">${esc(o.lab)} · ${esc(o.leg?o.leg.lab:'Transfer')}</span>${L.length?cnt(L):'<span class="ss" style="display:block">Verfolgungsfahrt · Fotos hinzufügen</span>'}</span></button><button class="fmtg on" data-a="filmTr" data-k="${o.st.id}" data-c="${c}" aria-label="Transfer aus dem Film nehmen">${ic('minus',16,2.4)}</button></div>`};
- const rows=ds.map(d=>{const o=trOf(S.stages[d.i].id);return (o&&filmTrOn(o.st)?trRow(o):'')+stRow(d)}).join('');const off=TR.filter(o=>!filmTrOn(o.st));
- sheet(`<div class="sht">${flag(c)} ${esc(country(c).name)}</div><div class="mut" style="margin:4px 0 12px">Kapitel im Reise-Film · ${F.off[c]?'abgewählt':'dabei'}</div><div class="card" style="padding:0">${rows}</div>
-  ${off.length?`<div class="lab" style="margin:18px 2px 6px">Transfers hinzufügen</div><div class="card" style="padding:0">${off.map(o=>`<div class="fmch"><button class="fmchm" data-a="filmTr" data-k="${o.st.id}" data-c="${c}"><span class="fmti off">${trIc(o)}</span><span class="sp"><span class="tt" style="display:block">${esc(o.lab)} · ${esc(pname(o.pv))} → ${esc(pname(o.st))}</span><span class="ss" style="display:block">${esc(o.leg?o.leg.lab:'Transfer')} · ${dl(o.d.from)}</span></span></button><button class="fmtg" data-a="filmTr" data-k="${o.st.id}" data-c="${c}" aria-label="Transfer hinzufügen">${ic('plus',16,2.4)}</button></div>`).join('')}</div>`:''}
-  ${TR.length?`<div class="small mut" style="margin:8px 4px 0;line-height:1.45">Hinzugefügte Transfers rücken an ihre Stelle zwischen den Etappen und laufen im Film als Verfolgungsfahrt; ihre Fotos erscheinen klein auf der Karte. Transfers mit Fotos sind automatisch dabei.</div>`:''}
-  ${btns(`<button class="btn ${F.off[c]?'p':''}" style="flex:1" data-a="filmTg" data-k="${c}">${F.off[c]?'Kapitel wieder aufnehmen':'Kapitel abwählen'}</button>`,`<button class="btn" data-a="close">Fertig</button>`)}`);
+function filmChSheet(c,flash){sheet(mlChapterH(c,flash));
  if(flash)setTimeout(()=>{const e=document.querySelector(`#sheet [data-tr="${flash}"]`);if(e)e.scrollIntoView({block:'center',behavior:'smooth'})},120)}
 Object.assign(window.KIA=window.KIA||{},{
  filmOpen:()=>{closeSheet();go('route',[{k:'film'}])},
@@ -6725,10 +6737,10 @@ function shAssignSheet(keepY){const R=UI.shr;if(!R)return;const y=keepY&&sheetOp
  if(y)$('#sheet').scrollTop=y}
 const shNorm=t=>String(t||'').toLowerCase().normalize('NFD').replace(/[\u0300-\u036f]/g,'').replace(/đ/g,'d');
 function shSearchH(q){const R=UI.shr;if(!R||!R.idx)return '';const w=shNorm(q).split(/\s+/).filter(Boolean);if(!w.length)return '';const L=R.idx.filter(e=>{const h=' '+shNorm(e.h).replace(/[^a-z0-9]+/g,' ');return w.every(x=>h.includes(' '+x))});
- return L.length?`<div class="card shopts">${L.slice(0,40).map(e=>R.opt(e.k,e.o.no!=null?e.o:Object.assign({},e.o,{icn:1}))).join('')}</div>${L.length>40?`<div class="small mut" style="margin:6px 2px 0">${L.length-40} weitere – genauer suchen</div>`:''}`:`<div class="small mut" style="margin:4px 2px 10px">Nichts gefunden für „${esc(q)}“.</div>`}
+ return L.length?`<div class="card mlcard">${L.slice(0,40).map(e=>R.opt(e.k)).join('')}</div>${L.length>40?`<div class="small mut" style="margin:6px 2px 0">${L.length-40} weitere – genauer suchen</div>`:''}`:`<div class="small mut" style="margin:4px 2px 10px">Nichts gefunden für „${esc(q)}“.</div>`}
 document.addEventListener('input',e=>{if(!e.target||e.target.id!=='shQ')return;const R=UI.shr;if(!R)return;R.q=e.target.value.trim();const r=$('#shRes'),c=$('#shCtys');if(r)r.innerHTML=R.q?shSearchH(R.q):'';if(c)c.style.display=R.q?'none':''});
 // Schritt 3: einzeln oder Gruppe umstellen – Vorschläge oben, darunter alle Etappen je Land (aufklappbar wie beim Reise-Film)
-function shChooser(ks,keep){const R=UI.shr;if(!R||!ks.length)return;const y0=keep&&sheetOpen()?$('#sheet').scrollTop:0;if(!keep){R.y=sheetOpen()?$('#sheet').scrollTop:0;R.open=null;R.q=''}R.ch=ks;const it=R.list[ks[0]];const cur=shKey(it.tgt);const ds=stagesDated().filter(d=>!d.gap);
+function shChooser(ks,keep){const R=UI.shr;if(!R||!ks.length)return;const y0=keep&&sheetOpen()?$('#sheet').scrollTop:0;if(!keep){R.y=sheetOpen()?$('#sheet').scrollTop:0;R.open=null;R.q='';R.cc=null}R.ch=ks;const it=R.list[ks[0]];const cur=shKey(it.tgt);const ds=stagesDated().filter(d=>!d.gap);
  const opts=[];const add=T=>{const k=shKey(T);if(k&&!opts.includes(k))opts.push(k)};if(it.sug)add(it.sug);
  const D=it.ts?iso(new Date(it.ts)):null;const on=D?ds.filter(d=>iso(d.from)<=D&&D<=iso(d.to)):[];
  on.forEach(d=>{const st=S.stages[d.i];add({sid:st.id,xid:null});if(filmTrList().some(o=>o.st.id===st.id)&&iso(d.from)===D)add({sid:st.id,xid:MD_TR});exOf(d.i).slice().sort((a,b)=>(b.planned===D)-(a.planned===D)).slice(0,4).forEach(x=>add({sid:st.id,xid:x.id}))});
@@ -6737,24 +6749,19 @@ function shChooser(ks,keep){const R=UI.shr;if(!R||!ks.length)return;const y0=kee
  const th=i=>i.kind==='v'?`<video src="${i.url}#t=0.5" muted playsinline preload="metadata"></video>`:`<i style="background-image:url('${i.url}')"></i>`;
  const stack=`<div class="shstk n${Math.min(3,ks.length)}">${ks.slice(0,3).map(k=>`<span>${th(R.list[k])}</span>`).join('')}</div>`;
  const optRow=(k,o)=>{const T=shTgt(k);const I=shTgtCard(T);const sel=k===cur;return `<button class="sho${sel?' on':''}${o&&o.sub?' sub':''}${o&&o.tr?' tr':''}" data-a="shSet" data-k="${k}">${o&&o.no!=null?`<span class="shn">${o.no}</span>`:`<span class="fgi">${ic(o&&o.star?'star':I.icn,o&&o.sub?14:16,2)}</span>`}<span class="sp"><span class="tt">${esc(o&&o.t||I.t)}</span><span class="ss">${o&&o.s!=null?o.s:esc(I.s)}</span></span>${sel?`<span class="shck">${ic('check',18,2.6)}</span>`:''}</button>`};
- // Länder: das Land der aktuellen Wahl bzw. des Aufnahmetags ist offen
- const cs=[...new Set(ds.map(d=>S.stages[d.i].country))];if(!R.open){R.open=new Set();const T=it.tgt||it.sug;const st=T&&S.stages.find(s=>s.id===T.sid);if(st)R.open.add(st.country);else if(on[0])R.open.add(S.stages[on[0].i].country);else if(ds.length)R.open.add(S.stages[(D&&D<iso(ds[0].from)?ds[0]:ds[ds.length-1]).i].country)}
- const cty=c=>{const L=ds.filter(d=>S.stages[d.i].country===c);const nx=L.reduce((a,d)=>a+exOf(d.i).length,0);const isOpen=R.open.has(c);const has=L.some(d=>{const sid=S.stages[d.i].id;return cur&&cur.split(':')[1]===sid});
-  return `<div class="fgc${isOpen?' on':''} shcty"><button class="fgh" data-a="shCty" data-k="${c}"><span class="fgi fl">${flag(c)}</span><span class="sp"><span class="fgt">${esc(country(c).name)}${has?` <span class="shdot"></span>`:''}</span><span class="fgs">${L.length} ${L.length===1?'Etappe':'Etappen'}${nx?` · ${nx} ${nx===1?'Ausflug':'Ausflüge'}`:''} · ${dl(L[0].from)} – ${dl(L[L.length-1].to)}</span></span><span class="fgch">${ic(isOpen?'up':'down',16,2.2)}</span></button>
-   ${isOpen?`<div class="fgb shlist">${L.map(d=>{const st=S.stages[d.i];const no=stageNo()[st.id];const o=filmTrList().find(o=>o.st.id===st.id);
-    return (o?optRow(shKey({sid:st.id,xid:MD_TR}),{sub:1,tr:1,t:`Transfer ${o.lab} · ${pname(o.pv)} → ${pname(st)}`,s:`${dl(d.from)} · unterwegs`}):'')
-     +optRow(shKey({sid:st.id,xid:null}),{no,t:pname(st),s:`${dl(d.from)}${d.nights?' – '+dl(d.to):''} · ${nN(d.nights)}`})
-     +exOf(d.i).map(x=>optRow(shKey({sid:st.id,xid:x.id}),{sub:1,t:x.name,s:`Ausflug${x.planned?' · '+dl(pd(x.planned)):''}`})).join('')}).join('')}</div>`:''}</div>`};
- R.opt=optRow;R.idx=[];ds.forEach(d=>{const st=S.stages[d.i];const c=st.country,fl=flag(c)+' ';const no=stageNo()[st.id];const o=filmTrList().find(o=>o.st.id===st.id);
+ // Land der Liste: aktuelle Wahl, sonst Vorschlag bzw. Aufnahmetag, sonst Reisebeginn/-ende
+ const cs=[...new Set(ds.map(d=>S.stages[d.i].country))];if(!R.cc||!cs.includes(R.cc)){const T=it.tgt||it.sug;const st=T&&S.stages.find(s=>s.id===T.sid);R.cc=st?st.country:on[0]?S.stages[on[0].i].country:ds.length?S.stages[(D&&D<iso(ds[0].from)?ds[0]:ds[ds.length-1]).i].country:cs[0]}
+ const EK={};cs.forEach(c=>mlEntries(c).forEach(e=>{EK[mlKey(e)]=e}));const pick=(k,flat)=>{const e=EK[k];return e?mlRow(flat?Object.assign({},e,{last:true}):e,{a:`data-a="shSet" data-k="${k}"`,right:'rad',on:k===cur,cls:flat?'flat':''}):''};
+ R.opt=(k)=>pick(k,true);R.idx=[];ds.forEach(d=>{const st=S.stages[d.i];const c=st.country,fl=flag(c)+' ';const no=stageNo()[st.id];const o=filmTrList().find(o=>o.st.id===st.id);
   if(o)R.idx.push({k:shKey({sid:st.id,xid:MD_TR}),h:`transfer ${o.lab} ${pname(o.pv)} ${pname(st)} ${country(c).name}`,o:{t:`Transfer ${o.lab} · ${pname(o.pv)} → ${pname(st)}`,s:`${fl}${dl(d.from)} · unterwegs`}});
   R.idx.push({k:shKey({sid:st.id,xid:null}),h:`${pname(st)} etappe ${no} ${country(c).name}`,o:{no,t:pname(st),s:`${fl}${dl(d.from)}${d.nights?' – '+dl(d.to):''} · ${nN(d.nights)}`}});
   exOf(d.i).forEach(x=>R.idx.push({k:shKey({sid:st.id,xid:x.id}),h:`${x.name} ausflug ${pname(st)} ${country(c).name}`,o:{t:x.name,s:`${fl}Ausflug · Etappe ${no} ${esc(pname(st))}${x.planned?' · '+dl(pd(x.planned)):''}`}}))});
- sheet(`<div class="shchh">${stack}<div class="sp"><div class="sht" style="margin:0">${ks.length>1?'Gruppe zuordnen':it.kind==='v'?'Video zuordnen':'Foto zuordnen'}</div><div class="mut">${esc(head)}</div>${near?`<div class="small mut" style="margin-top:2px">${ic('pin',11,2.2)} ${esc(near)}</div>`:''}</div></div>
-  ${opts.length?`<div class="shsec">${D?'Passend zum Aufnahmetag':'Vorschlag'}</div><div class="card shopts">${opts.map(k=>optRow(k,it.sug&&shKey(it.sug)===k?{star:1,s:`Vorschlag${it.why?' · '+esc(it.why):''} · ${esc(shTgtCard(shTgt(k)).s)}`}:null)).join('')}</div>`:''}
+ sheet(`<div class="shchh">${stack}<div class="sp"><div class="sht" style="margin:0">${ks.length>1?`${ks.length} ${ks.every(k=>R.list[k].kind==='v')?'Videos':'Fotos'} zuordnen`:it.kind==='v'?'Video zuordnen':'Foto zuordnen'}</div><div class="mut">${esc(head)}</div>${near?`<div class="small mut" style="margin-top:2px">${ic('pin',11,2.2)} ${esc(near)}</div>`:''}</div></div>
+  ${opts.length?`<div class="mlsug" style="margin-top:12px"><div class="mlsugl">${it.sug?'Vorschlag'+(it.why?' · '+esc(it.why):' · nach Ort und Zeit'):'Passend zum Aufnahmetag'}</div>${opts.map(k=>pick(k,true)).join('')}</div>`:''}
   ${!opts.length&&D&&ds.length&&(D<iso(ds[0].from)||D>iso(ds[ds.length-1].to))?`<div class="shnote">${ic('info',15,2)}<span>Aufgenommen ${D<iso(ds[0].from)?'vor':'nach'} der Reise – bitte unten eine Etappe oder einen Ausflug wählen.</span></div>`:''}
-  <div class="shsec">Alle Etappen und Ausflüge</div><label class="shq">${ic('search',16,2.2)}<input id="shQ" type="search" placeholder="Etappe, Transfer oder Ausflug suchen" autocomplete="off" value="${esc(R.q||'')}"></label>
-  <div id="shRes">${R.q?shSearchH(R.q):''}</div><div id="shCtys"${R.q?' style="display:none"':''}>${cs.map(cty).join('')}</div>
-  <div class="card shopts" style="margin-top:4px"><button class="sho red" data-a="shSet" data-k="-"><span class="fgi">${ic('x',16,2.2)}</span><span class="sp"><span class="tt">Nicht übernehmen</span><span class="ss">${ks.length>1?'Diese Fotos':'Dieses Foto'} bleibt draußen</span></span></button></div>
+  <div class="mllab">Oder selbst wählen</div><label class="shq">${ic('search',16,2.2)}<input id="shQ" type="search" placeholder="Etappe, Transfer oder Ausflug suchen" autocomplete="off" value="${esc(R.q||'')}"></label>
+  <div id="shRes">${R.q?shSearchH(R.q):''}</div><div id="shCtys"${R.q?' style="display:none"':''}>${mlChips(cs,R.cc,k=>`data-a="shCc" data-k="${k}"`)}<div class="card mlcard">${mlEntries(R.cc).map(e=>pick(mlKey(e))).join('')}</div></div>
+  <div class="card mlcard" style="margin-top:12px"><div class="mlrow flat"><button class="mlm" data-a="shSet" data-k="-"><span class="mlb no">${ic('x',13,2.4)}</span><span class="mlt"><span class="t">Nicht übernehmen</span><span class="s">${ks.length>1?'Diese Fotos bleiben':'Dieses Foto bleibt'} draußen</span></span></button></div></div>
   ${btns(`<button class="btn" style="flex:1" data-a="shBack">Zurück</button>`)}`);if(y0)$('#sheet').scrollTop=y0}
 async function shDoImport(){const R=UI.shr;if(!R)return;const use=R.list.filter(i=>!i.skip&&i.tgt);const imgs=use.filter(i=>i.kind==='i'),vids=use.filter(i=>i.kind==='v');closeSheet();let ok=0,bad=0;
  for(let n=0;n<imgs.length;n++){const it=imgs[n];toast(`Fotos werden gespeichert … ${n+1}/${imgs.length}`,60000);try{const r=await mdImg(it.f);const id=mdNew();await mdStore(id,r.full,r.th,'image/jpeg');const T=it.tgt;
@@ -6877,7 +6884,7 @@ function filmTbOf(c){const F=filmCfg();const t=F.tb&&F.tb[c];if(!t||!t.on)return
   const h=`<div class="card ftb" style="padding:0 14px;margin:0 0 12px"><button class="fgr fgtg" data-a="tbTog" data-c="${c}"><span class="sp"><span class="fgtt">Titelbild</span><span class="fghint" style="margin:3px 0 0">erscheint zum Kapitelanfang, dann fliegt der Globus weiter</span></span><span class="fmsw${on?' on':''}"><i></i></span></button>
    ${on?(m?`<div class="fgr" style="display:flex;gap:12px;align-items:center"><span class="tbth" data-mdt="${m.id}"></span><div class="sp"><div style="font-weight:600">${m.xid==='_tb'?'Eigenes Titelbild':esc(st?pname(st):'')}${m.cap?' · '+esc(m.cap):''}</div><div class="fghint" style="margin:2px 0 8px">${F.tb[c].mid?'gewählt':'Vorschlag: euer erstes Foto des Landes'}</div><div class="fbtn" style="margin:0"><button class="btn sm" data-a="tbPick" data-c="${c}">Anderes Foto</button><button class="btn sm" data-a="tbUp" data-c="${c}">Hochladen</button></div></div></div>`
     :`<div class="fgr"><div class="fghint" style="margin:0 0 8px">Noch kein Foto in diesem Land.</div><button class="btn sm" data-a="tbUp" data-c="${c}">${ic('plus',14,2.2)}Titelbild hochladen</button></div>`):''}</div>`;
-  const mu=document.querySelector('#sheet .mut');if(mu)mu.insertAdjacentHTML('afterend',h);mdHydrate()}catch(e){console.warn(e)}return r}}
+  const mu=document.querySelector('#sheet .mlchips')||document.querySelector('#sheet .mut');if(mu)mu.insertAdjacentHTML('afterend',h);mdHydrate()}catch(e){console.warn(e)}return r}}
 function tbPickSheet(c){const L=filmTbCands(c);const cur=filmTbOf(c);
  sheet(`<div class="sht">Titelbild · ${flag(c)} ${esc(country(c).name)}</div><div class="mut" style="margin:4px 0 12px">Foto antippen zum Wählen</div><div class="mdgrid">${L.map(m=>`<button class="mdth${m.id===cur?' tbon':''}" data-a="tbSet" data-c="${c}" data-k="${m.id}" data-mdt="${m.id}">${m.id===cur?`<span class="mdn">${ic('check',11,3)}</span>`:''}</button>`).join('')}</div>
   ${btns(`<button class="btn" style="flex:1" data-a="tbUp" data-c="${c}">${ic('plus',14,2.2)}Hochladen</button>`,`<button class="btn" data-a="filmCh" data-k="${c}">Zurück</button>`)}`)}
@@ -7236,6 +7243,83 @@ const fSheetParent=()=>{if(!sheetOpen())return null;const ch=$('#sheet #chsMark'
 ['mdOpen','mdTap','mdItem'].forEach(k=>{const o0=KIA[k];if(typeof o0!=='function')return;KIA[k]=function(el){const par=fSheetParent();const r=o0.apply(this,arguments);try{const now=fSheetParent();const same=par&&now&&par.f===now.f&&JSON.stringify(par.a)===JSON.stringify(now.a);if(par&&sheetOpen()&&!same&&!(typeof LB!=='undefined'&&LB.open))sheetSub(par)}catch(e){}return r}});
 // Nach dem Speichern im Video-Ausschnitt zurück in die Fotoliste über den Verlauf (sonst bliebe ein leerer Zurück-Schritt)
 {const r0=mdReturn;mdReturn=function(m){const top=NAV.subs[NAV.subs.length-1];if(top&&top.re.f==='mdSheet'&&history.state&&history.state.sub&&UI.mdRet!=='film'){history.back();return}return r0.apply(this,arguments)}}
+// ===================== Einheitliche Foto-Masken: eine Liste für Etappen, Ausflüge und Transfers =====================
+// Genutzt von: Route → Fotos hinzufügen · Teilen → Zuordnen · Reise-Film → Kapitel · Fotos einer Etappe / eines Transfers.
+// Reihenfolge überall: (Anreise ins Land) → Etappe → ihre Ausflüge (eingerückt, Ausflugsfarbe) → Transfer zur nächsten Etappe (eingerückt, Fahrzeug).
+// Rechts je nach Aufgabe: + hinzufügen · Kreis auswählen · › öffnen; beim Kapitel zusätzlich der Schalter „im Film“ am Transfer.
+const mlTrIc=o=>o&&o.leg?(o.leg.main==='flight'?'plane':(o.leg.icons&&o.leg.icons[0])||'car'):'car';
+function mlCnt(L,film){const on=film?L.filter(m=>m.film!==false):L;const i=on.filter(m=>m.k!=='v').length,v=on.filter(m=>m.k==='v').length;
+ return `<span class="mlc">${!L.length?'<span class="no">noch nichts</span>':film&&!on.length?'<span class="no">nichts im Film</span>':`${i?`<span>${ic('img',11,2.2)}${i}</span>`:''}${v?`<span>${ic('play',9,2.6)}${v}</span>`:''}`}</span>`}
+function mlBadge(e){return e.kind==='st'?`<span class="mlb st">${e.no!=null?e.no:''}</span>`:e.kind==='ex'?`<span class="mlb ex">${ic('pin',13,2.2)}</span>`:`<span class="mlb tr">${ic(e.icn||'car',13,2)}</span>`}
+// e: Eintrag aus mlEntries · m: {a: Aktion der Zeile, right:'add'|'rad'|'chev', on, sw:{on,a,lab}, cls, da: weitere Attribute, stat: nur Anzeige}
+function mlRow(e,m){m=m||{};const R=m.right==='add'?`<span class="mlra add">${ic('plus',16,2.4)}</span>`:m.right==='rad'?`<span class="mlra rad${m.on?' on':''}">${m.on?ic('check',14,3):''}</span>`:m.right==='chev'?`<span class="mlra chev">${ic('chev',14,2.2)}</span>`:'';
+ const body=`${mlBadge(e)}<span class="mlt"><span class="t">${esc(e.t)}</span><span class="s">${e.s||''}</span>${e.L?mlCnt(e.L,e.film):''}</span>`;
+ const cls=`mlrow${e.kind!=='st'&&!(m.cls||'').includes('flat')?' in':''}${e.last?' last':''}${m.on?' sel':''}${m.cls?' '+m.cls:''}`;
+ if(m.stat)return `<div class="${cls}"><div class="mlm">${body}</div></div>`;
+ return `<div class="${cls}" ${m.da||''}><button class="mlm" ${m.a||''}>${body}</button>${m.sw?`<button class="mlsw${m.sw.on?' on':''}" ${m.sw.a} aria-label="${esc(m.sw.lab||'')}" aria-pressed="${m.sw.on?'true':'false'}"><i></i></button>`:''}${R?`<button class="mlrb" ${m.a||''} tabindex="-1" aria-hidden="true">${R}</button>`:''}</div>`}
+function mlChips(cs,cur,attr,offOf){return `<div class="mlchips">${cs.map(k=>`<button type="button" class="mlchip${k===cur?' on':''}${offOf&&offOf(k)?' off':''}" ${attr(k)}>${flag(k)} ${esc(country(k).name)}</button>`).join('')}</div>`}
+const mlCountries=()=>[...new Set(stagesDated().filter(d=>!d.gap).map(d=>S.stages[d.i].country))];
+const mlAct=(a,e)=>`data-a="${a}" data-k="${e.i}"${e.key.xid?` data-x="${e.key.xid}"`:''}`;
+function mlTrE(o,film){return {kind:'tr',icn:mlTrIc(o),o,t:`${o.lab} · ${o.leg?o.leg.lab:'Transfer'} · ${pname(o.pv)} → ${pname(o.st)}`,s:`${dl(o.d.from)} · unterwegs`,L:mdOf(o.st.id,MD_TR),film,key:{sid:o.st.id,xid:MD_TR},i:o.d.i}}
+function mlStE(d,film){const st=S.stages[d.i];return {kind:'st',no:stageNo()[st.id],d,st,t:pname(st),s:`${dl(d.from)}${d.nights?' – '+dl(d.to):''} · ${nN(d.nights)}`,L:mdOf(st.id,null),film,key:{sid:st.id,xid:null},i:d.i}}
+function mlExE(d,x,film){const st=S.stages[d.i];return {kind:'ex',x,t:x.name,s:`Ausflug${x.planned?' · '+dl(pd(x.planned)):''}`,L:mdOf(st.id,x.id),film,key:{sid:st.id,xid:x.id},i:d.i}}
+// alle Einträge eines Landes in Listen-Reihenfolge
+function mlEntries(c,film){const ds=stagesDated().filter(d=>!d.gap&&S.stages[d.i].country===c);const TR=filmTrList();const out=[];
+ ds.forEach((d,j)=>{const st=S.stages[d.i];if(j===0){const o=TR.find(x=>x.st.id===st.id);if(o)out.push(mlTrE(o,film))}
+  out.push(mlStE(d,film));exOf(d.i).slice().sort((a,b)=>String(a.planned||'9').localeCompare(String(b.planned||'9'))).forEach(x=>out.push(mlExE(d,x,film)));
+  const nx=ds[j+1];if(nx){const o=TR.find(x=>x.st.id===S.stages[nx.i].id);if(o)out.push(mlTrE(o,film))}});
+ out.forEach((e,k)=>{if(e.kind!=='st'){const n=out[k+1];e.last=!n||n.kind==='st'}});return out}
+const mlKey=e=>shKey(e.key);
+// ---------- 1) Route → Fotos und Videos hinzufügen ----------
+function mlQuickH(c){const all=stagesDated().filter(d=>!d.gap);const T=iso(today());const cur=all.find(d=>iso(d.from)<=T&&T<iso(d.to))||all.find(d=>iso(d.from)===T);const cs=mlCountries();
+ c=c||UI.mdQc||(cur?S.stages[cur.i].country:(UI.rc&&cs.includes(UI.rc)?UI.rc:cs[0]));if(!cs.includes(c))c=cs[0];UI.mdQc=c;
+ const E=mlEntries(c);const rowA=e=>mlRow(e,{a:mlAct('mdQuick',e),right:'add'});
+ let tdy='';if(cur){const st=S.stages[cur.i];const L=mlEntries(st.country).filter(e=>(e.kind==='st'&&e.st===st)||(e.kind==='ex'&&e.key.sid===st.id&&e.x.planned===T)||(e.kind==='tr'&&e.o.st.id===st.id&&iso(e.o.d.from)===T));
+  L.forEach((e,k)=>{if(e.kind!=='st')e.last=k===L.length-1||L[k+1].kind==='st'});tdy=L.map(e=>mlRow(Object.assign({},e,e.kind==='st'?{s:e.s.replace(/ · \d+ N\S+$/,'')+' · Tag '+(Math.round((pd(T)-pd(iso(cur.from)))/864e5)+1)}:{}),{a:mlAct('mdQuick',e),right:'add'})).join('')}
+ return `<div class="sht">Fotos und Videos hinzufügen</div><div class="mut" style="margin:4px 0 12px;line-height:1.45">Wohin gehören die Fotos? + öffnet die Fotoauswahl des Handys – auch mit euren Google-Fotos-Alben.</div>
+ <div class="card" style="padding:0;margin-bottom:12px">${row({icn:'spark',t:'Automatisch zuordnen',s:'viele Fotos und Videos auf einmal – nach Aufnahmezeit und Ort',a:'data-a="shAuto"'})}</div>
+ ${tdy?`<div class="mlsug"><div class="mlsugl">Heute</div>${tdy}</div>`:''}
+ <div class="mllab">Alle Etappen</div>${mlChips(cs,c,k=>`data-a="mdQc" data-k="${k}"`)}
+ <div class="card mlcard">${E.map(rowA).join('')||'<div class="small mut" style="padding:14px">Keine Etappen.</div>'}</div>`}
+// ---------- 3) Reise-Film → Kapitel ----------
+function mlChapterH(c,flash){const F=filmCfg();const E=mlEntries(c,true);const cs=mlCountries();
+ const rows=E.map(e=>mlRow(e,{a:mlAct('mdOpen',e),right:'chev',cls:e.kind==='tr'&&flash===e.o.st.id?'fl':'',da:e.kind==='tr'?`data-tr="${e.o.st.id}"`:'',
+  sw:e.kind==='tr'?{on:filmTrOn(e.o.st),a:`data-a="filmTr" data-k="${e.o.st.id}" data-c="${c}"`,lab:`${e.o.lab} im Reise-Film`}:null})).join('');
+ const nTr=E.filter(e=>e.kind==='tr').length;
+ return `<div class="sht">${flag(c)} ${esc(country(c).name)}</div><div class="mut" style="margin:4px 0 12px">Kapitel im Reise-Film · ${F.off[c]?'abgewählt':'dabei'}</div>
+  ${mlChips(cs,c,k=>`data-a="filmCh" data-k="${k}"`,k=>!!F.off[k])}
+  <div class="mllab">Etappen, Ausflüge, Transfers</div><div class="card mlcard">${rows}</div>
+  ${nTr?`<div class="small mut" style="margin:8px 4px 0;line-height:1.45">Zeile antippen öffnet die Fotos. Der Schalter am Transfer nimmt ihn als Verfolgungsfahrt in den Film – Transfers mit Fotos sind automatisch dabei.</div>`:''}
+  ${btns(`<button class="btn ${F.off[c]?'p':''}" style="flex:1" data-a="filmTg" data-k="${c}">${F.off[c]?'Kapitel wieder aufnehmen':'Kapitel abwählen'}</button>`,`<button class="btn" data-a="close">Fertig</button>`)}`}
+// ---------- 4) Fotos einer Etappe / eines Transfers ----------
+function mlSecH(e,i,xid,L,title){return `<div class="mdsec" ${xid?`data-mdx="${xid}"`:''}><div class="mlsec">${mlBadge(e)}<span class="sp"><b>${esc(title)}</b><span class="mut"> · ${mdCnt(L)}</span></span><button class="mlra add" data-a="mdAdd" data-k="${i}" ${xid?`data-x="${xid}"`:''} aria-label="Fotos hinzufügen">${ic('plus',15,2.4)}</button></div>${mdGrid(L)}</div>`}
+function mlInfoH(id,txt){const on=UI.mlInfo===id;return `<div class="mlinfo${on?' on':''}" id="mlInfo">${txt}</div>`}
+function mlStageH(i){const st=S.stages[i];const d=stagesDated()[i];const E=mlEntries(st.country);const me=E.find(e=>e.kind==='st'&&e.st===st)||mlStE(d);const all=mdOf(st.id).filter(m=>m.xid!==MD_TR);
+ const head=mlRow(Object.assign({},me,{s:`Etappe ${me.no} · ${dl(d.from)} – ${dl(d.to)}`,L:all}),{stat:1,cls:'flat'});
+ const k0=E.indexOf(me);const trIn=k0>0&&E[k0-1].kind==='tr'&&!E.slice(0,k0-1).some(e=>e.kind==='st')?E[k0-1]:null;let k1=k0+1;while(k1<E.length&&E[k1].kind==='ex')k1++;const trOut=E[k1]&&E[k1].kind==='tr'?E[k1]:null;
+ const ex=exOf(i).slice().sort((a,b)=>String(a.planned||'9').localeCompare(String(b.planned||'9')));
+ const alb=st.album?`<a class="btn sm" href="${esc(st.album)}" target="_blank" rel="noopener">${ic('link',15)}Album</a>`:`<button class="btn sm" data-a="mdAlb" data-k="${i}">${ic('link',15)}Album</button>`;
+ const tr=e=>`<div class="card mlcard" style="margin-top:12px">${mlRow(Object.assign({},e,{last:true}),{a:mlAct('mdOpen',e),right:'chev',cls:'flat'})}</div>`;
+ return `<i data-mdsheet="${i}" data-mdk="st" hidden></i><div class="sht">Fotos · ${esc(pname(st))}</div>
+  <div class="card mlcard" style="margin:8px 0 12px">${head}</div>
+  <div class="mlbar"><button class="btn sm p" data-a="mdAdd" data-k="${i}">${ic('plus',15,2.2)}Fotos und Videos</button>${alb}<button class="btn sm mli" data-a="mlInfo" data-k="st" aria-label="Hinweise">${ic('info',16,2)}</button></div>
+  ${mlInfoH('st',`„Fotos und Videos“ öffnet die Auswahl des Handys – dort sind auch eure Google-Fotos-Alben. Alles hier kommt automatisch in den Reise-Film; Nummern = Reihenfolge. Foto antippen = groß ansehen, Video antippen = Ausschnitt und Ton, × entfernt sofort (mit Rückgängig).${st.album?` <button class="lnk" data-a="mdAlb" data-k="${i}">Album-Link ändern</button>`:''}`)}
+  ${trIn?tr(trIn):''}
+  ${mlSecH(me,i,null,mdOf(st.id,null),'Etappe')}${ex.map(x=>mlSecH({kind:'ex'},i,x.id,mdOf(st.id,x.id),x.name)).join('')}
+  ${trOut?tr(trOut):''}
+  <button class="btn gh" style="width:100%;margin-top:12px" data-a="filmOpen">${ic('film',16)}Zum Reise-Film</button>`}
+function mlTrH(i){const st=S.stages[i];const o=filmTrList().find(x=>x.st.id===st.id);const d=stagesDated()[i];const L=mdOf(st.id,MD_TR);const on=filmTrOn(st);
+ const e=o?mlTrE(o):{kind:'tr',icn:'car',t:'Transfer',s:dl(d.from),L};
+ return `<i data-mdsheet="${i}" data-mdk="tr" hidden></i><div class="sht">Fotos · Transfer ${esc(o?o.lab:'')}</div>
+  <div class="card mlcard" style="margin:8px 0 12px">${mlRow(Object.assign({},e,{L}),{stat:1,cls:'flat'})}</div>
+  <div class="mlbar"><button class="btn sm p" data-a="mdAdd" data-k="${i}" data-x="${MD_TR}">${ic('plus',15,2.2)}Fotos und Videos</button><button class="btn sm mli" data-a="mlInfo" data-k="tr" aria-label="Hinweise">${ic('info',16,2)}</button></div>
+  ${mlInfoH('tr','Fotos von unterwegs. Im Reise-Film fährt die Kamera dem Verkehrsmittel hinterher, und an jedem Foto hält sie kurz – das Foto springt groß ins Bild und bleibt danach klein auf der Karte stehen. Videos laufen danach. Nummern = Reihenfolge, × entfernt sofort (mit Rückgängig).')}
+  <div class="mlsec">${mlBadge(e)}<span class="sp"><b>Unterwegs</b><span class="mut"> · ${mdCnt(L)}</span></span><button class="mlra add" data-a="mdAdd" data-k="${i}" data-x="${MD_TR}" aria-label="Fotos hinzufügen">${ic('plus',15,2.4)}</button></div>${mdGrid(L)}
+  <div class="card mlcard" style="margin-top:12px"><div class="mlrow flat"><div class="mlm"><span class="mlb tr">${ic('film',13,2)}</span><span class="mlt"><span class="t">Im Reise-Film als Verfolgungsfahrt</span><span class="s">${on?'dabei – zwischen den Etappen':'nicht dabei'}</span></span></div><button class="mlsw${on?' on':''}" data-a="filmTr" data-k="${st.id}" data-r="md" aria-label="Transfer im Reise-Film" aria-pressed="${on}"><i></i></button></div></div>
+  ${btns(`<button class="btn" style="flex:1" data-a="filmOpen">${ic('film',16)}Zum Reise-Film</button>`,`<button class="btn" data-a="close">Fertig</button>`)}`}
+Object.assign(window.KIA=window.KIA||{},{
+ mlInfo:(el)=>{const k=el.dataset.k;UI.mlInfo=UI.mlInfo===k?null:k;const b=$('#mlInfo');if(b)b.classList.toggle('on',UI.mlInfo===k)},
+ shCc:(el)=>{const R=UI.shr;if(!R||!R.ch)return;R.cc=el.dataset.k;shChooser(R.ch,1)}});
 // ---------- Start ----------
 applyTheme();
 (function start(){let raw=null;try{raw=localStorage.getItem(STORE)}catch(e){}
