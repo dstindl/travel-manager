@@ -845,6 +845,8 @@ body.rselon main{padding-bottom:150px}
 .btn.mddelgo{background:var(--err);color:#fff;border-color:var(--err)}
 .mlb.tool{background:var(--chip);color:var(--ink2);width:26px;height:26px}
 .btn.mddelgo{color:var(--bg)}
+.prog1.ind{position:relative;overflow:hidden}.prog1.ind i{position:absolute;left:-40%;width:40%!important;animation:shind 1.1s ease-in-out infinite}
+@keyframes shind{0%{left:-40%}100%{left:100%}}
 </style></head><body>
 <main id="main"></main>
 <button class="fab" id="fab" data-a="plus" hidden aria-label="Hinzufügen"></button>
@@ -1721,8 +1723,9 @@ function prCands(c){const out=[];S.stages.forEach((st,i)=>{if(st.gap||st.country
    Etappen-Assistent, KI-Zentrale. Arbeitet mit denselben Reisedaten wie 0.81.
    Vor der ersten Änderung eines Tages wird eine Tagessicherung angelegt.
    ====================================================== */
-const APP_VERSION='0.92_21';
+const APP_VERSION='0.92_22';
 const CHANGELOG=[
+ {v:'0.92_22',d:'30.11.2026',items:['Teilen an die App: Das große Startbild verschwindet jetzt sofort. Die geteilten Fotos werden direkt an die App übergeben statt erst einzeln zwischengespeichert, die App zeigt den Fortschritt („Fotos werden gelesen … 21 von 50“) und danach die Zuordnung.','Fehlersuche: Klappt eine Aktion nicht, erscheint jetzt eine kurze Meldung mit dem Grund, statt dass einfach nichts passiert.']},
  {v:'0.92_21',d:'30.11.2026',items:['Fotos schärfer: Beim Hinzufügen werden Fotos jetzt hochwertig verkleinert (keine treppigen Kanten mehr bei feinen Strukturen) und mit bis zu 2400 statt 1600 Pixeln gespeichert. Gilt für neu hinzugefügte Fotos; ein Foto braucht dadurch etwa doppelt so viel Speicher.','Reise-Film: Fotos werden beim Abspielen einmal passend und hochwertig skaliert – ruhiger beim Zoomen, schärfer in Collagen und kleinen Fotokarten.','Neu unter Format und Fotos: Videoqualität Standard (720p) oder Full HD (1080p). Full HD ist deutlich schärfer, die Datei etwa doppelt so groß.']},
  {v:'0.92_20',d:'30.11.2026',items:['Reise-Film: Nach der Ankunft eines Transfers schwenkt die Kamera nicht mehr in die Gesamtansicht der Strecke, sie bleibt am Ankunftsort. Das Länder-Banner erscheint dort, danach geht es direkt zur Etappe.','„Dauer je Foto beim Transport“ gilt jetzt genau (vorher 10 % kürzer).','„Linie vom Foto zum Fahrzeug“ ist neu und wurde einmalig eingeschaltet, auch in den Vorlagen. Abschalten geht weiterhin unter Transfers.']},
  {v:'0.92_19',d:'30.11.2026',items:['Reise-Film: Die Zähler unter „Video erstellen“ zählen jetzt auch Fotos und Videos von Transfers, Anreise und Rückreise mit.','Veraltete Hinweise in den Einstellungen korrigiert (Fotos und Videos der An- und Rückreise erscheinen unterwegs; das Fahrzeug bremst an Fotos nicht mehr ab).']},
@@ -2373,7 +2376,8 @@ document.addEventListener('click',e=>{const el=e.target.closest('[data-a]');if(!
   bakDo:()=>{const b=backupInfo();if(!b)return;try{localStorage.setItem(STORE,b.raw)}catch(x){toast('Zurückholen fehlgeschlagen.');return}UI.raw=b.raw;load();closeSheet();render();toast('Tagessicherung zurückgeholt.')},
   oldApp:()=>{location.href='alt/'},
   plus:()=>plusSheet()};
- if(A[a]){e.preventDefault();A[a]()}else if(window.KIA&&KIA[a]){e.preventDefault();KIA[a](el)}});
+ // Fehler einer Aktion sichtbar machen statt still nichts zu tun
+ try{if(A[a]){e.preventDefault();A[a]()}else if(window.KIA&&KIA[a]){e.preventDefault();KIA[a](el)}}catch(err){console.error(err);toast('Das hat nicht geklappt: '+esc(String(err&&err.message||err))+` <span class="mut">(${esc(a)})</span>`,8000)}});
 window.addEventListener('resize',()=>{if(MAP)MAP.invalidateSize()});
 
 // ---------- Gesten: lange drücken + ziehen, wischen, Randwisch zurück ----------
@@ -2690,10 +2694,23 @@ function mapLocate(){if(!navigator.geolocation)return toast('Standort ist auf di
  navigator.geolocation.getCurrentPosition(pos=>{const ll=[pos.coords.latitude,pos.coords.longitude];if(!MAP)return;try{if(UI.meMk)UI.meMk.remove()}catch(e){}UI.me=ll;UI.meMk=L.circleMarker(ll,{radius:7,color:'#fff',weight:2.5,fillColor:'#2F80ED',fillOpacity:1}).addTo(MAP);MAP.setView(ll,Math.max(12,MAP.getZoom()));hideToast()},e=>toast('Standort nicht verfügbar ('+(e.code===1?'nicht freigegeben':'kein Signal')+').',5000),{enableHighAccuracy:true,timeout:12000,maximumAge:60000})}
 // ---------- Teilen aus anderen Apps (Buchung, Ort aus Google Maps) ----------
 async function shareIn(){const q=new URLSearchParams(location.search);const sh=[q.get('title'),q.get('text'),q.get('url')].filter(Boolean).join('\n').trim();
- if(q.get('shared')){history.replaceState(history.state,'',location.pathname);try{const c=await caches.open('auszeit-share');const m=await c.match('./share-meta');if(!m)return;const meta=await m.json();await c.delete('./share-meta');const files=[];
-   for(const f of meta.files||[]){const r=await c.match(f.key);if(r){const bl=await r.blob();files.push(new File([bl],f.name||'datei',{type:f.type||bl.type}))}await c.delete(f.key)}
-   if(files.length)return shStart(files);const tx=[meta.title,meta.text,meta.url].filter(Boolean).join('\n').trim();if(tx)shareText(tx)}catch(e){}}
+ if(q.get('shared')==='2'){history.replaceState(history.state,'',location.pathname);return shareGet(q.get('sid'))}
+ if(q.get('shared')){history.replaceState(history.state,'',location.pathname);await shareFromCache()}
  else if(sh){history.replaceState(history.state,'',location.pathname);shareText(sh)}}
+// Geteilte Dateien aus dem Speicher (ältere Version bzw. wenn die App sie nicht direkt bekommen hat)
+async function shareFromCache(){try{const c=await caches.open('auszeit-share');const m=await c.match('./share-meta');if(!m)return false;const meta=await m.json();await c.delete('./share-meta');const files=[];const N=(meta.files||[]).length;
+  for(let k=0;k<N;k++){const f=meta.files[k];if(N>1)shProgSet('Geteilte Dateien werden übernommen …',k/N,`${k+1} von ${N}`);const r=await c.match(f.key);if(r){const bl=await r.blob();files.push(new File([bl],f.name||'datei',{type:f.type||bl.type}))}await c.delete(f.key)}
+  if(files.length){shStart(files);return true}if(sheetOpen()&&$('#shPg'))closeSheet();const tx=[meta.title,meta.text,meta.url].filter(Boolean).join('\n').trim();if(tx)shareText(tx);return true}catch(e){return false}}
+// Geteilte Dateien direkt vom Service Worker holen – die App ist sofort da und zeigt den Fortschritt
+async function shareGet(sid){shProgSet('Geteilte Dateien werden übernommen …',null,'');const sw=navigator.serviceWorker;let got=null;
+ if(sw)got=await new Promise(res=>{let done=false;const fin=v=>{if(done)return;done=true;sw.removeEventListener('message',on);res(v)};const on=e=>{const d=e.data||{};if(d.t==='shareFiles'||d.t==='shareNone')fin(d)};sw.addEventListener('message',on);
+  (async()=>{try{const reg=await sw.ready;const tg=sw.controller||reg.active;if(tg)tg.postMessage({t:'shareGet',sid});else fin(null)}catch(e){fin(null)}})();setTimeout(()=>fin(null),45000)});
+ if(got&&got.t==='shareFiles'){const files=[...(got.files||[])];if(files.length)return shStart(files);if(sheetOpen()&&$('#shPg'))closeSheet();const m=got.meta||{};const tx=[m.title,m.text,m.url].filter(Boolean).join('\n').trim();if(tx)shareText(tx);return}
+ if(await shareFromCache())return;if(sheetOpen()&&$('#shPg'))closeSheet();toast('Die geteilten Dateien sind nicht angekommen – bitte noch einmal teilen.',6000)}
+// Fortschritt beim Übernehmen geteilter Dateien (p = 0…1 oder null für „läuft“)
+function shProgSet(t,p,sub){const box=sheetOpen()&&$('#shPg');const bar=p==null?'<div class="prog1 ind"><i></i></div>':`<div class="prog1"><i style="width:${Math.round(Math.max(.03,p)*100)}%"></i></div>`;
+ const h=`<div class="small" style="margin:6px 2px 8px;display:flex;justify-content:space-between;gap:10px"><b>${esc(t)}</b><span class="num mut">${esc(sub||'')}</span></div>${bar}<div class="small mut" style="margin:10px 2px 0;line-height:1.45">Bei vielen Fotos kann das einen Moment dauern. Danach wählt ihr aus, wohin sie gehören.</div>`;
+ if(box){box.innerHTML=h;return}sheet(`<div class="sht">Geteilte Fotos und Videos</div><div id="shPg" style="margin-top:8px">${h}</div>`)}
 function shareText(tx){if(bkLooks(tx)){UI.bkPre=null;return bkRun({text:tx,name:'Geteilter Text'})}sharePlace(tx)}
 async function sharePlace(raw){const tx=gmText(raw);const nm=tx.name||'';const q=[nm,tx.addr].filter(Boolean).join(', ');const R=UI.res={q:nm||'Geteilter Ort',load:true,share:raw};shareSheet();
  const jobs=[];if(gplKey()&&nm)jobs.push((async()=>{let r=[];try{r=await gplFind(q,null,{now:true,strict:true})}catch(e){}if(!r.length){try{r=await gplFind(q,null,{now:true})}catch(e){}}return r})());
@@ -6791,10 +6808,10 @@ async function mdSniff(f){try{const b=new Uint8Array(await f.slice(0,32).arrayBu
  if(s(4,4)==='ftyp'){const br=s(8,4);if(/^(heic|heix|hevc|heim|heis|mif1|msf1|avif)$/.test(br))return {k:'i',type:br==='avif'?'image/avif':'image/heic',ext:br==='avif'?'.avif':'.heic'};return br==='qt  '?{k:'v',type:'video/quicktime',ext:'.mov'}:/^3g/.test(br)?{k:'v',type:'video/3gpp',ext:'.3gp'}:{k:'v',type:'video/mp4',ext:'.mp4'}}}catch(e){}return null}
 // ---------- Ablauf ----------
 async function shStart(files,o){o=o||{};const L=[...files];if(!L.length)return;const items=[];
- for(let n=0;n<L.length;n++){let f=L[n];if(L.length>3)toast(`Fotos werden gelesen … ${n+1}/${L.length}`,60000);let kind=mdKind(f);if(!kind){const sn=await mdSniff(f);if(sn){kind=sn.k;try{f=new File([f],(f.name||'datei')+(MD_EXV.test(f.name||'')||MD_EXI.test(f.name||'')?'':sn.ext),{type:sn.type,lastModified:f.lastModified})}catch(e){}}}const F2=f;const M=kind==='v'?await mdMp4Meta(f):kind==='i'?await mdExif(f):{};if(kind==='i'&&!o.film&&!M.cam&&M.lat==null)M.dim=await mdDims(f);
+ for(let n=0;n<L.length;n++){let f=L[n];if(L.length>1&&(n%2===0||n===L.length-1))shProgSet('Fotos werden gelesen …',n/L.length,`${n+1} von ${L.length}`);let kind=mdKind(f);if(!kind){const sn=await mdSniff(f);if(sn){kind=sn.k;try{f=new File([f],(f.name||'datei')+(MD_EXV.test(f.name||'')||MD_EXI.test(f.name||'')?'':sn.ext),{type:sn.type,lastModified:f.lastModified})}catch(e){}}}const F2=f;const M=kind==='v'?await mdMp4Meta(f):kind==='i'?await mdExif(f):{};if(kind==='i'&&!o.film&&!M.cam&&M.lat==null)M.dim=await mdDims(f);
   const it={f:F2,kind,ts:M.ts||null,lat:M.lat??null,lon:M.lon??null,cls:o.film?(kind?'film':'beleg'):shClass(f,M)};it.g0=it.cls;items.push(it)}
- if(L.length>3)hideToast();UI.shr={items,film:items.filter(i=>i.cls==='film'),bk:items.filter(i=>i.cls==='beleg')};
- const R=UI.shr;if(!R.film.length&&!R.bk.some(i=>i.kind)){const bk=R.bk.map(i=>i.f);UI.shr=null;if(!bk.length)return toast('Keine Fotos oder Videos gefunden.');UI.bkPre=null;return bkRun({files:bk})}
+ UI.shr={items,film:items.filter(i=>i.cls==='film'),bk:items.filter(i=>i.cls==='beleg')};
+ const R=UI.shr;if(!R.film.length&&!R.bk.some(i=>i.kind)){const bk=R.bk.map(i=>i.f);UI.shr=null;if(!bk.length){if(sheetOpen()&&$('#shPg'))closeSheet();return toast('Keine Fotos oder Videos gefunden.')}UI.bkPre=null;return bkRun({files:bk})}
  if(R.bk.length)return shSortSheet();shPrep()}
 // Schritt 1: Film oder Beleg (nur bei gemischter Freigabe)
 function shThumbs(a,n){n=n||6;const L=a.slice(0,n);const more=a.length-L.length;return `<div class="shstrip">${L.map(i=>{if(i.kind&&!i.url)i.url=URL.createObjectURL(i.f);return i.kind==='i'?`<span style="background-image:url('${i.url}')"></span>`:i.kind==='v'?`<span><video src="${i.url}#t=0.5" muted playsinline preload="metadata"></video><b>${ic('play',9,2.6)}</b></span>`:`<span class="doc">${ic('note',16,2)}</span>`}).join('')}${more>0?`<span class="more">+${more}</span>`:''}</div>`}
