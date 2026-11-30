@@ -1721,8 +1721,9 @@ function prCands(c){const out=[];S.stages.forEach((st,i)=>{if(st.gap||st.country
    Etappen-Assistent, KI-Zentrale. Arbeitet mit denselben Reisedaten wie 0.81.
    Vor der ersten Änderung eines Tages wird eine Tagessicherung angelegt.
    ====================================================== */
-const APP_VERSION='0.92_19';
+const APP_VERSION='0.92_20';
 const CHANGELOG=[
+ {v:'0.92_20',d:'30.11.2026',items:['Reise-Film: Nach der Ankunft eines Transfers schwenkt die Kamera nicht mehr in die Gesamtansicht der Strecke, sie bleibt am Ankunftsort. Das Länder-Banner erscheint dort, danach geht es direkt zur Etappe.','„Dauer je Foto beim Transport“ gilt jetzt genau (vorher 10 % kürzer).','„Linie vom Foto zum Fahrzeug“ ist neu und wurde einmalig eingeschaltet, auch in den Vorlagen. Abschalten geht weiterhin unter Transfers.']},
  {v:'0.92_19',d:'30.11.2026',items:['Reise-Film: Die Zähler unter „Video erstellen“ zählen jetzt auch Fotos und Videos von Transfers, Anreise und Rückreise mit.','Veraltete Hinweise in den Einstellungen korrigiert (Fotos und Videos der An- und Rückreise erscheinen unterwegs; das Fahrzeug bremst an Fotos nicht mehr ab).']},
  {v:'0.92_18',d:'30.11.2026',items:['Reise-Film, Fotos bei Transfers, Anreise und Rückreise: Die Linie verbindet das große Foto jetzt mit dem Fahrzeug bzw. Flugzeug. Wird das Foto klein, bleibt es an der Stelle der Strecke hängen, wo es entstand – bei Flügen in Flughöhe.','Die Fotos erscheinen gleichmäßig über die ganze Strecke verteilt, das Fahrzeug fährt dabei weiter, statt lange anzuhalten. Nur Videos halten die Fahrt an. Die alte Variante gibt es unter Transfers → „Max. 2 Halte“.','Echte Reisedaten: Die Beschriftung zeigt Abfahrt und Ankunft aus dem Transfer, mit Zeitzonen (z. B. „Mi 03.02. → Do 04.02.“). Auch die Flugdauer rechnet die Zeitverschiebung jetzt mit ein. Das Abflug-Banner zeigt den echten Abflugtag.']},
  {v:'0.92_17',d:'30.11.2026',items:['Reise-Film, Länderwechsel: Zuerst kommt immer das Startland. Die Marke oben links zeigt unterwegs das Land, aus dem es losgeht; das Banner des neuen Landes (mit Titelbild, falls an) erscheint erst bei der Ankunft.','Anreise bei ganzer Strecke: Der Flug beginnt mit „Deutschland · Abflug Frankfurt“, das Banner des ersten Landes kommt bei der Landung. Die Rückreise endet mit „Deutschland · Ankunft Frankfurt“.','Videos bei Transfers, Anreise und Rückreise laufen jetzt unterwegs an ihrer Stelle: Die Fahrt hält an, das Video läuft groß in der Mitte (Musik leiser), danach geht es weiter.','Transfer-Dauer passt jetzt zur Strecke: kurze Fahrten sind kürzer, lange Flüge länger (gestaffelt, damit lange Flüge nicht endlos dauern). Die Geschwindigkeits-Einstellung gilt weiterhin.','Neue Fotos und Videos werden nach Aufnahmezeit einsortiert – Videos landen nicht mehr hinten. Die Zeitzone aus den Foto-Daten wird berücksichtigt.','Neu im ⋯-Menü der Foto-Ansicht (Etappe, Transfer): „Nach Aufnahmezeit sortieren“ und „Alle Fotos entfernen“. Im Kapitel-Blatt dasselbe für das ganze Kapitel, im Reise-Film unter „Kapitel“ für alle Kapitel. Entfernen fragt nach und lässt sich rückgängig machen.']},
@@ -5614,7 +5615,7 @@ gsDocs=async function(c,key){const ls=await gsGet('docs',c);const remote=new Map
 // Ablauf je Land (Kapitel): Titel → je Etappe Kartenflug → Fotos/Clips der Etappe → Fotos/Clips der Ausflüge. Ende: ganze Route.
 // Gezeichnet wird auf einer Canvas, aufgenommen mit MediaRecorder (Bild + Ton aus Clips und eigener Musik) – in Echtzeit, direkt auf dem Handy.
 const FILM_SZ={'9:16':[720,1280],'16:9':[1280,720]};
-function filmCfg(){const D={fmt:'9:16',dur:3,off:{},map:true,cap:true,d3:true,zm:'mix',zs:2,tv:2,pv:2,lbl:true,tr:{},blk:true,veh:'sym',tdur:2,vsz:1.5,vm:{},nh:2,tph:'auto',bgm:true,vcam:true,cseq:'mix',cs:{},col:true,colMin:5,mini:true,mh:'auto',txt:'off',tb:{},rc:'mint',v3o:false,tpl:true,capd:0,rr:false,cw:'banner',exr:false,exl:true,pins:true,exd:2,rrs:'soft',hm:1};if(!S.film||typeof S.film!=='object')S.film={};Object.keys(D).forEach(k=>{if(!(k in S.film))S.film[k]=D[k]});if(!S.film.trn)S.film.trn='fade';if(S.film.trnV!==2){if(S.film.trn==='black')S.film.trn='fade';S.film.trnV=2}if(!S.film.tsp)S.film.tsp=({1:2,3:4})[S.film.tv]||3;if(!S.film.cmode)S.film.cmode=S.film.vcam===false?'chase':'var';if(!S.film.off||typeof S.film.off!=='object')S.film.off={};if(!S.film.tr||typeof S.film.tr!=='object')S.film.tr={};if(!S.film.vm||typeof S.film.vm!=='object')S.film.vm={};if(!S.film.cs||typeof S.film.cs!=='object')S.film.cs={};return S.film}
+function filmCfg(){const D={fmt:'9:16',dur:3,off:{},map:true,cap:true,d3:true,zm:'mix',zs:2,tv:2,pv:2,lbl:true,tr:{},blk:true,veh:'sym',tdur:2,vsz:1.5,vm:{},nh:2,tph:'auto',bgm:true,vcam:true,cseq:'mix',cs:{},col:true,colMin:5,mini:true,mh:'auto',txt:'off',tb:{},rc:'mint',v3o:false,tpl:true,capd:0,rr:false,cw:'banner',exr:false,exl:true,pins:true,exd:2,rrs:'soft',hm:1};if(!S.film||typeof S.film!=='object')S.film={};Object.keys(D).forEach(k=>{if(!(k in S.film))S.film[k]=D[k]});if(!S.film.trn)S.film.trn='fade';if(S.film.trnV!==2){if(S.film.trn==='black')S.film.trn='fade';S.film.trnV=2}if(S.film.tplV!==1){S.film.tplV=1;S.film.tpl=true;try{(Array.isArray(S.filmTpl)?S.filmTpl:[]).forEach(t=>{if(t&&t.cfg&&t.cfg.tpl===false)t.cfg.tpl=true})}catch(e){}}if(!S.film.tsp)S.film.tsp=({1:2,3:4})[S.film.tv]||3;if(!S.film.cmode)S.film.cmode=S.film.vcam===false?'chase':'var';if(!S.film.off||typeof S.film.off!=='object')S.film.off={};if(!S.film.tr||typeof S.film.tr!=='object')S.film.tr={};if(!S.film.vm||typeof S.film.vm!=='object')S.film.vm={};if(!S.film.cs||typeof S.film.cs!=='object')S.film.cs={};return S.film}
 // Tempo: Transporte [Überblicksflug, Verfolgungsfahrt, Halt je Foto] und Stecknadel-Ankunft, je Langsam/Mittel/Schnell
 const FILM_NH=[0,.3,1.6,3.2];
 const FILM_TSP=[0,1.6,1.25,1,.8,.6],FILM_TSPN=['','Sehr langsam','Langsam','Mittel','Schnell','Sehr schnell'];
@@ -5871,7 +5872,7 @@ function fm3dH(F){const vc=(F.cmode||'var')==='var';const cs=F.cseq||'mix';
   <button class="fm3e" data-a="filmCam"><span class="sp">${cs==='own'?'Eigene Abfolge bearbeiten':cs==='calm'?'Wenige Wechsel, jede Einstellung länger':'Wechselt nach Streckenlänge'}<span class="ss">${cs==='own'?'je Streckenlänge: Kurz, Mittel, Lang, Flug':'Abfolge ansehen oder anpassen'}</span></span><span class="chev">${ic('chev',14)}</span></button>`:''}
   <div class="fm3l" style="margin-top:12px">Modelle</div><div class="fm3m">${V3TYPES.map(([k,l,i])=>{const id=v3Sel(k);const n=(V3MOD[k].find(e=>e[0]===id)||V3MOD[k][0])[1];
    return `<button class="fmvr" data-a="filmVm" data-k="${k}"><span class="ico0">${ic(i,16,2)}</span><span class="sp"><span class="tt">${l}</span><span class="ss">${esc(n)}</span></span><img class="fmth" data-v3th="${k}:${id}" alt=""><span class="chev">${ic('chev',14)}</span></button>`}).join('')}</div></div>
-  <div class="small mut" style="margin:8px 2px 0;line-height:1.45">${F.d3?'Echte 3D-Modelle mit Licht und Schatten. Die Kamera wechselt weich zwischen ihren Einstellungen. Am Ende jedes Transfers die Totale mit allen Fotos.':'Ohne 3D-Kamera erscheinen die Fahrzeuge gezeichnet von oben – für die 3D-Modelle unter Extras die 3D-Kamera einschalten.'}</div>`}
+  <div class="small mut" style="margin:8px 2px 0;line-height:1.45">${F.d3?'Echte 3D-Modelle mit Licht und Schatten. Die Kamera wechselt weich zwischen ihren Einstellungen und bleibt nach der Ankunft beim Fahrzeug.':'Ohne 3D-Kamera erscheinen die Fahrzeuge gezeichnet von oben – für die 3D-Modelle unter Extras die 3D-Kamera einschalten.'}</div>`}
 // Auswahl-Fenster je Verkehrsmittel: Modelle mit Vorschaubild
 function filmVmSheet(k){const T=V3TYPES.find(x=>x[0]===k);if(!T)return;const sel=v3Sel(k);
  sheet(`<div class="sht">${T[1]}-Modell</div><div class="mut" style="margin:4px 0 12px">Antippen zum Auswählen</div><div class="fmvcs">${V3MOD[k].map(([id,n])=>`<button class="fmvc${sel===id?' on':''}" data-a="filmVmSet" data-k="${k}" data-v="${id}"><img class="fmth" data-v3th="${k}:${id}" alt=""><span class="sp"><b>${esc(n)}</b><span class="ss">${esc(V3DESC[k+id]||'')}</span></span>${sel===id?`<span class="ck">${ic('check',18,2.6)}</span>`:''}</button>`).join('')}</div>
@@ -5879,8 +5880,8 @@ function filmVmSheet(k){const T=V3TYPES.find(x=>x[0]===k);if(!T)return;const sel
 // Kamera-Abfolge je Streckenlänge: Vorgaben ansehen, eigene zusammenstellen
 function filmCamSheet(){const y0=sheetOpen()?$('#sheet').scrollTop:0;const F=filmCfg();const own=F.cseq==='own';const cur=c=>own?((F.cs[c]&&F.cs[c].length)?F.cs[c]:F3PLAN.mix[c][0]):(F3PLAN[F.cseq]||F3PLAN.mix)[c][0];
  const chip=(k,c,i)=>own?`<button class="fmcc" data-a="filmCsDel" data-c="${c}" data-i="${i}"><b>${i+1}</b>${F3SHOT[k][0]}${ic('x',12,2.4)}</button>`:`<span class="fmcc"><b>${i+1}</b>${F3SHOT[k][0]}</span>`;
- sheet(`<div class="sht">Kamera-Abfolge</div><div class="mut" style="margin:4px 0 10px;line-height:1.45">${own?'Eure Reihenfolge je Streckenlänge. Antippen entfernt eine Einstellung, „+“ hängt eine an. Am Ende kommt immer die Totale.':(F.cseq==='calm'?'Vorgabe „Ruhig“':'Vorgabe „Abwechslungsreich“')+' – bei mehreren Varianten wechselt sie von Transfer zu Transfer. Unter „Eigene“ stellt ihr selbst zusammen.'}</div>
-  ${F3LEN.map(([c,l,km])=>{const L=cur(c);const alt=!own&&(F3PLAN[F.cseq]||F3PLAN.mix)[c].length>1;return `<div class="lab" style="margin:12px 2px 6px">${l}${km?' · '+km:''}${alt?' <span class="mut" style="font-weight:400">· 2 Varianten</span>':''}</div><div class="fmcsr">${L.map((k,i)=>chip(k,c,i)).join('')}<span class="fmcc tot"><b>${L.length+1}</b>Totale</span>
+ sheet(`<div class="sht">Kamera-Abfolge</div><div class="mut" style="margin:4px 0 10px;line-height:1.45">${own?'Eure Reihenfolge je Streckenlänge. Antippen entfernt eine Einstellung, „+“ hängt eine an.':(F.cseq==='calm'?'Vorgabe „Ruhig“':'Vorgabe „Abwechslungsreich“')+' – bei mehreren Varianten wechselt sie von Transfer zu Transfer. Unter „Eigene“ stellt ihr selbst zusammen.'}</div>
+  ${F3LEN.map(([c,l,km])=>{const L=cur(c);const alt=!own&&(F3PLAN[F.cseq]||F3PLAN.mix)[c].length>1;return `<div class="lab" style="margin:12px 2px 6px">${l}${km?' · '+km:''}${alt?' <span class="mut" style="font-weight:400">· 2 Varianten</span>':''}</div><div class="fmcsr">${L.map((k,i)=>chip(k,c,i)).join('')}
    ${own&&L.length<6?`<select class="fld fmcsel" data-csadd="${c}"><option value="">+ Einstellung</option>${Object.keys(F3SHOT).map(k=>`<option value="${k}">${F3SHOT[k][0]}</option>`).join('')}</select>`:''}</div>`}).join('')}
   ${btns(own?`<button class="btn" data-a="filmCsReset">Zurücksetzen</button>`:`<button class="btn" data-a="filmCsOwn">Selbst anpassen</button>`,`<button class="btn p" style="flex:1" data-a="close">Fertig</button>`)}`);if(y0)$('#sheet').scrollTop=y0}
 // Kapitel: Etappen mit Fotos – Abwählen/Hinzufügen über die Fotos der Etappe
@@ -6165,7 +6166,7 @@ function f3Route(g,cam,Pw,rm,ci,pi,q,o){o=o||{};const W=Math.min(cam.W,cam.H),D=
 // drive = Fotos während der Fahrt ohne Halt · stops = höchstens 2 Halte mit mehreren Fotos · auto = während der Fahrt, wenn die Strecke reicht, sonst Halte
 function filmTrMode(x){return filmCfg().tph==='stops'?'stops':'drive'}
 function filmTrQ(x){if(x.qk)return x.qk;const N=x.ph.length,mv=x.mv,hold=x.hold||2;const K=[[0,0,'l']];const ps=x.ps=[];
- if(!N){K.push([mv,1,'e']);return x.qk=K}const per=hold*.9;const dOf=m=>m.k==='v'?mdLen(m)+1.1:per;
+ if(!N){K.push([mv,1,'e']);return x.qk=K}const per=hold;const dOf=m=>m.k==='v'?mdLen(m)+1.1:per;
  if((filmCfg().tph||'auto')!=='stops')return x.qk=filmTrQEven(x,K,ps,N,mv,per);
  const S=Math.min(2,N),c=.012,free=1-2*c*S;let t=0,q=0;
  for(let j=0;j<S;j++){const G=x.ph.slice(Math.round(j*N/S),Math.round((j+1)*N/S));const s=S===1?.5:(j?.7:.34);t+=mv*Math.max(0,s-c-q)/free;K.push([t,s-c,'e']);const h0=t;t+=G.reduce((a,m)=>a+dOf(m),0)+.25;K.push([t,s+c,'l']);q=s+c;
@@ -6234,7 +6235,7 @@ function f3VehBox(cam,head,md,f,D0,W){if(!head||!head.S)return null;const D=cam.
 // [Name, Blick zur Fahrtrichtung (0 = von hinten, π = von vorne), Neigung in Grad (90 = waagerecht), Abstand (× Verfolgung), Blickpunkt voraus (× Verfolgung, negativ = Richtung Start)]
 const F3SHOT={vo:['Vorne',F3PI,60,.8,0],vw:['Vorne weit',F3PI,50,2.3,-.9],sv:['Schräg vorne',F3PI-.8,60,.85,0],se:['Seitlich',F3PI/2,70,1,.1],sw:['Seitlich weit',F3PI/2,64,2,.2],
  hi:['Hinten',0,58,1,.2],ht:['Hinten tief',0,70,.8,.3],sh:['Schräg hinten',.72,62,.9,.15],hh:['Hinten hoch',0,40,1.6,.6]};
-// Abläufe je Streckenlänge (zwei Varianten, je Transfer gewechselt); am Ende immer die Totale
+// Abläufe je Streckenlänge (zwei Varianten, je Transfer gewechselt); nach der Ankunft bleibt die Kamera beim Fahrzeug
 // Abfolgen drehen die Kamera immer in eine Richtung um das Fahrzeug (vorne → seitlich → hinten), nie hin und her
 const F3PLAN={mix:{k:[['sv','sh'],['sh','hi'],['hi','sh']],m:[['vw','se','sh'],['sv','se','hi'],['sh','se','sv']],l:[['vw','sw','sh','hh'],['sv','sw','sh','hi'],['hi','sh','sw','vw']],f:[['sw','sh','ht'],['vw','sw','hh'],['ht','sw','vw']]},
  calm:{k:[['hi']],m:[['sh','hi'],['hi','sh']],l:[['sw','hi'],['hi','sw']],f:[['sw','ht'],['ht','sw']]}};
@@ -6258,15 +6259,15 @@ function f3TrRaw(x,p,C){const V=(C.v3t&&C.v3t[x.i])||(C.v3&&C.v3[x.c]);if(!V)ret
   const px=fy,py=-fx;const Off=L*.3,Hc=L*.24+hh*.6;const side=s=>[A[0]+dx*.5+px*Off*s,A[1]+dy*.5+py*Off*s];
   if(!x.side){const G=x.fromCam;let s0=fH('c'+x.i)&1?1:-1;if(G){const b=s=>{const E=side(s);return Math.abs(f3Ad(Math.atan2(A[0]-E[0],A[1]-E[1])-G.bea))};s0=b(1)<=b(-1)?1:-1}x.side=s0}
   const E2=side(x.side);const E=[E2[0],E2[1],Hc];const T=[vp[0],vp[1],z*.85];const vx=T[0]-E[0],vy=T[1]-E[1],h=Math.max(1e-6,Math.hypot(vx,vy)),Hh=Math.max(L*.02,E[2]-T[2]);
-  const pc=Math.min(74,Math.atan2(h,Hh)*180/F3PI),Dd=Math.hypot(h,Hh),bc=Math.atan2(vx,vy);const w=t>Tm?fEase(f01((t-Tm)/(tl*.62))):0;
+  const pc=Math.min(74,Math.atan2(h,Hh)*180/F3PI),Dd=Math.hypot(h,Hh),bc=Math.atan2(vx,vy);const w=0;// nach der Ankunft kein Schwenk in die Totale
   tg=[T[0]+(Mid[0]-T[0])*w,T[1]+(Mid[1]-T[1])*w,T[2]*(1-w)];D=Dd+(Dov*.85-Dd)*w;pit=pc+(44-pc)*w;bea=bc+f3Ad(dir-bc)*w}
  else if(r3){// Einstellungen nacheinander, weiche Fahrt (≈ 1 s) zur nächsten; Fotos ändern den Ablauf nicht, das Fahrzeug bremst nur ab
   const span=Tm+ld;const seq=x.seq||(x.seq=f3Seq(x,span,dir));const n=seq.length,Ls=span/n;const s=x.side||1;const u=Math.min(Math.max(t+ld,0),span);const i=Math.min(n-1,Math.floor(u/Ls));const tin=u-i*Ls;const trn=Math.min(3.2,Ls*.65);
   let S=f3ShotAt(seq[i],s,tin/Ls);if(i<n-1&&tin>Ls-trn){const e=.5-.5*Math.cos(F3PI*(tin-(Ls-trn))/trn),N=f3ShotAt(seq[i+1],s,0);S={b:S.b+(N.b-S.b)*e,p:S.p+(N.p-S.p)*e,d:S.d+(N.d-S.d)*e,a:S.a+(N.a-S.a)*e}}
-  const w=t>Tm?fEase(f01((t-Tm)/(tl*.62))):0;const ao=Math.max(-q*L,Math.min((1-q)*L,S.a*Dc));const Cv=[vp[0]+Math.sin(dL)*ao,vp[1]+Math.cos(dL)*ao,z*.85];
+  const w=0;const ao=Math.max(-q*L,Math.min((1-q)*L,S.a*Dc));const Cv=[vp[0]+Math.sin(dL)*ao,vp[1]+Math.cos(dL)*ao,z*.85];
   tg=[Cv[0]+(Mid[0]-Cv[0])*w,Cv[1]+(Mid[1]-Cv[1])*w,Cv[2]*(1-w)];D=Dc*.85*S.d+(Dov*.85-Dc*.85*S.d)*w;pit=S.p+(44-S.p)*w;bea=dL+S.b*(1-w)+f3Ad(dir-dL)*w}
  else{// Symbol: Überblick → Verfolgung → Überblick
-  const look=Dc*.18;let w=0;if(t<0)w=1-fEase(f01((t+ld*.75)/(ld*.75)));else if(t>Tm)w=fEase(f01((t-Tm)/(tl*.62)));
+  const look=Dc*.18;let w=0;if(t<0)w=1-fEase(f01((t+ld*.75)/(ld*.75)));
   const Cv=[vp[0]+Math.sin(dL)*look,vp[1]+Math.cos(dL)*look,z*.85];tg=[Cv[0]+(Mid[0]-Cv[0])*w,Cv[1]+(Mid[1]-Cv[1])*w,Cv[2]*(1-w)];D=Dc+(Dov-Dc)*w;pit=62-14*w;bea=dL+f3Ad(dir-dL)*w}
  return {V,Pw,ci,pi,A,dx,dy,K,t,q,Dc,tg,D,pit:pit*F3PI/180,bea,at,dL,hh}}
 function f3Tr(g,W,H,x,p,C){const M=f3TrCam(x,p,C);if(!M)return false;f3From(M,x,p*x.dur,Math.max((x.lead||.7)*.95,2.2));const {V,Pw,ci,pi,A,dx,dy,K,t,q,Dc,at,dL}=M;
@@ -6687,7 +6688,7 @@ function fOverlay(g,W,H,src,sw,sh,x,p,id){const T=x.dur||3,t=p*T;const ar=sw/sh;
 
 // ---------- Vorlagen: Film-Einstellungen unter einem Namen speichern und wieder anwenden ----------
 // gespeichert wird alles außer der Auswahl je Reise (Kapitel an/aus, hinzugefügte Transfers); liegt in S.filmTpl und wird mit dem Reisestand abgeglichen
-const FTPL_SKIP=new Set(['off','tr','trnV','tplLast','tb']);
+const FTPL_SKIP=new Set(['off','tr','trnV','tplV','tplLast','tb']);
 function ftplCfg(){const F=filmCfg();const o={};Object.keys(F).forEach(k=>{if(!FTPL_SKIP.has(k)&&F[k]!==undefined)o[k]=JSON.parse(JSON.stringify(F[k]))});if(!o.mus)o.mus=fmusMode(F);return o}
 const ftplAll=()=>{if(!Array.isArray(S.filmTpl))S.filmTpl=[];return S.filmTpl};
 const ftplKey=o=>JSON.stringify(Object.keys(o).filter(k=>!FTPL_SKIP.has(k)).sort().map(k=>[k,o[k]]));
