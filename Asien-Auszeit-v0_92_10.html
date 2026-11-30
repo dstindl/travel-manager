@@ -1635,8 +1635,9 @@ function prCands(c){const out=[];S.stages.forEach((st,i)=>{if(st.gap||st.country
    Etappen-Assistent, KI-Zentrale. Arbeitet mit denselben Reisedaten wie 0.81.
    Vor der ersten Änderung eines Tages wird eine Tagessicherung angelegt.
    ====================================================== */
-const APP_VERSION='0.92_09';
+const APP_VERSION='0.92_10';
 const CHANGELOG=[
+ {v:'0.92_10',d:'30.11.2026',items:['Zurück aus Unterblättern: Wer im Reise-Film vom Kapitel zu den Fotos einer Etappe oder eines Transfers geht (und weiter zu einem Video-Ausschnitt), kommt mit Zurück jetzt Schritt für Schritt ins vorige Blatt statt bis zur Film-Seite. Tippen daneben oder Wischen schließt weiterhin alles auf einmal']},
  {v:'0.92_09',d:'30.11.2026',items:['Reise-Film, echte Strecken: neue Auswahl „Straßenverlauf bei Auto und Bus“ – Genau (jede Kurve), Weich (Standard: folgt der Straße ohne Zickzack, kleine Kurven und Serpentinen werden zu ruhigen Bögen) und Sehr weich (nur der große Verlauf). Die Straße bleibt dabei der Anker']},
  {v:'0.92_08',d:'30.11.2026',items:['Reise-Film, Bereich unter dem Video entzerrt: fertiges Video mit Angaben in eigener Zeile und größeren Knöpfen (Herunterladen, Teilen, Löschen), darunter mit Trennlinie Vorschau und Video erstellen, Länge, Fotos und Videos als kleine Kacheln','Schnellwahl als eigener Abschnitt unter der Karte: Name, Filmlänge und Format klar getrennt, die aktive Vorlage mit Häkchen']},
  {v:'0.92_07',d:'30.11.2026',items:['Reise-Film: nur noch ein Bildbereich – das fertige Video steht im selben Rahmen wie die Vorschau, Herunterladen, Teilen und Löschen direkt darunter','Einstellungen neu sortiert: oben Schnellwahl, dann „Kapitel“ (Länder), darunter „Detaileinstellungen“ zum Aufklappen mit Vorlagen, Format und Fotos, Karte und Kamera, Etappen, Ausflüge, Transfers und Verkehrsmittel, Texte, Musik','Namen von Etappen und Ausflugszielen erscheinen nur noch, wenn der Ort gerade im Bild ist – keine Schilder mehr am Bildrand','Videos: Clips werden beim Import auf ihre echte Länge geprüft und bei falscher Zeitbasis (zu schnell) korrigiert, ältere Clips beim Erstellen des Films ebenso. Hinter einem Video steht die Karte jetzt still – mehr Bilder pro Sekunde, flüssigere Videos. Unter dem Film steht die Bildrate bei Videos']},
@@ -7213,6 +7214,23 @@ Object.assign(window.KIA=window.KIA||{},{filmTplQs:(el)=>{const t=ftplAll().find
 // Karte hinter einem Video: einmal zeichnen und stehen lassen – das Video bekommt die volle Bildrate
 const FBGS={x:null,c:null};
 function fBgStill(g,W,H,x,C){if(FBGS.x!==x||!FBGS.c||FBGS.c.width!==W||FBGS.c.height!==H){const c=FBGS.c&&FBGS.c.width===W&&FBGS.c.height===H?FBGS.c:document.createElement('canvas');c.width=W;c.height=H;const cg=c.getContext('2d');cg.fillStyle='#000';cg.fillRect(0,0,W,H);if(!f3BgDraw(cg,W,H,x,0,C))return false;FBGS.x=x;FBGS.c=c}g.drawImage(FBGS.c,0,0);return true}
+// ---------- Unterblätter im Verlauf: ein aus einem Blatt geöffnetes Blatt bekommt einen eigenen Eintrag ----------
+// Android-Zurück schließt dann nur das Unterblatt und öffnet das Blatt davor wieder (z. B. Kapitel → Fotos einer Etappe → Video-Ausschnitt).
+// Schließen per Tipp daneben oder Wischen schließt alles auf einmal.
+NAV.subs=[];
+function sheetSub(re){try{const n=curN()+1;const loc=locSnap();history.pushState({app:1,n,loc,sheet:1,sub:1,y:window.scrollY},'');navSet(n,loc,true);NAV.subs.push({n,re})}catch(e){}}
+// Zurück (popstate → closeSheet('pop')): steht das Blatt als Unterblatt im Verlauf, wird statt alles zu schließen das Blatt davor wieder geöffnet
+{const c0=closeSheet;closeSheet=function(how){if(how==='sub')return c0(true);
+ if(how==='pop'&&NAV.subs.length&&!(typeof LB!=='undefined'&&LB.open)){const top=NAV.subs[NAV.subs.length-1];if(top.n===curN()+1&&sheetOpen()){NAV.subs.pop();c0(true);navReopen(top.re);return}NAV.subs=[]}
+ if(how!==true&&how!=='pop'&&NAV.subs.length&&sheetOpen()&&history.state&&history.state.sub){const k=NAV.subs.length;NAV.subs=[];c0(true);NAV.ignore++;history.go(-(k+1));return}
+ NAV.subs=[];return c0.apply(this,arguments)}}
+// Kapitel-Blatt markieren (für den Weg zurück)
+{const f0=filmChSheet;filmChSheet=function(c){const r=f0.apply(this,arguments);try{const s=$('#sheet');if(sheetOpen()&&s&&!s.querySelector('#chsMark'))s.insertAdjacentHTML('beforeend',`<i hidden id="chsMark" data-c="${esc(c)}"></i>`)}catch(e){}return r}}
+const fSheetParent=()=>{if(!sheetOpen())return null;const ch=$('#sheet #chsMark');if(ch)return {f:'filmChSheet',a:[ch.dataset.c]};const md=$('#sheet [data-mdsheet]');if(md)return {f:'mdSheet',a:md.dataset.mdk==='tr'?[+md.dataset.mdsheet,MD_TR]:[+md.dataset.mdsheet]};return null};
+// Kapitel → Fotos einer Etappe bzw. eines Transfers · Fotos → Video-Ausschnitt
+['mdOpen','mdTap','mdItem'].forEach(k=>{const o0=KIA[k];if(typeof o0!=='function')return;KIA[k]=function(el){const par=fSheetParent();const r=o0.apply(this,arguments);try{const now=fSheetParent();const same=par&&now&&par.f===now.f&&JSON.stringify(par.a)===JSON.stringify(now.a);if(par&&sheetOpen()&&!same&&!(typeof LB!=='undefined'&&LB.open))sheetSub(par)}catch(e){}return r}});
+// Nach dem Speichern im Video-Ausschnitt zurück in die Fotoliste über den Verlauf (sonst bliebe ein leerer Zurück-Schritt)
+{const r0=mdReturn;mdReturn=function(m){const top=NAV.subs[NAV.subs.length-1];if(top&&top.re.f==='mdSheet'&&history.state&&history.state.sub&&UI.mdRet!=='film'){history.back();return}return r0.apply(this,arguments)}}
 // ---------- Start ----------
 applyTheme();
 (function start(){let raw=null;try{raw=localStorage.getItem(STORE)}catch(e){}
