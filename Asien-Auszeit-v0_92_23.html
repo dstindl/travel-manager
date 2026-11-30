@@ -1723,8 +1723,9 @@ function prCands(c){const out=[];S.stages.forEach((st,i)=>{if(st.gap||st.country
    Etappen-Assistent, KI-Zentrale. Arbeitet mit denselben Reisedaten wie 0.81.
    Vor der ersten Änderung eines Tages wird eine Tagessicherung angelegt.
    ====================================================== */
-const APP_VERSION='0.92_22';
+const APP_VERSION='0.92_23';
 const CHANGELOG=[
+ {v:'0.92_23',d:'30.11.2026',items:['Behoben: „Fotos“ im Hinzufügen-Menü reagierte während der Reise (bzw. im Testmodus) nicht – die Anreise in der Liste „Heute“ führte zu einem Fehler.','Fotos hinzufügen, „Heute“: Am Abflugtag erscheint die Anreise, am Rückreisetag die Rückreise.']},
  {v:'0.92_22',d:'30.11.2026',items:['Teilen an die App: Das große Startbild verschwindet jetzt sofort. Die geteilten Fotos werden direkt an die App übergeben statt erst einzeln zwischengespeichert, die App zeigt den Fortschritt („Fotos werden gelesen … 21 von 50“) und danach die Zuordnung.','Fehlersuche: Klappt eine Aktion nicht, erscheint jetzt eine kurze Meldung mit dem Grund, statt dass einfach nichts passiert.']},
  {v:'0.92_21',d:'30.11.2026',items:['Fotos schärfer: Beim Hinzufügen werden Fotos jetzt hochwertig verkleinert (keine treppigen Kanten mehr bei feinen Strukturen) und mit bis zu 2400 statt 1600 Pixeln gespeichert. Gilt für neu hinzugefügte Fotos; ein Foto braucht dadurch etwa doppelt so viel Speicher.','Reise-Film: Fotos werden beim Abspielen einmal passend und hochwertig skaliert – ruhiger beim Zoomen, schärfer in Collagen und kleinen Fotokarten.','Neu unter Format und Fotos: Videoqualität Standard (720p) oder Full HD (1080p). Full HD ist deutlich schärfer, die Datei etwa doppelt so groß.']},
  {v:'0.92_20',d:'30.11.2026',items:['Reise-Film: Nach der Ankunft eines Transfers schwenkt die Kamera nicht mehr in die Gesamtansicht der Strecke, sie bleibt am Ankunftsort. Das Länder-Banner erscheint dort, danach geht es direkt zur Etappe.','„Dauer je Foto beim Transport“ gilt jetzt genau (vorher 10 % kürzer).','„Linie vom Foto zum Fahrzeug“ ist neu und wurde einmalig eingeschaltet, auch in den Vorlagen. Abschalten geht weiterhin unter Transfers.']},
@@ -7394,8 +7395,10 @@ const mlKey=e=>shKey(e.key);
 function mlQuickH(c){const all=stagesDated().filter(d=>!d.gap);const T=iso(today());const cur=all.find(d=>iso(d.from)<=T&&T<iso(d.to))||all.find(d=>iso(d.from)===T);const cs=mlCountries();
  c=c||UI.mdQc||(cur?S.stages[cur.i].country:(UI.rc&&cs.includes(UI.rc)?UI.rc:cs[0]));if(!cs.includes(c))c=cs[0];UI.mdQc=c;
  const E=mlEntries(c);const rowA=e=>mlRow(e,{a:mlAct('mdQuick',e),right:'add'});
- let tdy='';if(cur){const st=S.stages[cur.i];const L=mlEntries(st.country).filter(e=>(e.kind==='st'&&e.st===st)||(e.kind==='ex'&&e.key.sid===st.id&&e.x.planned===T)||(e.kind==='tr'&&e.o.st.id===st.id&&iso(e.o.d.from)===T));
+ let tdy='';if(cur){const st=S.stages[cur.i];const L=mlEntries(st.country).filter(e=>(e.kind==='st'&&e.st===st)||(e.kind==='ex'&&e.key.sid===st.id&&e.x.planned===T)||(e.kind==='tr'&&(e.o?e.o.st.id===st.id&&iso(e.o.d.from)===T:e.home==='in'&&e.i===cur.i&&iso(cur.from)===T)));
   L.forEach((e,k)=>{if(e.kind!=='st')e.last=k===L.length-1||L[k+1].kind==='st'});tdy=L.map(e=>mlRow(Object.assign({},e,e.kind==='st'?{s:e.s.replace(/ · \d+ N\S+$/,'')+' · Tag '+(Math.round((pd(T)-pd(iso(cur.from)))/864e5)+1)}:{}),{a:mlAct('mdQuick',e),right:'add'})).join('')}
+ // Abflug- bzw. Rückreisetag: An- oder Rückreise als „Heute“
+ else if(all.length){const f=all[0],l=all[all.length-1];let tt=null;try{tt=trTimes(f.i)}catch(e){}const e=tt&&iso(tt.a)<=T&&T<iso(f.from)?mlHomeE('in'):iso(l.to)===T?mlHomeE('out'):null;if(e)tdy=mlRow(e,{a:mlAct('mdQuick',e),right:'add'})}
  return `<div class="sht">Fotos und Videos hinzufügen</div><div class="mut" style="margin:4px 0 12px;line-height:1.45">Wohin gehören die Fotos? + öffnet die Fotoauswahl des Handys – auch mit euren Google-Fotos-Alben.</div>
  <div class="card" style="padding:0;margin-bottom:12px">${row({icn:'spark',t:'Automatisch zuordnen',s:'viele Fotos und Videos auf einmal – nach Aufnahmezeit und Ort',a:'data-a="shAuto"'})}</div>
  ${tdy?`<div class="mlsug"><div class="mlsugl">Heute</div>${tdy}</div>`:''}
