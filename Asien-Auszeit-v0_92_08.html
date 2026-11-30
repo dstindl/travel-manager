@@ -723,18 +723,16 @@ body.rselon main{padding-bottom:150px}
 /* 0.91_73: eigene Musiktitel */
 .fmmu .fmed{margin-right:6px;opacity:.85}
 
-/* Schnellwahl unter „Video erstellen“ */
-.fmqh{font-size:12px;font-weight:700;color:var(--ink3);margin:14px 2px 6px;letter-spacing:.02em}
-.fmqs{display:flex;gap:10px;overflow-x:auto;scroll-snap-type:x mandatory;margin:0 -14px;padding:2px 14px 4px;scrollbar-width:none;-webkit-overflow-scrolling:touch}
+/* Schnellwahl: eigener Abschnitt unter „Video erstellen“ */
+.fmqs{display:flex;gap:12px;overflow-x:auto;scroll-snap-type:x mandatory;margin:0 -20px;padding:2px 20px 6px;scrollbar-width:none;-webkit-overflow-scrolling:touch}
 .fmqs::-webkit-scrollbar{display:none}
-.fmq{flex:0 0 auto;width:152px;min-height:84px;scroll-snap-align:start;scroll-margin-left:14px;text-align:left;border:1.5px solid var(--line);border-radius:14px;background:var(--chip);padding:10px 12px;display:flex;flex-direction:column;gap:5px;color:var(--ink);position:relative}
+.fmq{flex:0 0 auto;width:168px;min-height:104px;scroll-snap-align:start;scroll-margin-left:20px;text-align:left;border:1.5px solid var(--line);border-radius:16px;background:var(--card);padding:12px 14px;display:flex;flex-direction:column;gap:3px;color:var(--ink)}
 .fmq.on{border-color:var(--acc);background:var(--accs)}
-.fmqt{display:flex;align-items:center;gap:6px;color:var(--ink3);min-width:0}
-.fmq.on .fmqt{color:var(--acc)}
-.fmqt{align-items:flex-start}.fmqt svg{flex:none;margin-top:2px}
-.fmqt b{color:var(--ink);font-size:14px;font-weight:700;line-height:1.25;display:-webkit-box;-webkit-line-clamp:2;-webkit-box-orient:vertical;overflow:hidden;min-width:0}
-.fmqd{font-size:11.5px;color:var(--ink3);line-height:1.35;display:-webkit-box;-webkit-line-clamp:2;-webkit-box-orient:vertical;overflow:hidden;margin-top:auto;padding-right:30px}
-.fmqa{position:absolute;right:8px;bottom:7px;font-size:10px;font-weight:700;color:var(--acc)}
+.fmqt{display:flex;align-items:flex-start;gap:8px;min-width:0;margin-bottom:6px}
+.fmqt b{flex:1 1 0;color:var(--ink);font-size:14.5px;font-weight:700;line-height:1.25;display:-webkit-box;-webkit-line-clamp:2;-webkit-box-orient:vertical;overflow:hidden;min-width:0}
+.fmqa{flex:none;width:20px;height:20px;border-radius:10px;background:var(--acc);color:var(--acct);display:flex;align-items:center;justify-content:center}
+.fmql{margin-top:auto;font-size:13px;font-weight:700;color:var(--ink2)}
+.fmqd{font-size:11.5px;color:var(--ink3);line-height:1.35;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
 .fmqsw{flex:none;padding:4px 6px;display:flex;align-items:center}
 /* Detaileinstellungen: eine aufklappbare Zeile, darin die Gruppen */
 .fmdet{display:flex;align-items:center;gap:12px;width:100%;padding:13px 14px;margin-top:22px;text-align:left;color:var(--ink);background:var(--card);border:1px solid var(--line2);border-radius:16px}
@@ -747,10 +745,20 @@ body.rselon main{padding-bottom:150px}
 .fmout video{width:100%;height:100%;object-fit:cover;display:block;pointer-events:none;opacity:.9}
 .fmout .vplay{width:64px;height:64px;margin:-32px;border-radius:32px}
 .fmoutl{position:absolute;left:8px;top:8px;right:8px;text-align:left;font-size:11px;font-weight:700;color:#fff;text-shadow:0 1px 3px rgba(0,0,0,.7);white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
-.fmoa{display:flex;align-items:center;gap:8px;margin-top:12px}
-.fmoa .btn{gap:6px}
-.fmoi{font-size:11.5px;color:var(--ink3);text-align:right;white-space:nowrap;overflow:hidden;text-overflow:ellipsis;min-width:0}
-.fmoh{font-size:11.5px;color:var(--ink3);margin:8px 2px 0;line-height:1.4}
+/* fertiges Video unter dem Bild: Angaben, dann Knöpfe; danach mit Trennlinie „Neues Video“ */
+.fmoa{margin-top:16px}
+.fmom{display:flex;flex-direction:column;gap:2px;margin:0 2px 12px}
+.fmom b{font-size:14px}.fmom span{font-size:12px;color:var(--ink3)}
+.fmob{display:flex;gap:10px}
+.fmob .btn{gap:7px;flex:1 1 0;min-width:0;white-space:nowrap;overflow:hidden}
+.fmob .btn.p{flex:1.5 1 0}
+.fmob .fmdel{flex:none;width:48px;padding:0;color:var(--err)}
+.fmnew{margin-top:14px}
+.fmnew.sep{margin-top:18px;padding-top:16px;border-top:1px solid var(--line2)}
+.fmnew .fmbtns{margin-top:0}
+.fmst{display:flex;flex-wrap:wrap;gap:6px;margin-top:14px}
+.fmst span{font-size:12px;font-weight:600;color:var(--ink2);background:var(--chip);border-radius:9px;padding:4px 9px}
+.fmhint{font-size:11.5px;color:var(--ink3);line-height:1.45;margin:8px 2px 0}
 </style></head><body>
 <main id="main"></main>
 <button class="fab" id="fab" data-a="plus" hidden aria-label="Hinzufügen"></button>
@@ -1627,8 +1635,9 @@ function prCands(c){const out=[];S.stages.forEach((st,i)=>{if(st.gap||st.country
    Etappen-Assistent, KI-Zentrale. Arbeitet mit denselben Reisedaten wie 0.81.
    Vor der ersten Änderung eines Tages wird eine Tagessicherung angelegt.
    ====================================================== */
-const APP_VERSION='0.92_07';
+const APP_VERSION='0.92_08';
 const CHANGELOG=[
+ {v:'0.92_08',d:'30.11.2026',items:['Reise-Film, Bereich unter dem Video entzerrt: fertiges Video mit Angaben in eigener Zeile und größeren Knöpfen (Herunterladen, Teilen, Löschen), darunter mit Trennlinie Vorschau und Video erstellen, Länge, Fotos und Videos als kleine Kacheln','Schnellwahl als eigener Abschnitt unter der Karte: Name, Filmlänge und Format klar getrennt, die aktive Vorlage mit Häkchen']},
  {v:'0.92_07',d:'30.11.2026',items:['Reise-Film: nur noch ein Bildbereich – das fertige Video steht im selben Rahmen wie die Vorschau, Herunterladen, Teilen und Löschen direkt darunter','Einstellungen neu sortiert: oben Schnellwahl, dann „Kapitel“ (Länder), darunter „Detaileinstellungen“ zum Aufklappen mit Vorlagen, Format und Fotos, Karte und Kamera, Etappen, Ausflüge, Transfers und Verkehrsmittel, Texte, Musik','Namen von Etappen und Ausflugszielen erscheinen nur noch, wenn der Ort gerade im Bild ist – keine Schilder mehr am Bildrand','Videos: Clips werden beim Import auf ihre echte Länge geprüft und bei falscher Zeitbasis (zu schnell) korrigiert, ältere Clips beim Erstellen des Films ebenso. Hinter einem Video steht die Karte jetzt still – mehr Bilder pro Sekunde, flüssigere Videos. Unter dem Film steht die Bildrate bei Videos']},
  {v:'0.92_06',d:'30.11.2026',items:['Reise-Film, Schnellwahl: unter „Video erstellen“ stehen Vorlagen als Kacheln (Name, ungefähre Filmlänge, Format, Zeit je Foto) – ein Tipp wendet die Vorlage an, die aktive ist markiert','Vorlagen: Schalter je Vorlage für die Schnellwahl, auch im Vorlagen-Menü; neue Vorlagen kommen gleich in die Schnellwahl (beim Speichern abwählbar)','Neue Option „Stecknadeln stehen lassen“ (Karte und Kamera): besuchte Etappen und Ausflugsziele bleiben als Stecknadel auf der Karte – auch in späteren Szenen und auf der Karte hinter den Fotos','Neuer Regler „Anzeigedauer je Ausflug“ (1–6 s, Standard 2 s)']},
  {v:'0.92_05',d:'30.11.2026',items:['Reise-Film, Ausflüge ohne Fahrten: neue Option „Ausflugsziele auf der Karte“ unter „Karte und Kamera“ – je Etappe ein Kartenausschnitt mit allen Ausflügen, die Stecknadeln erscheinen nacheinander (einblenden statt fallen), nach jeder Nadel folgen die Fotos dieses Ausflugs','Farbe der Ausflugs-Stecknadeln wählbar (Standard Orange); „Linie vom Ausflugsfoto zum Ort“ steht jetzt ebenfalls dort','Roller ist jetzt ein 3D-Modell bei „Auto“ (Roller, Roller zu zweit) und gilt für alle Autofahrten; die 10-km-Regel entfällt']},
@@ -5709,13 +5718,18 @@ function vFilm(){const F=filmCfg();const P=filmPlan();const ds=P.ds;const R=UI.f
  const tot=P.T.reduce((a,x)=>a+(x.t==='img'?1:x.t==='col'?x.ms.length:0),0),clips=P.T.filter(x=>x.t==='vid').length;
  let h=backBtn()+head('Reise-Film',[ds.length?`${dl(ds[0].from)} – ${dl(ds[ds.length-1].to)}`:'',`${P.all.length} Länder`,`${ds.length} Etappen`]);
  // ein Bildbereich: fertiges Video (Tippen = abspielen) oder Vorschau der aktuellen Einstellungen; während Vorschau/Aufnahme immer die Vorschau
- const showO=!!(O&&!R);const oport=showO?O.fmt!=='16:9':port;
- h+=`<div class="card fmcard" id="fmOut"><div class="fmwrap ${oport?'p':'l'}">${showO?`<button class="fmout" data-a="filmPlay" aria-label="Fertiges Video abspielen"><video src="${O.url}#t=1.5" muted playsinline preload="metadata"></video><span class="vplay">${ic('play',30,2.2)}</span><span class="fmoutl">Fertiges Video${O.ts?` · ${dl(new Date(O.ts))}, ${new Date(O.ts).toLocaleTimeString('de-DE',{hour:'2-digit',minute:'2-digit'})}`:''}</span><span class="vlen">${fmtSec(O.dur)}</span></button>`:`<canvas id="filmCv" width="${port?360:640}" height="${port?640:360}"></canvas>${R||UI.rgBusy?'':`<button class="fmplay" data-a="filmPrev" aria-label="Vorschau abspielen">${ic('play',28,2.2)}</button>`}`}</div>
-  ${showO?`<div class="fmoa"><button class="btn p sm" data-a="filmSave">${ic('dload',15,2.4)}Herunterladen</button><button class="btn sm" data-a="filmShare">${ic('link',14)}Teilen</button><span class="sp fmoi">${O.ext.toUpperCase()} · ${(O.size/1048576).toLocaleString('de-DE',{maximumFractionDigits:1})} MB · ${O.fmt}</span><button class="lnk2 red" data-a="filmDel" aria-label="Video löschen">${ic('trash',15)}</button></div><div class="fmoh">„Vorschau“ zeigt hier die aktuellen Einstellungen, ohne das fertige Video zu ändern.</div>`:''}
+ // darunter mit Abstand: 1) fertiges Video (Angaben, Herunterladen, Teilen, Löschen) 2) Vorschau / Video erstellen mit Länge 3) Schnellwahl als eigener Abschnitt
+ const showO=!!(O&&!R);const oport=showO?O.fmt!=='16:9':port;const oTs=O&&O.ts?`${dl(new Date(O.ts))}, ${new Date(O.ts).toLocaleTimeString('de-DE',{hour:'2-digit',minute:'2-digit'})}`:'';
+ const fpsN=[UI.filmVfix?`${UI.filmVfix} ${UI.filmVfix===1?'Video lief':'Videos liefen'} mit falscher Zeitbasis und ${UI.filmVfix===1?'wurde':'wurden'} auf normale Geschwindigkeit korrigiert.`:'',UI.filmFps?`Zuletzt ${Math.round(UI.filmFps)} Bilder pro Sekunde${UI.filmVfps?`, bei Videos ${Math.round(UI.filmVfps)}`:''}${UI.filmFps<22?' – wenn es ruckelt: Verkehrsmittel auf Symbol stellen oder 3D-Kamera aus':''}.`:''].filter(Boolean).join(' ');
+ h+=`<div class="card fmcard" id="fmOut"><div class="fmwrap ${oport?'p':'l'}">${showO?`<button class="fmout" data-a="filmPlay" aria-label="Fertiges Video abspielen"><video src="${O.url}#t=1.5" muted playsinline preload="metadata"></video><span class="vplay">${ic('play',30,2.2)}</span><span class="vlen">${fmtSec(O.dur)}</span></button>`:`<canvas id="filmCv" width="${port?360:640}" height="${port?640:360}"></canvas>${R||UI.rgBusy?'':`<button class="fmplay" data-a="filmPrev" aria-label="Vorschau abspielen">${ic('play',28,2.2)}</button>`}`}</div>
+  ${showO?`<div class="fmoa"><div class="fmom"><b>Fertiges Video</b><span>${[oTs,O.ext.toUpperCase(),(O.size/1048576).toLocaleString('de-DE',{maximumFractionDigits:1})+' MB'].filter(Boolean).join(' · ')}</span></div>
+   <div class="fmob"><button class="btn p" data-a="filmSave">${ic('dload',16,2.4)}Herunterladen</button><button class="btn" data-a="filmShare">${ic('link',15)}Teilen</button><button class="btn fmdel" data-a="filmDel" aria-label="Video löschen">${ic('trash',17)}</button></div></div>`:''}
   <div id="filmProg">${filmProgH()}</div>
-  ${!R&&UI.rgBusy?`<div class="shnote fmrg">${ic('route',15,2.2)}<span><b>Echte Strecken werden geladen … ${esc(UI.rgBusy)}</b><br>Vorschau und Video erstellen sind so lange gesperrt, damit der Film gleich mit dem Straßenverlauf entsteht.</span></div>`:''}<div class="fmbtns">${R?`<button class="btn" style="flex:1" data-a="filmStop">${ic('x',15,2.2)}${R.rec?'Aufnahme abbrechen':'Vorschau stoppen'}</button>`:`<button class="btn" data-a="filmPrev"${UI.rgBusy?' disabled':''}>${ic('play',14,2.2)}Vorschau</button><button class="btn p" style="flex:1" data-a="filmRec"${UI.rgBusy?' disabled':''}>${ic('film',16)}Video erstellen</button>`}</div>${R?'':filmQsH()}
-  <div class="small mut" style="margin-top:8px;line-height:1.45">≈ ${fmtSec(P.total)} Min. · ${tot} ${tot===1?'Foto':'Fotos'} · ${clips} ${clips===1?'Video':'Videos'}. Das Video entsteht in Echtzeit – App geöffnet und Bildschirm an lassen.${UI.filmVfix?` ${UI.filmVfix} ${UI.filmVfix===1?'Video lief':'Videos liefen'} mit falscher Zeitbasis und ${UI.filmVfix===1?'wurde':'wurden'} auf normale Geschwindigkeit korrigiert.`:''}${UI.filmFps?` Zuletzt ${Math.round(UI.filmFps)} Bilder pro Sekunde${UI.filmVfps?` (bei Videos ${Math.round(UI.filmVfps)})`:''}${UI.filmFps<22?' – wenn es ruckelt: Verkehrsmittel auf Symbol stellen oder 3D-Kamera aus':''}.`:''}</div></div>`;
-// ---------- Kapitel (Länderauswahl) und Detaileinstellungen; Standard per Schnellwahl darüber ----------
+  <div class="fmnew${showO?' sep':''}">${!R&&UI.rgBusy?`<div class="shnote fmrg">${ic('route',15,2.2)}<span><b>Echte Strecken werden geladen … ${esc(UI.rgBusy)}</b><br>Vorschau und Video erstellen sind so lange gesperrt, damit der Film gleich mit dem Straßenverlauf entsteht.</span></div>`:''}<div class="fmbtns">${R?`<button class="btn" style="flex:1" data-a="filmStop">${ic('x',15,2.2)}${R.rec?'Aufnahme abbrechen':'Vorschau stoppen'}</button>`:`<button class="btn" data-a="filmPrev"${UI.rgBusy?' disabled':''}>${ic('play',14,2.2)}Vorschau</button><button class="btn p" style="flex:1" data-a="filmRec"${UI.rgBusy?' disabled':''}>${ic('film',16)}Video erstellen</button>`}</div>
+  <div class="fmst"><span>≈ ${fmtSec(P.total)} Min.</span><span>${tot} ${tot===1?'Foto':'Fotos'}</span><span>${clips} ${clips===1?'Video':'Videos'}</span></div>
+  <div class="fmhint">Entsteht in Echtzeit – App geöffnet und Bildschirm an lassen.${showO?' „Vorschau“ zeigt die aktuellen Einstellungen, das fertige Video bleibt.':''}${fpsN?' '+fpsN:''}</div></div></div>`;
+ if(!R){const q=filmQsH();if(q)h+=q}
+ // ---------- Kapitel (Länderauswahl) und Detaileinstellungen; Standard per Schnellwahl darüber ----------
  const onC=P.all.filter(c=>!F.off[c]).length,tbN=P.all.filter(c=>filmTbOf(c)).length,ncol=P.T.filter(x=>x.t==='col').length;
  h+=`<div style="height:22px"></div>`;
  h+=fgH('kap','flag','Kapitel',`${onC} von ${P.all.length} Ländern${tbN?` · ${tbN} mit Titelbild`:''}`,()=>`<div class="fgr0">${P.all.map(c=>{const K=filmCounts(c);const on=!F.off[c];return `<div class="fmch${on?'':' off'}"><button class="fmchm" data-a="filmCh" data-k="${c}"><span style="font-size:20px">${flag(c)}</span><span class="sp"><span class="tt" style="display:block">${esc(country(c).name)}</span><span class="ss" style="display:block">${K.i} ${K.i===1?'Foto':'Fotos'} · ${K.v} ${K.v===1?'Video':'Videos'}${filmTbOf(c)?' · Titelbild':''}</span></span><span class="small num mut">${on?fmtSec(filmDurOf(c,F)):'aus'}</span></button><button class="fmtg${on?' on':''}" data-a="filmTg" data-k="${c}" aria-label="Kapitel ${on?'abwählen':'auswählen'}">${ic(on?'check':'plus',16,2.4)}</button></div>`}).join('')}</div><div class="fghint" style="padding:0 2px 12px">Antippen für Etappen, Transfers und Titelbild. Fotos und Videos verknüpft ihr in der Route an Etappe, Ausflug oder Transfer.</div>`);
@@ -7173,9 +7187,9 @@ function filmExPins(P,route,F){if(F.pins===false)return null;const X={};P.T.forE
 function f3ExPinsBg(g,cam,V,xid,W,H){const E=V.E;const j=E.list.findIndex(e=>e.id===xid);if(j<0)return;const XC=fXpc(),m0=Math.min(W,H);for(let i=0;i<=j;i++){const P=V.PwX[i+1];const s=cam.pr(P[0],P[1],0);if(s)fPin(g,s[0],s[1],m0*(i===j?.019:.0155),0,1,XC)}}
 // ---------- Schnellwahl: Vorlagen als Kacheln unter „Video erstellen“ ----------
 // Kachel: ungefähre Filmlänge mit dieser Vorlage (Plan kurz mit ihren Einstellungen berechnet), Format, Zeit je Foto
-function ftplQsSum(t){let tot=0;const old=S.film;try{S.film=Object.assign(JSON.parse(JSON.stringify(old)),JSON.parse(JSON.stringify(t.cfg)));tot=filmPlan().total}catch(e){}finally{S.film=old}const c=Object.assign(ftplCfg(),t.cfg);return [tot?`≈ ${fmtSec(tot)} Min.`:'',c.fmt,String(c.dur).replace('.',',')+' s je Foto'].filter(Boolean).join(' · ')}
+function ftplQsSum(t){let tot=0;const old=S.film;try{S.film=Object.assign(JSON.parse(JSON.stringify(old)),JSON.parse(JSON.stringify(t.cfg)));tot=filmPlan().total}catch(e){}finally{S.film=old}const c=Object.assign(ftplCfg(),t.cfg);return {len:tot?`≈ ${fmtSec(tot)} Min.`:'',det:[c.fmt,String(c.dur).replace('.',',')+' s je Foto'].join(' · ')}}
 function filmQsH(){const L=ftplAll().filter(t=>t.qs);if(!L.length)return '';const act=ftplActive();
- return `<div class="fmqh">Schnellwahl</div><div class="fmqs" id="fmQs">${L.map(t=>{const on=!!(act&&act.id===t.id);return `<button class="fmq${on?' on':''}" data-a="filmTplUse" data-k="${t.id}"${on?' aria-current="true"':''}><span class="fmqt">${ic('star',13,2.2)}<b>${esc(t.name)}</b></span><span class="fmqd">${esc(ftplQsSum(t))}</span>${on?'<span class="fmqa">aktiv</span>':''}</button>`}).join('')}</div>`}
+ return `<div class="sec">Schnellwahl<span class="r" style="margin-left:auto;font-weight:500;color:var(--ink3)">Vorlage antippen</span></div><div class="fmqs" id="fmQs">${L.map(t=>{const on=!!(act&&act.id===t.id);const q=ftplQsSum(t);return `<button class="fmq${on?' on':''}" data-a="filmTplUse" data-k="${t.id}"${on?' aria-current="true"':''}><span class="fmqt"><b>${esc(t.name)}</b>${on?`<span class="fmqa" aria-label="aktiv">${ic('check',13,3)}</span>`:''}</span><span class="fmql">${esc(q.len||'')}</span><span class="fmqd">${esc(q.det)}</span></button>`}).join('')}</div>`}
 Object.assign(window.KIA=window.KIA||{},{filmTplQs:(el)=>{const t=ftplAll().find(x=>x.id===el.dataset.k);if(!t)return;t.qs=!t.qs;save();if(document.querySelector('#sheet .sht'))closeSheet();UI.keepY=true;render();toast(t.qs?`„${esc(t.name)}“ erscheint als Kachel unter „Video erstellen“.`:`„${esc(t.name)}“ ist nicht mehr in der Schnellwahl.`,2500)}});
 // Vorlagen-Liste: Schalter je Vorlage für die Schnellwahl
 {const h0=filmTplH;filmTplH=function(){let h=h0.apply(this,arguments);const L=ftplAll();if(!L.length)return h;
