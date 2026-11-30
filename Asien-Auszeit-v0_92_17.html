@@ -836,6 +836,15 @@ body.rselon main{padding-bottom:150px}
 .mdghost b{position:absolute;right:-9px;top:-9px;min-width:24px;height:24px;border-radius:12px;background:var(--acc);color:var(--bg);font-size:12px;font-weight:800;display:flex;align-items:center;justify-content:center;padding:0 6px;box-shadow:0 2px 6px rgba(0,0,0,.35)}
 .mdins{position:fixed;display:none;width:4px;border-radius:2px;background:var(--acc);z-index:69;pointer-events:none;box-shadow:0 0 0 2px var(--sheet)}
 #sheet.mddrag .mdth{transition:none;transform:none}
+.mdmore{display:none;margin:4px 0 10px}.mdmore.on{display:block}
+.mlbar .mli.on{background:var(--ink);color:var(--bg)}
+.mlm:disabled{opacity:.45}
+.mddel1{display:none;align-items:center;gap:8px;padding:10px 12px;font-size:13px;font-weight:600}
+.mddel.ask .mddel0{display:none}.mddel.ask .mddel1{display:flex}
+.mddel1 .sp{flex:1;min-width:0}
+.btn.mddelgo{background:var(--err);color:#fff;border-color:var(--err)}
+.mlb.tool{background:var(--chip);color:var(--ink2);width:26px;height:26px}
+.btn.mddelgo{color:var(--bg)}
 </style></head><body>
 <main id="main"></main>
 <button class="fab" id="fab" data-a="plus" hidden aria-label="Hinzufügen"></button>
@@ -1712,9 +1721,10 @@ function prCands(c){const out=[];S.stages.forEach((st,i)=>{if(st.gap||st.country
    Etappen-Assistent, KI-Zentrale. Arbeitet mit denselben Reisedaten wie 0.81.
    Vor der ersten Änderung eines Tages wird eine Tagessicherung angelegt.
    ====================================================== */
-const APP_VERSION='0.92_16';
+const APP_VERSION='0.92_17';
 const CHANGELOG=[
- {v:'0.92_16',d:'30.11.2026',items:['Fotos sortieren: Foto lange drücken wählt es aus, weitere antippen wählt mehrere aus. Ausgewählte Fotos ziehen ändert die Reihenfolge – alle zusammen, die blaue Linie zeigt, wo sie landen. Lange drücken und gleich ziehen geht auch in einem Zug. Am Rand scrollt das Blatt mit.','Gilt in allen Foto-Ansichten: Etappe, Ausflüge, Transfers, Anreise und Rückreise. Bei einer Etappe lassen sich Fotos auch in einen Ausflug ziehen (oder zurück), auch in einen Ausflug ohne Fotos.','Leiste unten im Auswahlmodus: „Film aus/an“ für alle ausgewählten, „Entfernen“ (mit Rückgängig), ✕ oder Zurück beendet die Auswahl. Verschieben lässt sich über die Meldung rückgängig machen.','Behoben: Nach dem Entfernen eines Fotos in der Rückreise sprang die Ansicht zur Etappe.']},
+ {v:'0.92_17',d:'30.11.2026',items:['Reise-Film, Länderwechsel: Zuerst kommt immer das Startland. Die Marke oben links zeigt unterwegs das Land, aus dem es losgeht; das Banner des neuen Landes (mit Titelbild, falls an) erscheint erst bei der Ankunft.','Anreise bei ganzer Strecke: Der Flug beginnt mit „Deutschland · Abflug Frankfurt“, das Banner des ersten Landes kommt bei der Landung. Die Rückreise endet mit „Deutschland · Ankunft Frankfurt“.','Videos bei Transfers, Anreise und Rückreise laufen jetzt unterwegs an ihrer Stelle: Die Fahrt hält an, das Video läuft groß in der Mitte (Musik leiser), danach geht es weiter.','Transfer-Dauer passt jetzt zur Strecke: kurze Fahrten sind kürzer, lange Flüge länger (gestaffelt, damit lange Flüge nicht endlos dauern). Die Geschwindigkeits-Einstellung gilt weiterhin.','Neue Fotos und Videos werden nach Aufnahmezeit einsortiert – Videos landen nicht mehr hinten. Die Zeitzone aus den Foto-Daten wird berücksichtigt.','Neu im ⋯-Menü der Foto-Ansicht (Etappe, Transfer): „Nach Aufnahmezeit sortieren“ und „Alle Fotos entfernen“. Im Kapitel-Blatt dasselbe für das ganze Kapitel, im Reise-Film unter „Kapitel“ für alle Kapitel. Entfernen fragt nach und lässt sich rückgängig machen.']},
+ {v:'0.92_16',d:'30.11.2026',items:['Fotos sortieren: Foto lange drücken wählt es aus, weitere antippen wählt mehrere aus. Ausgewählte Fotos ziehen ändert die Reihenfolge – alle zusammen, eine Linie zeigt, wo sie landen. Lange drücken und gleich ziehen geht auch in einem Zug. Am Rand scrollt das Blatt mit.','Gilt in allen Foto-Ansichten: Etappe, Ausflüge, Transfers, Anreise und Rückreise. Bei einer Etappe lassen sich Fotos auch in einen Ausflug ziehen (oder zurück), auch in einen Ausflug ohne Fotos.','Leiste unten im Auswahlmodus: „Film aus/an“ für alle ausgewählten, „Entfernen“ (mit Rückgängig), ✕ oder Zurück beendet die Auswahl. Verschieben lässt sich über die Meldung rückgängig machen.','Behoben: Nach dem Entfernen eines Fotos in der Rückreise sprang die Ansicht zur Etappe.']},
  {v:'0.92_15',d:'30.11.2026',items:['Reise-Film mit „Nur 3D“: Anreise und Rückreise laufen jetzt wie die anderen Transfers als 3D-Flug über die geneigte Karte – mit 3D-Flugzeug, der gewählten Kamerafahrt und den Fotos während des Flugs. Bei „Länderwechsel: Banner“ erscheint das Banner des ersten Landes schon beim Abflug.','Bei 25 % oder 50 % startet der 3D-Flug bereits in der Luft bzw. endet dort; Frankfurt wird dann nicht angezeigt.','Länderwechsel „Globus“: Der Schwenk vom Länder-Globus zum Start des Transfers hebt jetzt kurz ab, statt im Tiefflug über die Karte zu springen.','Ohne „Nur 3D“ bleiben Anreise und Rückreise wie bisher auf dem Globus.']},
  {v:'0.92_14',d:'30.11.2026',items:['Reise-Film, Anreise und Rückreise: die Fotos erscheinen jetzt während des Flugs wie bei den anderen Transfers – groß neben der Strecke, danach klein am Ort auf dem Globus (mit Linie, wenn eingeschaltet). Der Flug dauert so lange, wie die Fotos brauchen (Einstellung „Fotos beim Transfer“ und „Dauer je Foto beim Transport“ gelten auch hier); Videos laufen direkt danach. Bei „Aus“ bzw. ohne 3D bleiben es eigene Foto-Szenen']},
  {v:'0.92_13',d:'30.11.2026',items:['Anreise und Rückreise: In allen Foto-Listen steht jetzt die Anreise (T0, Heimat → erste Etappe) vor der ersten Etappe und die Rückreise (letzte Etappe → Heimat) nach der letzten – mit eigenen Fotos. Geteilte Fotos bis 3 Tage vor bzw. nach der Reise werden dort vorgeschlagen','Reise-Film: neuer Regler „Anreise und Rückreise im Film“ (Aus, 25, 50, 100 % der Flugstrecke; Standard 25 %) unter Transfers und Verkehrsmittel. Die Anreise zeigt das letzte Stück des Flugs auf dem Globus und landet im ersten Land, die Rückreise das erste Stück ab der letzten Etappe vor dem Abschluss-Globus. Fotos von An- und Rückreise folgen direkt danach']},
@@ -5402,7 +5412,9 @@ function mdHydrate(){document.querySelectorAll('[data-mdt]:not([data-mdok])').fo
 async function mdExifDate(file){try{const b=new DataView(await file.slice(0,192*1024).arrayBuffer());if(b.getUint16(0)!==0xFFD8)return null;let o=2;
  while(o<b.byteLength-10){const mk=b.getUint16(o);const len=b.getUint16(o+2);if(mk===0xFFE1&&b.getUint32(o+4)===0x45786966){const t=o+10;const le=b.getUint16(t)===0x4949;const g16=x=>b.getUint16(x,le),g32=x=>b.getUint32(x,le);
   const ifd=off=>{const n=g16(t+off);const r={};for(let k=0;k<n;k++){const e=t+off+2+k*12;r[g16(e)]=e+8}return r};const I0=ifd(g32(t+4));const EX=I0[0x8769]?ifd(g32(I0[0x8769])):{};const p=EX[0x9003]||I0[0x0132];if(!p)return null;
-  const off=g32(p);let s='';for(let k=0;k<19;k++)s+=String.fromCharCode(b.getUint8(t+off+k));const m=s.match(/(\d{4}):(\d\d):(\d\d) (\d\d):(\d\d):(\d\d)/);return m?new Date(+m[1],+m[2]-1,+m[3],+m[4],+m[5],+m[6]).getTime():null}
+  const off=g32(p);let s='';for(let k=0;k<19;k++)s+=String.fromCharCode(b.getUint8(t+off+k));const m=s.match(/(\d{4}):(\d\d):(\d\d) (\d\d):(\d\d):(\d\d)/);if(!m)return null;
+  let z=null;try{const po=EX[0x9011]||EX[0x9010];if(po){const oo=g32(po);let q='';for(let k=0;k<6;k++)q+=String.fromCharCode(b.getUint8(t+oo+k));const mz=q.match(/^([+-])(\d\d):(\d\d)/);if(mz)z=(mz[1]==='-'?-1:1)*(+mz[2]*60+ +mz[3])}}catch(e){}
+  return z!=null?Date.UTC(+m[1],+m[2]-1,+m[3],+m[4],+m[5],+m[6])-z*60000:new Date(+m[1],+m[2]-1,+m[3],+m[4],+m[5],+m[6]).getTime()}
   if((mk&0xFF00)!==0xFF00)break;o+=2+len}}catch(e){}return null}
 // ---------- Bilder verkleinern ----------
 const cvBlob=(cv,type,q)=>new Promise(r=>cv.toBlob(r,type,q));
@@ -5429,6 +5441,9 @@ async function mdClip(file,start,len,onp){if(!window.MediaRecorder)throw new Err
 UI.mdQ=null;
 async function mdStore(id,full,th,type){await bkPut('M:'+id,{ts:Date.now(),type,name:id,blob:full});await bkPut('M:'+id+':t',{ts:Date.now(),type:'image/jpeg',name:id+'-t',blob:th})}
 function mdNextOrd(sid,xid){const L=mdOf(sid,xid);return L.length?Math.max(...L.map(m=>m.ord??0))+1:1}
+// neue Medien nach Aufnahmezeit einsortieren (vor das erste spätere), danach durchnummerieren
+function mdPlace(m){const L=mdOf(m.sid,m.xid).filter(x=>x!==m);const t=m.ts||0;let k=L.findIndex(x=>(x.ts||0)>t);if(k<0)k=L.length;L.splice(k,0,m);L.forEach((x,n)=>x.ord=n+1);return m}
+const mdPush=m=>{mdAll().push(m);return mdPlace(m)};
 // Art der Datei: MIME-Typ, sonst Dateiendung (manche Handys liefern Videos ohne Typ, z. B. .mov)
 const MD_EXI=/\.(jpe?g|png|webp|gif|heic|heif|avif|bmp)$/i,MD_EXV=/\.(mp4|m4v|mov|webm|3gp|3g2|mkv|avi|mts)$/i;
 function mdKind(f){const t=String(f.type||'').toLowerCase(),n=String(f.name||'');if(/^video\//.test(t))return 'v';if(/^image\//.test(t))return 'i';if(MD_EXV.test(n))return 'v';if(MD_EXI.test(n))return 'i';return ''}
@@ -5436,7 +5451,7 @@ function mdKind(f){const t=String(f.type||'').toLowerCase(),n=String(f.name||'')
 const mdLen=m=>Math.max(.5,(m.b!=null?m.b:(m.d||5))-(m.a||0));
 async function mdAddFiles(files,sid,xid){const L=[...files];if(!L.length)return;const imgs=L.filter(f=>mdKind(f)==='i'),vids=L.filter(f=>mdKind(f)==='v');const unk=L.length-imgs.length-vids.length;let ok=0,bad=0;UI.mdBusy=1;
  for(let n=0;n<imgs.length;n++){toast(`Fotos werden vorbereitet … ${n+1}/${imgs.length}`,60000);try{const f=imgs[n];const r=await mdImg(f);const id=mdNew();await mdStore(id,r.full,r.th,'image/jpeg');
-   const ts=(await mdExifDate(f))||f.lastModified||Date.now();mdAll().push({id,sid,xid:xid||null,k:'i',w:r.w,h:r.h,ts,add:Date.now(),film:true,ord:mdNextOrd(sid,xid)});ok++}catch(e){bad++}}
+   const ts=(await mdExifDate(f))||f.lastModified||Date.now();mdPush({id,sid,xid:xid||null,k:'i',w:r.w,h:r.h,ts,add:Date.now(),film:true});ok++}catch(e){bad++}}
  if(imgs.length){save();toast(`${ok} ${ok===1?'Foto':'Fotos'} hinzugefügt${bad?` · ${bad} nicht lesbar (z. B. HEIC)`:''}${unk?` · ${unk} ${unk===1?'Datei':'Dateien'} weder Foto noch Video`:''}${vids.length?` · weiter mit ${vids.length===1?'dem Video':vids.length+' Videos'}`:''}.`,4000)}else if(unk)toast(`${unk} ${unk===1?'Datei ist':'Dateien sind'} weder Foto noch Video.`,4000)
  if(vids.length){let TS=[];try{TS=(await Promise.all(vids.map(v=>mdMp4Meta(v)))).map(m=>m.ts||null)}catch(e){}UI.mdBusy=0;UI.mdQ={sid,xid,L:vids,TS,n:0};mdClipSheet()}else{UI.mdBusy=0;mdBack(sid,xid);verKick()}}
 function mdBack(sid,xid){const i=S.stages.findIndex(s=>s.id===sid);if(i>=0&&UI.mdRet!=='none')mdSheet(i,xid);else{UI.keepY=true;render()}}
@@ -5463,7 +5478,7 @@ Object.assign(window.KIA=window.KIA||{},{
  mdClipSkip:()=>{const Q=UI.mdQ;if(!Q)return;Q.n++;mdClipSheet()},
  mdClipDo:async(el)=>{const Q=UI.mdQ;if(!Q||Q.busy)return;Q.len=+(gv('mdLen')||6);Q.vol=gv('mdVol')||'low';Q.busy=1;el.disabled=true;const pr=$('#mdProg');const show=p=>{if(pr)pr.innerHTML=`<div class="small" style="margin:12px 2px 6px;display:flex;justify-content:space-between"><b>Clip wird gekürzt …</b><span class="num mut">${Math.round(p*100)} %</span></div><div class="prog1"><i style="width:${Math.round(p*100)}%"></i></div>`};show(0);
   try{const f=Q.L[Q.n];const r=await mdClip(f,Q.start||0,Q.len,show);const id=mdNew();await mdStore(id,r.blob,r.th,r.blob.type);
-   const T=(Q.T&&Q.T[Q.n])||Q;mdAll().push({id,sid:T.sid,xid:T.xid||null,k:'v',w:r.w,h:r.h,d:r.d,vol:Q.vol,ts:(Q.TS&&Q.TS[Q.n])||f.lastModified||Date.now(),add:Date.now(),film:true,ord:mdNextOrd(T.sid,T.xid)});save();toast(`Video hinzugefügt (${fmtSec(r.d)}).`,3000)}
+   const T=(Q.T&&Q.T[Q.n])||Q;mdPush({id,sid:T.sid,xid:T.xid||null,k:'v',w:r.w,h:r.h,d:r.d,vol:Q.vol,ts:(Q.TS&&Q.TS[Q.n])||f.lastModified||Date.now(),add:Date.now(),film:true});save();toast(`Video hinzugefügt (${fmtSec(r.d)}).`,3000)}
   catch(e){toast('Video konnte nicht gekürzt werden: '+esc(e.message||e),6000)}Q.busy=0;Q.n++;mdClipSheet()}});
 // ---------- Fotos einer Etappe (mit Ausflügen) ----------
 function mdThumb(m,n){return `<button class="mdth${m.film===false?' off':''}${m.k==='v'?' vid':''}" data-a="mdTap" data-k="${m.id}" data-mdt="${m.id}" aria-label="${m.k==='v'?'Video':'Foto'} öffnen">${m.film!==false&&n?`<span class="mdn">${n}</span>`:''}${m.film===false?`<span class="mdo">${ic('eyeoff',13,2.2)}</span>`:''}${m.k==='v'?`<span class="mdv">${ic('play',10,2.4)} ${fmtSec(mdLen(m))}</span>`:''}<span class="mdx" role="button" data-a="mdX" data-k="${m.id}" aria-label="${m.k==='v'?'Video':'Foto'} entfernen">${ic('x',11,3)}</span></button>`}
@@ -5508,7 +5523,7 @@ function mdRemove(id,quiet){const A=mdAll();const k=A.findIndex(x=>x.id===id);if
 function mdRefresh(){const mk=document.querySelector('#sheet [data-mdsheet]');if(mk&&sheetOpen()){const y=$('#sheet').scrollTop;const i=+mk.dataset.mdsheet;if(mk.dataset.mdk==='tr')mdTrSheet(i);else if(mk.dataset.mdk==='ret')mdTrSheet(i,MD_RET);else mdSheet(i);$('#sheet').scrollTop=y}UI.keepY=true;render()}
 function mdReturn(m){if(UI.mdRet==='film'){UI.mdRet=null;closeSheet();UI.keepY=true;render();return}const i=S.stages.findIndex(s=>s.id===m.sid);if(i>=0)mdSheet(i,m.xid);else{closeSheet();render()}}
 Object.assign(window.KIA=window.KIA||{},{
- mdSave:(el)=>{const m=mdAll().find(x=>x.id===el.dataset.k);if(!m)return;m.film=gv('mdFilm')!=='0';const to=$('#mdTo');if(to){const nx=to.value||null;if(nx!==(m.xid||null)){m.xid=nx;m.ord=mdNextOrd(m.sid,nx)}}const v=gv('mdVol2');if(v)m.vol=v;const T=UI.mdTrim;if(m.k==='v'&&T){if(T.a>.05)m.a=Math.round(T.a*10)/10;else delete m.a;if(T.b<T.d-.05)m.b=Math.round(T.b*10)/10;else delete m.b}UI.mdTrim=null;const c=fv('mdCap');if(c)m.cap=c.slice(0,80);else delete m.cap;save();mdReturn(m)},
+ mdSave:(el)=>{const m=mdAll().find(x=>x.id===el.dataset.k);if(!m)return;m.film=gv('mdFilm')!=='0';const to=$('#mdTo');if(to){const nx=to.value||null;if(nx!==(m.xid||null)){m.xid=nx;mdPlace(m)}}const v=gv('mdVol2');if(v)m.vol=v;const T=UI.mdTrim;if(m.k==='v'&&T){if(T.a>.05)m.a=Math.round(T.a*10)/10;else delete m.a;if(T.b<T.d-.05)m.b=Math.round(T.b*10)/10;else delete m.b}UI.mdTrim=null;const c=fv('mdCap');if(c)m.cap=c.slice(0,80);else delete m.cap;save();mdReturn(m)},
  mdBackTo:(el)=>{const m=mdAll().find(x=>x.id===el.dataset.k);if(m)mdReturn(m)},
  mdMv:(el)=>{const m=mdAll().find(x=>x.id===el.dataset.k);if(!m)return;const L=mdOf(m.sid,m.xid);L.forEach((x,n)=>x.ord=n+1);const k=L.indexOf(m),j=k+(+el.dataset.d);if(j<0||j>=L.length)return;const o=L[j].ord;L[j].ord=m.ord;m.ord=o;save();mdItemSheet(m.id)},
  mdDel:(el)=>{const m=mdRemove(el.dataset.k,1);if(m)mdReturn(m)},
@@ -5602,6 +5617,13 @@ function filmCfg(){const D={fmt:'9:16',dur:3,off:{},map:true,cap:true,d3:true,zm
 const FILM_NH=[0,.3,1.6,3.2];
 const FILM_TSP=[0,1.6,1.25,1,.8,.6],FILM_TSPN=['','Sehr langsam','Langsam','Mittel','Schnell','Sehr schnell'];
 const FILM_TV=[null,[4.2,8,2.4],[3,5.5,1.8],[2,3.6,1.3]],FILM_PV=[0,2.6,1.7,1];
+// Fahrzeit nach Strecke (logarithmisch): 10 km ≈ 0,65×, 150 km ≈ 1,1×, 1.000 km ≈ 1,5×, 9.000 km ≈ 1,9× der mittleren Fahrzeit
+// Abschluss eines Transfers: Ankunftszeit, Banner bei Ankunft (ggf. Titelbild davor), Heimat-Banner; Nachlauf so lang, dass alles zu sehen ist
+function filmTrFin(o){const K=filmTrQ(o);const tA=o.lead+K[K.length-1][0];o.tArr=tA;let need=0;
+ if(o.bn){o.bnAt=o.tb?tA+.15:tA-.9;need=Math.max(need,o.bnAt+(o.tb?o.tbT+.5:.3)+3.9-tA)}
+ if(o.hb){if(o.hb.at==='end'){o.hb.t0=tA-.5;need=Math.max(need,3.7)}else o.hb.t0=.35}
+ o.tail=Math.max(o.tail||0,need);o.dur=tA+o.tail;return o}
+const filmKmF=km=>Math.max(.65,Math.min(2,.6+.44*Math.log10(Math.max(km||0,10)/10)));
 const MD_TR='_tr';const filmTrMedia=st=>mdOf(st.id,MD_TR).filter(m=>m.film!==false);
 function filmTrOn(st){if(!st)return false;const F=filmCfg();const v=F.tr[st.id];if(v===1)return true;if(v===0)return false;return filmTrMedia(st).length>0}
 function filmTrList(c){const all=stagesDated().filter(d=>!d.gap&&stageLL(d.i));const out=[];all.forEach((d,k)=>{const st=S.stages[d.i];if(k===0||(c&&st.country!==c))return;if(!legsOf(st).length)return;out.push({d,st,pv:S.stages[all[k-1].i],leg:filmLeg(st),lab:trLabel(st,0).replace(/\.\d+$/,'')||'Transfer'})});return out}
@@ -5615,11 +5637,10 @@ function filmPlan(){const F=filmCfg();const d3=!!F.d3;const ds=stagesDated().fil
  all.forEach(c=>{const L=ds.filter(d=>S.stages[d.i].country===c);const on=!F.off[c];if(!on){prevI=L[L.length-1].i;return}const ci=cs.indexOf(c);const fi=ds.indexOf(L[0]);
   const st0=S.stages[L[0].i],leg0=prevI!=null?filmLeg(st0):null;const hm0=ci===0&&hmT&&c===hmT.c?hmT:null;const BN=d3&&F.v3o&&(F.cw||'banner')==='banner'&&(ci>0&&!!leg0&&F.tr[st0.id]!==0||!!hm0)?{c,ci,cn:cs.length,from:L[0].from,to:L[L.length-1].to,n:L.reduce((a,d)=>a+d.nights,0)}:null;
   if(!BN){T.push({t:'title',c,ci,cn:cs.length,pc:ci>0?cs[ci-1]:null,fi,pi:fi-1,leg:fi>0?filmLeg(S.stages[L[0].i]):null,from:L[0].from,to:L[L.length-1].to,n:L.reduce((a,d)=>a+d.nights,0),dur:d3?4.4:2.6,nxTr:!!(leg0&&filmTrOn(st0))||!!hm0});{const tx=T[T.length-1];const tb=filmTbOf(c);if(tb){tx.tb=tb;tx.tbT=1.7;tx.dur+=1.7}}}
-  if(hm0){if(BN){hm0.bn=BN;const tb=filmTbOf(c);if(tb){hm0.tb=tb;hm0.tbT=1.7;hm0.lead+=1.7;hm0.dur+=1.7}}T.push(...HMI)}
+  if(hm0){if(BN){hm0.bn=BN;const tb=filmTbOf(c);if(tb){hm0.tb=tb;hm0.tbT=1.7}filmTrFin(hm0)}T.push(...HMI)}
   const tv=FILM_TV[+F.tv||2]||FILM_TV[2],pin=FILM_PV[+F.pv||2]||1.7;
   L.forEach((d,j)=>{const st=S.stages[d.i];const dates=d.nights?`${dl(d.from)} – ${dl(d.to)}`:dl(d.from);const leg=prevI!=null?filmLeg(st):null;const trOn=!!(leg&&(filmTrOn(st)||(j===0&&BN)));
-   if(trOn){const ph=filmTrMedia(st).filter(m=>m.k!=='v');const a=LLo(prevI),b=LLo(d.i);const km=a&&b?hav(a,b):0;const cl=leg.main==='flight'?'f':km<30?'k':km<300?'m':'l';const mv=FILM_TV[2][1]*{k:.75,m:1,l:1.25,f:1.25}[cl]*(FILM_TSP[+F.tsp||3]||1);const o={t:'tr',i:d.i,prev:prevI,c,leg,ph,km,cap:`${pname(S.stages[prevI])} → ${pname(st)}`,sub:[leg.lab,leg.min?fmtMin(leg.min):'',dl(d.from)].filter(Boolean).join(' · '),mv,hold:+F.tdur||2,lead:1.3,tail:ph.length?2.6:1.1};if(j===0&&BN){o.bn=BN;const tb=filmTbOf(c);if(tb){o.tb=tb;o.tbT=1.7;o.lead+=1.7}}const K=filmTrQ(o);o.dur=o.lead+K[K.length-1][0]+o.tail;T.push(o);
-    filmTrMedia(st).filter(m=>m.k==='v').forEach(m=>T.push({m,t:'vid',trv:1,c,cap:m.cap||'Unterwegs nach '+pname(st),sub:leg.lab,chip:'📍 Transfer',dur:Math.max(1,mdLen(m))}))}
+   if(trOn){const ph=filmTrMedia(st);const a=LLo(prevI),b=LLo(d.i);const km=a&&b?hav(a,b):0;const mv=FILM_TV[2][1]*filmKmF(km)*(FILM_TSP[+F.tsp||3]||1);const o={t:'tr',i:d.i,prev:prevI,c,leg,ph,km,cap:`${pname(S.stages[prevI])} → ${pname(st)}`,sub:[leg.lab,leg.min?fmtMin(leg.min):'',dl(d.from)].filter(Boolean).join(' · '),mv,hold:+F.tdur||2,lead:1.3,tail:ph.length?2.6:1.1};if(j===0&&BN){o.bn=BN;const tb=filmTbOf(c);if(tb){o.tb=tb;o.tbT=1.7}}{const pc=S.stages[prevI]&&S.stages[prevI].country;if(pc&&pc!==c)o.ccA=pc}filmTrFin(o);T.push(o);}
    if(F.map){const hmA=j===0&&!!hm0;const drop=d3&&j===0&&!trOn&&!hmA;const arr=trOn||hmA;const mv=prevI!=null&&!trOn&&!drop?tv[0]:0;const lead=drop?1.5:mv?0:.9;const nh=FILM_NH[+F.nh||2]||0;T.push({t:'map',i:d.i,prev:prevI,c,cap:pname(st),sub:dates,mode:leg?leg.lab:'',leg,drop,arr,mv,pin,lead,nh,dur:lead+mv+pin+nh,txk:F.txt&&F.txt!=='off'?'st:'+st.id:null})}prevI=d.i;
    const items=mdOf(st.id,null).filter(m=>m.film!==false).map(m=>({m,g:'st',cap:m.cap||pname(st),sub:m.cap?pname(st):dates,chip:'📍 '+pname(st)}));
    exOf(d.i).slice().sort((a,b)=>String(a.planned||'9').localeCompare(String(b.planned||'9'))).forEach(x=>mdOf(st.id,x.id).filter(m=>m.film!==false).forEach(m=>items.push({m,g:x.id,cap:m.cap||x.name,sub:'Ausflug'+(x.planned?' · '+dl(pd(x.planned)):''),chip:'📍 '+pname(st)})));
@@ -5689,20 +5710,24 @@ async function filmRun(rec){if(UI.film&&UI.film.run)return;const F=filmCfg();con
   if(!FILE&&MM!=='none'){musG=ac.createGain();musG.gain.value=0.8;musG.connect(out);if(rec)musG.connect(ac.destination);eng=fmusEngine(ac,musG)}
   try{const mu=FILE?muF:null;if(mu&&mu.blob){musG=ac.createGain();musG.gain.value=0.8;musG.connect(out);if(rec)musG.connect(ac.destination);mus=fmusLoop(ac,mu.blob,musG)}}catch(e){}
   // Bilder und Clips vorladen
-  const BM=C.BM,VID=C.VID;const keepV=p=>{p.then(v=>p.__v=v);return p};const loadImg=m=>BM[m.id]||(BM[m.id]=keepV((async()=>{try{const v=await bkGet('M:'+m.id);return v&&v.blob?await createImageBitmap(v.blob):null}catch(e){return null}})()));
+  const BM=C.BM,VID=C.VID;const keepV=p=>{p.then(v=>p.__v=v);return p};const loadImg=m=>BM[m.id]||(BM[m.id]=keepV((async()=>{try{const v=await bkGet('M:'+m.id+(m.k==='v'?':t':''));return v&&v.blob?await createImageBitmap(v.blob):null}catch(e){return null}})()));
   const loadVid=m=>VID[m.id]||(VID[m.id]=keepV((async()=>{try{const v=await bkGet('M:'+m.id);if(!v||!v.blob)return null;let vb=v.blob;if(/mp4/.test(vb.type)&&m.d>0){try{const f0=mp4Fix.fitted||0;const fx=await mp4Fix(vb,{fit:m.d});if(fx){vb=fx;if((mp4Fix.fitted||0)>f0)R.vfix=(R.vfix||0)+1}}catch(e){}}const el=mdVideoEl(URL.createObjectURL(vb));el.muted=false;await mdWait(el,'loadeddata');const sN=ac.createMediaElementSource(el);const gN=ac.createGain();gN.gain.value=m.vol==='mute'?0:m.vol==='orig'?1:0.45;sN.connect(gN);gN.connect(out);if(rec)gN.connect(ac.destination);return {el,gN}}catch(e){return null}})()));
-  const pre=k=>{for(let j=k;j<Math.min(P.T.length,k+4);j++){const x=P.T[j];if(x.t==='img')loadImg(x.m);if(x.t==='col')x.ms.forEach(loadImg);if(x.t==='title'&&x.tb)loadImg({id:x.tb});if(x.t==='vid')loadVid(x.m);if(x.t==='hm'&&x.ph)x.ph.forEach(loadImg);if(x.t==='tr'){x.ph.forEach(loadImg);if(x.tb)loadImg({id:x.tb});if(x.ex){x.exPh.forEach(loadImg);x.E.list.slice(0,x.k).forEach(o=>o.ph.slice(0,1).forEach(loadImg))}}}};pre(0);await Promise.all(P.T.slice(0,3).map(x=>x.t==='img'?loadImg(x.m):x.t==='vid'?loadVid(x.m):x.t==='hm'?Promise.all((x.ph||[]).map(loadImg)):x.t==='tr'?Promise.all(x.ph.concat(x.exPh||[]).map(loadImg)):x.t==='col'?Promise.all(x.ms.map(loadImg)):x.t==='title'&&x.tb?loadImg({id:x.tb}):null));
+  const pre=k=>{for(let j=k;j<Math.min(P.T.length,k+4);j++){const x=P.T[j];if(x.t==='img')loadImg(x.m);if(x.t==='col')x.ms.forEach(loadImg);if(x.t==='title'&&x.tb)loadImg({id:x.tb});if(x.t==='vid')loadVid(x.m);if(x.t==='hm'&&x.ph)x.ph.forEach(m=>{loadImg(m);if(m.k==='v')loadVid(m)});if(x.t==='tr'){x.ph.forEach(m=>{loadImg(m);if(m.k==='v')loadVid(m)});if(x.tb)loadImg({id:x.tb});if(x.ex){x.exPh.forEach(loadImg);x.E.list.slice(0,x.k).forEach(o=>o.ph.slice(0,1).forEach(loadImg))}}}};pre(0);await Promise.all(P.T.slice(0,3).map(x=>x.t==='img'?loadImg(x.m):x.t==='vid'?loadVid(x.m):x.t==='hm'?Promise.all((x.ph||[]).map(loadImg)):x.t==='tr'?Promise.all(x.ph.concat(x.exPh||[]).map(loadImg)):x.t==='col'?Promise.all(x.ms.map(loadImg)):x.t==='title'&&x.tb?loadImg({id:x.tb}):null));
   // Aufnahme
   let mr=null,parts=[],mime='';if(rec){mime=mdMime();const st=new MediaStream([...cv.captureStream(30).getVideoTracks(),...dest.stream.getAudioTracks()]);mr=new MediaRecorder(st,mime?{mimeType:mime,videoBitsPerSecond:W*H>900000?6000000:4500000,audioBitsPerSecond:128000}:{});mr.ondataavailable=e=>{if(e.data&&e.data.size)parts.push(e.data)};mr.start(1000)}
   let wl=null;try{wl=await navigator.wakeLock.request('screen')}catch(e){}
+  P.T.forEach(x=>{if(x.ps)x.ps.forEach(Q=>{delete Q.pl0})});R.duck=false;
   R.phase='';let t0=performance.now(),paused=0,pAt=null,cur=-1,lastUi=0;R.fr=0;if(mus){mus.currentTime=0;mus.play().catch(()=>{})}
-  const vis=()=>{if(document.hidden){if(pAt==null){pAt=performance.now();if(mr&&mr.state==='recording')mr.pause();if(mus)mus.pause();Object.values(VID).forEach(p=>p.then(o=>o&&o.el.pause()))}}else if(pAt!=null){paused+=performance.now()-pAt;pAt=null;if(mr&&mr.state==='paused')mr.resume();if(mus)mus.play().catch(()=>{});const x=P.T[cur];if(x&&x.t==='vid')loadVid(x.m).then(o=>o&&o.el.play().catch(()=>{}))}};
+  const vis=()=>{if(document.hidden){if(pAt==null){pAt=performance.now();if(mr&&mr.state==='recording')mr.pause();if(mus)mus.pause();Object.values(VID).forEach(p=>p.then(o=>o&&o.el.pause()))}}else if(pAt!=null){paused+=performance.now()-pAt;pAt=null;if(mr&&mr.state==='paused')mr.resume();if(mus)mus.play().catch(()=>{});const x=P.T[cur];if(x&&x.t==='vid')loadVid(x.m).then(o=>o&&o.el.play().catch(()=>{}));if(x&&x.ps)x.ps.forEach(Q=>{if(Q.pl0===1)loadVid(Q.m).then(o=>o&&o.el.play().catch(()=>{}))})}};
   document.addEventListener('visibilitychange',vis);
   await new Promise(done=>{const frame=async()=>{if(!UI.film||!UI.film.run){done();return}if(pAt!=null){requestAnimationFrame(frame);return}if(mus&&mus.tick)mus.tick();
     const t=(performance.now()-t0-paused)/1000;R.t=t;R.fr++;if(t>=P.total){done();return}{const xv=P.T[cur];if(xv&&xv.t==='vid'){R.vfr=(R.vfr||0)+1;if(R.vt0==null)R.vt0=t;R.vtl=t}else if(R.vt0!=null){R.vts=(R.vts||0)+(R.vtl-R.vt0);R.vt0=null}}
     let k=cur<0?0:cur;while(k<P.T.length-1&&t>=P.T[k].t0+P.T[k].dur)k++;const x=P.T[k];
     if(k!==cur){if(snap&&cur>=0&&R.snapK!==cur)snap.getContext('2d').drawImage(cv,0,0);R.tst=filmTrnOf(F,P,k,C);R.nst=filmTrnOf(F,P,k+1,C);const old=P.T[cur];if(old&&old.t==='vid')loadVid(old.m).then(o=>o&&o.el.pause());cur=k;pre(k+1);if(x.t==='vid'){const o=await loadVid(x.m);if(o){o.el.currentTime=x.m.a||0;o.el.play().catch(()=>{})}}
-     if(musG){const duck=x.t==='vid'&&x.m.vol!=='mute';musG.gain.setTargetAtTime(duck?0.18:0.8,ac.currentTime,0.25)}}
+     if(old&&old.ps)old.ps.forEach(Q=>{if(Q.pl0===1){Q.pl0=2;loadVid(Q.m).then(o=>o&&o.el.pause())}})}
+    // Videos im Transfer: an ihrer Stelle abspielen (Fahrt hält dort an), Musik leiser
+    let vOn=null;if((x.t==='tr'||x.t==='hm')&&x.ps){const tk=t-x.t0-(x.lead||0);x.ps.forEach(Q=>{if(!Q.v)return;if(tk>=Q.va&&tk<Q.vb){vOn=Q;if(!Q.pl0){Q.pl0=1;loadVid(Q.m).then(o=>{if(o&&Q.pl0===1){try{o.el.currentTime=(Q.m.a||0)+Math.max(0,tk-Q.va)}catch(e){}o.el.play().catch(()=>{})}})}}else if(Q.pl0===1){Q.pl0=2;loadVid(Q.m).then(o=>o&&o.el.pause())}})}
+    if(musG){const duck=(x.t==='vid'&&x.m.vol!=='mute')||(!!vOn&&vOn.m.vol!=='mute');if(duck!==R.duck){R.duck=duck;musG.gain.setTargetAtTime(duck?0.18:0.8,ac.currentTime,0.25)}}
     const p=(t-x.t0)/x.dur;g.globalAlpha=1;g.fillStyle='#000';g.fillRect(0,0,W,H);const mOn=!!(F.mini&&C.mini&&x.c&&C.mini[x.c]&&/^(map|tr)$/.test(x.t)&&!x.ex&&!x.hm);FCAP.w=mOn?C.mini[x.c].capW:0;FCAP.tx=x.txk?ftxGet(x.txk,F.txt):'';FCAP.ca=F.capd>0&&x.crs!=null?f01((t-x.crs)/.35)*(1-f01((t-x.crs-F.capd)/.45)):1;FCAP.ta=x.t==='map'?f01((t-x.t0-(x.lead||0)-(x.mv||0)-.35)/.5):f01((t-x.t0-.25)/.4);
     try{filmDraw(g,W,H,x,p,C)}catch(e){if(!R.err){R.err=1;console.warn('Film',e)}}
     const pv=P.T[k-1],nx=P.T[k+1];const glue=(pv&&pv.t==='intro'&&x.t==='title'&&!x.tb);const glueOut=(x.t==='intro'&&nx&&nx.t==='title'&&!nx.tb);
@@ -5723,8 +5748,10 @@ async function filmRun(rec){if(UI.film&&UI.film.run)return;const F=filmCfg();con
  catch(e){console.warn('Film',e&&e.stack||e);UI.film=null;filmUi(true);toast('Film konnte nicht erstellt werden: '+esc(e.message||e),6000)}}
 function fMapTxt(g,W,H,x,C,has){const F=filmCfg();if(has)fAttr(g,W,H);if(!F.cap)return fTxOnly(g,W,H);fChip(g,W,(flag(x.c)?flag(x.c)+' ':'')+country(x.c).name,W*0.05,H*0.05);
  if(x.leg&&x.prev!=null&&!(C.g3&&x.drop))fChipI(g,W,x.leg.icons,fLegTxt(x.leg,pname(S.stages[x.prev]),x.cap),W*0.05,H*0.05+(H>W?W*0.075:H*0.075));fCaption(g,W,H,x.cap,x.sub)}
-function fTrTxt(g,W,H,x,C,has){const F=filmCfg();if(has)fAttr(g,W,H);if(!F.cap)return;const ba=x.bn?FCAP.bnA||0:0;if(ba<1){g.save();g.globalAlpha*=1-ba;fChip(g,W,(flag(x.c)?flag(x.c)+' ':'')+country(x.c).name,W*0.05,H*0.05);
- fChipI(g,W,x.leg.icons,(x.hm?(x.hm==='in'?'Anreise':'Rückreise'):x.ex?`Ausflug ${x.k+1} von ${x.E.list.length}`:'Transfer')+(x.ph.length?` · ${x.ph.length} ${x.ph.length===1?'Foto':'Fotos'}`:''),W*0.05,H*0.05+(H>W?W*0.075:H*0.075));g.restore()}fCaption(g,W,H,x.cap,x.sub)}
+const fCtyN=c=>c==='DE'?'Deutschland':country(c).name;
+const fPhN=L=>{if(!L||!L.length)return '';const v=L.filter(m=>m.k==='v').length,i=L.length-v;return (i?` · ${i} ${i===1?'Foto':'Fotos'}`:'')+(v?` · ${v} ${v===1?'Video':'Videos'}`:'')};
+function fTrTxt(g,W,H,x,C,has){const F=filmCfg();if(has)fAttr(g,W,H);if(!F.cap)return;const ba=x.bn||x.hb?FCAP.bnA||0:0;if(ba<1){g.save();g.globalAlpha*=1-ba;const cc=x.tArr!=null&&FCAP.trT!=null?(FCAP.trT<x.tArr-.6?x.ccA:x.ccB):undefined;const c1=cc===undefined?x.c:cc;if(c1)fChip(g,W,(flag(c1)?flag(c1)+' ':'')+fCtyN(c1),W*0.05,H*0.05);
+ fChipI(g,W,x.leg.icons,(x.hm?(x.hm==='in'?'Anreise':'Rückreise'):x.ex?`Ausflug ${x.k+1} von ${x.E.list.length}`:'Transfer')+fPhN(x.ph),W*0.05,H*0.05+(H>W?W*0.075:H*0.075));g.restore()}fCaption(g,W,H,x.cap,x.sub)}
 function f2Tr(g,W,H,x,p,C){const V=C.v2t&&C.v2t[x.i];if(!V)return false;const R=C.route;const ci=R.indexOf(x.i),pi=R.indexOf(x.prev);if(ci<0||pi<0)return false;const K=filmTrQ(x);const Tm=K[K.length-1][0];const t=p*x.dur-(x.lead||.7);const q=fTrQ(K,Math.min(Math.max(t,0),Tm));
  const sc=1+.05*p;g.save();g.translate(W/2,H/2);g.scale(sc,sc);g.translate(-W/2,-H/2);g.drawImage(V.bg,0,0);const RL=R.map(i=>stageLL(i));fRoute(g,V,RL,pi,Math.max(q,.0001),ci,C.rm,1-f01((t-Tm-.1)/.45));
  const a=V.P(RL[pi][0],RL[pi][1]),b=V.P(RL[ci][0],RL[ci][1]);const c=C.rm[ci]==='flight'?fCtl(a,b):null;g.restore();const T=(X,Y)=>[W/2+(X-W/2)*sc,H/2+(Y-H/2)*sc];
@@ -5739,8 +5766,8 @@ function f2Map(g,W,H,x,p,C){const V=C.views[x.c];if(!V)return false;const R=C.ro
  if(nm)C.route.forEach((i,k)=>{if(k>=ci||S.stages[i].country!==x.c)return;const P=V.P(R[k][0],R[k][1]);if(P[0]<0||P[0]>W||P[1]<0||P[1]>H)return;fTag(g,nm[k],P[0],P[1]-m0*.012,m0*.024,.92,box)});
  fArrive(g,B[0],B[1],rp,pa,nm?nm[ci]:null,m0*.034,.45);g.restore();return true}
 function filmDraw(g,W,H,x,p,C){const port=H>W;const F=filmCfg();const g3=C.g3&&fglOk();
- if(x.t==='tr'){FCAP.bnA=x.bn?fBanA(x,p*x.dur):0;if(x.hm){const CC=fHmCtx(x,C);if(g3&&f3Tr(g,W,H,x,p,CC)){fTrTxt(g,W,H,x,CC,(CC.v3t[x.i]||{}).has);fTrBan(g,W,H,x,p,CC);return}g.fillStyle='#0e2a3a';g.fillRect(0,0,W,H);fTrTxt(g,W,H,x,CC,false);return}if(x.ex){if(g3&&f3ExDraw(g,W,H,x,p,C))fTrTxt(g,W,H,x,C,(C.v3t[x.i]||{}).has);else{g.fillStyle='#14232b';g.fillRect(0,0,W,H);fTrTxt(g,W,H,x,C,false)}return}if(g3&&f3Tr(g,W,H,x,p,C)){fTrTxt(g,W,H,x,C,(C.v3t[x.i]||C.v3[x.c]||{}).has);fTrBan(g,W,H,x,p,C);return}if(f2Tr(g,W,H,x,p,C)){fTrTxt(g,W,H,x,C,true);fTrBan(g,W,H,x,p,C)}return}
- if(x.t==='hm'){if(g3&&f3Home(g,W,H,x,p,C)){fHmTxt(g,W,H,x);return}g.fillStyle='#0e2a3a';g.fillRect(0,0,W,H);fHmTxt(g,W,H,x);return}
+ if(x.t==='tr'){FCAP.bnA=Math.max(x.bn?fBanA(x,p*x.dur):0,x.hb?fHbA(x,p*x.dur):0);FCAP.trT=p*x.dur;if(x.hm){const CC=fHmCtx(x,C);if(g3&&f3Tr(g,W,H,x,p,CC)){fTrTxt(g,W,H,x,CC,(CC.v3t[x.i]||{}).has);fTrBan(g,W,H,x,p,CC);return}g.fillStyle='#0e2a3a';g.fillRect(0,0,W,H);fTrTxt(g,W,H,x,CC,false);return}if(x.ex){if(g3&&f3ExDraw(g,W,H,x,p,C))fTrTxt(g,W,H,x,C,(C.v3t[x.i]||{}).has);else{g.fillStyle='#14232b';g.fillRect(0,0,W,H);fTrTxt(g,W,H,x,C,false)}return}if(g3&&f3Tr(g,W,H,x,p,C)){fTrTxt(g,W,H,x,C,(C.v3t[x.i]||C.v3[x.c]||{}).has);fTrBan(g,W,H,x,p,C);return}if(f2Tr(g,W,H,x,p,C)){fTrTxt(g,W,H,x,C,true);fTrBan(g,W,H,x,p,C)}return}
+ if(x.t==='hm'){FCAP.trT=p*x.dur;if(g3&&f3Home(g,W,H,x,p,C)){fHmTxt(g,W,H,x);return}g.fillStyle='#0e2a3a';g.fillRect(0,0,W,H);fHmTxt(g,W,H,x);return}
  if(x.t==='intro'){if(g3&&f3Intro(g,W,H,x,p,C))return;const gr=g.createLinearGradient(0,0,0,H);gr.addColorStop(0,'#0e2a3a');gr.addColorStop(1,'#123b33');g.fillStyle=gr;g.fillRect(0,0,W,H);fIntroTxt(g,W,H,1,C,H*0.42);return}
  if(x.t==='title'){const tbm=x.tb&&C.BM[x.tb]&&C.BM[x.tb].__v;const p0=p;if(x.tbT)p=f01((p*x.dur-x.tbT*.55)/(x.dur-x.tbT*.55));if(g3&&f3Title(g,W,H,x,p,C)){if(tbm)fTitlePhoto(g,W,H,x,p0*x.dur,tbm);return}const gr=g.createLinearGradient(0,0,0,H);gr.addColorStop(0,'#0e2a3a');gr.addColorStop(1,'#123b33');g.fillStyle=gr;g.fillRect(0,0,W,H);const s=port?W:H*0.9;
   g.textAlign='center';g.textBaseline='middle';g.font=`${Math.round(s*0.2)}px "Noto Color Emoji","Apple Color Emoji",sans-serif`;g.fillText(flag(x.c)||'',W/2,H*0.4-(1-fEase(Math.min(1,p*2)))*20);
@@ -5790,7 +5817,7 @@ function vFilm(){const F=filmCfg();const P=filmPlan();const ds=P.ds;const R=UI.f
  // ---------- Kapitel (Länderauswahl) und Detaileinstellungen; Standard per Schnellwahl darüber ----------
  const onC=P.all.filter(c=>!F.off[c]).length,tbN=P.all.filter(c=>filmTbOf(c)).length,ncol=P.T.filter(x=>x.t==='col').length;
  h+=`<div style="height:22px"></div>`;
- h+=fgH('kap','flag','Kapitel',`${onC} von ${P.all.length} Ländern${tbN?` · ${tbN} mit Titelbild`:''}`,()=>`<div class="fgr0">${P.all.map(c=>{const K=filmCounts(c);const on=!F.off[c];return `<div class="fmch${on?'':' off'}"><button class="fmchm" data-a="filmCh" data-k="${c}"><span style="font-size:20px">${flag(c)}</span><span class="sp"><span class="tt" style="display:block">${esc(country(c).name)}</span><span class="ss" style="display:block">${K.i} ${K.i===1?'Foto':'Fotos'} · ${K.v} ${K.v===1?'Video':'Videos'}${filmTbOf(c)?' · Titelbild':''}</span></span><span class="small num mut">${on?fmtSec(filmDurOf(c,F)):'aus'}</span></button><button class="fmtg${on?' on':''}" data-a="filmTg" data-k="${c}" aria-label="Kapitel ${on?'abwählen':'auswählen'}">${ic(on?'check':'plus',16,2.4)}</button></div>`}).join('')}</div><div class="fghint" style="padding:0 2px 12px">Antippen für Etappen, Transfers und Titelbild. Fotos und Videos verknüpft ihr in der Route an Etappe, Ausflug oder Transfer.</div>`);
+ h+=fgH('kap','flag','Kapitel',`${onC} von ${P.all.length} Ländern${tbN?` · ${tbN} mit Titelbild`:''}`,()=>`<div class="fgr0">${P.all.map(c=>{const K=filmCounts(c);const on=!F.off[c];return `<div class="fmch${on?'':' off'}"><button class="fmchm" data-a="filmCh" data-k="${c}"><span style="font-size:20px">${flag(c)}</span><span class="sp"><span class="tt" style="display:block">${esc(country(c).name)}</span><span class="ss" style="display:block">${K.i} ${K.i===1?'Foto':'Fotos'} · ${K.v} ${K.v===1?'Video':'Videos'}${filmTbOf(c)?' · Titelbild':''}</span></span><span class="small num mut">${on?fmtSec(filmDurOf(c,F)):'aus'}</span></button><button class="fmtg${on?' on':''}" data-a="filmTg" data-k="${c}" aria-label="Kapitel ${on?'abwählen':'auswählen'}">${ic(on?'check':'plus',16,2.4)}</button></div>`}).join('')}</div><div class="fghint" style="padding:0 2px 12px">Antippen für Etappen, Transfers und Titelbild. Fotos und Videos verknüpft ihr in der Route an Etappe, Ausflug oder Transfer.</div><div class="card mlcard" style="margin:0 0 14px">${mdMoreRowsH('all','',null)}</div>`);
  const det=!!(UI.fg&&UI.fg.has('det'));const act=ftplActive();
  h+=`<button class="fmdet${det?' on':''}" id="fg-det" data-a="fgTog" data-k="det"><span class="fgi">${ic('gear',17,2)}</span><span class="sp"><span class="fgt">Detaileinstellungen</span><span class="fgs">${esc(act?`Vorlage „${act.name}“`:'eigene Einstellungen')} · Format, Fotos, Karte, Etappen, Ausflüge, Transfers, Texte, Musik</span></span><span class="fgch">${ic(det?'up':'down',16,2.2)}</span></button>`;
  if(det){h+='<div class="fmdetb">';
@@ -6136,16 +6163,16 @@ function f3Route(g,cam,Pw,rm,ci,pi,q,o){o=o||{};const W=Math.min(cam.W,cam.H),D=
 // drive = Fotos während der Fahrt ohne Halt · stops = höchstens 2 Halte mit mehreren Fotos · auto = während der Fahrt, wenn die Strecke reicht, sonst Halte
 function filmTrMode(x){const F=filmCfg();const N=x.ph.length;const m=F.tph||'auto';if(m!=='auto')return m;return N*(x.hold||2)*.9<=x.mv*.72?'drive':'stops'}
 function filmTrQ(x){if(x.qk)return x.qk;const N=x.ph.length,mv=x.mv,hold=x.hold||2;const K=[[0,0,'l']];const ps=x.ps=[];
- if(!N){K.push([mv,1,'e']);return x.qk=K}const per=hold*.9;const mode=filmTrMode(x);
+ if(!N){K.push([mv,1,'e']);return x.qk=K}const per=hold*.9;const hasV=x.ph.some(m=>m.k==='v');const mode=hasV?'stops':filmTrMode(x);const dOf=m=>m.k==='v'?mdLen(m)+1.1:per;
  if(mode==='drive'){const T=Math.max(mv,N*per/.72+.4);K.push([T,1,'e']);const tAt=s=>{let a=0,b=T;for(let i=0;i<28;i++){const m=(a+b)/2;if(fTrQ(K,m)<s)a=m;else b=m}return (a+b)/2};
   let pe=0;for(let k=0;k<N;k++){const s=.14+.72*(k+.5)/N;const t0=Math.max(tAt(s)-per*.3,pe-.12,.1);ps.push({m:x.ph[k],s,t0,t1:t0+per,i:0,n:1});pe=t0+per}if(pe>T-.3)K[1][0]=pe+.3;return x.qk=K}
  const S=Math.min(2,N),c=.012,free=1-2*c*S;let t=0,q=0;
- for(let j=0;j<S;j++){const G=x.ph.slice(Math.round(j*N/S),Math.round((j+1)*N/S));const s=S===1?.5:(j?.7:.34);t+=mv*Math.max(0,s-c-q)/free;K.push([t,s-c,'e']);const h0=t;t+=G.length*per+.25;K.push([t,s+c,'l']);q=s+c;
-  G.forEach((m,i)=>ps.push({m,s,t0:h0+.12+i*per,t1:h0+.12+(i+1)*per,i,n:G.length}))}
+ for(let j=0;j<S;j++){const G=x.ph.slice(Math.round(j*N/S),Math.round((j+1)*N/S));const s=S===1?.5:(j?.7:.34);t+=mv*Math.max(0,s-c-q)/free;K.push([t,s-c,'e']);const h0=t;t+=G.reduce((a,m)=>a+dOf(m),0)+.25;K.push([t,s+c,'l']);q=s+c;
+  let cu=h0+.12;G.forEach((m,i)=>{const d=dOf(m);const P={m,s,t0:cu,t1:cu+d,i,n:G.length};if(m.k==='v'){P.v=1;P.va=cu+.5;P.vb=P.va+mdLen(m)}ps.push(P);cu+=d})}
  t+=mv*(1-q)/free;K.push([t,1,'e']);return x.qk=K}
 function fTrQ(K,t){if(t<=0)return 0;for(let k=1;k<K.length;k++){const [t1,q1,ty]=K[k],[t0,q0]=K[k-1];if(t<=t1){const u=(t-t0)/Math.max(1e-6,t1-t0);return q0+(q1-q0)*(ty==='e'?.5-.5*Math.cos(F3PI*u):u)}}return 1}
 function fPhotoCard(g,bm,cx,cy,w,h,rot,a){const b=Math.max(2,w*.045);g.save();g.globalAlpha=a;g.translate(cx,cy);g.rotate(rot);g.shadowColor='rgba(0,0,0,.5)';g.shadowBlur=Math.max(6,w*.12);g.shadowOffsetY=w*.04;g.fillStyle='#fff';fRR(g,-w/2-b,-h/2-b,w+2*b,h+2*b,b*1.4);g.fill();g.shadowBlur=0;g.shadowOffsetY=0;
- const s=Math.max(w/bm.width,h/bm.height);g.beginPath();g.rect(-w/2,-h/2,w,h);g.clip();g.drawImage(bm,-bm.width*s/2,-bm.height*s/2,bm.width*s,bm.height*s);g.restore()}
+ const iw=bm.videoWidth||bm.width,ih=bm.videoHeight||bm.height;const s=Math.max(w/iw,h/ih);g.beginPath();g.rect(-w/2,-h/2,w,h);g.clip();g.drawImage(bm,-iw*s/2,-ih*s/2,iw*s,ih*s);g.restore()}
 // anchor(s) → [x,y,Größe,Deckkraft] des Bodenpunkts bei Anteil s der Strecke · vb = Bildschirm-Rahmen des Fahrzeugs [x0,y0,x1,y1]
 // Große Fotos erscheinen neben der Strecke: nie über dem Fahrzeug, möglichst nicht über der Strecke voraus, nicht über Kopfzeile, Bildunterschrift und Mini-Karte
 const fOv=(a,b)=>Math.max(0,Math.min(a[2],b[2])-Math.max(a[0],b[0]))*Math.max(0,Math.min(a[3],b[3])-Math.max(a[1],b[1]));
@@ -6160,21 +6187,25 @@ function fTrPhotos(g,W,H,x,K,t,anchor,C,vb){filmTrQ(x);const L=x.ps;if(!L||!L.le
  const best=(bw0,bh0,A,cur)=>{let B=null;[1,.8,.64].forEach(sc=>{const w=bw0*sc,h=bh0*sc,mx=m0*.045;const xs=[mx+w/2,W/2,W-mx-w/2];const y0=top0+h/2,y2=bot0-h/2;const ys=y2>y0?[y0,(y0+y2)/2,y2]:[(top0+bot0)/2];
   ys.forEach(cy=>xs.forEach(cx=>{let c=cost(cx,cy,w,h,A,sc);if(cur&&Math.abs(cur.x-cx)<2&&Math.abs(cur.y-cy)<2&&Math.abs(cur.w-w)<2)c-=1.2;if(!B||c<B.c)B={x:cx,y:cy,w,h,c}}))});return B};
  L.forEach((P,k)=>{const {m,s,t0,t1,i,n}=P;if(t<t0-.05){P.pl=P.tg=P.lt=null;P.sd=0;return}const pr=C.BM[m.id];const bm=pr&&pr.__v;if(!bm)return;const A=anchor(s);if(!A)return;
+  let src=bm;if(P.v&&t>=P.va-.05){const vp=C.VID&&C.VID[m.id];const vo=vp&&vp.__v;if(vo&&vo.el&&vo.el.readyState>=2)src=vo.el}
   const big=t<t1?f01((t-t0)/.32)*(1-f01((t-(t1-.38))/.38)):0;const ar=bm.width/bm.height;
   const ss=m0*.11*Math.max(.6,Math.min(1.3,A[2]))*(n>2?.8:1);let sw=ss,sh=ss;if(ar>1)sh=ss/ar;else sw=ss*ar;const stem=ss*.75;let sx=A[0]+(i-(n-1)/2)*ss*1.08,sy=A[1]-stem-sh/2;
-  let bw=port?W*.52:Math.min(W*.42,H*.5*ar),bh=bw/ar;const mh=port?H*.3:H*.5;if(bh>mh){bh=mh;bw=bh*ar}
+  let bw=P.v?(port?W*.9:Math.min(W*.62,H*.7*ar)):port?W*.52:Math.min(W*.42,H*.5*ar),bh=bw/ar;const mh=P.v?(port?H*.56:H*.72):port?H*.3:H*.5;if(bh>mh){bh=mh;bw=bh*ar}
   let bx=W/2,by=port?H*.3:H*.34,bW=bw,bH=bh;
-  if(big>0){const dt=P.lt!=null?Math.max(0,Math.min(.5,t-P.lt)):0;P.lt=t;let T=P.tg;const B=best(bw,bh,A,T);if(!T||B.c<T.c0-1.5){T=P.tg=B;T.c0=B.c}else T.c0=cost(T.x,T.y,T.w,T.h,A,T.w/bw);
+  if(big>0&&P.v){bx=W/2;by=port?H*.47:H*.5;bW=bw;bH=bh;P.pl={x:bx,y:by,w:bw}}
+  else if(big>0){const dt=P.lt!=null?Math.max(0,Math.min(.5,t-P.lt)):0;P.lt=t;let T=P.tg;const B=best(bw,bh,A,T);if(!T||B.c<T.c0-1.5){T=P.tg=B;T.c0=B.c}else T.c0=cost(T.x,T.y,T.w,T.h,A,T.w/bw);
    if(!P.pl)P.pl={x:T.x,y:T.y,w:T.w};else{const kk=1-Math.exp(-dt*6);P.pl.x+=(T.x-P.pl.x)*kk;P.pl.y+=(T.y-P.pl.y)*kk;P.pl.w+=(T.w-P.pl.w)*kk}
    bx=P.pl.x;by=P.pl.y;bW=P.pl.w;bH=bW/ar}
   else if(P.pl){bx=P.pl.x;by=P.pl.y;bW=P.pl.w;bH=bW/ar}
   // kleines Foto am Stiel: weicht seitlich aus (zur Seite des großen Fotos), wenn es das Fahrzeug verdecken würde – auch beim Auf- und Zuklappen
   let sa=1;if(VB){const r=[sx-sw/2,sy-sh/2,sx+sw/2,sy+sh/2];if(fOv(r,VB)>0){const vc=(VB[0]+VB[2])/2;if(!P.sd)P.sd=P.pl?(P.pl.x>=vc?1:-1):(sx>=vc?1:-1);const need=P.sd>0?VB[2]-r[0]:r[2]-VB[0];sx+=P.sd*Math.min(need+m0*.01,ss*2.6);const r2=[sx-sw/2,sy-sh/2,sx+sw/2,sy+sh/2];if(fOv(r2,VB)>0)sa=.3}}
-  const o={m,bm,A,sx,sy,sw,sh,stem,big,bx,by,bw:bW,bh:bH,k,sa};if(big>0&&(!act||big>act.big))act=o;else drawS(o)});
+  const o={m,bm:src,A,sx,sy,sw,sh,stem,big,bx,by,bw:bW,bh:bH,k,sa,v:!!P.v};if(big>0&&(!act||big>act.big))act=o;else drawS(o)});
  function drawS(o){const e=fEase(o.big),ep=fEase(Math.min(1,o.big*1.7));const cx=o.sx+(o.bx-o.sx)*ep,cy=o.sy+(o.by-o.sy)*ep,w=o.sw+(o.bw-o.sw)*e,h=o.sh+(o.bh-o.sh)*e;const a=(o.A[3]*(1-e)+e)*(o.sa+(1-o.sa)*e);
   const ex=Math.max(cx-w/2,Math.min(cx+w/2,o.A[0])),ey=Math.max(cy-h/2,Math.min(cy+h/2,o.A[1]));const ly=Math.abs(ex-o.A[0])<1&&Math.abs(ey-o.A[1])<1?cy+h/2:ey;
   if(F.tpl!==false){g.save();g.globalAlpha=Math.min(1,a)*(1-.35*e);g.strokeStyle='rgba(255,255,255,.9)';g.lineWidth=Math.max(1.5,m0*.003);g.beginPath();g.moveTo(o.A[0],o.A[1]);g.lineTo(ex,ly);g.stroke();g.beginPath();g.arc(o.A[0],o.A[1],Math.max(2.5,m0*.006),0,2*F3PI);g.fillStyle='#fff';g.fill();g.restore()}
-  fPhotoCard(g,o.bm,cx,cy,w,h,(o.k%2?.035:-.035)*(1-e),Math.min(1,a))}
+  if(o.v&&e>0){g.save();g.fillStyle=`rgba(0,0,0,${(.45*e).toFixed(3)})`;g.fillRect(0,0,W,H);g.restore()}
+  fPhotoCard(g,o.bm,cx,cy,w,h,(o.k%2?.035:-.035)*(1-e),Math.min(1,a));
+  if(o.v&&e<.6){const r=Math.min(w,h)*.2,al=Math.min(1,a)*(1-e/.6);g.save();g.globalAlpha=al;g.fillStyle='rgba(0,0,0,.5)';g.beginPath();g.arc(cx,cy,r,0,2*F3PI);g.fill();g.fillStyle='#fff';g.beginPath();g.moveTo(cx-r*.32,cy-r*.45);g.lineTo(cx+r*.5,cy);g.lineTo(cx-r*.32,cy+r*.45);g.closePath();g.fill();g.restore()}}
  if(act)drawS(act)}
 // Bildschirm-Rahmen des Fahrzeugs (3D-Modell, Foto-Fahrzeug oder Symbol)
 function f3VehBox(cam,head,md,f,D0,W){if(!head||!head.S)return null;const D=cam.D;const m0=Math.min(cam.W,cam.H);let Lw;
@@ -6803,7 +6834,7 @@ function shChooser(ks,keep){const R=UI.shr;if(!R||!ks.length)return;const y0=kee
   ${btns(`<button class="btn" style="flex:1" data-a="shBack">Zurück</button>`)}`);if(y0)$('#sheet').scrollTop=y0}
 async function shDoImport(){const R=UI.shr;if(!R)return;const use=R.list.filter(i=>!i.skip&&i.tgt);const imgs=use.filter(i=>i.kind==='i'),vids=use.filter(i=>i.kind==='v');closeSheet();let ok=0,bad=0;
  for(let n=0;n<imgs.length;n++){const it=imgs[n];toast(`Fotos werden gespeichert … ${n+1}/${imgs.length}`,60000);try{const r=await mdImg(it.f);const id=mdNew();await mdStore(id,r.full,r.th,'image/jpeg');const T=it.tgt;
-   mdAll().push({id,sid:T.sid,xid:T.xid||null,k:'i',w:r.w,h:r.h,ts:it.ts||it.f.lastModified||Date.now(),add:Date.now(),film:true,ord:mdNextOrd(T.sid,T.xid)});ok++}catch(e){bad++}}
+   mdPush({id,sid:T.sid,xid:T.xid||null,k:'i',w:r.w,h:r.h,ts:it.ts||it.f.lastModified||Date.now(),add:Date.now(),film:true});ok++}catch(e){bad++}}
  if(imgs.length){save();toast(`${ok} ${ok===1?'Foto':'Fotos'} zugeordnet${bad?` · ${bad} nicht lesbar (z. B. HEIC)`:''}${vids.length?` · weiter mit ${vids.length===1?'dem Video':vids.length+' Videos'}`:''}.`,4000)}
  if(vids.length){UI.mdQ={L:vids.map(v=>v.f),T:vids.map(v=>v.tgt),TS:vids.map(v=>v.ts),n:0,sid:vids[0].tgt.sid,xid:vids[0].tgt.xid,after:shAfter};mdClipSheet()}else shAfter()}
 function shAfter(){const R=UI.shr;UI.shr=null;if(R)R.items.forEach(i=>{if(i.url)try{URL.revokeObjectURL(i.url)}catch(e){}});if(sheetOpen())closeSheet();UI.keepY=true;render();const bk=R&&R.bkF;if(bk&&bk.length){UI.bkPre=null;bkRun({files:bk})}verKick()}
@@ -7010,17 +7041,23 @@ Object.assign(window.KIA=window.KIA||{},{
 {const o=KIA.filmRec;KIA.filmRec=(el)=>{if(UI.rgBusy||!window.MediaRecorder||(UI.film&&UI.film.run))return o(el);if(ftxMissing())return ftxRecSheet();return o(el)}}
 
 // ---------- Länderwechsel als Banner (Nur 3D): Flagge, Land, Datum, Kapitel oben über dem Transfer ----------
-const fBan0=x=>x.tbT?x.tbT+.5:.3;
+// Banner des neuen Landes erscheint bei der Ankunft (bnAt = Beginn der Banner-Folge in Sekunden des Transfers; mit Titelbild zuerst das Foto)
+const fBan0=x=>(x.bnAt||0)+(x.tbT?x.tbT+.5:.3);
 function fBanA(x,t){const t0=fBan0(x);return f01((t-t0)/.45)*(1-f01((t-t0-3.3)/.55))}
-function fTrBan(g,W,H,x,p,C){if(!x.bn)return;const t=p*x.dur;const B=x.bn;const port=H>W;
- if(x.tb){const pr=C.BM[x.tb];const bm=pr&&pr.__v;if(bm)fTitlePhoto(g,W,H,Object.assign({tbT:x.tbT},B),t,bm)}
- const a=fBanA(x,t);if(a<=0)return;const e=fEase(f01((t-fBan0(x))/.6));const s=port?W:H*.9;const dy=(1-e)*-H*.025;
+// Heimat-Banner: Abflug (Anfang der Anreise) bzw. Ankunft (Ende der Rückreise)
+function fHbA(x,t){const B=x.hb;if(!B||B.t0==null)return 0;return f01((t-B.t0)/.45)*(1-f01((t-B.t0-3.1)/.55))}
+function fBanDraw(g,W,H,a,e,fl,name,l1,l2){const port=H>W;const s=port?W:H*.9;const dy=(1-e)*-H*.025;
  g.save();g.globalAlpha=a;const gh=port?H*.34:H*.42;const gr=g.createLinearGradient(0,0,0,gh);gr.addColorStop(0,'rgba(3,8,11,.82)');gr.addColorStop(.7,'rgba(3,8,11,.35)');gr.addColorStop(1,'rgba(3,8,11,0)');g.fillStyle=gr;g.fillRect(0,0,W,gh);
  g.translate(0,dy);g.textAlign='center';g.textBaseline='middle';g.shadowColor='rgba(0,0,0,.5)';g.shadowBlur=10;const X=W/2,y0=port?H*.075:H*.1;
- g.font=`${Math.round(s*.085)}px "Noto Color Emoji","Apple Color Emoji",sans-serif`;g.fillText(flag(B.c)||'',X,y0);
- g.fillStyle='#fff';g.font=`800 ${Math.round(s*.072)}px Inter,system-ui,sans-serif`;g.fillText(country(B.c).name,X,y0+s*.095);
- g.font=`500 ${Math.round(s*.032)}px Inter,system-ui,sans-serif`;g.fillStyle='rgba(255,255,255,.9)';g.fillText(`${dl(B.from)} – ${dl(B.to)} · ${B.n} ${B.n===1?'Nacht':'Nächte'}`,X,y0+s*.16);
- g.fillStyle='rgba(255,255,255,.62)';g.fillText(`Kapitel ${B.ci+1} von ${B.cn}`,X,y0+s*.205);g.restore()}
+ if(fl){g.font=`${Math.round(s*.085)}px "Noto Color Emoji","Apple Color Emoji",sans-serif`;g.fillText(fl,X,y0)}
+ g.fillStyle='#fff';g.font=`800 ${Math.round(s*.072)}px Inter,system-ui,sans-serif`;g.fillText(name,X,y0+s*.095);
+ g.font=`500 ${Math.round(s*.032)}px Inter,system-ui,sans-serif`;g.fillStyle='rgba(255,255,255,.9)';if(l1)g.fillText(l1,X,y0+s*.16);
+ if(l2){g.fillStyle='rgba(255,255,255,.62)';g.fillText(l2,X,y0+s*.205)}g.restore()}
+function fTrBan(g,W,H,x,p,C){if(!x.bn&&!x.hb)return;const t=p*x.dur;
+ if(x.hb){const a=fHbA(x,t);if(a>0)fBanDraw(g,W,H,a,fEase(f01((t-x.hb.t0)/.6)),x.hb.cc?flag(x.hb.cc):'',x.hb.name,x.hb.l1,'')}
+ if(!x.bn)return;const B=x.bn;const tb=t-(x.bnAt||0);
+ if(x.tb){const pr=C.BM[x.tb];const bm=pr&&pr.__v;if(bm)fTitlePhoto(g,W,H,Object.assign({tbT:x.tbT},B),tb,bm)}
+ const a=fBanA(x,t);if(a<=0)return;fBanDraw(g,W,H,a,fEase(f01((t-fBan0(x))/.6)),flag(B.c)||'',country(B.c).name,`${dl(B.from)} – ${dl(B.to)} · ${B.n} ${B.n===1?'Nacht':'Nächte'}`,`Kapitel ${B.ci+1} von ${B.cn}`)}
 // ===================== Reise-Film: echte Strecken (Straßennetz OpenStreetMap über Valhalla) =====================
 // Auto, Bus und Zug folgen im Film den Straßen statt der Luftlinie. Die Strecken werden einmal geladen und nur auf diesem Gerät gespeichert.
 const RG_K='auszeit27_rgeo';let RG=null;let FGEO=null;// FGEO: im laufenden Film je Routen-Index k die Polylinie [[lat,lon],…]
@@ -7328,6 +7365,7 @@ function mlChapterH(c,flash){const F=filmCfg();const E=mlEntries(c,true);const c
   ${mlChips(cs,c,k=>`data-a="filmCh" data-k="${k}"`,k=>!!F.off[k])}
   <div class="mllab">Etappen, Ausflüge, Transfers</div><div class="card mlcard">${rows}</div>
   ${nTr?`<div class="small mut" style="margin:8px 4px 0;line-height:1.45">Zeile antippen öffnet die Fotos. Der Schalter am Transfer nimmt ihn als Verfolgungsfahrt in den Film – Transfers mit Fotos sind automatisch dabei.</div>`:''}
+  <div class="mllab">Fotos im Kapitel</div><div class="card mlcard">${mdMoreRowsH('ch',c,null)}</div>
   ${btns(`<button class="btn ${F.off[c]?'p':''}" style="flex:1" data-a="filmTg" data-k="${c}">${F.off[c]?'Kapitel wieder aufnehmen':'Kapitel abwählen'}</button>`,`<button class="btn" data-a="close">Fertig</button>`)}`}
 // ---------- 4) Fotos einer Etappe / eines Transfers ----------
 function mlSecH(e,i,xid,L,title){return `<div class="mdsec" ${xid?`data-mdx="${xid}"`:''}><div class="mlsec">${mlBadge(e)}<span class="sp"><b>${esc(title)}</b><span class="mut"> · ${mdCnt(L)}</span></span><button class="mlra add" data-a="mdAdd" data-k="${i}" ${xid?`data-x="${xid}"`:''} aria-label="Fotos hinzufügen">${ic('plus',15,2.4)}</button></div>${mdGrid(L,S.stages[i].id,xid)}</div>`}
@@ -7340,7 +7378,8 @@ function mlStageH(i){const st=S.stages[i];const d=stagesDated()[i];const E=mlEnt
  const tr=e=>`<div class="card mlcard" style="margin-top:12px">${mlRow(Object.assign({},e,{last:true}),{a:mlAct('mdOpen',e),right:'chev',cls:'flat'})}</div>`;
  return `<i data-mdsheet="${i}" data-mdk="st" hidden></i><div class="sht">Fotos · ${esc(pname(st))}</div>
   <div class="card mlcard" style="margin:8px 0 12px">${head}</div>
-  <div class="mlbar"><button class="btn sm p" data-a="mdAdd" data-k="${i}">${ic('plus',15,2.2)}Fotos und Videos</button>${alb}<button class="btn sm mli" data-a="mlInfo" data-k="st" aria-label="Hinweise">${ic('info',16,2)}</button></div>
+  <div class="mlbar"><button class="btn sm p" data-a="mdAdd" data-k="${i}">${ic('plus',15,2.2)}Fotos und Videos</button>${alb}<button class="btn sm mli" data-a="mlInfo" data-k="st" aria-label="Hinweise">${ic('info',16,2)}</button><button class="btn sm mli${UI.mlMore==='st'?' on':''}" data-a="mlMore" data-k="st" aria-label="Weitere Aktionen">${ic('more',16,2)}</button></div>
+  ${mdMoreH('st','st',i,null)}
   ${mlInfoH('st',`„Fotos und Videos“ öffnet die Auswahl des Handys – dort sind auch eure Google-Fotos-Alben. Alles hier kommt automatisch in den Reise-Film; Nummern = Reihenfolge. Foto lange drücken = auswählen (weitere antippen), dann ziehen = Reihenfolge ändern oder in einen Ausflug verschieben. Foto antippen = groß ansehen, Video antippen = Ausschnitt und Ton, × entfernt sofort (mit Rückgängig).${st.album?` <button class="lnk" data-a="mdAlb" data-k="${i}">Album-Link ändern</button>`:''}`)}
   ${trIn?tr(trIn):''}
   ${mlSecH(me,i,null,mdOf(st.id,null),'Etappe')}${ex.map(x=>mlSecH({kind:'ex'},i,x.id,mdOf(st.id,x.id),x.name)).join('')}
@@ -7351,8 +7390,9 @@ function mlTrH(i,xid){xid=xid||MD_TR;const st=S.stages[i];const o=xid===MD_TR?fi
  const e=o?mlTrE(o):home?hmE:{kind:'tr',icn:'car',t:'Transfer',s:dl(d.from),L};const F=filmCfg();
  return `<i data-mdsheet="${i}" data-mdk="${xid===MD_RET?'ret':'tr'}" hidden></i><div class="sht">Fotos · ${home?(xid===MD_RET?'Rückreise':'Anreise'):'Transfer '+esc(o?o.lab:'')}</div>
   <div class="card mlcard" style="margin:8px 0 12px">${mlRow(Object.assign({},e,{L}),{stat:1,cls:'flat'})}</div>
-  <div class="mlbar"><button class="btn sm p" data-a="mdAdd" data-k="${i}" data-x="${xid}">${ic('plus',15,2.2)}Fotos und Videos</button><button class="btn sm mli" data-a="mlInfo" data-k="tr" aria-label="Hinweise">${ic('info',16,2)}</button></div>
-  ${mlInfoH('tr','Fotos von unterwegs. Im Reise-Film fährt die Kamera dem Verkehrsmittel hinterher, und an jedem Foto hält sie kurz – das Foto springt groß ins Bild und bleibt danach klein auf der Karte stehen. Videos laufen danach. Nummern = Reihenfolge. Foto lange drücken = auswählen (weitere antippen), dann ziehen = Reihenfolge ändern. × entfernt sofort (mit Rückgängig).')}
+  <div class="mlbar"><button class="btn sm p" data-a="mdAdd" data-k="${i}" data-x="${xid}">${ic('plus',15,2.2)}Fotos und Videos</button><button class="btn sm mli" data-a="mlInfo" data-k="tr" aria-label="Hinweise">${ic('info',16,2)}</button><button class="btn sm mli${UI.mlMore==='tr'?' on':''}" data-a="mlMore" data-k="tr" aria-label="Weitere Aktionen">${ic('more',16,2)}</button></div>
+  ${mdMoreH('tr','tr',i,xid)}
+  ${mlInfoH('tr','Fotos und Videos von unterwegs. Im Reise-Film fährt die Kamera dem Verkehrsmittel hinterher, und an jedem Foto hält sie kurz – das Foto springt groß ins Bild und bleibt danach klein auf der Karte stehen. Videos laufen an ihrer Stelle groß in der Mitte, die Fahrt wartet so lange. Nummern = Reihenfolge. Foto lange drücken = auswählen (weitere antippen), dann ziehen = Reihenfolge ändern. × entfernt sofort (mit Rückgängig).')}
   <div class="mlsec">${mlBadge(e)}<span class="sp"><b>Unterwegs</b><span class="mut"> · ${mdCnt(L)}</span></span><button class="mlra add" data-a="mdAdd" data-k="${i}" data-x="${xid}" aria-label="Fotos hinzufügen">${ic('plus',15,2.4)}</button></div>${mdGrid(L,st.id,xid)}
   ${home?`<div class="card mlcard" style="margin-top:12px"><div class="mlrow flat"><div class="mlm"><span class="mlb tr">${ic('film',13,2)}</span><span class="mlt"><span class="t">Im Reise-Film: ${+F.hm?FILM_HMN[+F.hm]+' der Strecke':'aus'}</span><span class="s">${F.d3?'einstellbar unter Detaileinstellungen → Transfers':'Flug nur mit 3D-Ansicht; Fotos erscheinen trotzdem'}</span></span></div></div></div>`:`<div class="card mlcard" style="margin-top:12px"><div class="mlrow flat"><div class="mlm"><span class="mlb tr">${ic('film',13,2)}</span><span class="mlt"><span class="t">Im Reise-Film als Verfolgungsfahrt</span><span class="s">${on?'dabei – zwischen den Etappen':'nicht dabei'}</span></span></div><button class="mlsw${on?' on':''}" data-a="filmTr" data-k="${st.id}" data-r="md" aria-label="Transfer im Reise-Film" aria-pressed="${on}"><i></i></button></div></div>`}
   ${btns(`<button class="btn" style="flex:1" data-a="filmOpen">${ic('film',16)}Zum Reise-Film</button>`,`<button class="btn" data-a="close">Fertig</button>`)}`}
@@ -7364,7 +7404,7 @@ Object.assign(window.KIA=window.KIA||{},{
 // Im Film (nur 3D): Flug auf dem Globus, gezeigt wird ein einstellbarer Anteil der Strecke (Aus / 25 / 50 / 100 %) – bei der Anreise das Ende, bei der Rückreise der Anfang.
 const MD_RET='_ret';const FILM_HM=[0,.25,.5,1],FILM_HMN=['Aus','25 %','50 %','100 %'];
 function mlHome(){const ds=stagesDated().filter(d=>!d.gap);const st=ds.length?S.stages[ds[0].i]:null;const l=st?legsOf(st)[0]:null;const ll=l&&l.fromLL&&l.fromLL.lat!=null?l.fromLL:FRA_LL;
- const nm=String(l&&l.from||'Frankfurt (FRA)').replace(/\s*\([^)]*\)\s*$/,'')||'Frankfurt';return {ll:[ll.lat,ll.lon],name:nm}}
+ const nm=String(l&&l.from||'Frankfurt (FRA)').replace(/\s*\([^)]*\)\s*$/,'')||'Frankfurt';const cc=ll.lat>47.2&&ll.lat<55.1&&ll.lon>5.8&&ll.lon<15.1?'DE':null;return {ll:[ll.lat,ll.lon],name:nm,cc}}
 function mlHomeE(dir,film){const ds=stagesDated().filter(d=>!d.gap);if(!ds.length)return null;const H=mlHome();
  if(dir==='in'){const d=ds[0],st=S.stages[d.i];if(!legsOf(st).length)return null;const leg=filmLeg(st);const lab=String(trLabel(st,0)||'T0').replace(/\.\d+$/,'');
   return {kind:'tr',home:'in',icn:mlTrIc({leg}),o:null,t:`${lab} · Anreise · ${H.name} → ${pname(st)}`,s:`${dl(d.from)} · ${leg?leg.lab:'Flug'}`,L:mdOf(st.id,MD_TR),film,key:{sid:st.id,xid:MD_TR},i:d.i}}
@@ -7373,12 +7413,16 @@ function mlHomeE(dir,film){const ds=stagesDated().filter(d=>!d.gap);if(!ds.lengt
 function filmHomeItems(dir,F,d3,cs,hm3){const ds=stagesDated().filter(d=>!d.gap&&stageLL(d.i));if(!ds.length)return [];const d=dir==='in'?ds[0]:ds[ds.length-1];const st=S.stages[d.i];const c=st.country;
  if(F.off[c]||!cs.includes(c))return [];const H=mlHome();const out=[];const pct=FILM_HM[+F.hm||0]||0;const ll=stageLL(d.i);const leg=dir==='in'?filmLeg(st):null;
  const MS=mdOf(st.id,dir==='in'?MD_TR:MD_RET).filter(m=>m.film!==false);let rest=MS;
- if(d3&&pct>0&&(dir==='out'||legsOf(st).length)){const sp=FILM_TSP[+F.tsp||3]||1;const ph=MS.filter(m=>m.k!=='v');rest=MS.filter(m=>m.k==='v');
-  const o={t:'hm',dir,c,pct,A:dir==='in'?H.ll:ll,B:dir==='in'?ll:H.ll,md:'flight',icons:[leg?leg.icons[0]||'plane':'plane'],ph,mv:(2.4+2.4*pct)*sp,hold:+F.tdur||2,lead:dir==='in'?1.1:1.3,tail:dir==='in'?1.1:1.4,
+ if(d3&&pct>0&&(dir==='out'||legsOf(st).length)){const sp=FILM_TSP[+F.tsp||3]||1;const ph=MS;rest=[];
+  const o={t:'hm',dir,c,pct,A:dir==='in'?H.ll:ll,B:dir==='in'?ll:H.ll,md:'flight',icons:[leg?leg.icons[0]||'plane':'plane'],ph,mv:FILM_TV[2][1]*filmKmF(hav({lat:H.ll[0],lon:H.ll[1]},{lat:ll[0],lon:ll[1]})*pct)*sp,hold:+F.tdur||2,lead:dir==='in'?1.1:1.3,tail:dir==='in'?1.1:1.4,
    cap:dir==='in'?`${H.name} → ${pname(st)}`:`${pname(st)} → ${H.name}`,sub:[dir==='in'?'Anreise':'Rückreise',dir==='in'&&leg?leg.lab:'Flug',dl(dir==='in'?d.from:d.to)].join(' · ')};
   if(hm3){// „Nur 3D“: wie ein Transfer auf der geneigten Karte – sichtbares Teilstück vA→vB, Flughöhe nach dem ganzen Flug (qr)
-   const vA=dir==='in'?fSlerp(H.ll,ll,1-pct):ll,vB=dir==='in'?ll:fSlerp(ll,H.ll,pct);Object.assign(o,{t:'tr',hm:dir,i:'hm:'+dir,prev:'hm:'+dir+':0',leg:{main:'flight',icons:o.icons,lab:dir==='in'&&leg?leg.lab:'Flug',min:null},km:hav({lat:vA[0],lon:vA[1]},{lat:vB[0],lon:vB[1]}),vA,vB,qr:dir==='in'?[1-pct,1]:[0,pct],na:dir==='in'?(pct>=1?H.name:''):pname(st),nb:dir==='in'?pname(st):(pct>=1?H.name:''),hide:[dir==='in'&&pct<1,dir==='out'&&pct<1],lead:1.3,tail:dir==='in'?.9:1.4})}
-  const K=filmTrQ(o);o.dur=o.lead+K[K.length-1][0]+o.tail;out.push(o)}
+   const vA=dir==='in'?fSlerp(H.ll,ll,1-pct):ll,vB=dir==='in'?ll:fSlerp(ll,H.ll,pct);Object.assign(o,{t:'tr',hm:dir,i:'hm:'+dir,prev:'hm:'+dir+':0',leg:{main:'flight',icons:o.icons,lab:dir==='in'&&leg?leg.lab:'Flug',min:null},km:hav({lat:vA[0],lon:vA[1]},{lat:vB[0],lon:vB[1]}),vA,vB,qr:dir==='in'?[1-pct,1]:[0,pct],na:dir==='in'?(pct>=1?H.name:''):pname(st),nb:dir==='in'?pname(st):(pct>=1?H.name:''),hide:[dir==='in'&&pct<1,dir==='out'&&pct<1],lead:1.3,tail:dir==='in'?.9:1.4});
+   // Länder-Marke: vor der Ankunft das Startland; Heimat-Banner beim Abflug bzw. bei der Ankunft (nur bei ganzer Strecke)
+   if(pct>=1)o.hb={cc:H.cc,name:H.cc?fCtyN(H.cc):H.name,l1:dir==='in'?`Abflug ${H.name} · ${dl(d.from)}`:`Ankunft ${H.name} · ${dl(d.to)}`,at:dir==='in'?'start':'end'}}
+  // Länder-Marke: vor der Ankunft das Startland (Heimat nur bei ganzer Strecke)
+  if(dir==='in'){o.ccA=pct>=1?H.cc:null;o.ccB=c}else{o.ccA=c;o.ccB=pct>=1&&H.cc?H.cc:c}
+  filmTrFin(o);out.push(o)}
  rest.forEach(m=>out.push({m,t:m.k==='v'?'vid':'img',c,trv:dir==='in'?0:0,cap:m.cap||(dir==='in'?'Anreise':'Rückreise'),sub:dir==='in'?`${H.name} → ${pname(st)}`:`${pname(st)} → ${H.name}`,chip:dir==='in'?'📍 Anreise':'📍 Rückreise',dur:m.k==='v'?Math.max(1,mdLen(m)):F.dur}));
  return out}
 // Globus: Flugzeug auf dem großen Kreis A→B, sichtbar ist [t0,t1]; Kamera folgt und schließt an Intro/Kapitel bzw. Karte/Ende an
@@ -7402,7 +7446,7 @@ function f3Home(g,W,H,x,p,C){if(!C.gc||!C.cc)return false;const port=H>W;const A
  // Fotos unterwegs: groß neben der Strecke, danach klein am Ort der Aufnahme (wie bei den Transfers); beim Anschluss ausblenden
  if(x.ph&&x.ph.length){const r=Wm*.06;const vb=Sv&&Sv[3]&&va>0?[Sv[0]-r,Sv[1]-r,Sv[0]+r,Sv[1]+r]:null;fTrPhotos(g,W,H,x,K,t,s=>{const S=P(t0+(t1-t0)*s);return S&&S[3]?[S[0],S[1],1,1-pb]:null},C,vb)}
  if(fGHas(C))fAttr(g,W,H);return true}
-function fHmTxt(g,W,H,x){const F=filmCfg();if(!F.cap)return fTxOnly(g,W,H);const port=H>W;fChip(g,W,(flag(x.c)?flag(x.c)+' ':'')+country(x.c).name,W*0.05,H*0.05);fChipI(g,W,x.icons,(x.dir==='in'?'Anreise':'Rückreise')+(x.ph&&x.ph.length?` · ${x.ph.length} ${x.ph.length===1?'Foto':'Fotos'}`:''),W*0.05,H*0.05+(port?W*0.075:H*0.075));fCaption(g,W,H,x.cap,x.sub)}
+function fHmTxt(g,W,H,x){const F=filmCfg();if(!F.cap)return fTxOnly(g,W,H);const port=H>W;const cc=x.tArr!=null&&FCAP.trT!=null?(FCAP.trT<x.tArr-.6?x.ccA:x.ccB):undefined;const c1=cc===undefined?x.c:cc;if(c1)fChip(g,W,(flag(c1)?flag(c1)+' ':'')+fCtyN(c1),W*0.05,H*0.05);fChipI(g,W,x.icons,(x.dir==='in'?'Anreise':'Rückreise')+fPhN(x.ph),W*0.05,H*0.05+(port?W*0.075:H*0.075));fCaption(g,W,H,x.cap,x.sub)}
 // Regler „Anreise und Rückreise im Film“
 {const r0=render;render=function(){const r=r0.apply(this,arguments);try{const d=$('#fmHm');if(d){d.oninput=()=>{$('#fmHmL').textContent=FILM_HMN[+d.value]};d.onchange=()=>{filmCfg().hm=+d.value;save();UI.keepY=true;render()}}}catch(e){}return r}}
 // Kontext für den 3D-Transfer der Anreise/Rückreise: Route aus zwei Punkten (Anfang und Ende des sichtbaren Teilstücks)
@@ -7487,6 +7531,36 @@ Object.assign(window.KIA=window.KIA||{},{
  msFilm:()=>{if(!MS.sel)return;const L=mdAll().filter(m=>MS.sel.has(m.id));if(!L.length)return;const on=L.every(m=>m.film===false);L.forEach(m=>{m.film=on});save();mdRefresh();toast(on?`${msN(L)} wieder im Film.`:`${msN(L)} nicht im Film – bleiben hier gespeichert.`)},
  msDel:()=>{if(!MS.sel)return;const ids=[...MS.sel];const rm=ids.map(id=>mdRemove(id,true)).filter(Boolean);msEnd();mdRefresh();if(!rm.length)return;
   UI.undo=()=>{rm.forEach(m=>{if(!mdAll().some(x=>x.id===m.id))mdAll().push(m)});save();mdRefresh()};toast(`${msN(rm)} entfernt. <button class="tb" data-a="undo">Rückgängig</button>`,6000)}});
+// ---------- Nach Aufnahmezeit sortieren · alles entfernen (Etappe, Transfer, Kapitel, alle Kapitel) ----------
+// Bereiche: st = Etappe mit Ausflügen (ohne Transfer), tr = ein Transfer/Anreise/Rückreise, ch = alle Etappen eines Landes inkl. Transfers, all = alles. Titelbilder (_tb) bleiben.
+function mdScopeL(s,k,x){let sids,ok=m=>m.xid!=='_tb';
+ if(s==='st'){const st=S.stages[+k];if(!st)return [];sids=new Set([st.id]);ok=m=>m.xid!=='_tb'&&m.xid!==MD_TR&&m.xid!==MD_RET}
+ else if(s==='tr'){const st=S.stages[+k];if(!st)return [];return mdOf(st.id,x||MD_TR)}
+ else if(s==='ch')sids=new Set(S.stages.filter(st=>st.country===k).map(st=>st.id));
+ else sids=null;
+ return mdAll().filter(m=>(!sids||sids.has(m.sid))&&ok(m))}
+const mdScopeW={st:'dieser Etappe',tr:'dieses Transfers',ch:'dieses Kapitels',all:'aller Kapitel'};
+function mdMoreRowsH(s,k,x){const L=mdScopeL(s,k,x);const n=L.length;const cnt=mdCnt(L);const da=`data-s="${s}" data-k="${esc(String(k))}" data-x="${esc(x||'')}"`;
+ const sub={st:'Etappe und ihre Ausflüge, je Abschnitt',tr:'Fotos und Videos von unterwegs',ch:'alle Etappen, Ausflüge und Transfers im Land',all:'alle Etappen, Ausflüge und Transfers'}[s];
+ const del=s==='tr'&&x===MD_RET?'Alle Fotos der Rückreise entfernen':s==='tr'&&(x||MD_TR)===MD_TR&&!filmTrList().some(o=>o.st===S.stages[+k])?'Alle Fotos der Anreise entfernen':`Alle Fotos ${mdScopeW[s]} entfernen`;
+ return `<div class="mlrow"><button class="mlm" data-a="mdSortTs" ${da} ${n>1?'':'disabled'}><span class="mlb tool">${ic('clock',14,2.2)}</span><span class="mlt"><span class="t">Nach Aufnahmezeit sortieren</span><span class="s">${esc(sub)}</span></span></button></div>
+  <div class="mlrow mddel"><button class="mlm mddel0" data-a="mdDelAsk" ${n?'':'disabled'}><span class="mlb no">${ic('trash',14,2.2)}</span><span class="mlt"><span class="t">${esc(del)}</span><span class="s">${n?esc(cnt)+(s==='all'?'':' · mit Rückgängig'):'noch nichts'}</span></span></button>
+   <div class="mddel1"><span class="sp">${esc(cnt)} wirklich entfernen?</span><button class="btn sm" data-a="mdDelNo">Abbrechen</button><button class="btn sm mddelgo" data-a="mdDelGo" ${da}>Entfernen</button></div></div>`}
+function mdMoreH(id,s,k,x){return `<div class="card mlcard mdmore${UI.mlMore===id?' on':''}" id="mdMore">${mdMoreRowsH(s,k,x)}</div>`}
+function mdRefreshAny(){if(sheetOpen()&&document.querySelector('#sheet [data-mdsheet]'))return mdRefresh();const ch=sheetOpen()&&document.querySelector('#sheet #chsMark');if(ch){const y=$('#sheet').scrollTop;filmChSheet(ch.dataset.c);$('#sheet').scrollTop=y;UI.keepY=true;render();return}UI.keepY=true;render()}
+Object.assign(window.KIA=window.KIA||{},{
+ mlMore:(el)=>{const k=el.dataset.k;UI.mlMore=UI.mlMore===k?null:k;const b=$('#mdMore');if(b)b.classList.toggle('on',UI.mlMore===k);el.classList.toggle('on',UI.mlMore===k)},
+ mdSortTs:(el)=>{const D=el.dataset;const L=mdScopeL(D.s,D.k,D.x||null);const G=new Map();L.forEach(m=>{const g=m.sid+'|'+(m.xid||'');if(!G.has(g))G.set(g,[]);G.get(g).push(m)});
+  const snap=L.map(m=>({m,ord:m.ord}));let ch=0;G.forEach(A=>{A.sort(mdOrd);const B=A.slice().sort((a,b)=>((a.ts||0)-(b.ts||0))||mdOrd(a,b));if(B.some((m,n)=>m!==A[n]))ch++;B.forEach((m,n)=>m.ord=n+1)});
+  if(!ch){toast('Ist schon nach Aufnahmezeit sortiert.');return}save();mdRefreshAny();
+  UI.undo=()=>{snap.forEach(o=>{if(o.ord===undefined)delete o.m.ord;else o.m.ord=o.ord});save();mdRefreshAny()};toast(`Nach Aufnahmezeit sortiert${G.size>1?` (${ch} ${ch===1?'Abschnitt':'Abschnitte'} geändert)`:''}. <button class="tb" data-a="undo">Rückgängig</button>`,6000)},
+ mdDelAsk:(el)=>{const r=el.closest('.mddel');if(r)r.classList.add('ask')},
+ mdDelNo:(el)=>{const r=el.closest('.mddel');if(r)r.classList.remove('ask')},
+ mdDelGo:(el)=>{const D=el.dataset;const L=mdScopeL(D.s,D.k,D.x||null);if(!L.length)return;const ids=new Set(L.map(m=>m.id));const A=mdAll();
+  for(let j=A.length-1;j>=0;j--)if(ids.has(A[j].id))A.splice(j,1);if(MS.sel)msEnd();save();mdRefreshAny();
+  UI.undo=()=>{const have=new Set(mdAll().map(m=>m.id));L.forEach(m=>{if(!have.has(m.id))mdAll().push(m)});save();mdRefreshAny()};
+  toast(`${esc(mdCnt(L))} entfernt. <button class="tb" data-a="undo">Rückgängig</button>`,8000);
+  setTimeout(()=>{const have=new Set(mdAll().map(m=>m.id));ids.forEach(id=>{if(!have.has(id)){bkDel('M:'+id).catch(()=>{});bkDel('M:'+id+':t').catch(()=>{})}})},15000)}});
 // ---------- Start ----------
 applyTheme();
 (function start(){let raw=null;try{raw=localStorage.getItem(STORE)}catch(e){}
