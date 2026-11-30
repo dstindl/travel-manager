@@ -1723,8 +1723,9 @@ function prCands(c){const out=[];S.stages.forEach((st,i)=>{if(st.gap||st.country
    Etappen-Assistent, KI-Zentrale. Arbeitet mit denselben Reisedaten wie 0.81.
    Vor der ersten Änderung eines Tages wird eine Tagessicherung angelegt.
    ====================================================== */
-const APP_VERSION='0.92_23';
+const APP_VERSION='0.92_24';
 const CHANGELOG=[
+ {v:'0.92_24',d:'30.11.2026',items:['Teilen an die App: Statt des großen Startbilds erscheint sofort eine schlichte Seite „Geteilte Fotos werden übernommen …“ mit Laufbalken (unten klein die Version). Die App öffnet direkt danach und zeigt den weiteren Fortschritt.']},
  {v:'0.92_23',d:'30.11.2026',items:['Behoben: „Fotos“ im Hinzufügen-Menü reagierte während der Reise (bzw. im Testmodus) nicht – die Anreise in der Liste „Heute“ führte zu einem Fehler.','Fotos hinzufügen, „Heute“: Am Abflugtag erscheint die Anreise, am Rückreisetag die Rückreise.']},
  {v:'0.92_22',d:'30.11.2026',items:['Teilen an die App: Das große Startbild verschwindet jetzt sofort. Die geteilten Fotos werden direkt an die App übergeben statt erst einzeln zwischengespeichert, die App zeigt den Fortschritt („Fotos werden gelesen … 21 von 50“) und danach die Zuordnung.','Fehlersuche: Klappt eine Aktion nicht, erscheint jetzt eine kurze Meldung mit dem Grund, statt dass einfach nichts passiert.']},
  {v:'0.92_21',d:'30.11.2026',items:['Fotos schärfer: Beim Hinzufügen werden Fotos jetzt hochwertig verkleinert (keine treppigen Kanten mehr bei feinen Strukturen) und mit bis zu 2400 statt 1600 Pixeln gespeichert. Gilt für neu hinzugefügte Fotos; ein Foto braucht dadurch etwa doppelt so viel Speicher.','Reise-Film: Fotos werden beim Abspielen einmal passend und hochwertig skaliert – ruhiger beim Zoomen, schärfer in Collagen und kleinen Fotokarten.','Neu unter Format und Fotos: Videoqualität Standard (720p) oder Full HD (1080p). Full HD ist deutlich schärfer, die Datei etwa doppelt so groß.']},
@@ -7633,5 +7634,5 @@ function trDatesTxt(i){const T=trTimes(i);if(!T)return '';return iso(T.a)===iso(
 // ---------- Start ----------
 applyTheme();
 (function start(){let raw=null;try{raw=localStorage.getItem(STORE)}catch(e){}
- if(raw){load();UI.raw=raw;render();navInit();setTimeout(()=>{loadFx().then(()=>{}).catch(()=>{})},800);setTimeout(shareIn,400);verNews();setTimeout(rateAllAuto,2500);setTimeout(()=>{try{remAuto()}catch(e){}},1600);setTimeout(()=>{entryAuto().catch(()=>{})},7000)}else{S=null;emptyState()}pwaInit()})();
+ if(raw){load();UI.raw=raw;render();navInit();setTimeout(()=>{loadFx().then(()=>{}).catch(()=>{})},800);setTimeout(shareIn,/[?&]shared=/.test(location.search)?30:400);verNews();setTimeout(rateAllAuto,2500);setTimeout(()=>{try{remAuto()}catch(e){}},1600);setTimeout(()=>{entryAuto().catch(()=>{})},7000)}else{S=null;emptyState()}pwaInit()})();
 </script></body></html>
