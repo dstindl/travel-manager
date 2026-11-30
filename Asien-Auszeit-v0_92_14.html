@@ -1686,8 +1686,9 @@ function prCands(c){const out=[];S.stages.forEach((st,i)=>{if(st.gap||st.country
    Etappen-Assistent, KI-Zentrale. Arbeitet mit denselben Reisedaten wie 0.81.
    Vor der ersten Änderung eines Tages wird eine Tagessicherung angelegt.
    ====================================================== */
-const APP_VERSION='0.92_13';
+const APP_VERSION='0.92_14';
 const CHANGELOG=[
+ {v:'0.92_14',d:'30.11.2026',items:['Reise-Film, Anreise und Rückreise: die Fotos erscheinen jetzt während des Flugs wie bei den anderen Transfers – groß neben der Strecke, danach klein am Ort auf dem Globus (mit Linie, wenn eingeschaltet). Der Flug dauert so lange, wie die Fotos brauchen (Einstellung „Fotos beim Transfer“ und „Dauer je Foto beim Transport“ gelten auch hier); Videos laufen direkt danach. Bei „Aus“ bzw. ohne 3D bleiben es eigene Foto-Szenen']},
  {v:'0.92_13',d:'30.11.2026',items:['Anreise und Rückreise: In allen Foto-Listen steht jetzt die Anreise (T0, Heimat → erste Etappe) vor der ersten Etappe und die Rückreise (letzte Etappe → Heimat) nach der letzten – mit eigenen Fotos. Geteilte Fotos bis 3 Tage vor bzw. nach der Reise werden dort vorgeschlagen','Reise-Film: neuer Regler „Anreise und Rückreise im Film“ (Aus, 25, 50, 100 % der Flugstrecke; Standard 25 %) unter Transfers und Verkehrsmittel. Die Anreise zeigt das letzte Stück des Flugs auf dem Globus und landet im ersten Land, die Rückreise das erste Stück ab der letzten Etappe vor dem Abschluss-Globus. Fotos von An- und Rückreise folgen direkt danach']},
  {v:'0.92_12',d:'30.11.2026',items:['Einheitliche Foto-Masken: Route → Fotos hinzufügen, Teilen → Zuordnen, Reise-Film → Kapitel und die Fotos einer Etappe bzw. eines Transfers nutzen jetzt dieselbe Liste – Etappe, darunter eingerückt ihre Ausflüge (orange) und der Transfer zur nächsten Etappe (Fahrzeug), mit denselben Zählern für Fotos und Videos','Oben jeweils dieselbe Länder-Leiste und, wo es passt, ein Kasten „Heute“ bzw. „Vorschlag“. Rechts je nach Aufgabe: + hinzufügen, Kreis auswählen, › öffnen; beim Kapitel schaltet ein Schalter den Transfer in den Film','Fotos einer Etappe: Kopf in derselben Zeilenform, Knöpfe „Fotos und Videos“, „Album“ und ⓘ (Hinweise zum Aufklappen), Abschnitte für Etappe und Ausflüge mit +, unten der Transfer zur nächsten Etappe']},
  {v:'0.92_11',d:'30.11.2026',items:['Teilen an die App: Fotos ohne Kameradaten (z. B. aus WhatsApp oder bearbeitet, Dateiname nur eine Nummer) landen nicht mehr in „Buchung einlesen“. Als Beleg gelten nur noch Screenshots (PNG oder bildschirmhohes Format) – und sobald Fotos oder Videos dabei sind, fragt die App vorher kurz nach (Reise-Film oder Beleg) statt direkt die Buchungs-Auswertung zu starten']},
@@ -5661,7 +5662,7 @@ async function filmRun(rec){if(UI.film&&UI.film.run)return;const F=filmCfg();con
   // Bilder und Clips vorladen
   const BM=C.BM,VID=C.VID;const keepV=p=>{p.then(v=>p.__v=v);return p};const loadImg=m=>BM[m.id]||(BM[m.id]=keepV((async()=>{try{const v=await bkGet('M:'+m.id);return v&&v.blob?await createImageBitmap(v.blob):null}catch(e){return null}})()));
   const loadVid=m=>VID[m.id]||(VID[m.id]=keepV((async()=>{try{const v=await bkGet('M:'+m.id);if(!v||!v.blob)return null;let vb=v.blob;if(/mp4/.test(vb.type)&&m.d>0){try{const f0=mp4Fix.fitted||0;const fx=await mp4Fix(vb,{fit:m.d});if(fx){vb=fx;if((mp4Fix.fitted||0)>f0)R.vfix=(R.vfix||0)+1}}catch(e){}}const el=mdVideoEl(URL.createObjectURL(vb));el.muted=false;await mdWait(el,'loadeddata');const sN=ac.createMediaElementSource(el);const gN=ac.createGain();gN.gain.value=m.vol==='mute'?0:m.vol==='orig'?1:0.45;sN.connect(gN);gN.connect(out);if(rec)gN.connect(ac.destination);return {el,gN}}catch(e){return null}})()));
-  const pre=k=>{for(let j=k;j<Math.min(P.T.length,k+4);j++){const x=P.T[j];if(x.t==='img')loadImg(x.m);if(x.t==='col')x.ms.forEach(loadImg);if(x.t==='title'&&x.tb)loadImg({id:x.tb});if(x.t==='vid')loadVid(x.m);if(x.t==='tr'){x.ph.forEach(loadImg);if(x.tb)loadImg({id:x.tb});if(x.ex){x.exPh.forEach(loadImg);x.E.list.slice(0,x.k).forEach(o=>o.ph.slice(0,1).forEach(loadImg))}}}};pre(0);await Promise.all(P.T.slice(0,3).map(x=>x.t==='img'?loadImg(x.m):x.t==='vid'?loadVid(x.m):x.t==='tr'?Promise.all(x.ph.concat(x.exPh||[]).map(loadImg)):x.t==='col'?Promise.all(x.ms.map(loadImg)):x.t==='title'&&x.tb?loadImg({id:x.tb}):null));
+  const pre=k=>{for(let j=k;j<Math.min(P.T.length,k+4);j++){const x=P.T[j];if(x.t==='img')loadImg(x.m);if(x.t==='col')x.ms.forEach(loadImg);if(x.t==='title'&&x.tb)loadImg({id:x.tb});if(x.t==='vid')loadVid(x.m);if(x.t==='hm'&&x.ph)x.ph.forEach(loadImg);if(x.t==='tr'){x.ph.forEach(loadImg);if(x.tb)loadImg({id:x.tb});if(x.ex){x.exPh.forEach(loadImg);x.E.list.slice(0,x.k).forEach(o=>o.ph.slice(0,1).forEach(loadImg))}}}};pre(0);await Promise.all(P.T.slice(0,3).map(x=>x.t==='img'?loadImg(x.m):x.t==='vid'?loadVid(x.m):x.t==='hm'?Promise.all((x.ph||[]).map(loadImg)):x.t==='tr'?Promise.all(x.ph.concat(x.exPh||[]).map(loadImg)):x.t==='col'?Promise.all(x.ms.map(loadImg)):x.t==='title'&&x.tb?loadImg({id:x.tb}):null));
   // Aufnahme
   let mr=null,parts=[],mime='';if(rec){mime=mdMime();const st=new MediaStream([...cv.captureStream(30).getVideoTracks(),...dest.stream.getAudioTracks()]);mr=new MediaRecorder(st,mime?{mimeType:mime,videoBitsPerSecond:W*H>900000?6000000:4500000,audioBitsPerSecond:128000}:{});mr.ondataavailable=e=>{if(e.data&&e.data.size)parts.push(e.data)};mr.start(1000)}
   let wl=null;try{wl=await navigator.wakeLock.request('screen')}catch(e){}
@@ -7342,20 +7343,22 @@ function mlHomeE(dir,film){const ds=stagesDated().filter(d=>!d.gap);if(!ds.lengt
 // Film: Szenen für Anreise bzw. Rückreise (Flug + deren Fotos)
 function filmHomeItems(dir,F,d3,cs,all){const ds=stagesDated().filter(d=>!d.gap&&stageLL(d.i));if(!ds.length)return [];const d=dir==='in'?ds[0]:ds[ds.length-1];const st=S.stages[d.i];const c=st.country;
  if(F.off[c]||!cs.includes(c))return [];const H=mlHome();const out=[];const pct=FILM_HM[+F.hm||0]||0;const ll=stageLL(d.i);const leg=dir==='in'?filmLeg(st):null;
- if(d3&&pct>0&&(dir==='out'||legsOf(st).length)){const sp=FILM_TSP[+F.tsp||3]||1;
-  out.push({t:'hm',dir,c,pct,A:dir==='in'?H.ll:ll,B:dir==='in'?ll:H.ll,md:'flight',icons:[leg?leg.icons[0]||'plane':'plane'],dur:(3.4+2.6*pct)*sp,
-   cap:dir==='in'?`${H.name} → ${pname(st)}`:`${pname(st)} → ${H.name}`,sub:[dir==='in'?'Anreise':'Rückreise',dir==='in'&&leg?leg.lab:'Flug',dl(dir==='in'?d.from:d.to)].join(' · ')})}
- mdOf(st.id,dir==='in'?MD_TR:MD_RET).filter(m=>m.film!==false).forEach(m=>out.push({m,t:m.k==='v'?'vid':'img',c,trv:dir==='in'?0:0,cap:m.cap||(dir==='in'?'Anreise':'Rückreise'),sub:dir==='in'?`${H.name} → ${pname(st)}`:`${pname(st)} → ${H.name}`,chip:dir==='in'?'📍 Anreise':'📍 Rückreise',dur:m.k==='v'?Math.max(1,mdLen(m)):F.dur}));
+ const MS=mdOf(st.id,dir==='in'?MD_TR:MD_RET).filter(m=>m.film!==false);let rest=MS;
+ if(d3&&pct>0&&(dir==='out'||legsOf(st).length)){const sp=FILM_TSP[+F.tsp||3]||1;const ph=MS.filter(m=>m.k!=='v');rest=MS.filter(m=>m.k==='v');
+  const o={t:'hm',dir,c,pct,A:dir==='in'?H.ll:ll,B:dir==='in'?ll:H.ll,md:'flight',icons:[leg?leg.icons[0]||'plane':'plane'],ph,mv:(2.4+2.4*pct)*sp,hold:+F.tdur||2,lead:dir==='in'?1.1:1.3,tail:dir==='in'?1.1:1.4,
+   cap:dir==='in'?`${H.name} → ${pname(st)}`:`${pname(st)} → ${H.name}`,sub:[dir==='in'?'Anreise':'Rückreise',dir==='in'&&leg?leg.lab:'Flug',dl(dir==='in'?d.from:d.to)].join(' · ')};
+  const K=filmTrQ(o);o.dur=o.lead+K[K.length-1][0]+o.tail;out.push(o)}
+ rest.forEach(m=>out.push({m,t:m.k==='v'?'vid':'img',c,trv:dir==='in'?0:0,cap:m.cap||(dir==='in'?'Anreise':'Rückreise'),sub:dir==='in'?`${H.name} → ${pname(st)}`:`${pname(st)} → ${H.name}`,chip:dir==='in'?'📍 Anreise':'📍 Rückreise',dur:m.k==='v'?Math.max(1,mdLen(m)):F.dur}));
  return out}
 // Globus: Flugzeug auf dem großen Kreis A→B, sichtbar ist [t0,t1]; Kamera folgt und schließt an Intro/Kapitel bzw. Karte/Ende an
 function f3Home(g,W,H,x,p,C){if(!C.gc||!C.cc)return false;const port=H>W;const A=x.A,B=x.B,inn=x.dir==='in';const t0=inn?1-x.pct:0,t1=inn?1:x.pct;
- const lead=inn?.14:.2,fly=.66;const e=fEase(f01((p-lead)/fly));const q=t0+(t1-t0)*e;const S0=fSlerp(A,B,t0),S1=fSlerp(A,B,t1);const w=fAng(S0,S1);
+ const K=filmTrQ(x),Tm=K[K.length-1][0],ts=p*x.dur,t=ts-x.lead;const q=t0+(t1-t0)*fTrQ(K,Math.min(Math.max(t,0),Tm));const pa=f01(ts/x.lead),pb=f01((t-Tm)/x.tail);const S0=fSlerp(A,B,t0),S1=fSlerp(A,B,t1);const w=fAng(S0,S1);
  const dS=Math.max(1.6,Math.min(C.gdR*1.05,fGDist([S0,S1],fSlerp(S0,S1,.5),W,H,1.5)));
  let ll=fSlerp(A,B,Math.min(t1,q+(t1-t0)*.06)),d=dS,of=port?-.14:-.04,ox=0,tl=0,rl=0;
- if(inn){const a=fEase(f01(p/.22));ll=fSlerp(C.gc,ll,a);d=f3Lz(C.gdR,d,a);of=(port?-.12:-.06)+(of-(port?-.12:-.06))*a;
-  const to=C.cc[x.c];if(to){const b=fEase(f01((p-.8)/.2));ll=fSlerp(ll,to.ll,b);d=f3Lz(d,port?to.d:to.d*.92,b);of=of+((port?-.22:-.02)-of)*b;ox=(port?0:.3)*b}}
- else{const G=x.fromCam?f3GeoLL(x.fromCam,W,H):null;const C0=C.cc[x.c]||{ll:A,d:dS};const s0=G||{ll:C0.ll,d:C0.d,tl:0,bea:0};const a=fEase(f01(p/.24));ll=fSlerp(s0.ll,ll,a);d=f3Lz(s0.d,d,a);tl=(s0.tl||0)*(1-fEase(f01(p/.2)));rl=-(s0.bea||0)*(1-fEase(f01(p/.3)));
-  const b=fEase(f01((p-.78)/.22));const E=[C.gc[0],C.gc[1]-5];ll=fSlerp(ll,E,b);d=f3Lz(d,C.gdR*1.02,b);of=of+((port?.1:.04)-of)*b}
+ if(inn){const a=fEase(pa);ll=fSlerp(C.gc,ll,a);d=f3Lz(C.gdR,d,a);of=(port?-.12:-.06)+(of-(port?-.12:-.06))*a;
+  const to=C.cc[x.c];if(to){const b=fEase(pb);ll=fSlerp(ll,to.ll,b);d=f3Lz(d,port?to.d:to.d*.92,b);of=of+((port?-.22:-.02)-of)*b;ox=(port?0:.3)*b}}
+ else{const G=x.fromCam?f3GeoLL(x.fromCam,W,H):null;const C0=C.cc[x.c]||{ll:A,d:dS};const s0=G||{ll:C0.ll,d:C0.d,tl:0,bea:0};const a=fEase(pa);ll=fSlerp(s0.ll,ll,a);d=f3Lz(s0.d,d,a);tl=(s0.tl||0)*(1-fEase(f01(ts/(x.lead*.9))));rl=-(s0.bea||0)*(1-fEase(pa));
+  const b=fEase(pb);const E=[C.gc[0],C.gc[1]-5];ll=fSlerp(ll,E,b);d=f3Lz(d,C.gdR*1.02,b);of=of+((port?.1:.04)-of)*b}
  fSpace(g,W,H);const cam=fGCam(W,H,ll[0],ll[1],d,of,ox,rl,tl);fglGlobe(cam,C.G);g.drawImage(FGL.cv,0,0);
  // sichtbarer Bogen (Flughöhe nach dem ganzen Flug), Punkte an Etappe und Heimat
  const Wm=Math.min(W,H),lw=Math.max(2.5,Wm*.0055),RC=fRc();const wAB=fAng(A,B),hh=Math.min(.07,wAB*.22);const P=t=>{const L=fSlerp(A,B,t);return cam.pr(L[0],L[1],1+hh*fAlt(t))};
@@ -7363,10 +7366,12 @@ function f3Home(g,W,H,x,p,C){if(!C.gc||!C.cc)return false;const port=H>W;const A
  if(q>t0)arc(t0,q,RC[2],lw);
  const dot=(L,big)=>{const S=cam.pr(L[0],L[1],1);if(!S||!S[3])return null;g.beginPath();g.arc(S[0],S[1],lw*(big?1.6:1.1),0,2*F3PI);g.fillStyle=RC[2];g.fill();g.lineWidth=lw*.5;g.strokeStyle='#0b1d27';g.stroke();return S};
  const Ss=inn?(x.pct>=1?dot(A):null):dot(A,true);const Sd=inn?dot(B,true):(x.pct>=1&&q>=t1-.001?dot(B):null);
- const fsT=Wm*.026;if(filmCfg().lbl){if(inn&&Sd)fTag(g,pname(S.stages[stagesDated().filter(d=>!d.gap)[0].i]),Sd[0],Sd[1]-lw*2,fsT,f01((p-.6)/.2));if(!inn&&Ss)fTag(g,pname(S.stages[stagesDated().filter(d=>!d.gap).slice(-1)[0].i]),Ss[0],Ss[1]-lw*2,fsT,1-f01((p-.5)/.2))}
- const va=inn?1-f01((p-lead-fly)/.08):1-f01((p-.76)/.1);if(va>0&&q<1){if(v3On()){try{fGVeh(g,cam,[A,B],[null,'flight'],0,q,va)}catch(er){console.warn(er)}}else{const S=P(q),S2=P(Math.min(1,q+.01));if(S&&S[3]&&S2)fMover(g,'flight',S[0],S[1],Wm*.032,Math.atan2(S2[1]-S[1],S2[0]-S[0]),va)}}
+ const fsT=Wm*.026;if(filmCfg().lbl){if(inn&&Sd)fTag(g,pname(S.stages[stagesDated().filter(d=>!d.gap)[0].i]),Sd[0],Sd[1]-lw*2,fsT,f01((t-Tm+.9)/.5));if(!inn&&Ss)fTag(g,pname(S.stages[stagesDated().filter(d=>!d.gap).slice(-1)[0].i]),Ss[0],Ss[1]-lw*2,fsT,1-f01((t-.6)/.5))}
+ const va=inn?1-f01((t-Tm)/.35):1-f01((t-Tm)/.5);const Sv=P(q);if(va>0&&q<1){if(v3On()){try{fGVeh(g,cam,[A,B],[null,'flight'],0,q,va)}catch(er){console.warn(er)}}else{const S=P(q),S2=P(Math.min(1,q+.01));if(S&&S[3]&&S2)fMover(g,'flight',S[0],S[1],Wm*.032,Math.atan2(S2[1]-S[1],S2[0]-S[0]),va)}}
+ // Fotos unterwegs: groß neben der Strecke, danach klein am Ort der Aufnahme (wie bei den Transfers); beim Anschluss ausblenden
+ if(x.ph&&x.ph.length){const r=Wm*.06;const vb=Sv&&Sv[3]&&va>0?[Sv[0]-r,Sv[1]-r,Sv[0]+r,Sv[1]+r]:null;fTrPhotos(g,W,H,x,K,t,s=>{const S=P(t0+(t1-t0)*s);return S&&S[3]?[S[0],S[1],1,1-pb]:null},C,vb)}
  if(fGHas(C))fAttr(g,W,H);return true}
-function fHmTxt(g,W,H,x){const F=filmCfg();if(!F.cap)return fTxOnly(g,W,H);const port=H>W;fChip(g,W,(flag(x.c)?flag(x.c)+' ':'')+country(x.c).name,W*0.05,H*0.05);fChipI(g,W,x.icons,x.dir==='in'?'Anreise':'Rückreise',W*0.05,H*0.05+(port?W*0.075:H*0.075));fCaption(g,W,H,x.cap,x.sub)}
+function fHmTxt(g,W,H,x){const F=filmCfg();if(!F.cap)return fTxOnly(g,W,H);const port=H>W;fChip(g,W,(flag(x.c)?flag(x.c)+' ':'')+country(x.c).name,W*0.05,H*0.05);fChipI(g,W,x.icons,(x.dir==='in'?'Anreise':'Rückreise')+(x.ph&&x.ph.length?` · ${x.ph.length} ${x.ph.length===1?'Foto':'Fotos'}`:''),W*0.05,H*0.05+(port?W*0.075:H*0.075));fCaption(g,W,H,x.cap,x.sub)}
 // Regler „Anreise und Rückreise im Film“
 {const r0=render;render=function(){const r=r0.apply(this,arguments);try{const d=$('#fmHm');if(d){d.oninput=()=>{$('#fmHmL').textContent=FILM_HMN[+d.value]};d.onchange=()=>{filmCfg().hm=+d.value;save();UI.keepY=true;render()}}}catch(e){}return r}}
 // ---------- Start ----------
