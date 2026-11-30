@@ -810,6 +810,32 @@ body.rselon main{padding-bottom:150px}
 .mlsec .mlb{width:26px;height:26px;font-size:11px}
 .mlsec .sp{min-width:0;white-space:nowrap;overflow:hidden;text-overflow:ellipsis;font-size:14px}
 .mlsec .mlra{width:30px;height:30px}
+
+/* Fotos sortieren: Auswahlmodus, Ziehen */
+#sheet .mdgrid[data-sid]{-webkit-user-select:none;user-select:none;-webkit-touch-callout:none}
+.mdgrid.mdempty{display:none}
+#sheet.mdsel .mdgrid.mdempty{display:flex;align-items:center;justify-content:center;min-height:56px;border:1.5px dashed var(--line);border-radius:12px;color:var(--ink3);font-size:12px;transition:all .15s}
+#sheet.mdsel .mdgrid.mdempty.mdtgt{border-color:var(--acc);color:var(--acc);background:color-mix(in srgb,var(--acc) 10%,transparent)}
+#sheet.mdsel .mdth .mdx{display:none}
+#sheet.mdsel .mdth{transition:transform .15s,box-shadow .15s,opacity .15s}
+.mdck{position:absolute;right:6px;top:6px;width:22px;height:22px;border-radius:11px;border:2px solid #fff;background:rgba(0,0,0,.28);display:flex;align-items:center;justify-content:center;color:transparent;box-shadow:0 1px 4px rgba(0,0,0,.35)}
+.mdth.sel{transform:scale(.9);box-shadow:0 0 0 3px var(--acc)}
+.mdth.sel .mdck{background:var(--acc);border-color:var(--acc);color:var(--bg)}
+.mdth.mdgone{opacity:.28}
+#sheet .mdgrid.mdtgt:not(.mdempty){outline:2px solid color-mix(in srgb,var(--acc) 45%,transparent);outline-offset:4px;border-radius:12px}
+.mdselbar{position:sticky;bottom:0;z-index:3;display:flex;align-items:center;gap:4px;margin:14px -8px 0;padding:6px 6px 6px 4px;border-radius:18px;background:var(--ink);color:var(--bg);box-shadow:0 8px 24px rgba(0,0,0,.28)}
+.mdselbar button{color:inherit;background:none;border:0}
+.mdsbx{width:40px;height:40px;border-radius:20px;display:flex;align-items:center;justify-content:center;flex:none}
+.mdsbt{flex:1;min-width:0;display:flex;flex-direction:column;line-height:1.25}
+.mdsbt b{font-size:14px}.mdsbt span{font-size:11.5px;opacity:.72;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.mdsbb{display:flex;flex-direction:column;align-items:center;gap:2px;min-width:58px;padding:6px 6px 4px;border-radius:12px;flex:none}
+.mdsbb small{font-size:10.5px;font-weight:600}
+.mdsbb:disabled{opacity:.35}
+.mdghost{position:fixed;left:0;top:0;width:86px;height:86px;z-index:70;pointer-events:none;will-change:transform}
+.mdghost i{position:absolute;inset:0;border-radius:12px;background:var(--chip) center/cover no-repeat;border:2px solid #fff;box-shadow:0 10px 26px rgba(0,0,0,.38)}
+.mdghost b{position:absolute;right:-9px;top:-9px;min-width:24px;height:24px;border-radius:12px;background:var(--acc);color:var(--bg);font-size:12px;font-weight:800;display:flex;align-items:center;justify-content:center;padding:0 6px;box-shadow:0 2px 6px rgba(0,0,0,.35)}
+.mdins{position:fixed;display:none;width:4px;border-radius:2px;background:var(--acc);z-index:69;pointer-events:none;box-shadow:0 0 0 2px var(--sheet)}
+#sheet.mddrag .mdth{transition:none;transform:none}
 </style></head><body>
 <main id="main"></main>
 <button class="fab" id="fab" data-a="plus" hidden aria-label="Hinzufügen"></button>
@@ -1686,8 +1712,9 @@ function prCands(c){const out=[];S.stages.forEach((st,i)=>{if(st.gap||st.country
    Etappen-Assistent, KI-Zentrale. Arbeitet mit denselben Reisedaten wie 0.81.
    Vor der ersten Änderung eines Tages wird eine Tagessicherung angelegt.
    ====================================================== */
-const APP_VERSION='0.92_15';
+const APP_VERSION='0.92_16';
 const CHANGELOG=[
+ {v:'0.92_16',d:'30.11.2026',items:['Fotos sortieren: Foto lange drücken wählt es aus, weitere antippen wählt mehrere aus. Ausgewählte Fotos ziehen ändert die Reihenfolge – alle zusammen, die blaue Linie zeigt, wo sie landen. Lange drücken und gleich ziehen geht auch in einem Zug. Am Rand scrollt das Blatt mit.','Gilt in allen Foto-Ansichten: Etappe, Ausflüge, Transfers, Anreise und Rückreise. Bei einer Etappe lassen sich Fotos auch in einen Ausflug ziehen (oder zurück), auch in einen Ausflug ohne Fotos.','Leiste unten im Auswahlmodus: „Film aus/an“ für alle ausgewählten, „Entfernen“ (mit Rückgängig), ✕ oder Zurück beendet die Auswahl. Verschieben lässt sich über die Meldung rückgängig machen.','Behoben: Nach dem Entfernen eines Fotos in der Rückreise sprang die Ansicht zur Etappe.']},
  {v:'0.92_15',d:'30.11.2026',items:['Reise-Film mit „Nur 3D“: Anreise und Rückreise laufen jetzt wie die anderen Transfers als 3D-Flug über die geneigte Karte – mit 3D-Flugzeug, der gewählten Kamerafahrt und den Fotos während des Flugs. Bei „Länderwechsel: Banner“ erscheint das Banner des ersten Landes schon beim Abflug.','Bei 25 % oder 50 % startet der 3D-Flug bereits in der Luft bzw. endet dort; Frankfurt wird dann nicht angezeigt.','Länderwechsel „Globus“: Der Schwenk vom Länder-Globus zum Start des Transfers hebt jetzt kurz ab, statt im Tiefflug über die Karte zu springen.','Ohne „Nur 3D“ bleiben Anreise und Rückreise wie bisher auf dem Globus.']},
  {v:'0.92_14',d:'30.11.2026',items:['Reise-Film, Anreise und Rückreise: die Fotos erscheinen jetzt während des Flugs wie bei den anderen Transfers – groß neben der Strecke, danach klein am Ort auf dem Globus (mit Linie, wenn eingeschaltet). Der Flug dauert so lange, wie die Fotos brauchen (Einstellung „Fotos beim Transfer“ und „Dauer je Foto beim Transport“ gelten auch hier); Videos laufen direkt danach. Bei „Aus“ bzw. ohne 3D bleiben es eigene Foto-Szenen']},
  {v:'0.92_13',d:'30.11.2026',items:['Anreise und Rückreise: In allen Foto-Listen steht jetzt die Anreise (T0, Heimat → erste Etappe) vor der ersten Etappe und die Rückreise (letzte Etappe → Heimat) nach der letzten – mit eigenen Fotos. Geteilte Fotos bis 3 Tage vor bzw. nach der Reise werden dort vorgeschlagen','Reise-Film: neuer Regler „Anreise und Rückreise im Film“ (Aus, 25, 50, 100 % der Flugstrecke; Standard 25 %) unter Transfers und Verkehrsmittel. Die Anreise zeigt das letzte Stück des Flugs auf dem Globus und landet im ersten Land, die Rückreise das erste Stück ab der letzten Etappe vor dem Abschluss-Globus. Fotos von An- und Rückreise folgen direkt danach']},
@@ -5442,7 +5469,7 @@ Object.assign(window.KIA=window.KIA||{},{
 function mdThumb(m,n){return `<button class="mdth${m.film===false?' off':''}${m.k==='v'?' vid':''}" data-a="mdTap" data-k="${m.id}" data-mdt="${m.id}" aria-label="${m.k==='v'?'Video':'Foto'} öffnen">${m.film!==false&&n?`<span class="mdn">${n}</span>`:''}${m.film===false?`<span class="mdo">${ic('eyeoff',13,2.2)}</span>`:''}${m.k==='v'?`<span class="mdv">${ic('play',10,2.4)} ${fmtSec(mdLen(m))}</span>`:''}<span class="mdx" role="button" data-a="mdX" data-k="${m.id}" aria-label="${m.k==='v'?'Video':'Foto'} entfernen">${ic('x',11,3)}</span></button>`}
 // kleines Vorschaubild in Zeilen (Route, Etappe, Ort) – Videos mit ▶
 const mdMini=m=>`<span class="mdmini${m.k==='v'?' v':''}" data-mdt="${m.id}">${m.k==='v'?`<i>${ic('play',8,3)}</i>`:''}</span>`;
-function mdGrid(L){let n=0;return L.length?`<div class="mdgrid">${L.map(m=>mdThumb(m,m.film!==false?++n:0)).join('')}</div>`:''}
+function mdGrid(L,sid,xid){let n=0;const da=sid!=null?` data-sid="${esc(String(sid))}" data-xid="${esc(xid||'')}"`:'';return L.length?`<div class="mdgrid"${da}>${L.map(m=>mdThumb(m,m.film!==false?++n:0)).join('')}</div>`:sid!=null?`<div class="mdgrid mdempty"${da}><span>Hierher ziehen</span></div>`:''}
 const mdCnt=L=>{const i=L.filter(m=>m.k!=='v').length,v=L.filter(m=>m.k==='v').length;return [i?`${i} ${i===1?'Foto':'Fotos'}`:'',v?`${v} ${v===1?'Video':'Videos'}`:''].filter(Boolean).join(' · ')||'noch nichts'};
 function mdSheet(i,focusX){if(focusX===MD_TR)return mdTrSheet(i);if(focusX===MD_RET)return mdTrSheet(i,MD_RET);const st=S.stages[i];if(!st)return;UI.mdCtx={i};sheet(mlStageH(i));
  if(focusX)setTimeout(()=>{const e=document.querySelector(`#sheet [data-mdx="${focusX}"]`);if(e)e.scrollIntoView({block:'start',behavior:'smooth'})},200)}
@@ -5478,7 +5505,7 @@ function mdTrimInit(v,url){const T=UI.mdTrim;const box=$('#mdTrim'),w=$('#mdTw')
 function mdRemove(id,quiet){const A=mdAll();const k=A.findIndex(x=>x.id===id);if(k<0)return null;const [m]=A.splice(k,1);save();if(!quiet)mdRefresh();
  UI.undo=()=>{if(!mdAll().some(x=>x.id===m.id))mdAll().push(m);save();mdRefresh()};toast(`${m.k==='v'?'Video':'Foto'} entfernt. <button class="tb" data-a="undo">Rückgängig</button>`,6000);
  setTimeout(()=>{if(!mdAll().some(x=>x.id===id)){bkDel('M:'+id).catch(()=>{});bkDel('M:'+id+':t').catch(()=>{})}},15000);return m}
-function mdRefresh(){const mk=document.querySelector('#sheet [data-mdsheet]');if(mk&&sheetOpen()){const y=$('#sheet').scrollTop;const i=+mk.dataset.mdsheet;if(mk.dataset.mdk==='tr')mdTrSheet(i);else mdSheet(i);$('#sheet').scrollTop=y}UI.keepY=true;render()}
+function mdRefresh(){const mk=document.querySelector('#sheet [data-mdsheet]');if(mk&&sheetOpen()){const y=$('#sheet').scrollTop;const i=+mk.dataset.mdsheet;if(mk.dataset.mdk==='tr')mdTrSheet(i);else if(mk.dataset.mdk==='ret')mdTrSheet(i,MD_RET);else mdSheet(i);$('#sheet').scrollTop=y}UI.keepY=true;render()}
 function mdReturn(m){if(UI.mdRet==='film'){UI.mdRet=null;closeSheet();UI.keepY=true;render();return}const i=S.stages.findIndex(s=>s.id===m.sid);if(i>=0)mdSheet(i,m.xid);else{closeSheet();render()}}
 Object.assign(window.KIA=window.KIA||{},{
  mdSave:(el)=>{const m=mdAll().find(x=>x.id===el.dataset.k);if(!m)return;m.film=gv('mdFilm')!=='0';const to=$('#mdTo');if(to){const nx=to.value||null;if(nx!==(m.xid||null)){m.xid=nx;m.ord=mdNextOrd(m.sid,nx)}}const v=gv('mdVol2');if(v)m.vol=v;const T=UI.mdTrim;if(m.k==='v'&&T){if(T.a>.05)m.a=Math.round(T.a*10)/10;else delete m.a;if(T.b<T.d-.05)m.b=Math.round(T.b*10)/10;else delete m.b}UI.mdTrim=null;const c=fv('mdCap');if(c)m.cap=c.slice(0,80);else delete m.cap;save();mdReturn(m)},
@@ -7303,7 +7330,7 @@ function mlChapterH(c,flash){const F=filmCfg();const E=mlEntries(c,true);const c
   ${nTr?`<div class="small mut" style="margin:8px 4px 0;line-height:1.45">Zeile antippen öffnet die Fotos. Der Schalter am Transfer nimmt ihn als Verfolgungsfahrt in den Film – Transfers mit Fotos sind automatisch dabei.</div>`:''}
   ${btns(`<button class="btn ${F.off[c]?'p':''}" style="flex:1" data-a="filmTg" data-k="${c}">${F.off[c]?'Kapitel wieder aufnehmen':'Kapitel abwählen'}</button>`,`<button class="btn" data-a="close">Fertig</button>`)}`}
 // ---------- 4) Fotos einer Etappe / eines Transfers ----------
-function mlSecH(e,i,xid,L,title){return `<div class="mdsec" ${xid?`data-mdx="${xid}"`:''}><div class="mlsec">${mlBadge(e)}<span class="sp"><b>${esc(title)}</b><span class="mut"> · ${mdCnt(L)}</span></span><button class="mlra add" data-a="mdAdd" data-k="${i}" ${xid?`data-x="${xid}"`:''} aria-label="Fotos hinzufügen">${ic('plus',15,2.4)}</button></div>${mdGrid(L)}</div>`}
+function mlSecH(e,i,xid,L,title){return `<div class="mdsec" ${xid?`data-mdx="${xid}"`:''}><div class="mlsec">${mlBadge(e)}<span class="sp"><b>${esc(title)}</b><span class="mut"> · ${mdCnt(L)}</span></span><button class="mlra add" data-a="mdAdd" data-k="${i}" ${xid?`data-x="${xid}"`:''} aria-label="Fotos hinzufügen">${ic('plus',15,2.4)}</button></div>${mdGrid(L,S.stages[i].id,xid)}</div>`}
 function mlInfoH(id,txt){const on=UI.mlInfo===id;return `<div class="mlinfo${on?' on':''}" id="mlInfo">${txt}</div>`}
 function mlStageH(i){const st=S.stages[i];const d=stagesDated()[i];const E=mlEntries(st.country);const me=E.find(e=>e.kind==='st'&&e.st===st)||mlStE(d);const all=mdOf(st.id).filter(m=>m.xid!==MD_TR);
  const head=mlRow(Object.assign({},me,{s:`Etappe ${me.no} · ${dl(d.from)} – ${dl(d.to)}`,L:all}),{stat:1,cls:'flat'});
@@ -7314,7 +7341,7 @@ function mlStageH(i){const st=S.stages[i];const d=stagesDated()[i];const E=mlEnt
  return `<i data-mdsheet="${i}" data-mdk="st" hidden></i><div class="sht">Fotos · ${esc(pname(st))}</div>
   <div class="card mlcard" style="margin:8px 0 12px">${head}</div>
   <div class="mlbar"><button class="btn sm p" data-a="mdAdd" data-k="${i}">${ic('plus',15,2.2)}Fotos und Videos</button>${alb}<button class="btn sm mli" data-a="mlInfo" data-k="st" aria-label="Hinweise">${ic('info',16,2)}</button></div>
-  ${mlInfoH('st',`„Fotos und Videos“ öffnet die Auswahl des Handys – dort sind auch eure Google-Fotos-Alben. Alles hier kommt automatisch in den Reise-Film; Nummern = Reihenfolge. Foto antippen = groß ansehen, Video antippen = Ausschnitt und Ton, × entfernt sofort (mit Rückgängig).${st.album?` <button class="lnk" data-a="mdAlb" data-k="${i}">Album-Link ändern</button>`:''}`)}
+  ${mlInfoH('st',`„Fotos und Videos“ öffnet die Auswahl des Handys – dort sind auch eure Google-Fotos-Alben. Alles hier kommt automatisch in den Reise-Film; Nummern = Reihenfolge. Foto lange drücken = auswählen (weitere antippen), dann ziehen = Reihenfolge ändern oder in einen Ausflug verschieben. Foto antippen = groß ansehen, Video antippen = Ausschnitt und Ton, × entfernt sofort (mit Rückgängig).${st.album?` <button class="lnk" data-a="mdAlb" data-k="${i}">Album-Link ändern</button>`:''}`)}
   ${trIn?tr(trIn):''}
   ${mlSecH(me,i,null,mdOf(st.id,null),'Etappe')}${ex.map(x=>mlSecH({kind:'ex'},i,x.id,mdOf(st.id,x.id),x.name)).join('')}
   ${trOut?tr(trOut):''}
@@ -7325,8 +7352,8 @@ function mlTrH(i,xid){xid=xid||MD_TR;const st=S.stages[i];const o=xid===MD_TR?fi
  return `<i data-mdsheet="${i}" data-mdk="${xid===MD_RET?'ret':'tr'}" hidden></i><div class="sht">Fotos · ${home?(xid===MD_RET?'Rückreise':'Anreise'):'Transfer '+esc(o?o.lab:'')}</div>
   <div class="card mlcard" style="margin:8px 0 12px">${mlRow(Object.assign({},e,{L}),{stat:1,cls:'flat'})}</div>
   <div class="mlbar"><button class="btn sm p" data-a="mdAdd" data-k="${i}" data-x="${xid}">${ic('plus',15,2.2)}Fotos und Videos</button><button class="btn sm mli" data-a="mlInfo" data-k="tr" aria-label="Hinweise">${ic('info',16,2)}</button></div>
-  ${mlInfoH('tr','Fotos von unterwegs. Im Reise-Film fährt die Kamera dem Verkehrsmittel hinterher, und an jedem Foto hält sie kurz – das Foto springt groß ins Bild und bleibt danach klein auf der Karte stehen. Videos laufen danach. Nummern = Reihenfolge, × entfernt sofort (mit Rückgängig).')}
-  <div class="mlsec">${mlBadge(e)}<span class="sp"><b>Unterwegs</b><span class="mut"> · ${mdCnt(L)}</span></span><button class="mlra add" data-a="mdAdd" data-k="${i}" data-x="${xid}" aria-label="Fotos hinzufügen">${ic('plus',15,2.4)}</button></div>${mdGrid(L)}
+  ${mlInfoH('tr','Fotos von unterwegs. Im Reise-Film fährt die Kamera dem Verkehrsmittel hinterher, und an jedem Foto hält sie kurz – das Foto springt groß ins Bild und bleibt danach klein auf der Karte stehen. Videos laufen danach. Nummern = Reihenfolge. Foto lange drücken = auswählen (weitere antippen), dann ziehen = Reihenfolge ändern. × entfernt sofort (mit Rückgängig).')}
+  <div class="mlsec">${mlBadge(e)}<span class="sp"><b>Unterwegs</b><span class="mut"> · ${mdCnt(L)}</span></span><button class="mlra add" data-a="mdAdd" data-k="${i}" data-x="${xid}" aria-label="Fotos hinzufügen">${ic('plus',15,2.4)}</button></div>${mdGrid(L,st.id,xid)}
   ${home?`<div class="card mlcard" style="margin-top:12px"><div class="mlrow flat"><div class="mlm"><span class="mlb tr">${ic('film',13,2)}</span><span class="mlt"><span class="t">Im Reise-Film: ${+F.hm?FILM_HMN[+F.hm]+' der Strecke':'aus'}</span><span class="s">${F.d3?'einstellbar unter Detaileinstellungen → Transfers':'Flug nur mit 3D-Ansicht; Fotos erscheinen trotzdem'}</span></span></div></div></div>`:`<div class="card mlcard" style="margin-top:12px"><div class="mlrow flat"><div class="mlm"><span class="mlb tr">${ic('film',13,2)}</span><span class="mlt"><span class="t">Im Reise-Film als Verfolgungsfahrt</span><span class="s">${on?'dabei – zwischen den Etappen':'nicht dabei'}</span></span></div><button class="mlsw${on?' on':''}" data-a="filmTr" data-k="${st.id}" data-r="md" aria-label="Transfer im Reise-Film" aria-pressed="${on}"><i></i></button></div></div>`}
   ${btns(`<button class="btn" style="flex:1" data-a="filmOpen">${ic('film',16)}Zum Reise-Film</button>`,`<button class="btn" data-a="close">Fertig</button>`)}`}
 Object.assign(window.KIA=window.KIA||{},{
@@ -7380,6 +7407,86 @@ function fHmTxt(g,W,H,x){const F=filmCfg();if(!F.cap)return fTxOnly(g,W,H);const
 {const r0=render;render=function(){const r=r0.apply(this,arguments);try{const d=$('#fmHm');if(d){d.oninput=()=>{$('#fmHmL').textContent=FILM_HMN[+d.value]};d.onchange=()=>{filmCfg().hm=+d.value;save();UI.keepY=true;render()}}}catch(e){}return r}}
 // Kontext für den 3D-Transfer der Anreise/Rückreise: Route aus zwei Punkten (Anfang und Ende des sichtbaren Teilstücks)
 function fHmCtx(x,C){if(x._C&&x._C.__b===C)return x._C;const C2=Object.create(C);C2.__b=C;C2.route=[x.prev,x.i];C2.rm=[null,'flight'];C2.names=[x.na,x.nb];x._C=C2;return C2}
+// ---------- Fotos sortieren: lange drücken = auswählen, ziehen = Reihenfolge ändern ----------
+// Gilt für jedes Foto-Raster mit data-sid (Etappe mit Ausflügen, Transfer, Anreise, Rückreise).
+// Im Auswahlmodus: Antippen wählt weitere aus; ausgewählte Fotos ziehen verschiebt alle zusammen –
+// innerhalb des Abschnitts oder in einen anderen Abschnitt desselben Blatts (z. B. Etappe → Ausflug).
+const MS={sel:null,key:null,hs:null,p:null,d:null,sup:0};
+const msKey=()=>{const mk=sheetOpen()&&document.querySelector('#sheet [data-mdsheet]');return mk?mk.dataset.mdk+':'+mk.dataset.mdsheet:null};
+const msThumbs=()=>[...document.querySelectorAll('#sheet .mdgrid[data-sid] .mdth')];
+const msSid=v=>{const s=S.stages.find(x=>String(x.id)===String(v));return s?s.id:v};
+const msN=L=>{const n=L.length,v=L.filter(m=>m.k==='v').length;return v===n?(n===1?'1 Video':n+' Videos'):v?n+' Fotos/Videos':(n===1?'1 Foto':n+' Fotos')};
+function msPaint(){const s=$('#sheet');if(!s)return;const k=msKey();if(MS.sel&&MS.key!==k){MS.sel=null;MS.key=null}
+ const on=!!MS.sel;const T=msThumbs();if(on){const have=new Set(T.map(t=>t.dataset.k));[...MS.sel].forEach(id=>{if(!have.has(id))MS.sel.delete(id)})}
+ s.classList.toggle('mdsel',on);
+ T.forEach(t=>{const sel=on&&MS.sel.has(t.dataset.k);t.classList.toggle('sel',sel);t.setAttribute('aria-pressed',on?String(sel):'false');const c=t.querySelector('.mdck');if(on&&!c)t.insertAdjacentHTML('beforeend',`<span class="mdck">${ic('check',12,3.4)}</span>`);else if(!on&&c)c.remove()});
+ let b=$('#mdSelBar');if(!on){if(b)b.remove();return}
+ const L=mdAll().filter(m=>MS.sel.has(m.id));const n=L.length;const allOff=n&&L.every(m=>m.film===false);
+ const h=`<button class="mdsbx" data-a="msEnd" aria-label="Auswahl beenden">${ic('x',18,2.4)}</button>
+  <div class="mdsbt"><b>${n} ausgewählt</b><span>${n?'Ziehen = verschieben':'Fotos antippen'}</span></div>
+  <button class="mdsbb" data-a="msFilm" ${n?'':'disabled'} aria-label="${allOff?'Wieder in den Film':'Nicht in den Film'}">${ic(allOff?'eye':'eyeoff',17,2.1)}<small>${allOff?'Film an':'Film aus'}</small></button>
+  <button class="mdsbb" data-a="msDel" ${n?'':'disabled'} aria-label="Ausgewählte entfernen">${ic('trash',17,2.1)}<small>Entfernen</small></button>`;
+ if(!b)s.insertAdjacentHTML('beforeend',`<div id="mdSelBar" class="mdselbar">${h}</div>`);else b.innerHTML=h}
+function msStart(id){const k=msKey();if(!k)return;if(!MS.sel){MS.sel=new Set();MS.key=k;MS.hs=history.state}MS.sel.add(id);msPaint()}
+function msEnd(){MS.sel=null;MS.key=null;msPaint()}
+// Blatt neu gezeichnet → Auswahl wieder anzeigen; Blatt zu → Auswahl weg; Zurück beendet erst die Auswahl
+{const s0=sheet;sheet=function(){const r=s0.apply(this,arguments);try{msPaint()}catch(e){}return r}}
+{const c0=closeSheet;closeSheet=function(how){if(how==='pop'&&MS.sel&&sheetOpen()&&!(typeof LB!=='undefined'&&LB.open)){const hs=MS.hs;msDragStop();msEnd();try{if(hs)history.pushState(hs,'')}catch(_){}return}
+ msDragStop();MS.sel=null;MS.key=null;const r=c0.apply(this,arguments);try{msPaint()}catch(e){}return r}}
+// ---------- Gesten ----------
+const msTh=e=>e.target&&e.target.closest&&e.target.closest('#sheet .mdgrid[data-sid] .mdth');
+document.addEventListener('pointerdown',e=>{if(e.button!==0||!e.isPrimary||MS.d)return;const t=msTh(e);if(!t)return;
+ const P=MS.p={id:t.dataset.k,el:t,pid:e.pointerId,x0:e.clientX,y0:e.clientY,x:e.clientX,y:e.clientY,lp:false,sel:!!(MS.sel&&MS.sel.has(t.dataset.k)),tm:0};
+ P.tm=setTimeout(()=>{if(MS.p!==P||MS.d)return;P.lp=true;P.sel=true;navigator.vibrate&&navigator.vibrate(12);msStart(P.id)},430)},true);
+document.addEventListener('pointermove',e=>{const P=MS.p;if(!P||e.pointerId!==P.pid)return;P.x=e.clientX;P.y=e.clientY;
+ if(MS.d){MS.d.x=P.x;MS.d.y=P.y;msDragMove();if(e.cancelable)e.preventDefault();return}
+ const d=Math.hypot(P.x-P.x0,P.y-P.y0);if(P.sel&&d>7){msDragStart(P);return}
+ if(!P.lp&&d>10){clearTimeout(P.tm);MS.p=null}},true);
+document.addEventListener('pointerup',e=>{const P=MS.p;if(!P||e.pointerId!==P.pid)return;clearTimeout(P.tm);MS.p=null;
+ if(MS.d){MS.sup=Date.now();msDrop()}else if(P.lp)MS.sup=Date.now()},true);
+document.addEventListener('pointercancel',e=>{const P=MS.p;if(!P||e.pointerId!==P.pid)return;clearTimeout(P.tm);MS.p=null;if(MS.d)msDragStop()},true);
+// beim Ziehen nicht scrollen (Touch)
+document.addEventListener('touchmove',e=>{const P=MS.p;if(((P&&P.sel)||MS.d)&&e.cancelable)e.preventDefault()},{passive:false});
+document.addEventListener('contextmenu',e=>{if(e.target&&e.target.closest&&e.target.closest('#sheet .mdgrid[data-sid]'))e.preventDefault()},true);
+// Klick nach langem Drücken/Ziehen schlucken; im Auswahlmodus wählt Antippen aus
+document.addEventListener('click',e=>{if(MS.sup&&Date.now()-MS.sup<450){MS.sup=0;e.stopPropagation();e.preventDefault();return}
+ const t=msTh(e);if(t&&MS.sel){e.stopPropagation();e.preventDefault();const id=t.dataset.k;if(MS.sel.has(id))MS.sel.delete(id);else MS.sel.add(id);msPaint()}},true);
+function msDragStart(P){const s=$('#sheet');if(!s||!MS.sel||!MS.sel.has(P.id))return;const T=msThumbs();const src=T.filter(t=>MS.sel.has(t.dataset.k));if(!src.length)return;
+ const ids=src.map(t=>t.dataset.k);const D=MS.d={ids,set:new Set(ids),x:P.x,y:P.y,og:P.el.closest('.mdgrid'),tg:null,raf:0};
+ const top=src.find(t=>t.dataset.k===P.id)||src[0];const rest=src.filter(t=>t!==top).slice(0,2);
+ const g=document.createElement('div');g.id='mdGhost';g.className='mdghost';const bg=t=>(t.style.backgroundImage||'none').replace(/"/g,"'");
+ g.innerHTML=rest.map((t,j)=>`<i style="background-image:${bg(t)};transform:rotate(${j?7:-8}deg) translate(${j?5:-5}px,${j?2:3}px)"></i>`).join('')+`<i style="background-image:${bg(top)}"></i>`+(ids.length>1?`<b>${ids.length}</b>`:'');
+ document.body.appendChild(g);const ins=document.createElement('div');ins.id='mdIns';ins.className='mdins';document.body.appendChild(ins);
+ src.forEach(t=>t.classList.add('mdgone'));s.classList.add('mddrag');navigator.vibrate&&navigator.vibrate(8);msDragMove();
+ const loop=()=>{if(MS.d!==D)return;const r=s.getBoundingClientRect();const bh=($('#mdSelBar')||{}).offsetHeight||0;const lo=r.top+64,hi=r.bottom-bh-56;let v=0;
+  if(D.y<lo)v=-Math.min(16,(lo-D.y)/4+2);else if(D.y>hi)v=Math.min(16,(D.y-hi)/4+2);if(v){const y0=s.scrollTop;s.scrollTop+=v;if(s.scrollTop!==y0)msDragMove()}D.raf=requestAnimationFrame(loop)};D.raf=requestAnimationFrame(loop)}
+// Ziel: nächstes Raster (senkrecht), darin die nächste Reihe; Einfügestelle vor dem ersten Foto rechts vom Finger
+function msTarget(x,y){const D=MS.d;let best=null,bd=1e9;document.querySelectorAll('#sheet .mdgrid[data-sid]').forEach(g=>{const r=g.getBoundingClientRect();if(!r.height)return;const dy=y<r.top?r.top-y:y>r.bottom?y-r.bottom:0;if(dy<bd){bd=dy;best=g}});
+ if(!best)return null;const ts=[...best.querySelectorAll('.mdth')];if(!ts.length)return {g:best,slot:0,ins:0,bar:null};
+ const rs=ts.map(t=>t.getBoundingClientRect());const rows=[];rs.forEach((r,j)=>{const w=rows.find(o=>Math.abs(o.top-r.top)<r.height/2);if(w){w.js.push(j);w.bot=Math.max(w.bot,r.bottom)}else rows.push({top:r.top,bot:r.bottom,js:[j]})});
+ let row=rows[0],rd=1e9;rows.forEach(o=>{const dy=y<o.top?o.top-y:y>o.bot?y-o.bot:0;if(dy<rd){rd=dy;row=o}});
+ let slot=-1;for(const j of row.js){if(x<rs[j].left+rs[j].width/2){slot=j;break}}
+ const gap=6;let bar;if(slot<0){const j=row.js[row.js.length-1];slot=j+1;bar={x:rs[j].right+gap/2,top:rs[j].top,h:rs[j].height}}else bar={x:rs[slot].left-gap/2,top:rs[slot].top,h:rs[slot].height};
+ const ins=ts.slice(0,slot).filter(t=>!D.set.has(t.dataset.k)).length;return {g:best,slot,ins,bar}}
+function msDragMove(){const D=MS.d;if(!D)return;const g=$('#mdGhost');if(g)g.style.transform=`translate3d(${Math.round(D.x-43)}px,${Math.round(D.y-78)}px,0)`;
+ const T=msTarget(D.x,D.y);D.tg=T;document.querySelectorAll('#sheet .mdgrid.mdtgt').forEach(e=>{if(!T||e!==T.g)e.classList.remove('mdtgt')});if(T&&T.g!==D.og)T.g.classList.add('mdtgt');
+ const b=$('#mdIns');if(b){if(T&&T.bar){b.style.display='block';Object.assign(b.style,{left:Math.round(T.bar.x-2)+'px',top:Math.round(T.bar.top)+'px',height:Math.round(T.bar.h)+'px'})}else b.style.display='none'}}
+function msDragStop(){const D=MS.d;if(!D)return;MS.d=null;cancelAnimationFrame(D.raf);['mdGhost','mdIns'].forEach(id=>{const e=document.getElementById(id);if(e)e.remove()});
+ const s=$('#sheet');if(s)s.classList.remove('mddrag');document.querySelectorAll('#sheet .mdgone,#sheet .mdtgt').forEach(e=>e.classList.remove('mdgone','mdtgt'));return D}
+function msDrop(){const D=msDragStop();if(!D||!D.tg)return;const T=D.tg;const sid=msSid(T.g.dataset.sid),xid=T.g.dataset.xid||null;
+ const drag=D.ids.map(id=>mdAll().find(m=>m.id===id)).filter(Boolean);if(!drag.length)return;
+ const old=mdOf(sid,xid);const keep=old.filter(m=>!D.set.has(m.id));const nl=keep.slice();nl.splice(Math.min(T.ins,keep.length),0,...drag);
+ const cross=drag.some(m=>m.sid!==sid||(m.xid||null)!==xid);if(!cross&&old.map(m=>m.id).join()===nl.map(m=>m.id).join())return;
+ const aff=new Set(nl);drag.forEach(m=>mdOf(m.sid,m.xid).forEach(x=>aff.add(x)));const snap=[...aff].map(m=>({m,sid:m.sid,xid:m.xid,ord:m.ord}));
+ drag.forEach(m=>{m.sid=sid;m.xid=xid});nl.forEach((m,n)=>m.ord=n+1);save();msEnd();mdRefresh();
+ const to=cross?(xid&&byId(xid)?` → ${esc(byId(xid).name)}`:!xid?' → Etappe':''):'';
+ UI.undo=()=>{snap.forEach(o=>{o.m.sid=o.sid;if(o.xid===undefined)delete o.m.xid;else o.m.xid=o.xid;if(o.ord===undefined)delete o.m.ord;else o.m.ord=o.ord});save();mdRefresh()};
+ toast(`${msN(drag)} verschoben${to}. <button class="tb" data-a="undo">Rückgängig</button>`,5000)}
+Object.assign(window.KIA=window.KIA||{},{
+ msEnd:()=>msEnd(),
+ msFilm:()=>{if(!MS.sel)return;const L=mdAll().filter(m=>MS.sel.has(m.id));if(!L.length)return;const on=L.every(m=>m.film===false);L.forEach(m=>{m.film=on});save();mdRefresh();toast(on?`${msN(L)} wieder im Film.`:`${msN(L)} nicht im Film – bleiben hier gespeichert.`)},
+ msDel:()=>{if(!MS.sel)return;const ids=[...MS.sel];const rm=ids.map(id=>mdRemove(id,true)).filter(Boolean);msEnd();mdRefresh();if(!rm.length)return;
+  UI.undo=()=>{rm.forEach(m=>{if(!mdAll().some(x=>x.id===m.id))mdAll().push(m)});save();mdRefresh()};toast(`${msN(rm)} entfernt. <button class="tb" data-a="undo">Rückgängig</button>`,6000)}});
 // ---------- Start ----------
 applyTheme();
 (function start(){let raw=null;try{raw=localStorage.getItem(STORE)}catch(e){}
