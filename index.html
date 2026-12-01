@@ -867,18 +867,23 @@ body.rselon main{padding-bottom:150px}
 .mdmh{font-size:12px;color:var(--ink3);line-height:1.45;padding:10px 14px 12px;border-top:1px solid var(--line2)}
 .mlbar .btn.p{flex:1}
 a.mlm{text-decoration:none;color:var(--ink)}
-/* Route-Zeilen: eingerückt bis zum Etappennamen · Status im Symbol-Kreis · rechts Mini-Symbole · Anzahl · Pfeil */
-.sub.rt{padding-left:57px;gap:0;position:relative}
+/* Route-Karten: Kopf hervorgehoben (Band, großer Titel) · Zeilen: Symbol unter dem Kopf-Kreis (Farbe = Status), Text unter dem Namen, rechts Mini-Symbole · Anzahl · Pfeil */
+.sth,.trc>.trh{background:color-mix(in srgb,var(--ink) 6%,transparent)}
+.sth .stn:not(.a),.trh .tri{background:var(--card)}
+.stt{font-size:17px;font-weight:700;color:var(--ink);letter-spacing:-.01em}
+.trh .trt{font-size:15.5px;font-weight:700;color:var(--ink);letter-spacing:-.01em}
+.sub.rt{padding-left:15px;gap:0;position:relative}
 .sub.rt+.sub.rt{border-top-color:transparent}
 .sub.rt+.sub.rt::before{content:'';position:absolute;left:57px;right:0;top:-1px;border-top:1px solid var(--line2)}
 .sub.rt.bare .mic,.sub.rt.bare .cnt{width:0;padding:0}
-.sub.rt .ico{width:28px;height:28px;border-radius:14px;flex:none;display:inline-flex;justify-content:center;align-items:center;margin-right:10px}
-.sub.rt[data-st=g] .ico{background:color-mix(in srgb,var(--ok) 16%,transparent);color:var(--ok)}
-.sub.rt[data-st=o] .ico{background:color-mix(in srgb,var(--warn) 18%,transparent);color:var(--warn)}
-.sub.rt[data-st=r] .ico{background:color-mix(in srgb,var(--err) 18%,transparent);color:var(--err)}
-.sub.rt[data-st=n] .ico{background:var(--chip);color:var(--ink3)}
+.sub.rt .ico{width:28px;height:28px;flex:none;display:inline-flex;justify-content:center;align-items:center;margin-right:14px;color:var(--ink2)}
+.sub.rt[data-st=g] .ico{color:var(--ok)}
+.sub.rt[data-st=o] .ico{color:var(--warn)}
+.sub.rt[data-st=r] .ico{color:var(--err)}
+.sub.rt[data-st=n] .ico{color:var(--ink3)}
+.sub.rt .lb{font-weight:400}
 .sub.rt .sp{flex:1;min-width:0;white-space:nowrap;overflow:hidden;text-overflow:ellipsis;padding-right:8px}
-.sub.rt .sp.mu .lb{color:var(--ink2);font-weight:400}
+.sub.rt .sp.mu .lb{color:var(--ink2)}
 .sub.rt .s2{display:block;font-size:12px;color:var(--ink3);white-space:nowrap;overflow:hidden;text-overflow:ellipsis;margin-top:1px}
 .sub.rt .mic{flex:none;width:44px;display:flex;justify-content:flex-end;align-items:center;gap:6px}
 .sub.rt .mic .mini,.sub.rt .mic .ki{margin:0}
@@ -1760,8 +1765,9 @@ function prCands(c){const out=[];S.stages.forEach((st,i)=>{if(st.gap||st.country
    Etappen-Assistent, KI-Zentrale. Arbeitet mit denselben Reisedaten wie 0.81.
    Vor der ersten Änderung eines Tages wird eine Tagessicherung angelegt.
    ====================================================== */
-const APP_VERSION='0.92_27';
+const APP_VERSION='0.92_28';
 const CHANGELOG=[
+ {v:'0.92_28',d:'01.12.2026',items:['Route übersichtlicher: Der Kopf jeder Karte ist leicht hinterlegt, der Name groß und fett – Etappen eine Stufe größer als Transfers. Darunter folgen die Details in normaler Schrift.','Ruhigere Zeilen: keine farbigen Kreise mehr. Das Symbol steht genau unter dem Kreis im Kopf und zeigt den Status mit seiner Farbe (grün = erledigt, gelb = offen, grau = noch nichts da); der Text beginnt genau unter dem Namen. Dadurch ist mehr Platz – der Zeitraum wird nicht mehr abgeschnitten.']},
  {v:'0.92_27',d:'01.12.2026',items:['Route aufgeräumt: Jede Zeile einer Etappe oder eines Transfers ist gleich aufgebaut und eingerückt unter dem Namen. Der Status steckt jetzt im Symbol (grün = erledigt, gelb = offen), rechts stehen in festen Spalten die kleinen grauen Symbole (Dokument = gebucht, Geldbörse = bezahlt), die Anzahl und der Pfeil.','Weniger Zusatztext: „2 Nächte“, „1 Tag frei“, „Album“, „davon Videos“ und „N Teile“ entfallen; das Schloss für ein fixiertes Datum steht in der Zeitraum-Zeile. Im Transfer zeigt die Zeile „Start → Ziel“ das Hotel-Symbol.','Fotos-Ansicht von Etappe und Transfer aufgeräumt: nur noch „+ Fotos und Videos“ und ⋯. Unter ⋯ liegen Google-Fotos-Album (öffnen, mit Stift ändern oder entfernen – jetzt auch für Transfers, Anreise und Rückreise), Sortieren nach Aufnahmezeit und Alle entfernen.','Hinweis in der Fotos-Ansicht: Fotos aus Google-Fotos-Alben lassen sich im Auswahlfenster unter „Alben“ markieren und direkt übernehmen.']},
  {v:'0.92_26',d:'01.12.2026',items:['Schnellerer Start: Die App lädt sich jetzt sofort aus dem Speicher des Handys statt bei jedem Öffnen erst auf das Netz zu warten – das verkürzt auch das Startbild beim Teilen aus einem Album deutlich, besonders bei schwachem Netz. Offline startet sie ohne Wartezeit.','Updates kommen weiterhin automatisch: Die neue Fassung wird im Hintergrund geholt; ist eine neuere Version da, lädt die App nach wenigen Sekunden neu (nie mitten in einer offenen Ansicht).']},
  {v:'0.92_25',d:'30.11.2026',items:['Teilen an die App: Die Zwischenseite aus 0.92_24 ist wieder entfernt – auf dem Handy konnte Chrome dabei hängen bleiben und das Teilen mit „405 Not Allowed“ abbrechen. Jetzt nimmt die App die Dateien wieder wie früher entgegen, speichert sie aber nicht mehr einzeln zwischen, sondern übergibt sie direkt – das Startbild steht dadurch deutlich kürzer, der Fortschritt kommt danach in der App.']},
@@ -2014,7 +2020,7 @@ function vRoute(){const ds=stagesDated();const no=stageNo();const fi=focusStage(
   const n=doneN(d.i);const S5=steps(d.i);const foc=d.i===fi;const pin=st.pinFrom||st.pinTo?`<span style="color:var(--ink3);display:inline-flex;vertical-align:-2px;margin-left:4px" title="Datum fixiert">${ic('lock',12,2)}</span>`:'';
   const dates=`<span class="dtl" role="button" data-a="stDates" data-k="${d.i}">${dl(d.from)} – ${dl(d.to)}</span> · ${d.nights?nN(d.nights):'Durchreise'}`;
   const ex=exOf(d.i);const fr=S5[3].free.length;const stay=st.stay||{};
-  let c=`<div data-a="stage" data-k="${d.i}" role="button" style="display:flex;align-items:center;gap:12px;width:100%;text-align:left;padding:12px 14px;cursor:pointer"><div class="stn ${foc?'a':''}">${no[st.id]}</div><div class="sp"><div style="font-size:${foc?15:14}px;font-weight:600">${esc(pname(st))}${disStageBadge(st.id)}</div></div><span class="small num" style="display:flex;align-items:center;gap:4px;${foc?'color:var(--acc);font-weight:600':'color:var(--ink2)'}">${n===5?`<span style="color:var(--ok)">${ic('check',13,2.4)}</span>`:''}${n}/5</span><button class="mn" data-a="stmenu" data-k="${d.i}" aria-label="Menü">${ic('more',17)}</button></div>`;
+  let c=`<div class="sth" data-a="stage" data-k="${d.i}" role="button" style="display:flex;align-items:center;gap:12px;width:100%;text-align:left;padding:15px 14px;cursor:pointer"><div class="stn ${foc?'a':''}">${no[st.id]}</div><div class="sp"><div class="stt">${esc(pname(st))}${disStageBadge(st.id)}</div></div><span class="small num" style="display:flex;align-items:center;gap:4px;${foc?'color:var(--acc);font-weight:600':'color:var(--ink2)'}">${n===5?`<span style="color:var(--ok)">${ic('check',13,2.4)}</span>`:''}${n}/5</span><button class="mn" data-a="stmenu" data-k="${d.i}" aria-label="Menü">${ic('more',17)}</button></div>`;
   c+=rtRow({a:`data-a="stDates" data-k="${d.i}"`,icn:'cal',lab:`${dl(d.from)} – ${dl(d.to)}`,mini:st.pinFrom||st.pinTo?`<span class="mini" title="Datum fixiert">${ic('lock',12,2)}</span>`:''});
   if(foc&&stageLL(d.i))c+=wxSlot(stageLL(d.i)[0],stageLL(d.i)[1],iso(d.from),Math.max(1,d.nights),'sub',d.i);
   if(d.nights)c+=rtRow({a:`data-a="stay" data-k="${d.i}"`,st:stay.status==='gebucht'?'g':'o',icn:'bed',lab:`${stay.name?esc(stay.name):'Unterkunft offen'}${stay.name?kiF(stay):''}`,mini:stay.name?bkMini(stay):''});
