@@ -1723,8 +1723,9 @@ function prCands(c){const out=[];S.stages.forEach((st,i)=>{if(st.gap||st.country
    Etappen-Assistent, KI-Zentrale. Arbeitet mit denselben Reisedaten wie 0.81.
    Vor der ersten Änderung eines Tages wird eine Tagessicherung angelegt.
    ====================================================== */
-const APP_VERSION='0.92_25';
+const APP_VERSION='0.92_26';
 const CHANGELOG=[
+ {v:'0.92_26',d:'01.12.2026',items:['Schnellerer Start: Die App lädt sich jetzt sofort aus dem Speicher des Handys statt bei jedem Öffnen erst auf das Netz zu warten – das verkürzt auch das Startbild beim Teilen aus einem Album deutlich, besonders bei schwachem Netz. Offline startet sie ohne Wartezeit.','Updates kommen weiterhin automatisch: Die neue Fassung wird im Hintergrund geholt; ist eine neuere Version da, lädt die App nach wenigen Sekunden neu (nie mitten in einer offenen Ansicht).']},
  {v:'0.92_25',d:'30.11.2026',items:['Teilen an die App: Die Zwischenseite aus 0.92_24 ist wieder entfernt – auf dem Handy konnte Chrome dabei hängen bleiben und das Teilen mit „405 Not Allowed“ abbrechen. Jetzt nimmt die App die Dateien wieder wie früher entgegen, speichert sie aber nicht mehr einzeln zwischen, sondern übergibt sie direkt – das Startbild steht dadurch deutlich kürzer, der Fortschritt kommt danach in der App.']},
  {v:'0.92_24',d:'30.11.2026',items:['Teilen an die App: Statt des großen Startbilds erscheint sofort eine schlichte Seite „Geteilte Fotos werden übernommen …“ mit Laufbalken (unten klein die Version). Die App öffnet direkt danach und zeigt den weiteren Fortschritt.']},
  {v:'0.92_23',d:'30.11.2026',items:['Behoben: „Fotos“ im Hinzufügen-Menü reagierte während der Reise (bzw. im Testmodus) nicht – die Anreise in der Liste „Heute“ führte zu einem Fehler.','Fotos hinzufügen, „Heute“: Am Abflugtag erscheint die Anreise, am Rückreisetag die Rückreise.']},
@@ -2734,13 +2735,13 @@ function verBusy(){const a=document.activeElement;return sheetOpen()||(a&&/INPUT
 function verKick(){if(typeof VER_PENDING==='undefined'||!VER_PENDING)return;const v=VER_PENDING;VER_PENDING=null;setTimeout(()=>verReload(v),1500)}
 function verReload(v){let tried=null;try{tried=sessionStorage.getItem('auszeit27_reload')}catch(e){}if(tried===v){toast(`Neue Version ${esc(v)} ist da. <button class="tb" data-a="appUpdate">Jetzt laden</button>`,60000);return}
  if(verBusy()){VER_PENDING=v;return}try{sessionStorage.setItem('auszeit27_reload',v)}catch(e){}
- const go=()=>location.reload();if(navigator.serviceWorker&&navigator.serviceWorker.getRegistration)navigator.serviceWorker.getRegistration().then(r=>r?r.update().catch(()=>{}).then(go):go()).catch(go);else go()}
+ const go=()=>location.replace(location.pathname+'?fresh='+Date.now());if(navigator.serviceWorker&&navigator.serviceWorker.getRegistration)navigator.serviceWorker.getRegistration().then(r=>r?r.update().catch(()=>{}).then(go):go()).catch(go);else go()}
 function verSheet(list,isNew){const show=list&&list.length?list:CHANGELOG.slice(0,4);
  sheet(`<div class="sht">${isNew?'Neu in Version ':'Version '}${esc(APP_VERSION)}</div><div class="mut" style="margin:4px 0 6px">${isNew?'Die App hat sich automatisch aktualisiert.':'Neue Versionen laden automatisch.'}</div>${show.map(c=>`${lbl(`Version ${esc(c.v)} · ${esc(c.d)}${c.v===APP_VERSION?' · aktuell':''}`)}<div class="card" style="padding:4px 14px">${c.items.map(i=>`<div style="display:flex;gap:10px;align-items:flex-start;padding:8px 0;line-height:1.45;font-size:13px"><span style="color:var(--ok);padding-top:2px">${ic('check',14,2.4)}</span><span>${esc(i)}</span></div>`).join('')}</div>`).join('')}${btns(`<button class="btn p" style="flex:1" data-a="close">${isNew?'Alles klar':'Schließen'}</button>`)}`)}
 function verNews(){let seen=null;try{seen=localStorage.getItem(VER_SEEN)}catch(e){}if(seen===APP_VERSION)return;try{localStorage.setItem(VER_SEEN,APP_VERSION)}catch(e){}
  const k=seen?CHANGELOG.findIndex(c=>c.v===seen):-1;const big=CHANGELOG.findIndex(c=>/^\d+\.\d+$/.test(c.v));const list=k>0?CHANGELOG.slice(0,k):CHANGELOG.slice(0,Math.max(1,big+1));
  setTimeout(()=>{if(!sheetOpen()&&ready())verSheet(list.slice(0,5),true)},900)}
-function pwaInit(){if(!/^https?:/.test(location.protocol))return;
+function pwaInit(){if(!/^https?:/.test(location.protocol))return;if(/[?&]fresh=/.test(location.search))try{history.replaceState(history.state,'',location.pathname)}catch(e){}
  if('serviceWorker' in navigator)navigator.serviceWorker.register('service-worker.js').catch(()=>{});
  const chk=async()=>{try{const r=await fetch('version.json?t='+Date.now(),{cache:'no-store'});const j=await r.json();if(j.version&&j.version!==APP_VERSION)verReload(j.version)}catch(e){}};
  setTimeout(chk,3000);document.addEventListener('visibilitychange',()=>{if(document.visibilityState==='visible')chk()})}
@@ -2757,7 +2758,7 @@ Object.assign(window.KIA=window.KIA||{},{
   for(let k=i;k<old.length;k++){const a='cu_'+c+'_'+k,b='cu_'+c+'_'+(k+1);if(ch[b])S.chk[a]=true;else delete S.chk[a]}
   save();closeSheet();render();UI.undo=()=>{S.chkCustom[c]=old;S.chk=ch;save();render()};toast(`Punkt gelöscht. <button class="tb" data-a="undo">Rückgängig</button>`,5000)},
  chkKI:(el)=>{const c=el.dataset.k;UI.kiScope=c==='_g'?'all':c;kiTask('entry')},
- verAll:()=>verSheet(CHANGELOG.slice(0,6),false),appUpdate:()=>location.reload()});
+ verAll:()=>verSheet(CHANGELOG.slice(0,6),false),appUpdate:()=>location.replace(location.pathname+'?fresh='+Date.now())});
 document.addEventListener('submit',e=>{if(e.target.id==='chkF'){e.preventDefault();const v=($('#chkN')?.value||'').trim();if(!v)return;const c=UI.chkC;S.chkCustom=S.chkCustom||{};(S.chkCustom[c]=S.chkCustom[c]||[]).push(v.slice(0,200));save();UI.keepY=true;render();toast('Punkt hinzugefügt.')}});
 
 // ===================== Bewertungen über Claude (Websuche) =====================
