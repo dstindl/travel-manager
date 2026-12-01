@@ -1765,8 +1765,9 @@ function prCands(c){const out=[];S.stages.forEach((st,i)=>{if(st.gap||st.country
    Etappen-Assistent, KI-Zentrale. Arbeitet mit denselben Reisedaten wie 0.81.
    Vor der ersten Änderung eines Tages wird eine Tagessicherung angelegt.
    ====================================================== */
-const APP_VERSION='0.92_28';
+const APP_VERSION='0.92_29';
 const CHANGELOG=[
+ {v:'0.92_29',d:'01.12.2026',items:['Karte „Heute“: Führt ein Transfer zur Unterkunft, zeigt die Karte dort das Bett-Symbol statt des Strecken-Symbols – und keinen doppelten Punkt mehr, wenn die Unterkunft schon markiert ist. Andere Transfer-Ziele tragen das Symbol ihres Verkehrsmittels (Flugzeug, Bus, Auto …).','Transfer-Karte in der Route: Die Zeile „von → nach“ zeigt wieder das Strecken-Symbol.']},
  {v:'0.92_28',d:'01.12.2026',items:['Route übersichtlicher: Der Kopf jeder Karte ist leicht hinterlegt, der Name groß und fett – Etappen eine Stufe größer als Transfers. Darunter folgen die Details in normaler Schrift.','Ruhigere Zeilen: keine farbigen Kreise mehr. Das Symbol steht genau unter dem Kreis im Kopf und zeigt den Status mit seiner Farbe (grün = erledigt, gelb = offen, grau = noch nichts da); der Text beginnt genau unter dem Namen. Dadurch ist mehr Platz – der Zeitraum wird nicht mehr abgeschnitten.']},
  {v:'0.92_27',d:'01.12.2026',items:['Route aufgeräumt: Jede Zeile einer Etappe oder eines Transfers ist gleich aufgebaut und eingerückt unter dem Namen. Der Status steckt jetzt im Symbol (grün = erledigt, gelb = offen), rechts stehen in festen Spalten die kleinen grauen Symbole (Dokument = gebucht, Geldbörse = bezahlt), die Anzahl und der Pfeil.','Weniger Zusatztext: „2 Nächte“, „1 Tag frei“, „Album“, „davon Videos“ und „N Teile“ entfallen; das Schloss für ein fixiertes Datum steht in der Zeitraum-Zeile. Im Transfer zeigt die Zeile „Start → Ziel“ das Hotel-Symbol.','Fotos-Ansicht von Etappe und Transfer aufgeräumt: nur noch „+ Fotos und Videos“ und ⋯. Unter ⋯ liegen Google-Fotos-Album (öffnen, mit Stift ändern oder entfernen – jetzt auch für Transfers, Anreise und Rückreise), Sortieren nach Aufnahmezeit und Alle entfernen.','Hinweis in der Fotos-Ansicht: Fotos aus Google-Fotos-Alben lassen sich im Auswahlfenster unter „Alben“ markieren und direkt übernehmen.']},
  {v:'0.92_26',d:'01.12.2026',items:['Schnellerer Start: Die App lädt sich jetzt sofort aus dem Speicher des Handys statt bei jedem Öffnen erst auf das Netz zu warten – das verkürzt auch das Startbild beim Teilen aus einem Album deutlich, besonders bei schwachem Netz. Offline startet sie ohne Wartezeit.','Updates kommen weiterhin automatisch: Die neue Fassung wird im Hintergrund geholt; ist eine neuere Version da, lädt die App nach wenigen Sekunden neu (nie mitten in einer offenen Ansicht).']},
@@ -4294,7 +4295,11 @@ function hmTargets(){const T=today();const ds=stagesDated();const out=[];const s
   const s=stageAt(t);if(s&&s.nights){const st=S.stages[s.i];const ll=stageLL(s.i);const nm=st.stay&&st.stay.name?st.stay.name:pname(st);if(dd===0||(iso(s.from)===t&&!out.some(x=>(x.k==='stay'||x.k==='stage')&&x.ref===s.i)))push({k:st.stay&&st.stay.name?'stay':'stage',ref:s.i,ll,day:dd,lab:nm})}
   // Transfers des Tages: Ziel der Strecke (entfällt, wenn das Ziel schon als Unterkunft/Etappe markiert ist)
   ds.forEach(d=>{if(d.gap)return;const st=S.stages[d.i];const LG=legsOf(st);LG.forEach((l,j)=>{const ld=l.date||iso(d.from);if(ld!==t)return;const I=trInfo(d,null,j);const last=j===LG.length-1;const ll=l.toLL?[l.toLL.lat,l.toLL.lon]:last?stageLL(d.i):null;
-   if(last&&!l.toLL&&out.some(x=>(x.k==='stay'||x.k==='stage')&&x.ref===d.i))return;push({k:'leg',ref:[d.i,j],ll,day:dd,time:l.dep||'',lab:'→ '+I.to})})});
+   if(last&&!l.toLL&&out.some(x=>(x.k==='stay'||x.k==='stage')&&x.ref===d.i))return;
+   // Ziel ist die Unterkunft → Bett-Symbol (und kein doppelter Punkt, wenn die Unterkunft schon markiert ist); sonst das Verkehrsmittel
+   const sy=st.stay&&st.stay.name?st.stay:null;const nz=x=>String(x||'').toLowerCase().replace(/[^a-z0-9äöüß]+/g,' ').trim();const a1=nz(I.to),b1=nz(sy&&sy.name);const toStay=!!sy&&((!!a1&&!!b1&&(a1===b1||a1.startsWith(b1)||b1.startsWith(a1)))||(!!sy.ll&&!!ll&&hav(sy.ll,{lat:ll[0],lon:ll[1]})<0.3));
+   if(toStay&&out.some(x=>x.k==='stay'&&x.ref===d.i))return;
+   push({k:'leg',ref:[d.i,j],ll,day:dd,time:l.dep||'',lab:'→ '+I.to,icn:toStay?'bed':(MODES[l.mode]||MODES.car)[0]})})});
   // Ausflüge des Tages
   S.places.filter(p=>p.planned===t&&p.role!=='anchor'&&p.lat!=null).sort((a,b)=>(a.time||'99').localeCompare(b.time||'99')).forEach(p=>push({k:exStageIdx(p)>=0?'ex':'idea',ref:p.id,ll:[p.lat,p.lon],day:dd,time:p.time||'',lab:p.name}))}
  let n=0;out.filter(x=>x.day===0&&(x.k==='ex'||x.k==='idea')).forEach(x=>x.no=++n);return out}
@@ -4307,7 +4312,7 @@ function hmDraw(){const el=$('#hmap');if(!el)return;if(HMAP){try{HMAP.remove()}c
  HMAP=L.map(el,{zoomControl:false,attributionControl:true,tap:true});if(HMAP.attributionControl)HMAP.attributionControl.setPrefix('');
  L.tileLayer(T.url(dark),{maxZoom:19,maxNativeZoom:T.max,attribution:T.attr}).addTo(HMAP);if(T.lab)L.tileLayer(T.lab(dark),{maxZoom:19,maxNativeZoom:T.max,pane:'overlayPane'}).addTo(HMAP);
  const Tt=today();const pts=[];
- L0.slice().sort((a,b)=>b.day-a.day).forEach(x=>{const t=x.day===0;const inner=t?(x.k==='stay'?ic('bed',12,2.4):x.k==='leg'?ic('route',12,2.4):x.k==='stage'?ic('pin',12,2.4):String(x.no||'•')):WD[addDays(Tt,x.day).getDay()];
+ L0.slice().sort((a,b)=>b.day-a.day).forEach(x=>{const t=x.day===0;const inner=t?(x.k==='stay'?ic('bed',12,2.4):x.k==='leg'?ic(x.icn||'route',12,2.4):x.k==='stage'?ic('pin',12,2.4):String(x.no||'•')):WD[addDays(Tt,x.day).getDay()];
   const lab=(t&&x.time?x.time+' ':'')+x.lab;
   const m=L.marker(x.ll,{icon:L.divIcon({className:'',html:`<div class="hpn ${t?'t':'n'}"><b>${inner}</b><i>${esc(lab.length>30?lab.slice(0,29)+'…':lab)}</i></div>`,iconSize:[24,24],iconAnchor:[12,12]}),zIndexOffset:t?1000:400}).addTo(HMAP);
   if(m.on)m.on('click',()=>mapInfo(x.k,x.ref,{day:x.day}));pts.push(x.ll)});
@@ -4808,7 +4813,7 @@ function trCardH(d,st,L){const i=d.i;
  let h=`<div class="trw"><div class="trl"></div><div class="trc ${er?'er':wn?'wn':''}"><div class="trh" role="button" data-a="leg" data-k="${i}" data-j="0"><span class="tri">${ic(multi?(L.some(l=>l.mode==='flight')?'plane':M0[0]):M0[0],15,2)}</span><div class="sp"><div class="trt">${head}${badges}${er?`<span style="color:var(--err);display:inline-flex;vertical-align:-2px;margin-left:6px">${ic('alert',14,2.3)}</span>`:''}</div></div><span class="trr">${spark}${cnHas(st)?cnInfoBtn(i):''}<span class="mn" role="button" aria-label="Transfer-Menü" data-a="trMenu" data-k="${i}" data-j="0">${ic('more',17)}</span></span></div>`;
  h+=rtRow({a:`data-a="leg" data-k="${i}" data-j="0"`,st:allB?'g':'o',icn:'cal',lab:when,mini});
  if(multi)h+=L.map((l,j)=>{const I=trInfo(d,null,j);const M=MODES[l.mode]||MODES.car;return rtRow({a:`data-a="leg" data-k="${i}" data-j="${j}"`,st:(l.rw||l.rwD)?'r':l.status==='gebucht'?'g':'o',icn:M[0],lab:`${M[1]}${l.dep?' · '+esc(l.dep):''}`,sub:`${esc(I.from)} → ${esc(I.to)}`,mini:bkMini(l)})}).join('');
- else h+=rtRow({a:`data-a="leg" data-k="${i}" data-j="0"`,icn:'bed',lab:`${esc(I0.from)} → ${esc(In.to)}`,muted:1});
+ else h+=rtRow({a:`data-a="leg" data-k="${i}" data-j="0"`,icn:'route',lab:`${esc(I0.from)} → ${esc(In.to)}`,muted:1});
  if(typeof trPhRow==='function')h+=trPhRow(i);
  if(fl)h+=`<div class="trwn">${trFlagLine(fl).replace(/^<span class="small" style="display:block;margin-top:3px;/,'<span style="display:block;')}</div>`;
  return h+`</div><div class="trl"></div></div>`}
@@ -7489,7 +7494,7 @@ function mlStageH(i){const st=S.stages[i];const d=stagesDated()[i];const E=mlEnt
   <button class="btn gh" style="width:100%;margin-top:12px" data-a="filmOpen">${ic('film',16)}Zum Reise-Film</button>`}
 function mlTrH(i,xid){xid=xid||MD_TR;const st=S.stages[i];const o=xid===MD_TR?filmTrList().find(x=>x.st.id===st.id):null;const L=mdOf(st.id,xid);const on=filmTrOn(st);
  const hmE=xid===MD_RET?mlHomeE('out'):!o?mlHomeE('in'):null;const home=!!(hmE&&hmE.i===i);const F=filmCfg();const T=trSheetInfo(i,xid);const e={kind:'tr',icn:T.icn};
- const head=mlHeadCard(`<div class="mlhd"><span class="tri">${ic(T.icn,15,2)}</span><span class="sp"><b>${esc(T.t)}</b></span></div>`,[`<span class="ico">${ic('cal',15)}</span><span class="sp"><span class="lb">${esc(T.dt)}</span></span>`,`<span class="ico">${ic('bed',15)}</span><span class="sp" style="white-space:nowrap;overflow:hidden;text-overflow:ellipsis">${esc(T.r)}</span>`]);
+ const head=mlHeadCard(`<div class="mlhd"><span class="tri">${ic(T.icn,15,2)}</span><span class="sp"><b>${esc(T.t)}</b></span></div>`,[`<span class="ico">${ic('cal',15)}</span><span class="sp"><span class="lb">${esc(T.dt)}</span></span>`,`<span class="ico">${ic('route',15)}</span><span class="sp" style="white-space:nowrap;overflow:hidden;text-overflow:ellipsis">${esc(T.r)}</span>`]);
  return `<i data-mdsheet="${i}" data-mdk="${xid===MD_RET?'ret':'tr'}" hidden></i><div class="sht">Fotos · ${home?(xid===MD_RET?'Rückreise':'Anreise'):'Transfer '+esc(o?o.lab:'')}</div>
   ${head}
   <div class="mlbar"><button class="btn sm p" data-a="mdAdd" data-k="${i}" data-x="${xid}">${ic('plus',15,2.2)}Fotos und Videos</button><button class="btn sm mli${UI.mlMore==='tr'?' on':''}" data-a="mlMore" data-k="tr" aria-label="Weitere Aktionen">${ic('more',16,2)}</button></div>
