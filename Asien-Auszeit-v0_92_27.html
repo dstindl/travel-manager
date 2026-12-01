@@ -772,7 +772,7 @@ body.rselon main{padding-bottom:150px}
 .mlrow.fl{animation:fmfl 1.4s ease 2}
 .mlb{flex:none;width:30px;height:30px;border-radius:15px;display:flex;align-items:center;justify-content:center;font-size:12.5px;font-weight:800;position:relative;z-index:1;background:var(--card)}
 .mlb.st{border:1.8px solid var(--acc);color:var(--acc)}
-.mlb.tr{background:var(--chip);color:var(--ink2);width:26px;height:26px}
+.mlb.trb{background:var(--chip);color:var(--ink2);width:26px;height:26px}
 .mlb.ex{background:color-mix(in srgb,#FF9F45 18%,var(--card));color:#FF9F45;width:26px;height:26px}
 .mlb.no{background:color-mix(in srgb,var(--err) 15%,var(--card));color:var(--err);width:26px;height:26px}
 .mlt{flex:1 1 0;min-width:0;display:block}
@@ -847,6 +847,43 @@ body.rselon main{padding-bottom:150px}
 .btn.mddelgo{color:var(--bg)}
 .prog1.ind{position:relative;overflow:hidden}.prog1.ind i{position:absolute;left:-40%;width:40%!important;animation:shind 1.1s ease-in-out infinite}
 @keyframes shind{0%{left:-40%}100%{left:100%}}
+/* Route: Zählspalte, Zeitraum-Zeile, Transfer-Kopf in Zeilen */
+.sub .cnt{flex:none;display:block;min-width:22px;text-align:right;font-weight:600;color:var(--ink);font-variant-numeric:tabular-nums;font-size:13px}
+.sub .cnt.mut{font-weight:500;color:var(--ink2);font-size:12.5px}
+.dot.nd{visibility:hidden}
+.trs.trd{color:var(--ink2);margin-top:2px}
+.trs.trd+.trs{margin-top:1px;color:var(--ink3)}
+.mini{display:inline-flex;vertical-align:-1px;margin-left:7px;color:var(--ink3)}
+.trc>.sub:first-of-type{border-top:1px solid var(--line2)}
+/* Foto-Ansichten: Kopf-Karte wie in der Route */
+.mlhc{padding:0;margin:8px 0 12px;overflow:hidden}
+.mlhc .mlhd{display:flex;align-items:center;gap:12px;padding:12px 14px;width:100%;text-align:left;color:var(--ink)}
+.mlhc .mlhd b{display:block;font-size:14.5px;font-weight:600}.mlhc .mlhd .s{display:block;font-size:12px;color:var(--ink2);margin-top:2px;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.mlhc .mlhd .sp{min-width:0}
+.mlhc .mlhd .cnt{flex:none;min-width:22px;text-align:right;font-weight:600;font-variant-numeric:tabular-nums;font-size:13px}
+.mlhc .sub{cursor:default}
+.mltrl{margin:12px 0 0}
+.mlhint{font-size:12px;color:var(--ink3);margin:2px 2px 10px;line-height:1.4}
+.mdmh{font-size:12px;color:var(--ink3);line-height:1.45;padding:10px 14px 12px;border-top:1px solid var(--line2)}
+.mlbar .btn.p{flex:1}
+a.mlm{text-decoration:none;color:var(--ink)}
+/* Route-Zeilen: eingerückt bis zum Etappennamen · Status im Symbol-Kreis · rechts Mini-Symbole · Anzahl · Pfeil */
+.sub.rt{padding-left:57px;gap:0;position:relative}
+.sub.rt+.sub.rt{border-top-color:transparent}
+.sub.rt+.sub.rt::before{content:'';position:absolute;left:57px;right:0;top:-1px;border-top:1px solid var(--line2)}
+.sub.rt.bare .mic,.sub.rt.bare .cnt{width:0;padding:0}
+.sub.rt .ico{width:28px;height:28px;border-radius:14px;flex:none;display:inline-flex;justify-content:center;align-items:center;margin-right:10px}
+.sub.rt[data-st=g] .ico{background:color-mix(in srgb,var(--ok) 16%,transparent);color:var(--ok)}
+.sub.rt[data-st=o] .ico{background:color-mix(in srgb,var(--warn) 18%,transparent);color:var(--warn)}
+.sub.rt[data-st=r] .ico{background:color-mix(in srgb,var(--err) 18%,transparent);color:var(--err)}
+.sub.rt[data-st=n] .ico{background:var(--chip);color:var(--ink3)}
+.sub.rt .sp{flex:1;min-width:0;white-space:nowrap;overflow:hidden;text-overflow:ellipsis;padding-right:8px}
+.sub.rt .sp.mu .lb{color:var(--ink2);font-weight:400}
+.sub.rt .s2{display:block;font-size:12px;color:var(--ink3);white-space:nowrap;overflow:hidden;text-overflow:ellipsis;margin-top:1px}
+.sub.rt .mic{flex:none;width:44px;display:flex;justify-content:flex-end;align-items:center;gap:6px}
+.sub.rt .mic .mini,.sub.rt .mic .ki{margin:0}
+.sub.rt .cnt{width:26px;min-width:0;padding-right:6px}
+.sub.rt .chev{margin-left:0}
 </style></head><body>
 <main id="main"></main>
 <button class="fab" id="fab" data-a="plus" hidden aria-label="Hinzufügen"></button>
@@ -1723,8 +1760,9 @@ function prCands(c){const out=[];S.stages.forEach((st,i)=>{if(st.gap||st.country
    Etappen-Assistent, KI-Zentrale. Arbeitet mit denselben Reisedaten wie 0.81.
    Vor der ersten Änderung eines Tages wird eine Tagessicherung angelegt.
    ====================================================== */
-const APP_VERSION='0.92_26';
+const APP_VERSION='0.92_27';
 const CHANGELOG=[
+ {v:'0.92_27',d:'01.12.2026',items:['Route aufgeräumt: Jede Zeile einer Etappe oder eines Transfers ist gleich aufgebaut und eingerückt unter dem Namen. Der Status steckt jetzt im Symbol (grün = erledigt, gelb = offen), rechts stehen in festen Spalten die kleinen grauen Symbole (Dokument = gebucht, Geldbörse = bezahlt), die Anzahl und der Pfeil.','Weniger Zusatztext: „2 Nächte“, „1 Tag frei“, „Album“, „davon Videos“ und „N Teile“ entfallen; das Schloss für ein fixiertes Datum steht in der Zeitraum-Zeile. Im Transfer zeigt die Zeile „Start → Ziel“ das Hotel-Symbol.','Fotos-Ansicht von Etappe und Transfer aufgeräumt: nur noch „+ Fotos und Videos“ und ⋯. Unter ⋯ liegen Google-Fotos-Album (öffnen, mit Stift ändern oder entfernen – jetzt auch für Transfers, Anreise und Rückreise), Sortieren nach Aufnahmezeit und Alle entfernen.','Hinweis in der Fotos-Ansicht: Fotos aus Google-Fotos-Alben lassen sich im Auswahlfenster unter „Alben“ markieren und direkt übernehmen.']},
  {v:'0.92_26',d:'01.12.2026',items:['Schnellerer Start: Die App lädt sich jetzt sofort aus dem Speicher des Handys statt bei jedem Öffnen erst auf das Netz zu warten – das verkürzt auch das Startbild beim Teilen aus einem Album deutlich, besonders bei schwachem Netz. Offline startet sie ohne Wartezeit.','Updates kommen weiterhin automatisch: Die neue Fassung wird im Hintergrund geholt; ist eine neuere Version da, lädt die App nach wenigen Sekunden neu (nie mitten in einer offenen Ansicht).']},
  {v:'0.92_25',d:'30.11.2026',items:['Teilen an die App: Die Zwischenseite aus 0.92_24 ist wieder entfernt – auf dem Handy konnte Chrome dabei hängen bleiben und das Teilen mit „405 Not Allowed“ abbrechen. Jetzt nimmt die App die Dateien wieder wie früher entgegen, speichert sie aber nicht mehr einzeln zwischen, sondern übergibt sie direkt – das Startbild steht dadurch deutlich kürzer, der Fortschritt kommt danach in der App.']},
  {v:'0.92_24',d:'30.11.2026',items:['Teilen an die App: Statt des großen Startbilds erscheint sofort eine schlichte Seite „Geteilte Fotos werden übernommen …“ mit Laufbalken (unten klein die Version). Die App öffnet direkt danach und zeigt den weiteren Fortschritt.']},
@@ -1976,10 +2014,11 @@ function vRoute(){const ds=stagesDated();const no=stageNo();const fi=focusStage(
   const n=doneN(d.i);const S5=steps(d.i);const foc=d.i===fi;const pin=st.pinFrom||st.pinTo?`<span style="color:var(--ink3);display:inline-flex;vertical-align:-2px;margin-left:4px" title="Datum fixiert">${ic('lock',12,2)}</span>`:'';
   const dates=`<span class="dtl" role="button" data-a="stDates" data-k="${d.i}">${dl(d.from)} – ${dl(d.to)}</span> · ${d.nights?nN(d.nights):'Durchreise'}`;
   const ex=exOf(d.i);const fr=S5[3].free.length;const stay=st.stay||{};
-  let c=`<div data-a="stage" data-k="${d.i}" role="button" style="display:flex;align-items:flex-start;gap:12px;width:100%;text-align:left;padding:13px 14px;cursor:pointer"><div class="stn ${foc?'a':''}">${no[st.id]}</div><div class="sp"><div style="font-size:${foc?15:14}px;font-weight:600">${esc(pname(st))}${pin}${disStageBadge(st.id)}</div><div class="st3">${dates}</div></div><span class="small num" style="display:flex;align-items:center;gap:4px;padding-top:2px;${foc?'color:var(--acc);font-weight:600':'color:var(--ink2)'}">${n===5?`<span style="color:var(--ok)">${ic('check',13,2.4)}</span>`:''}${n}/5</span><button class="mn" data-a="stmenu" data-k="${d.i}" aria-label="Menü">${ic('more',17)}</button></div>`;
+  let c=`<div data-a="stage" data-k="${d.i}" role="button" style="display:flex;align-items:center;gap:12px;width:100%;text-align:left;padding:12px 14px;cursor:pointer"><div class="stn ${foc?'a':''}">${no[st.id]}</div><div class="sp"><div style="font-size:${foc?15:14}px;font-weight:600">${esc(pname(st))}${disStageBadge(st.id)}</div></div><span class="small num" style="display:flex;align-items:center;gap:4px;${foc?'color:var(--acc);font-weight:600':'color:var(--ink2)'}">${n===5?`<span style="color:var(--ok)">${ic('check',13,2.4)}</span>`:''}${n}/5</span><button class="mn" data-a="stmenu" data-k="${d.i}" aria-label="Menü">${ic('more',17)}</button></div>`;
+  c+=rtRow({a:`data-a="stDates" data-k="${d.i}"`,icn:'cal',lab:`${dl(d.from)} – ${dl(d.to)}`,mini:st.pinFrom||st.pinTo?`<span class="mini" title="Datum fixiert">${ic('lock',12,2)}</span>`:''});
   if(foc&&stageLL(d.i))c+=wxSlot(stageLL(d.i)[0],stageLL(d.i)[1],iso(d.from),Math.max(1,d.nights),'sub',d.i);
-  if(d.nights)c+=`<button class="sub" data-a="stay" data-k="${d.i}"><span class="ico">${ic('bed',15)}</span><span class="sp" style="white-space:nowrap;overflow:hidden;text-overflow:ellipsis"><span class="lb">${stay.name?esc(stay.name):'Unterkunft offen'}</span>${stay.name?kiF(stay):''}${stay.name?` · ${stay.status==='gebucht'?'gebucht':'offen'}`:''}</span><span class="dot ${stay.status==='gebucht'?'g':''}"></span><span class="chev">${ic('chev',14)}</span></button>`;
-  c+=`<button class="sub" data-a="step" data-k="${d.i}" data-s="ausfluege"><span class="ico">${ic('pin',15)}</span><span class="sp"><span class="lb">${ex.length} ${ex.length===1?'Ausflug':'Ausflüge'}</span>${fr?` · ${fr} ${fr===1?'Tag':'Tage'} frei`:''}</span>${fr&&d.nights>1?`<span class="ki" style="padding:3px 5px">${ic('spark',12,2.3)}</span>`:''}<span class="dot ${fr&&d.nights>1?'n':'g'}"></span><span class="chev">${ic('chev',14)}</span></button>`;c+=typeof mdRow==='function'?mdRow(d):'';
+  if(d.nights)c+=rtRow({a:`data-a="stay" data-k="${d.i}"`,st:stay.status==='gebucht'?'g':'o',icn:'bed',lab:`${stay.name?esc(stay.name):'Unterkunft offen'}${stay.name?kiF(stay):''}`,mini:stay.name?bkMini(stay):''});
+  c+=rtRow({a:`data-a="step" data-k="${d.i}" data-s="ausfluege"`,st:fr&&d.nights>1?'n':'g',icn:'pin',lab:'Ausflüge',mini:fr&&d.nights>1?`<span class="ki" style="padding:3px 5px" title="${fr} ${fr===1?'Tag':'Tage'} frei – Vorschläge">${ic('spark',12,2.3)}</span>`:'',cnt:ex.length});c+=typeof mdRow==='function'?mdRow(d):'';
   if(foc){const nx=S5.find(x=>!x.ok);c+=`<div style="border-top:1px solid var(--line2);padding:12px 14px;display:flex;align-items:center;gap:10px"><div class="prog" style="width:70px;flex:none">${S5.map(x=>`<i class="${x.ok?'f':''}" style="height:4px"></i>`).join('')}</div><div class="sp small mut" style="white-space:nowrap;overflow:hidden;text-overflow:ellipsis">Nächster Schritt: <b style="color:var(--ink);font-weight:600">${esc(nx.k==='anreise'?'Transport offen':nx.k==='kosten'&&nx.miss&&nx.miss.length?'Kosten für '+nx.miss.slice(0,3).join(', ')+(nx.miss.length>3?' …':''):nx.t)}</b></div><button class="btn sm p" data-a="step" data-k="${d.i}" data-s="${nx.k}">Weiter</button></div>`}
   h+=`<div class="${foc?'pri':'card'}" data-drag="stage" data-k="${d.i}" style="margin:6px 0;overflow:hidden">${c}</div>`;
   // Nur ein Land gewählt: am Ende des Landes Checkliste und Transfer ins nächste Land (bei „Alle Länder“ stehen sie ohnehin einmal dort)
@@ -3703,7 +3742,7 @@ function wxHtml(r,mode){if(!r||!r.d||!r.d.length)return '';
  const head=r.src==='prog'?`Vorhersage · ${wet?wet+' von '+days+' Tagen Regen wahrscheinlich':'meist trocken'}`:`Vorjahr ${r.year} als Anhaltspunkt · ${mx.length?(Math.round(Math.min(...mx))===Math.round(Math.max(...mx))?Math.round(mx[0]):Math.round(Math.min(...mx))+'–'+Math.round(Math.max(...mx)))+'° tagsüber':''}${wet?' · '+wet+' Regentag'+(wet>1?'e':''):' · trocken'}`;
  return `<div class="card wxc" data-a="wxOpenSt" role="button"><div class="lab" style="margin-bottom:8px;display:flex;gap:6px;align-items:center">${ic('sun',13)}Wetter<span class="sp small mut" style="text-transform:none;letter-spacing:0;font-weight:500;text-align:right">${esc(head)}</span>${ic('chev',14)}</div><div class="wxs">${r.d.map(x=>`<div class="wxd"><div class="small mut">${WD[pd(x.t).getDay()]} ${pd(x.t).getDate()}.</div><div style="color:var(--ink2);margin:4px 0 2px">${ic(wxIc(x.code),20)}</div><div class="num" style="font-weight:600">${rnd(x.max)}°</div><div class="small mut num">${rnd(x.min)}°</div>${x.rain!=null?`<div class="small num" style="color:var(--acc);margin-top:2px">${rain(x)}</div>`:''}</div>`).join('')}</div></div>`}
 const wxSub=(icn,rg,mut)=>`<span class="ico">${ic(icn,15)}</span><span class="sp"><span class="lb">Wetter</span> · <span class="num" ${mut?'':'style="color:var(--ink);font-weight:600"'}>${rg}</span></span><span class="chev">${ic('chev',14)}</span>`;
-function wxSlot(lat,lon,from,n,mode,i){if(lat==null||lon==null||!wxPlan(from,n))return '';if(mode==='sub')return `<button class="sub" data-wx="${(+lat).toFixed(4)},${(+lon).toFixed(4)},${from},${n}" data-wxm="sub" data-a="wxOpenI" data-k="${i}" aria-label="Wetter-Details">${wxSub('sun','…',1)}</button>`;return `<div data-wx="${(+lat).toFixed(4)},${(+lon).toFixed(4)},${from},${n}" data-wxm="${mode||'full'}"${i!=null?` data-a="wxOpenI" data-k="${i}" role="button" aria-label="Wetter-Details"`:''}></div>`}
+function wxSlot(lat,lon,from,n,mode,i){if(lat==null||lon==null||!wxPlan(from,n))return '';if(mode==='sub')return `<button class="sub rt wx" data-wx="${(+lat).toFixed(4)},${(+lon).toFixed(4)},${from},${n}" data-wxm="sub" data-a="wxOpenI" data-k="${i}" aria-label="Wetter-Details">${wxSub('sun','…',1)}</button>`;return `<div data-wx="${(+lat).toFixed(4)},${(+lon).toFixed(4)},${from},${n}" data-wxm="${mode||'full'}"${i!=null?` data-a="wxOpenI" data-k="${i}" role="button" aria-label="Wetter-Details"`:''}></div>`}
 function wxFill(){document.querySelectorAll('[data-wx]').forEach(el=>{if(el.dataset.done)return;const [la,lo,from,n]=el.dataset.wx.split(',');const P=wxPlan(from,+n);if(!P)return;const key=`${(+la).toFixed(2)},${(+lo).toFixed(2)},${P.from},${P.n},${P.src}`;const c=wxCache()[key];
  if(c&&Date.now()-c.ts<(P.src==='prog'?3*3600e3:30*864e5)){el.innerHTML=wxHtml(c,el.dataset.wxm);el.dataset.done=1;return}
  if(c)el.innerHTML=wxHtml(c,el.dataset.wxm);if(WX_BUSY.has(key)||navigator.onLine===false)return;WX_BUSY.add(key);
@@ -4756,10 +4795,14 @@ function trCardH(d,st,L){const i=d.i;
  const allB=L.every(l=>l.status==='gebucht');const er=L.some(l=>l.rw||l.rwD),wn=!er&&L.some(l=>l.redo);const fl=L.find(l=>l.rw||l.rwD)||L.find(l=>l.redo);
  const spark=L.some(l=>l.status!=='gebucht'&&!eurOf(l)&&l.mode!=='flight')?`<span class="ki" style="padding:3px 5px" title="Verbindungen vergleichen">${ic('spark',12,2.3)}</span>`:'';
  const date=l=>dl(l.date?pd(l.date):d.from);const lab=trLabel(st,0).replace(/\.\d+$/,'');
- const head=multi?`${esc(lab)} · ${date(l0)} · ${L.length} Teilstrecken`:`${esc(lab)} · ${M0[1]} · ${date(l0)}${l0.dep?' · '+esc(l0.dep):''}`;
+ const head=`${esc(lab)} · ${multi?[...new Set(L.map(l=>(MODES[l.mode]||MODES.car)[1]))].join(' + '):M0[1]}`;let dd='';try{dd=trDatesTxt(i)}catch(e){}const when=`${dd||date(l0)}${!multi&&l0.dep?' · '+esc(l0.dep):''}`;
  const badges=multi?L.map((l,j)=>disBadge(st.id,j)).join(''):kiF(l0)+disBadge(st.id,0);
- let h=`<div class="trw"><div class="trl"></div><div class="trc ${er?'er':wn?'wn':''}"><div class="trh" role="button" data-a="leg" data-k="${i}" data-j="0"><span class="tri">${ic(multi?(L.some(l=>l.mode==='flight')?'plane':M0[0]):M0[0],15,2)}</span><div class="sp"><div class="trt">${head}${badges}${er?`<span style="color:var(--err);display:inline-flex;vertical-align:-2px;margin-left:6px">${ic('alert',14,2.3)}</span>`:''}</div><div class="trs">${esc(I0.from)} → ${esc(In.to)}</div></div><span class="trr">${spark}${cnHas(st)?cnInfoBtn(i):''}${typeof trPhBtn==='function'?trPhBtn(i):''}<span class="dot ${allB?'g':''}"></span><span class="mn" role="button" aria-label="Transfer-Menü" data-a="trMenu" data-k="${i}" data-j="0">${ic('more',17)}</span></span></div>`;
- if(multi)h+=`<div class="trls">${L.map((l,j)=>{const I=trInfo(d,null,j);const M=MODES[l.mode]||MODES.car;return `<button class="trlr" data-a="leg" data-k="${i}" data-j="${j}"><span class="tlb">${esc(trLabel(st,j).replace(/^T/,''))}</span><span style="color:var(--ink2);display:inline-flex">${ic(M[0],14,2)}</span><span class="sp" style="line-height:1.35"><span class="t">${M[1]}${l.date&&l.date!==l0.date?' · '+date(l):''}${l.dep?' · '+esc(l.dep):''}${l.op?' · '+esc(l.op):l.airline?' · '+esc(l.airline):''}${kiF(l)}</span>${esc(I.from)} → ${esc(I.to)}</span>${(l.rw||l.rwD)?`<span style="color:var(--err);display:inline-flex">${ic('alert',13,2.3)}</span>`:''}<span class="dot ${l.status==='gebucht'?'g':''}"></span></button>`}).join('')}</div>`;
+ const paid=L.every(l=>l.paid===true||(l.paid==null&&l.status==='gebucht'));const mini=(allB?`<span class="mini" title="gebucht">${ic('doc',12,2)}</span>`:'')+(paid?`<span class="mini" title="bezahlt">${ic('wallet',12,2)}</span>`:'');
+ // Kopf: Verkehrsmittel und Nummer; darunter Zeilen mit Symbol und Trennlinie – wie die Etappen-Karte
+ let h=`<div class="trw"><div class="trl"></div><div class="trc ${er?'er':wn?'wn':''}"><div class="trh" role="button" data-a="leg" data-k="${i}" data-j="0"><span class="tri">${ic(multi?(L.some(l=>l.mode==='flight')?'plane':M0[0]):M0[0],15,2)}</span><div class="sp"><div class="trt">${head}${badges}${er?`<span style="color:var(--err);display:inline-flex;vertical-align:-2px;margin-left:6px">${ic('alert',14,2.3)}</span>`:''}</div></div><span class="trr">${spark}${cnHas(st)?cnInfoBtn(i):''}<span class="mn" role="button" aria-label="Transfer-Menü" data-a="trMenu" data-k="${i}" data-j="0">${ic('more',17)}</span></span></div>`;
+ h+=rtRow({a:`data-a="leg" data-k="${i}" data-j="0"`,st:allB?'g':'o',icn:'cal',lab:when,mini});
+ if(multi)h+=L.map((l,j)=>{const I=trInfo(d,null,j);const M=MODES[l.mode]||MODES.car;return rtRow({a:`data-a="leg" data-k="${i}" data-j="${j}"`,st:(l.rw||l.rwD)?'r':l.status==='gebucht'?'g':'o',icn:M[0],lab:`${M[1]}${l.dep?' · '+esc(l.dep):''}`,sub:`${esc(I.from)} → ${esc(I.to)}`,mini:bkMini(l)})}).join('');
+ else h+=rtRow({a:`data-a="leg" data-k="${i}" data-j="0"`,icn:'bed',lab:`${esc(I0.from)} → ${esc(In.to)}`,muted:1});
  if(typeof trPhRow==='function')h+=trPhRow(i);
  if(fl)h+=`<div class="trwn">${trFlagLine(fl).replace(/^<span class="small" style="display:block;margin-top:3px;/,'<span style="display:block;')}</div>`;
  return h+`</div><div class="trl"></div></div>`}
@@ -5557,12 +5600,16 @@ Object.assign(window.KIA=window.KIA||{},{
  mdX:(el)=>{mdRemove(el.dataset.k)},
  mdTap:(el)=>{const m=mdAll().find(x=>x.id===el.dataset.k);if(!m)return;if(m.k==='v')mdItemSheet(m.id);else mdLight(m.id)},
  mdTrPlay:()=>{const v=$('#mdBigV'),T=UI.mdTrim;if(!v||!T)return;try{if(v.currentTime<T.a||v.currentTime>=T.b-.1)v.currentTime=T.a;v.play().catch(()=>{})}catch(e){}},
- mdAlb:(el)=>{const i=+el.dataset.k;const st=S.stages[i];if(!st)return;sheet(`<div class="sht">Google-Fotos-Album</div><div class="mut" style="margin:4px 0 12px;line-height:1.45">Link zum Album aus Google Fotos (Teilen → Link kopieren). Die App öffnet damit das Album; die Fotos für den Film wählt ihr über „Fotos und Videos“.</div>
-  ${fld('mdAlbU','Link',st.album||'',{ph:'https://photos.app.goo.gl/…',attr:'inputmode="url" autocomplete="off"'})}${fld('mdAlbN','Name (optional)',st.albumName||'',{ph:'z. B. Vietnam 2027'})}
-  ${btns(`<button class="btn p" style="flex:1" data-a="mdAlbSave" data-k="${i}">Speichern</button>`,st.album?`<button class="btn gh" style="color:var(--err)" data-a="mdAlbDel" data-k="${i}">Entfernen</button>`:`<button class="btn" data-a="mdOpen" data-k="${i}">Zurück</button>`)}`)},
- mdAlbSave:(el)=>{const i=+el.dataset.k;const st=S.stages[i];const u=(fv('mdAlbU')||'').trim();if(u&&!/^https:\/\/(photos\.app\.goo\.gl|photos\.google\.com|goo\.gl)\//.test(u))return toast('Bitte einen Link aus Google Fotos einfügen (https://photos.app.goo.gl/…).');
-  if(u)st.album=u;else delete st.album;const n=fv('mdAlbN');if(n)st.albumName=n.slice(0,60);else delete st.albumName;save();mdSheet(i)},
- mdAlbDel:(el)=>{const i=+el.dataset.k;const st=S.stages[i];delete st.album;delete st.albumName;save();mdSheet(i)}});
+ // Google-Fotos-Album je Etappe bzw. je Transfer (Anreise/Rückreise eigene Felder)
+ mdAlb:(el)=>{const i=+el.dataset.k;const st=S.stages[i];if(!st)return;const x=el.dataset.x||'';const A=mdAlbOf(st,x);sheet(`<div class="sht">Google-Fotos-Album</div><div class="mut" style="margin:4px 0 12px;line-height:1.45">Link zum Album aus Google Fotos (im Album: Teilen → Link kopieren). „Album öffnen“ springt dann direkt dorthin. Zum Übernehmen der Fotos: „Fotos und Videos“ → im Auswahlfenster „Alben“ → euer Google-Fotos-Album → alle markieren.</div>
+  ${fld('mdAlbU','Link',A.u||'',{ph:'https://photos.app.goo.gl/…',attr:'inputmode="url" autocomplete="off"'})}${fld('mdAlbN','Name (optional)',A.n||'',{ph:'z. B. Vietnam 2027'})}
+  ${btns(`<button class="btn p" style="flex:1" data-a="mdAlbSave" data-k="${i}" data-x="${x}">Speichern</button>`,A.u?`<button class="btn gh" style="color:var(--err)" data-a="mdAlbDel" data-k="${i}" data-x="${x}">Entfernen</button>`:`<button class="btn" data-a="mdOpen" data-k="${i}" ${x?`data-x="${x}"`:''}>Zurück</button>`)}`)},
+ mdAlbSave:(el)=>{const i=+el.dataset.k;const st=S.stages[i];const x=el.dataset.x||'';const u=(fv('mdAlbU')||'').trim();if(u&&!/^https:\/\/(photos\.app\.goo\.gl|photos\.google\.com|goo\.gl)\//.test(u))return toast('Bitte einen Link aus Google Fotos einfügen (https://photos.app.goo.gl/…).');
+  mdAlbSet(st,x,u,fv('mdAlbN'));save();mdSheet(i,x||undefined)},
+ mdAlbDel:(el)=>{const i=+el.dataset.k;const st=S.stages[i];const x=el.dataset.x||'';mdAlbSet(st,x,'','');save();mdSheet(i,x||undefined)}});
+const MD_ALBK={'':['album','albumName'],_tr:['albumTr','albumTrName'],_ret:['albumRet','albumRetName']};
+function mdAlbOf(st,x){const k=MD_ALBK[x||'']||MD_ALBK[''];return {u:st[k[0]]||'',n:st[k[1]]||''}}
+function mdAlbSet(st,x,u,n){const k=MD_ALBK[x||'']||MD_ALBK[''];if(u)st[k[0]]=u;else delete st[k[0]];if(u&&n)st[k[1]]=String(n).slice(0,60);else delete st[k[1]]}
 // ---------- Foto groß: wischen, mit zwei Fingern zoomen, Im Film an/aus, Bearbeiten, Entfernen ----------
 const LB={};
 function mdLbPlace(m){const st=S.stages.find(s=>s.id===m.sid);if(!st)return '';return m.xid===MD_TR?'Transfer nach '+pname(st):m.xid&&byId(m.xid)?byId(m.xid).name:pname(st)}
@@ -5610,7 +5657,7 @@ function mdLbWire(el){const S0=$('#mdLbS'),im=$('#mdLbI');const P=new Map();let 
 // ---------- Fotos vom Transfer (Zuordnung xid „_tr“ an der Ziel-Etappe) ----------
 function mdTrSheet(i,xid){const st=S.stages[i];if(!st)return;UI.mdCtx={i};sheet(mlTrH(i,xid))}
 function trPhBtn(i){const st=S.stages[i];if(!st||!filmTrList().some(o=>o.st.id===st.id))return '';const n=mdOf(st.id,MD_TR).length;return `<span class="mn trpb${n?' on':''}" role="button" aria-label="Fotos vom Transfer" data-a="mdOpen" data-k="${i}" data-x="${MD_TR}">${ic('img',15,2)}${n?`<b>${n}</b>`:''}</span>`}
-function trPhRow(i){const st=S.stages[i];if(!st)return '';const L=mdOf(st.id,MD_TR);if(!L.length)return '';return `<button class="trph" data-a="mdOpen" data-k="${i}" data-x="${MD_TR}"><span style="display:inline-flex;color:var(--ink2)">${ic('img',14,2)}</span><span class="sp">${mdCnt(L)} von unterwegs</span><span class="mdstrip">${L.slice(0,4).map(mdMini).join('')}</span><span class="chev">${ic('chev',13)}</span></button>`}
+function trPhRow(i){const st=S.stages[i];if(!st)return '';const L=mdOf(st.id,MD_TR);if(!L.length)return '';return rtRow({a:`data-a="mdOpen" data-k="${i}" data-x="${MD_TR}"`,st:'g',icn:'img',lab:'Fotos',cnt:L.length})}
 {const t0=trMenu;trMenu=function(i){const r=t0.apply(this,arguments);try{const st=S.stages[i];const c=$('#sheet .card');if(c&&st){const L=mdOf(st.id,MD_TR);c.insertAdjacentHTML('afterbegin',row({icn:'img',t:'Fotos vom Transfer',s:L.length?mdCnt(L)+' · für den Reise-Film':'Fotos von unterwegs für den Reise-Film',a:`data-a="mdOpen" data-k="${i}" data-x="${MD_TR}"`}))}}catch(e){}return r}}
 // ---------- Schnellwahl über „+“: Fotos zu Etappe oder Transfer ----------
 function mdQuickSheet(c){if(!stagesDated().some(d=>!d.gap))return;sheet(mlQuickH(c))}
@@ -5620,9 +5667,8 @@ function mdStageRow(i){const st=S.stages[i];if(!st)return '';const L=mdOf(st.id)
  return row({icn:'img',t:'Fotos und Videos',s:L.length?parts.join(' · ')+' · für den Reise-Film':'für den Reise-Film hinzufügen',a:`data-a="mdOpen" data-k="${i}"`,right:on.length?`<span class="mdstrip">${on.slice(0,3).map(mdMini).join('')}</span>`:''})}
 Object.assign(window.KIA=window.KIA||{},{mdQuickOpen:()=>mdQuickSheet(),mdQc:(el)=>mdQuickSheet(el.dataset.k),mdQuick:(el)=>{const st=S.stages[+el.dataset.k];if(!st)return;UI.mdRet=null;mdPick(st.id,el.dataset.x||null)}});
 // ---------- Zeile in der Route, Eintrag im Etappen-Menü und im Ausflug ----------
-function mdRow(d){const st=S.stages[d.i];const L=mdOf(st.id).filter(m=>m.xid!==MD_TR);const started=iso(today())>=iso(d.from);if(!L.length&&!started)return '';
- const th=L.slice(0,3).map(mdMini).join('');
- return `<button class="sub" data-a="mdOpen" data-k="${d.i}"><span class="ico">${ic('img',15)}</span><span class="sp" style="white-space:nowrap;overflow:hidden;text-overflow:ellipsis"><span class="lb">${L.length?mdCnt(L):'Fotos hinzufügen'}</span>${st.album?' · Album':''}</span>${th?`<span class="mdstrip">${th}</span>`:''}<span class="chev">${ic('chev',14)}</span></button>`}
+function mdRow(d){const st=S.stages[d.i];const L=mdOf(st.id).filter(m=>m.xid!==MD_TR&&m.xid!==MD_RET);const started=iso(today())>=iso(d.from);if(!L.length&&!started)return '';
+ return rtRow({a:`data-a="mdOpen" data-k="${d.i}"`,st:L.length?'g':'n',icn:'img',lab:'Fotos',cnt:L.length})}
 {const m0=stMenu;stMenu=function(i){const r=m0.apply(this,arguments);try{const st=S.stages[i];const c=$('#sheet .card');if(c&&st){const L=mdOf(st.id);c.insertAdjacentHTML('beforeend',row({icn:'img',t:'Fotos und Videos',s:L.length?mdCnt(L):'für den Reise-Film verknüpfen',a:`data-a="mdOpen" data-k="${i}"`}))}}catch(e){}return r}}
 {const p0=placeSheet;placeSheet=function(id){const r=p0.apply(this,arguments);try{const p=byId(id);const k=p?exStageIdx(p):-1;if(k>=0){const st=S.stages[k];const L=mdOf(st.id,id);const anchor=$('#sheet .ttc');
   const h=`<button class="card mdrow" data-a="mdOpen" data-k="${k}" data-x="${id}"><span class="ic0">${ic('img',17)}</span><span class="sp"><span class="tt" style="display:block">${L.length?'Fotos · '+mdCnt(L):'Fotos und Videos hinzufügen'}</span><span class="ss" style="display:block">für den Reise-Film</span></span>${L.length?`<span class="mdstrip">${L.slice(0,3).map(mdMini).join('')}</span>`:''}<span class="chev">${ic('chev',16)}</span></button>`;
@@ -7374,7 +7420,7 @@ const fSheetParent=()=>{if(!sheetOpen())return null;const ch=$('#sheet #chsMark'
 const mlTrIc=o=>o&&o.leg?(o.leg.main==='flight'?'plane':(o.leg.icons&&o.leg.icons[0])||'car'):'car';
 function mlCnt(L,film){const on=film?L.filter(m=>m.film!==false):L;const i=on.filter(m=>m.k!=='v').length,v=on.filter(m=>m.k==='v').length;
  return `<span class="mlc">${!L.length?'<span class="no">noch nichts</span>':film&&!on.length?'<span class="no">nichts im Film</span>':`${i?`<span>${ic('img',11,2.2)}${i}</span>`:''}${v?`<span>${ic('play',9,2.6)}${v}</span>`:''}`}</span>`}
-function mlBadge(e){return e.kind==='st'?`<span class="mlb st">${e.no!=null?e.no:''}</span>`:e.kind==='ex'?`<span class="mlb ex">${ic('pin',13,2.2)}</span>`:`<span class="mlb tr">${ic(e.icn||'car',13,2)}</span>`}
+function mlBadge(e){return e.kind==='st'?`<span class="mlb st">${e.no!=null?e.no:''}</span>`:e.kind==='ex'?`<span class="mlb ex">${ic('pin',13,2.2)}</span>`:`<span class="mlb trb">${ic(e.icn||'car',13,2)}</span>`}
 // e: Eintrag aus mlEntries · m: {a: Aktion der Zeile, right:'add'|'rad'|'chev', on, sw:{on,a,lab}, cls, da: weitere Attribute, stat: nur Anzeige}
 function mlRow(e,m){m=m||{};const R=m.right==='add'?`<span class="mlra add">${ic('plus',16,2.4)}</span>`:m.right==='rad'?`<span class="mlra rad${m.on?' on':''}">${m.on?ic('check',14,3):''}</span>`:m.right==='chev'?`<span class="mlra chev">${ic('chev',14,2.2)}</span>`:'';
  const body=`${mlBadge(e)}<span class="mlt"><span class="t">${esc(e.t)}</span><span class="s">${e.s||''}</span>${e.L?mlCnt(e.L,e.film):''}</span>`;
@@ -7421,31 +7467,30 @@ function mlChapterH(c,flash){const F=filmCfg();const E=mlEntries(c,true);const c
 // ---------- 4) Fotos einer Etappe / eines Transfers ----------
 function mlSecH(e,i,xid,L,title){return `<div class="mdsec" ${xid?`data-mdx="${xid}"`:''}><div class="mlsec">${mlBadge(e)}<span class="sp"><b>${esc(title)}</b><span class="mut"> · ${mdCnt(L)}</span></span><button class="mlra add" data-a="mdAdd" data-k="${i}" ${xid?`data-x="${xid}"`:''} aria-label="Fotos hinzufügen">${ic('plus',15,2.4)}</button></div>${mdGrid(L,S.stages[i].id,xid)}</div>`}
 function mlInfoH(id,txt){const on=UI.mlInfo===id;return `<div class="mlinfo${on?' on':''}" id="mlInfo">${txt}</div>`}
-function mlStageH(i){const st=S.stages[i];const d=stagesDated()[i];const E=mlEntries(st.country);const me=E.find(e=>e.kind==='st'&&e.st===st)||mlStE(d);const all=mdOf(st.id).filter(m=>m.xid!==MD_TR);
- const head=mlRow(Object.assign({},me,{s:`Etappe ${me.no} · ${dl(d.from)} – ${dl(d.to)}`,L:all}),{stat:1,cls:'flat'});
+function mlStageH(i){const st=S.stages[i];const d=stagesDated()[i];const E=mlEntries(st.country);const me=E.find(e=>e.kind==='st'&&e.st===st)||mlStE(d);
  const k0=E.indexOf(me);const trIn=k0>0&&E[k0-1].kind==='tr'&&!E.slice(0,k0-1).some(e=>e.kind==='st')?E[k0-1]:null;let k1=k0+1;while(k1<E.length&&E[k1].kind==='ex')k1++;const trOut=E[k1]&&E[k1].kind==='tr'?E[k1]:null;
  const ex=exOf(i).slice().sort((a,b)=>String(a.planned||'9').localeCompare(String(b.planned||'9')));
- const alb=st.album?`<a class="btn sm" href="${esc(st.album)}" target="_blank" rel="noopener">${ic('link',15)}Album</a>`:`<button class="btn sm" data-a="mdAlb" data-k="${i}">${ic('link',15)}Album</button>`;
- const tr=e=>`<div class="card mlcard" style="margin-top:12px">${mlRow(Object.assign({},e,{last:true}),{a:mlAct('mdOpen',e),right:'chev',cls:'flat'})}</div>`;
+ const tr=e=>{const x=e.key.xid;const T=trSheetInfo(e.i,x);return `<div class="card mlhc mltrl"><button class="mlhd" ${mlAct('mdOpen',e)}><span class="tri">${ic(T.icn,15,2)}</span><span class="sp"><b>${esc(T.t)}</b><span class="s">${esc(T.dt)} · ${esc(T.r)}</span></span><span class="cnt">${e.L.length}</span><span class="chev">${ic('chev',14)}</span></button></div>`};
+ const head=mlHeadCard(`<div class="mlhd"><span class="stn a">${me.no}</span><span class="sp"><b>${esc(pname(st))}</b></span><span class="small mut">Etappe ${me.no}</span></div>`,[`<span class="ico">${ic('cal',15)}</span><span class="sp"><span class="lb">${dl(d.from)} – ${dl(d.to)}</span></span>`]);
  return `<i data-mdsheet="${i}" data-mdk="st" hidden></i><div class="sht">Fotos · ${esc(pname(st))}</div>
-  <div class="card mlcard" style="margin:8px 0 12px">${head}</div>
-  <div class="mlbar"><button class="btn sm p" data-a="mdAdd" data-k="${i}">${ic('plus',15,2.2)}Fotos und Videos</button>${alb}<button class="btn sm mli" data-a="mlInfo" data-k="st" aria-label="Hinweise">${ic('info',16,2)}</button><button class="btn sm mli${UI.mlMore==='st'?' on':''}" data-a="mlMore" data-k="st" aria-label="Weitere Aktionen">${ic('more',16,2)}</button></div>
-  ${mdMoreH('st','st',i,null)}
-  ${mlInfoH('st',`„Fotos und Videos“ öffnet die Auswahl des Handys – dort sind auch eure Google-Fotos-Alben. Alles hier kommt automatisch in den Reise-Film; Nummern = Reihenfolge. Foto lange drücken = auswählen (weitere antippen), dann ziehen = Reihenfolge ändern oder in einen Ausflug verschieben. Foto antippen = groß ansehen, Video antippen = Ausschnitt und Ton, × entfernt sofort (mit Rückgängig).${st.album?` <button class="lnk" data-a="mdAlb" data-k="${i}">Album-Link ändern</button>`:''}`)}
+  ${head}
+  <div class="mlbar"><button class="btn sm p" data-a="mdAdd" data-k="${i}">${ic('plus',15,2.2)}Fotos und Videos</button><button class="btn sm mli${UI.mlMore==='st'?' on':''}" data-a="mlMore" data-k="st" aria-label="Weitere Aktionen">${ic('more',16,2)}</button></div>
+  <div class="mlhint">Auch aus Google-Fotos-Alben: im Auswahlfenster unter „Alben“ – dort alle markieren.</div>
+  <div class="card mlcard mdmore${UI.mlMore==='st'?' on':''}" id="mdMore">${mdAlbRowsH(i,'')}${mdMoreRowsH('st',i,null)}<div class="mdmh">Alles hier kommt automatisch in den Reise-Film; Nummern = Reihenfolge. Foto lange drücken = auswählen (weitere antippen), dann ziehen = Reihenfolge ändern oder in einen Ausflug verschieben. Foto antippen = groß ansehen, Video antippen = Ausschnitt und Ton, × entfernt sofort (mit Rückgängig).</div></div>
   ${trIn?tr(trIn):''}
   ${mlSecH(me,i,null,mdOf(st.id,null),'Etappe')}${ex.map(x=>mlSecH({kind:'ex'},i,x.id,mdOf(st.id,x.id),x.name)).join('')}
   ${trOut?tr(trOut):''}
   <button class="btn gh" style="width:100%;margin-top:12px" data-a="filmOpen">${ic('film',16)}Zum Reise-Film</button>`}
-function mlTrH(i,xid){xid=xid||MD_TR;const st=S.stages[i];const o=xid===MD_TR?filmTrList().find(x=>x.st.id===st.id):null;const d=stagesDated()[i];const L=mdOf(st.id,xid);const on=filmTrOn(st);
- const hmE=xid===MD_RET?mlHomeE('out'):!o?mlHomeE('in'):null;const home=!!(hmE&&hmE.i===i);
- const e=o?mlTrE(o):home?hmE:{kind:'tr',icn:'car',t:'Transfer',s:dl(d.from),L};const F=filmCfg();
+function mlTrH(i,xid){xid=xid||MD_TR;const st=S.stages[i];const o=xid===MD_TR?filmTrList().find(x=>x.st.id===st.id):null;const L=mdOf(st.id,xid);const on=filmTrOn(st);
+ const hmE=xid===MD_RET?mlHomeE('out'):!o?mlHomeE('in'):null;const home=!!(hmE&&hmE.i===i);const F=filmCfg();const T=trSheetInfo(i,xid);const e={kind:'tr',icn:T.icn};
+ const head=mlHeadCard(`<div class="mlhd"><span class="tri">${ic(T.icn,15,2)}</span><span class="sp"><b>${esc(T.t)}</b></span></div>`,[`<span class="ico">${ic('cal',15)}</span><span class="sp"><span class="lb">${esc(T.dt)}</span></span>`,`<span class="ico">${ic('bed',15)}</span><span class="sp" style="white-space:nowrap;overflow:hidden;text-overflow:ellipsis">${esc(T.r)}</span>`]);
  return `<i data-mdsheet="${i}" data-mdk="${xid===MD_RET?'ret':'tr'}" hidden></i><div class="sht">Fotos · ${home?(xid===MD_RET?'Rückreise':'Anreise'):'Transfer '+esc(o?o.lab:'')}</div>
-  <div class="card mlcard" style="margin:8px 0 12px">${mlRow(Object.assign({},e,{L}),{stat:1,cls:'flat'})}</div>
-  <div class="mlbar"><button class="btn sm p" data-a="mdAdd" data-k="${i}" data-x="${xid}">${ic('plus',15,2.2)}Fotos und Videos</button><button class="btn sm mli" data-a="mlInfo" data-k="tr" aria-label="Hinweise">${ic('info',16,2)}</button><button class="btn sm mli${UI.mlMore==='tr'?' on':''}" data-a="mlMore" data-k="tr" aria-label="Weitere Aktionen">${ic('more',16,2)}</button></div>
-  ${mdMoreH('tr','tr',i,xid)}
-  ${mlInfoH('tr','Fotos und Videos von unterwegs. Im Reise-Film fährt die Kamera dem Verkehrsmittel hinterher, und an jedem Foto hält sie kurz – das Foto springt groß ins Bild und bleibt danach klein auf der Karte stehen. Videos laufen an ihrer Stelle groß in der Mitte, die Fahrt wartet so lange. Nummern = Reihenfolge. Foto lange drücken = auswählen (weitere antippen), dann ziehen = Reihenfolge ändern. × entfernt sofort (mit Rückgängig).')}
+  ${head}
+  <div class="mlbar"><button class="btn sm p" data-a="mdAdd" data-k="${i}" data-x="${xid}">${ic('plus',15,2.2)}Fotos und Videos</button><button class="btn sm mli${UI.mlMore==='tr'?' on':''}" data-a="mlMore" data-k="tr" aria-label="Weitere Aktionen">${ic('more',16,2)}</button></div>
+  <div class="mlhint">Auch aus Google-Fotos-Alben: im Auswahlfenster unter „Alben“ – dort alle markieren.</div>
+  <div class="card mlcard mdmore${UI.mlMore==='tr'?' on':''}" id="mdMore">${mdAlbRowsH(i,xid)}${mdMoreRowsH('tr',i,xid)}<div class="mdmh">Fotos und Videos von unterwegs. Im Reise-Film fährt die Kamera dem Verkehrsmittel hinterher; die Fotos erscheinen über die Strecke verteilt, Videos laufen an ihrer Stelle. Foto lange drücken = auswählen, dann ziehen = Reihenfolge ändern. × entfernt sofort (mit Rückgängig).</div></div>
   <div class="mlsec">${mlBadge(e)}<span class="sp"><b>Unterwegs</b><span class="mut"> · ${mdCnt(L)}</span></span><button class="mlra add" data-a="mdAdd" data-k="${i}" data-x="${xid}" aria-label="Fotos hinzufügen">${ic('plus',15,2.4)}</button></div>${mdGrid(L,st.id,xid)}
-  ${home?`<div class="card mlcard" style="margin-top:12px"><div class="mlrow flat"><div class="mlm"><span class="mlb tr">${ic('film',13,2)}</span><span class="mlt"><span class="t">Im Reise-Film: ${+F.hm?FILM_HMN[+F.hm]+' der Strecke':'aus'}</span><span class="s">${F.d3?'einstellbar unter Detaileinstellungen → Transfers':'Flug nur mit 3D-Ansicht; Fotos erscheinen trotzdem'}</span></span></div></div></div>`:`<div class="card mlcard" style="margin-top:12px"><div class="mlrow flat"><div class="mlm"><span class="mlb tr">${ic('film',13,2)}</span><span class="mlt"><span class="t">Im Reise-Film als Verfolgungsfahrt</span><span class="s">${on?'dabei – zwischen den Etappen':'nicht dabei'}</span></span></div><button class="mlsw${on?' on':''}" data-a="filmTr" data-k="${st.id}" data-r="md" aria-label="Transfer im Reise-Film" aria-pressed="${on}"><i></i></button></div></div>`}
+  ${home?`<div class="card mlcard" style="margin-top:12px"><div class="mlrow flat"><div class="mlm"><span class="mlb tool">${ic('film',13,2)}</span><span class="mlt"><span class="t">Im Reise-Film</span><span class="s">${+F.hm?FILM_HMN[+F.hm]+' der Strecke':'aus'}${F.d3?' · einstellbar unter Transfers':''}</span></span></div></div></div>`:`<div class="card mlcard" style="margin-top:12px"><div class="mlrow flat"><div class="mlm"><span class="mlb tool">${ic('film',13,2)}</span><span class="mlt"><span class="t">Im Reise-Film</span><span class="s">${on?'als Verfolgungsfahrt dabei':'nicht dabei'}</span></span></div><button class="mlsw${on?' on':''}" data-a="filmTr" data-k="${st.id}" data-r="md" aria-label="Transfer im Reise-Film" aria-pressed="${on}"><i></i></button></div></div>`}
   ${btns(`<button class="btn" style="flex:1" data-a="filmOpen">${ic('film',16)}Zum Reise-Film</button>`,`<button class="btn" data-a="close">Fertig</button>`)}`}
 Object.assign(window.KIA=window.KIA||{},{
  mlInfo:(el)=>{const k=el.dataset.k;UI.mlInfo=UI.mlInfo===k?null:k;const b=$('#mlInfo');if(b)b.classList.toggle('on',UI.mlInfo===k)},
@@ -7502,6 +7547,8 @@ function fHmTxt(g,W,H,x){const F=filmCfg();if(!F.cap)return fTxOnly(g,W,H);const
 {const r0=render;render=function(){const r=r0.apply(this,arguments);try{const d=$('#fmHm');if(d){d.oninput=()=>{$('#fmHmL').textContent=FILM_HMN[+d.value]};d.onchange=()=>{filmCfg().hm=+d.value;save();UI.keepY=true;render()}}}catch(e){}return r}}
 // Kontext für den 3D-Transfer der Anreise/Rückreise: Route aus zwei Punkten (Anfang und Ende des sichtbaren Teilstücks)
 function fHmCtx(x,C){if(x._C&&x._C.__b===C)return x._C;const C2=Object.create(C);C2.__b=C;C2.route=[x.prev,x.i];C2.rm=[null,'flight'];C2.names=[x.na,x.nb];x._C=C2;return C2}
+// Beleg-Symbol (gebucht)
+IC.doc='<path d="M14 3H7a2 2 0 0 0-2 2v14a2 2 0 0 0 2 2h10a2 2 0 0 0 2-2V8z"/><path d="M14 3v5h5M9 13h6M9 17h4"/>';
 // ---------- Fotos sortieren: lange drücken = auswählen, ziehen = Reihenfolge ändern ----------
 // Gilt für jedes Foto-Raster mit data-sid (Etappe mit Ausflügen, Transfer, Anreise, Rückreise).
 // Im Auswahlmodus: Antippen wählt weitere aus; ausgewählte Fotos ziehen verschiebt alle zusammen –
@@ -7612,6 +7659,26 @@ Object.assign(window.KIA=window.KIA||{},{
   UI.undo=()=>{const have=new Set(mdAll().map(m=>m.id));L.forEach(m=>{if(!have.has(m.id))mdAll().push(m)});save();mdRefreshAny()};
   toast(`${esc(mdCnt(L))} entfernt. <button class="tb" data-a="undo">Rückgängig</button>`,8000);
   setTimeout(()=>{const have=new Set(mdAll().map(m=>m.id));ids.forEach(id=>{if(!have.has(id)){bkDel('M:'+id).catch(()=>{});bkDel('M:'+id+':t').catch(()=>{})}})},15000)}});
+// ---------- Einheitliche Kopf-Karten und Aktionen der Foto-Ansichten ----------
+// Mini-Symbole statt Text: Beleg = gebucht, Geld = bezahlt (grau wie Zusatztexte)
+function bkMini(o){if(!o)return '';const b=o.status==='gebucht';const p=o.paid===true||(o.paid==null&&b);return (b?`<span class="mini" title="gebucht">${ic('doc',12,2)}</span>`:'')+(p?`<span class="mini" title="bezahlt">${ic('wallet',12,2)}</span>`:'')}
+function mdAlbRowsH(i,x){const st=S.stages[+i];if(!st)return '';const A=mdAlbOf(st,x||'');const da=`data-k="${i}"${x?` data-x="${x}"`:''}`;
+ return A.u?`<div class="mlrow"><a class="mlm" href="${esc(A.u)}" target="_blank" rel="noopener"><span class="mlb tool">${ic('link',14,2.2)}</span><span class="mlt"><span class="t">Google-Fotos-Album öffnen</span><span class="s">${esc(A.n||'verknüpftes Album')}</span></span></a><button class="mlra" data-a="mdAlb" ${da} aria-label="Album-Link ändern">${ic('pen',15,2)}</button></div>`
+  :`<div class="mlrow"><button class="mlm" data-a="mdAlb" ${da}><span class="mlb tool">${ic('link',14,2.2)}</span><span class="mlt"><span class="t">Google-Fotos-Album verknüpfen</span><span class="s">Link hinterlegen, um das Album schnell zu öffnen</span></span></button></div>`}
+// Transfer (inkl. Anreise/Rückreise) für Kopf-Karten: Symbol, Titel, Datum, Strecke
+function trSheetInfo(i,xid){const st=S.stages[i];const d=stagesDated()[i];const H=mlHome();
+ if(xid===MD_RET)return {icn:'plane',t:'Rückreise',dt:dl(d.to),r:`${pname(st)} → ${H.name}`};
+ const L=legsOf(st);const leg=filmLeg(st);const lab=String(trLabel(st,0)||'T').replace(/\.\d+$/,'');const home=!filmTrList().some(o=>o.st===st)&&!S.stages.slice(0,i).some(s=>!s.gap);
+ let dt='';try{dt=trDatesTxt(i)}catch(e){}dt=dt||dl(d.from);if(L.length===1&&L[0].dep)dt+=' · '+L[0].dep;
+ let r='';if(L.length){const I0=trInfo(d,null,0),In=trInfo(d,null,L.length-1);r=`${I0.from} → ${In.to}`}if(home)r=`${H.name} → ${pname(st)}`;
+ return {icn:leg?(MODES[leg.main]||MODES.car)[0]:'car',t:`${lab} · ${home?'Anreise':leg?leg.lab:'Transfer'}`,dt,r,leg}}
+// Kopf-Karte im Stil der Route: Kopfzeile + Zeilen mit Symbol und Trennlinie
+function mlHeadCard(top,rows){return `<div class="card mlhc">${top}${rows.map(r=>`<div class="sub">${r}</div>`).join('')}</div>`}
+
+// Einheitliche Zeile in Route-Karten: Symbol (getönt = Status) · Text … Mini-Symbole · Anzahl · Pfeil (jede Spalte fest ausgerichtet)
+const RT_ST={g:'erledigt',o:'offen',r:'Problem',n:'noch leer'};
+function rtRow(o){
+ return `<button class="sub rt${o.mini||o.cnt!=null?'':' bare'}" ${o.a||''} data-st="${o.st||''}"${RT_ST[o.st]?` title="${RT_ST[o.st]}"`:''}><span class="ico">${ic(o.icn,15)}</span><span class="sp${o.muted?' mu':''}"><span class="lb">${o.lab}</span>${o.sub?`<span class="s2">${o.sub}</span>`:''}</span><span class="mic">${o.mini||''}</span><span class="cnt">${o.cnt!=null?o.cnt:''}</span><span class="chev">${ic('chev',14)}</span></button>`}
 // ---------- Echte Reisedaten der Transfers: Abfahrt/Ankunft je Teilstrecke mit Zeitzonen ----------
 // Zeiten in den Transfers sind Ortszeiten (Abfahrt am Abfahrtsort, Ankunft am Zielort). Mit der Zeitzone beider Orte ergibt sich
 // die echte Dauer und der Ankunftstag (z. B. Abflug Frankfurt Mi 03.02. 21:55 → Ankunft Hanoi Do 04.02. 14:30).
