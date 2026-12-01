@@ -889,6 +889,20 @@ a.mlm{text-decoration:none;color:var(--ink)}
 .sub.rt .mic .mini,.sub.rt .mic .ki{margin:0}
 .sub.rt .cnt{width:26px;min-width:0;padding-right:6px}
 .sub.rt .chev{margin-left:0}
+/* Route: Block = Etappe + Weiterreise (eine Karte, der Transfer als abgesetzter unterer Teil); Lücke mit Linie zwischen den Blöcken */
+.blk{margin:0;border:1.5px solid var(--line);border-radius:18px;overflow:hidden;background:var(--card)}
+.blk.foc{border-color:var(--acc)}
+.blk>[data-drag=stage]{border:0;border-radius:0;margin:0}
+.blk>.trw{margin:0}
+.blk>.trw .trl{display:none}
+.blk>.trw .trc{border:0;border-radius:0;border-top:1px solid var(--line);background:color-mix(in srgb,var(--bg) 55%,var(--card))}
+.blk>.trw .trc.er{box-shadow:inset 3px 0 0 var(--err)}
+.blk>.trw .trc.wn{box-shadow:inset 3px 0 0 var(--warn)}
+.blk>.trw .trh{background:transparent}
+.blk:has(>.rselc.rsel){box-shadow:0 0 0 2px var(--err)}
+.blk>.rselc.rsel{box-shadow:none}
+.blkgap{height:20px;width:0;margin:0 auto;border-left:2px dashed var(--line);opacity:.9}
+.tri.tno{font-size:11.5px;font-weight:700;letter-spacing:-.02em;color:var(--ink2);border-style:dashed}
 </style></head><body>
 <main id="main"></main>
 <button class="fab" id="fab" data-a="plus" hidden aria-label="Hinzufügen"></button>
@@ -1765,8 +1779,9 @@ function prCands(c){const out=[];S.stages.forEach((st,i)=>{if(st.gap||st.country
    Etappen-Assistent, KI-Zentrale. Arbeitet mit denselben Reisedaten wie 0.81.
    Vor der ersten Änderung eines Tages wird eine Tagessicherung angelegt.
    ====================================================== */
-const APP_VERSION='0.92_29';
+const APP_VERSION='0.92_30';
 const CHANGELOG=[
+ {v:'0.92_30',d:'01.12.2026',items:['Route in Blöcken: Jede Etappe bildet mit ihrer Weiterreise eine Karte – der Transfer beginnt ja dort (z. B. Etappe 2 und T2). Zwischen den Blöcken liegt eine Lücke mit der gestrichelten Linie, so ist der Sprung zur nächsten Etappe klar. Die Anreise steht allein davor, die Einreise-Hinweise zwischen den Blöcken.','Transfers wie Etappen aufgebaut: Die Nummer (T2) steht links im gestrichelten Kreis, der Titel heißt „Anreise“ oder „Weiterreise“. Darunter der Tag und jede Strecke als eigene Zeile mit ihrem Verkehrsmittel (z. B. „Bus · 08:30“, darunter von → nach) – Status-Farbe und Gebucht/Bezahlt hängen an der Strecke.']},
  {v:'0.92_29',d:'01.12.2026',items:['Karte „Heute“: Führt ein Transfer zur Unterkunft, zeigt die Karte dort das Bett-Symbol statt des Strecken-Symbols – und keinen doppelten Punkt mehr, wenn die Unterkunft schon markiert ist. Andere Transfer-Ziele tragen das Symbol ihres Verkehrsmittels (Flugzeug, Bus, Auto …).','Transfer-Karte in der Route: Die Zeile „von → nach“ zeigt wieder das Strecken-Symbol.']},
  {v:'0.92_28',d:'01.12.2026',items:['Route übersichtlicher: Der Kopf jeder Karte ist leicht hinterlegt, der Name groß und fett – Etappen eine Stufe größer als Transfers. Darunter folgen die Details in normaler Schrift.','Ruhigere Zeilen: keine farbigen Kreise mehr. Das Symbol steht genau unter dem Kreis im Kopf und zeigt den Status mit seiner Farbe (grün = erledigt, gelb = offen, grau = noch nichts da); der Text beginnt genau unter dem Namen. Dadurch ist mehr Platz – der Zeitraum wird nicht mehr abgeschnitten.']},
  {v:'0.92_27',d:'01.12.2026',items:['Route aufgeräumt: Jede Zeile einer Etappe oder eines Transfers ist gleich aufgebaut und eingerückt unter dem Namen. Der Status steckt jetzt im Symbol (grün = erledigt, gelb = offen), rechts stehen in festen Spalten die kleinen grauen Symbole (Dokument = gebucht, Geldbörse = bezahlt), die Anzahl und der Pfeil.','Weniger Zusatztext: „2 Nächte“, „1 Tag frei“, „Album“, „davon Videos“ und „N Teile“ entfallen; das Schloss für ein fixiertes Datum steht in der Zeitraum-Zeile. Im Transfer zeigt die Zeile „Start → Ziel“ das Hotel-Symbol.','Fotos-Ansicht von Etappe und Transfer aufgeräumt: nur noch „+ Fotos und Videos“ und ⋯. Unter ⋯ liegen Google-Fotos-Album (öffnen, mit Stift ändern oder entfernen – jetzt auch für Transfers, Anreise und Rückreise), Sortieren nach Aufnahmezeit und Alle entfernen.','Hinweis in der Fotos-Ansicht: Fotos aus Google-Fotos-Alben lassen sich im Auswahlfenster unter „Alben“ markieren und direkt übernehmen.']},
@@ -2012,12 +2027,13 @@ function vRoute(){const ds=stagesDated();const no=stageNo();const fi=focusStage(
  h+=`<div class="seg" style="margin-bottom:12px"><button class="${UI.view==='liste'?'on':''}" data-a="view" data-k="liste">Liste</button><button class="${UI.view==='karte'?'on':''}" data-a="view" data-k="karte">Karte</button></div><div class="mapw"><div id="map" class="${UI.view==='karte'?'big':''}"></div>${mapTools()}</div>`;
  if(UI.view==='karte')return h;
  let lastC=null;const firstOf=new Set();{let pc=null;ds.forEach(d=>{if(d.gap)return;const c=S.stages[d.i].country;if(c!==pc)firstOf.add(d.i);pc=c})}
+ // Block = Etappe + Weiterreise zur nächsten Etappe (der Transfer beginnt dort); nur die erste sichtbare Etappe bekommt ihre Anreise davor
+ const R0=ds.filter(x=>!x.gap);const vis=R0.filter(x=>UI.rc==='all'||x.country===UI.rc);const trH=x=>typeof trCardH==='function'?trCardH(x,S.stages[x.i],legsOf(S.stages[x.i])):'';
  ds.forEach(d=>{if(UI.rc!=='all'&&d.country!==UI.rc)return;const st=S.stages[d.i];
   if(d.gap){h+=`<div class="gapc">${ic('cal',14)}<span>${nN(d.nights)} frei vor dem fixierten Datum (${dl(d.to)})</span></div>`;return}
   if(UI.rc==='all'&&st.country!==lastC){h+=`<div class="sec" style="margin-top:${lastC?26:8}px">${cname(st.country)}</div>`;lastC=st.country}
+  if(vis[0]&&vis[0].i===d.i)h+=trH(d);
   if(firstOf.has(d.i))h+=entryCard(st.country);
-  const L=legsOf(st);if(typeof trCardH==='function')h+=trCardH(d,st,L);else{const L=legsOf(st);L.forEach((l,j)=>{const I=trInfo(d,null,j);const M=MODES[l.mode]||MODES.car;
-   h+=`<button class="tr" data-a="leg" data-k="${d.i}" data-j="${j}" style="align-items:flex-start;padding-top:10px;padding-bottom:10px"><span class="tl" style="padding-top:1px">${trLabel(st,j)}</span><span style="padding-top:1px">${ic(M[0],15)}</span><span class="sp"><span style="display:block;color:var(--ink);font-weight:500">${M[1]} · ${dl(l.date?pd(l.date):d.from)}${l.dep?' · '+esc(l.dep):''}${kiF(l)}${disBadge(st.id,j)}${typeof trFlag==='function'?trFlag(l):''}</span><span style="display:block;margin-top:2px">${esc(I.from)} → ${esc(I.to)}</span>${typeof trFlagLine==='function'?trFlagLine(l):''}</span>${l.status!=='gebucht'&&!eurOf(l)&&l.mode!=='flight'?`<span class="ki" style="padding:3px 5px" title="Verbindungen vergleichen">${ic('spark',12,2.3)}</span>`:''}<span class="dot ${l.status==='gebucht'?'g':''}" style="margin-top:6px"></span><span class="mn" role="button" aria-label="Transfer-Menü" data-a="trMenu" data-k="${d.i}" data-j="${j}" style="margin:-2px -8px 0 0">${ic('more',17)}</span></button>`});if(!L.length&&d.i>0&&st.noTr)h+=`<button class="tr" data-a="trNeed" data-k="${d.i}" style="padding-top:8px;padding-bottom:8px"><span class="tl"></span><span>${ic('walk',15)}</span><span class="sp mut">Kein Transfer nötig · antippen zum Einplanen</span></button>`;}
   const n=doneN(d.i);const S5=steps(d.i);const foc=d.i===fi;const pin=st.pinFrom||st.pinTo?`<span style="color:var(--ink3);display:inline-flex;vertical-align:-2px;margin-left:4px" title="Datum fixiert">${ic('lock',12,2)}</span>`:'';
   const dates=`<span class="dtl" role="button" data-a="stDates" data-k="${d.i}">${dl(d.from)} – ${dl(d.to)}</span> · ${d.nights?nN(d.nights):'Durchreise'}`;
   const ex=exOf(d.i);const fr=S5[3].free.length;const stay=st.stay||{};
@@ -2027,11 +2043,12 @@ function vRoute(){const ds=stagesDated();const no=stageNo();const fi=focusStage(
   if(d.nights)c+=rtRow({a:`data-a="stay" data-k="${d.i}"`,st:stay.status==='gebucht'?'g':'o',icn:'bed',lab:`${stay.name?esc(stay.name):'Unterkunft offen'}${stay.name?kiF(stay):''}`,mini:stay.name?bkMini(stay):''});
   c+=rtRow({a:`data-a="step" data-k="${d.i}" data-s="ausfluege"`,st:fr&&d.nights>1?'n':'g',icn:'pin',lab:'Ausflüge',mini:fr&&d.nights>1?`<span class="ki" style="padding:3px 5px" title="${fr} ${fr===1?'Tag':'Tage'} frei – Vorschläge">${ic('spark',12,2.3)}</span>`:'',cnt:ex.length});c+=typeof mdRow==='function'?mdRow(d):'';
   if(foc){const nx=S5.find(x=>!x.ok);c+=`<div style="border-top:1px solid var(--line2);padding:12px 14px;display:flex;align-items:center;gap:10px"><div class="prog" style="width:70px;flex:none">${S5.map(x=>`<i class="${x.ok?'f':''}" style="height:4px"></i>`).join('')}</div><div class="sp small mut" style="white-space:nowrap;overflow:hidden;text-overflow:ellipsis">Nächster Schritt: <b style="color:var(--ink);font-weight:600">${esc(nx.k==='anreise'?'Transport offen':nx.k==='kosten'&&nx.miss&&nx.miss.length?'Kosten für '+nx.miss.slice(0,3).join(', ')+(nx.miss.length>3?' …':''):nx.t)}</b></div><button class="btn sm p" data-a="step" data-k="${d.i}" data-s="${nx.k}">Weiter</button></div>`}
-  h+=`<div class="${foc?'pri':'card'}" data-drag="stage" data-k="${d.i}" style="margin:6px 0;overflow:hidden">${c}</div>`;
+  {const k=R0.findIndex(x=>x.i===d.i);const nx=k>=0?R0[k+1]:null;const isLast=vis[vis.length-1]&&vis[vis.length-1].i===d.i;
+   h+=`<div class="blk${foc?' foc':''}"><div class="${foc?'pri':'card'}" data-drag="stage" data-k="${d.i}" style="overflow:hidden">${c}</div>${nx?trH(nx):''}</div>${isLast?'':'<div class="blkgap"></div>'}`}
   // Nur ein Land gewählt: am Ende des Landes Checkliste und Transfer ins nächste Land (bei „Alle Länder“ stehen sie ohnehin einmal dort)
   if(UI.rc!=='all'){const R0=ds.filter(x=>!x.gap);const k=R0.findIndex(x=>x.i===d.i);const nx=k>=0?R0[k+1]:null;
    if(nx&&nx.country!==UI.rc){const sn=S.stages[nx.i];h+=`<div class="sec" style="margin-top:22px">Weiter nach ${cname(nx.country)}</div>`+entryCard(nx.country);
-    if(typeof trCardH==='function')h+=trCardH(nx,sn,legsOf(sn)).replace(/<div class="trl"><\/div><\/div>$/,'</div>')}}});
+   }}});
  h+=`<button class="btn" style="width:100%;margin-top:14px" data-a="stageAdd">${ic('plus',17,2.2)}Etappe hinzufügen</button>`;
  if(!localStorage.getItem('auszeit27_v2hint')){try{localStorage.setItem('auszeit27_v2hint','1')}catch(e){}setTimeout(()=>toast('Tipp: Etappe lange drücken und ziehen zum Verschieben – oder ⋯ für das Menü.'),600)}
  return h}
@@ -4802,18 +4819,18 @@ Object.assign(window.KIA,{trNone:(el)=>trNone(+el.dataset.k),trNeed:(el)=>trNone
 // ===== Route: Transfers als Karte mit Kontur, Verbindungslinie mittig =====
 function trCardH(d,st,L){const i=d.i;
  if(!L.length){if(i>0&&st.noTr)return `<div class="trw"><div class="trl"></div><div class="trc"><div class="trh" role="button" data-a="trNeed" data-k="${i}"><span class="tri">${ic('walk',15,2)}</span><div class="sp"><div class="trs" style="margin:0">Kein Transfer nötig · antippen zum Einplanen</div></div></div></div><div class="trl"></div></div>`;return ''}
- const I0=trInfo(d,null,0),In=trInfo(d,null,L.length-1);const multi=L.length>1;const l0=L[0];const M0=MODES[l0.mode]||MODES.car;
- const allB=L.every(l=>l.status==='gebucht');const er=L.some(l=>l.rw||l.rwD),wn=!er&&L.some(l=>l.redo);const fl=L.find(l=>l.rw||l.rwD)||L.find(l=>l.redo);
+ const multi=L.length>1;const l0=L[0];
+ const er=L.some(l=>l.rw||l.rwD),wn=!er&&L.some(l=>l.redo);const fl=L.find(l=>l.rw||l.rwD)||L.find(l=>l.redo);
  const spark=L.some(l=>l.status!=='gebucht'&&!eurOf(l)&&l.mode!=='flight')?`<span class="ki" style="padding:3px 5px" title="Verbindungen vergleichen">${ic('spark',12,2.3)}</span>`:'';
  const date=l=>dl(l.date?pd(l.date):d.from);const lab=trLabel(st,0).replace(/\.\d+$/,'');
- const head=`${esc(lab)} · ${multi?[...new Set(L.map(l=>(MODES[l.mode]||MODES.car)[1]))].join(' + '):M0[1]}`;let dd='';try{dd=trDatesTxt(i)}catch(e){}const when=`${dd||date(l0)}${!multi&&l0.dep?' · '+esc(l0.dep):''}`;
+ let dd='';try{dd=trDatesTxt(i)}catch(e){}
  const badges=multi?L.map((l,j)=>disBadge(st.id,j)).join(''):kiF(l0)+disBadge(st.id,0);
- const paid=L.every(l=>l.paid===true||(l.paid==null&&l.status==='gebucht'));const mini=(allB?`<span class="mini" title="gebucht">${ic('doc',12,2)}</span>`:'')+(paid?`<span class="mini" title="bezahlt">${ic('wallet',12,2)}</span>`:'');
- // Kopf: Verkehrsmittel und Nummer; darunter Zeilen mit Symbol und Trennlinie – wie die Etappen-Karte
- let h=`<div class="trw"><div class="trl"></div><div class="trc ${er?'er':wn?'wn':''}"><div class="trh" role="button" data-a="leg" data-k="${i}" data-j="0"><span class="tri">${ic(multi?(L.some(l=>l.mode==='flight')?'plane':M0[0]):M0[0],15,2)}</span><div class="sp"><div class="trt">${head}${badges}${er?`<span style="color:var(--err);display:inline-flex;vertical-align:-2px;margin-left:6px">${ic('alert',14,2.3)}</span>`:''}</div></div><span class="trr">${spark}${cnHas(st)?cnInfoBtn(i):''}<span class="mn" role="button" aria-label="Transfer-Menü" data-a="trMenu" data-k="${i}" data-j="0">${ic('more',17)}</span></span></div>`;
- h+=rtRow({a:`data-a="leg" data-k="${i}" data-j="0"`,st:allB?'g':'o',icn:'cal',lab:when,mini});
- if(multi)h+=L.map((l,j)=>{const I=trInfo(d,null,j);const M=MODES[l.mode]||MODES.car;return rtRow({a:`data-a="leg" data-k="${i}" data-j="${j}"`,st:(l.rw||l.rwD)?'r':l.status==='gebucht'?'g':'o',icn:M[0],lab:`${M[1]}${l.dep?' · '+esc(l.dep):''}`,sub:`${esc(I.from)} → ${esc(I.to)}`,mini:bkMini(l)})}).join('');
- else h+=rtRow({a:`data-a="leg" data-k="${i}" data-j="0"`,icn:'route',lab:`${esc(I0.from)} → ${esc(In.to)}`,muted:1});
+ // Kopf: Nummer im (gestrichelten) Kreis wie bei der Etappe, Titel Anreise/Weiterreise.
+ // Darunter: Zeitraum (neutral) und jede Strecke als Zeile mit ihrem Verkehrsmittel – Status und Gebucht/Bezahlt hängen an der Strecke.
+ const first=!S.stages.slice(0,i).some(s=>!s.gap);
+ let h=`<div class="trw"><div class="trl"></div><div class="trc ${er?'er':wn?'wn':''}"><div class="trh" role="button" data-a="leg" data-k="${i}" data-j="0"><span class="tri tno">${esc(lab)}</span><div class="sp"><div class="trt">${first?'Anreise':'Weiterreise'}${badges}${er?`<span style="color:var(--err);display:inline-flex;vertical-align:-2px;margin-left:6px">${ic('alert',14,2.3)}</span>`:''}</div></div><span class="trr">${spark}${cnHas(st)?cnInfoBtn(i):''}<span class="mn" role="button" aria-label="Transfer-Menü" data-a="trMenu" data-k="${i}" data-j="0">${ic('more',17)}</span></span></div>`;
+ h+=rtRow({a:`data-a="leg" data-k="${i}" data-j="0"`,icn:'cal',lab:dd||date(l0)});
+ h+=L.map((l,j)=>{const I=trInfo(d,null,j);const M=MODES[l.mode]||MODES.car;return rtRow({a:`data-a="leg" data-k="${i}" data-j="${j}"`,st:(l.rw||l.rwD)?'r':l.status==='gebucht'?'g':'o',icn:M[0],lab:`${M[1]}${l.dep?' · '+esc(l.dep):''}`,sub:`${esc(I.from)} → ${esc(I.to)}`,mini:bkMini(l)})}).join('');
  if(typeof trPhRow==='function')h+=trPhRow(i);
  if(fl)h+=`<div class="trwn">${trFlagLine(fl).replace(/^<span class="small" style="display:block;margin-top:3px;/,'<span style="display:block;')}</div>`;
  return h+`</div><div class="trl"></div></div>`}
