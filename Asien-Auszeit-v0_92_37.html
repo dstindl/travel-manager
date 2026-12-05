@@ -1109,6 +1109,7 @@ html.dark .seg.tg2 button.on.pos{color:#0f1a12}
 .g5c>b{min-width:66px;text-align:right}.g5tag.w{background:color-mix(in srgb,var(--warn) 16%,transparent);color:var(--warn)}
 .g5c .t .mut{font-size:12px;font-weight:500}
 .sortfl.ok{border-color:var(--ok)}.sortfl.ok .sortflt svg{color:var(--ok)}
+.sortfls{font-size:11.5px;color:var(--ink3);margin:8px 2px 0;text-align:center}
 </style></head><body>
 <main id="main"></main>
 <button class="fab" id="fab" data-a="plus" hidden aria-label="Hinzufügen"></button>
@@ -1985,9 +1986,10 @@ function prCands(c){const out=[];S.stages.forEach((st,i)=>{if(st.gap||st.country
    Etappen-Assistent, KI-Zentrale. Arbeitet mit denselben Reisedaten wie 0.81.
    Vor der ersten Änderung eines Tages wird eine Tagessicherung angelegt.
    ====================================================== */
-const APP_VERSION='0.92_36';
+const APP_VERSION='0.92_37';
 const CHANGELOG=[
- {v:'0.92_36',d:'05.12.2026',items:['Geld neu gegliedert: Kosten (steht fest) und Prognose (noch geschätzt) klar getrennt – Bezahlt = Geld ist schon weg, Zu zahlen = gebucht mit festem Betrag, Prognose = noch nicht gebucht','Prognose mit KI-Stand und „Aktualisieren“ an einer Stelle; Schätz-Stufe direkt antippen; „Stufen und Annahmen“ führt zur Kostenanalyse','Jede Kategorie antippbar: Details nach Etappe oder nach Stand, mit Hinweis „eigener Betrag“, „KI-Schätzung“ oder „gebucht · Betrag fehlt“','Tabs jetzt Überblick · Kategorien · Länder · Ausgaben; Transfers zählen bei der Etappe, an der sie beginnen','Reihenfolge ändern: schwebendes Fenster nur noch mit „Fixierung aufheben“ und „Fertig“ (Fertig erst, wenn es passt); danach „Fixierung behalten“ möglich','Langes Drücken auf eine Etappe öffnet die Reihenfolge genau an dieser Etappe statt oben']},
+ {v:'0.92_37',d:'05.12.2026',items:['Reihenfolge ändern: Im roten Fenster gibt es jetzt „Abbrechen“ – nimmt nur die letzte Verschiebung zurück, ihr bleibt in der Ansicht; daneben „Fixierung aufheben“, danach „Fertig“']},
+{v:'0.92_36',d:'05.12.2026',items:['Geld neu gegliedert: Kosten (steht fest) und Prognose (noch geschätzt) klar getrennt – Bezahlt = Geld ist schon weg, Zu zahlen = gebucht mit festem Betrag, Prognose = noch nicht gebucht','Prognose mit KI-Stand und „Aktualisieren“ an einer Stelle; Schätz-Stufe direkt antippen; „Stufen und Annahmen“ führt zur Kostenanalyse','Jede Kategorie antippbar: Details nach Etappe oder nach Stand, mit Hinweis „eigener Betrag“, „KI-Schätzung“ oder „gebucht · Betrag fehlt“','Tabs jetzt Überblick · Kategorien · Länder · Ausgaben; Transfers zählen bei der Etappe, an der sie beginnen','Reihenfolge ändern: schwebendes Fenster nur noch mit „Fixierung aufheben“ und „Fertig“ (Fertig erst, wenn es passt); danach „Fixierung behalten“ möglich','Langes Drücken auf eine Etappe öffnet die Reihenfolge genau an dieser Etappe statt oben']},
 {v:'0.92_35',d:'05.12.2026',items:['Reihenfolge ändern: Passt ein fixiertes Datum nicht mehr, wird die Etappe sofort rot markiert – mit fixiertem und neuem Datum','Schwebendes Fenster mit „Fixierung aufheben“ und „Aufheben und fertig“; die Fixierung wird erst beim Übernehmen gelöst und lässt sich rückgängig machen']},
 {v:'0.92_34',d:'05.12.2026',items:['Route: Ein Tipp auf einen Transfer (Kopf oder Strecke) öffnet jetzt die neue Transfer-Seite, ein Tipp auf die Unterkunft die neue Unterkunft-Seite – statt der alten Formulare. Zurück führt wieder in die Route.']},
  {v:'0.92_33',d:'05.12.2026',items:['Transfer als eigene Seite – aufgebaut wie die Unterkunft: Kopfkarte mit Status, Verkehrsmittel und Anbieter, einer Fahrkarte mit Abfahrt, Ankunft, Dauer und Kilometern (bei mehreren Teilstrecken der ganze Verlauf mit Umstiegen), Preis und Schnellaktionen. Darunter Buchung mit den Schaltern gebucht/bezahlt, Strecke sowie Kosten und Notiz – bei mehreren Teilstrecken je Strecke eine Gruppe. Öffnet sich über die Kachel „Weiterreise“ und die Tage auf der Etappen-Seite.','KI-Vorschläge im gleichen Aufbau: Unterkunft-Vorschläge und Verbindungen haben oben den Umschalter „Eure Unterkunft / Vorschläge“ bzw. „Euer Transfer / Verbindungen“, die Suchkarte ist als KI-Karte hervorgehoben, die Empfehlung hat einen lila Rahmen.']},
@@ -8309,6 +8311,8 @@ sortPlan=function(){const ids=UI.sort.order;const un=UI.sort.unpin||{};
 const sortPinTxt=f=>{const pn=pname(f.s)||byId(f.s.placeId)?.name||'';return `${f.which==='from'?'Anreise':'Abreise'} ${esc(pn)} ist auf ${dl(pd(f.exp))} fixiert`};
 vSort=(v0=>function(){let h=v0.apply(this,arguments);const U=UI.sort.unpin||{};const uk=Object.keys(U);
  let P;try{P=sortPlan()}catch(e){return h}
+ // letzter gültiger Stand – dorthin führt „Abbrechen“ im Konfliktfenster zurück
+ if(P&&!P.fail)UI.sort.ok={order:[...UI.sort.order],unpin:{...(UI.sort.unpin||{})}};
  if(P&&!P.fail&&uk.length){const tx=uk.map(k=>{const [id,w]=k.split(':');const st=S.stages.find(x=>x.id===id);return st?`${w==='from'?'Anreise':'Abreise'} ${esc(pname(st))} (${dl(pd(w==='from'?st.pinFrom:st.pinTo))})`:''}).filter(Boolean).join(', ');
   return h+`<div style="height:150px"></div><div class="sortfl ok" id="sortFl"><div class="sortflt">${ic('check',15,2.4)}<span>Passt jetzt. Die Fixierung ${tx} wird beim Übernehmen gelöst.</span></div>
   <div class="sortflb"><button class="btn sm" data-a="sortRepinAll">Fixierung behalten</button><button class="btn sm p" data-a="sortDone">Fertig</button></div></div>`}
@@ -8317,10 +8321,11 @@ vSort=(v0=>function(){let h=v0.apply(this,arguments);const U=UI.sort.unpin||{};c
  h=h.replace(/(<div class="row srow srbad"[\s\S]*?<div class="small mut" style="margin-top:2px">)([^<]*)(<\/div>)/,(m,a,b,c)=>`${a}${b}${c}<div class="small srbadt">${ic('lock',12,2.3)}${f.which==='from'?'Anreise':'Abreise'} fixiert ${dl(pd(f.exp))} – wäre ${dl(pd(f.act))}</div>`);
  h=h.replace('<button class="btn p sm" data-a="sortDone">Fertig</button>','<button class="btn p sm srdis" data-a="sortDone">Fertig</button>');
  h+=`<div style="height:150px"></div><div class="sortfl" id="sortFl"><div class="sortflt">${ic('lock',15,2.3)}<span>So passt es nicht: ${sortPinTxt(f)} und würde auf ${dl(pd(f.act))} rutschen.</span></div>
-  <div class="sortflb"><button class="btn sm" data-a="sortUnpin" data-k="${id}" data-w="${f.which}">Fixierung aufheben</button><button class="btn sm p srdis" data-a="sortDone">Fertig</button></div></div>`;
+  <div class="sortflb"><button class="btn sm" data-a="sortRevert">Abbrechen</button><button class="btn sm p" data-a="sortUnpin" data-k="${id}" data-w="${f.which}">Fixierung aufheben</button></div><div class="sortfls">„Abbrechen“ nimmt die letzte Verschiebung zurück</div></div>`;
  return h})(vSort);
 Object.assign(window.KIA,{
  sortUnpin:(el)=>{const U=UI.sort.unpin=UI.sort.unpin||{};U[el.dataset.k+':'+el.dataset.w]=1;UI.keepY=true;render()},
+ sortRevert:()=>{const o=UI.sort.ok;UI.sort.order=o?[...o.order]:[...UI.sort.orig];UI.sort.unpin=o?{...o.unpin}:{};navigator.vibrate&&navigator.vibrate(10);UI.keepY=true;render()},
  sortRepinAll:()=>{UI.sort.unpin={};UI.keepY=true;render()},
  sortRepin:(el)=>{const U=UI.sort.unpin||{};delete U[el.dataset.k];UI.keepY=true;render()},
  sortUnpinDone:(el)=>{const U=UI.sort.unpin=UI.sort.unpin||{};U[el.dataset.k+':'+el.dataset.w]=1;UI.keepY=true;render();const P=sortPlan();if(P.fail)return;KIA.sortDone()},
