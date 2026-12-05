@@ -1110,6 +1110,15 @@ html.dark .seg.tg2 button.on.pos{color:#0f1a12}
 .g5c .t .mut{font-size:12px;font-weight:500}
 .sortfl.ok{border-color:var(--ok)}.sortfl.ok .sortflt svg{color:var(--ok)}
 .sortfls{font-size:11.5px;color:var(--ink3);margin:8px 2px 0;text-align:center}
+.g5er+.g5er{border-top:1px solid var(--line2)}.g5er>.g5it{border-top:0}
+.g5er>.g5it>svg,.g5chv{color:var(--ink3);flex:none;display:inline-flex;transition:transform .15s}.g5er.op .g5chv{transform:rotate(180deg)}
+.g5pts .g5pt svg{display:inline-block!important;vertical-align:-2px;margin-right:3px;color:var(--ink3)}
+.g5sub{background:color-mix(in srgb,var(--chip) 45%,transparent);border-top:1px solid var(--line2);padding:2px 0 4px}
+.g5si{display:flex;align-items:center;gap:10px;width:100%;padding:9px 14px 9px 52px;border:0;background:none;text-align:left;color:var(--ink);font-size:12.5px;font-family:inherit}
+.g5si+.g5si{border-top:1px dashed var(--line2)}
+.g5si .sp{display:flex;flex-direction:column;min-width:0;flex:1}.g5si .t{font-weight:600}.g5si .s{font-size:11px;color:var(--ink3);margin-top:1px;line-height:1.45}.g5si b{font-weight:700;white-space:nowrap}
+.g5sic{width:16px;display:inline-flex;justify-content:center;color:var(--ink2);flex:none}.g5sic i{display:block;width:9px;height:9px;border-radius:3px}
+.g5go{display:flex;align-items:center;gap:4px;margin:4px 14px 6px 52px;padding:6px 0;border:0;background:none;color:var(--acc);font-weight:600;font-size:12.5px;font-family:inherit}
 </style></head><body>
 <main id="main"></main>
 <button class="fab" id="fab" data-a="plus" hidden aria-label="Hinzufügen"></button>
@@ -1986,9 +1995,10 @@ function prCands(c){const out=[];S.stages.forEach((st,i)=>{if(st.gap||st.country
    Etappen-Assistent, KI-Zentrale. Arbeitet mit denselben Reisedaten wie 0.81.
    Vor der ersten Änderung eines Tages wird eine Tagessicherung angelegt.
    ====================================================== */
-const APP_VERSION='0.92_37';
+const APP_VERSION='0.92_38';
 const CHANGELOG=[
- {v:'0.92_37',d:'05.12.2026',items:['Reihenfolge ändern: Im roten Fenster gibt es jetzt „Abbrechen“ – nimmt nur die letzte Verschiebung zurück, ihr bleibt in der Ansicht; daneben „Fixierung aufheben“, danach „Fertig“']},
+ {v:'0.92_38',d:'05.12.2026',items:['Geld · Details „Nach Etappe“: jede Etappe zeigt ihre Kategorien (Unterkunft, Transfers, Ausflüge) mit Betrag; antippen klappt die einzelnen Posten auf – mit „KI-Schätzung“, „eigener Betrag“ oder „gebucht · Betrag fehlt“ und Link zur Etappe','Bezahlt, Zu zahlen und Noch nicht gebucht zeigen oben die Aufteilung nach Kategorie; antippen öffnet genau diese Posten','Pfeile in den Geld-Zeilen werden wieder angezeigt']},
+{v:'0.92_37',d:'05.12.2026',items:['Reihenfolge ändern: Im roten Fenster gibt es jetzt „Abbrechen“ – nimmt nur die letzte Verschiebung zurück, ihr bleibt in der Ansicht; daneben „Fixierung aufheben“, danach „Fertig“']},
 {v:'0.92_36',d:'05.12.2026',items:['Geld neu gegliedert: Kosten (steht fest) und Prognose (noch geschätzt) klar getrennt – Bezahlt = Geld ist schon weg, Zu zahlen = gebucht mit festem Betrag, Prognose = noch nicht gebucht','Prognose mit KI-Stand und „Aktualisieren“ an einer Stelle; Schätz-Stufe direkt antippen; „Stufen und Annahmen“ führt zur Kostenanalyse','Jede Kategorie antippbar: Details nach Etappe oder nach Stand, mit Hinweis „eigener Betrag“, „KI-Schätzung“ oder „gebucht · Betrag fehlt“','Tabs jetzt Überblick · Kategorien · Länder · Ausgaben; Transfers zählen bei der Etappe, an der sie beginnen','Reihenfolge ändern: schwebendes Fenster nur noch mit „Fixierung aufheben“ und „Fertig“ (Fertig erst, wenn es passt); danach „Fixierung behalten“ möglich','Langes Drücken auf eine Etappe öffnet die Reihenfolge genau an dieser Etappe statt oben']},
 {v:'0.92_35',d:'05.12.2026',items:['Reihenfolge ändern: Passt ein fixiertes Datum nicht mehr, wird die Etappe sofort rot markiert – mit fixiertem und neuem Datum','Schwebendes Fenster mit „Fixierung aufheben“ und „Aufheben und fertig“; die Fixierung wird erst beim Übernehmen gelöst und lässt sich rückgängig machen']},
 {v:'0.92_34',d:'05.12.2026',items:['Route: Ein Tipp auf einen Transfer (Kopf oder Strecke) öffnet jetzt die neue Transfer-Seite, ein Tipp auf die Unterkunft die neue Unterkunft-Seite – statt der alten Formulare. Zurück führt wieder in die Route.']},
@@ -8385,8 +8395,8 @@ gOverview=function(){const t=UI.caT||'mid';const M=g5Model(t);const sc=UI.gSc||'
  ${R.B!=null?`<div class="g5foot"><button data-a="budgetEdit"><span>Budget${sc!=='all'?' anteilig':''}</span><b class="num">${gE(R.B)}</b></button><button data-a="budgetEdit"><span>Spielraum</span><b class="num ${R.sp>=0?'capos':'caneg'}">${caS(R.sp)} €</b></button><button data-a="budgetEdit"><span>${R.on?'pro Resttag':'pro Tag'}</span><b class="num ${R.perDay>=0?'capos':'caneg'}">${caS(R.perDay)} €</b></button></div>`:`<div class="act" style="margin-top:12px"><button class="btn sm" data-a="budgetEdit">Budget festlegen</button></div>`}</div>`;
  // Kosten · steht fest
  h+=`<div class="g5sec"><span class="g5dot g5pd"></span>Kosten <span class="mut">· steht fest</span><span class="r num">${gE(P.pd+P.tp)}</span></div><div class="card g5grp">
-  <button class="g5r" data-a="gCat" data-k="all" data-f="pd"><span class="ic">${ic('check',16,2.4)}</span><span class="sp"><span class="t">Bezahlt</span><span class="s">${g5Pl(nPd,'Buchung','Buchungen')} · ${dSp>0.5?`vor Ort ${gE(dSp)} ausgegeben`:'vor Ort noch nichts ausgegeben'}</span></span><b class="num">${gE(P.pd)}</b>${ic('right',15,2.2)}</button>
-  <button class="g5r" data-a="gCat" data-k="all" data-f="tp"><span class="ic o">${ic('clock',16,2.2)}</span><span class="sp"><span class="t">Zu zahlen</span><span class="s">${nTp?`${g5Pl(nTp,'Buchung','Buchungen')} · fällig vor Ort oder vor der Reise`:'alles Gebuchte ist bezahlt'}</span></span><b class="num">${gE(P.tp)}</b>${ic('right',15,2.2)}</button></div>`;
+  <button class="g5r" data-a="gCat" data-k="all" data-f="pd"><span class="ic">${ic('check',16,2.4)}</span><span class="sp"><span class="t">Bezahlt</span><span class="s">${g5Pl(nPd,'Buchung','Buchungen')} · ${dSp>0.5?`vor Ort ${gE(dSp)} ausgegeben`:'vor Ort noch nichts ausgegeben'}</span></span><b class="num">${gE(P.pd)}</b>${ic('chev',15,2.2)}</button>
+  <button class="g5r" data-a="gCat" data-k="all" data-f="tp"><span class="ic o">${ic('clock',16,2.2)}</span><span class="sp"><span class="t">Zu zahlen</span><span class="s">${nTp?`${g5Pl(nTp,'Buchung','Buchungen')} · fällig vor Ort oder vor der Reise`:'alles Gebuchte ist bezahlt'}</span></span><b class="num">${gE(P.tp)}</b>${ic('chev',15,2.2)}</button></div>`;
  // Prognose · noch geschätzt
  const pr=L.filter(x=>x.st==='pr'&&!x.nb);const nNb=L.filter(x=>x.nb).length;const cu=pr.filter(x=>x.k==='u').length,ct=pr.filter(x=>x.k==='t').length,ca=pr.filter(x=>x.k==='a'&&!x.tt).length;
  const bk=[cu?g5Pl(cu,'Unterkunft','Unterkünfte'):'',ct?g5Pl(ct,'Transfer','Transfers'):'',ca?g5Pl(ca,'Ausflug','Ausflüge'):''].filter(Boolean).join(', ')||'alles gebucht';const bkH=nNb?`${bk} · <span style="color:var(--warn)">${nNb} gebucht ohne Betrag</span>`:bk;
@@ -8394,13 +8404,13 @@ gOverview=function(){const t=UI.caT||'mid';const M=g5Model(t);const sc=UI.gSc||'
  const lo=gSum(gData('low'),sc).tot,hi=gSum(gData('top'),sc).tot;
  h+=`<div class="g5sec"><span class="g5dot g5pr"></span>Prognose <span class="mut">· noch geschätzt</span><span class="r num">${gE(P.pr)}</span></div><div class="card g5grp">
   ${UI.caBusy?`<div class="g5ki busy">${kiBusyH('Claude analysiert die Kosten …',UI.caBusy.t0,45,{steps:'ca',done:UI.caBusy.done})}</div>`:`<div class="g5ki"><span class="kif">${ic('spark',10,2.4)}KI</span><button class="sp g5st" data-a="g5Tier">${A.ts?`Schätzung vom ${esc(fmtD(new Date(A.ts)))}`:'Grobe App-Schätzung'} · Stufe <b>${g5Tier()}</b>${ic('down',13,2.4)}</button>${kioBtnH(A.ts?'Aktualisieren':'Mit KI schätzen','data-a="caSetup"')}</div>`}
-  <button class="g5r" data-a="gCat" data-k="all" data-f="pr"><span class="ic k">${ic('cal',16,2)}</span><span class="sp"><span class="t">Noch nicht gebucht</span><span class="s">${bkH}</span></span><b class="num">${gE(toBook)}</b>${ic('right',15,2.2)}</button>
-  <button class="g5r" data-a="gCat" data-k="d"><span class="ic k">${ic('food',16,2)}</span><span class="sp"><span class="t">Tagesausgaben vor Ort</span><span class="s">${dL?`${g5Pl(dL,'Tag','Tage')} × Ø ${gE(dO/Math.max(1,dL))} · Essen, Fahrten, Eintritte`:'keine Reisetage mehr offen'}</span></span><b class="num">${gE(dO)}</b>${ic('right',15,2.2)}</button>
-  <button class="g5r" data-a="caSetup"><span class="ic k">${ic('layers',16,2)}</span><span class="sp"><span class="t">Puffer ${as.buf} %</span><span class="s">auf alles Geschätzte · antippen zum Ändern</span></span><b class="num">${gE(R.buf)}</b>${ic('right',15,2.2)}</button>
-  <button class="g5r g5m" data-a="page" data-k="cost"><span class="ic">${ic('info',16,2)}</span><span class="sp"><span class="t">Stufen und Annahmen</span><span class="s">Günstig ${gE(lo)} · Gehoben ${gE(hi)} · Unterkunft ≤ ${as.hm} €</span></span>${ic('right',15,2.2)}</button></div>`;
+  <button class="g5r" data-a="gCat" data-k="all" data-f="pr"><span class="ic k">${ic('cal',16,2)}</span><span class="sp"><span class="t">Noch nicht gebucht</span><span class="s">${bkH}</span></span><b class="num">${gE(toBook)}</b>${ic('chev',15,2.2)}</button>
+  <button class="g5r" data-a="gCat" data-k="d"><span class="ic k">${ic('food',16,2)}</span><span class="sp"><span class="t">Tagesausgaben vor Ort</span><span class="s">${dL?`${g5Pl(dL,'Tag','Tage')} × Ø ${gE(dO/Math.max(1,dL))} · Essen, Fahrten, Eintritte`:'keine Reisetage mehr offen'}</span></span><b class="num">${gE(dO)}</b>${ic('chev',15,2.2)}</button>
+  <button class="g5r" data-a="caSetup"><span class="ic k">${ic('layers',16,2)}</span><span class="sp"><span class="t">Puffer ${as.buf} %</span><span class="s">auf alles Geschätzte · antippen zum Ändern</span></span><b class="num">${gE(R.buf)}</b>${ic('chev',15,2.2)}</button>
+  <button class="g5r g5m" data-a="page" data-k="cost"><span class="ic">${ic('info',16,2)}</span><span class="sp"><span class="t">Stufen und Annahmen</span><span class="s">Günstig ${gE(lo)} · Gehoben ${gE(hi)} · Unterkunft ≤ ${as.hm} €</span></span>${ic('chev',15,2.2)}</button></div>`;
  // Nach Kategorie
  h+=`<div class="g5sec">Nach Kategorie<span class="r mut" style="font-weight:500">antippen für Details</span></div><div class="card g5grp">${Object.keys(G5_CAT).map(k=>{const C=S5.cat[k];const [l,icn]=G5_CAT[k];const av=g5Avg(k,S5);
-  return `<button class="g5r g5c" data-a="gCat" data-k="${k}"><span class="ic n">${ic(icn,16,2)}</span><span class="sp"><span class="t">${l}${av?` <span class="mut">· ${av}</span>`:''}</span>${g5Mini(C)}</span><b class="num">${gE(C.tot)}</b>${ic('right',15,2.2)}</button>`}).join('')}</div>${g5Key()}`;
+  return `<button class="g5r g5c" data-a="gCat" data-k="${k}"><span class="ic n">${ic(icn,16,2)}</span><span class="sp"><span class="t">${l}${av?` <span class="mut">· ${av}</span>`:''}</span>${g5Mini(C)}</span><b class="num">${gE(C.tot)}</b>${ic('chev',15,2.2)}</button>`}).join('')}</div>${g5Key()}`;
  if(sc==='all')h+=gCurve(M.G,R).replace('<span><i class="ln"></i>Ist</span><span><i class="ln d"></i>geplant</span>','<span><i class="ln"></i>bisher</span><span><i class="ln d"></i>Prognose</span>');
  return h};
 // ---------- Tabs: Überblick · Kategorien · Länder · Ausgaben ----------
@@ -8409,9 +8419,9 @@ gTabs=function(){const T=UI.gTab||'ov';return `<div class="gtabs">${[['ov','Übe
 gKinds=function(){const M=g5Model();const sc=UI.gSc||'all';const S5=g5Sum(M,sc);const R=S5.R;
  const cnt={u:()=>g5Pl(R.n,'Nacht','Nächte'),t:()=>g5Pl(S5.cat.t.L.filter(x=>x.v>0.5).length,'Transfer','Transfers'),a:()=>g5Pl(S5.cat.a.cnt,'Ausflug','Ausflüge'),d:()=>g5Pl(R.dPast+R.dLeft,'Tag','Tage')};
  let h=Object.keys(G5_CAT).map(k=>{const C=S5.cat[k];const [l,icn]=G5_CAT[k];const av=g5Avg(k,S5);
-  return `<button class="card g5kc" data-a="gCat" data-k="${k}"><div class="g5kh"><span class="ic n">${ic(icn,18,2)}</span><span class="sp"><span class="t">${l}</span><span class="s">${cnt[k]()}${av?' · '+av:''}</span></span><b class="num">${gE(C.tot)}</b>${ic('right',15,2.2)}</div>${g5Bar(C,{sm:1})}
+  return `<button class="card g5kc" data-a="gCat" data-k="${k}"><div class="g5kh"><span class="ic n">${ic(icn,18,2)}</span><span class="sp"><span class="t">${l}</span><span class="s">${cnt[k]()}${av?' · '+av:''}</span></span><b class="num">${gE(C.tot)}</b>${ic('chev',15,2.2)}</div>${g5Bar(C,{sm:1})}
   <div class="g53">${G5_ST.map(([s,lb])=>`<div><span><i class="g5${s}"></i>${lb}</span><b class="num">${gE(C[s])}</b></div>`).join('')}</div></button>`}).join('');
- h+=`<button class="card g5kc" data-a="caSetup"><div class="g5kh"><span class="ic k">${ic('layers',18,2)}</span><span class="sp"><span class="t">Puffer ${caAs().buf} %</span><span class="s">auf alles Geschätzte · zählt zur Prognose</span></span><b class="num">${gE(R.buf)}</b>${ic('right',15,2.2)}</div></button>`;
+ h+=`<button class="card g5kc" data-a="caSetup"><div class="g5kh"><span class="ic k">${ic('layers',18,2)}</span><span class="sp"><span class="t">Puffer ${caAs().buf} %</span><span class="s">auf alles Geschätzte · zählt zur Prognose</span></span><b class="num">${gE(R.buf)}</b>${ic('chev',15,2.2)}</div></button>`;
  return h+`<div class="g5tot"><span>Zusammen</span><b class="num">${gE(R.tot)}</b></div>${g5Key()}<div class="small mut" style="margin:8px 4px 0;line-height:1.45">Schätz-Stufe ${esc(g5Tier())} · Transfers zu Ausflügen zählen bei Ausflügen</div>`};
 // Länder: Kosten und Prognose je Land, aufklappbar bis zur Etappe
 gCountries=function(){const M=g5Model();const cs=caCountries();const no=stageNo();UI.gExp=UI.gExp||{};const D=cs.map(c=>({c,S5:g5Sum(M,c)}));const mx=Math.max(1,...D.map(x=>x.S5.R.tot));
@@ -8423,31 +8433,46 @@ gCountries=function(){const M=g5Model();const cs=caCountries();const no=stageNo(
    ${op?`<div class="g5stl">${st.map(({o,p,tot})=>`<button class="g5sr" data-a="sgGo" data-k="${o.id}"><span class="g5no">${no[o.id]}</span><span class="sp"><span class="t">${esc(o.name)} <span class="mut">· ${g5Pl(o.n,'Nacht','Nächte')}</span></span><span style="display:block;width:${Math.max(6,tot/smx*100).toFixed(1)}%">${g5Mini(p)}</span></span><span class="g5sv"><b class="num">${gE(tot)}</b><span>${p.pr<0.5?'steht fest':'Prognose '+gE(p.pr)}</span></span></button>`).join('')}</div>`:''}</div>`}).join('');
  return h+`</div>${g5Key()}<div class="small mut" style="margin:8px 4px 0;line-height:1.45">Reihenfolge wie die Reise · Transfers zählen zum Land, in dem sie beginnen · Ø pro Tag = alles ÷ Nächte im Land · Schätz-Stufe ${esc(g5Tier())}</div>`};
 // ---------- Detailseite: Kategorie bzw. Bezahlt / Zu zahlen / Noch nicht gebucht ----------
-function g5Title(t){if(t.g==='all')return {pd:'Bezahlt',tp:'Zu zahlen',pr:'Noch nicht gebucht'}[t.f]||'Kosten';return (G5_CAT[t.g]||['Kosten'])[0]}
+function g5Title(t){if(t.g==='all')return {pd:'Bezahlt',tp:'Zu zahlen',pr:'Noch nicht gebucht'}[t.f]||'Kosten';return (G5_CAT[t.g]||['Kosten'])[0]+(t.f?' · '+G5_SL[t.f]:'')}
 function g5Nav(x){if(x.k==='u'&&x.i>=0)return `data-a="sgGo" data-k="${x.sid}" data-t="u"`;if(x.k==='t'&&S.stages[x.di])return `data-a="sgGo" data-k="${S.stages[x.di].id}" data-t="t"`;if(x.k==='a'&&x.a)return x.a;if(x.i>=0)return `data-a="sgGo" data-k="${x.sid}"`;return 'data-a="gTab" data-k="ex"'}
-function g5Item(x,all){const tg=x.nb?` <span class="g5tag w">gebucht · Betrag fehlt</span>`:x.st==='pr'&&G5_TAG[x.src]?` <span class="g5tag ${G5_TAG[x.src][1]}">${G5_TAG[x.src][0]}</span>`:'';const sub=(all&&x.k!=='d'?G5_CAT[x.k][0]+' · ':'')+(x.sub||'');
+const g5TagH=x=>x.nb?` <span class="g5tag w">gebucht · Betrag fehlt</span>`:x.st==='pr'&&G5_TAG[x.src]?` <span class="g5tag ${G5_TAG[x.src][1]}">${G5_TAG[x.src][0]}</span>`:'';
+const G5_SL={pd:'bezahlt',tp:'zu zahlen',pr:'Prognose'};
+function g5Item(x,all){const tg=g5TagH(x);const sub=(all&&x.k!=='d'?G5_CAT[x.k][0]+' · ':'')+(x.sub||'');
  return `<button class="g5it" ${g5Nav(x)}><span class="g5no">${x.no||'·'}</span><span class="sp"><span class="t">${esc(x.lab)}</span><span class="s">${sub}${tg}</span></span><b class="num">${gE(x.v)}</b></button>`}
 function g5Page(top){const M=g5Model();const sc=top.sc||'all';const S5=g5Sum(M,sc);const R=S5.R;const g=top.g,f=top.f;const all=g==='all';
- let L=all?S5.L.filter(x=>x.st===f&&(f!=='pr'||x.k!=='d')):S5.cat[g].L;const p={pd:0,tp:0,pr:0};L.forEach(x=>p[x.st]+=x.v);const tot=p.pd+p.tp+p.pr;
+ let L=all?S5.L.filter(x=>x.st===f&&(f!=='pr'||x.k!=='d')):S5.cat[g].L.filter(x=>!f||x.st===f);const p={pd:0,tp:0,pr:0};L.forEach(x=>p[x.st]+=x.v);const tot=p.pd+p.tp+p.pr;
  const icn=all?{pd:'check',tp:'clock',pr:'cal'}[f]:G5_CAT[g][1];const ttl=g5Title(top);
  let meta='';if(all)meta={pd:'Bezahlte Buchungen und Ausgaben vor Ort',tp:'Gebucht, Betrag steht fest, noch nicht bezahlt',pr:'Unterkünfte, Transfers und Ausflüge ohne festen Betrag – geschätzt'}[f];
- else{const av=g5Avg(g,S5);meta=({u:()=>`${g5Pl(R.n,'Nacht','Nächte')} · ${g5Pl(L.filter(x=>x.k==='u').length,'Etappe','Etappen')}`,t:()=>g5Pl(L.filter(x=>x.v>0.5).length,'Transfer','Transfers'),a:()=>g5Pl(S5.cat.a.cnt,'Ausflug','Ausflüge')+' · mit Transfer dorthin',d:()=>`${g5Pl(R.dPast+R.dLeft,'Tag','Tage')} · Essen, Fahrten, Eintritte`}[g])()+(av?' · '+av:'')}
+ else{const av=g5Avg(g,S5);meta=f?g5Pl(L.length,'Posten','Posten')+' · '+{pd:'Geld ist schon weg',tp:'gebucht, Betrag steht fest',pr:'noch nicht gebucht, geschätzt'}[f]:({u:()=>`${g5Pl(R.n,'Nacht','Nächte')} · ${g5Pl(L.filter(x=>x.k==='u').length,'Etappe','Etappen')}`,t:()=>g5Pl(L.filter(x=>x.v>0.5).length,'Transfer','Transfers'),a:()=>g5Pl(S5.cat.a.cnt,'Ausflug','Ausflüge')+' · mit Transfer dorthin',d:()=>`${g5Pl(R.dPast+R.dLeft,'Tag','Tage')} · Essen, Fahrten, Eintritte`}[g])()+(av?' · '+av:'')}
  if(sc!=='all')meta=esc(country(sc).name)+' · '+meta;
  const v=UI.g5v||'st';
  let h=backBtn()+`<div class="g5hd"><span class="ic ${all?{pd:'',tp:'o',pr:'k'}[f]:'n'}">${ic(icn,20,2)}</span><div class="sp"><div class="g5h2">${ttl}</div><div class="g5meta">${meta}</div></div><b class="g5tt num">${gE(tot)}</b></div>`;
- if(!all)h+=`<div class="card" style="padding:12px 14px">${g5Bar(p,{sm:1})}<div class="g53">${G5_ST.map(([s,lb])=>`<div><span><i class="g5${s}"></i>${lb}</span><b class="num">${gE(p[s])}</b></div>`).join('')}</div></div>`;
+ if(all&&L.length){const byK=Object.keys(G5_CAT).map(k=>({k,X:L.filter(x=>x.k===k)})).filter(o=>o.X.length);
+  h+=`<div class="g5sec" style="margin-top:4px">Nach Kategorie<span class="r mut" style="font-weight:500">antippen für die Posten</span></div><div class="card g5grp">${byK.map(({k,X})=>{const sm=X.reduce((a,x)=>a+x.v,0);
+   const src=f==='pr'?Object.keys(G5_TAG).map(q=>{const n=X.filter(x=>!x.nb&&x.src===q).length;return n?`${n} ${G5_TAG[q][0]}`:''}).filter(Boolean):[];const nb=X.filter(x=>x.nb).length;
+   const tx=k==='d'?(f==='pd'?'vor Ort ausgegeben':g5Pl(X.length,'Etappe','Etappen')):g5Pl(X.length,f==='pr'?'Posten':'Buchung',f==='pr'?'Posten':'Buchungen')+(src.length?' · '+src.join(', '):'')+(nb?` · <span style="color:var(--warn)">${nb} gebucht ohne Betrag</span>`:'');
+   return `<button class="g5r" data-a="gCat" data-k="${k}" data-f="${f}"><span class="ic n">${ic(G5_CAT[k][1],16,2)}</span><span class="sp"><span class="t">${G5_CAT[k][0]}</span><span class="s">${tx}</span></span><b class="num">${gE(sm)}</b>${ic('chev',15,2.2)}</button>`}).join('')}</div>`}
+ if(!all&&!f)h+=`<div class="card" style="padding:12px 14px">${g5Bar(p,{sm:1})}<div class="g53">${G5_ST.map(([s,lb])=>`<div><span><i class="g5${s}"></i>${lb}</span><b class="num">${gE(p[s])}</b></div>`).join('')}</div></div>`;
  h+=`<div class="seg g5sw" style="margin:14px 0 4px"><button class="${v==='et'?'on':''}" data-a="g5View" data-k="et">Nach Etappe</button><button class="${v==='st'?'on':''}" data-a="g5View" data-k="st">Nach Stand</button></div>`;
  if(!L.length)h+=`<div class="card mut" style="padding:16px;margin-top:12px">Hier ist noch nichts.</div>`;
  else if(v==='st'){UI.g5All=UI.g5All||{};const grp=all?[f]:['pd','tp','pr'];
   grp.forEach(s=>{const G=L.filter(x=>x.st===s).sort((a,b)=>(a.i-b.i)||(b.v-a.v));if(!G.length)return;const key=g+':'+s;const sh=UI.g5All[key]?G:G.slice(0,8);const sum=G.reduce((a,x)=>a+x.v,0);const lb=G5_ST.find(z=>z[0]===s)[1];
    h+=`<div class="g5sec"><span class="g5dot g5${s}"></span>${lb}<span class="r num">${gE(sum)}</span></div><div class="card g5grp">${sh.map(x=>g5Item(x,all)).join('')}${G.length>sh.length?`<button class="g5more" data-a="g5More" data-k="${key}">+ ${G.length-sh.length} weitere · alle zeigen</button>`:''}</div>`})}
- else{const no=stageNo();const by=new Map();L.forEach(x=>{const k=x.i;if(!by.has(k))by.set(k,[]);by.get(k).push(x)});let lc;
-  const rows=[...by.entries()].sort((a,b)=>a[0]-b[0]);let open=false;
+ else{const no=stageNo();const by=new Map();L.forEach(x=>{const k=x.i;if(!by.has(k))by.set(k,[]);by.get(k).push(x)});let lc;UI.g5Exp=UI.g5Exp||{};
+  const rows=[...by.entries()].sort((a,b)=>a[0]-b[0]);let open=false;const KO=Object.keys(G5_CAT);
   rows.forEach(([i,X])=>{const st=S.stages[i];const c=st?st.country:null;if(c!==lc){if(open)h+='</div>';h+=`<div class="g5sec">${c?cname(c):'Ohne Etappe'}<span class="r num">${gE(L.filter(x=>(S.stages[x.i]||{}).country===c&&x.i>=0||(!c&&x.i<0)).reduce((a,x)=>a+x.v,0))}</span></div><div class="card g5grp">`;open=true;lc=c}
-   const q={pd:0,tp:0,pr:0};X.forEach(x=>q[x.st]+=x.v);const t2=q.pd+q.tp+q.pr;const parts=G5_ST.filter(([s])=>q[s]>0.5).map(([s,lb])=>`<span class="g5pt"><i class="g5${s}"></i>${lb==='Prognose'?'Prognose':lb.toLowerCase()} ${gE(q[s])}</span>`).join('');
-   const x0=X[0];let lab=st?pname(st):x0.lab;if(g==='t'&&st&&S.stages[x0.di]&&x0.di!==i)lab=`${pname(st)} → ${pname(S.stages[x0.di])}`;
-   const nav=all?(st?`data-a="sgGo" data-k="${st.id}"`:'data-a="gTab" data-k="ex"'):X.length===1?g5Nav(x0):g5Nav(Object.assign({},x0,{k:g==='a'?'d':g}));
-   h+=`<button class="g5it" ${nav}><span class="g5no">${st?no[st.id]:'·'}</span><span class="sp"><span class="t">${esc(lab)}${X.length>1&&g!=='d'?` <span class="mut">· ${X.length} Posten</span>`:''}</span><span class="s g5pts">${parts}</span></span><b class="num">${gE(t2)}</b></button>`});
+   X.sort((a,b)=>(KO.indexOf(a.k)-KO.indexOf(b.k))||(b.v-a.v));const t2=X.reduce((a,x)=>a+x.v,0);const x0=X[0];
+   let lab=st?pname(st):x0.lab;if(g==='t'&&st&&S.stages[x0.di]&&x0.di!==i)lab=`${pname(st)} → ${pname(S.stages[x0.di])}`;
+   // Zeile 2: auf Sammelseiten die Kategorien, sonst Stand bzw. Herkunft
+   let sub;if(all)sub=KO.filter(k=>X.some(x=>x.k===k)).map(k=>`<span class="g5pt">${ic(G5_CAT[k][1],12,2.2)}${G5_CAT[k][0]} ${gE(X.filter(x=>x.k===k).reduce((a,x)=>a+x.v,0))}</span>`).join('');
+   else if(f)sub=X.length===1?`<span class="g5pt">${esc(x0.lab)}</span>${g5TagH(x0)}`:Object.keys(G5_TAG).map(q=>{const n=X.filter(x=>!x.nb&&x.src===q).length;return n?`<span class="g5pt">${n} ${G5_TAG[q][0]}</span>`:''}).join('')+(X.some(x=>x.nb)?`<span class="g5pt" style="color:var(--warn)">gebucht ohne Betrag</span>`:'');
+   else{const q={pd:0,tp:0,pr:0};X.forEach(x=>q[x.st]+=x.v);sub=G5_ST.filter(([s2])=>q[s2]>0.5).map(([s2,lb])=>`<span class="g5pt"><i class="g5${s2}"></i>${s2==='pr'?'Prognose':lb.toLowerCase()} ${gE(q[s2])}</span>`).join('')}
+   const key=g+'|'+(f||'')+'|'+i;const op=!!UI.g5Exp[key];const multi=X.length>1;
+   const head=`<span class="g5no">${st?no[st.id]:'·'}</span><span class="sp"><span class="t">${esc(lab)}${multi?` <span class="mut">· ${g5Pl(X.length,'Posten','Posten')}</span>`:''}</span><span class="s g5pts">${sub}</span></span><b class="num">${gE(t2)}</b>`;
+   if(!multi&&!all){h+=`<div class="g5er"><button class="g5it" ${g5Nav(x0)}>${head}${ic('chev',15,2.2)}</button></div>`;return}
+   h+=`<div class="g5er${op?' op':''}"><button class="g5it" data-a="g5Exp" data-k="${key}">${head}<span class="g5chv">${ic('down',16,2.2)}</span></button>`;
+   if(op)h+=`<div class="g5sub">${X.map(x=>`<button class="g5si" ${g5Nav(x)}><span class="g5sic">${all?ic(G5_CAT[x.k][1],14,2.1):`<i class="g5${x.st}"></i>`}</span><span class="sp"><span class="t">${esc(x.lab)}</span><span class="s">${x.k==='d'||!all?'':G5_CAT[x.k][0]+' · '}${x.sub||''}${g5TagH(x)}</span></span><b class="num">${gE(x.v)}</b></button>`).join('')}${st?`<button class="g5go" data-a="sgGo" data-k="${st.id}">Etappe ${no[st.id]} öffnen${ic('chev',13,2.2)}</button>`:''}</div>`;
+   h+='</div>'});
   if(open)h+='</div>'}
  h+=`<div class="g5def"><b>So zu lesen:</b> <i class="g5pd"></i>Bezahlt = Geld ist schon weg. <i class="g5tp"></i>Zu zahlen = gebucht, Betrag steht fest. <i class="g5pr"></i>Prognose = noch nicht gebucht; „eigener Betrag“ habt ihr eingetragen, „KI-Schätzung“ kommt aus der Preissuche, „App-Schätzung“ ist grob nach Strecke bzw. Land. Schätz-Stufe ${esc(g5Tier())}.</div>`;
  return h}
@@ -8462,6 +8487,7 @@ function g5TierSheet(){const t=UI.caT||'mid';const sc=UI.gSc||'all';const as=caA
 Object.assign(window.KIA,{
  gCat:(el)=>{UI.g5All={};go(UI.tab,[...UI.stack,{k:'cost',g:el.dataset.k,f:el.dataset.f||null,sc:UI.gSc||'all'}]);window.scrollTo(0,0)},
  g5View:(el)=>{UI.g5v=el.dataset.k;UI.keepY=true;render()},
+ g5Exp:(el)=>{UI.g5Exp=UI.g5Exp||{};UI.g5Exp[el.dataset.k]=!UI.g5Exp[el.dataset.k];UI.keepY=true;render()},
  g5More:(el)=>{UI.g5All=UI.g5All||{};UI.g5All[el.dataset.k]=1;UI.keepY=true;render()},
  g5Tier:()=>g5TierSheet(),
  g5TierSet:(el)=>{UI.caT=el.dataset.k;closeSheet();UI.keepY=true;render()},
