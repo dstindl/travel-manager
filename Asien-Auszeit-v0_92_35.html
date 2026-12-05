@@ -1034,6 +1034,17 @@ html.dark .seg.tg2 button.on.pos{color:#0f1a12}
 .sgsug .card.cn.top{border:1.5px solid color-mix(in srgb,var(--ki) 55%,var(--line))}
 .sgsug .card.cn .cnt{font-size:17px;font-weight:700;letter-spacing:-.01em}
 .sgsug .card.cn .cnp b{font-size:18px}
+/* Reihenfolge: Konflikt sofort sichtbar */
+.srow.srbad{background:color-mix(in srgb,var(--err) 9%,var(--card))!important;box-shadow:inset 3px 0 0 var(--err)!important}
+.srbadt{display:flex;align-items:center;gap:5px;margin-top:4px;color:var(--err);font-weight:600}
+.btn.srdis{opacity:.45}
+.sortfl{position:fixed;left:12px;right:12px;bottom:calc(86px + env(safe-area-inset-bottom));z-index:40;background:var(--card);border:1.5px solid var(--err);border-radius:18px;padding:12px 14px 12px;box-shadow:0 10px 30px rgba(0,0,0,.22)}
+.sortflt{display:flex;gap:8px;align-items:flex-start;font-size:13px;line-height:1.45;color:var(--ink)}.sortflt svg{color:var(--err);flex:none;margin-top:2px}
+.sortflb{display:flex;gap:8px;margin-top:10px}.sortflb .btn{flex:1}
+.sortfl.shk{animation:srshk .4s}
+@keyframes srshk{0%,100%{transform:translateX(0)}20%{transform:translateX(-8px)}40%{transform:translateX(8px)}60%{transform:translateX(-5px)}80%{transform:translateX(5px)}}
+.sortc>.srow.srbad:last-child{border-bottom-left-radius:inherit;border-bottom-right-radius:inherit}.sortc>.srow.srbad:first-child{border-top-left-radius:inherit;border-top-right-radius:inherit}
+.sruns{margin:-4px 0 14px}.srun{display:flex;align-items:center;gap:8px;padding:9px 12px;border-radius:12px;background:color-mix(in srgb,var(--warn) 12%,var(--card));font-size:13px;line-height:1.4;margin-bottom:6px}.srun svg{color:var(--warn);flex:none}.srun .tb{flex:none}
 </style></head><body>
 <main id="main"></main>
 <button class="fab" id="fab" data-a="plus" hidden aria-label="Hinzufügen"></button>
@@ -1910,9 +1921,10 @@ function prCands(c){const out=[];S.stages.forEach((st,i)=>{if(st.gap||st.country
    Etappen-Assistent, KI-Zentrale. Arbeitet mit denselben Reisedaten wie 0.81.
    Vor der ersten Änderung eines Tages wird eine Tagessicherung angelegt.
    ====================================================== */
-const APP_VERSION='0.92_34';
+const APP_VERSION='0.92_35';
 const CHANGELOG=[
- {v:'0.92_34',d:'05.12.2026',items:['Route: Ein Tipp auf einen Transfer (Kopf oder Strecke) öffnet jetzt die neue Transfer-Seite, ein Tipp auf die Unterkunft die neue Unterkunft-Seite – statt der alten Formulare. Zurück führt wieder in die Route.']},
+ {v:'0.92_35',d:'05.12.2026',items:['Reihenfolge ändern: Passt ein fixiertes Datum nicht mehr, wird die Etappe sofort rot markiert – mit fixiertem und neuem Datum','Schwebendes Fenster mit „Fixierung aufheben“ und „Aufheben und fertig“; die Fixierung wird erst beim Übernehmen gelöst und lässt sich rückgängig machen']},
+{v:'0.92_34',d:'05.12.2026',items:['Route: Ein Tipp auf einen Transfer (Kopf oder Strecke) öffnet jetzt die neue Transfer-Seite, ein Tipp auf die Unterkunft die neue Unterkunft-Seite – statt der alten Formulare. Zurück führt wieder in die Route.']},
  {v:'0.92_33',d:'05.12.2026',items:['Transfer als eigene Seite – aufgebaut wie die Unterkunft: Kopfkarte mit Status, Verkehrsmittel und Anbieter, einer Fahrkarte mit Abfahrt, Ankunft, Dauer und Kilometern (bei mehreren Teilstrecken der ganze Verlauf mit Umstiegen), Preis und Schnellaktionen. Darunter Buchung mit den Schaltern gebucht/bezahlt, Strecke sowie Kosten und Notiz – bei mehreren Teilstrecken je Strecke eine Gruppe. Öffnet sich über die Kachel „Weiterreise“ und die Tage auf der Etappen-Seite.','KI-Vorschläge im gleichen Aufbau: Unterkunft-Vorschläge und Verbindungen haben oben den Umschalter „Eure Unterkunft / Vorschläge“ bzw. „Euer Transfer / Verbindungen“, die Suchkarte ist als KI-Karte hervorgehoben, die Empfehlung hat einen lila Rahmen.']},
  {v:'0.92_32',d:'05.12.2026',items:['Etappen-Seite neu: Kopf mit Nummer, Fortschrittsring, Zeitraum, Nächten und Karte. Darunter der nächste Schritt, „Auf einen Blick“ mit vier Kacheln (Unterkunft, Ausflüge, Weiterreise, Kosten) und die Tage der Etappe – Ankunft, Check-in, Ausflüge, Check-out und Weiterreise mit Uhrzeit, freie Tage mit KI-Tagesplan und das Wetter je Tag.','Unterkunft als eigene Seite: Kopfkarte mit Status, Bewertung, Check-in und Check-out, Preis mit Ø pro Nacht und Schnellaktionen. Darunter Buchung, Kosten sowie Adresse und Notiz als übersichtliche Gruppen – gebucht und bezahlt lassen sich direkt umschalten. Das Formular ist in Abschnitte gegliedert.','Schalter „gebucht“ und „bezahlt“ überall gleich: links „offen“ (gelb), rechts das Erledigte (grün mit Häkchen).']},
  {v:'0.92_31',d:'05.12.2026',items:['Kostenanalyse klarer: „Was fest ist – und was gerechnet wird“ zeigt Fest (gebucht oder schon ausgegeben), Geplant (eigener Betrag), Geschätzt (KI) und Puffer mit Betrag und Anteil. Neu sind der Durchschnitt je Kategorie (pro Nacht, Transfer, Ausflug und Tag) und je Land die Ø-Werte; ein Land antippen zeigt jede Etappe mit Unterkunft, Ausflügen, Tagesausgaben und Weiterreise – jeder Betrag mit seiner Herkunft (fest, geplant, KI, App).','Rechnung: Transfers zählen zum Land, in dem sie beginnen (wie die Blöcke der Route), die Anreise ab Zuhause zu keinem Land. Ausflug und Transfer dorthin sind getrennte Posten. Unter „Annahmen“ lassen sich die Transfers je Stufe einstellen – vorbelegt Low günstigste, Ausgewogen wie in den Einstellungen, Oben schnellste.','Einstellungen → Transfers: Vorliebe Günstigste, Ausgewogen oder Schnellste für die Empfehlung bei Verbindungen und Transfers zu Ausflügen. „Automatisch neu ermitteln“: Ändert sich eine Etappe, sucht Claude ungebuchte Transfers im Hintergrund neu und übernimmt die passende Verbindung (nicht gebucht, Kennzeichen „KI · neu“). Gebuchte bleiben und werden rot markiert.','Zeitraum einer Etappe: Anreise und Abreise lassen sich fixieren. Durchreise mit 0 Nächten geht jetzt auch beim Hinzufügen einer Etappe und für die Etappe davor.']},
@@ -8223,6 +8235,36 @@ vConn=(v0=>function(top){const h=v0.apply(this,arguments);const i=S.stages.findI
 // Route: Tipp auf einen Transfer bzw. die Unterkunft öffnet die neuen Seiten (statt der alten Formulare)
 trCardH=(c0=>function(d,st,L){const h=c0.apply(this,arguments);if(!h||!st)return h;return h.replace(/data-a="leg" data-k="\d+" data-j="\d+"/g,`data-a="sgGo" data-k="${st.id}" data-t="t"`)})(trCardH);
 vRoute=(v0=>function(){const h=v0.apply(this,arguments);return h.replace(/<button class="sub rt([^"]*)" data-a="stay" data-k="(\d+)"/g,(m,c,k)=>`<button class="sub rt${c}" data-a="sgGo" data-k="${S.stages[+k]?S.stages[+k].id:''}" data-t="u"`)})(vRoute);
+
+// ===================== Reihenfolge ändern: Konflikt mit fixiertem Datum sofort rot, schwebendes Fenster mit Lösung =====================
+// Das Lösen der Fixierung wird erst bei „Übernehmen“ wirksam (Abbrechen lässt alles, wie es war).
+sortPlan=function(){const ids=UI.sort.order;const un=UI.sort.unpin||{};
+ const copy=S.stages.filter(s=>!s.gap).map(x=>{const y={...x};if(un[x.id+':from'])delete y.pinFrom;if(un[x.id+':to'])delete y.pinTo;return y});
+ const m=new Map(copy.map(s=>[s.id,s]));const c=ids.map(id=>m.get(id)).filter(Boolean);const g=fillGaps(c);if(g.order)return {B:g.order};const v=pinCheck(c);return v?{fail:v}:{B:c}};
+const sortPinTxt=f=>{const pn=pname(f.s)||byId(f.s.placeId)?.name||'';return `${f.which==='from'?'Anreise':'Abreise'} ${esc(pn)} ist auf ${dl(pd(f.exp))} fixiert`};
+vSort=(v0=>function(){let h=v0.apply(this,arguments);const U=UI.sort.unpin||{};const uk=Object.keys(U);
+ if(uk.length){const ln=uk.map(k=>{const [id,w]=k.split(':');const st=S.stages.find(x=>x.id===id);if(!st)return '';return `<div class="srun">${ic('lock',13,2.3)}<span class="sp">${w==='from'?'Anreise':'Abreise'} ${esc(pname(st))} ${dl(pd(w==='from'?st.pinFrom:st.pinTo))} – Fixierung wird bei „Fertig“ gelöst</span><button class="tb" data-a="sortRepin" data-k="${k}">Zurück</button></div>`}).join('');
+  const m='<div class="sec"';const k=h.indexOf(m);if(k>=0)h=h.slice(0,k)+`<div class="sruns">${ln}</div>`+h.slice(k)}
+ let P;try{P=sortPlan()}catch(e){return h}if(!P||!P.fail)return h;const f=P.fail;const id=f.s.id;
+ h=h.replace(`<div class="row srow" data-sid="${id}" style="`,`<div class="row srow srbad" data-sid="${id}" style="`);
+ h=h.replace(/(<div class="row srow srbad"[\s\S]*?<div class="small mut" style="margin-top:2px">)([^<]*)(<\/div>)/,(m,a,b,c)=>`${a}${b}${c}<div class="small srbadt">${ic('lock',12,2.3)}${f.which==='from'?'Anreise':'Abreise'} fixiert ${dl(pd(f.exp))} – wäre ${dl(pd(f.act))}</div>`);
+ h=h.replace('<button class="btn p sm" data-a="sortDone">Fertig</button>','<button class="btn p sm srdis" data-a="sortDone">Fertig</button>');
+ h+=`<div style="height:150px"></div><div class="sortfl" id="sortFl"><div class="sortflt">${ic('lock',15,2.3)}<span>So passt es nicht: ${sortPinTxt(f)} und würde auf ${dl(pd(f.act))} rutschen.</span></div>
+  <div class="sortflb"><button class="btn sm" data-a="sortUnpin" data-k="${id}" data-w="${f.which}">Fixierung aufheben</button><button class="btn sm p" data-a="sortUnpinDone" data-k="${id}" data-w="${f.which}">Aufheben und fertig</button></div></div>`;
+ return h})(vSort);
+Object.assign(window.KIA,{
+ sortUnpin:(el)=>{const U=UI.sort.unpin=UI.sort.unpin||{};U[el.dataset.k+':'+el.dataset.w]=1;UI.keepY=true;render()},
+ sortRepin:(el)=>{const U=UI.sort.unpin||{};delete U[el.dataset.k];UI.keepY=true;render()},
+ sortUnpinDone:(el)=>{const U=UI.sort.unpin=UI.sort.unpin||{};U[el.dataset.k+':'+el.dataset.w]=1;UI.keepY=true;render();const P=sortPlan();if(P.fail)return;KIA.sortDone()},
+ sortDone:(d0=>function(){let P;try{P=sortPlan()}catch(e){}if(P&&P.fail){const e=document.getElementById('sortFl');if(e){e.classList.remove('shk');void e.offsetWidth;e.classList.add('shk')}navigator.vibrate&&navigator.vibrate([20,40,20]);return}
+  if(!sortMoved().size&&UI.sort.unpin&&Object.keys(UI.sort.unpin).length){sortSummary();return}return d0.apply(this,arguments)})(window.KIA.sortDone),
+ // Übernehmen: erst die gelösten Fixierungen entfernen, Rückgängig stellt sie wieder her
+ sortApply:(a0=>function(){const U=UI.sort&&UI.sort.unpin;if(!U||!Object.keys(U).length)return a0.apply(this,arguments);const snap=JSON.stringify(S.stages);
+  Object.keys(U).forEach(k=>{const [id,w]=k.split(':');const s=S.stages.find(x=>x.id===id);if(s){if(w==='from')delete s.pinFrom;else delete s.pinTo}});
+  const r=a0.apply(this,arguments);setTimeout(()=>{UI.undo=()=>{S.stages=JSON.parse(snap);save();render()}},120);return r})(window.KIA.sortApply),
+});
+// Hinweis im Übernehmen-Blatt
+sortSummary=(s0=>function(){const r=s0.apply(this,arguments);try{const U=UI.sort&&UI.sort.unpin;if(U&&Object.keys(U).length&&$('#sheet [data-a=sortApply]')){const m=$('#sheet .mut');const n=Object.keys(U).length;if(m)m.insertAdjacentHTML('afterend',`<div class="small" style="margin:-6px 2px 12px;display:flex;gap:6px;align-items:center;color:var(--warn)">${ic('lock',13,2.3)}${n===1?'Eine Fixierung wird':n+' Fixierungen werden'} dabei gelöst.</div>`)}}catch(e){}return r})(sortSummary);
 // ---------- Start ----------
 applyTheme();
 (function start(){let raw=null;try{raw=localStorage.getItem(STORE)}catch(e){}
