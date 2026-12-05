@@ -1011,6 +1011,29 @@ html.dark .seg.tg2 button.on.pos{color:#0f1a12}
 .sgfh{font-size:11.5px;font-weight:700;letter-spacing:.05em;text-transform:uppercase;color:var(--ink3);margin:10px 2px 2px}
 .seg.tg2 button{display:inline-flex;align-items:center;justify-content:center;gap:5px}
 .seg.tg2 button .tgck svg{display:block}
+/* ===== Transfer-Seite ===== */
+.tno2{width:26px;height:26px;border-radius:13px;border:1.5px dashed var(--line);display:inline-flex;align-items:center;justify-content:center;font-size:10.5px;font-weight:700;color:var(--ink2);flex:none}
+.mico{width:34px;height:34px;border-radius:11px;display:inline-flex;align-items:center;justify-content:center;background:var(--chip);color:var(--ink);flex:none}
+.tkt{margin-top:14px;padding:12px 12px 10px;border-radius:14px;background:var(--chip)}
+.tkt .r{display:grid;grid-template-columns:58px 20px 1fr;column-gap:8px}
+.tkt .tm{font-size:15px;font-weight:700;text-align:right;font-variant-numeric:tabular-nums;line-height:1.2}
+.tkt .tm small{display:block;font-size:10.5px;color:var(--ink3);font-weight:600;white-space:nowrap}
+.tkt .ax{display:flex;flex-direction:column;align-items:center}
+.tkt .dot{display:block;width:11px;height:11px;border-radius:6px;border:2.5px solid var(--ink);background:var(--chip);margin-top:4px;flex:none}
+.tkt .dot.f{background:var(--ink)}
+.tkt .ln{display:block;flex:1;width:2px;background:color-mix(in srgb,var(--ink) 25%,transparent);min-height:12px}
+.tkt .ln.dash{background:repeating-linear-gradient(to bottom,color-mix(in srgb,var(--ink) 25%,transparent) 0 4px,transparent 4px 8px)}
+.tkt .pl{font-size:14px;font-weight:600;padding:1px 0 8px;line-height:1.25;min-width:0}.tkt .pl small{display:block;font-size:11.5px;color:var(--ink3);font-weight:400;margin-top:1px}
+.tkt .r.mid .pl{padding:2px 0 8px}.tkt .dur{font-size:12px;color:var(--ink2);font-weight:500}
+.seg2{display:inline-flex;align-items:center;gap:6px;font-size:12px;font-weight:600;padding:5px 9px;border-radius:9px;background:var(--card);color:var(--ink);max-width:100%;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.seg2.g svg{color:var(--ok)}.seg2.o svg{color:var(--warn)}
+.sgstay.sger{border-color:var(--err)}
+/* ===== KI-Vorschläge im Aufbau der Kopfkarte ===== */
+.sgsug .card.kcard,.sgsug .card.crit{border-color:color-mix(in srgb,var(--ki) 30%,var(--line));background:linear-gradient(180deg,var(--kis),var(--card) 80%)}
+.sgsug .card.cn{border-radius:18px;padding:16px 16px 14px}
+.sgsug .card.cn.top{border:1.5px solid color-mix(in srgb,var(--ki) 55%,var(--line))}
+.sgsug .card.cn .cnt{font-size:17px;font-weight:700;letter-spacing:-.01em}
+.sgsug .card.cn .cnp b{font-size:18px}
 </style></head><body>
 <main id="main"></main>
 <button class="fab" id="fab" data-a="plus" hidden aria-label="Hinzufügen"></button>
@@ -1887,8 +1910,9 @@ function prCands(c){const out=[];S.stages.forEach((st,i)=>{if(st.gap||st.country
    Etappen-Assistent, KI-Zentrale. Arbeitet mit denselben Reisedaten wie 0.81.
    Vor der ersten Änderung eines Tages wird eine Tagessicherung angelegt.
    ====================================================== */
-const APP_VERSION='0.92_32';
+const APP_VERSION='0.92_33';
 const CHANGELOG=[
+ {v:'0.92_33',d:'05.12.2026',items:['Transfer als eigene Seite – aufgebaut wie die Unterkunft: Kopfkarte mit Status, Verkehrsmittel und Anbieter, einer Fahrkarte mit Abfahrt, Ankunft, Dauer und Kilometern (bei mehreren Teilstrecken der ganze Verlauf mit Umstiegen), Preis und Schnellaktionen. Darunter Buchung mit den Schaltern gebucht/bezahlt, Strecke sowie Kosten und Notiz – bei mehreren Teilstrecken je Strecke eine Gruppe. Öffnet sich über die Kachel „Weiterreise“ und die Tage auf der Etappen-Seite.','KI-Vorschläge im gleichen Aufbau: Unterkunft-Vorschläge und Verbindungen haben oben den Umschalter „Eure Unterkunft / Vorschläge“ bzw. „Euer Transfer / Verbindungen“, die Suchkarte ist als KI-Karte hervorgehoben, die Empfehlung hat einen lila Rahmen.']},
  {v:'0.92_32',d:'05.12.2026',items:['Etappen-Seite neu: Kopf mit Nummer, Fortschrittsring, Zeitraum, Nächten und Karte. Darunter der nächste Schritt, „Auf einen Blick“ mit vier Kacheln (Unterkunft, Ausflüge, Weiterreise, Kosten) und die Tage der Etappe – Ankunft, Check-in, Ausflüge, Check-out und Weiterreise mit Uhrzeit, freie Tage mit KI-Tagesplan und das Wetter je Tag.','Unterkunft als eigene Seite: Kopfkarte mit Status, Bewertung, Check-in und Check-out, Preis mit Ø pro Nacht und Schnellaktionen. Darunter Buchung, Kosten sowie Adresse und Notiz als übersichtliche Gruppen – gebucht und bezahlt lassen sich direkt umschalten. Das Formular ist in Abschnitte gegliedert.','Schalter „gebucht“ und „bezahlt“ überall gleich: links „offen“ (gelb), rechts das Erledigte (grün mit Häkchen).']},
  {v:'0.92_31',d:'05.12.2026',items:['Kostenanalyse klarer: „Was fest ist – und was gerechnet wird“ zeigt Fest (gebucht oder schon ausgegeben), Geplant (eigener Betrag), Geschätzt (KI) und Puffer mit Betrag und Anteil. Neu sind der Durchschnitt je Kategorie (pro Nacht, Transfer, Ausflug und Tag) und je Land die Ø-Werte; ein Land antippen zeigt jede Etappe mit Unterkunft, Ausflügen, Tagesausgaben und Weiterreise – jeder Betrag mit seiner Herkunft (fest, geplant, KI, App).','Rechnung: Transfers zählen zum Land, in dem sie beginnen (wie die Blöcke der Route), die Anreise ab Zuhause zu keinem Land. Ausflug und Transfer dorthin sind getrennte Posten. Unter „Annahmen“ lassen sich die Transfers je Stufe einstellen – vorbelegt Low günstigste, Ausgewogen wie in den Einstellungen, Oben schnellste.','Einstellungen → Transfers: Vorliebe Günstigste, Ausgewogen oder Schnellste für die Empfehlung bei Verbindungen und Transfers zu Ausflügen. „Automatisch neu ermitteln“: Ändert sich eine Etappe, sucht Claude ungebuchte Transfers im Hintergrund neu und übernimmt die passende Verbindung (nicht gebucht, Kennzeichen „KI · neu“). Gebuchte bleiben und werden rot markiert.','Zeitraum einer Etappe: Anreise und Abreise lassen sich fixieren. Durchreise mit 0 Nächten geht jetzt auch beim Hinzufügen einer Etappe und für die Etappe davor.']},
  {v:'0.92_30',d:'01.12.2026',items:['Route in Blöcken: Jede Etappe bildet mit ihrer Weiterreise eine Karte – der Transfer beginnt ja dort (z. B. Etappe 2 und T2). Zwischen den Blöcken liegt eine Lücke mit der gestrichelten Linie, so ist der Sprung zur nächsten Etappe klar. Die Anreise steht allein davor, die Einreise-Hinweise zwischen den Blöcken.','Transfers wie Etappen aufgebaut: Die Nummer (T2) steht links im gestrichelten Kreis, der Titel heißt „Anreise“ oder „Weiterreise“. Darunter der Tag und jede Strecke als eigene Zeile mit ihrem Verkehrsmittel (z. B. „Bus · 08:30“, darunter von → nach) – Status-Farbe und Gebucht/Bezahlt hängen an der Strecke.']},
@@ -8123,6 +8147,78 @@ staySheet=(s0=>function(i){const r=s0.apply(this,arguments);try{const S0=$('#she
  B.after(C);[...segBox('status'),...segBox('paid'),box('hCode'),box('hLink')].forEach(e=>e&&C.append(e));
  C.after(K);const mc=S0.querySelector('#hCost');const mb=mc&&(mc.closest('.frow')||mc.closest('label')||mc.parentElement);if(mb)K.append(mb);
  tgFix(S0)}catch(e){}return r})(staySheet);
+
+// ===================== Transfer als eigene Seite · KI-Vorschläge im gleichen Aufbau =====================
+// Navigation: aus dem Überblick hinein = neue Ebene; Wechsel Euer … / Vorschläge = gleiche Ebene (ersetzen bzw. zurück)
+KIA.sgGo=(el)=>{const id=el.dataset.k;const t=el.dataset.t||undefined;const top=UI.stack[UI.stack.length-1];const nx={k:'stage',id,tab:t};
+ if(top&&top.k==='stage'&&top.tab)go(UI.tab,[...UI.stack.slice(0,-1),nx]);else go(UI.tab,[...UI.stack,nx])};
+KIA.sgSw=(el)=>{const tgt=JSON.parse(el.dataset.to);const S0=UI.stack;const prev=S0[S0.length-2];
+ if(prev&&Object.keys(tgt).every(k=>prev[k]===tgt[k]))return goBack();go(UI.tab,[...S0.slice(0,-1),tgt])};
+const sgSwA=o=>`data-a="sgSw" data-to='${JSON.stringify(o)}'`;
+// Transfer: Schalter direkt auf der Seite
+KIA.sgLegTg=(el)=>{const i=+el.dataset.i,j=+el.dataset.j;const st=S.stages[i];const l=st&&legsOf(st)[j];if(!l)return;const f=el.dataset.f,v=el.dataset.v;
+ if(f==='status'){l.status=v;if(v==='gebucht'){delete l.rw;delete l.redo}}else l.paid=v==='1';delete l.auto;save();UI.keepY=true;render();
+ toast(f==='status'?(v==='gebucht'?'Als gebucht markiert.':'Wieder offen.'):(v==='1'?'Als bezahlt markiert.':'Als nicht bezahlt markiert.'))};
+const sgTg2=(a,f,on,l1)=>`<span class="tgs2"><button class="${on?'':'on o'}" ${a} data-f="${f}" data-v="${f==='status'?'offen':'0'}">offen</button><button class="${on?'on g':''}" ${a} data-f="${f}" data-v="${f==='status'?'gebucht':'1'}">${on?ic('check',12,2.8):''}${l1}</button></span>`;
+const sgGr=(k,v,a,mut,icn)=>`<button class="sggr" ${a}><span class="k">${k}</span><span class="v ${mut?'mut':''}">${v}</span><span class="chev">${ic(icn||'chev',15)}</span></button>`;
+const sgDur=m=>m==null?'':m>=60?`${Math.floor(m/60)} h${m%60?' '+String(m%60).padStart(2,'0'):''}`:`${m} min`;
+function sgLegName(l){const M=MODES[l.mode]||MODES.car;return [M[1]+(l.no?' '+esc(l.no):''),l.airline||l.op?esc(l.airline||l.op):''].filter(Boolean).join(' · ')}
+function vTrf(i){const d=stagesDated()[i];const st=S.stages[i];const L=legsOf(st);const first=sgPrev(i)<0;const lab=trLabel(st,0).replace(/\.\d+$/,'');
+ const I0=trInfo(d,null,0),In=trInfo(d,null,Math.max(0,L.length-1));const nmA=first?'Frankfurt':pname(S.stages[sgPrev(i)]);
+ let o=`<div class="sgtop">${backBtn()}<span class="sp"></span>${L.length?`<button class="ib" data-a="leg" data-k="${i}" data-j="0" aria-label="Bearbeiten">${ic('pen',20)}</button>`:''}</div>`;
+ o+=`<div class="sgst"><span class="tno2">${esc(lab)}</span><b>${first?'Anreise':'Weiterreise'}</b><span class="mut">${esc(nmA)} → ${esc(pname(st))}</span></div>`;
+ o+=`<div class="seg" style="margin:4px 0 14px"><button class="on">Euer Transfer</button><button data-a="cnOpen" data-k="${i}" data-j="0" style="color:var(--ki);display:inline-flex;align-items:center;justify-content:center;gap:5px">${ic('spark',13,2.2)}Verbindungen</button></div>`;
+ if(!L.length)return o+`<div class="card sgempty"><div style="font-weight:600;font-size:15px">${st.noTr?'Kein Transfer nötig':'Noch kein Transfer'}</div><div class="small mut" style="margin-top:4px">${esc(nmA)} → ${esc(pname(st))} · ${dl(d.from)}</div><div class="fbtn" style="margin:12px 0 0"><button class="btn sm kio" data-a="cnOpen" data-k="${i}" data-j="0">${ic('spark',14,2.2)}Verbindungen mit KI</button><button class="btn sm" data-a="legAdd" data-k="${i}">${ic('plus',14,2.2)}Selbst eintragen</button></div></div>`;
+ const nB=L.filter(l=>l.status==='gebucht').length;const allB=nB===L.length;const allP=L.every(l=>sgPaid(l));const tot=L.reduce((a,l)=>a+(eurOf(l)||0),0);const anyV=L.some(l=>eurOf(l)!=null);
+ const date=l=>l.date?pd(l.date):d.from;const multi=L.length>1;const er=L.some(l=>l.rw||l.rwD);
+ // Fahrkarte
+ let tk='';L.forEach((l,j)=>{const I=trInfo(d,null,j);const M=MODES[l.mode]||MODES.car;const dt=date(l);
+  if(j===0)tk+=`<div class="r"><div class="tm">${l.dep?esc(l.dep):'–'}<small>${WD[dt.getDay()]} ${dl(dt).replace(/^\S+\s/,'')}</small></div><div class="ax"><i class="dot"></i><i class="ln"></i></div><div class="pl">${esc(I.from)}<small>${j===0&&!first&&st.stay?'':''}${esc(l.from&&l.from!==I.from?l.from:'')}</small></div></div>`;
+  else{const p=L[j-1];const wait=p.arr&&l.dep?(()=>{const a=p.arr.split(':').map(Number),b=l.dep.split(':').map(Number);const m=(b[0]*60+b[1])-(a[0]*60+a[1]);return m>0?sgDur(m)+' Umstieg':''})():'';
+   tk+=`<div class="r"><div class="tm">${p.arr?esc(p.arr):''}</div><div class="ax"><i class="dot"></i><i class="ln dash"></i></div><div class="pl">${esc(I.from)}<small>${wait}</small></div></div>`}
+  tk+=`<div class="r mid"><div class="tm">${j>0&&l.dep?esc(l.dep):''}</div><div class="ax"><i class="ln"></i></div><div class="pl">${multi?`<span class="seg2 ${l.status==='gebucht'?'g':'o'}">${ic(M[0],14)}${sgLegName(l)}${l.dur?' · '+esc(l.dur):''}</span>`:`<span class="dur">${[l.dur?esc(l.dur):'',I.km?'ca. '+I.km.toLocaleString('de-DE')+' km':''].filter(Boolean).join(' · ')||'Dauer offen'}</span>`}</div></div>`;
+  if(j===L.length-1)tk+=`<div class="r"><div class="tm">${l.arr?esc(l.arr):''}${l.arr?'':''}</div><div class="ax"><i class="dot f"></i></div><div class="pl">${esc(In.to)}<small>${st.stay&&st.stay.name&&st.stay.cin&&In.to===st.stay.name?'Check-in ab '+esc(st.stay.cin):''}</small></div></div>`});
+ const l0=L[0];const M0=MODES[l0.mode]||MODES.car;
+ const title=multi?[...new Set(L.map(l=>(MODES[l.mode]||MODES.car)[1]))].join(' + '):sgLegName(l0);
+ const sub=multi?`${dl(date(L[0]))}${dl(date(L[L.length-1]))!==dl(date(L[0]))?' → '+dl(date(L[L.length-1])):''} · ${L.length} Teilstrecken`:[l0.op&&l0.airline?esc(l0.op):'',l0.veh?esc(l0.veh):'',dl(date(l0))].filter(Boolean).join(' · ');
+ const maps=`https://www.google.com/maps/dir/?api=1&origin=${encodeURIComponent(I0.from)}&destination=${encodeURIComponent(In.to)}`;
+ const docK=st.id+':L0';const docL=L.find(l=>l.doc);
+ o+=`<div class="card sgstay${er?' sger':''}"><div class="sgpills">${multi?`<span class="sgp ${allB?'g':'o'}">${allB?ic('check',11,2.8):''}${allB?'gebucht':nB+' von '+L.length+' gebucht'}</span>`:sgPill(allB,'gebucht','offen')}${allB?sgPill(allP,'bezahlt','nicht bezahlt'):''}${l0.ki?`<span class="kif" style="margin-left:auto">${ic('spark',10,2.4)}KI</span>`:''}</div>
+  <div class="nm" style="display:flex;gap:10px;align-items:center">${multi?'':`<span class="mico">${ic(M0[0],18)}</span>`}${title}</div><div class="ad">${sub}</div>
+  ${er?`<div class="small" style="color:var(--err);margin-top:8px;line-height:1.4">${L.map(l=>trFlagLine(l)).join('').replace(/<[^>]+>/g,' ').trim()}</div>`:''}
+  <div class="tkt">${tk}</div>
+  <div class="sgpay"><div class="small mut" style="line-height:1.4">${multi?`${L.length} Teilstrecken`:`${l0.op?esc(l0.op):l0.airline?esc(l0.airline):'ohne Anbieter'}${l0.code?'<br>Code '+esc(l0.code):''}`}</div><div class="sum">${anyV?`<b>${L.some(l=>l.costEst)?'≈ ':''}${eur(tot)}</b><span>${multi?L.filter(l=>eurOf(l)!=null).map(l=>`${(MODES[l.mode]||MODES.car)[1]} ${l.costEst?'≈ ':''}${eur(eurOf(l))}`).join(' · '):paxN()>1?eur(tot/paxN())+' pro Person':''}</span>`:'<b class="mut" style="font-size:14px">ohne Betrag</b>'}</div></div>
+  <div class="sgacts"><a class="sgact" href="${maps}" target="_blank" rel="noopener">${ic('nav',18)}Route</a>${l0.link&&/^https?:\/\//.test(l0.link)?`<a class="sgact" href="${esc(l0.link)}" target="_blank" rel="noopener">${ic('link',18)}Buchung</a>`:`<button class="sgact" data-a="bkStart" data-kind="leg" data-i="${i}" data-j="0">${ic('spark',18,2.1)}Einlesen</button>`}${docL?`<button class="sgact" data-a="docOpen" data-k="${esc(st.id+':L'+L.indexOf(docL))}">${ic('book',18)}Bestätigung</button>`:`<button class="sgact" data-a="cnOpen" data-k="${i}" data-j="0">${ic('spark',18,2.1)}Vergleichen</button>`}<button class="sgact" data-a="leg" data-k="${i}" data-j="0">${ic('pen',18)}Bearbeiten</button></div></div>`;
+ // Gruppen je Strecke
+ L.forEach((l,j)=>{const I=trInfo(d,null,j);const a=`data-a="sgLegTg" data-i="${i}" data-j="${j}"`;const ed=`data-a="leg" data-k="${i}" data-j="${j}"`;const v=eurOf(l);
+  const head=multi?`<div class="sec">${sgLegName(l)}</div>`:`<div class="sec">Buchung</div>`;
+  let g=`<div class="sggr tg"><span class="k">Gebucht</span>${sgTg2(a,'status',l.status==='gebucht','gebucht')}</div>`;
+  if(l.status==='gebucht'||!multi)g+=`<div class="sggr tg"><span class="k">Bezahlt</span>${sgTg2(a,'paid',sgPaid(l),'bezahlt')}</div>`;
+  g+=sgGr('Anbieter',l.op||l.airline?esc([l.op,l.airline].filter(Boolean).join(' · ')):'–',ed,!(l.op||l.airline));
+  g+=l.code?sgGr('Buchungscode',esc(l.code),`data-a="sgCopy" data-v="${esc(l.code)}"`,false,'copy'):sgGr('Buchungscode','–',ed,true);
+  if(multi){g+=sgGr('Abfahrt',[l.dep?esc(l.dep):'',esc(I.from)].filter(Boolean).join(' · '),ed);g+=sgGr('Preis',v!=null?`${l.costEst?'≈ ':''}${eur(v)}${l.costEst?' <span class="kif">KI</span>':''}`:'–',ed,v==null)}
+  o+=head+`<div class="card sggrp">${g}</div>`;
+  if(!multi){o+=`<div class="sec">Strecke</div><div class="card sggrp">${sgGr('Von',esc(I.from),ed)}${sgGr('Nach',esc(I.to),ed)}${sgGr('Datum und Zeit',`${dl(date(l))}${l.dep?' · '+esc(l.dep):''}${l.arr?' – '+esc(l.arr):''}`,ed)}</div>`;
+   o+=`<div class="sec">Kosten und Notiz</div><div class="card sggrp">${sgGr('Gesamt',l.cost?`${esc(fmtCur(+l.cost,l.cur||'EUR'))}${l.cur&&l.cur!=='EUR'&&v!=null?` <span class="mut">≈ ${eur(v)}</span>`:''}${l.costEst?' <span class="kif">KI</span>':''}`:'–',ed,!l.cost)}${sgGr('Notiz',l.note?esc(l.note):'–',ed,!l.note)}</div>`}});
+ o+=`<div class="sgfoot"><button class="sglink" data-a="legAdd" data-k="${i}">${ic('plus',14,2.2)}Teilstrecke</button>${L.length===1&&!first?`<button class="sglink" data-a="legSplit" data-k="${i}">${ic('plane',14)}Flughafenwege</button>`:''}</div>`;
+ return o}
+vStage=(v0=>function(i){const top=UI.stack[UI.stack.length-1];if(top&&top.k==='stage'&&top.tab==='t')return vTrf(i);return v0.apply(this,arguments)})(vStage);
+// Überblick: Kachel „Weiterreise“ und Ankunft/Weiterreise in den Tagen öffnen die Transfer-Seite
+sgTiles=(t0=>function(i){let h=t0.apply(this,arguments);const nx=sgNext(i);if(nx>=0){const id=S.stages[nx].id;h=h.replace(new RegExp(`data-a="leg" data-k="${nx}" data-j="0"|data-a="step" data-k="${nx}" data-s="anreise"`),`data-a="sgGo" data-k="${id}" data-t="t"`)}return h})(sgTiles);
+sgDays=(t0=>function(i){let h=t0.apply(this,arguments);const nx=sgNext(i);const st=S.stages[i];h=h.replace(/data-a="leg" data-k="(\d+)" data-j="\d+"/g,(m,k)=>`data-a="sgGo" data-k="${S.stages[+k].id}" data-t="t"`);return h})(sgDays);
+// Nach Änderungen im Formular neu zeichnen
+legSave=(s0=>function(){const r=s0.apply(this,arguments);const top=UI.stack[UI.stack.length-1];if(top&&top.k==='stage'&&top.tab){UI.keepY=true;render()}return r})(legSave);
+
+// ---------- KI-Vorschläge: Kopf wie bei Unterkunft und Transfer ----------
+function sgSugHead(i,kind){const st=S.stages[i];const d=stagesDated()[i];
+ if(kind==='ho')return `<div class="sgtop">${backBtn()}<span class="sp"></span></div><div class="sgst"><span class="sgno sm ${i===focusIdx()?'a':''}">${stageNo()[st.id]}</span><b>${esc(pname(st))}</b><span class="mut">${dl(d.from)} – ${dl(d.to)} · ${d.nights?nN(d.nights):'Durchreise'}</span></div>
+  <div class="seg" style="margin:4px 0 14px"><button ${sgSwA({k:'stage',id:st.id,tab:'u'})}>Eure Unterkunft</button><button class="on" style="color:var(--ki);display:inline-flex;align-items:center;justify-content:center;gap:5px">${ic('spark',13,2.2)}Vorschläge</button></div>`;
+ const first=sgPrev(i)<0;const lab=trLabel(st,0).replace(/\.\d+$/,'');const nmA=first?'Frankfurt':pname(S.stages[sgPrev(i)]);
+ return `<div class="sgtop">${backBtn()}<span class="sp"></span></div><div class="sgst"><span class="tno2">${esc(lab)}</span><b>${first?'Anreise':'Weiterreise'}</b><span class="mut">${esc(nmA)} → ${esc(pname(st))}</span></div>
+  <div class="seg" style="margin:4px 0 14px"><button ${sgSwA({k:'stage',id:st.id,tab:'t'})}>Euer Transfer</button><button class="on" style="color:var(--ki);display:inline-flex;align-items:center;justify-content:center;gap:5px">${ic('spark',13,2.2)}Verbindungen</button></div>`}
+const sgCutHead=(h,nh)=>{const k=h.indexOf('<div class="card');return k>0?nh+'<div class="sgsug">'+h.slice(k)+'</div>':h};
+vHotels=(v0=>function(top){const h=v0.apply(this,arguments);const i=S.stages.findIndex(s=>s.id===top.sid);if(i<0)return h;return sgCutHead(h,sgSugHead(i,'ho'))})(vHotels);
+vConn=(v0=>function(top){const h=v0.apply(this,arguments);const i=S.stages.findIndex(s=>s.id===top.sid);if(i<0)return h;return sgCutHead(h,sgSugHead(i,'cn'))})(vConn);
 // ---------- Start ----------
 applyTheme();
 (function start(){let raw=null;try{raw=localStorage.getItem(STORE)}catch(e){}
