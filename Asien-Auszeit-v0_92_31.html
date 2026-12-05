@@ -903,6 +903,39 @@ a.mlm{text-decoration:none;color:var(--ink)}
 .blk>.rselc.rsel{box-shadow:none}
 .blkgap{height:20px;width:0;margin:0 auto;border-left:2px dashed var(--line);opacity:.9}
 .tri.tno{font-size:11.5px;font-weight:700;letter-spacing:-.02em;color:var(--ink2);border-style:dashed}
+/* Schalter (Einstellungen) */
+.tgl{flex:none;align-self:center;width:42px;height:24px;border-radius:12px;background:var(--line);position:relative;transition:background .15s}
+.tgl>i{position:absolute;left:3px;top:3px;width:18px;height:18px;border-radius:9px;background:#fff;box-shadow:0 1px 2px rgba(0,0,0,.25);transition:left .15s}
+.tgl.on{background:var(--acc)}.tgl.on>i{left:21px}
+/* Zeitraum: Datum fixieren */
+.sdpin{display:grid;grid-template-columns:1fr 1fr;gap:8px;margin-top:10px}
+.sdpb{display:flex;gap:9px;align-items:center;text-align:left;padding:10px 12px;border-radius:12px;border:1.5px solid var(--line);background:var(--card);color:var(--ink3)}
+.sdpb>span{display:flex;flex-direction:column;min-width:0}.sdpb b{font-size:12.5px;font-weight:600;color:var(--ink2)}.sdpb>span>span{font-size:11.5px;color:var(--ink3)}
+.sdpb.on{border-color:var(--acc);background:var(--accs);color:var(--acc)}.sdpb.on b{color:var(--ink)}
+/* Transfer: automatische Neuberechnung */
+.trauto{display:flex;align-items:center;gap:8px;padding:10px 14px 11px 57px;border-top:1px solid var(--line2);font-size:12.5px;color:var(--ki);position:relative}
+.trauto .spin{position:absolute;left:23px}.trauto>svg{position:absolute;left:23px}
+.trnew{display:inline-flex;align-items:center;gap:3px;margin-left:8px;font-size:10px;font-weight:700;padding:2px 6px;border-radius:6px;background:var(--kis);color:var(--ki);vertical-align:2px;letter-spacing:0}
+/* Kostenanalyse: Herkunft, Durchschnitt, je Etappe, je Land */
+.casrc{display:flex;gap:2px;height:12px;border-radius:6px;overflow:hidden;margin-bottom:6px}.casrc>i{display:block;min-width:3px}
+.casrcr{display:flex;gap:10px;align-items:center;padding:9px 0;border-top:1px solid var(--line2);font-size:13px}.casrcr:first-of-type{border-top:0}
+.casrcr>i{flex:none;width:10px;height:10px;border-radius:3px}
+.caavg{display:flex;gap:12px;align-items:flex-start;padding:11px 14px;border-top:1px solid var(--line2)}.caavg:first-child{border-top:0}
+.caavg .tt{font-weight:500}.caavg b{font-weight:600}
+.camix{display:flex;gap:2px;height:5px;border-radius:3px;overflow:hidden;margin-top:7px;background:var(--chip)}.camix>i{display:block;min-width:2px}
+.caleg2{display:flex;flex-wrap:wrap;gap:4px 14px;margin:8px 4px 0;font-size:11.5px;color:var(--ink2)}.caleg2 i{display:inline-block;width:9px;height:9px;border-radius:3px;margin-right:5px;vertical-align:-1px}
+.catg{flex:none;display:inline-flex;align-items:center;gap:3px;font-size:10px;font-weight:700;padding:2px 6px;border-radius:6px;margin-right:8px}
+.catg.f{background:color-mix(in srgb,var(--ok) 14%,transparent);color:var(--ok)}.catg.p{background:color-mix(in srgb,var(--warn) 16%,transparent);color:var(--warn)}
+.catg.k{background:var(--kis);color:var(--ki)}.catg.a{background:var(--chip);color:var(--ink3)}
+.cast{background:var(--card);border:1px solid var(--line);border-radius:16px;overflow:hidden;margin:0 0 10px}
+.casth{display:flex;gap:12px;align-items:center;padding:12px 14px;background:color-mix(in srgb,var(--ink) 6%,transparent)}.casth .stn{background:var(--card)}
+.casl{display:flex;align-items:center;padding:9px 14px 9px 15px;border-top:1px solid var(--line2);font-size:13px}
+.casl .ico{width:28px;flex:none;display:inline-flex;justify-content:center;color:var(--ink2);margin-right:14px}
+.casl .sp{min-width:0;padding-right:8px}.casl .lb{display:block;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}.casl .s2{display:block;font-size:11.5px;color:var(--ink3);white-space:nowrap;overflow:hidden;text-overflow:ellipsis;margin-top:1px}
+.casl b{font-weight:600;min-width:58px;text-align:right}
+.cacl{display:block;width:100%;text-align:left;padding:11px 14px 12px;border-top:1px solid var(--line2);font-size:13px}.cacl:first-child{border-top:0}
+.cacg{display:grid;grid-template-columns:repeat(4,1fr);gap:6px;margin-top:8px;font-size:12px;color:var(--ink)}.cacg span{display:inline-flex;align-items:center;gap:5px}.cacg svg{color:var(--ink3)}
+.catrr{display:grid;grid-template-columns:76px 1fr;gap:8px;align-items:center;margin-top:6px}.catrr>span{font-size:12.5px;color:var(--ink2)}.catrr .seg button{font-size:12px}
 </style></head><body>
 <main id="main"></main>
 <button class="fab" id="fab" data-a="plus" hidden aria-label="Hinzufügen"></button>
@@ -1193,7 +1226,7 @@ function tryStages(mut,changed,label){
  return false}
 const VISA={VN:[45,'visumfrei'],KH:[30,'Visum'],TH:[30,'visumfrei'],LK:[30,'ETA'],MY:[90,'visumfrei'],PH:[30,'visumfrei'],ID:[30,'e-VOA']};
 function stayDaysOf(c){const r=countryRange(c);return r?r.nights+1:0}
-function addStageAt(id,after,nights){const p=byId(id);const st={id:uid(),placeId:id,country:p.country,nights:Math.max(1,nights||1),mode:'car'};
+function addStageAt(id,after,nights){const p=byId(id);const st={id:uid(),placeId:id,country:p.country,nights:Math.max(0,nights==null?1:+nights||0),mode:'car'};
  const ok=tryStages(c=>{c.splice(Math.min(after+1,c.length),0,st)},[st.id],`${p.name} als Etappe einfügen`);if(!ok)return false;
  makeAnchor(p);save();return true}
 function ccOfLL(x){if(x.cc)return x.cc.toUpperCase();let best=null,bd=1e9;S.stages.forEach(s=>{const q=byId(s.placeId);if(!q)return;const d=hav(q,x);if(d<bd){bd=d;best=s.country}});return bd<250?best:null}
@@ -1779,8 +1812,9 @@ function prCands(c){const out=[];S.stages.forEach((st,i)=>{if(st.gap||st.country
    Etappen-Assistent, KI-Zentrale. Arbeitet mit denselben Reisedaten wie 0.81.
    Vor der ersten Änderung eines Tages wird eine Tagessicherung angelegt.
    ====================================================== */
-const APP_VERSION='0.92_30';
+const APP_VERSION='0.92_31';
 const CHANGELOG=[
+ {v:'0.92_31',d:'05.12.2026',items:['Kostenanalyse klarer: „Was fest ist – und was gerechnet wird“ zeigt Fest (gebucht oder schon ausgegeben), Geplant (eigener Betrag), Geschätzt (KI) und Puffer mit Betrag und Anteil. Neu sind der Durchschnitt je Kategorie (pro Nacht, Transfer, Ausflug und Tag) und je Land die Ø-Werte; ein Land antippen zeigt jede Etappe mit Unterkunft, Ausflügen, Tagesausgaben und Weiterreise – jeder Betrag mit seiner Herkunft (fest, geplant, KI, App).','Rechnung: Transfers zählen zum Land, in dem sie beginnen (wie die Blöcke der Route), die Anreise ab Zuhause zu keinem Land. Ausflug und Transfer dorthin sind getrennte Posten. Unter „Annahmen“ lassen sich die Transfers je Stufe einstellen – vorbelegt Low günstigste, Ausgewogen wie in den Einstellungen, Oben schnellste.','Einstellungen → Transfers: Vorliebe Günstigste, Ausgewogen oder Schnellste für die Empfehlung bei Verbindungen und Transfers zu Ausflügen. „Automatisch neu ermitteln“: Ändert sich eine Etappe, sucht Claude ungebuchte Transfers im Hintergrund neu und übernimmt die passende Verbindung (nicht gebucht, Kennzeichen „KI · neu“). Gebuchte bleiben und werden rot markiert.','Zeitraum einer Etappe: Anreise und Abreise lassen sich fixieren. Durchreise mit 0 Nächten geht jetzt auch beim Hinzufügen einer Etappe und für die Etappe davor.']},
  {v:'0.92_30',d:'01.12.2026',items:['Route in Blöcken: Jede Etappe bildet mit ihrer Weiterreise eine Karte – der Transfer beginnt ja dort (z. B. Etappe 2 und T2). Zwischen den Blöcken liegt eine Lücke mit der gestrichelten Linie, so ist der Sprung zur nächsten Etappe klar. Die Anreise steht allein davor, die Einreise-Hinweise zwischen den Blöcken.','Transfers wie Etappen aufgebaut: Die Nummer (T2) steht links im gestrichelten Kreis, der Titel heißt „Anreise“ oder „Weiterreise“. Darunter der Tag und jede Strecke als eigene Zeile mit ihrem Verkehrsmittel (z. B. „Bus · 08:30“, darunter von → nach) – Status-Farbe und Gebucht/Bezahlt hängen an der Strecke.']},
  {v:'0.92_29',d:'01.12.2026',items:['Karte „Heute“: Führt ein Transfer zur Unterkunft, zeigt die Karte dort das Bett-Symbol statt des Strecken-Symbols – und keinen doppelten Punkt mehr, wenn die Unterkunft schon markiert ist. Andere Transfer-Ziele tragen das Symbol ihres Verkehrsmittels (Flugzeug, Bus, Auto …).','Transfer-Karte in der Route: Die Zeile „von → nach“ zeigt wieder das Strecken-Symbol.']},
  {v:'0.92_28',d:'01.12.2026',items:['Route übersichtlicher: Der Kopf jeder Karte ist leicht hinterlegt, der Name groß und fett – Etappen eine Stufe größer als Transfers. Darunter folgen die Details in normaler Schrift.','Ruhigere Zeilen: keine farbigen Kreise mehr. Das Symbol steht genau unter dem Kreis im Kopf und zeigt den Status mit seiner Farbe (grün = erledigt, gelb = offen, grau = noch nichts da); der Text beginnt genau unter dem Namen. Dadurch ist mehr Platz – der Zeitraum wird nicht mehr abgeschnitten.']},
@@ -4981,7 +5015,8 @@ function cnSegRow(s,n,o,k,i,one,st,last){const ic0=ic((MODES[s.mode]||MODES.car)
  const chip=o.real===1&&q==='schaetzung'?'<span class="tlq wn">Schätzung</span>':'';
  return `<div class="tli${end}"><span class="tld${s.mode==='flight'?' tf':''}">${ic0}</span><div class="sp"><div class="tlt">${t}</div>${sub.length?`<div class="tls">${sub.join(' · ')}</div>`:''}${flB?'<div class="tls" style="color:var(--ki)"><span class="spin"></span> echter Flugpreis aus Google Flights …</div>':no?`<div class="tls" style="color:var(--warn)">Google Flights: kein passender Flug ${esc(o.fxNo.fi||'')}${o.fxNo.ti?' → '+esc(o.fxNo.ti):''} an diesem Tag</div>`:''}</div>${!one&&e?`<div class="tlp"><span class="num">≈ ${eur(e[2])}</span>${chip}</div>`:''}</div>`}
 // Art (Schnellste, Günstigste, Ausgewogen) und Empfehlung (Claude, sonst die ausgewogene Option)
-const cnRec=(R,O,m)=>R&&R.best!=null&&O[R.best]?R.best:m.bal;
+// Empfehlung folgt der Transfer-Vorliebe aus den Einstellungen (günstigste / ausgewogen / schnellste)
+const cnRec=(R,O,m)=>{const p=typeof trPref==='function'?trPref():'bal';if(p!=='bal'&&m&&m[p]!=null&&O[m[p]])return m[p];return R&&R.best!=null&&O[R.best]?R.best:m.bal};
 function cnTags(k,m,rec){return [k===m.fast?'Schnellste':'',k===m.cheap?'Günstigste':'',k===m.bal?'Ausgewogen':'',k===rec?'Empfehlung':''].filter(Boolean)}
 function cnCard2(o,k,m,R,applied,i,st,rec){const dv=!o.fx&&R.dev&&R.dev[k];
  const tg=cnTags(k,m,rec);const rb=o.real===0?['Geschätzt','wn']:o.real===2?['Echte Preise','ok']:null;// gemischt: die Teilstrecken tragen „Schätzung“
@@ -7003,7 +7038,7 @@ KIA.sortDone=()=>{if(!sortMoved().size&&!sortCMoved()){sortExit();return}sortSum
 // ---------- Zeitraum einer Etappe wählen: Anreise und Abreise, mit Vorschau der Folgen ----------
 function sdPlan(i,fI,tI){const ds=stagesDated();const d=ds[i];const st=S.stages[i];const c=S.stages.map(x=>({...x}));let ts=S.settings.tripStart;const dF=dDiff(fI,iso(d.from)),dT=dDiff(tI,iso(d.to));
  if(dDiff(tI,fI)<0)return {err:'Die Abreise liegt vor der Anreise.'};
- if(dF){if(i===0)ts=iso(addDays(pd(ts),dF));else{c[i-1].nights+=dF;if(c[i-1].nights<(c[i-1].gap?0:1))return {err:`${esc(pname(S.stages[i-1])||'Die vorige Etappe')} hätte dann keine Nacht mehr – früher als ${dl(addDays(ds[i-1].from,1))} geht die Anreise nicht.`}}c[i].nights-=dF}
+ if(dF){if(i===0)ts=iso(addDays(pd(ts),dF));else{c[i-1].nights+=dF;if(c[i-1].nights<0)return {err:`Früher als ${dl(ds[i-1].from)} geht die Anreise nicht – ${esc(pname(S.stages[i-1])||'die vorige Etappe')} wäre sonst kürzer als eine Durchreise.`}}c[i].nights-=dF}
  c[i].nights+=dT;if(c[i].nights<0)return {err:'Die Abreise liegt vor der Anreise.'};
  const t0=S.settings.tripStart;S.settings.tripStart=ts;let out;try{let B=c.filter(x=>!(x.gap&&x.nights===0));const g=fillGaps(B.map(x=>({...x})));if(g.order)B=g.order;else{const v=g.fail||pinCheck(B);if(v){const pn=byId(v.s.placeId)?.name||'';out={err:`Nicht möglich: ${v.which==='from'?'Anreise':'Abreise'} ${esc(pn)} ist fest auf ${dl(pd(v.exp))} fixiert.`,pin:S.stages.findIndex(s=>s.id===v.s.id)}}}
   if(!out){const imp=trImpact(S.stages.map(x=>({...x})),B);const f1=stFromMap(B);out={B,ts,dF,dT,imp,f1}}}finally{S.settings.tripStart=t0}
@@ -7019,7 +7054,7 @@ function stDatesSheet(i,fI,tI){const ds=stagesDated();const d=ds[i];const st=S.s
   (P.imp||[]).forEach(x=>{const s2=S.stages.find(z=>z.id===x.id);if(!s2)return;if(x.stay)bk.push(`Unterkunft ${esc(s2.stay.name)} (${esc(pname(s2))}, gebucht): neu ${dl(pd(x.f1))} statt ${dl(pd(x.f0))}`);else if(x.booked)bk.push(`Gebuchter Transfer nach ${esc(pname(s2))}: dann ${dl(pd(x.f1))} statt ${dl(pd(x.f0))}`)});
   info=`<div class="card" style="padding:10px 14px;margin:12px 0 0">${li(L.length?L:['Nur diese Etappe ändert sich.'],'var(--ki)')}</div>${bk.length?`<div class="card" style="border-color:var(--err);padding:12px 14px;margin:12px 0 0"><div style="color:var(--err);font-weight:600;display:flex;align-items:center;gap:6px">${ic('alert',15,2.3)}Achtung: Buchungen betroffen</div>${li(bk,'var(--err)')}</div>`:''}`}
  else if(ch&&P.err)info=`<div class="card" style="border-color:var(--err);padding:12px 14px;margin:12px 0 0;line-height:1.5"><b style="color:var(--err)">${P.err}</b>${P.pin!=null&&P.pin>=0?`<div class="act"><button class="btn sm" data-a="unpinBoth" data-i="${P.pin}">Fixierung von ${esc(pname(S.stages[P.pin]))} lösen</button></div>`:''}</div>`;
- const minF=i>0?iso(addDays(ds[i-1].from,1)):'';
+ const minF=i>0?iso(ds[i-1].from):'';
  sheet(`<div class="sht">Zeitraum · ${esc(pname(st))}</div><div class="mut" style="margin:4px 0 12px">Etappe ${stageNo()[st.id]} · bisher ${dl(d.from)} – ${dl(d.to)} · ${nN(d.nights)}</div>
   <div class="sdg"><label class="fl0"><span>Anreise</span><input class="fld" type="date" id="sdF" value="${fI}" ${minF?`min="${minF}"`:''}></label><label class="fl0"><span>Abreise</span><input class="fld" type="date" id="sdT" value="${tI}" min="${fI}"></label></div>
   <div class="small mut" style="margin:6px 2px 0;line-height:1.45">${nN(nights)}${nights!==d.nights?` <b style="color:var(--ink)">(${nights>d.nights?'+':''}${nights-d.nights})</b>`:''} · Anreise ändern verschiebt die Abreise der vorigen Etappe, Abreise ändern verschiebt alle folgenden.</div>${info}
@@ -7728,6 +7763,171 @@ function trTimes(i){const st=S.stages[i];if(!st||st.gap)return null;const L=legs
  return {legs:out,a:out[0].a,b:out[out.length-1].b}}
 // „Mi 03.02.“ bzw. „Mi 03.02. → Do 04.02.“, wenn die Ankunft auf einen anderen Tag fällt
 function trDatesTxt(i){const T=trTimes(i);if(!T)return '';return iso(T.a)===iso(T.b)?dl(T.a):`${dl(T.a)} → ${dl(T.b)}`}
+
+// ===================== Transfers nach Vorliebe, automatisch neu ermitteln · Datum fixieren · Durchreise (0 Nächte) · Kosten klarer =====================
+// Vorliebe für Transfers gilt überall gleich: Empfehlung in der Verbindungssuche, automatische Neuberechnung,
+// Transfers zu Ausflügen und Kostenanalyse. Sie gehört zur Reise (wird mit den Geräten abgeglichen).
+const TR_PREF=[['cheap','Günstigste'],['bal','Ausgewogen'],['fast','Schnellste']];
+const trPref=()=>{const v=S.settings&&S.settings.trPref;return v==='cheap'||v==='fast'?v:'bal'};
+const trPrefL=p=>(TR_PREF.find(x=>x[0]===(p||trPref()))||TR_PREF[1])[1];
+const trAuto=()=>!(S.settings&&S.settings.trAuto===false);
+const TR_PREF_TXT={cheap:'Bus, Zug und Sammeltaxi vor Flug und Privatfahrer – auch wenn es länger dauert.',bal:'Gutes Verhältnis aus Preis, Dauer und Umstiegen.',fast:'Kürzeste Reisezeit – Flug oder Privatfahrer, auch wenn es mehr kostet.'};
+
+// ---------- Einstellungen: Abschnitt „Transfers“ ----------
+function trSettingsH(){const p=trPref();const on=trAuto();
+ return `<div class="sec">Transfers</div><div class="card" style="padding:14px"><div class="lab" style="margin-bottom:8px">Was ist euch wichtiger?</div><div class="seg">${TR_PREF.map(([k,l])=>`<button class="${p===k?'on':''}" data-a="trPrefSet" data-k="${k}">${l}</button>`).join('')}</div>
+ <div class="small mut" style="margin-top:8px;line-height:1.45">${TR_PREF_TXT[p]} Gilt für die Empfehlung bei Verbindungen und Transfers zu Ausflügen; in der Kostenanalyse ist es die Vorbelegung der mittleren Stufe.</div></div>
+ <div class="card" style="margin-top:8px"><button class="row" data-a="trAutoSet" style="align-items:flex-start"><div class="ic0" style="background:var(--kis);color:var(--ki)">${ic('spark',17,2.1)}</div><div class="sp"><div class="tt">Automatisch neu ermitteln</div><div class="ss" style="white-space:normal;display:block;line-height:1.45">Ändert sich eine Etappe, sucht Claude für ungebuchte Transfers im Hintergrund die neue Verbindung (${trPrefL(p).toLowerCase()}). Gebuchte bleiben und werden rot markiert. Ca. 3–6 ct je Transfer.</div></div><span class="tgl ${on?'on':''}" aria-pressed="${on}"><i></i></span></button></div>`}
+vSettings=(v0=>function(){const h=v0.apply(this,arguments);const m='<div class="sec">KI und Dienste</div>';return h.includes(m)?h.replace(m,trSettingsH()+m):h+trSettingsH()})(vSettings);
+// Verbindungssuche: Hervorhebung nach Vorliebe (die ältere Ansicht liest den Wert aus localStorage)
+function trPrefSync(){try{localStorage.setItem('auszeit27_v2crit',trPref())}catch(e){}}
+trPrefSync();
+Object.assign(window.KIA=window.KIA||{},{
+ trPrefSet:(el)=>{S.settings.trPref=el.dataset.k;save();trPrefSync();UI.keepY=true;render();toast(`Transfers: ${trPrefL()} – gilt für Empfehlungen und Transfers zu Ausflügen.`)},
+ trAutoSet:()=>{S.settings.trAuto=!trAuto();save();UI.keepY=true;render();toast(trAuto()?'Transfers werden nach Änderungen automatisch neu ermittelt.':'Automatische Neuberechnung aus – Transfers zeigen dann „neu planen“.')},
+});
+
+// ---------- Etappe mit 0 Nächten (Durchreise) ----------
+Object.assign(window.KIA,{saN:(el)=>{UI.sa.after=+($('#saAfter')?.value??UI.sa.after);UI.sa.nights=Math.max(0,UI.sa.nights+(+el.dataset.d));stageAddSheet()}});
+stageAddSheet=(s0=>function(){const r=s0.apply(this,arguments);const A=UI.sa;if(A&&A.pid){const v=$('#saNv');if(v&&A.nights===0)v.innerHTML='0 <span class="small mut" style="font-weight:500">· Durchreise</span>';const t=v&&v.closest('.card')?.nextElementSibling;if(t&&A.nights===0)t.textContent='Durchreise ohne Übernachtung: Ort, Transfers und Ausflüge am selben Tag – die Reise wird nicht länger.'}return r})(stageAddSheet);
+
+// ---------- Zeitraum: Anreise bzw. Abreise fixieren ----------
+// UI.sdPin hält die Auswahl im Blatt, übernommen wird sie mit „Übernehmen“ (auch ohne Datumsänderung)
+stDatesSheet=(s0=>function(i,fI,tI){const st=S.stages[i];if(!st)return s0.apply(this,arguments);if(fI==null||!UI.sdPin||UI.sdPin.id!==st.id)UI.sdPin={id:st.id,f:!!st.pinFrom,t:!!st.pinTo};
+ const r=s0.apply(this,arguments);const P=UI.sdPin;const g=$('#sheet .sdg');if(!g)return r;
+ const nights=Math.max(0,dDiff(UI.sd.tI,UI.sd.fI));
+ const box=document.createElement('div');box.className='sdpin';
+ box.innerHTML=`<button type="button" class="sdpb ${P.f?'on':''}" data-a="sdPin" data-k="f">${ic('lock',14,2.2)}<span><b>Anreise fixieren</b><span>${dl(pd(UI.sd.fI))}</span></span></button><button type="button" class="sdpb ${P.t?'on':''}" data-a="sdPin" data-k="t">${ic('lock',14,2.2)}<span><b>Abreise fixieren</b><span>${dl(pd(UI.sd.tI))}</span></span></button>`;
+ g.after(box);
+ const hint=document.createElement('div');hint.className='small mut';hint.style.cssText='margin:6px 2px 0;line-height:1.45';hint.innerHTML=nights===0?'<b style="color:var(--ink)">Durchreise</b> – Anreise und Abreise am selben Tag, keine Übernachtung.':'Fixierte Daten bleiben stehen, wenn sich davor oder danach etwas ändert.';box.after(hint);
+ const pinCh=P.f!==!!st.pinFrom||P.t!==!!st.pinTo;const ap=$('#sheet [data-a=sdApply]');if(ap&&pinCh)ap.disabled=false;return r})(stDatesSheet);
+Object.assign(window.KIA,{
+ sdPin:(el)=>{const P=UI.sdPin;if(!P||!UI.sd)return;P[el.dataset.k]=!P[el.dataset.k];stDatesSheet(UI.sd.i,UI.sd.fI,UI.sd.tI)},
+ sdApply:(a0=>function(){const Q=UI.sd;const P=UI.sdPin;if(!Q||!P)return a0.apply(this,arguments);const st=S.stages[Q.i];if(!st)return;const d=stagesDated()[Q.i];
+  const ch=Q.fI!==iso(d.from)||Q.tI!==iso(d.to);const id=st.id;const fI=Q.fI,tI=Q.tI;
+  const setPins=()=>{const s=S.stages.find(x=>x.id===id);if(!s)return;if(P.f)s.pinFrom=fI;else delete s.pinFrom;if(P.t)s.pinTo=tI;else delete s.pinTo};
+  if(ch){a0.apply(this,arguments);setPins();save();UI.sdPin=null;UI.keepY=true;render();return}
+  setPins();save();UI.sdPin=null;closeSheet();UI.keepY=true;render();toast(`${esc(pname(st))}: ${P.f||P.t?`${[P.f?'Anreise':'',P.t?'Abreise':''].filter(Boolean).join(' und ')} fixiert`:'Fixierung gelöst'}.`)})(window.KIA.sdApply),
+});
+
+// ---------- Transfers automatisch neu ermitteln (im Hintergrund, nur ungebuchte) ----------
+// trApply setzt bei ungebuchten Transfers mit neuer Vor-Etappe „redo“. Diese werden der Reihe nach mit der KI gesucht
+// und die Verbindung nach Vorliebe übernommen (nicht gebucht). Gebuchte bleiben unangetastet (rot).
+UI.trQ=UI.trQ||{ids:[],busy:null,done:{}};
+function trAutoQueue(ids){if(!trAuto()||!aiKey()||!ids||!ids.length)return;const Q=UI.trQ;ids.forEach(id=>{if(!Q.ids.includes(id)&&Q.busy!==id)Q.ids.push(id)});if(!Q.busy)setTimeout(trAutoNext,400)}
+async function trAutoNext(){const Q=UI.trQ;if(Q.busy)return;const id=Q.ids.shift();if(!id)return;const i=S.stages.findIndex(s=>s.id===id);const st=S.stages[i];
+ const L=st?legsOf(st):[];if(!st||!L.length||L.some(trBooked)||!L[0].redo){trAutoNext();return}
+ Q.busy=id;trAutoPaint();
+ try{const R=await connRun(i,0);const st2=S.stages.find(s=>s.id===id);const i2=S.stages.indexOf(st2);const L2=st2?legsOf(st2):[];
+  if(R&&R.opts&&R.opts.length&&st2&&L2.length&&!L2.some(trBooked)){const O=cnOpts(st2);const m=connMarks(O);const p=trPref();const k=m[p]!=null&&O[m[p]]?m[p]:cnRec(R,O,m);
+   trAutoApply(i2,k,p);Q.done[id]={ts:Date.now(),p}}}
+ catch(e){}
+ Q.busy=null;trAutoPaint();if(Q.ids.length)setTimeout(trAutoNext,600);else{const n=Object.keys(Q.done).length;if(n)toast(`${n} ${n===1?'Transfer':'Transfers'} neu ermittelt (${trPrefL()}) – noch nicht gebucht.`,5000)}}
+// wie connDo, aber leise: kein Toast, kein Umschalten der Ansicht
+function trAutoApply(i,k,p){const st=S.stages[i];const L=legsOf(st);const B=connBuild(i,k,false);if(!B)return;const R=L[0].conn;
+ B.legs.forEach(x=>{x.ki=1;x.kts=R.ts||Date.now();x.auto={ts:Date.now(),p}});Object.assign(B.legs[0],{conn:R,connSel:k});if(L[0].prh)B.legs[0].prh=L[0].prh;
+ if(B.legs.length>1){const g=uid();B.legs.forEach(x=>x.cg=g)}L.splice(0,L.length,...B.legs);syncMode(st);save()}
+function trAutoPaint(){if(UI.tab==='route'&&!UI.stack.length&&!sheetOpen()){UI.keepY=true;render()}}
+trApply=(a0=>function(A){const res=a0.apply(this,arguments);if(res&&res.redo&&res.redo.length)trAutoQueue(res.redo.map(x=>x.id));return res})(trApply);
+// Ort einer Etappe getauscht: Transfer hinein und hinaus sind überholt (wie bei geänderter Reihenfolge)
+trImpact=(t0=>function(A,B){const out=t0.apply(this,arguments);const pl0={};A.forEach(s=>pl0[s.id]=s.placeId);const p1=stPrevMap(B);const f0=stFromMap(A),f1=stFromMap(B);
+ B.forEach(s=>{if(s.gap||!(s.id in pl0)||out.some(x=>x.id===s.id&&x.route))return;const pv=p1[s.id];const moved=pl0[s.id]!==s.placeId||(pv&&pl0[pv]!==B.find(z=>z.id===pv)?.placeId);if(!moved)return;
+  const L=Array.isArray(s.legs)?s.legs:(s.noTr?[]:[{}]);if(!L.length)return;const n=stNm(A,pv);for(let k=out.length-1;k>=0;k--)if(out[k].id===s.id&&!out[k].stay)out.splice(k,1);
+  out.push({id:s.id,route:true,p0:pv,p1:pv,n0:n,n1:stNm(B,pv),booked:L.some(trBooked),f0:f0[s.id],f1:f1[s.id]})});return out})(trImpact);
+// Karte: während der Suche eine KI-Zeile statt „neu planen“, danach kleines „neu“-Zeichen
+trCardH=(c0=>function(d,st,L){let h=c0.apply(this,arguments);if(!h||!L||!L.length)return h;const Q=UI.trQ;
+ if(Q.busy===st.id||Q.ids.includes(st.id)){const busy=Q.busy===st.id;h=h.replace(/<div class="trwn">[\s\S]*?<\/div>(?=<\/div><div class="trl">)/,'');
+  h=h.replace(/(<\/div><div class="trl"><\/div><\/div>)$/,`<div class="trauto">${busy?'<span class="spin"></span>':ic('spark',13,2.3)}<span class="sp">${busy?`Claude sucht die neue Verbindung (${trPrefL().toLowerCase()}) …`:'Wartet auf die Neuberechnung …'}</span></div>$1`)}
+ else if(L[0].auto&&!L.some(trBooked)){h=h.replace(/(<div class="trt">[\s\S]*?)<span class="kif"[^>]*>[\s\S]*?<\/span>/,'$1');h=h.replace(/(<div class="trt">[^<]*)/,`$1<span class="trnew" title="nach Etappen-Änderung automatisch ermittelt">${ic('spark',10,2.4)}KI · neu · ${esc(trPrefL(L[0].auto.p))}</span>`)}
+ return h})(trCardH);
+// Beim Öffnen oder Speichern gilt der Transfer als gesehen
+legSave=(s0=>function(){const f=UI.f?{i:UI.f.i,j:UI.f.j}:null;const r=s0.apply(this,arguments);if(f){const st=S.stages[f.i];(st?legsOf(st):[]).forEach(l=>delete l.auto)}return r})(legSave);
+
+// ---------- Transfers zu Ausflügen: Empfehlung nach Vorliebe ----------
+const ttMin=s=>{s=String(s||'');const h=/(\d+(?:[.,]\d+)?)\s*(?:h|Std)/i.exec(s);const m=/(\d+)\s*min/i.exec(s);return (h?parseFloat(h[1].replace(',','.'))*60:0)+(m?+m[1]:0)||9999};
+function ttRec(R,p){if(!R||!R.opts||!R.opts.length)return 0;p=p||trPref();if(p==='bal')return R.best||0;
+ const val=o=>toEUR(ttMid(o),o.cur)||9e9;const arg=f=>R.opts.reduce((b,o,k)=>f(o)<f(R.opts[b])?k:b,0);return p==='cheap'?arg(val):arg(o=>ttMin(o.dur))}
+ttKiBox=(t0=>function(p){const R=p&&p.ttKi;if(!R||!R.opts)return t0.apply(this,arguments);const b=R.best,w=R.why;const k=ttRec(R);R.best=k;if(k!==b)R.why=`${trPrefL()} nach euren Einstellungen.`;try{return t0.apply(this,arguments)}finally{R.best=b;R.why=w}})(ttKiBox);
+
+// ---------- Kostenanalyse: Transfers nach Vorliebe, Abfahrtsland, Ausflug und Transfer getrennt ----------
+const CA_PQ={cheap:0,bal:1,fast:2};
+// Transfers je Stufe einstellbar (Annahmen); ohne eigene Wahl: Low = günstigste, Ausgewogen = Vorliebe aus den Einstellungen, Oben = schnellste
+const caTrDef=()=>['cheap',trPref(),'fast'];
+function caTrAll(){const a=S.cost&&S.cost.as&&S.cost.as.tr;return Array.isArray(a)&&a.length===3&&a.every(x=>CA_PQ[x]!=null)?a:caTrDef()}
+const caTrTier=t=>caTrAll()[CA_I[t]??1];
+caItems=(c0=>function(){const out=c0.apply(this,arguments);const ds=stagesDated().filter(d=>!d.gap);const prev={};ds.forEach((d,k)=>{prev[d.i]=k?ds[k-1].i:null});
+ // Transfers zählen zum Land, in dem sie beginnen (wie die Blöcke der Route); die Anreise von zu Hause zu keinem Land
+ out.forEach(x=>{if(x.k==='t'){x.dep=prev[x.i]!=null?prev[x.i]:x.i;x.c=prev[x.i]!=null?S.stages[x.dep].country:'_home';x.home=prev[x.i]==null}});
+ // Ausflug: Eintritt bzw. Tour · Transfer dorthin als eigener Posten (außer die Tour selbst ist gebucht/geplant)
+ const add=[];out.forEach(x=>{if(x.k!=='a')return;const p=byId(x.id);const t=p&&p.tt;if(!t||t.mode==='tour')return;
+  const v=eurOf(t);const booked=t.status==='gebucht'&&v!=null;x.fix=null;x.paid=false;x.plan=null;
+  add.push({k:'a',tt:1,key:'TT:'+x.id,id:x.id,c:x.c,date:x.date,i:x.i,lab:'Transfer zu '+x.lab,sub:ttModeL(t.mode),mode:t.mode,fix:booked?v:null,paid:booked&&!!t.paid,plan:!booked&&v!=null?v:null,est:null,a:x.a})});
+ // KI-Transfer zu Ausflügen ohne übernommenen Betrag: nach Vorliebe
+ S.places.forEach(p=>{if(!p.ttKi||(p.tt&&(eurOf(p.tt)!=null||p.tt.mode==='tour')))return;const x=out.find(z=>z.k==='a'&&z.id===p.id);if(!x||add.some(z=>z.id===p.id))return;
+  const T=caTrAll();const ev=T.map(q=>{const o=p.ttKi.opts[ttRec(p.ttKi,q)];return o?toEUR(ttMid(o),o.cur):null});if(!ev[1])return;const o=p.ttKi.opts[ttRec(p.ttKi,T[1])];add.push({k:'a',tt:1,key:'TT:'+p.id,id:p.id,c:x.c,date:x.date,i:x.i,lab:'Transfer zu '+x.lab,sub:esc(o.title||ttModeL(o.mode)),mode:o.mode,fix:null,plan:null,est:ev.map(v=>v||ev[1]),ttk:1,a:x.a})});
+ return out.concat(add)})(caItems);
+caVal=(v0=>function(it,t,all){if(it.tt&&it.fix==null&&it.plan==null&&!it.est)return {v:0,src:'none'};
+ // Transfer mit KI-Verbindungen und ohne eigenen Betrag (auch automatisch übernommen): je Stufe die passende Verbindung, ganze Strecke an der ersten Teilstrecke
+ if(it.k==='t'&&it.fix==null){const p=caTrTier(t);const st=S.stages[it.i];const L=st?legsOf(st):[];const C=L[0]&&L[0].conn;const kiOnly=L.length&&L.every(l=>l.status!=='gebucht'&&(!l.cost||l.costEst));
+  if(kiOnly&&C&&Array.isArray(C.opts)&&C.opts.length){if(it.j>0)return {v:0,src:'KI',pref:p};const O=C.opts;const m=connMarks(O);const k=m[p]!=null?m[p]:m.bal;const o=O[k];const v=o&&connEur(o);if(v>0)return {v,src:'KI',pref:p}}
+  if(kiOnly&&it.plan!=null)return {v:it.plan,src:'KI',pref:p}}
+ if(it.k==='t'&&it.fix==null&&it.plan==null){const p=caTrTier(t);
+  let e=it.est,src='KI';if(!e){e=caFallback(it,all);src='App'}return {v:e[CA_PQ[p]],src,pref:p}}
+ return v0.apply(this,arguments)})(caVal);
+// Kostenanteile nach Herkunft
+function caSplit(M){const o={fest:M.fixed+M.dAct,plan:0,ki:0,app:0,buf:M.buf};M.items.forEach(x=>{if(x.src==='geplant')o.plan+=x.v;else if(x.src==='KI')o.ki+=x.v;else if(x.src==='App')o.app+=x.v});
+ M.cs.forEach(c=>{const D=M.daily[c];if(!D)return;const v=D.rate*D.left;if(D.ki)o.ki+=v;else o.app+=v});o.tot=o.fest+o.plan+o.ki+o.app+o.buf;return o}
+const CA_SRC=[['fest','Fest','gebucht mit Betrag · schon ausgegeben','var(--ok)'],['plan','Geplant','Betrag eingetragen, noch nicht gebucht','var(--warn)'],['ki','Geschätzt','KI-Preise aus der Websuche und Tagessätze','var(--ki)'],['app','App-Schätzung','ohne KI-Wert, grob nach Strecke bzw. Land','var(--ink3)'],['buf','Puffer','auf alles Geschätzte','color-mix(in srgb,var(--ink3) 45%,transparent)']];
+function caSrcCard(M){const P=caSplit(M);const T=P.tot||1;const L=CA_SRC.filter(([k])=>P[k]>0.5||k==='fest');
+ return `<div class="sec">Was fest ist – und was gerechnet wird</div><div class="card" style="padding:14px 14px 6px"><div class="casrc">${L.map(([k,,,c])=>P[k]>0.5?`<i style="flex:${P[k]};background:${c}"></i>`:'').join('')}</div>
+ ${L.map(([k,l,s,c])=>`<div class="casrcr"><i style="background:${c}"></i><div class="sp"><div style="font-weight:600">${l}</div><div class="small mut">${s}</div></div><div style="text-align:right"><b class="num">${caE(P[k])}</b><div class="small mut num">${Math.round(P[k]/T*100)} %</div></div></div>`).join('')}</div>`}
+// Durchschnitt je Kategorie
+function caAvg(M){const I=M.items.filter(x=>x.v>0||x.src==='fest');const sum=k=>I.filter(x=>x.k===k).reduce((a,x)=>a+x.v,0);
+ const nN0=I.filter(x=>x.k==='u').reduce((a,x)=>a+(x.n||0),0);const tI=I.filter(x=>x.k==='t'&&!x.home);const tN=new Set(tI.map(x=>x.i)).size;const home=I.filter(x=>x.k==='t'&&x.home).reduce((a,x)=>a+x.v,0);const aN=I.filter(x=>x.k==='a'&&!x.tt).length;const ttN=I.filter(x=>x.k==='a'&&x.tt).length;
+ const days=Math.max(1,M.days);const dSum=M.dEst+M.dAct;const mix=k=>{const L=k==='d'?null:I.filter(x=>x.k===k);const o={fest:0,plan:0,ki:0,app:0};if(L)L.forEach(x=>{const s=x.src==='fest'?'fest':x.src==='geplant'?'plan':x.src==='KI'?'ki':'app';o[s]+=x.v});else{o.fest+=M.dAct;M.cs.forEach(c=>{const D=M.daily[c];if(D)o[D.ki?'ki':'app']+=D.rate*D.left})}return o};
+ return [{k:'u',icn:'bed',l:'Unterkunft',avg:nN0?sum('u')/nN0:null,per:'pro Nacht',n:`${nN0} ${nN0===1?'Nacht':'Nächte'}`,sum:sum('u'),mix:mix('u')},
+  {k:'t',icn:'route',l:'Transfers',avg:tN?tI.reduce((a,x)=>a+x.v,0)/tN:null,per:'pro Transfer',n:`${tN} ${tN===1?'Transfer':'Transfers'} · ${trPrefL(caTrTier(M.t))}${home?` · dazu Anreise ${caE(home)}`:''}`,sum:sum('t'),mix:mix('t')},
+  {k:'a',icn:'pin',l:'Ausflüge',avg:aN?sum('a')/aN:null,per:'pro Ausflug',n:`${aN} ${aN===1?'Ausflug':'Ausflüge'}${ttN?` · davon ${ttN} mit Transfer`:''}`,sum:sum('a'),mix:mix('a')},
+  {k:'d',icn:'food',l:'Tagesausgaben',avg:dSum/days,per:'pro Tag',n:`${M.days} Tage · Essen, Fahrten vor Ort`,sum:dSum,mix:mix('d')}]}
+function caMixBar(o){const T=Object.values(o).reduce((a,v)=>a+v,0)||1;return `<div class="camix">${CA_SRC.slice(0,4).map(([k,,,c])=>o[k]>0.5?`<i style="flex:${o[k]/T};background:${c}"></i>`:'').join('')}</div>`}
+function caAvgCard(M,title){const R=caAvg(M);
+ return `<div class="sec">${title||'Durchschnitt je Kategorie'}<span class="r">${CA_T[CA_I[M.t]][1]}</span></div><div class="card">${R.map(r=>`<div class="caavg"><div class="ic0">${ic(r.icn,17)}</div><div class="sp"><div style="display:flex;gap:8px;align-items:baseline"><div class="tt sp">${r.l}</div><b class="num">${r.avg==null?'–':'Ø '+caE(r.avg)}</b></div><div style="display:flex;gap:8px;align-items:baseline"><div class="small mut sp">${r.n}</div><span class="small mut">${r.per}</span></div>${caMixBar(r.mix)}<div class="small mut num" style="margin-top:3px">zusammen ${caE(r.sum)}</div></div></div>`).join('')}
+ <div class="caavg" style="padding-top:10px;padding-bottom:12px"><div class="ic0">${ic('wallet',17)}</div><div class="sp"><div style="display:flex;gap:8px;align-items:baseline"><div class="tt sp" style="font-weight:600">Alles zusammen</div><b class="num">Ø ${caE(M.tot/Math.max(1,M.days))}</b></div><div style="display:flex;gap:8px"><div class="small mut sp">inkl. Puffer ${caE(M.buf)}</div><span class="small mut">pro Tag</span></div></div></div></div>
+ <div class="caleg2">${CA_SRC.slice(0,4).map(([k,l,,c])=>`<span><i style="background:${c}"></i>${l}</span>`).join('')}</div>`}
+// Quelle als kleines Zeichen
+const caTag=x=>x.src==='fest'?`<span class="catg f">${ic('check',10,2.6)}fest</span>`:x.src==='geplant'?`<span class="catg p">${ic('pen',10,2.4)}geplant</span>`:x.src==='KI'?`<span class="catg k">${ic('spark',10,2.4)}KI</span>`:`<span class="catg a">App</span>`;
+// Je Etappe: Unterkunft, Weiterreise (Transfer ab dieser Etappe), Ausflüge, Tagesausgaben
+function caStages(M,c){const ds=stagesDated().filter(d=>!d.gap&&S.stages[d.i].country===c);const no=stageNo();const D=M.daily[c]||{rate:0};
+ const blocks=ds.map(d=>{const st=S.stages[d.i];const it=M.items.filter(x=>(x.k==='t'?x.dep:x.i)===d.i&&(x.v>0||x.src==='fest'));
+  const u=it.filter(x=>x.k==='u'),t=it.filter(x=>x.k==='t'),a=it.filter(x=>x.k==='a');const day=D.rate*d.nights;const tot=it.reduce((s,x)=>s+x.v,0)+day;
+  const line=(icn,l,s,v,tag)=>`<div class="casl"><span class="ico">${ic(icn,14)}</span><span class="sp"><span class="lb">${l}</span>${s?`<span class="s2">${s}</span>`:''}</span>${tag||''}<b class="num">${caE(v)}</b></div>`;
+  const tl=t.length?(()=>{const L=legsOf(S.stages[t[0].i]);const lab=trLabel(S.stages[t[0].i],0).replace(/\.\d+$/,'');const I0=trInfo(stagesDated()[t[0].i],null,0),In=trInfo(stagesDated()[t[0].i],null,L.length-1);const isA=t[0].dep===t[0].i;
+   return line((MODES[L[0].mode]||MODES.car)[0],`${lab} · ${isA?'Anreise':'Weiterreise'}`,`${esc(I0.from)} → ${esc(In.to)}${t[0].pref&&t[0].src!=='fest'&&t[0].src!=='geplant'?' · '+trPrefL(t[0].pref):''}`,t.reduce((s,x)=>s+x.v,0),caTag(t.find(x=>x.src!=='fest')||t[0]))})():'';
+  return `<div class="cast"><div class="casth"><span class="stn">${no[st.id]}</span><div class="sp"><div style="font-weight:700">${esc(pname(st))}</div><div class="small mut">${dl(d.from)} – ${dl(d.to)} · ${d.nights?nN(d.nights):'Durchreise'}</div></div><b class="num">${caE(tot)}</b></div>
+   ${u.map(x=>line('bed',esc(x.lab),x.night&&x.src!=='fest'&&x.src!=='geplant'?`Ø ${caE(x.v/Math.max(1,x.n))} pro Nacht`:`${x.n} ${x.n===1?'Nacht':'Nächte'}`,x.v,caTag(x))).join('')}
+   ${a.filter(x=>!x.tt).map(x=>{const tt=a.find(z=>z.tt&&z.id===x.id);return line('pin',esc(x.lab),tt?`+ Transfer ${caE(tt.v)} (${tt.ttk?'KI · '+trPrefL(caTrTier(M.t)):tt.src==='fest'?'gebucht':'geplant'})`:'',x.v+(tt?tt.v:0),caTag(x))}).join('')}
+   ${d.nights?line('food','Tagesausgaben',`${d.nights} ${d.nights===1?'Tag':'Tage'} × ${caE(D.rate)}`,day,`<span class="catg ${D.ki?'k':'a'}">${D.ki?ic('spark',10,2.4)+'KI':'App'}</span>`):''}
+   ${tl}</div>`});
+ return `<div class="sec">Je Etappe<span class="r">mit Weiterreise</span></div>${blocks.join('')}`}
+// Je Land (ganze Reise)
+function caCountryCard(t){const cs=caCountries();const Mh=caModel(t,'all');const hm=Mh.items.filter(x=>x.home);const hv=hm.reduce((a,x)=>a+x.v,0);const hrow=hm.length?`<div class="cacl"><div style="display:flex;gap:10px;align-items:baseline"><div class="sp" style="font-weight:600;display:flex;gap:7px;align-items:center">${ic('plane',14)}Anreise</div><b class="num">${caE(hv)}</b></div><div class="small mut" style="margin-top:2px">${esc(hm.map(x=>x.lab.replace(/^\S+\s/,'')).join(' · '))} · zählt zu keinem Land</div></div>`:'';
+ return `<div class="sec">Je Land<span class="r">Ø pro Nacht · Transfer · Ausflug · Tag</span></div><div class="card" style="padding:2px 0">${hrow}${cs.map(c=>{const m=caModel(t,c);const R=caAvg(m);const f=v=>v==null?'–':caF(v);
+  return `<button class="cacl" data-a="caScope" data-k="${c}"><div style="display:flex;gap:10px;align-items:baseline"><div class="sp" style="font-weight:600">${cname(c)}</div><b class="num">${caE(m.tot)}</b></div>
+  <div class="small mut" style="margin-top:2px">${m.days} Nächte · ${stagesDated().filter(d=>!d.gap&&S.stages[d.i].country===c).length} Etappen · Ø ${caE(m.tot/Math.max(1,m.days))} pro Tag</div>
+  <div class="cacg num"><span>${ic('bed',12)}${f(R[0].avg)}</span><span>${ic('route',12)}${f(R[1].avg)}</span><span>${ic('pin',12)}${f(R[2].avg)}</span><span>${ic('food',12)}${f(R[3].avg)}</span></div>${caMixBar(Object.assign({},...['fest','plan','ki','app'].map(k=>({[k]:caSplit(m)[k]}))))}</button>`}).join('')}</div><div class="small mut" style="margin:8px 4px 0;line-height:1.45">Beträge in € für euch beide. Land antippen zeigt jede Etappe mit Unterkunft, Weiterreise, Ausflügen und Tagesausgaben.</div>`}
+// Seite umbauen: neue Abschnitte einsetzen, alte Postenliste je Kategorie und „Spielraum je Land“ ersetzen
+vCost=(v0=>function(){let h=v0.apply(this,arguments);const A=S.cost;if(!A||!A.ts)return h;const t=UI.caT||'mid';const sc=UI.caSc||'all';const M=caModel(t,sc);
+ const cut=(a,b)=>{const i=h.indexOf(a);if(i<0)return;const j=b?h.indexOf(b,i+a.length):h.length;h=h.slice(0,i)+(j<0?'':h.slice(j))};
+ if(sc==='all'){cut('<div class="sec">Spielraum pro Tag je Land');h+=caCountryCard(t)}
+ else{const k=h.indexOf('<div class="sec">Unterkunft</div>');if(k>=0)h=h.slice(0,k);else{const k2=h.indexOf('<div class="sec">Tagesausgaben</div>');if(k2>=0)h=h.slice(0,k2)}h+=caAvgCard(M)+caStages(M,sc);const N=A.c&&A.c[sc]&&A.c[sc].n;if(N)h+=`<div class="card kb" style="margin-top:14px;padding:12px 14px"><div>${kib('KI-Annahmen')}</div><div class="small" style="margin-top:8px;line-height:1.5">${esc(N)}</div></div>`}
+ const mk='<div class="sec">Drei Stufen im Vergleich</div>';h=h.replace(mk,caSrcCard(M)+mk);
+ if(sc==='all'){const w='<div class="sec">Woraus sich die Summe ergibt</div>';h=h.replace(w,caAvgCard(M,'Durchschnitt je Kategorie')+w)}
+ return h})(vCost);
+// Annahmen: Transfer-Vorliebe (dieselbe Einstellung wie unter Einstellungen → Transfers)
+kiCritCard=(k0=>function(t,L,...r){if(t==='Annahmen'&&Array.isArray(L)&&UI.tab==='geld')L=[...L,`Transfers ${caTrAll().map(q=>trPrefL(q)).join(' / ')}`];return k0.call(this,t,L,...r)})(kiCritCard);
+caSetupSheet=(s0=>function(){const r=s0.apply(this,arguments);const b=$('#sheet [data-g=caBuf]');if(b){const T=caTrAll();const w=document.createElement('div');
+ w.innerHTML=`${lbl('Transfers je Stufe')}${CA_T.map(([k,l],n)=>`<div class="catrr"><span>${l.replace(' Segment','')}</span>${seg('caTr'+n,TR_PREF,T[n])}</div>`).join('')}<div class="small mut" style="margin:6px 2px 0;line-height:1.45">Ungebuchte Transfers – auch zu Ausflügen – zählen je Stufe mit dieser Verbindung. Vorbelegt: Low günstigste, Ausgewogen wie in den Einstellungen (${trPrefL().toLowerCase()}), Oben schnellste.</div>`;b.after(w)}return r})(caSetupSheet);
+caReadAs=(r0=>function(){const o=r0.apply(this,arguments);if(!o)return o;const T=[0,1,2].map(n=>($(`#sheet [data-g=caTr${n}] .on`)||{}).dataset?.k);if(T.every(x=>CA_PQ[x]!=null)){const d=caTrDef();if(T.some((x,n)=>x!==d[n])||(S.cost&&S.cost.as&&S.cost.as.tr))o.tr=T}return o})(caReadAs);
 // ---------- Start ----------
 applyTheme();
 (function start(){let raw=null;try{raw=localStorage.getItem(STORE)}catch(e){}
