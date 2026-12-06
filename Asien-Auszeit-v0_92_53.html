@@ -1244,6 +1244,38 @@ a.g5r.dmsrc{text-decoration:none}
 .c7m{background:var(--ok)}
 .g5it .dmhow,.g5r .dmhow{color:var(--ink2)}
 .c7keyrow{display:grid;grid-template-columns:1fr 1fr;gap:6px 14px}
+.cwbar{display:grid;grid-template-columns:repeat(5,1fr);gap:6px;margin:0 0 8px}
+.cwbar button{border:0;background:none;padding:8px 0;display:block}
+.cwbar i{display:block;height:5px;border-radius:3px;background:var(--line)}
+.cwbar .d i{background:color-mix(in srgb,var(--ki) 40%,var(--card))}
+.cwbar .a i{background:var(--ki)}
+.cwstep{font-size:12px;font-weight:700;color:var(--ki);margin-bottom:2px;letter-spacing:.01em}
+.cwtx{margin:4px 0 12px;line-height:1.45}
+.cwin{display:flex;align-items:center;gap:6px;flex:none;margin:0}
+.cwin input.fld{width:86px;text-align:right;margin:0}
+.cwin span{color:var(--ink2);font-weight:600}
+.g5r.cwcol{display:block}
+.g5r.cwcol .t{display:block}
+.g5r.cwcol .seg{margin:8px 0 6px}
+.g5r.cwcol .s{display:block}
+.cwmsg{color:var(--err);margin:8px 2px 0;min-height:1px}
+.cwnote{margin:8px 2px 0;line-height:1.45}
+.cwhl{border-color:color-mix(in srgb,var(--ki) 40%,var(--line))}
+.cwhl .g6big{border-bottom:1px solid var(--line2);background:color-mix(in srgb,var(--ki) 6%,transparent)}
+.cwhl .g6big+.g5r{border-top:0}
+.cwop{display:flex;align-items:center;gap:12px;width:100%;margin:0 0 8px;padding:12px 14px;border:1.5px solid var(--line);border-radius:16px;background:var(--card);color:var(--ink);font:inherit;font-size:13px;text-align:left}
+.cwop:disabled{opacity:.5}
+.cwop .sp{display:flex;flex-direction:column;min-width:0;flex:1}
+.cwop .t{font-weight:600;line-height:1.35}
+.cwop .s{font-size:11.5px;color:var(--ink3);margin-top:2px;line-height:1.4}
+.cwop>b{flex:none;font-weight:700;font-size:12.5px;white-space:nowrap;color:var(--ink2)}
+.cwop.rec{border:2px solid var(--ki);background:color-mix(in srgb,var(--ki) 6%,var(--card));padding:11.5px 13.5px}
+.cwop .cwwhy{display:flex;gap:5px;align-items:flex-start;margin-top:6px;font-size:11.5px;font-weight:600;color:var(--ki);line-height:1.4}
+.cwop .cwwhy svg{flex:none;margin-top:2px}
+.cwrad{flex:none;width:20px;height:20px;border-radius:50%;border:2px solid var(--line);display:inline-flex;align-items:center;justify-content:center}
+.cwrad i{width:10px;height:10px;border-radius:50%;background:transparent}
+.cwop.on .cwrad{border-color:var(--ki)}
+.cwop.on .cwrad i{background:var(--ki)}
 </style></head><body>
 <main id="main"></main>
 <button class="fab" id="fab" data-a="plus" hidden aria-label="Hinzufügen"></button>
@@ -2127,8 +2159,9 @@ function prCands(c){const out=[];S.stages.forEach((st,i)=>{if(st.gap||st.country
    Etappen-Assistent, KI-Zentrale. Arbeitet mit denselben Reisedaten wie 0.81.
    Vor der ersten Änderung eines Tages wird eine Tagessicherung angelegt.
    ====================================================== */
-const APP_VERSION='0.92_52';
+const APP_VERSION='0.92_53';
 const CHANGELOG=[
+ {v:'0.92_53',d:'06.12.2026',items:['„Annahmen ändern“ ist jetzt ein Assistent in 5 Schritten: Unterkunft (mit Richtwert, was Reisende in euren Ländern zahlen), Transfers, Tagesausgaben (euer Tagesprofil mit Wirkung je Land), Puffer und Überblick','Überblick: neue Prognose mit euren Einstellungen, jede Annahme antippbar; geändert wird erst beim Speichern','Alle Analyse-Optionen mit Kosten: Nur speichern, Neues und Geändertes suchen, Nicht ermittelbare erneut versuchen, Alles neu suchen – die sinnvolle ist mit Rahmen empfohlen und vorausgewählt','Geänderte Obergrenze sucht nur Unterkünfte neu, geänderte Transfer-Vorliebe nur Transfers (statt aller Posten); bisherige Preise bleiben gültig','Gesenkte Obergrenze wirkt sofort in der Prognose']},
  {v:'0.92_52',d:'06.12.2026',items:['Prognose nach Methode statt Schätzung: Tagesausgaben je Land = Mittel aus zwei unabhängigen Methoden – was Reisende ausgeben (BudgetYourTrip) und Preise vor Ort (Numbeo) × euer Tagesprofil. Gleiche Eingaben ergeben immer denselben Wert','Euer Tagesprofil (Streetfood, Restaurant, Kaffee, Taxi …) je Stufe einstellbar; Detail je Land zeigt beide Rechnungen mit Quelle und „einig“ bzw. „uneinig“ (über 30 % Abweichung)','Lernt aus euren Ausgaben: ab Reisebeginn zählen die erfassten Tage im Land mit (nach 7 Tagen zur Hälfte), noch nicht besuchte Länder bekommen euren bisherigen Faktor','Ohne gefundenen Preis wird nicht mehr geraten: Unterkunft = Median gefundener Preise im Land bzw. Ø Doppelzimmer laut Reisenden, Transfer = Strecke × Median €/km, Ausflug = Median gefundener Preise – jeder Posten zeigt seine Rechnung','Prognose mit Spanne (z. B. 10.500–14.000 €); Rubriken „Preis gefunden“, „methodisch“, „eigener Betrag“, „grob“','Claude schätzt keine Tagessätze mehr; für Länder ohne hinterlegte Daten werden nur nachgeschlagene Numbeo- und BudgetYourTrip-Werte mit Quelle übernommen']},
  {v:'0.92_51',d:'06.12.2026',items:['Tagesausgaben stabil: Claude bekommt eine eindeutige Definition (pro Tag für beide zusammen, ohne Unterkunft, ohne Transfers und Ausflüge) und muss den Satz aufschlüsseln (Essen · Fahrten vor Ort · Sonstiges)','Gültiger Preis = Median aus 3 Läufen statt Mittelwert – ein einzelner Ausreißer (z. B. „pro Person“ statt „für beide“) verschiebt nichts mehr','Bei abgelaufenen Preisen und „Alles neu“ bekommt Claude den bisherigen Wert als Anker','Tagesausgaben-Details zeigen den Tagessatz je Land mit Aufschlüsselung und Herkunft']},
 {v:'0.92_50',d:'06.12.2026',items:['KI-Runden sichtbar: Fortschritt zeigt „Runde 1 von 3“ mit Balken; solange die Runden laufen, sind die geschätzten Werte ausgeblendet','Abbrechen stellt den vorherigen Stand wieder her – auch zwischen zwei Runden','Kein Endlos-Nachfragen: je Posten höchstens 3 Versuche; findet Claude keinen Preis, gilt der Posten als „nicht ermittelbar“ (grobe App-Schätzung) und wird erst nach Ablauf der Gültigkeit erneut versucht','Neue Rubrik auf der Prognose-Seite „Wie belastbar ist die Prognose?“: Preis gefunden · Nur Schätzung nach Internetrecherche · Eigener Betrag · Nicht ermittelbar – jeweils antippbar']},
@@ -4547,7 +4580,7 @@ Ausflüge (Gesamtpreis schätzen):\n${all.filter(x=>x.k==='a'&&x.fix==null).map(
   (J.x||[]).forEach(o=>{if(o&&ids('a').has(String(o.id))){const v=tri(o.p);if(v){X[o.id]=v;qq(o.id,o)}}});
   const now=Date.now();const DMN=dmParseKi(J.c,cs,now);const prevDM=(S.cost&&S.cost.dm)||{};
   if(!Object.keys(DMN).length&&!Object.keys(H).length&&(!O||(!Object.keys(Lg).length&&!Object.keys(X).length)))throw new Error('keine verwertbare Antwort');
-  S.cost={as,ts:now,usd:r.usd,c:C,dm:Object.assign({},prevDM,DMN),h:H,l:Lg,x:X,q:Q,note:String(J.note||'').slice(0,400),src:String(J.src||'').slice(0,160)};save();
+  S.cost={as,ts:now,sv:2,usd:r.usd,c:C,dm:Object.assign({},prevDM,DMN),h:H,l:Lg,x:X,q:Q,note:String(J.note||'').slice(0,400),src:String(J.src||'').slice(0,160)};save();
   const m=caModel('mid','all');toast(`Kostenanalyse fertig: Ausgewogen ${caE(m.tot)}${m.sp!=null?' · Spielraum '+caS(m.sp)+' €':''}.`,6000)}
  catch(e){toast('Kostenanalyse: '+esc(e.message||e),7000);UI.caBusy=null;clearInterval(CA_TICK);caUi();return}
  UI.caBusy.done=true;document.querySelectorAll('.caprog .caprogb i').forEach(e=>e.style.width='100%');document.querySelectorAll('.caprog .caprogt').forEach(e=>e.textContent='Fertig');
@@ -8962,7 +8995,7 @@ caRun=(r0=>async function(as,opt={}){if(!aiKey()||UI.caBusy)return r0.apply(this
  const prev=S.cost?JSON.parse(JSON.stringify(S.cost)):null;const t0=prev&&prev.ts;let ch=null;
  if(round===1){let before=null;try{before=g5Sum(g5Model(UI.caT||'mid'),'all').P.pr}catch(e){}
   if(!opt.full){ch=caChanged(as);if(!ch.ids.size&&!ch.cs.size&&prev&&prev.ts){S.cost=Object.assign(S.cost||{},{as});save();UI.keepY=true;render();
-    toast(`Seit der letzten Schätzung hat sich nichts geändert – die Prognose bleibt bei ${gE(g5Sum(g5Model(UI.caT||'mid'),'all').P.pr)}${ch.nf.size?` · ${ch.nf.size} Posten nicht ermittelbar (grob geschätzt)`:''}. <button class="tb" data-a="caFull">Alles neu schätzen</button>`,9000);return}}
+    toast(`Seit der letzten Suche hat sich nichts geändert – die Prognose bleibt bei ${gE(g5Sum(g5Model(UI.caT||'mid'),'all').P.pr)}${ch.nf.size?` · ${ch.nf.size} Posten nicht ermittelbar (grob geschätzt)`:''}. <button class="tb" data-a="caFull">Alles neu suchen</button>`,9000);return}}
   UI.caChain={t0:Date.now(),round:1,snap:prev,before,full:!!opt.full};UI.caAutoOff=false}
  else if(UI.caChain)UI.caChain.round=round;
  if(!opt.full||round>1){ch=ch||caChanged(as);opt=Object.assign({},opt,{full:false,only:{ids:ch.ids,cs:ch.cs}})}
@@ -8998,7 +9031,7 @@ document.addEventListener('click',e=>{const b=e.target.closest&&e.target.closest
 Object.assign(window.KIA,{caAutoTg:(el)=>{S.settings=S.settings||{};S.settings.caAuto=!caAutoOn();save();const t=el.querySelector('.tgl');if(t)t.classList.toggle('on',caAutoOn())}});
 // Automatik: beim Öffnen von Geld abgelaufene Preise nachschätzen (höchstens alle 10 Minuten)
 function caAutoCheck(){try{if(UI.tab!=='geld'||!caAutoOn()||UI.caAutoOff||UI.caChain||!aiKey()||UI.caBusy||!S.cost||!S.cost.ts||navigator.onLine===false)return;const now=Date.now();if(now-(UI.caAutoT||0)<10*60e3)return;
- const ch=caChanged(caAs());if(!ch.exp&&!ch.few)return;UI.caAutoT=now;toast(ch.exp?`${ch.exp} ${ch.exp===1?'KI-Preis ist':'KI-Preise sind'} älter als ${caValDays()} Tage – Claude schätzt ${ch.exp===1?'ihn':'sie'} neu.`:`${ch.few} ${ch.few===1?'Preis ist':'Preise sind'} noch vorläufig – Claude schätzt weiter, bis jeder Preis ein Mittel aus ${CA_NEED} Läufen ist.`,4500);caRun(caAs())}catch(e){console.warn(e)}}
+ const ch=caChanged(caAs());if(!ch.exp&&!ch.few)return;UI.caAutoT=now;toast(ch.exp?`${ch.exp} ${ch.exp===1?'KI-Preis ist':'KI-Preise sind'} älter als ${caValDays()} Tage – Claude sucht ${ch.exp===1?'ihn':'sie'} neu.`:`${ch.few} ${ch.few===1?'Preis ist':'Preise sind'} noch vorläufig – Claude sucht weiter, bis jeder Preis ein Mittel aus ${CA_NEED} Läufen ist.`,4500);caRun(caAs())}catch(e){console.warn(e)}}
 render=(r0=>function(){const r=r0.apply(this,arguments);if(UI.tab==='geld'&&!UI.stack.length)setTimeout(caAutoCheck,1500);return r})(render);
 
 // ===================== KI-Runden sichtbar machen · Werte während der Runden ausblenden · Belastbarkeit der Preise =====================
@@ -9168,6 +9201,97 @@ function dmParseKi(L,cs,now){const out={};const K=['m','r','c','b','s','w','o','
   // Plausibel? einfache Mahlzeit 0,30–40 €, Dreigang für zwei 2–300 €, Taxi-Start bis 20 €, Tageswerte bis 300 $
   if(!(e(p.m)>=.3&&e(p.m)<=40)||!(e(p.r)>=2&&e(p.r)<=300)||!(e(p.ts)<=20)||+o.bf>300||+o.bv>300)return;
   out[c]={cur,d:/^\d{4}-\d{2}(-\d{2})?$/.test(String(o.nd||''))?String(o.nd):iso(today()),nu:String(o.nu).slice(0,240),p:Object.fromEntries(K.map(k=>[k,+p[k]])),bf:+o.bf,bv:+o.bv,bh:+o.bh>0&&+o.bh<1000?+o.bh:null,bu:String(o.bu).slice(0,240),t:now,ki:1}}catch(e){}});return out}
+
+// ===================== Annahmen als Assistent: Unterkunft · Transfers · Tagesausgaben · Puffer · Überblick =====================
+// Alles bleibt ein Entwurf (UI.caW), bis „Speichern“ – erst dann gelten Obergrenzen, Transfers, Tagesprofil und Puffer.
+const CW_ST=[['u','Unterkunft','bed'],['t','Transfers','route'],['d','Tagesausgaben','food'],['b','Puffer','layers'],['o','Überblick','check']];
+function cwInit(s){const as=caAs();UI.caW={s:s||1,hl:as.hl,hm:as.hm,hh:as.hh,buf:as.buf,tr:caTrAll().slice(),prof:JSON.parse(JSON.stringify(S.settings.dmProf||{})),pt:UI.caT||'mid',err:''}}
+function cwAs(W){const o={hl:W.hl,hm:W.hm,hh:W.hh,buf:W.buf};const d=caTrDef();if(W.tr.some((x,n)=>x!==d[n])||(S.cost&&S.cost.as&&S.cost.as.tr))o.tr=W.tr.slice();return o}
+// mit den Entwurfswerten rechnen, ohne etwas zu speichern
+function cwWith(W,fn){const kp=S.settings.dmProf,kc=S.cost;S.settings.dmProf=W.prof;S.cost=Object.assign({},S.cost||{},{as:cwAs(W)});try{return fn()}catch(e){console.warn(e);return null}finally{S.settings.dmProf=kp;S.cost=kc}}
+function cwRead(){const W=UI.caW;if(!W)return;const g=id=>{const e=$('#'+id);return e?Math.round(numOf(e.value)):null};const a=g('cwHl'),b=g('cwHm'),c=g('cwHh');if(a!=null)W.hl=a;if(b!=null)W.hm=b;if(c!=null)W.hh=c}
+function cwErr(W){if(!(W.hl>0&&W.hm>0&&W.hh>0))return 'Bitte alle drei Höchstwerte eintragen.';if(!(W.hl<=W.hm&&W.hm<=W.hh))return 'Die Werte müssen aufsteigen: Günstig ≤ Ausgewogen ≤ Gehoben.';return ''}
+// Richtwert: was Reisende in euren Ländern für ein Doppelzimmer zahlen (nach Nächten gewichtet)
+function cwRoom(q){const ds=stagesDated().filter(d=>!d.gap);let n=0,s=0;ds.forEach(d=>{const D=dmData(S.stages[d.i].country);if(!D||!D.bh||!d.nights)return;s+=d.nights*toEUR(D.bh*DM_HF[q],'USD');n+=d.nights});return n?s/n:null}
+const cwTrL=k=>(TR_PREF.find(x=>x[0]===k)||['',''])[1];
+function cwProfOwn(W,t){const u=W.prof[t];return !!u&&Object.keys(u).length>0}
+function cwHead(W){const st=CW_ST[W.s-1];const T={u:['Unterkunft','Was darf ein Doppelzimmer pro Nacht höchstens kosten? Die Prognose bleibt in jeder Stufe darunter.'],t:['Transfers','Welche Verbindung zählt je Stufe für ungebuchte Transfers – auch zu Ausflügen?'],d:['Tagesausgaben','Euer typischer Tag – pro Person, Taxi zu zweit. Die Preise kommen je Land von Numbeo.'],b:['Puffer','Ein Aufschlag für Unvorhergesehenes auf alles, was noch nicht gebucht ist.'],o:['Überblick','Eure Annahmen auf einen Blick – antippen zum Ändern.']}[st[0]];
+ return `<div class="cwbar">${CW_ST.map(([k,l],n)=>`<button class="${n+1<W.s?'d':n+1===W.s?'a':''}" data-a="cwGo" data-k="${n+1}" aria-label="${l}"><i></i></button>`).join('')}</div><div class="cwstep">Schritt ${W.s} von ${CW_ST.length}</div><div class="sht">${T[0]}</div><div class="mut cwtx">${T[1]}</div>`}
+function cwBody(W){const k=CW_ST[W.s-1][0];let h='';
+ if(k==='u'){const hint=q=>{const v=cwRoom(q);return v?`Reisende zahlen Ø ${gE(v)}`:'pro Nacht für euch beide'};
+  h+=`<div class="card g5grp">${[['cwHl','Günstig',W.hl,0],['cwHm','Ausgewogen',W.hm,1],['cwHh','Gehoben',W.hh,2]].map(([id,l,v,q])=>`<div class="g5r"><span class="sp"><span class="t">${l}</span><span class="s">${hint(q)}</span></span><div class="cwin"><input class="fld" id="${id}" inputmode="decimal" value="${esc(String(v))}" aria-label="${l} höchstens pro Nacht"><span>€</span></div></div>`).join('')}</div>
+  <div id="cwMsg" class="small cwmsg">${esc(W.err||'')}</div><div class="small mut cwnote">Der Wert bei Gehoben ist eure absolute Obergrenze – teurer wird es in keiner Stufe.</div>`}
+ if(k==='t'){h+=`<div class="card g5grp">${CA_T.map(([t,l],n)=>`<div class="g5r cwcol"><span class="t">${l}</span><div class="seg">${TR_PREF.map(([q,ql])=>`<button type="button" class="${W.tr[n]===q?'on':''}" data-a="cwTr" data-n="${n}" data-k="${q}">${ql}</button>`).join('')}</div><span class="s">${esc(TR_PREF_TXT[W.tr[n]]||'')}</span></div>`).join('')}</div>
+  <div class="small mut cwnote">Vorbelegt: Günstig = günstigste, Ausgewogen wie in den Einstellungen (${esc(trPrefL().toLowerCase())}), Gehoben = schnellste.</div>`}
+ if(k==='d'){const t=W.pt;const P=Object.assign({},DM_PROF[t],W.prof[t]||{});const own=cwProfOwn(W,t);
+  h+=`<div class="c7seg dmseg">${CA_T.map(([q,l])=>`<button class="${q===t?'on':''}" data-a="cwPT" data-k="${q}"><span>${l}</span></button>`).join('')}</div>
+  <div class="card g5grp" style="margin-top:12px"><button class="g5r g5m" data-a="cwReset" ${own?'':'disabled'}><span class="ic">${ic('undo',16,2)}</span><span class="sp"><span class="t">Auf typisch zurücksetzen</span><span class="s">${own?'ihr habt das Profil angepasst':'entspricht dem typischen Profil'}</span></span></button>`;
+  DM_IT.forEach(([q,l,s])=>{const n=+P[q]||0;const d=n!==DM_PROF[t][q];h+=`<div class="g5r"><span class="sp"><span class="t">${l}${d?' <span class="g5tag e">angepasst</span>':''}</span><span class="s">${s}</span></span><span class="dmst"><button data-a="cwStep" data-k="${q}" data-d="-1" aria-label="weniger" ${n<=0?'disabled':''}>${ic('minus',15,2.4)}</button><b class="num">${q==='x'?dmQ(n)+' €':dmQ(n)}</b><button data-a="cwStep" data-k="${q}" data-d="1" aria-label="mehr">${ic('plus',15,2.4)}</button></span></div>`});
+  h+=`</div><div class="g5sec">Wirkung · ${esc(CA_T[CA_I[t]][1])}<span class="r mut">pro Tag für zwei</span></div><div class="card g5grp">`;
+  h+=cwWith(W,()=>{const R=dmRates(t);return caCountries().map(c=>{const r=R(c);return `<div class="g5r"><span class="sp"><span class="t">${cname(c)}</span><span class="s">${r.kind==='g'?'grob – ohne Datenbasis':`Spanne ${dmRg(r.lo2,r.hi2)}`}</span></span><b class="num">${gE(r.v)}</b></div>`}).join('')})||'';h+=`</div>`}
+ if(k==='b'){const v=cwWith(W,()=>gSum(gData('mid'),'all').buf);
+  h+=`<div class="card g5grp"><div class="g5r cwcol"><span class="t">Puffer auf alles Geschätzte</span><div class="seg">${[0,5,10,15].map(p=>`<button type="button" class="${+W.buf===p?'on':''}" data-a="cwBuf" data-k="${p}">${p} %</button>`).join('')}</div></div>
+  <div class="g5r"><span class="ic n">${ic('layers',16,2)}</span><span class="sp"><span class="t">Das sind etwa</span><span class="s">Stufe Ausgewogen, bis Reiseende</span></span><b class="num">${v!=null?gE(v):'–'}</b></div></div>
+  <div class="small mut cwnote">Gebuchtes zählt immer mit dem echten Betrag – darauf kommt kein Puffer.</div>`}
+ if(k==='o'){const as=cwAs(W);const pr=cwWith(W,()=>g5Sum(g5Model('mid'),'all').P.pr);const dAvg=cwWith(W,()=>{const S5=g5Sum(g5Model('mid'),'all');return S5.R.dLeft?S5.cat.d.pr/S5.R.dLeft:null});
+  const row=(n,icn,t,s,v)=>`<button class="g5r" data-a="cwGo" data-k="${n}"><span class="ic k">${ic(icn,16,2)}</span><span class="sp"><span class="t">${t}</span><span class="s">${s}</span></span><b class="num">${v}</b>${ic('chev',15,2.2)}</button>`;
+  h+=`<div class="card g5grp cwhl">${pr!=null?`<div class="g6big"><span>Prognose Ausgewogen damit</span><b class="num">≈ ${gE(pr)}</b></div>`:''}
+   ${row(1,'bed','Unterkunft','höchstens pro Nacht je Stufe',`${W.hl} / ${W.hm} / ${W.hh} €`)}
+   ${row(2,'route','Transfers',W.tr.map(cwTrL).join(' / '),'')}
+   ${row(3,'food','Tagesausgaben',`Tagesprofil ${['low','mid','top'].some(t=>cwProfOwn(W,t))?'angepasst':'typisch'}`,dAvg!=null?`Ø ${gE(dAvg)} pro Tag`:'')}
+   ${row(4,'layers','Puffer','auf alles Geschätzte',`${W.buf} %`)}</div>`;
+  const O=cwOpts(W);if(!W.optU||!O.L.some(o=>o.k===W.opt&&!o.dis))W.opt=O.rec;
+  h+=`<div class="g5sec">Speichern und …</div>${O.L.map(o=>`<button class="cwop${o.k===O.rec?' rec':''}${o.k===W.opt?' on':''}" data-a="cwOpt" data-k="${o.k}" ${o.dis?'disabled':''}><span class="cwrad"><i></i></span><span class="sp"><span class="t">${o.t}${o.k===O.rec?' <span class="g5tag k">Empfohlen</span>':''}</span><span class="s">${o.s}</span>${o.k===O.rec?`<span class="cwwhy">${ic('check',12,2.6)}${esc(O.why)}</span>`:''}</span><b class="num">${o.c}</b></button>`).join('')}`;
+  h+=`<div class="g5sec">Gefundene Preise</div><div class="card g5grp"><div class="g5r" style="display:block"><span class="t" style="display:block;font-weight:600">Gültigkeit</span><span class="s" style="display:block;margin:2px 0 10px">Ältere Preise gelten als abgelaufen und werden beim nächsten Analysieren neu gesucht – nur diese.</span>${seg('caVal',[[7,'7 Tage'],[14,'14 Tage'],[30,'30 Tage'],[0,'Unbegrenzt']],caValDays())}</div>
+   <button class="g5r" data-a="caAutoTg"><span class="sp"><span class="t">Automatisch neu suchen</span><span class="s">beim Öffnen von Geld, wenn Preise abgelaufen oder noch vorläufig sind · ca. 1–5 ct je Runde</span></span><span class="tgl${caAutoOn()?' on':''}"><i></i></span></button></div>`}
+ return h}
+function cwFoot(W){if(W.s===CW_ST.length){const o=(cwOpts(W).L.find(x=>x.k===W.opt)||{});return btns(`<button class="btn ${W.opt==='save'?'p':'ki'}" style="flex:1" data-a="cwRunSel">${W.opt==='save'?ic('check',16,2.4):ic('spark',16,2.2)}${esc(o.b||'Speichern')}</button>`)}
+ return btns(W.s>1?`<button class="btn" data-a="cwGo" data-k="${W.s-1}">${ic('back',16,2.2)}Zurück</button>`:`<button class="btn" data-a="close">Abbrechen</button>`,`<button class="btn ki" style="flex:1" data-a="cwGo" data-k="${W.s+1}">Weiter · ${CW_ST[W.s][1]}</button>`)}
+// Analyse-Optionen im Überblick: alle anbieten, die sinnvolle mit Rahmen empfehlen
+const cwCt=n=>n>0?`ca. ${Math.max(1,Math.round(3*(2+.05*n)))}–${Math.round(3*(5+.17*n))} ct`:'0 ct';
+function cwOpts(W){const as=cwAs(W);const has=!!(S.cost&&S.cost.ts);const A0=caAs();let ch=null;try{ch=caChanged(as)}catch(e){}
+ const open=caItems().filter(x=>x.fix==null&&CA_KEYS[x.k]).length+caCountries().filter(c=>!DM_DATA[c]).length;
+ const n=ch?ch.ids.size+ch.cs.size:open;const nf=ch?ch.nf.size:0;
+ const capCh=has&&(A0.hl!==W.hl||A0.hm!==W.hm||A0.hh!==W.hh);const trCh=has&&caTrAll().some((x,i)=>x!==W.tr[i]);
+ const locCh=JSON.stringify(W.prof)!==JSON.stringify(S.settings.dmProf||{})||A0.buf!==W.buf;
+ const L=[];L.push({k:'save',t:'Nur speichern',s:locCh?'Tagesprofil und Puffer rechnet die App sofort – ohne KI':'kein KI-Lauf',c:'0 ct',b:'Speichern'});
+ L.push({k:'new',t:has?'Neues und Geändertes suchen':'Analysieren',s:n?`${g5Pl(n,'Posten','Posten')}${ch&&ch.exp?` · davon ${ch.exp} abgelaufen`:''} · je ${CA_NEED} Runden, der Preis ist das Mittel`:'nichts neu, geändert oder abgelaufen',c:n?cwCt(n):'–',dis:!n,b:has?`Suche starten · ${g5Pl(n,'Posten','Posten')}`:'Analyse starten'});
+ if(nf)L.push({k:'nf',t:'Nicht ermittelbare erneut versuchen',s:`${g5Pl(nf,'Posten','Posten')} fand Claude bisher nicht – noch einmal bis zu ${CA_NEED} Versuche${n?` (dazu die ${n} neuen)`:''}`,c:cwCt(nf+n),b:'Erneuten Versuch starten'});
+ if(has)L.push({k:'full',t:'Alles neu suchen',s:`frische Preise für alle ${g5Pl(open,'offenen Posten','offenen Posten')} · je ${CA_NEED} Runden`,c:cwCt(open),b:'Suche starten · alle Posten'});
+ const rec=!has||n?'new':'save';
+ const why=!has?'Noch keine Analyse – Claude sucht alle offenen Posten.':n?(capCh&&trCh?'Obergrenzen und Transfers geändert – betrifft nur Unterkünfte und Transfers.':capCh?'Obergrenzen geändert – nur Unterkünfte werden neu gesucht.':trCh?'Transfers geändert – nur Transfers werden neu gesucht.':`${g5Pl(n,'Posten ist','Posten sind')} neu, geändert oder abgelaufen – der Rest bleibt gültig.`):locCh?'Tagesprofil und Puffer brauchen keine KI – sie wirken sofort.':'Alle Preise sind gültig – eine neue Suche ändert nichts.';
+ return {L,rec,why,n,nf,open}}
+function cwRender(keep){const W=UI.caW;if(!W)return;const sh=$('#sheet');const y=keep&&sh?sh.scrollTop:0;sheet(cwHead(W)+cwBody(W)+cwFoot(W));if(keep&&sh)sh.scrollTop=y}
+caSetupSheet=function(){cwInit(S.cost&&S.cost.ts?CW_ST.length:1);cwRender()};
+function cwSave(mode){const W=UI.caW;if(!W)return;cwRead();const e=cwErr(W);if(e){W.s=1;W.err=e;cwRender();return}
+ const as=cwAs(W);const P={};Object.keys(W.prof).forEach(t=>{if(W.prof[t]&&Object.keys(W.prof[t]).length)P[t]=W.prof[t]});if(Object.keys(P).length)S.settings.dmProf=P;else delete S.settings.dmProf;
+ S.cost=Object.assign(S.cost||{},{as});save();UI.caW=null;closeSheet();
+ if(mode==='run')caRun(as);else if(mode==='full')caRun(as,{full:true});else{UI.keepY=true;render();toast('Annahmen gespeichert.')}}
+Object.assign(window.KIA,{
+ cwGo:(el)=>{const W=UI.caW;if(!W)return;cwRead();const n=+el.dataset.k;if(W.s===1&&n!==1){const e=cwErr(W);if(e){W.err=e;cwRender(true);return}}W.err='';W.s=Math.max(1,Math.min(CW_ST.length,n));cwRender()},
+ cwTr:(el)=>{const W=UI.caW;if(!W)return;W.tr[+el.dataset.n]=el.dataset.k;cwRender(true)},
+ cwBuf:(el)=>{const W=UI.caW;if(!W)return;W.buf=+el.dataset.k;cwRender(true)},
+ cwPT:(el)=>{const W=UI.caW;if(!W)return;W.pt=el.dataset.k;cwRender(true)},
+ cwStep:(el)=>{const W=UI.caW;if(!W)return;const t=W.pt,k=el.dataset.k;const it=DM_IT.find(x=>x[0]===k);const P=Object.assign({},DM_PROF[t],W.prof[t]||{});const n=Math.max(0,Math.round(((+P[k]||0)+(+el.dataset.d)*it[3])*2)/2);
+  const u=Object.assign({},W.prof[t]||{});u[k]=n;DM_IT.forEach(([q])=>{if(u[q]===DM_PROF[t][q])delete u[q]});if(Object.keys(u).length)W.prof[t]=u;else delete W.prof[t];cwRender(true)},
+ cwReset:()=>{const W=UI.caW;if(!W)return;delete W.prof[W.pt];cwRender(true)},
+ cwSave:(el)=>cwSave(el.dataset.k||''),
+ cwOpt:(el)=>{const W=UI.caW;if(!W||el.disabled)return;W.opt=el.dataset.k;W.optU=true;cwRender(true)},
+ cwRunSel:()=>{const W=UI.caW;if(!W)return;const o=W.opt||'save';if(o==='nf'){const C=S.cost||{};const ch=caChanged(cwAs(W));if(C.miss)[...ch.nf].forEach(k=>delete C.miss[k]);C.nf=[];cwSave('run')}else cwSave(o==='new'?'run':o==='full'?'full':'')}});
+document.addEventListener('input',e=>{const t=e.target;if(t&&/^cwH[lmh]$/.test(t.id||'')&&UI.caW){cwRead();if(UI.caW.err){UI.caW.err='';const m=$('#cwMsg');if(m)m.textContent=''}}});
+
+// ---------- Signaturen je Kategorie (statt Obergrenzen + Transfers für alle) ----------
+const caSigs0=caSigs;
+caSigs=function(as){as=as||caAs();const tr=(Array.isArray(as.tr)&&as.tr.length===3?as.tr:caTrDef()).join(',');const m={};const mo=d=>d?String(d).slice(0,7):'';
+ caItems().forEach(x=>{const A=x.k==='u'?`U${as.hl}/${as.hm}/${as.hh}`:x.k==='t'||(x.k==='a'&&x.tt)?`T${tr}`:'-';m[x.id]=[A,x.k,mo(x.date),x.mode||'',x.km?Math.round(x.km/25):'',String(x.lab||'').replace(/^T[\d.]+\s*/,'')].join('|')});
+ const ds=stagesDated().filter(d=>!d.gap);caCountries().forEach(c=>{const L=ds.filter(d=>S.stages[d.i].country===c);m['c:'+c]=['C',L[0]?iso(L[0].from).slice(0,7):'',L.length?iso(L[L.length-1].to).slice(0,7):''].join('|')});return m};
+function caSigMig(){try{const C=S.cost;if(!C||!C.hist||C.sv===2)return;const o=caSigs0(caAs()),n=caSigs(caAs());let k=0;
+ ['u','t','a'].forEach(g=>Object.entries(C.hist[g]||{}).forEach(([id,e])=>{if(e&&e.s===o[id]&&n[id]!=null){e.s=n[id];k++}}));
+ Object.entries(C.miss||{}).forEach(([id,e])=>{if(e&&e.s===o[id]&&n[id]!=null)e.s=n[id]});C.sv=2;save()}catch(e){console.warn(e)}}
+caRun=(r0=>function(){caSigMig();return r0.apply(this,arguments)})(caRun);
+caChanged=(c0=>function(){caSigMig();return c0.apply(this,arguments)})(caChanged);
+// Obergrenze wirkt sofort: gefundene oder berechnete Unterkunftspreise nie über der Grenze der Stufe
+caVal=(v0=>function(it,t,all){const r=v0.apply(this,arguments);if(it.k==='u'&&(r.src==='KI'||r.src==='Methode')&&it.n){const as=caAs();const cap=[as.hl,as.hm,as.hh][CA_I[t]??1]*it.n;if(cap>0&&r.v>cap)return Object.assign({},r,{v:cap,how:(r.how?r.how+' · ':'')+'auf eure Obergrenze begrenzt'})}return r})(caVal);
 // ---------- Start ----------
 applyTheme();
 (function start(){let raw=null;try{raw=localStorage.getItem(STORE)}catch(e){}
