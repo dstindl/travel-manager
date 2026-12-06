@@ -1164,6 +1164,7 @@ html.dark .seg.tg2 button.on.pos{color:#0f1a12}
 .exdel{display:inline-flex;align-items:center;gap:5px;border:0;background:none;color:var(--err);font:inherit;font-size:12.5px;font-weight:600;padding:4px 0}
 .g5st .nw{white-space:nowrap}
 .lsq input::-webkit-search-cancel-button,.lsq input::-webkit-search-decoration{-webkit-appearance:none;appearance:none;display:none}
+.orl .row .ss{white-space:normal;display:block;line-height:1.45}.orl .row .ss b{white-space:nowrap}
 </style></head><body>
 <main id="main"></main>
 <button class="fab" id="fab" data-a="plus" hidden aria-label="Hinzufügen"></button>
@@ -2040,9 +2041,10 @@ function prCands(c){const out=[];S.stages.forEach((st,i)=>{if(st.gap||st.country
    Etappen-Assistent, KI-Zentrale. Arbeitet mit denselben Reisedaten wie 0.81.
    Vor der ersten Änderung eines Tages wird eine Tagessicherung angelegt.
    ====================================================== */
-const APP_VERSION='0.92_41';
+const APP_VERSION='0.92_42';
 const CHANGELOG=[
- {v:'0.92_41',d:'06.12.2026',items:['Ausflüge einer Etappe: Suche jetzt ganz oben, dazu „Alle entfernen“ (mit Rückgängig)','Live-Suche ohne Ruckeln für Ausflüge und Etappen: Tippen zeigt sofort gespeicherte Orte, kurz danach Treffer aus dem Netz – nur die Liste wird ersetzt; „Suchen“ auf der Tastatur sucht gründlicher','Treffer nach Nähe sortiert: bei Ausflügen erst in und um den Ort, dann das Land, eure Reiseländer, weltweit; bei Etappen erst das gewählte Land, dann eure Reiseländer, dann weltweit','Geld: KI-Zeile bricht sauber um (Stufe bleibt zusammen)']},
+ {v:'0.92_42',d:'06.12.2026',items:['Orte in der Reihenfolge der Reise: Etappen nach Route (mit Nummer und Daten), Eingeplantes nach Etappe und Tag, Ideen nach der nächstgelegenen Etappe','Orte: „Aus Google Maps importieren“ steht jetzt oben in der Karte mit der Suche; Zeilen zeigen ihren Text vollständig']},
+{v:'0.92_41',d:'06.12.2026',items:['Ausflüge einer Etappe: Suche jetzt ganz oben, dazu „Alle entfernen“ (mit Rückgängig)','Live-Suche ohne Ruckeln für Ausflüge und Etappen: Tippen zeigt sofort gespeicherte Orte, kurz danach Treffer aus dem Netz – nur die Liste wird ersetzt; „Suchen“ auf der Tastatur sucht gründlicher','Treffer nach Nähe sortiert: bei Ausflügen erst in und um den Ort, dann das Land, eure Reiseländer, weltweit; bei Etappen erst das gewählte Land, dann eure Reiseländer, dann weltweit','Geld: KI-Zeile bricht sauber um (Stufe bleibt zusammen)']},
 {v:'0.92_40',d:'06.12.2026',items:['Geld · Überblick erzählt jetzt in drei Schritten: 1 Steht fest (Bezahlt und Noch zu bezahlen, mit den nächsten fälligen Zahlungen und Datum), 2 Prognose (KI-Stand, Aktualisieren, Aufteilung), = Gesamt mit Budget und Spielraum','Fällige Zahlungen antippen öffnet direkt Unterkunft, Transfer oder Ausflug']},
 {v:'0.92_39',d:'06.12.2026',items:['Geld · Details: lange Bezeichnungen brechen jetzt um und überlappen nicht mehr mit dem Betrag']},
 {v:'0.92_38',d:'05.12.2026',items:['Geld · Details „Nach Etappe“: jede Etappe zeigt ihre Kategorien (Unterkunft, Transfers, Ausflüge) mit Betrag; antippen klappt die einzelnen Posten auf – mit „KI-Schätzung“, „eigener Betrag“ oder „gebucht · Betrag fehlt“ und Link zur Etappe','Bezahlt, Zu zahlen und Noch nicht gebucht zeigen oben die Aufteilung nach Kategorie; antippen öffnet genau diese Posten','Pfeile in den Geld-Zeilen werden wieder angezeigt']},
@@ -8646,6 +8648,31 @@ Object.assign(window.KIA,{
   UI.undo=()=>{prev.forEach(([p,o])=>Object.assign(p,o));save();render();if(sheetOpen()&&UI.sheetCtx&&UI.sheetCtx.i===i)stepSheet(i,'ausfluege')};
   toast(`${L.length} ${L.length===1?'Ausflug ist':'Ausflüge sind'} wieder Ideen. <button class="tb" data-a="undo">Rückgängig</button>`,7000)},
 });
+
+// ===================== Orte: Reihenfolge wie die Reise (Etappen nach Route, Eingeplantes nach Tag, Ideen nach nächster Etappe) =====================
+function orteOrder(){const ds=stagesDated();const no=stageNo();const ord={};const firstStage={};const nos={};
+ S.stages.forEach((s,k)=>{if(s.gap)return;if(firstStage[s.placeId]==null)firstStage[s.placeId]=k;(nos[s.placeId]=nos[s.placeId]||[]).push(no[s.id])});
+ const pts=S.stages.map((s,k)=>({k,p:s.gap?null:byId(s.placeId)})).filter(o=>o.p&&o.p.lat!=null);
+ const nearK=p=>{if(p.lat==null||!pts.length)return 1e6;let b=pts[0],bd=1e12;pts.forEach(o=>{const d=hav(o.p,p);if(d<bd){bd=d;b=o}});return b.k+Math.min(0.99,bd/1e5)};
+ return {ds,no,firstStage,nos,nearK}}
+vOrte=function(){const all=S.places.filter(p=>p.country!=='_ext');const q=UI.q.trim().toLowerCase();const f=UI.of;const O=orteOrder();
+ const list=all.filter(p=>(!q||p.name.toLowerCase().includes(q))&&(f==='alle'||pState(p)===f));const cnt=s=>all.filter(p=>pState(p)===s).length;
+ let h=head('Orte',`${cnt('Idee')} Ideen · ${cnt('Eingeplant')} eingeplant · ${cnt('Etappe')} Etappen`);
+ h+=`<div class="card g5grp orq"><form id="qf" style="display:flex;align-items:center;gap:10px;height:48px;padding:0 6px 0 14px">${ic('search',19)}<input id="q" value="${esc(UI.q)}" placeholder="Orte suchen …" enterkeyhint="search" style="flex:1;border:0;background:transparent;outline:none;font-size:15px;min-width:0;color:var(--ink)">${UI.q?`<button type="button" class="ib" style="width:34px;height:34px" data-a="qClear" aria-label="Leeren">${ic('x',17)}</button>`:''}</form>${q?'':`<button class="g5r g5m" data-a="giOpen"><span class="ic">${ic('ul',16,2)}</span><span class="sp"><span class="t">Aus Google Maps importieren</span><span class="s">gespeicherte Listen als Ideen übernehmen</span></span>${ic('chev',15,2.2)}</button>`}</div>`;
+ h+=`<div class="chips" style="margin-top:12px;margin-bottom:2px">${[['alle','Alle'],['Etappe','Etappen'],['Eingeplant','Eingeplant'],['Idee','Ideen']].map(([k,l])=>`<button class="chip ${f===k?'on':''}" data-a="of" data-k="${k}">${l}</button>`).join('')}</div>`;
+ const key={Etappe:p=>O.firstStage[p.id]??1e6,Eingeplant:p=>{const k=exStageIdx(p);const d=p.planned?pd(p.planned).getTime():null;return (k<0?1e6:k)*1e13+(d!=null?d:9e12)},Idee:p=>O.nearK(p)};
+ const sub={Etappe:p=>{const n=O.nos[p.id]||[];const k=O.firstStage[p.id];const d=k!=null?O.ds[k]:null;return `Etappe ${n.join(' und ')}${d?` · ${dl(d.from)} – ${dl(d.to)}`:''}`},
+  Eingeplant:p=>{const k=exStageIdx(p);const st=k>=0?S.stages[k]:null;return `${st?`Etappe ${O.no[st.id]} · ${esc(pname(st))}`:'ohne Etappe'} · ${p.planned?dl(pd(p.planned)):'ohne Tag'}`},
+  Idee:p=>cname(p.country)};
+ const grp=['Etappe','Eingeplant','Idee'];grp.forEach(g=>{const l=list.filter(p=>pState(p)===g).map(p=>({p,v:key[g](p)})).sort((a,b)=>a.v-b.v||a.p.name.localeCompare(b.p.name,'de')).map(o=>o.p);if(!l.length)return;const lim=q?60:(g==='Idee'?30:80);
+  h+=`<div class="sec">${g==='Etappe'?'Etappen · nach Route':g==='Idee'?'Ideen · nach Reiseverlauf':'Eingeplant · nach Etappe und Tag'}<span class="r">${l.length}</span></div><div class="card orl">${l.slice(0,lim).map(p=>row({icn:g==='Etappe'?'bed':'pin',t:esc(p.name)+kiF(p),s:`${sub[g](p)}${p.gRating!=null?` · ★ <b style="color:var(--ink);font-weight:600">${r1(p.gRating)}</b>${p.gCount?' ('+Number(p.gCount).toLocaleString('de-DE')+')':''}`:''}`,a:`data-a="place" data-k="${p.id}"`})).join('')}${l.length>lim?`<div class="row small mut">+ ${l.length-lim} weitere – Suche eingrenzen</div>`:''}</div>`});
+ if(!list.length&&!q)h+='<div class="card"><div class="empty">Nichts gefunden.</div></div>';
+ if(q){const R=UI.res;h+=`<div class="sec">Neu hinzufügen${R&&R.rating?`<span class="r" style="color:var(--ki)"><span class="spin"></span>Claude holt Bewertungen</span>`:R&&R.rateUsd?`<span class="r">Bewertungen über Claude · ${cents(R.rateUsd)}</span>`:''}</div>`;
+  if(!R||R.q!==UI.q.trim())h+=`<div class="card">${row({icn:'globe',t:`„${esc(UI.q.trim())}“ im Netz suchen`,s:`OpenStreetMap${gplKey()?' und Google':''} · Enter drücken`,a:'data-a="qRun"'})}</div>`;
+  else if(R.load)h+=`<div class="card"><div class="empty small"><span class="spin"></span> Suche läuft …</div></div>`;
+  else if(R.err)h+=`<div class="card"><div class="empty small">${esc(R.err)}</div></div>`;
+  else h+=`<div class="card">${R.list.length?R.list.slice(0,12).map((x,n)=>row({icn:x.google?'star':'globe',t:esc(x.name),s:`${esc(x.type||'')}${x.gRating!=null?' · '+rateTxt(x):''}`,a:`data-a="resPick" data-k="${n}"`})).join(''):'<div class="empty small">Keine Treffer.</div>'}</div>`}
+ return h};
 // ---------- Start ----------
 applyTheme();
 (function start(){let raw=null;try{raw=localStorage.getItem(STORE)}catch(e){}
