@@ -1216,11 +1216,34 @@ html.dark .seg.tg2 button.on.pos{color:#0f1a12}
 @keyframes carun{from{background-position:100% 0}to{background-position:0 0}}
 .carow{display:flex;align-items:center;gap:8px;min-width:0}.carow .kbusy{flex:1;min-width:0;overflow:hidden}.carow .kbusy .blab{white-space:nowrap;overflow:hidden;text-overflow:ellipsis;min-width:0}.carow .kstop{flex:none}
 /* Werte ausblenden, solange die Runden laufen */
-body.cachain :is(.g6pr .g6big b,.g6pr .g5r>b.num,.g6sum b.num,.g5c>b.num,.c7seg b,.g5kc b.num,.g53 b,.g5ch b.num,.g5cs b,.g6fix .g6sub span:last-child){color:transparent!important;background:linear-gradient(90deg,var(--chip) 0 40%,color-mix(in srgb,var(--chip) 40%,var(--card)) 50%,var(--chip) 60%);background-size:300% 100%;border-radius:6px;animation:cask 1.4s linear infinite}
+body.cachain :is(.g6pr .g6big b,.g6pr .dmspan b,.g6pr .g5r>b.num,.g6sum b.num,.g5c>b.num,.c7seg b,.g5kc b.num,.g53 b,.g5ch b.num,.g5cs b,.g6fix .g6sub span:last-child){color:transparent!important;background:linear-gradient(90deg,var(--chip) 0 40%,color-mix(in srgb,var(--chip) 40%,var(--card)) 50%,var(--chip) 60%);background-size:300% 100%;border-radius:6px;animation:cask 1.4s linear infinite}
 body.cachain :is(.g6sum .g5bar,.g5c .g5mini,.g5kc .g5bar){opacity:.25}
 body.cachain :is(.g6pr [data-k=d] .s,.g6pr [data-k=cost] .s,.g6pr [data-a=caSetup] .s){color:transparent!important;background:var(--chip);border-radius:6px}
 @keyframes cask{from{background-position:100% 0}to{background-position:0 0}}
 .g5tag.s{background:color-mix(in srgb,var(--ki) 10%,transparent);color:var(--ink2)}
+.g5tag.m{background:color-mix(in srgb,var(--ok) 15%,transparent);color:var(--ok)}
+.dmd{font-weight:500;font-size:11px;color:var(--ink3)}
+.dmhero{display:flex;flex-direction:column;align-items:center;gap:2px;padding:16px 14px 14px;text-align:center}
+.dmhero>span{font-size:12.5px;color:var(--ink2)}
+.dmhero b{font-size:30px;font-weight:700;letter-spacing:-.02em;color:var(--ink)}
+.dmhero .dmsp{font-size:13px;font-weight:600;color:var(--ink2)}
+.dmhero+.g5r{border-top:1px solid var(--line2)}
+.dmtxt{padding:12px 14px;font-size:12.5px;line-height:1.5;color:var(--ink2)}
+.card.dmtxt{margin:0}
+.g5grp .dmtxt+.g5r{border-top:1px solid var(--line2)}
+a.g5r.dmsrc{text-decoration:none}
+.dmst{display:flex;align-items:center;gap:4px;flex:none}
+.dmst button{width:32px;height:32px;border-radius:50%;border:1px solid var(--line);background:var(--card);color:var(--ink);display:inline-flex;align-items:center;justify-content:center;padding:0}
+.dmst button:disabled{opacity:.35}
+.dmst b{min-width:38px;text-align:center;font-variant-numeric:tabular-nums;font-size:13.5px}
+.g5r.g5m:disabled{opacity:.55}
+.dmspan{display:flex;align-items:baseline;justify-content:space-between;padding:0 14px 12px;margin-top:-4px;font-size:12.5px;color:var(--ink2)}
+.dmspan b{font-weight:700;color:var(--ink)}
+.dmseg button{padding:9px 4px}
+.dmtxt.dmb{border-top:1px solid var(--line2)}
+.c7m{background:var(--ok)}
+.g5it .dmhow,.g5r .dmhow{color:var(--ink2)}
+.c7keyrow{display:grid;grid-template-columns:1fr 1fr;gap:6px 14px}
 </style></head><body>
 <main id="main"></main>
 <button class="fab" id="fab" data-a="plus" hidden aria-label="Hinzufügen"></button>
@@ -2104,8 +2127,9 @@ function prCands(c){const out=[];S.stages.forEach((st,i)=>{if(st.gap||st.country
    Etappen-Assistent, KI-Zentrale. Arbeitet mit denselben Reisedaten wie 0.81.
    Vor der ersten Änderung eines Tages wird eine Tagessicherung angelegt.
    ====================================================== */
-const APP_VERSION='0.92_51';
+const APP_VERSION='0.92_52';
 const CHANGELOG=[
+ {v:'0.92_52',d:'06.12.2026',items:['Prognose nach Methode statt Schätzung: Tagesausgaben je Land = Mittel aus zwei unabhängigen Methoden – was Reisende ausgeben (BudgetYourTrip) und Preise vor Ort (Numbeo) × euer Tagesprofil. Gleiche Eingaben ergeben immer denselben Wert','Euer Tagesprofil (Streetfood, Restaurant, Kaffee, Taxi …) je Stufe einstellbar; Detail je Land zeigt beide Rechnungen mit Quelle und „einig“ bzw. „uneinig“ (über 30 % Abweichung)','Lernt aus euren Ausgaben: ab Reisebeginn zählen die erfassten Tage im Land mit (nach 7 Tagen zur Hälfte), noch nicht besuchte Länder bekommen euren bisherigen Faktor','Ohne gefundenen Preis wird nicht mehr geraten: Unterkunft = Median gefundener Preise im Land bzw. Ø Doppelzimmer laut Reisenden, Transfer = Strecke × Median €/km, Ausflug = Median gefundener Preise – jeder Posten zeigt seine Rechnung','Prognose mit Spanne (z. B. 10.500–14.000 €); Rubriken „Preis gefunden“, „methodisch“, „eigener Betrag“, „grob“','Claude schätzt keine Tagessätze mehr; für Länder ohne hinterlegte Daten werden nur nachgeschlagene Numbeo- und BudgetYourTrip-Werte mit Quelle übernommen']},
  {v:'0.92_51',d:'06.12.2026',items:['Tagesausgaben stabil: Claude bekommt eine eindeutige Definition (pro Tag für beide zusammen, ohne Unterkunft, ohne Transfers und Ausflüge) und muss den Satz aufschlüsseln (Essen · Fahrten vor Ort · Sonstiges)','Gültiger Preis = Median aus 3 Läufen statt Mittelwert – ein einzelner Ausreißer (z. B. „pro Person“ statt „für beide“) verschiebt nichts mehr','Bei abgelaufenen Preisen und „Alles neu“ bekommt Claude den bisherigen Wert als Anker','Tagesausgaben-Details zeigen den Tagessatz je Land mit Aufschlüsselung und Herkunft']},
 {v:'0.92_50',d:'06.12.2026',items:['KI-Runden sichtbar: Fortschritt zeigt „Runde 1 von 3“ mit Balken; solange die Runden laufen, sind die geschätzten Werte ausgeblendet','Abbrechen stellt den vorherigen Stand wieder her – auch zwischen zwei Runden','Kein Endlos-Nachfragen: je Posten höchstens 3 Versuche; findet Claude keinen Preis, gilt der Posten als „nicht ermittelbar“ (grobe App-Schätzung) und wird erst nach Ablauf der Gültigkeit erneut versucht','Neue Rubrik auf der Prognose-Seite „Wie belastbar ist die Prognose?“: Preis gefunden · Nur Schätzung nach Internetrecherche · Eigener Betrag · Nicht ermittelbar – jeweils antippbar']},
 {v:'0.92_49',d:'06.12.2026',items:['KI-Preise haben jetzt eine Gültigkeit (7, 14 oder 30 Tage oder unbegrenzt, Standard 14): Abgelaufene Preise werden beim nächsten Analysieren neu geschätzt – nur diese','Automatisch: Beim Öffnen von Geld schätzt Claude abgelaufene Preise im Hintergrund neu (höchstens alle 10 Minuten, abschaltbar im Annahmen-Blatt)','Ein KI-Preis gilt erst als Mittelwert aus 3 Läufen: Neue, geänderte oder abgelaufene Posten werden automatisch in 3 Runden geschätzt; bis dahin heißen sie „vorläufig“','„Alles neu schätzen“ holt für alle Posten 3 frische Läufe','Die KI-Zeile zeigt, bis wann die Preise gelten, wie viele abgelaufen oder noch vorläufig sind']},
@@ -4357,9 +4381,9 @@ const CA_CAT=[['u','Unterkunft'],['t','Transport'],['a','Ausflüge'],['d','Tages
 const caAs=()=>Object.assign({hl:40,hm:90,hh:200,buf:5},(S.cost&&S.cost.as)||{});
 const AI_COST_SYS=`Du schätzt für eine Reise-App die Kosten einer Rundreise von zwei Personen in drei Stufen: low = einfach und günstig (Guesthouse oder einfaches Hotel, Busse und Züge, Streetfood), mid = ausgewogen (gute Mittelklasse, Mischung aus Bus, Zug und Privatfahrer, Restaurants und Streetfood), top = oberes Segment (sehr gute Hotels, Privatfahrer und Flüge, Restaurants). Nutze die Websuche für aktuelle Preisniveaus (Booking- und Agoda-Preise, 12Go, Numbeo, Reiseforen) und berücksichtige Saison und Feiertage (z. B. Tết, Songkran, Chinesisches Neujahr, Hochsaison).
 Echte Preise haben Vorrang: Stütze jede Stufe, wo immer möglich, auf echte aktuelle Preise aus der Websuche – Portalpreise von Unterkünften am jeweiligen Ort, echte Fahr- und Flugpreise der Strecke (12Go, Bookaway, Airlines), echte Eintritts- und Tourpreise (offizielle Seiten, GetYourGuide, Klook). Geschätzt wird nur, wo keine Quelle einen Preis zeigt; nenne in src die genutzten Preisquellen.
-Alle Beträge in ganzen Euro für zwei Personen. Unterkunft: Preis pro Nacht für ein Doppelzimmer – Obergrenzen je Stufe stehen in der Anfrage und dürfen nie überschritten werden. Transport: Gesamtpreis der Strecke für beide. Ausflüge: Gesamtpreis für beide inklusive Eintritt bzw. Tour. Tagesausgaben je Land: EIN Betrag pro Tag für BEIDE Personen ZUSAMMEN (nicht pro Person), OHNE Unterkunft, OHNE die gelisteten Transfers und Ausflüge – nur Essen und Getränke, Fahrten vor Ort (Grab, Tuk-Tuk, Roller, Stadtbus), kleine Eintritte, SIM, Wäsche, Kleinkram. Rechne ihn aus der Aufschlüsselung b (Stufe mid): f = Essen und Getränke, v = Fahrten vor Ort, x = Sonstiges; f+v+x = d[1].
+Alle Beträge in ganzen Euro für zwei Personen. Unterkunft: Preis pro Nacht für ein Doppelzimmer – Obergrenzen je Stufe stehen in der Anfrage und dürfen nie überschritten werden. Transport: Gesamtpreis der Strecke für beide. Ausflüge: Gesamtpreis für beide inklusive Eintritt bzw. Tour. Tagesausgaben schätzt du NICHT – die rechnet die App selbst. Für gelistete Länder lieferst du stattdessen nur nachgeschlagene Werte mit URL, nichts geschätzt: von der Numbeo-Länderseite (Cost of Living, Landeswährung, cur = ISO-Code) m = Meal at an Inexpensive Restaurant, r = Meal for Two at a Mid-Range Restaurant, c = Cappuccino, b = Domestic Draft Beer, s = Soft Drink (0,33 l), w = Bottled Water 1,5 l (Markets), o = One-Way Ticket (Local Transport), ts = Taxi Start, tm = Taxi pro Meile (steht nur 1 km da: Wert × 1,609), nd = Datum „Last update“ (JJJJ-MM-TT), nu = URL; von der BudgetYourTrip-Länderseite in USD pro Person und Tag (Durchschnitt) bf = Food, bv = Local Transportation, bh = Hotel pro Nacht für zwei (Doppelzimmer), bu = URL. Findest du eine der beiden Seiten nicht, lass das Land ganz weg.
 Antworte am Ende NUR mit JSON ohne Kommentare:
-{"c":[{"id":"Ländercode","d":[low,mid,top],"b":{"f":Essen,"v":Fahrten,"x":Sonstiges},"q":"p|s","n":"1 Satz zu Preisniveau und Saison"}],"h":[{"id":"Unterkunfts-ID","n":[low,mid,top],"q":"p|s"}],"l":[{"id":"Transfer-ID","p":[low,mid,top],"q":"p|s"}],"x":[{"id":"Ausflugs-ID","p":[low,mid,top],"q":"p|s"}],"note":"2 Sätze Gesamteinschätzung","src":"Quellen kurz"}
+{"c":[{"id":"Ländercode","cur":"ISO","p":{"m":0,"r":0,"c":0,"b":0,"s":0,"w":0,"o":0,"ts":0,"tm":0},"nd":"JJJJ-MM-TT","nu":"Numbeo-URL","bf":0,"bv":0,"bh":0,"bu":"BudgetYourTrip-URL"}],"h":[{"id":"Unterkunfts-ID","n":[low,mid,top],"q":"p|s"}],"l":[{"id":"Transfer-ID","p":[low,mid,top],"q":"p|s"}],"x":[{"id":"Ausflugs-ID","p":[low,mid,top],"q":"p|s"}],"note":"2 Sätze Gesamteinschätzung","src":"Quellen kurz"}
 Ist ein bisheriger Wert angegeben („bisher …“), ist er der Mittelwert früherer Recherchen: Weiche nur deutlich davon ab, wenn aktuelle Quellen das klar zeigen.
 q = "p", wenn der Wert auf einem konkret gefundenen Preis beruht (Portal, Fahrplan, Ticket- oder Tourseite), sonst "s" (nur geschätzt nach Recherche).
 Regeln: Für jede ID aus der Liste genau einen Eintrag. low ≤ mid ≤ top. Angegebene Preise (Hinweis) als Anker nutzen. Nichts erfinden, was der Liste widerspricht.`;
@@ -4393,7 +4417,7 @@ function caModel(t,scope){const all=caItems();const A=S.cost||{};const as=caAs()
  const nights={},left={};ds.forEach(d=>{const c=S.stages[d.i].country;nights[c]=(nights[c]||0)+d.nights;stayDays(d).forEach(x=>{if(iso(x)>=tIso)left[c]=(left[c]||0)+1})});
  const actual={};(S.expenses||[]).forEach(e=>{if(!e.date||e.date>=tIso||/Unterkunft/.test(e.cat||''))return;const s=stageAt(e.date);if(!s)return;const c=S.stages[s.i].country;actual[c]=(actual[c]||0)+(eurOf(e,'amt')||0)});
  const cs=caCountries().filter(inS);const daily={};let dEst=0,dAct=0;
- cs.forEach(c=>{const r=A.c&&A.c[c]?A.c[c].d:[40,75,140];const rate=r[CA_I[t]];const L=left[c]??nights[c]??0;daily[c]={rate,days:nights[c]||0,left:L,act:actual[c]||0,v:(actual[c]||0)+rate*L,ki:!!(A.c&&A.c[c])};dEst+=rate*L;dAct+=actual[c]||0});
+ cs.forEach(c=>{const rate=dmRate(c,t);const L=left[c]??nights[c]??0;daily[c]={rate,days:nights[c]||0,left:L,act:actual[c]||0,v:(actual[c]||0)+rate*L,ki:!!(A.c&&A.c[c])};dEst+=rate*L;dAct+=actual[c]||0});
  const cat={u:0,t:0,a:0,d:dEst+dAct};let fixed=0,paid=0,planned=0,est=0,missing=0;
  items.forEach(x=>{cat[x.k]+=x.v;if(x.src==='fest'){fixed+=x.v;if(x.paid)paid+=x.v}else{est+=x.v;if(x.src==='geplant')planned+=x.v;if(x.src==='App')missing++}});
  const buf=(est+dEst)*as.buf/100;const tot=cat.u+cat.t+cat.a+cat.d+buf;
@@ -4471,9 +4495,9 @@ function caChart(t){const C=caCurve(t),L=caCurve('low'),H=caCurve('top');if(!C)r
 function caPositions(M,c){const AL=caItems();const grp=(k,t)=>{const L=M.items.filter(x=>x.k===k);if(!L.length)return '';return `<div class="sec">${t}</div><div class="card">${L.map(x=>{
   const tag=x.src==='fest'?`<div class="capill" style="margin-top:5px;color:var(--ok)">${ic('check',11,2.4)}gebucht · fest${x.paid?' · bezahlt':''}</div>`:`<div class="cathree">${x.src==='geplant'?`<span class="capill">${ic('pen',11,2.2)}geplant ${caE(x.plan)}</span>`:''}<span>Low <b>${caE(caVal(x,'low',AL).v)}</b></span><span>Mitte <b>${caE(caVal(x,'mid',AL).v)}</b></span><span>Oben <b>${caE(caVal(x,'top',AL).v)}</b></span></div>${x.k==='u'&&x.night?`<div class="small mut" style="margin-top:2px">pro Nacht ${caF(x.night[0])} / ${caF(x.night[1])} / ${caF(x.night[2])} €</div>`:''}`;
   return `<button class="row" style="align-items:flex-start" ${x.a}><div class="ic0">${ic(x.k==='u'?'bed':x.k==='t'?((MODES[x.mode]||MODES.car)[0]):'pin',17)}</div><div class="sp"><div style="display:flex;gap:8px;align-items:baseline"><div class="tt sp" style="white-space:normal">${esc(x.lab)}${x.src==='KI'?' '+'<span class="kif" style="font-size:10px;padding:1px 5px;border-radius:6px;background:var(--kis);color:var(--ki);font-weight:600">KI</span>':x.src==='App'?' <span class="capill">App-Schätzung</span>':''}</div><b class="num" style="font-weight:600">${caE(x.v)}</b></div><div class="ss" style="display:block;white-space:normal;line-height:1.4">${esc(x.sub)}</div>${tag}</div></button>`}).join('')}</div>`};
- const D=M.daily[c]||{};const A=(S.cost&&S.cost.c&&S.cost.c[c])||null;const r=A?A.d:[40,75,140];
+ const D=M.daily[c]||{};const A=null;const r=['low','mid','top'].map(t=>dmRate(c,t));
  const top=`<div class="card" style="padding:12px 14px;margin-top:12px"><div style="display:flex;align-items:baseline;gap:8px"><div class="sp"><div class="small mut">${esc(country(c).name)} · ${CA_T[CA_I[M.t]][1]}</div><div class="num" style="font-size:22px;font-weight:600;margin-top:2px">${caE(M.tot)}</div></div><div style="text-align:right"><div class="small mut">pro Nacht</div><div class="num" style="font-weight:600">${caE(M.tot/Math.max(1,M.days))}</div></div></div><div class="cathree"><span>Low <b>${caE(caModel('low',c).tot)}</b></span><span>Oben <b>${caE(caModel('top',c).tot)}</b></span><span>fest <b>${caE(M.fixed)}</b></span></div></div>`;
- return top+grp('u','Unterkunft')+grp('t','Transport')+grp('a','Ausflüge')+`<div class="sec">Tagesausgaben</div><div class="card"><div class="row" style="align-items:flex-start"><div class="ic0">${ic('food',17)}</div><div class="sp"><div style="display:flex;gap:8px;align-items:baseline"><div class="tt sp" style="white-space:normal">Essen, Fahrten vor Ort, Eintritte${A?' <span class="kif" style="font-size:10px;padding:1px 5px;border-radius:6px;background:var(--kis);color:var(--ki);font-weight:600">KI</span>':' <span class="capill">App-Schätzung</span>'}</div><b class="num" style="font-weight:600">${caE(D.v)}</b></div><div class="ss" style="display:block;white-space:normal;line-height:1.4">${D.days} Tage${D.act?` · bisher ausgegeben ${caE(D.act)}, noch ${D.left} Tage`:''}</div><div class="cathree"><span>Low <b>${caF(r[0])} €</b></span><span>Mitte <b>${caF(r[1])} €</b></span><span>Oben <b>${caF(r[2])} €</b></span><span class="mut">pro Tag ${paxTxt()}</span></div></div></div></div>
+ return top+grp('u','Unterkunft')+grp('t','Transport')+grp('a','Ausflüge')+`<div class="sec">Tagesausgaben</div><div class="card"><div class="row" style="align-items:flex-start"><div class="ic0">${ic('food',17)}</div><div class="sp"><div style="display:flex;gap:8px;align-items:baseline"><div class="tt sp" style="white-space:normal">Essen, Getränke, Fahrten vor Ort <span class="capill">methodisch</span></div><b class="num" style="font-weight:600">${caE(D.v)}</b></div><div class="ss" style="display:block;white-space:normal;line-height:1.4">${D.days} Tage${D.act?` · bisher ausgegeben ${caE(D.act)}, noch ${D.left} Tage`:''}</div><div class="cathree"><span>Low <b>${caF(r[0])} €</b></span><span>Mitte <b>${caF(r[1])} €</b></span><span>Oben <b>${caF(r[2])} €</b></span><span class="mut">pro Tag ${paxTxt()}</span></div></div></div></div>
  ${A&&A.n?`<div class="card kb" style="margin-top:14px;padding:12px 14px"><div>${kib('KI-Annahmen')}</div><div class="small" style="margin-top:8px;line-height:1.5">${esc(A.n)}</div></div>`:''}`}
 // ---------- Annahmen (Abfrage vor der Analyse) und Info ----------
 function caSetupSheet(){const as=caAs();
@@ -4493,21 +4517,24 @@ function caInfoSheet(){const as=caAs();const A=S.cost;
  <ol class="cainfo">
  <li><b>Fest:</b> Gebuchte Unterkünfte, Transfers und Ausflüge mit Betrag zählen in allen drei Stufen mit dem echten Betrag (umgerechnet zum Kurs der Zahlung).</li>
  <li><b>Geplant:</b> Steht ein Betrag drin, ist aber noch nicht gebucht, gilt er für „Ausgewogen“. Für Günstig und Gehoben nimmt die App die günstigere bzw. teurere Schätzung.</li>
- <li><b>Offen:</b> Für alles ohne Betrag schätzt Claude mit Websuche je Stufe einen Preis – Unterkunft pro Nacht, Transfer je Strecke, Ausflug je Besuch – und berücksichtigt Saison und Feiertage. Vorhandene Daten (Hotel-Vorschläge, Angebote aus den Verbindungen) dienen als Anker.</li>
- <li><b>Obergrenzen:</b> Unterkunft pro Nacht höchstens ${as.hl} / ${as.hm} / ${as.hh} € (Günstig / Ausgewogen / Gehoben). Liegt eine Schätzung darüber, kappt die App sie.</li>
- <li><b>Hochrechnen:</b> Die App rechnet selbst – Nächte × Preis pro Nacht, Strecken und Ausflüge einzeln, Tagesausgaben je Land × Tage im Land. Unterwegs zählen für vergangene Tage eure echten Ausgaben statt der Schätzung.</li>
+ <li><b>Preis gefunden:</b> Für alles ohne Betrag sucht Claude mit Websuche je Stufe einen konkreten Preis – Unterkunft pro Nacht, Transfer je Strecke, Ausflug je Besuch. Nur gefundene Preise (Portal, Fahrplan, Ticket- oder Tourseite) zählen direkt, gemittelt aus bis zu 3 Läufen.</li>
+ <li><b>Methodisch statt geraten:</b> Ohne gefundenen Preis rechnet die App aus echten Daten – Unterkunft: Median gefundener Preise im Land, sonst Ø Doppelzimmer laut Reisenden (BudgetYourTrip); Transfer: Strecke × Median €/km gefundener Preise desselben Verkehrsmittels; Ausflug: Median gefundener Ausflugspreise.</li>
+ <li><b>Tagesausgaben:</b> Mittel aus zwei Methoden – was Reisende im Land ausgeben (BudgetYourTrip) und Preise vor Ort (Numbeo) × euer Tagesprofil. Ab Reisebeginn zählen eure Ausgaben mit: nach 7 erfassten Tagen im Land zur Hälfte.</li>
+ <li><b>Obergrenzen:</b> Unterkunft pro Nacht höchstens ${as.hl} / ${as.hm} / ${as.hh} € (Günstig / Ausgewogen / Gehoben). Liegt ein Wert darüber, kappt die App ihn.</li>
+ <li><b>Hochrechnen:</b> Die App rechnet selbst – Nächte × Preis pro Nacht, Strecken und Ausflüge einzeln, Tagesausgaben je Land × Tage im Land. Unterwegs zählen für vergangene Tage eure echten Ausgaben.</li>
  <li><b>Puffer:</b> ${as.buf} % auf alles Geschätzte (nicht auf Gebuchtes).</li>
  <li><b>Spielraum:</b> Budget minus Summe. Pro Tag: geteilt durch die Nächte${A&&caModel('mid','all').onTrip?', unterwegs durch die verbleibenden Tage':''}. Je Land zeigt „frei“, was vom Tagesbudget nach Unterkunft, Transport, Ausflügen und Puffer für Essen und vor Ort bleibt.</li>
- <li><b>Fehlt eine KI-Schätzung</b>, nutzt die App einen Ersatzwert (ähnliche Unterkünfte im Land, Entfernung × Satz je Verkehrsmittel) und kennzeichnet ihn als „App-Schätzung“.</li></ol>
+ <li><b>Grob:</b> Gibt es weder einen gefundenen Preis noch genug Vergleichswerte, nutzt die App eine feste Regel (Obergrenze × 0,75, Entfernung × Satz je Verkehrsmittel) und kennzeichnet sie als „grob“.</li>
+ <li><b>Spanne:</b> Die Prognose zeigt zusätzlich eine Spanne – je unsicherer die Herkunft eines Werts, desto breiter.</li></ol>
  <div class="small mut" style="margin-top:10px;line-height:1.45">Stufen: Günstig = einfach (Guesthouse, Bus, Streetfood) · Ausgewogen = gute Mittelklasse, Mischung · Gehoben = sehr gute Hotels, Privatfahrer und Flüge, Restaurants.${A&&A.src?' Quellen der letzten Analyse: '+esc(A.src)+'.':''} Die Analyse wird mit den anderen Handys abgeglichen.</div>
  ${btns(`<button class="btn" style="flex:1" data-a="close">Verstanden</button>`,`<button class="btn kio" data-a="caSetup">${ic('spark',15,2.2)}Annahmen ändern</button>`)}`)}
 // ---------- KI-Analyse ----------
-async function caRun(as,opt={}){if(!aiKey())return kiNoKey();if(UI.caBusy)return;const O=opt.only||null;const all=caItems().filter(x=>!O||x.fix!=null||O.ids.has(x.id));const ds=stagesDated().filter(d=>!d.gap);const cs=caCountries().filter(c=>!O||O.cs.has(c));
+async function caRun(as,opt={}){if(!aiKey())return kiNoKey();if(UI.caBusy)return;const O=opt.only||null;const all=caItems().filter(x=>!O||x.fix!=null||O.ids.has(x.id));const ds=stagesDated().filter(d=>!d.gap);const cs=caCountries().filter(c=>!DM_DATA[c]&&(!O||O.cs.has(c)));
  UI.caBusy={t0:Date.now(),n:all.filter(x=>x.fix==null).length,c:cs.length};caTick();S.cost=Object.assign(S.cost||{},{as});save();caUi();{const t=UI.stack[UI.stack.length-1];if(t&&t.k==='cost')setTimeout(()=>window.scrollTo({top:0,behavior:'smooth'}),60)}
  const AN=opt.anchor||{};const hint=x=>{if(AN[x.id]!=null&&x.plan==null)return `bisher ${caF(AN[x.id])} €${x.k==='u'?' pro Nacht':''}`;if(x.plan!=null)return `geplant ${caF(x.plan)} €${x.k==='u'?' gesamt':''}`;if(x.k==='u'){const st=S.stages[x.i];const R=st.hsug;if(R&&Array.isArray(R.opts)){const v=R.opts.map(o=>{try{hotPrice(o)}catch(e){}return o.pn}).filter(v=>v>0);if(v.length)return `KI-Hotelvorschläge ${caF(Math.min(...v))}–${caF(Math.max(...v))} €/Nacht`}}return ''};
  const rng=c=>{const L=ds.filter(d=>S.stages[d.i].country===c);return `${dl(L[0].from)}–${dl(L[L.length-1].to)} ${L[0].from.getFullYear()}`};
  const msg=`Obergrenzen Unterkunft pro Nacht (Doppelzimmer): low ≤ ${as.hl} €, mid ≤ ${as.hm} €, top ≤ ${as.hh} €.
-Länder:\n${cs.length?'':'- keine (Tagessätze bleiben unverändert)'}${cs.map(c=>`- ${c} | ${country(c).name} | ${rng(c)} | ${ds.filter(d=>S.stages[d.i].country===c).reduce((a,d)=>a+d.nights,0)} Nächte${AN['c:'+c]!=null?' | bisher '+caF(AN['c:'+c])+' €/Tag für beide':''}`).join('\n')}
+Länder (Numbeo- und BudgetYourTrip-Werte suchen):\n${cs.length?cs.map(c=>`- ${c} | ${country(c).name} | ${rng(c)}`).join('\n'):'- keine'}
 Unterkünfte (Preis pro Nacht schätzen):\n${all.filter(x=>x.k==='u'&&x.fix==null).map(x=>`- ${x.id} | ${pname(S.stages[x.i])}, ${country(x.c).name} | ab ${dl(pd(x.date))} | ${x.n} Nächte${hint(x)?' | Hinweis: '+hint(x):''}`).join('\n')||'- keine'}
 Transfers (Gesamtpreis schätzen):\n${all.filter(x=>x.k==='t'&&x.fix==null).map(x=>`- ${x.id} | ${dl(pd(x.date))} | ${(MODES[x.mode]||MODES.car)[1]} | ${x.lab.replace(/^T[\d.]+\s*/,'')}${x.km?' | ca. '+caF(x.km)+' km':''}${hint(x)?' | Hinweis: '+hint(x):''}`).join('\n')||'- keine'}
 Ausflüge (Gesamtpreis schätzen):\n${all.filter(x=>x.k==='a'&&x.fix==null).map(x=>`- ${x.id} | ${x.lab} | ${pname(S.stages[x.i])}, ${country(x.c).name}${hint(x)?' | Hinweis: '+hint(x):''}`).join('\n')||'- keine'}`;
@@ -4518,9 +4545,9 @@ Ausflüge (Gesamtpreis schätzen):\n${all.filter(x=>x.k==='a'&&x.fix==null).map(
   (J.h||[]).forEach(o=>{if(o&&ids('u').has(String(o.id))){const v=cap(tri(o.n));if(v){H[o.id]=v;qq(o.id,o)}}});
   (J.l||[]).forEach(o=>{if(o&&ids('t').has(String(o.id))){const v=tri(o.p);if(v){Lg[o.id]=v;qq(o.id,o)}}});
   (J.x||[]).forEach(o=>{if(o&&ids('a').has(String(o.id))){const v=tri(o.p);if(v){X[o.id]=v;qq(o.id,o)}}});
-  (J.c||[]).forEach(o=>{if(o&&cs.includes(String(o.id).toUpperCase())){const v=tri(o.d);if(v){const bb=o.b&&typeof o.b==='object'?{f:Math.max(0,Math.round(+o.b.f||0)),v:Math.max(0,Math.round(+o.b.v||0)),x:Math.max(0,Math.round(+o.b.x||0))}:null;C[String(o.id).toUpperCase()]=Object.assign({d:v,n:String(o.n||'').slice(0,240)},bb&&(bb.f+bb.v+bb.x)>0?{b:bb}:{});qq('c:'+String(o.id).toUpperCase(),o)}}});
-  if(!Object.keys(C).length&&!Object.keys(H).length&&(!O||(!Object.keys(Lg).length&&!Object.keys(X).length)))throw new Error('keine verwertbare Antwort');
-  S.cost={as,ts:Date.now(),usd:r.usd,c:C,h:H,l:Lg,x:X,q:Q,note:String(J.note||'').slice(0,400),src:String(J.src||'').slice(0,160)};save();
+  const now=Date.now();const DMN=dmParseKi(J.c,cs,now);const prevDM=(S.cost&&S.cost.dm)||{};
+  if(!Object.keys(DMN).length&&!Object.keys(H).length&&(!O||(!Object.keys(Lg).length&&!Object.keys(X).length)))throw new Error('keine verwertbare Antwort');
+  S.cost={as,ts:now,usd:r.usd,c:C,dm:Object.assign({},prevDM,DMN),h:H,l:Lg,x:X,q:Q,note:String(J.note||'').slice(0,400),src:String(J.src||'').slice(0,160)};save();
   const m=caModel('mid','all');toast(`Kostenanalyse fertig: Ausgewogen ${caE(m.tot)}${m.sp!=null?' · Spielraum '+caS(m.sp)+' €':''}.`,6000)}
  catch(e){toast('Kostenanalyse: '+esc(e.message||e),7000);UI.caBusy=null;clearInterval(CA_TICK);caUi();return}
  UI.caBusy.done=true;document.querySelectorAll('.caprog .caprogb i').forEach(e=>e.style.width='100%');document.querySelectorAll('.caprog .caprogt').forEach(e=>e.textContent='Fertig');
@@ -5585,10 +5612,10 @@ const G_CAT=[['u','Unterkunft','bed'],['t','Transport','car'],['a','Ausflüge','
 const G_T=[['low','Günstig'],['mid','Ausgewogen'],['top','Gehoben']];
 const gZero=()=>({u:0,t:0,a:0,d:0});
 function gData(t){t=t||UI.caT||'mid';const q=CA_I[t]??1;const A=S.cost||{};const as=caAs();const all=caItems();const tIso=iso(today());
- const rate=c=>(A.c&&A.c[c]&&Array.isArray(A.c[c].d)?A.c[c].d:[40,75,140])[q];
+ const DMR=dmRates(t);const rate=c=>DMR(c).v;
  const ex={};(S.expenses||[]).forEach(e=>{if(!e.date||/Unterkunft/.test(e.cat||'')||e.date>tIso)return;ex[e.date]=(ex[e.date]||0)+(eurOf(e,'amt')||0)});const used=new Set();
  const st=stagesDated().filter(d=>!d.gap).map(d=>{const s=S.stages[d.i];const c=s.country;
-  const o={i:d.i,id:s.id,c,name:pname(s),n:d.nights,ist:gZero(),off:gZero(),paid:0,cI:gZero(),cO:gZero(),dPast:0,dLeft:0,ki:!!(A.c&&A.c[c])};
+  const o={i:d.i,id:s.id,c,name:pname(s),n:d.nights,ist:gZero(),off:gZero(),paid:0,cI:gZero(),cO:gZero(),dPast:0,dLeft:0,ki:!!(A.c&&A.c[c]),dmk:DMR(c).kind};
   all.filter(x=>(x.k==='t'&&x.dep!=null?x.dep:x.i)===d.i).forEach(x=>{const r=caVal(x,t,all);const w=x.k==='u'?(x.n||1):1;if(r.src==='fest'){o.ist[x.k]+=r.v;o.cI[x.k]+=w;if(x.paid)o.paid+=r.v}else{o.off[x.k]+=r.v;o.cO[x.k]+=w;if(r.src==='App')o.app=(o.app||0)+1}});
   stayDays(d).forEach(day=>{const di=iso(day);const sp=ex[di]||0;if(ex[di]!=null)used.add(di);
    if(di<tIso){o.ist.d+=sp;o.dPast++}else if(di===tIso){o.ist.d+=sp;if(sp)o.dPast++;o.off.d+=Math.max(0,rate(c)-sp);o.dLeft++}else{o.off.d+=rate(c);o.dLeft++}});
@@ -5644,7 +5671,7 @@ function gCurve(G,R){const ds=stagesDated().filter(d=>!d.gap);if(!ds.length)retu
  const at=dt=>Math.max(0,Math.min(N,Math.round((pd(dt)-start)/864e5)));const t=G.t;const all=caItems();
  all.forEach(x=>{const v=caVal(x,t,all).v;if(x.k==='u'&&x.n){for(let q=0;q<x.n;q++)per[Math.min(N,at(x.date)+q)]+=v/x.n}else per[at(x.date)]+=v});
  const q=CA_I[t]??1;const A=S.cost||{};const ex={};(S.expenses||[]).forEach(e=>{if(!e.date||/Unterkunft/.test(e.cat||'')||e.date>G.tIso)return;ex[e.date]=(ex[e.date]||0)+(eurOf(e,'amt')||0)});
- ds.forEach(d=>{const c=S.stages[d.i].country;const r=(A.c&&A.c[c]&&A.c[c].d?A.c[c].d:[40,75,140])[q];stayDays(d).forEach(x=>{const di=iso(x);const sp=ex[di]||0;per[at(di)]+=di<G.tIso?sp:di===G.tIso?Math.max(sp,r):r})});
+ const DMR2=dmRates(t);ds.forEach(d=>{const c=S.stages[d.i].country;const r=DMR2(c).v;stayDays(d).forEach(x=>{const di=iso(x);const sp=ex[di]||0;per[at(di)]+=di<G.tIso?sp:di===G.tIso?Math.max(sp,r):r})});
  const ti=Math.round((new Date(G.tIso+'T12:00:00')-start)/864e5);const fut=Math.max(1,N-Math.max(0,ti));for(let k=Math.max(0,ti);k<=N;k++)per[k]+=R.buf/(fut+1);
  let acc=0;const cum=per.map(v=>acc+=v);const end=cum[N];
  const W=360,H=176,PL=6,PR=10,PT=18,PB=22;const maxY=Math.max(end,R.B||0)*1.08||1;const xs=d=>PL+(W-PL-PR)*d/N;const ys=v=>PT+(H-PT-PB)*(1-v/maxY);
@@ -5694,7 +5721,7 @@ function gExpenses(){const tIso=iso(today());const f=UI.gExC||'all';const all=(S
  // letzte 7 Tage (bis heute bzw. bis zur letzten Ausgabe)
  const lastD=all.length&&all[0].e.date&&all[0].e.date<tIso?all[0].e.date:tIso;const days=[...Array(7)].map((_,k)=>iso(addDays(pd(lastD),k-6)));
  const sum=d=>L.filter(x=>x.e.date===d).reduce((a,x)=>a+(eurOf(x.e,'amt')||0),0);const V=days.map(sum);const any=V.some(v=>v>0);
- const A=S.cost||{};const q=CA_I[UI.caT||'mid']??1;const rates=days.map(d=>{const s=stageAt(d);if(!s)return null;const c=S.stages[s.i].country;return (A.c&&A.c[c]&&A.c[c].d?A.c[c].d:[40,75,140])[q]}).filter(v=>v!=null);
+ const DMR3=dmRates(UI.caT||'mid');const rates=days.map(d=>{const s=stageAt(d);if(!s)return null;const c=S.stages[s.i].country;return DMR3(c).v}).filter(v=>v!=null);
  const plan=f==='all'&&rates.length?rates.reduce((a,b)=>a+b,0)/rates.length:null;
  if(any){const W=340,H=132,PT=20,PB=20;const mx=Math.max(...V,plan||0)*1.12||1;const bw=30,gap=(W-7*bw)/7;const y=v=>PT+(H-PT-PB)*(1-v/mx);const nz=V.filter(v=>v>0);
   h+=`<div class="card" style="padding:12px 14px 8px"><div style="display:flex;align-items:baseline"><b class="sp" style="font-weight:600">Letzte 7 Tage</b><span class="small mut">Ø ${gE(nz.length?nz.reduce((a,b)=>a+b,0)/nz.length:0)}${plan?` · geplant ${gE(plan)}`:''} pro Tag</span></div>
@@ -8483,15 +8510,15 @@ sortOpen=(o0=>function(focus){let y=null;try{const i=S.stages.findIndex(x=>x.id=
 // Prognose = noch nicht gebucht: eigener Betrag, KI-Schätzung oder App-Schätzung, dazu Tagesausgaben bis Reiseende und Puffer.
 const G5_CAT={u:['Unterkunft','bed'],t:['Transfers','route'],a:['Ausflüge','pin'],d:['Tagesausgaben','food']};
 const G5_ST=[['pd','Bezahlt','Geld ist schon weg'],['tp','Zu zahlen','gebucht, Betrag steht fest'],['pr','Prognose','noch nicht gebucht, geschätzt']];
-const G5_TAG={geplant:['eigener Betrag','e'],KI:['KI-Schätzung','k'],App:['App-Schätzung','a']};
+const G5_TAG={geplant:['eigener Betrag','e'],KI:['Preis gefunden','k'],Methode:['methodisch','m'],App:['App-Schätzung','a']};
 const g5Pl=(n,a,b)=>`${n} ${n===1?a:b}`;
 // Alle Posten einzeln – gleiche Zuordnung wie gData (Transfers bei der Etappe, an der sie beginnen)
 function g5Model(t){t=t||UI.caT||'mid';const G=gData(t);const all=caItems();const no=stageNo();const items=[];
  G.st.forEach(o=>{const s=S.stages[o.i];
   all.filter(x=>(x.k==='t'&&x.dep!=null?x.dep:x.i)===o.i).forEach(x=>{const r=caVal(x,t,all);if(r.src!=='fest'&&!(r.v>0.5))return;
-   const st=r.src==='fest'?(x.paid?'pd':'tp'):'pr';items.push({id:x.id,k:x.k,i:o.i,di:x.i,c:o.c,sid:s.id,no:no[s.id],lab:x.lab,sub:x.sub,v:r.v||0,st,src:r.src,n:x.n||0,tt:!!x.tt,a:x.a,nb:st==='pr'&&g5Booked(x)})});
+   const st=r.src==='fest'?(x.paid?'pd':'tp'):'pr';items.push({id:x.id,k:x.k,i:o.i,di:x.i,c:o.c,sid:s.id,no:no[s.id],lab:x.lab,sub:x.sub,v:r.v||0,st,src:r.src,how:r.how||null,n:x.n||0,tt:!!x.tt,a:x.a,nb:st==='pr'&&g5Booked(x)})});
   if(o.ist.d>0.5)items.push({k:'d',i:o.i,di:o.i,c:o.c,sid:s.id,no:no[s.id],lab:`Vor Ort ausgegeben · ${pname(s)}`,sub:g5Pl(o.dPast,'Tag','Tage')+(o.dPast?` · Ø ${gE(o.ist.d/o.dPast)}`:''),v:o.ist.d,st:'pd',n:o.dPast});
-  if(o.off.d>0.5)items.push({k:'d',i:o.i,di:o.i,c:o.c,sid:s.id,no:no[s.id],id:'c:'+o.c,lab:`Tagesausgaben ${pname(s)}`,sub:`${g5Pl(o.dLeft,'Tag','Tage')} × Ø ${gE(o.off.d/Math.max(1,o.dLeft))}`,v:o.off.d,st:'pr',src:o.ki?'KI':'App',n:o.dLeft})});
+  if(o.off.d>0.5)items.push({k:'d',i:o.i,di:o.i,c:o.c,sid:s.id,no:no[s.id],id:'c:'+o.c,lab:`Tagesausgaben ${pname(s)}`,sub:`${g5Pl(o.dLeft,'Tag','Tage')} × Ø ${gE(o.off.d/Math.max(1,o.dLeft))}`,v:o.off.d,st:'pr',src:o.dmk==='g'?'grob':'Methode',n:o.dLeft})});
  if(G.exOut>0.5)items.push({k:'d',i:-1,di:-1,c:null,lab:'Ausgaben außerhalb der Etappen',sub:'vor oder nach den Reisetagen',v:G.exOut,st:'pd'});
  return {t,G,items}}
 function g5Booked(x){try{const d=S.stages[x.i];if(!d)return false;if(x.k==='u')return (d.stay||{}).status==='gebucht';if(x.k==='t'){const l=legsOf(d)[x.j];return !!l&&l.status==='gebucht'}if(x.k==='a'){const p=byId(x.id);const t=x.tt?(p&&p.tt):(p&&p.tt&&p.tt.mode==='tour'?p.tt:null);return !!t&&t.status==='gebucht'}}catch(e){}return false}
@@ -8529,7 +8556,7 @@ gOverview=function(){const t=UI.caT||'mid';const M=g5Model(t);const sc=UI.gSc||'
  h+=`<div class="g5sec"><span class="g5dot g5pr"></span>Prognose <span class="mut">· noch geschätzt</span><span class="r num">${gE(P.pr)}</span></div><div class="card g5grp">
   ${UI.caBusy?`<div class="g5ki busy">${kiBusyH('Claude analysiert die Kosten …',UI.caBusy.t0,45,{steps:'ca',done:UI.caBusy.done})}</div>`:`<div class="g5ki"><span class="kif">${ic('spark',10,2.4)}KI</span><button class="sp g5st" data-a="g5Tier">${A.ts?`Schätzung vom ${esc(fmtD(new Date(A.ts)))}`:'Grobe App-Schätzung'} · <span class="nw">Stufe <b>${g5Tier()}</b>${ic('down',13,2.4)}</span></button>${kioBtnH(A.ts?'Aktualisieren':'Mit KI schätzen','data-a="caSetup"')}</div>`}
   <button class="g5r" data-a="gCat" data-k="all" data-f="pr"><span class="ic k">${ic('cal',16,2)}</span><span class="sp"><span class="t">Noch nicht gebucht</span><span class="s">${bkH}</span></span><b class="num">${gE(toBook)}</b>${ic('chev',15,2.2)}</button>
-  <button class="g5r" data-a="gCat" data-k="d"><span class="ic k">${ic('food',16,2)}</span><span class="sp"><span class="t">Tagesausgaben vor Ort</span><span class="s">${dL?`${g5Pl(dL,'Tag','Tage')} × Ø ${gE(dO/Math.max(1,dL))} · Essen, Fahrten, Eintritte`:'keine Reisetage mehr offen'}</span></span><b class="num">${gE(dO)}</b>${ic('chev',15,2.2)}</button>
+  <button class="g5r" data-a="gCat" data-k="d"><span class="ic k">${ic('food',16,2)}</span><span class="sp"><span class="t">Tagesausgaben vor Ort</span><span class="s">${dL?`${g5Pl(dL,'Tag','Tage')} × Ø ${gE(dO/Math.max(1,dL))} · Essen, Getränke, Fahrten vor Ort`:'keine Reisetage mehr offen'}</span></span><b class="num">${gE(dO)}</b>${ic('chev',15,2.2)}</button>
   <button class="g5r" data-a="caSetup"><span class="ic k">${ic('layers',16,2)}</span><span class="sp"><span class="t">Puffer ${as.buf} %</span><span class="s">auf alles Geschätzte · antippen zum Ändern</span></span><b class="num">${gE(R.buf)}</b>${ic('chev',15,2.2)}</button>
   <button class="g5r g5m" data-a="page" data-k="cost"><span class="ic">${ic('info',16,2)}</span><span class="sp"><span class="t">Stufen und Annahmen</span><span class="s">Günstig ${gE(lo)} · Gehoben ${gE(hi)} · Unterkunft ≤ ${as.hm} €</span></span>${ic('chev',15,2.2)}</button></div>`;
  // Nach Kategorie
@@ -8562,12 +8589,13 @@ function g5Nav(x){if(x.k==='u'&&x.i>=0)return `data-a="sgGo" data-k="${x.sid}" d
 const g5TagH=x=>typeof g5QTag==='function'?g5QTag(x):x.nb?` <span class="g5tag w">gebucht · Betrag fehlt</span>`:x.st==='pr'&&G5_TAG[x.src]?` <span class="g5tag ${G5_TAG[x.src][1]}">${G5_TAG[x.src][0]}</span>`:'';
 const G5_SL={pd:'bezahlt',tp:'zu zahlen',pr:'Prognose'};
 function g5Item(x,all){const tg=g5TagH(x);const sub=(all&&x.k!=='d'?G5_CAT[x.k][0]+' · ':'')+(x.sub||'');
- return `<button class="g5it" ${g5Nav(x)}><span class="g5no">${x.no||'·'}</span><span class="sp"><span class="t">${esc(x.lab)}</span><span class="s">${sub}${tg}</span></span><b class="num">${gE(x.v)}</b></button>`}
+ return `<button class="g5it" ${g5Nav(x)}><span class="g5no">${x.no||'·'}</span><span class="sp"><span class="t">${esc(x.lab)}</span><span class="s">${sub}${tg}</span>${x.how&&x.st==='pr'?`<span class="s dmhow">${esc(x.how)}</span>`:''}</span><b class="num">${gE(x.v)}</b></button>`}
 function g5Page(top){const M=g5Model();const sc=top.sc||'all';const S5=g5Sum(M,sc);const R=S5.R;const g=top.g,f=top.f;const all=g==='all';
  let L=all?S5.L.filter(x=>x.st===f&&(f!=='pr'||x.k!=='d'||top.q)):S5.cat[g].L.filter(x=>!f||x.st===f);if(top.q&&typeof g5Q==='function')L=L.filter(x=>g5Q(x)===top.q);const p={pd:0,tp:0,pr:0};L.forEach(x=>p[x.st]+=x.v);const tot=p.pd+p.tp+p.pr;
  const icn=all?{pd:'check',tp:'clock',pr:'cal'}[f]:G5_CAT[g][1];const ttl=g5Title(top);
- let meta='';if(all)meta={pd:'Bezahlte Buchungen und Ausgaben vor Ort',tp:'Gebucht, Betrag steht fest, noch nicht bezahlt',pr:'Unterkünfte, Transfers und Ausflüge ohne festen Betrag – geschätzt'}[f];
- else{const av=g5Avg(g,S5);meta=f?g5Pl(L.length,'Posten','Posten')+' · '+{pd:'Geld ist schon weg',tp:'gebucht, Betrag steht fest',pr:'noch nicht gebucht, geschätzt'}[f]:({u:()=>`${g5Pl(R.n,'Nacht','Nächte')} · ${g5Pl(L.filter(x=>x.k==='u').length,'Etappe','Etappen')}`,t:()=>g5Pl(L.filter(x=>x.v>0.5).length,'Transfer','Transfers'),a:()=>g5Pl(S5.cat.a.cnt,'Ausflug','Ausflüge')+' · mit Transfer dorthin',d:()=>`${g5Pl(R.dPast+R.dLeft,'Tag','Tage')} · Essen, Fahrten, Eintritte`}[g])()+(av?' · '+av:'')}
+ let meta='';if(all)meta={pd:'Bezahlte Buchungen und Ausgaben vor Ort',tp:'Gebucht, Betrag steht fest, noch nicht bezahlt',pr:'Unterkünfte, Transfers und Ausflüge ohne festen Betrag'}[f];
+ else{const av=g5Avg(g,S5);meta=f?g5Pl(L.length,'Posten','Posten')+' · '+{pd:'Geld ist schon weg',tp:'gebucht, Betrag steht fest',pr:'noch nicht gebucht'}[f]:({u:()=>`${g5Pl(R.n,'Nacht','Nächte')} · ${g5Pl(L.filter(x=>x.k==='u').length,'Etappe','Etappen')}`,t:()=>g5Pl(L.filter(x=>x.v>0.5).length,'Transfer','Transfers'),a:()=>g5Pl(S5.cat.a.cnt,'Ausflug','Ausflüge')+' · mit Transfer dorthin',d:()=>`${g5Pl(R.dPast+R.dLeft,'Tag','Tage')} · Essen, Getränke, Fahrten vor Ort`}[g])()+(av?' · '+av:'')}
+ if(all&&top.q&&typeof G5Q!=='undefined'&&G5Q[top.q])meta=G5Q[top.q][3];
  if(sc!=='all')meta=esc(country(sc).name)+' · '+meta;
  const v=UI.g5v||'st';
  let h=backBtn()+`<div class="g5hd"><span class="ic ${all?{pd:'',tp:'o',pr:'k'}[f]:'n'}">${ic(icn,20,2)}</span><div class="sp"><div class="g5h2">${ttl}</div><div class="g5meta">${meta}</div></div><b class="g5tt num">${gE(tot)}</b></div>`;
@@ -8598,7 +8626,7 @@ function g5Page(top){const M=g5Model();const sc=top.sc||'all';const S5=g5Sum(M,s
    if(op)h+=`<div class="g5sub">${X.map(x=>`<button class="g5si" ${g5Nav(x)}><span class="g5sic">${all?ic(G5_CAT[x.k][1],14,2.1):`<i class="g5${x.st}"></i>`}</span><span class="sp"><span class="t">${esc(x.lab)}</span><span class="s">${x.k==='d'||!all?'':G5_CAT[x.k][0]+' · '}${x.sub||''}${g5TagH(x)}</span></span><b class="num">${gE(x.v)}</b></button>`).join('')}${st?`<button class="g5go" data-a="sgGo" data-k="${st.id}">Etappe ${no[st.id]} öffnen${ic('chev',13,2.2)}</button>`:''}</div>`;
    h+='</div>'});
   if(open)h+='</div>'}
- h+=`<div class="card g5def"><b>So zu lesen:</b> <i class="g5pd"></i>Bezahlt = Geld ist schon weg. <i class="g5tp"></i>Zu zahlen = gebucht, Betrag steht fest. <i class="g5pr"></i>Prognose = noch nicht gebucht; „eigener Betrag“ habt ihr eingetragen, „KI-Schätzung“ kommt aus der Preissuche, „App-Schätzung“ ist grob nach Strecke bzw. Land. Schätz-Stufe ${esc(g5Tier())}.</div>`;
+ h+=`<div class="card g5def"><b>So zu lesen:</b> <i class="g5pd"></i>Bezahlt = Geld ist schon weg. <i class="g5tp"></i>Zu zahlen = gebucht, Betrag steht fest. <i class="g5pr"></i>Prognose = noch nicht gebucht; „Preis gefunden“ = konkreter Preis aus einer Quelle, „methodisch“ = aus echten Daten gerechnet (Reisende, Preise vor Ort, gefundene Preise eurer Reise), „eigener Betrag“ habt ihr eingetragen, „grob“ = feste Regel der App. Schätz-Stufe ${esc(g5Tier())}.</div>`;
  return h}
 vCost=(v0=>function(){const top=UI.stack[UI.stack.length-1];if(top&&top.k==='cost'&&top.g)return g5Page(top);return v0.apply(this,arguments)})(vCost);
 locLabel=(l0=>function(l){const t=l&&l.stack&&l.stack[l.stack.length-1];if(t&&t.k==='cost'&&t.g)return g5Title(t);return l0.apply(this,arguments)})(locLabel);
@@ -8632,7 +8660,7 @@ function g6Prog(C){const {S5,R,P,L}=C;const as=caAs();const A=S.cost||{};
  const toBook=S5.cat.u.pr+S5.cat.t.pr+S5.cat.a.pr;const dO=S5.cat.d.pr;const dL=R.dLeft;const lo=gSum(gData('low'),C.sc).tot,hi=gSum(gData('top'),C.sc).tot;
  return ((UI.caBusy||UI.caChain)?`<div class="g5ki busy">${caBusyH()}</div>`:`<div class="g5ki"><span class="kif">${ic('spark',10,2.4)}KI</span><button class="sp g5st" data-a="g5Tier">${A.ts?`Schätzung vom ${esc(fmtD(new Date(A.ts)))}${typeof caKiTxt==='function'?caKiTxt():''}`:'Grobe App-Schätzung'} · <span class="nw">Stufe <b>${g5Tier()}</b>${ic('down',13,2.4)}</span></button>${kioBtnH(A.ts?'Aktualisieren':'Mit KI schätzen','data-a="caSetup"')}</div>`)+`
   <button class="g5r" data-a="gCat" data-k="all" data-f="pr"><span class="ic k">${ic('cal',16,2)}</span><span class="sp"><span class="t">Noch nicht gebucht</span><span class="s">${bkH}</span></span><b class="num">${gE(toBook)}</b>${ic('chev',15,2.2)}</button>
-  <button class="g5r" data-a="gCat" data-k="d"><span class="ic k">${ic('food',16,2)}</span><span class="sp"><span class="t">Tagesausgaben vor Ort</span><span class="s">${dL?`${g5Pl(dL,'Tag','Tage')} × Ø ${gE(dO/Math.max(1,dL))} · Essen, Fahrten, Eintritte`:'keine Reisetage mehr offen'}</span></span><b class="num">${gE(dO)}</b>${ic('chev',15,2.2)}</button>
+  <button class="g5r" data-a="gCat" data-k="d"><span class="ic k">${ic('food',16,2)}</span><span class="sp"><span class="t">Tagesausgaben vor Ort</span><span class="s">${dL?`${g5Pl(dL,'Tag','Tage')} × Ø ${gE(dO/Math.max(1,dL))} · Essen, Getränke, Fahrten vor Ort`:'keine Reisetage mehr offen'}</span></span><b class="num">${gE(dO)}</b>${ic('chev',15,2.2)}</button>
   <button class="g5r" data-a="caSetup"><span class="ic k">${ic('layers',16,2)}</span><span class="sp"><span class="t">Puffer ${as.buf} %</span><span class="s">auf alles Geschätzte · antippen zum Ändern</span></span><b class="num">${gE(R.buf)}</b>${ic('chev',15,2.2)}</button>
   <button class="g5r g5m" data-a="page" data-k="cost"><span class="ic">${ic('info',16,2)}</span><span class="sp"><span class="t">Stufen und Annahmen</span><span class="s">Günstig ${gE(lo)} · Gehoben ${gE(hi)} · Unterkunft ≤ ${as.hm} €</span></span>${ic('chev',15,2.2)}</button>`}
 function g6Cats(C){const {S5}=C;return `<div class="g5sec">Nach Kategorie<span class="r mut" style="font-weight:500">antippen für Details</span></div><div class="card g5grp">${Object.keys(G5_CAT).map(k=>{const Cc=S5.cat[k];const [l,icn]=G5_CAT[k];const av=g5Avg(k,S5);
@@ -8750,7 +8778,7 @@ vOrte=function(){const all=S.places.filter(p=>p.country!=='_ext');const q=UI.q.t
 
 // ===================== Prognose-Seite (früher Kostenanalyse): Fortsetzung der Prognose-Karte, gleiche Zahlen und Begriffe wie im Überblick =====================
 function c7Data(){const sc=UI.gSc||'all';const T=G_T.map(([t,l],n)=>{const M=g5Model(t);const S5=g5Sum(M,sc);return {t,l,n,M,S5,R:S5.R,P:S5.P}});return {sc,T,cur:T[CA_I[UI.caT||'mid']??1]}}
-function c7Mix(X){const L=X.S5.L.filter(x=>x.st==='pr');const m={geplant:0,KI:0,App:0};L.forEach(x=>{const s=G5_TAG[x.src]?x.src:'App';m[s]+=x.v});return m}
+function c7Mix(X){const L=X.S5.L.filter(x=>x.st==='pr');const m={geplant:0,KI:0,Methode:0,App:0};L.forEach(x=>{m[dmMx(x.src)]+=x.v});return m}
 function c7Ki(){const A=S.cost||{};if(UI.caBusy||UI.caChain)return `<div class="g5ki busy">${caBusyH()}</div>`;
  return `<div class="g5ki"><span class="kif">${ic('spark',10,2.4)}KI</span><span class="sp c7kt">${A.ts?`Schätzung vom ${esc(fmtD(new Date(A.ts)))}${typeof caKiTxt==='function'?caKiTxt():''}`:'Noch keine KI-Schätzung'}${A.src?`<span class="c7src">Quellen: ${esc(String(A.src).slice(0,90))}</span>`:''}</span>${kioBtnH(A.ts?'Aktualisieren':'Mit KI schätzen','data-a="caSetup"')}</div>`}
 function c7Note(){const A=S.cost||{};if(!A.note)return '';const op=!!UI.c7note;return `<button class="c7note${op?' op':''}" data-a="c7Note"><span class="c7nt">${esc(A.note)}</span><span class="c7more">${op?'weniger':'mehr lesen'}</span></button>`}
@@ -8759,22 +8787,22 @@ function c7Comp(X){const S5=X.S5,R=X.R;const L=S5.L.filter(x=>x.st==='pr');const
   if(k==='u'){const n=Y.reduce((a,x)=>a+(x.n||0),0);av=n?`${g5Pl(n,'Nacht','Nächte')} · Ø ${gE(v/n)}`:''}
   else if(k==='d')av=R.dLeft?`${g5Pl(R.dLeft,'Tag','Tage')} · Ø ${gE(v/R.dLeft)}`:'';
   else{const n=k==='t'?Y.filter(x=>x.v>0.5).length:Y.filter(x=>!x.tt).length;av=n?`${g5Pl(n,k==='t'?'Transfer':'Ausflug',k==='t'?'Transfers':'Ausflüge')} · Ø ${gE(v/n)}`:''}
-  const mx={geplant:0,KI:0,App:0};Y.forEach(x=>{mx[G5_TAG[x.src]?x.src:'App']+=x.v});
+  const mx={geplant:0,KI:0,Methode:0,App:0};Y.forEach(x=>{mx[dmMx(x.src)]+=x.v});
   return `<button class="g5r g5c" data-a="gCat" data-k="${k}" data-f="pr"><span class="ic k">${ic(G5_CAT[k][1],16,2)}</span><span class="sp"><span class="t">${G5_CAT[k][0]}</span>${av?`<span class="s">${av}${k==='u'?' pro Nacht':k==='d'?' pro Tag':''}</span>`:''}${c7MixBar(mx)}</span><b class="num">${gE(v)}</b>${ic('chev',15,2.2)}</button>`}).join('');
  return rows+`<button class="g5r g5c" data-a="caSetup"><span class="ic k">${ic('layers',16,2)}</span><span class="sp"><span class="t">Puffer ${as.buf} %</span><span class="s">auf alles Geschätzte</span></span><b class="num">${gE(R.buf)}</b>${ic('chev',15,2.2)}</button>`}
-function c7MixBar(m){const t=m.geplant+m.KI+m.App;if(t<0.5)return '<span class="g5mini"></span>';return `<span class="g5mini">${[['geplant','c7e'],['KI','c7k'],['App','c7a']].filter(([k])=>m[k]>0.5).map(([k,c])=>`<i class="${c}" style="flex:${m[k].toFixed(1)} 1 0"></i>`).join('')}</span>`}
-const c7Key=()=>`<div class="c7keyrow"><span><i class="c7k"></i>KI-Schätzung</span><span><i class="c7e"></i>eigener Betrag</span><span><i class="c7a"></i>App-Schätzung</span></div>`;
+function c7MixBar(m){const t=m.geplant+m.KI+(m.Methode||0)+m.App;if(t<0.5)return '<span class="g5mini"></span>';return `<span class="g5mini">${[['KI','c7k'],['Methode','c7m'],['geplant','c7e'],['App','c7a']].filter(([k])=>m[k]>0.5).map(([k,c])=>`<i class="${c}" style="flex:${m[k].toFixed(1)} 1 0"></i>`).join('')}</span>`}
+const c7Key=()=>`<div class="c7keyrow"><span><i class="c7k"></i>Preis gefunden</span><span><i class="c7m"></i>methodisch</span><span><i class="c7e"></i>eigener Betrag</span><span><i class="c7a"></i>grob</span></div>`;
 function c7Res(X){const R=X.R;return `<div class="g6eq" style="margin-bottom:10px"><span>Steht fest</span><b class="num">${gE(X.P.pd+X.P.tp)}</b><span>+ Prognose ${esc(X.l)}</span><b class="num">${gE(X.P.pr)}</b><span class="tt">≈ Reisekosten</span><b class="num tt">${gE(R.tot)}</b></div>${g5Bar(X.P,{B:R.B})}${R.B!=null?`<div class="g5foot"><button data-a="budgetEdit"><span>Budget</span><b class="num">${gE(R.B)}</b></button><button data-a="budgetEdit"><span>Spielraum</span><b class="num ${R.sp>=0?'capos':'caneg'}">${caS(R.sp)} €</b></button><button data-a="budgetEdit"><span>${R.on?'pro Resttag':'pro Tag'}</span><b class="num ${R.perDay>=0?'capos':'caneg'}">${caS(R.perDay)} €</b></button></div>`:''}`}
 function c7Head(){return backBtn()+`<div class="g5hd"><span class="ic k">${ic('spark',20,2)}</span><div class="sp"><div class="g5h2">Prognose</div><div class="g5meta">Stufen und Annahmen · für alles, was noch nicht gebucht ist</div></div></div>`+gScope()}
 // ---------- Variante 2: Fortsetzung der Prognose-Karte ----------
 function c7V2(){const D=c7Data();const as=caAs();const TR=caTrAll();const cur=D.cur;
  let h=c7Head();
- h+=`<div class="card g5grp g6pr"><div class="g6big"><span>bis Reiseende noch etwa</span><b class="num">≈ ${gE(cur.P.pr)}</b></div>${c7Ki()}${c7Note()}<button class="g5r g5m" data-a="caSetup"><span class="ic">${ic('pen',16,2)}</span><span class="sp"><span class="t">Annahmen ändern</span><span class="s">Unterkunft, Transfers, Puffer</span></span>${ic('chev',15,2.2)}</button><button class="g5r g5m" data-a="caInfo"><span class="ic">${ic('info',16,2)}</span><span class="sp"><span class="t">So rechnet die App</span><span class="s">Gebuchtes, eigene Beträge, Schätzungen, Obergrenzen</span></span>${ic('chev',15,2.2)}</button></div>`;
+ h+=`<div class="card g5grp g6pr"><div class="g6big"><span>bis Reiseende noch etwa</span><b class="num">≈ ${gE(cur.P.pr)}</b></div>${(()=>{try{const Sp=dmSpan(cur.t,D.sc);return Sp.hi-Sp.lo>1?`<div class="dmspan"><span>Spanne</span><b class="num">${dmRg(dmR5(Sp.lo),dmR5(Sp.hi))}</b></div>`:''}catch(e){return ''}})()}${c7Ki()}${c7Note()}<button class="g5r g5m" data-a="caSetup"><span class="ic">${ic('pen',16,2)}</span><span class="sp"><span class="t">Annahmen ändern</span><span class="s">Unterkunft, Transfers, Puffer</span></span>${ic('chev',15,2.2)}</button><button class="g5r g5m" data-a="caInfo"><span class="ic">${ic('info',16,2)}</span><span class="sp"><span class="t">So rechnet die App</span><span class="s">Gebuchtes, eigene Beträge, Schätzungen, Obergrenzen</span></span>${ic('chev',15,2.2)}</button></div>`;
  h+=`<div class="g5sec">Stufe</div><div class="c7seg">${D.T.map(X=>`<button class="${X.t===cur.t?'on':''}" data-a="g5TierSet" data-k="${X.t}"><span>${X.l}</span><b class="num">${gE(X.P.pr)}</b></button>`).join('')}</div>`;
  h+=`<div class="g5sec">Annahmen · ${esc(cur.l)}</div><div class="card g5grp">
   <div class="g5r"><span class="ic n">${ic('bed',16,2)}</span><span class="sp"><span class="t">Unterkunft</span><span class="s">höchstens pro Nacht, für zwei</span></span><b class="num">bis ${[as.hl,as.hm,as.hh][cur.n]} €</b></div>
   <div class="g5r"><span class="ic n">${ic('route',16,2)}</span><span class="sp"><span class="t">Transfers</span><span class="s">welche Verbindung die KI wählt</span></span><b>${esc(trPrefL(TR[cur.n]))}</b></div>
-  <div class="g5r"><span class="ic n">${ic('food',16,2)}</span><span class="sp"><span class="t">Tagesausgaben</span><span class="s">Essen, Fahrten, Eintritte</span></span><b class="num">Ø ${cur.R.dLeft?gE(cur.S5.cat.d.pr/cur.R.dLeft):'–'} pro Tag</b></div>
+  <button class="g5r" data-a="dmProfOpen"><span class="ic n">${ic('food',16,2)}</span><span class="sp"><span class="t">Tagesausgaben</span><span class="s">euer Tagesprofil · ${dmProfOwn(cur.t)?'angepasst':'typisch'}</span></span><b class="num">Ø ${cur.R.dLeft?gE(cur.S5.cat.d.pr/cur.R.dLeft):'–'} pro Tag</b>${ic('chev',15,2.2)}</button>
   <div class="g5r"><span class="ic n">${ic('layers',16,2)}</span><span class="sp"><span class="t">Puffer</span><span class="s">auf alles Geschätzte</span></span><b class="num">${as.buf} %</b></div></div>`;
  h+=`<div class="g5sec">Woraus die Prognose besteht<span class="r num">${gE(cur.P.pr)}</span></div><div class="card g5grp">${c7Comp(cur)}${c7Key()}</div>`;
  h+=`<div class="g5sec">Mit dieser Stufe<span class="r mut" style="font-weight:500">bis Reiseende</span></div><div class="card g6sum">${c7Res(cur)}</div>`;
@@ -8910,7 +8938,9 @@ function caChanged(as){const sig=caSigs(as);const C=S.cost||{};const H=C.hist||{
   if(e&&e.s===sig[key]&&have){if(caExp(e,C)){set.add(id);why[key]='exp';exp++}else if((e.v||[]).length<CA_NEED&&(e.a||(e.v||[]).length)<CA_NEED){set.add(id);why[key]='few';few++}return}
   const m=MS[key];if(m&&m.s===sig[key]&&m.n>=CA_NEED&&!caExp(m,C)){nf.add(key);return}set.add(id);why[key]='new'};
  caItems().filter(x=>x.fix==null&&CA_KEYS[x.k]).forEach(x=>chk(x.k,x.id,x.id,C[CA_KEYS[x.k]]&&C[CA_KEYS[x.k]][x.id],ids));
- caCountries().forEach(c=>chk('c',c,'c:'+c,C.c&&C.c[c],cs));return {ids,cs,sig,exp,few,why,nf}}
+ // Länder: nur ohne hinterlegte Daten – ein Lauf mit Quelle genügt (nachgeschlagen, nicht geschätzt)
+ const DM=C.dm||{};caCountries().filter(c=>!DM_DATA[c]).forEach(c=>{const key='c:'+c;const e=DM[c];if(e&&!caExp(e,C))return;if(e){cs.add(c);why[key]='exp';exp++;return}
+  const m=MS[key];if(m&&m.s===sig[key]&&m.n>=CA_NEED&&!caExp(m,C)){nf.add(key);return}cs.add(c);why[key]='new'});return {ids,cs,sig,exp,few,why,nf}}
 function caRunsN(){const H=S.cost&&S.cost.hist;if(!H)return 1;let mx=1;['u','t','a','c'].forEach(g=>Object.values(H[g]||{}).forEach(e=>{if(e&&e.v&&e.v.length>mx)mx=e.v.length}));return Math.min(mx,CA_NEED)}
 // Eine Runde verrechnen. req = in dieser Runde angefragte Schlüssel (Posten-ID bzw. „c:Land“)
 function caSmooth(prev,sig,full,why,req){const C=S.cost;const P=prev&&prev.hist||{};const seed=!!prev&&!prev.hist;const H={u:{},t:{},a:{},c:{}};why=why||{};req=req||new Set();
@@ -8920,13 +8950,14 @@ function caSmooth(prev,sig,full,why,req){const C=S.cost;const P=prev&&prev.hist|
   else if(same){v=old.v.slice();t=old.t||(prev&&prev.ts)||Date.now();a=(old.a||old.v.length)+(req.has(key)?1:0)}
   else{v=seed&&pv?[pv]:[];t=(prev&&prev.ts)||Date.now();a=v.length;if(req.has(key)){const m=MS[key];MS[key]={s:sg,n:(m&&m.s===sg?m.n:0)+1,t:Date.now()};delete Q[key]}}
   if(v.length)H[g][id]={s:sg,v,t,a};return v.length?caMean(v):null};
- [['u','h'],['t','l'],['a','x'],['c','c']].forEach(([g,key])=>{const N=C[key]||{},O=(prev&&prev[key])||{};const out={};
+ [['u','h'],['t','l'],['a','x']].forEach(([g,key])=>{const N=C[key]||{},O=(prev&&prev[key])||{};const out={};
   const reqIds=[...req].filter(k=>g==='c'?k.startsWith('c:'):(!k.startsWith('c:')&&kind[k]===g)).map(k=>g==='c'?k.slice(2):k);
   new Set([...Object.keys(N),...Object.keys(O),...reqIds]).forEach(id=>{const sg=sig[g==='c'?'c:'+id:id];if(sg==null)return;const nv=g==='c'?(N[id]&&N[id].d):N[id];const pv=g==='c'?(O[id]&&O[id].d):O[id];const v=step(g,id,sg,nv,pv);if(!v)return;
    out[id]=g==='c'?Object.assign({d:v,n:(N[id]&&N[id].n)||(O[id]&&O[id].n)||''},(N[id]&&N[id].b)||(O[id]&&O[id].b)?{b:(N[id]&&N[id].b)||O[id].b}:{}):v});C[key]=out});
+ const DM=C.dm||{};[...req].filter(k=>k.startsWith('c:')).forEach(key=>{const c=key.slice(2);const sg=sig[key];if(sg==null)return;if(DM[c]&&DM[c].t===C.ts)delete MS[key];else{const m=MS[key];MS[key]={s:sg,n:(m&&m.s===sg?m.n:0)+1,t:Date.now()}}});C.c={};
  if(prev){if(!C.note&&prev.note)C.note=prev.note;if(!C.src&&prev.src)C.src=prev.src}
  Object.keys(MS).forEach(k=>{if(sig[k]==null)delete MS[k]});C.miss=MS;C.q=Q;C.hist=H;C.nf=Object.keys(MS).filter(k=>MS[k].n>=CA_NEED)}
-function caOpenKeys(){return new Set([...caItems().filter(x=>x.fix==null&&CA_KEYS[x.k]).map(x=>x.id),...caCountries().map(c=>'c:'+c)])}
+function caOpenKeys(){return new Set([...caItems().filter(x=>x.fix==null&&CA_KEYS[x.k]).map(x=>x.id),...caCountries().filter(c=>!DM_DATA[c]).map(c=>'c:'+c)])}
 caRun=(r0=>async function(as,opt={}){if(!aiKey()||UI.caBusy)return r0.apply(this,arguments);as=as||caAs();const round=opt.round||1;
  const prev=S.cost?JSON.parse(JSON.stringify(S.cost)):null;const t0=prev&&prev.ts;let ch=null;
  if(round===1){let before=null;try{before=g5Sum(g5Model(UI.caT||'mid'),'all').P.pr}catch(e){}
@@ -8957,7 +8988,7 @@ Object.assign(window.KIA,{caFull:()=>{const as=$('#caHl')?caReadAs():caAs();if(!
 const caAutoOn=()=>!(S.settings&&S.settings.caAuto===false);
 // frühestes Ablaufdatum der geltenden KI-Preise
 function caValidTo(){const d=caValDays();const C=S.cost||{};const H=C.hist;if(!d||!H||!C.ts)return null;const open=new Set(caItems().filter(x=>x.fix==null).map(x=>x.id));let mn=null;
- ['u','t','a'].forEach(g=>Object.entries(H[g]||{}).forEach(([id,e])=>{if(!open.has(id))return;const t=(e.t||C.ts)+d*864e5;if(mn==null||t<mn)mn=t}));Object.values(H.c||{}).forEach(e=>{const t=(e.t||C.ts)+d*864e5;if(mn==null||t<mn)mn=t});return mn}
+ ['u','t','a'].forEach(g=>Object.entries(H[g]||{}).forEach(([id,e])=>{if(!open.has(id))return;const t=(e.t||C.ts)+d*864e5;if(mn==null||t<mn)mn=t}));Object.entries(C.dm||{}).forEach(([c,e])=>{if(!caCountries().includes(c))return;const t=(e.t||C.ts)+d*864e5;if(mn==null||t<mn)mn=t});return mn}
 function caKiTxt(){let t='';try{const ch=caChanged(caAs());if(ch.few)t+=` · ${ch.few} ${ch.few===1?'Preis':'Preise'} vorläufig`;else if(caRunsN()>1)t+=` · Mittel aus ${caRunsN()} Läufen`;if(ch.exp)t+=` · ${ch.exp} ${ch.exp===1?'Preis':'Preise'} abgelaufen`;else{const v=caValidTo();if(v&&!ch.few)t+=` · gültig bis ${fmtD(new Date(v))}`}}catch(e){}return t}
 // Annahmen-Blatt: Gültigkeit und Automatik
 caSetupSheet=(s0=>function(){const r=s0.apply(this,arguments);try{const f=$('#sheet .fbtn');if(f){const d=caValDays();
@@ -8978,25 +9009,165 @@ function caBusyH(){const C=UI.caChain,B=UI.caBusy;const n=CA_NEED;
   <div class="carow">${B?kiBusyH('',B.t0,45,{steps:'ca',done:false}):kiBusyH('Nächste Runde wird vorbereitet …',Date.now(),8,{})}</div>`}
 render=(r0=>function(){const r=r0.apply(this,arguments);try{document.body.classList.toggle('cachain',!!UI.caChain)}catch(e){}return r})(render);
 // Belastbarkeit je Posten
-const G5Q={p:['KI · Preis gefunden','k','Preis gefunden','konkreter Preis aus einer Quelle (Portal, Fahrplan, Ticket)'],s:['KI · nur geschätzt','s','Nur Schätzung nach Internetrecherche','kein konkreter Preis gefunden – Claude hat nach Recherche geschätzt'],k:['KI-Schätzung','k','KI-Schätzung','ältere Schätzung ohne Angabe zur Quelle'],e:['eigener Betrag','e','Eigener Betrag','von euch eingetragen, noch nicht gebucht'],nf:['nicht ermittelbar','w','Nicht ermittelbar','Claude fand in 3 Versuchen keinen Preis – grobe Schätzung der App nach Strecke bzw. Land'],app:['App-Schätzung','a','App-Schätzung','noch nicht von Claude geschätzt – grob nach Strecke bzw. Land']};
-function g5Q(x){if(!x||x.st!=='pr'||x.nb)return null;const C=S.cost||{};if(x.src==='geplant')return 'e';if(x.src==='KI'){const q=C.q&&C.q[x.id];return q==='p'?'p':q==='s'?'s':'k'}return (C.nf||[]).includes(x.id)?'nf':'app'}
+const G5Q={p:['KI · Preis gefunden','k','Preis gefunden','konkreter Preis aus einer Quelle (Portal, Fahrplan, Ticket)'],s:['KI · nur geschätzt','s','Nur Schätzung nach Internetrecherche','kein konkreter Preis gefunden – Claude hat nach Recherche geschätzt'],k:['KI-Schätzung','k','KI-Schätzung','ältere Schätzung ohne Angabe zur Quelle'],e:['eigener Betrag','e','Eigener Betrag','von euch eingetragen, noch nicht gebucht'],nf:['nicht ermittelbar','w','Nicht ermittelbar','Claude fand in 3 Versuchen keinen Preis – grobe Schätzung der App nach Strecke bzw. Land'],app:['grob','a','Grob nach fester Regel','kein gefundener Preis und zu wenig Vergleichswerte – Regel der App nach Strecke bzw. Obergrenze'],m:['methodisch','m','Methodisch berechnet','aus echten Daten gerechnet: Reisenden-Daten, Preise vor Ort, gefundene Preise eurer Reise – nichts geraten'],g:['grob','w','Grob – ohne Datenbasis','Land ohne Reisenden-Daten und Stückpreise – Mittel eurer übrigen Länder']};
+function g5Q(x){if(!x||x.st!=='pr'||x.nb)return null;const C=S.cost||{};if(x.src==='geplant')return 'e';if(x.src==='Methode')return 'm';if(x.src==='grob')return 'g';if(x.src==='KI'){const q=C.q&&C.q[x.id];return q==='p'?'p':q==='s'?'s':'k'}return (C.nf||[]).includes(x.id)?'nf':'app'}
 function g5QTag(x){if(x.nb)return ` <span class="g5tag w">gebucht · Betrag fehlt</span>`;const q=g5Q(x);if(!q)return '';const L=G5Q[q];return ` <span class="g5tag ${L[1]}">${L[0]}</span>`}
 // Prognose-Seite: Rubrik „Wie belastbar“
 c7V2=(v0=>function(){let h=v0.apply(this,arguments);try{const D=c7Data();const L=D.cur.S5.L.filter(x=>x.st==='pr');const by={};L.forEach(x=>{const q=g5Q(x);if(!q)return;(by[q]=by[q]||{n:0,v:0});by[q].n++;by[q].v+=x.v});
- const rows=['p','s','k','e','nf','app'].filter(q=>by[q]).map(q=>{const G=G5Q[q];return `<button class="g5r" data-a="gCat" data-k="all" data-f="pr" data-q="${q}"><span class="ic ${q==='nf'?'o':q==='e'||q==='app'?'n':'k'}">${ic(q==='p'?'check':q==='nf'?'alert':q==='e'?'pen':q==='app'?'info':'spark',16,2)}</span><span class="sp"><span class="t">${G[2]}</span><span class="s">${g5Pl(by[q].n,'Posten','Posten')} · ${G[3]}</span></span><b class="num">${gE(by[q].v)}</b>${ic('chev',15,2.2)}</button>`}).join('');
+ const rows=['p','m','s','k','e','g','nf','app'].filter(q=>by[q]).map(q=>{const G=G5Q[q];return `<button class="g5r" data-a="gCat" data-k="all" data-f="pr" data-q="${q}"><span class="ic ${q==='nf'||q==='g'?'o':q==='m'?'':q==='e'||q==='app'?'n':'k'}">${ic(q==='p'||q==='m'?'check':q==='nf'||q==='g'?'alert':q==='e'?'pen':q==='app'?'info':'spark',16,2)}</span><span class="sp"><span class="t">${G[2]}</span><span class="s">${g5Pl(by[q].n,'Posten','Posten')} · ${G[3]}</span></span><b class="num">${gE(by[q].v)}</b>${ic('chev',15,2.2)}</button>`}).join('');
  if(rows){const k=h.indexOf('<div class="g5sec">Mit dieser Stufe');const card=`<div class="g5sec">Wie belastbar ist die Prognose?</div><div class="card g5grp">${rows}</div>`;h=k>=0?h.slice(0,k)+card+h.slice(k):h+card}}catch(e){console.warn(e)}return h})(c7V2);
 // Abbrechen zwischen zwei Runden: sofort den vorherigen Stand zurück
 {const k0=window.KIA.kiStop;window.KIA.kiStop=function(){const C=UI.caChain;if(C&&!UI.caBusy){UI.caChain=null;UI.caAutoOff=true;if(C.snap){S.cost=C.snap;save()}UI.keepY=true;render();toast(`Abgebrochen – es gilt wieder der vorherige Stand${C.before!=null?` (${gE(C.before)})`:''}.`,6000);return}return k0.apply(this,arguments)}}
-// Tagesausgaben: Tagessatz je Land sichtbar machen (für zwei, ohne Unterkunft) – mit Aufschlüsselung und Herkunft
-g5Page=(p0=>function(top){let h=p0.apply(this,arguments);try{if(!top||top.g!=='d'||top.q||(top.f&&top.f!=='pr'))return h;const A=S.cost||{};const q=CA_I[UI.caT||'mid']??1;const sc=top.sc||'all';
- const cs=caCountries().filter(c=>sc==='all'||c===sc);const ds=stagesDated().filter(d=>!d.gap);
- const rows=cs.map(c=>{const C=A.c&&A.c[c];const v=C&&Array.isArray(C.d)?C.d[q]:[40,75,140][q];const qq=(A.q||{})['c:'+c];const nf=(A.nf||[]).includes('c:'+c);
-  const days=ds.filter(d=>S.stages[d.i].country===c).reduce((a,d)=>a+d.nights,0);
-  const b=C&&C.b;let bt='';if(b){const sum=b.f+b.v+b.x;if(sum>0){const k=v/sum;bt=`Essen ${gE(b.f*k)} · Fahrten vor Ort ${gE(b.v*k)} · Sonstiges ${gE(b.x*k)}`}}
-  const T=nf?['nicht ermittelbar','w']:!C?['App-Schätzung','a']:qq==='p'?['Preis gefunden','k']:qq==='s'?['nur geschätzt','s']:['KI-Schätzung','k'];
-  return `<div class="g5r"><span class="sp"><span class="t">${cname(c)} <span class="g5tag ${T[1]}">${T[0]}</span></span><span class="s">${bt||esc((C&&C.n)||'grob nach Land')}${days?` · ${g5Pl(days,'Tag','Tage')}`:''}</span></span><b class="num">${gE(v)}<span style="font-weight:500;font-size:11px;color:var(--ink3)"> /Tag</span></b></div>`}).join('');
- const card=`<div class="g5sec">Tagessatz je Land<span class="r mut" style="font-weight:500">für zwei · ohne Unterkunft</span></div><div class="card g5grp">${rows}</div>`;
+// Tagesausgaben: Tagessatz je Land – nach Methode (ui50)
+g5Page=(p0=>function(top){let h=p0.apply(this,arguments);try{if(!top||top.g!=='d'||top.q||(top.f&&top.f!=='pr'))return h;const card=dmCard(top.sc||'all');
  const k=h.indexOf('<div class="seg g5sw"');return k>=0?h.slice(0,k)+card+h.slice(k):h+card}catch(e){console.warn(e);return h}})(g5Page);
+
+// ===================== Tagesausgaben nach Methode statt Schätzung =====================
+// Zwei unabhängige Methoden, gemittelt (Kombination von Prognosen senkt im Schnitt den Fehler):
+//  1) Reisende: was frühere Reisende je Land ausgaben (BudgetYourTrip: Essen + Fahrten vor Ort, je Stufe)
+//  2) Stückpreise × Profil: Preise vor Ort (Numbeo) × euer Tagesprofil
+// Ab Reisebeginn mischt die App eure echten Ausgaben dazu (Gewicht n/(n+7), n = erfasste Tage im Land).
+const DM_BYT='2026-12-06';
+const DM_DATA={
+ VN:{cur:'VND',d:'2026-12-05',e:3202,nu:'https://www.numbeo.com/cost-of-living/country_result.jsp?country=Vietnam',p:{m:55000,r:500000,c:47523,b:25000,s:13789,w:13645,o:8000,ts:25000,tm:24140},bf:22,bv:11,bh:53,bu:'https://www.budgetyourtrip.com/vietnam'},
+ KH:{cur:'USD',d:'2026-11-27',e:900,nu:'https://www.numbeo.com/cost-of-living/country_result.jsp?country=Cambodia',p:{m:3.5,r:27.81,c:2.26,b:1,s:1.06,w:.79,o:1,ts:1.05,tm:1.61},bf:27,bv:7.5,bh:45,bu:'https://www.budgetyourtrip.com/cambodia'},
+ TH:{cur:'THB',d:'2026-12-05',e:4258,nu:'https://www.numbeo.com/cost-of-living/country_result.jsp?country=Thailand',p:{m:100,r:1000,c:74.18,b:80,s:24,w:16.68,o:30,ts:40,tm:62.76},bf:29,bv:13,bh:74,bu:'https://www.budgetyourtrip.com/thailand'},
+ MY:{cur:'EUR',d:'2026-12-06',e:6586,nu:'https://www.numbeo.com/cost-of-living/country_result.jsp?country=Malaysia',p:{m:3.31,r:17.64,c:2.61,b:3.42,s:.73,w:.37,o:.66,ts:.99,tm:1.42},bf:34,bv:14,bh:97,bu:'https://www.budgetyourtrip.com/malaysia'},
+ LK:{cur:'LKR',d:'2026-12-01',nu:'https://www.numbeo.com/cost-of-living/country_result.jsp?country=Sri+Lanka',p:{m:1000,r:7250,c:821.62,b:790,s:197.87,w:157.96,o:55,ts:150,tm:185.07},bf:24,bv:4.57,bh:45,bu:'https://www.budgetyourtrip.com/sri-lanka'}};
+// Posten des Tagesprofils: pro Person und Tag – außer Taxi (Fahrt zu zweit) und Sonstiges (€ pro Person)
+const DM_IT=[['m','Einfaches Essen','Garküche, Streetfood',.5],['r','Restaurant','Mittelklasse, ein Hauptgang',.5],['g','Gehobenes Restaurant','etwa 2,5 × Mittelklasse',.5],['c','Kaffee','Cappuccino im Café',.5],['s','Softdrink oder Saft','0,33 l',.5],['b','Bier','0,5 l, einheimisch',.5],['w','Wasser 1,5 l','aus dem Supermarkt',.5],['t','Taxi oder Grab','etwa 5 km, zu zweit',1],['o','Bus oder Bahn','eine Fahrt',1],['x','Sonstiges','SIM, Wäsche, Drogerie, Trinkgeld',1]];
+const DM_PROF={low:{m:2.5,r:0,g:0,c:0,s:1,b:1,w:1,t:1,o:2,x:2},mid:{m:2,r:1,g:0,c:1,s:2,b:1,w:1,t:3,o:1,x:4},top:{m:1,r:1,g:1,c:2,s:2,b:2,w:1,t:5,o:0,x:8}};
+const DM_RF={low:[.4,.38],mid:[1,1],top:[2.3,2.5]}; // Reisende: Günstig/Gehoben als Vielfaches des Mittels (Essen, Fahrten) – wie BudgetYourTrip
+const DM_W=7,DM_WK=14,DM_TOL=.3;
+const DM_XC=new Set(['Unterkunft','Aktivitäten & Eintritte']);
+const dmT=t=>t||UI.caT||'mid';
+function dmProf(t){t=dmT(t);return Object.assign({},DM_PROF[t],((S.settings.dmProf||{})[t])||{})}
+function dmProfOwn(t){t=dmT(t);const P=dmProf(t);return DM_IT.some(([k])=>P[k]!==DM_PROF[t][k])}
+function dmData(c){return DM_DATA[c]||((S.cost||{}).dm||{})[c]||null}
+function dmUnit(c){const D=dmData(c);if(!D||!D.p)return null;const p=D.p;if(['m','r','c','b','s','w','o','ts','tm'].some(k=>!(+p[k]>0)))return null;const e=v=>toEUR(+v,D.cur);if(e(1)==null)return null;
+ return {m:e(p.m),r:e(p.r)/2,g:2.5*e(p.r)/2,c:e(p.c),s:e(p.s),b:e(p.b),w:e(p.w),t:e(+p.ts+3.107*p.tm),o:e(p.o),x:1}}
+function dmParts(U,P){const o={};DM_IT.forEach(([k])=>{o[k]=(+P[k]||0)*U[k]*(k==='t'?1:2)});return o}
+const dmSum=o=>Object.values(o).reduce((a,v)=>a+v,0);
+// Grundwert je Land aus beiden Methoden
+function dmBase(c,t){t=dmT(t);const D=dmData(c),U=dmUnit(c);if(!D||!U||!(D.bf>0)||!(D.bv>0))return null;const P=dmProf(t),P0=DM_PROF[t];const f=DM_RF[t];const usd=v=>toEUR(v,'USD');
+ const parts=dmParts(U,P),bu=dmSum(parts),bu0=dmSum(dmParts(U,P0));const rE=usd(D.bf*f[0]*2),rF=usd(D.bv*f[1]*2),rS=P0.x*2;const ref0=rE+rF+rS;const k=bu0>0?bu/bu0:1;const ref=ref0*k;
+ const mean=(ref+bu)/2;const dev=mean>0?Math.abs(bu-ref)/mean:0;
+ return {c,t,D,U,P,parts,bu,bu0,rE,rF,rS,ref0,ref,k,mean,dev,ok:dev<=DM_TOL,lo:Math.min(bu,ref,mean*.9),hi:Math.max(bu,ref,mean*1.1),kind:'m'}}
+// eure Ausgaben je Land: Median der Tagessummen (ohne Unterkunft und Eintritte), nur abgeschlossene Tage mit Einträgen
+function dmOwnAll(){const tIso=iso(today());const by={};(S.expenses||[]).forEach(e=>{if(!e.date||e.date>=tIso||DM_XC.has(e.cat||''))return;const v=eurOf(e,'amt');if(!(v>0))return;by[e.date]=(by[e.date]||0)+v});
+ const R={};stagesDated().filter(d=>!d.gap).forEach(d=>{const c=S.stages[d.i].country;stayDays(d).forEach(day=>{const di=iso(day);if(by[di]!=null)(R[c]=R[c]||[]).push(by[di])})});
+ const out={};Object.keys(R).forEach(c=>{const v=R[c].slice().sort((a,b)=>a-b);const n=v.length;out[c]={n,r:n%2?v[(n-1)/2]:(v[n/2-1]+v[n/2])/2}});return out}
+// Tagessatz je Land (einmal je Berechnung erzeugen, dann je Land abfragen)
+function dmRates(t){t=dmT(t);const own=dmOwnAll();const cache={};
+ let sn=0,sr=0,sp=0;Object.keys(own).forEach(c=>{const b=dmBase(c,t);if(!b)return;sn+=own[c].n;sr+=own[c].n*own[c].r;sp+=own[c].n*b.mean});
+ const K=sp>0?sr/sp:1,wK=sn/(sn+DM_WK),kk=1+wK*(K-1);
+ const known=caCountries().map(c=>dmBase(c,t)).filter(Boolean).map(b=>b.mean).sort((a,b)=>a-b);const med=known.length?known[Math.floor(known.length/2)]:null;
+ const f=c=>{if(cache[c])return cache[c];const b=dmBase(c,t);let o;
+  if(b)o=Object.assign({},b);else{const m=med!=null?med:[40,75,140][CA_I[t]??1];o={c,t,kind:'g',mean:m,lo:m*.6,hi:m*1.4,ok:false,med:med!=null}}
+  const O=own[c];if(O&&O.n){const w=O.n/(O.n+DM_W);Object.assign(o,{own:O,w,kk:1,v:(1-w)*o.mean+w*O.r,lo2:(1-w)*o.lo+w*O.r,hi2:(1-w)*o.hi+w*O.r})}
+  else Object.assign(o,{own:null,w:0,kk,v:o.mean*kk,lo2:o.lo*kk,hi2:o.hi*kk});
+  return cache[c]=o};
+ f.K={K,wK,kk,n:sn};return f}
+function dmRate(c,t){return dmRates(t)(c).v}
+// Spanne der ganzen Prognose: Tagesausgaben aus der Methode, sonst nach Herkunft des Werts
+const DM_U={p:.1,e:0,m:.15,s:.3,k:.3,nf:.4,app:.4,g:.4};
+function dmSpan(t,sc){t=dmT(t);const M=g5Model(t);const S5=g5Sum(M,sc);const R=dmRates(t);let lo=0,hi=0,base=0;
+ S5.L.filter(x=>x.st==='pr').forEach(x=>{let a=1,b=1;if(x.k==='d'&&x.c){const r=R(x.c);if(r.v>0){a=r.lo2/r.v;b=r.hi2/r.v}}else{const u=DM_U[g5Q(x)]??.3;a=1-u;b=1+u}lo+=x.v*a;hi+=x.v*b;base+=x.v});
+ const P=S5.P.pr;if(!(base>0))return {lo:P,hi:P,P};return {lo:P*lo/base,hi:P*hi/base,P}}
+const dmR5=v=>Math.round(v/50)*50;
+const dmRg=(a,b)=>gE(a).replace(/\s?€$/,'')+'–'+gE(b);
+const dmE=v=>gE(v);
+const dmN=v=>(Math.round(v*100)/100).toLocaleString('de-DE',{minimumFractionDigits:2,maximumFractionDigits:2});
+const dmD=d=>String(d||'').split('-').reverse().join('.');
+const dmQ=v=>String(v).replace('.',',');
+function dmProfTxt(t){const P=dmProf(t);const L=[];const add=(k,a,b)=>{const n=P[k];if(n>0)L.push(`${dmQ(n)} ${n===1?a:b}`)};add('m','Streetfood','Streetfood');add('r','Restaurant','Restaurants');add('g','gehoben','gehoben');add('t','Fahrt','Fahrten');return L.join(', ')}
+// ---------- Karte „Tagessatz je Land“ (Seite Tagesausgaben) ----------
+function dmCard(sc){const t=dmT();const R=dmRates(t);const ds=stagesDated().filter(d=>!d.gap);const cs=caCountries().filter(c=>!sc||sc==='all'||c===sc);
+ const rows=cs.map(c=>{const r=R(c);const days=ds.filter(d=>S.stages[d.i].country===c).reduce((a,d)=>a+d.nights,0);
+  const tag=r.kind==='g'?`<span class="g5tag w">grob</span>`:r.own?`<span class="g5tag m">mit euren Ausgaben</span>`:`<span class="g5tag m">methodisch</span>${r.ok?'':` <span class="g5tag w">uneinig</span>`}`;
+  const sub=r.kind==='g'?`keine Datenbasis · Mittel eurer Länder`:r.own?`${g5Pl(r.own.n,'Tag','Tage')} erfasst · Spanne ${dmRg(r.lo2,r.hi2)}`:`Spanne ${dmRg(r.lo2,r.hi2)}`;
+  return `<button class="g5r" data-a="dmLand" data-k="${c}"><span class="sp"><span class="t">${cname(c)} ${tag}</span><span class="s">${sub}${days?` · ${g5Pl(days,'Tag','Tage')}`:''}</span></span><b class="num">${gE(r.v)}<span class="dmd"> /Tag</span></b>${ic('chev',15,2.2)}</button>`}).join('');
+ return `<div class="g5sec">Tagessatz je Land<span class="r mut">für zwei · ${esc(CA_T[CA_I[t]??1][1])}</span></div><div class="card g5grp"><button class="g5r g5m" data-a="dmProfOpen"><span class="ic">${ic('pen',16,2)}</span><span class="sp"><span class="t">Euer Tagesprofil</span><span class="s">${esc(dmProfTxt(t))} pro Tag · ${dmProfOwn(t)?'angepasst':'typisch'}</span></span>${ic('chev',15,2.2)}</button>${rows}</div>`}
+// ---------- Detail je Land ----------
+function dmLandSheet(c){const t=dmT();const R=dmRates(t);const r=R(c);const ds=stagesDated().filter(d=>!d.gap);const days=ds.filter(d=>S.stages[d.i].country===c).reduce((a,d)=>a+d.nights,0);const tl=CA_T[CA_I[t]??1][1];
+ let h=`<div class="sht">${cname(c)}</div><div class="mut" style="margin:4px 0 12px;line-height:1.45">Tagesausgaben für euch zwei · Stufe ${esc(tl)} · ohne Unterkunft, Transfers und Ausflüge</div>`;
+ const st=r.kind==='g'?['alert','o','Grob – keine Datenbasis','Für dieses Land fehlen Reisenden-Daten und Stückpreise']:r.ok?['check','','Beide Methoden einig',`Abweichung ${Math.round(r.dev*100)} % – Grenze 30 %`]:['alert','o','Methoden uneinig',`Abweichung ${Math.round(r.dev*100)} % – über 30 %, Profil prüfen`];
+ h+=`<div class="card g5grp"><div class="dmhero"><span>pro Tag etwa</span><b class="num">${gE(r.v)}</b><span class="dmsp">Spanne ${dmRg(r.lo2,r.hi2)}</span></div>
+  <div class="g5r"><span class="ic ${st[1]}">${ic(st[0],16,2.2)}</span><span class="sp"><span class="t">${st[2]}</span><span class="s">${st[3]}</span></span></div>
+  ${r.kind==='g'?`<div class="dmtxt dmb">Bis Werte mit Quelle vorliegen, gilt ${r.med?'das Mittel eurer übrigen Länder':'ein grober Richtwert'} mit großer Spanne. Mit „Analysieren“ sucht Claude für ${esc(country(c).name)} die Werte bei Numbeo und BudgetYourTrip – ohne Quelle übernimmt die App nichts.</div>`:''}
+  ${days?`<div class="g5r"><span class="ic n">${ic('cal',16,2)}</span><span class="sp"><span class="t">${g5Pl(days,'Tag','Tage')} in ${esc(country(c).name)}</span><span class="s">${g5Pl(days,'Tag','Tage')} × ${gE(r.v)}</span></span><b class="num">${gE(days*r.v)}</b></div>`:''}</div>`;
+ if(r.kind==='m'){const D=r.D;
+  h+=`<div class="g5sec">Methode 1 · Was Reisende ausgeben<span class="r num">${gE(r.ref)}</span></div><div class="card g5grp">
+   <div class="g5r"><span class="sp"><span class="t">Essen</span><span class="s">Ø ${dmQ(+(D.bf*DM_RF[t][0]).toFixed(2))} $ pro Person</span></span><b class="num">${dmN(r.rE)} €</b></div>
+   <div class="g5r"><span class="sp"><span class="t">Fahrten vor Ort</span><span class="s">Ø ${dmQ(+(D.bv*DM_RF[t][1]).toFixed(2))} $ pro Person</span></span><b class="num">${dmN(r.rF)} €</b></div>
+   <div class="g5r"><span class="sp"><span class="t">Sonstiges</span><span class="s">wie im typischen Profil</span></span><b class="num">${dmN(r.rS)} €</b></div>
+   ${Math.abs(r.k-1)>.005?`<div class="g5r"><span class="sp"><span class="t">An euer Profil angepasst</span><span class="s">euer Profil kostet ${r.k>1?'mehr':'weniger'} als das typische</span></span><b class="num">× ${dmQ(r.k.toFixed(2))}</b></div>`:''}
+   <a class="g5r g5m dmsrc" href="${esc(D.bu)}" target="_blank" rel="noopener"><span class="ic">${ic('link',15,2)}</span><span class="sp"><span class="t">BudgetYourTrip</span><span class="s">Ausgaben realer Reisender · abgerufen ${D.t?dmD(iso(new Date(D.t))):dmD(DM_BYT)}${D.ki?' · von Claude gefunden':''}</span></span></a></div>`;
+  h+=`<div class="g5sec">Methode 2 · Stückpreise × Profil<span class="r num">${gE(r.bu)}</span></div><div class="card g5grp"><button class="g5r g5m" data-a="dmProfOpen"><span class="ic">${ic('pen',16,2)}</span><span class="sp"><span class="t">Profil anpassen</span><span class="s">${dmProfOwn(t)?'von euch angepasst':'typisch für '+esc(tl)}</span></span>${ic('chev',15,2.2)}</button>`;
+  DM_IT.forEach(([k,l])=>{const n=+r.P[k]||0;if(!n)return;const u=r.U[k];const s=k==='x'?`${dmQ(n)} € pro Person`:k==='t'?`${dmQ(n)} × ${dmN(u)} € · zu zweit`:`${dmQ(n)} × ${dmN(u)} € pro Person`;h+=`<div class="g5r"><span class="sp"><span class="t">${l}</span><span class="s">${s}</span></span><b class="num">${dmN(r.parts[k])} €</b></div>`});
+  h+=`<a class="g5r g5m dmsrc" href="${esc(D.nu)}" target="_blank" rel="noopener"><span class="ic">${ic('link',15,2)}</span><span class="sp"><span class="t">Numbeo</span><span class="s">Preise vor Ort · Stand ${dmD(D.d)}${D.e?` · ${D.e.toLocaleString('de-DE')} Einträge`:''}</span></span></a></div>`}
+
+ h+=`<div class="g5sec">Eure Ausgaben</div><div class="card g5grp">`;
+ if(r.own)h+=`<div class="g5r"><span class="ic">${ic('wallet',16,2)}</span><span class="sp"><span class="t">${g5Pl(r.own.n,'Tag','Tage')} erfasst · Median ${gE(r.own.r)}</span><span class="s">zählt zu ${Math.round(r.w*100)} % · nach 7 Tagen zur Hälfte</span></span></div>`;
+ else{h+=`<div class="dmtxt">Ab Reisebeginn rechnet die App eure Ausgaben in ${esc(country(c).name)} mit ein: nach 7 erfassten Tagen zur Hälfte, nach 3 Wochen zu drei Vierteln. Gezählt werden Essen & Trinken, Transport, Einkauf und Sonstiges.</div>`;
+  if(Math.abs(r.kk-1)>.005)h+=`<div class="g5r"><span class="ic n">${ic('wallet',16,2)}</span><span class="sp"><span class="t">Euer Faktor aus bisherigen Ländern</span><span class="s">aus ${g5Pl(R.K.n,'erfasstem Tag','erfassten Tagen')}</span></span><b class="num">× ${dmQ(r.kk.toFixed(2))}</b></div>`}
+ h+=`</div><div class="g5sec">Warum zwei Methoden?</div><div class="card dmtxt">Jede Methode irrt für sich: Reisenden-Daten mischen viele Reisestile, Stückpreise hängen an eurem Profil. Das Mittel aus unabhängigen Methoden ist im Schnitt genauer als jede einzelne. Weichen beide um mehr als 30 % ab, zeigt die App „uneinig“.</div>`;
+ sheet(h)}
+// ---------- Tagesprofil ----------
+function dmProfSheet(t){t=t||UI.dmPT||dmT();UI.dmPT=t;const P=dmProf(t);const own=dmProfOwn(t);
+ let h=`<div class="sht">Euer Tagesprofil</div><div class="mut" style="margin:4px 0 12px;line-height:1.45">Ein typischer Tag – pro Person, Taxi zu zweit. Die Preise kommen je Land von Numbeo, das Profil gilt für alle Länder.</div>
+ <div class="c7seg dmseg">${CA_T.map(([k,l])=>`<button class="${k===t?'on':''}" data-a="dmPT" data-k="${k}"><span>${l}</span></button>`).join('')}</div>
+ <div class="card g5grp" style="margin-top:12px"><button class="g5r g5m" data-a="dmReset" ${own?'':'disabled'}><span class="ic">${ic('undo',16,2)}</span><span class="sp"><span class="t">Auf typisch zurücksetzen</span><span class="s">${own?'ihr habt das Profil angepasst':'entspricht dem typischen Profil'}</span></span></button>`;
+ DM_IT.forEach(([k,l,s,st])=>{const n=+P[k]||0;const d=n!==DM_PROF[t][k];h+=`<div class="g5r"><span class="sp"><span class="t">${l}${d?' <span class="g5tag e">angepasst</span>':''}</span><span class="s">${s}</span></span><span class="dmst"><button data-a="dmStep" data-k="${k}" data-d="-1" aria-label="weniger" ${n<=0?'disabled':''}>${ic('minus',15,2.4)}</button><b class="num">${k==='x'?dmQ(n)+' €':dmQ(n)}</b><button data-a="dmStep" data-k="${k}" data-d="1" aria-label="mehr">${ic('plus',15,2.4)}</button></span></div>`});
+ h+=`</div><div class="g5sec">Wirkung · ${esc(CA_T[CA_I[t]][1])}<span class="r mut">pro Tag für zwei</span></div><div class="card g5grp">`;
+ const R=dmRates(t);caCountries().forEach(c=>{const r=R(c);const b=r.kind==='m'?((r.ref0+dmSum(dmParts(r.U,DM_PROF[t])))/2)*r.kk:null;h+=`<div class="g5r"><span class="sp"><span class="t">${cname(c)}</span><span class="s">${r.kind==='g'?'grob – ohne Datenbasis':own&&b!=null?`typisch ${gE(b)}`:'typisches Profil'}</span></span><b class="num">${gE(r.v)}</b></div>`});
+ h+=`</div>`;sheet(h)}
+Object.assign(window.KIA,{
+ dmLand:(el)=>dmLandSheet(el.dataset.k),
+ dmProfOpen:()=>{UI.dmPT=dmT();dmProfSheet()},
+ dmPT:(el)=>dmProfSheet(el.dataset.k),
+ dmStep:(el)=>{const t=UI.dmPT||dmT();const k=el.dataset.k;const it=DM_IT.find(x=>x[0]===k);const P=dmProf(t);const n=Math.max(0,Math.round(((+P[k]||0)+(+el.dataset.d)*it[3])*2)/2);
+  S.settings.dmProf=S.settings.dmProf||{};const u=Object.assign({},S.settings.dmProf[t]||{});u[k]=n;DM_IT.forEach(([q])=>{if(u[q]===DM_PROF[t][q])delete u[q]});if(Object.keys(u).length)S.settings.dmProf[t]=u;else delete S.settings.dmProf[t];save();UI.keepY=true;render();const y=$('#sheet').scrollTop;dmProfSheet(t);$('#sheet').scrollTop=y},
+ dmReset:()=>{const t=UI.dmPT||dmT();if(S.settings.dmProf)delete S.settings.dmProf[t];save();UI.keepY=true;render();dmProfSheet(t);toast('Profil wieder typisch.')}});
+
+// ===================== Ohne gefundenen Preis: methodisch statt geraten (Unterkunft, Transfers, Ausflüge) =====================
+// Nur KI-Werte mit konkret gefundenem Preis (q = p) zählen direkt. Alles andere rechnet die App aus echten Daten:
+//  Unterkunft: Median gefundener Preise im selben Land (ab 2), sonst Reisende (BudgetYourTrip, Doppelzimmer je Stufe) – nie über eurer Obergrenze
+//  Transfers:  Strecke × Median €/km gefundener Preise desselben Verkehrsmittels (ab 2), Flüge: Median gefundener Flugpreise
+//  Ausflüge:   Median gefundener Ausflugspreise im Land (ab 2), sonst in der ganzen Reise (ab 3)
+const DM_HF=[.35,1,3];
+const dmMed=a=>{const v=a.filter(x=>x>0).sort((p,q)=>p-q);const n=v.length;return n?(n%2?v[(n-1)/2]:(v[n/2-1]+v[n/2])/2):null};
+const dmMx=s=>s==='Methode'?'Methode':(s==='geplant'||s==='KI')?s:'App';
+function dmFound(all){const Q=(S.cost||{}).q||{};return all.filter(x=>x.fix==null&&x.est&&Q[x.id]==='p')}
+function dmMeth(it,t,all){t=dmT(t);const q=CA_I[t]??1;const as=caAs();const F=dmFound(all).filter(x=>x.k===it.k&&x.id!==it.id);const L=c=>country(c).name;
+ if(it.k==='u'){const n=it.n||1;const cap=[as.hl,as.hm,as.hh][q];const same=F.filter(x=>x.c===it.c&&x.night).map(x=>x.night[q]);
+  if(same.length>=2){const m=Math.min(dmMed(same),cap);return {v:m*n,how:`${gE(m)} pro Nacht · Median von ${same.length} gefundenen Preisen in ${L(it.c)}`}}
+  const D=dmData(it.c);if(D&&D.bh){const raw=toEUR(D.bh*DM_HF[q],'USD');const m=Math.min(raw,cap);return {v:m*n,how:`${gE(m)} pro Nacht · Reisende in ${L(it.c)}: Ø Doppelzimmer (BudgetYourTrip)${raw>cap+.5?' · auf eure Obergrenze begrenzt':''}`}}
+  if(same.length===1){const m=Math.min(same[0],cap);return {v:m*n,how:`${gE(m)} pro Nacht · wie der gefundene Preis in ${L(it.c)}`}}
+  return null}
+ if(it.k==='t'){const md=it.mode||'car';const nm=({car:'Auto',taxi:'Taxi',bus:'Bus',train:'Zug',boat:'Boot',moto:'Roller'})[md]||'Fahrt';const same=F.filter(x=>(x.mode||'car')===md);
+  if(md==='flight'){const v=dmMed(same.map(x=>x.est[q]));return same.length>=2&&v?{v,how:`Median von ${same.length} gefundenen Flugpreisen eurer Reise`}:null}
+  const km=it.km;const r=dmMed(same.filter(x=>x.km>=20).map(x=>x.est[q]/x.km));const k=same.filter(x=>x.km>=20).length;
+  if(km&&r&&k>=2)return {v:km*r,how:`${Math.round(km)} km × ${dmN(r)} €/km · Median von ${k} gefundenen ${nm}-Preisen`};
+  return null}
+ if(it.k==='a'){const same=F.filter(x=>x.c===it.c).map(x=>x.est[q]);if(same.length>=2){const v=dmMed(same);return {v,how:`Median von ${same.length} gefundenen Ausflugspreisen in ${L(it.c)}`}}
+  const allA=F.map(x=>x.est[q]);if(allA.length>=3){const v=dmMed(allA);return {v,how:`Median von ${allA.length} gefundenen Ausflugspreisen eurer Reise`}}
+  return null}
+ return null}
+caVal=(v0=>function(it,t,all){const r=v0.apply(this,arguments);if(r.src==='fest'||r.src==='geplant'||it.plan!=null)return r;
+ const Q=(S.cost||{}).q||{};if(r.src==='KI'&&Q[it.id]==='p')return r;
+ try{const m=dmMeth(it,t,all||caItems());if(m&&m.v>0)return {v:m.v,src:'Methode',how:m.how}}catch(e){console.warn(e)}
+ const q=CA_I[t]??1;if(it.k==='u'){const as=caAs();return {v:[as.hl,as.hm,as.hh][q]*.75*(it.n||1),src:'App'}}
+ return {v:caFallback(it,all||caItems())[q],src:'App'}})(caVal);
+
+// KI-Antwort für Länder ohne hinterlegte Daten: nur nachgeschlagene Werte mit Quelle übernehmen
+function dmParseKi(L,cs,now){const out={};const K=['m','r','c','b','s','w','o','ts','tm'];const okU=(u,h)=>typeof u==='string'&&/^https?:\/\//.test(u)&&u.toLowerCase().includes(h);
+ (Array.isArray(L)?L:[]).forEach(o=>{try{if(!o)return;const c=String(o.id||'').toUpperCase();if(!cs.includes(c)||DM_DATA[c])return;const p=o.p||{};
+  if(!okU(o.nu,'numbeo.')||!okU(o.bu,'budgetyourtrip.'))return;if(K.some(k=>!(+p[k]>0))||!(+o.bf>0)||!(+o.bv>0))return;
+  const cur=String(o.cur||'').toUpperCase();if(!/^[A-Z]{3}$/.test(cur)||!rateOf(cur))return;const e=v=>toEUR(+v,cur);
+  // Plausibel? einfache Mahlzeit 0,30–40 €, Dreigang für zwei 2–300 €, Taxi-Start bis 20 €, Tageswerte bis 300 $
+  if(!(e(p.m)>=.3&&e(p.m)<=40)||!(e(p.r)>=2&&e(p.r)<=300)||!(e(p.ts)<=20)||+o.bf>300||+o.bv>300)return;
+  out[c]={cur,d:/^\d{4}-\d{2}(-\d{2})?$/.test(String(o.nd||''))?String(o.nd):iso(today()),nu:String(o.nu).slice(0,240),p:Object.fromEntries(K.map(k=>[k,+p[k]])),bf:+o.bf,bv:+o.bv,bh:+o.bh>0&&+o.bh<1000?+o.bh:null,bu:String(o.bu).slice(0,240),t:now,ki:1}}catch(e){}});return out}
 // ---------- Start ----------
 applyTheme();
 (function start(){let raw=null;try{raw=localStorage.getItem(STORE)}catch(e){}
