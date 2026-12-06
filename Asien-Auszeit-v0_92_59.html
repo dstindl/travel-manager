@@ -1391,6 +1391,13 @@ body.shon.shfull:not(.pgpop) #shtop{display:block}
 html.dark .sheet{box-shadow:inset 0 1px 0 rgba(255,255,255,.12)}
 html.dark #shtop::after,html.dark #shtop::before,html.dark body.pgpop::after{box-shadow:inset 0 1px 0 rgba(255,255,255,.10)}
 html.dark body.pgpop .pgbar{box-shadow:inset 0 1px 0 rgba(255,255,255,.10)}
+/* ---------- Gleiche Höhe für alle großen Pop-ups (Unterseiten und Blätter) ---------- */
+:root{--pgt:calc(env(safe-area-inset-top) + 36px);--sht:var(--pgt)}
+.sheet{top:var(--pgt);border-radius:20px 20px 0 0}
+#sheet .shhead{border-radius:20px 20px 0 0}
+#shtop{height:calc(var(--pgt) + 24px)}
+#shtop::after{display:none}
+body.shon.shfull #shtop{display:block}
 </style></head><body>
 <main id="main"></main>
 <button class="fab" id="fab" data-a="plus" hidden aria-label="Hinzufügen"></button>
@@ -2274,8 +2281,9 @@ function prCands(c){const out=[];S.stages.forEach((st,i)=>{if(st.gap||st.country
    Etappen-Assistent, KI-Zentrale. Arbeitet mit denselben Reisedaten wie 0.81.
    Vor der ersten Änderung eines Tages wird eine Tagessicherung angelegt.
    ====================================================== */
-const APP_VERSION='0.92_58';
+const APP_VERSION='0.92_59';
 const CHANGELOG=[
+ {v:'0.92_59',d:'06.12.2026',items:['Alle großen Pop-ups beginnen auf genau derselben Höhe – Unterseiten und Blätter, auf jeder Ebene; runde Ecken ohne Ränder','✕ in einem Blatt schließt nur dieses Pop-up – die Seite darunter (z. B. die Etappe) bleibt offen']},
  {v:'0.92_58',d:'06.12.2026',items:['Pop-ups sauber gestapelt: große Blätter beginnen etwas tiefer, darüber sieht man die Kante der Ebene dahinter – keine eckigen oder andersfarbigen Ränder an den runden Ecken mehr','Große Blätter auf der Hauptebene zeigen oben denselben Rahmen wie Unterseiten statt der abgedunkelten Seite','Unterseiten beginnen etwas tiefer','Statusleiste färbt sich immer passend zum Bereich darunter','Knöpfe und Aktionsleiste unten in Blättern als ein Block']},
  {v:'0.92_57',d:'06.12.2026',items:['Zurück in jeder Pop-up-Ebene: auch Blätter haben oben „← vorherige Ebene“ (z. B. Ort → Ausflüge → Etappe → Route) und ✕ zurück zur Hauptebene','Zurück-Taste des Handys geht in verschachtelten Blättern ebenfalls eine Ebene zurück','Runde Ecken oben bleiben beim Scrollen erhalten','Kein dunkler Rand mehr unten in Pop-ups']},
  {v:'0.92_56',d:'06.12.2026',items:['Eine Pop-up-Höhe für alle Ebenen: Unterseiten, Blätter und Assistent beginnen immer auf derselben Höhe; darüber dunkler Rand und die Kante der Ebene dahinter','Blätter aufgebaut wie Unterseiten: weißer Kopf mit Linie, heller Inhaltsgrund, weiße Karten, Knöpfe immer unten in einer weißen Leiste','Zwei feste Größen: kompakt unten für kurze Auswahlen und Rückfragen (ohne Eingabefelder, wenig Inhalt), volle Höhe für alles andere','Heller Hintergrund wieder wie zuvor']},
@@ -9541,7 +9549,7 @@ function shBackDo(){const B=UI.shBack.pop();if(!B)return false;const f=window[B.
 closeSheet=(c0=>function(how){try{if(how==='pop'&&sheetOpen()&&UI.shBack.length&&shBackDo()){const n=curN()+1;history.pushState({app:1,n,loc:locSnap(),sheet:1,y:window.scrollY},'');navSet(n,locSnap(),true);return}}catch(x){console.warn(x)}return c0.apply(this,arguments)})(closeSheet);
 Object.assign(window.KIA,{
  shBack:()=>{if(!shBackDo())closeSheet()},
- shCloseAll:()=>{const deep=UI.stack.length>0;closeSheet();if(deep)go(UI.tab,[])}});
+ shCloseAll:()=>{closeSheet()}}); // ✕ schließt nur dieses Pop-up (alle Ebenen des Blatts), die Seite darunter bleibt
 
 // ===================== Pop-up-Stapel sauber: Kante der Ebene dahinter, runde Ecken ohne Ränder, Statusleiste passend =====================
 // Unterseite beginnt bei --pgt, große Blätter etwas tiefer bei --sht: dahinter sieht man immer die Kante der Ebene darunter.
