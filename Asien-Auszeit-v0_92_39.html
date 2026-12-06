@@ -1119,6 +1119,8 @@ html.dark .seg.tg2 button.on.pos{color:#0f1a12}
 .g5si .sp{display:flex;flex-direction:column;min-width:0;flex:1}.g5si .t{font-weight:600}.g5si .s{font-size:11px;color:var(--ink3);margin-top:1px;line-height:1.45}.g5si b{font-weight:700;white-space:nowrap}
 .g5sic{width:16px;display:inline-flex;justify-content:center;color:var(--ink2);flex:none}.g5sic i{display:block;width:9px;height:9px;border-radius:3px}
 .g5go{display:flex;align-items:center;gap:4px;margin:4px 14px 6px 52px;padding:6px 0;border:0;background:none;color:var(--acc);font-weight:600;font-size:12.5px;font-family:inherit}
+.g5pts{min-width:0}.g5pt{max-width:100%;overflow:hidden;text-overflow:ellipsis}.g5pl{flex:1 1 100%;min-width:0;white-space:normal;overflow-wrap:anywhere;line-height:1.5}.g5pl .g5tag{display:inline-block;margin-top:2px}
+.g5it>b,.g5r>b{flex:none;padding-left:6px}
 </style></head><body>
 <main id="main"></main>
 <button class="fab" id="fab" data-a="plus" hidden aria-label="Hinzufügen"></button>
@@ -1995,9 +1997,10 @@ function prCands(c){const out=[];S.stages.forEach((st,i)=>{if(st.gap||st.country
    Etappen-Assistent, KI-Zentrale. Arbeitet mit denselben Reisedaten wie 0.81.
    Vor der ersten Änderung eines Tages wird eine Tagessicherung angelegt.
    ====================================================== */
-const APP_VERSION='0.92_38';
+const APP_VERSION='0.92_39';
 const CHANGELOG=[
- {v:'0.92_38',d:'05.12.2026',items:['Geld · Details „Nach Etappe“: jede Etappe zeigt ihre Kategorien (Unterkunft, Transfers, Ausflüge) mit Betrag; antippen klappt die einzelnen Posten auf – mit „KI-Schätzung“, „eigener Betrag“ oder „gebucht · Betrag fehlt“ und Link zur Etappe','Bezahlt, Zu zahlen und Noch nicht gebucht zeigen oben die Aufteilung nach Kategorie; antippen öffnet genau diese Posten','Pfeile in den Geld-Zeilen werden wieder angezeigt']},
+ {v:'0.92_39',d:'06.12.2026',items:['Geld · Details: lange Bezeichnungen brechen jetzt um und überlappen nicht mehr mit dem Betrag']},
+{v:'0.92_38',d:'05.12.2026',items:['Geld · Details „Nach Etappe“: jede Etappe zeigt ihre Kategorien (Unterkunft, Transfers, Ausflüge) mit Betrag; antippen klappt die einzelnen Posten auf – mit „KI-Schätzung“, „eigener Betrag“ oder „gebucht · Betrag fehlt“ und Link zur Etappe','Bezahlt, Zu zahlen und Noch nicht gebucht zeigen oben die Aufteilung nach Kategorie; antippen öffnet genau diese Posten','Pfeile in den Geld-Zeilen werden wieder angezeigt']},
 {v:'0.92_37',d:'05.12.2026',items:['Reihenfolge ändern: Im roten Fenster gibt es jetzt „Abbrechen“ – nimmt nur die letzte Verschiebung zurück, ihr bleibt in der Ansicht; daneben „Fixierung aufheben“, danach „Fertig“']},
 {v:'0.92_36',d:'05.12.2026',items:['Geld neu gegliedert: Kosten (steht fest) und Prognose (noch geschätzt) klar getrennt – Bezahlt = Geld ist schon weg, Zu zahlen = gebucht mit festem Betrag, Prognose = noch nicht gebucht','Prognose mit KI-Stand und „Aktualisieren“ an einer Stelle; Schätz-Stufe direkt antippen; „Stufen und Annahmen“ führt zur Kostenanalyse','Jede Kategorie antippbar: Details nach Etappe oder nach Stand, mit Hinweis „eigener Betrag“, „KI-Schätzung“ oder „gebucht · Betrag fehlt“','Tabs jetzt Überblick · Kategorien · Länder · Ausgaben; Transfers zählen bei der Etappe, an der sie beginnen','Reihenfolge ändern: schwebendes Fenster nur noch mit „Fixierung aufheben“ und „Fertig“ (Fertig erst, wenn es passt); danach „Fixierung behalten“ möglich','Langes Drücken auf eine Etappe öffnet die Reihenfolge genau an dieser Etappe statt oben']},
 {v:'0.92_35',d:'05.12.2026',items:['Reihenfolge ändern: Passt ein fixiertes Datum nicht mehr, wird die Etappe sofort rot markiert – mit fixiertem und neuem Datum','Schwebendes Fenster mit „Fixierung aufheben“ und „Aufheben und fertig“; die Fixierung wird erst beim Übernehmen gelöst und lässt sich rückgängig machen']},
@@ -8465,7 +8468,7 @@ function g5Page(top){const M=g5Model();const sc=top.sc||'all';const S5=g5Sum(M,s
    let lab=st?pname(st):x0.lab;if(g==='t'&&st&&S.stages[x0.di]&&x0.di!==i)lab=`${pname(st)} → ${pname(S.stages[x0.di])}`;
    // Zeile 2: auf Sammelseiten die Kategorien, sonst Stand bzw. Herkunft
    let sub;if(all)sub=KO.filter(k=>X.some(x=>x.k===k)).map(k=>`<span class="g5pt">${ic(G5_CAT[k][1],12,2.2)}${G5_CAT[k][0]} ${gE(X.filter(x=>x.k===k).reduce((a,x)=>a+x.v,0))}</span>`).join('');
-   else if(f)sub=X.length===1?`<span class="g5pt">${esc(x0.lab)}</span>${g5TagH(x0)}`:Object.keys(G5_TAG).map(q=>{const n=X.filter(x=>!x.nb&&x.src===q).length;return n?`<span class="g5pt">${n} ${G5_TAG[q][0]}</span>`:''}).join('')+(X.some(x=>x.nb)?`<span class="g5pt" style="color:var(--warn)">gebucht ohne Betrag</span>`:'');
+   else if(f)sub=X.length===1?`<span class="g5pl">${esc(x0.lab)}${g5TagH(x0)}</span>`:Object.keys(G5_TAG).map(q=>{const n=X.filter(x=>!x.nb&&x.src===q).length;return n?`<span class="g5pt">${n} ${G5_TAG[q][0]}</span>`:''}).join('')+(X.some(x=>x.nb)?`<span class="g5pt" style="color:var(--warn)">gebucht ohne Betrag</span>`:'');
    else{const q={pd:0,tp:0,pr:0};X.forEach(x=>q[x.st]+=x.v);sub=G5_ST.filter(([s2])=>q[s2]>0.5).map(([s2,lb])=>`<span class="g5pt"><i class="g5${s2}"></i>${s2==='pr'?'Prognose':lb.toLowerCase()} ${gE(q[s2])}</span>`).join('')}
    const key=g+'|'+(f||'')+'|'+i;const op=!!UI.g5Exp[key];const multi=X.length>1;
    const head=`<span class="g5no">${st?no[st.id]:'·'}</span><span class="sp"><span class="t">${esc(lab)}${multi?` <span class="mut">· ${g5Pl(X.length,'Posten','Posten')}</span>`:''}</span><span class="s g5pts">${sub}</span></span><b class="num">${gE(t2)}</b>`;
