@@ -1398,6 +1398,18 @@ html.dark body.pgpop .pgbar{box-shadow:inset 0 1px 0 rgba(255,255,255,.10)}
 #shtop{height:calc(var(--pgt) + 24px)}
 #shtop::after{display:none}
 body.shon.shfull #shtop{display:block}
+/* Infotext im Blatt als Karte unter dem Kopf */
+#sheet>.pinfo{background:var(--card);border:1px solid var(--line);border-radius:16px;padding:12px 14px;margin:0 0 12px;line-height:1.5}
+#sheet>.pinfo[hidden]{display:none}
+/* Ein gemeinsamer Knopf-Block unten im Blatt */
+#sheet>.fbtn{position:static;margin:18px 0 0;padding:0;background:none;border:0}
+#sheet>.shfoot{position:sticky;bottom:calc(-20px - env(safe-area-inset-bottom));z-index:2;margin:auto -20px calc(-20px - env(safe-area-inset-bottom));padding:12px 20px calc(14px + env(safe-area-inset-bottom));background:var(--card);border-top:1px solid var(--line);display:flex;flex-direction:column;gap:8px}
+#sheet>.shfoot>.fbtn,#sheet>.shfoot>.shbar{position:static;margin:0!important;padding:0;background:none;border:0}
+#sheet>.shfoot .shbar .fbtn{margin:0}
+.fbtn.pl2{flex-wrap:nowrap}
+.fbtn.pl2 .btn{flex:1 1 0;min-width:0;white-space:nowrap}
+#sheet .shfoot .fbtn:has(.btn.gh.sm){flex-wrap:nowrap;gap:2px;overflow:hidden}
+#sheet .shfoot .btn.gh.sm{padding:0 8px}
 </style></head><body>
 <main id="main"></main>
 <button class="fab" id="fab" data-a="plus" hidden aria-label="Hinzufügen"></button>
@@ -2281,8 +2293,9 @@ function prCands(c){const out=[];S.stages.forEach((st,i)=>{if(st.gap||st.country
    Etappen-Assistent, KI-Zentrale. Arbeitet mit denselben Reisedaten wie 0.81.
    Vor der ersten Änderung eines Tages wird eine Tagessicherung angelegt.
    ====================================================== */
-const APP_VERSION='0.92_59';
+const APP_VERSION='0.92_60';
 const CHANGELOG=[
+ {v:'0.92_60',d:'06.12.2026',items:['Fehler behoben: „In Etappe planen“ öffnete seit 0.92_54 den Kosten-Plan statt der Etappenwahl','Orte einheitlich einplanen – überall „Als Ausflug“ (in einer Etappe, mit Tag) oder „Als Etappe“ (mit eigenen Nächten in der Route); Suchergebnisse zusätzlich „Als Idee merken“','Eingeplante Ausflüge lassen sich „stattdessen als Etappe einplanen“ – Ausflugstag und -nummer werden dabei gelöst','Blätter: Knöpfe unten als ein gemeinsamer Block; Infotext und „Gut zu wissen“ stehen unter dem Kopf als Karten']},
  {v:'0.92_59',d:'06.12.2026',items:['Alle großen Pop-ups beginnen auf genau derselben Höhe – Unterseiten und Blätter, auf jeder Ebene; runde Ecken ohne Ränder','✕ in einem Blatt schließt nur dieses Pop-up – die Seite darunter (z. B. die Etappe) bleibt offen']},
  {v:'0.92_58',d:'06.12.2026',items:['Pop-ups sauber gestapelt: große Blätter beginnen etwas tiefer, darüber sieht man die Kante der Ebene dahinter – keine eckigen oder andersfarbigen Ränder an den runden Ecken mehr','Große Blätter auf der Hauptebene zeigen oben denselben Rahmen wie Unterseiten statt der abgedunkelten Seite','Unterseiten beginnen etwas tiefer','Statusleiste färbt sich immer passend zum Bereich darunter','Knöpfe und Aktionsleiste unten in Blättern als ein Block']},
  {v:'0.92_57',d:'06.12.2026',items:['Zurück in jeder Pop-up-Ebene: auch Blätter haben oben „← vorherige Ebene“ (z. B. Ort → Ausflüge → Etappe → Route) und ✕ zurück zur Hauptebene','Zurück-Taste des Handys geht in verschachtelten Blättern ebenfalls eine Ebene zurück','Runde Ecken oben bleiben beim Scrollen erhalten','Kein dunkler Rand mehr unten in Pop-ups']},
@@ -2786,12 +2799,12 @@ function placeSheet(id){const p=byId(id);if(!p)return;const st=pState(p);const k
  if(p.note)b+=`<div class="small mut" style="margin-top:12px;line-height:1.5">${esc(p.note)}</div>`;
  const maps=`<a class="btn gh sm" href="${p.links&&p.links['Google Maps']?esc(p.links['Google Maps']):`https://www.google.com/maps/search/?api=1&query=${p.lat},${p.lon}`}" target="_blank" rel="noopener">${ic('map',15)}Maps</a>`;
  let a='';if(st==='Etappe'){const si=S.stages.findIndex(s=>s.placeId===p.id);a=btns(`<button class="btn p" style="flex:1" data-a="stage" data-k="${si}">Etappe öffnen</button>`)}
- else if(st==='Eingeplant')a=btns(`<button class="btn" style="flex:1" data-a="planPick" data-k="${p.id}">Andere Etappe …</button>`,`<button class="btn gh" data-a="detach" data-k="${p.id}">Lösen</button>`);
- else a=btns(`<button class="btn p" style="flex:1" data-a="planPick" data-k="${p.id}">In Etappe planen</button>`,`<button class="btn" data-a="stageAddFor" data-k="${p.id}">Als Etappe</button>`);
+ else if(st==='Eingeplant')a=`<div class="card g5grp" style="margin-top:12px"><button class="g5r" data-a="stageAddFor" data-k="${p.id}"><span class="ic n">${ic('route',16,2)}</span><span class="sp"><span class="t">Stattdessen als Etappe einplanen</span><span class="s">mit eigenen Nächten in der Route – der Ausflug entfällt</span></span>${ic('chev',15,2.2)}</button></div>`+btns(`<button class="btn" style="flex:1" data-a="planPick" data-k="${p.id}">${ic('pin',15)}Andere Etappe …</button>`,`<button class="btn gh" data-a="detach" data-k="${p.id}">Lösen</button>`);
+ else a=`<div class="fbtn pl2">${`<button class="btn p" data-a="planPick" data-k="${p.id}">${ic('pin',15)}Als Ausflug</button><button class="btn" data-a="stageAddFor" data-k="${p.id}">${ic('route',15)}Als Etappe</button>`}</div>`;
  sheet(`<div class="sht">${esc(p.name)}</div><div class="mut" style="margin:4px 0 14px">${st} · ${cname(p.country)}</div>${b}${a}<div class="fbtn" style="margin-top:8px">${maps}${docBtn('P:'+p.id,p.tt)}<button class="btn gh sm" data-a="noteEdit" data-k="${p.id}">${ic('pen',15)}Notiz</button><button class="btn gh sm k" data-a="rate" data-k="${p.id}">${ic('spark',15,2.2)}${p.gRating!=null?'Bewertung neu':'Bewertung'}</button>${st==='Idee'?`<button class="btn gh sm" style="color:var(--err);margin-left:auto" data-a="placeDel" data-k="${p.id}">${ic('trash',15)}Löschen</button>`:''}</div>`)}
 function planSheet(id,si){const p=byId(id);if(!p)return;const ds=stagesDated();
  if(si==null){const l=ds.filter(d=>!d.gap).map(d=>({d,km:hav(p,byId(d.placeId)||p)})).sort((a,b)=>a.km-b.km).slice(0,8);
-  return sheet(`<div class="sht">In Etappe planen</div><div class="mut" style="margin:4px 0 14px">${esc(p.name)} · nächste Etappen zuerst</div><div class="card">${l.map(({d,km})=>row({left:`<div class="stn">${stageNo()[d.id]}</div>`,t:esc(pname(S.stages[d.i])),s:`${fmtD(d.from)}–${fmtD(d.to)} · ${nN(d.nights)} · ${Math.round(km).toLocaleString('de-DE')} km`,a:`data-a="planStage" data-k="${id}" data-i="${d.i}"`})).join('')}</div>`)}
+  return sheet(`<div class="sht">Als Ausflug einplanen</div><div class="mut" style="margin:4px 0 14px">${esc(p.name)} · von welcher Etappe aus? Nächste zuerst</div><div class="card">${l.map(({d,km})=>row({left:`<div class="stn">${stageNo()[d.id]}</div>`,t:esc(pname(S.stages[d.i])),s:`${fmtD(d.from)}–${fmtD(d.to)} · ${nN(d.nights)} · ${Math.round(km).toLocaleString('de-DE')} km`,a:`data-a="planStage" data-k="${id}" data-i="${d.i}"`})).join('')}</div>`)}
  const d=ds[si];const days=[];for(let q=0;q<Math.max(1,d.nights);q++)days.push(iso(addDays(d.from,q)));
  sheet(`<div class="sht">Welcher Tag?</div><div class="mut" style="margin:4px 0 14px">${esc(p.name)} · ${esc(pname(S.stages[si]))}</div><div class="chips wrapc">${days.map(t=>{const n=S.places.filter(x=>x.planned===t&&x.role!=='anchor').length;return `<button class="chip" data-a="planSet" data-k="${id}" data-i="${si}" data-d="${t}">${dl(pd(t))}${n?` · ${n}`:''}</button>`}).join('')}<button class="chip" data-a="planSet" data-k="${id}" data-i="${si}" data-d="">ohne Tag</button></div>`)}
 function planSet(id,si,day){const p=byId(id);const st=S.stages[si];if(!p||!st)return;UI._exStage=st.id;attachTo(p,st.placeId);UI._exStage=null;p.planned=day||null;save();closeSheet();render();toast(`${esc(p.name)} eingeplant: ${esc(pname(st))}${day?' · '+dl(pd(day)):''}`)}
@@ -2807,7 +2820,7 @@ function newPlace(x,role){const cc=(x.cc&&/^[A-Z]{2}$/.test(x.cc)?x.cc:null)||cc
  S.places.push(p);save();if(p.gRating==null)rateSoon([p.id]);return p}
 function resSheet(n){const x=UI.res?.list?.[n];if(!x)return;if(x.saved){const p=S.places.find(q=>q.name===x.name);if(p)return placeSheet(p.id)}
  sheet(`<div class="sht">${esc(x.name)}</div><div class="mut" style="margin:4px 0 14px">${esc(x.type||'')}</div>${kv([['Bewertung',x.gRating?'★ '+r1(x.gRating)+(x.gCount?' ('+x.gCount.toLocaleString('de-DE')+')':''):'–'],['Land',x.cc?country(x.cc).name:'–']])}
- ${btns(`<button class="btn p" style="flex:1" data-a="resAdd" data-k="${n}" data-m="idee">Als Idee merken</button>`,`<button class="btn" data-a="resAdd" data-k="${n}" data-m="plan">Einplanen</button>`)}<div class="fbtn" style="margin-top:8px"><button class="btn gh sm" data-a="resAdd" data-k="${n}" data-m="etappe">${ic('route',15)}Als Etappe einfügen</button><a class="btn gh sm" href="${x.gUri?esc(x.gUri):`https://www.google.com/maps/search/?api=1&query=${x.lat},${x.lon}`}" target="_blank" rel="noopener">${ic('map',15)}Maps</a></div>`)}
+ <div class="fbtn pl2"><button class="btn p" data-a="resAdd" data-k="${n}" data-m="plan">${ic('pin',15)}Als Ausflug</button><button class="btn" data-a="resAdd" data-k="${n}" data-m="etappe">${ic('route',15)}Als Etappe</button></div><div class="fbtn" style="margin-top:8px"><button class="btn gh sm" data-a="resAdd" data-k="${n}" data-m="idee">${ic('star',15)}Als Idee merken</button><a class="btn gh sm" href="${x.gUri?esc(x.gUri):`https://www.google.com/maps/search/?api=1&query=${x.lat},${x.lon}`}" target="_blank" rel="noopener">${ic('map',15)}Maps</a></div>`)}
 
 // ---------- Etappe hinzufügen ----------
 function stageAddSheet(){const A=UI.sa||(UI.sa={q:'',res:null,pid:null,after:null,nights:2});
@@ -2838,7 +2851,7 @@ function moveStage(i,j){if(j<0||j>=S.stages.length||j===i)return false;if(S.stag
  const ok=tryStages(c=>{const [x]=c.splice(i,1);c.splice(j,0,x)},[],'Verschieben der Etappe');if(ok){save();toast('Etappe verschoben.')}return ok}
 
 // ---------- Plus, Daten ----------
-function plusSheet(){sheet(`<div class="sht">Hinzufügen</div><div class="mut" style="margin:4px 0 14px">Ein Ablauf für alles Neue</div><div class="card">${[['book','Buchung einlesen','Mail, PDF oder Screenshot – Claude liest sie aus','data-a="plusBk"'],['img','Fotos','zu einer Etappe oder einem Transfer – Schnellwahl','data-a="mdQuickOpen"'],['pin','Ort','suchen und als Idee merken oder einplanen','data-a="toOrte"'],['wallet','Ausgabe','Betrag, Währung, Kategorie','data-a="expense"'],['route','Etappe','Ort und Nächte, an der richtigen Stelle','data-a="stageAdd"']].map(([i,t,s,a])=>row({icn:i,t,s,a})).join('')}</div>`)}
+function plusSheet(){sheet(`<div class="sht">Hinzufügen</div><div class="mut" style="margin:4px 0 14px">Ein Ablauf für alles Neue</div><div class="card">${[['book','Buchung einlesen','Mail, PDF oder Screenshot – Claude liest sie aus','data-a="plusBk"'],['img','Fotos','zu einer Etappe oder einem Transfer – Schnellwahl','data-a="mdQuickOpen"'],['pin','Ort','suchen, als Idee merken oder als Ausflug bzw. Etappe einplanen','data-a="toOrte"'],['wallet','Ausgabe','Betrag, Währung, Kategorie','data-a="expense"'],['route','Etappe','Ort und Nächte, an der richtigen Stelle','data-a="stageAdd"']].map(([i,t,s,a])=>row({icn:i,t,s,a})).join('')}</div>`)}
 function doExport(){const b=new Blob([JSON.stringify(S,null,1)],{type:'application/json'});const u=URL.createObjectURL(b);const l=document.createElement('a');l.href=u;l.download=`Auszeit2027_Daten_${iso(nowD())}.json`;document.body.appendChild(l);l.click();l.remove();setTimeout(()=>URL.revokeObjectURL(u),2000)}
 function importAsk(){sheet(`<div class="sht">Wiederherstellen</div><div class="mut" style="margin:6px 0 14px;line-height:1.5">Ersetzt alle Reisedaten auf diesem Gerät durch die Sicherungsdatei. Der heutige Stand bleibt als Tagessicherung erhalten.</div><label class="btn p" style="width:100%">${ic('ul',16)}Datei wählen<input type="file" id="impF" accept=".json,application/json" hidden></label>`);
  $('#impF').onchange=e=>{const f=e.target.files[0];if(!f)return;f.text().then(t=>{const o=JSON.parse(t);if(!o||!Array.isArray(o.stages)||!Array.isArray(o.places))throw new Error('Keine Reisedaten');backupToday();S=o;S.settings=Object.assign(seed().settings,S.settings);S.sugg=S.sugg||{};S.rejected=S.rejected||[];S.wiki=S.wiki||{};migrate();save();closeSheet();render();toast(`Wiederhergestellt: ${S.stages.length} Etappen, ${S.places.length} Orte.`)}).catch(err=>toast('Datei nicht lesbar: '+esc(err.message),6000))}}
@@ -9445,7 +9458,7 @@ gCurve=function(G,R){const D=gCurveData(G,R);if(!D)return '';const {cum,N,start,
  const path=(A,a,b)=>A.slice(a,b+1).map((v,k)=>(k?'L':'M')+xs(a+k).toFixed(1)+' '+ys(v).toFixed(1)).join(' ');const tin=ti>=0&&ti<=N;const tc=Math.max(0,Math.min(N,ti));
  const solid=ti>0?path(cum,0,Math.min(N,ti)):'';const dash=ti<N?path(cum,Math.max(0,Math.min(N,ti)),N):'';const fmt=d=>{const x=addDays(start,d);return String(x.getDate()).padStart(2,'0')+'.'+String(x.getMonth()+1).padStart(2,'0')+'.'};
  UI.gCv={cum,PC,N,start,PL,PR,PT,PB,W,H,ti,maxY};const sel=UI.gSel!=null?Math.max(0,Math.min(N,UI.gSel)):null;const sx=sel!=null?xs(sel).toFixed(1):0;
- const P=S.plan0;const fx=P?`<button class="g5r g5m gcvfx" data-a="planSheet"><span class="ic">${ic('flag',16,2)}</span><span class="sp"><span class="t">Plan fixiert am ${dmD(iso(new Date(P.ts)))}</span><span class="s">Soll-Linie ohne eure Ausgaben · ${esc(CA_T[CA_I[P.t]??1][1])}${P.auto?' · zum Reisebeginn':''}</span></span>${ic('chev',15,2.2)}</button>`:`<button class="g5r g5m gcvfx" data-a="planFix"><span class="ic">${ic('flag',16,2)}</span><span class="sp"><span class="t">Plan fixieren</span><span class="s">Soll-Linie für den Vergleich mit dem echten Verlauf – sonst automatisch zum Reisebeginn</span></span>${ic('chev',15,2.2)}</button>`;
+ const P=S.plan0;const fx=P?`<button class="g5r g5m gcvfx" data-a="planFixInfo"><span class="ic">${ic('flag',16,2)}</span><span class="sp"><span class="t">Plan fixiert am ${dmD(iso(new Date(P.ts)))}</span><span class="s">Soll-Linie ohne eure Ausgaben · ${esc(CA_T[CA_I[P.t]??1][1])}${P.auto?' · zum Reisebeginn':''}</span></span>${ic('chev',15,2.2)}</button>`:`<button class="g5r g5m gcvfx" data-a="planFix"><span class="ic">${ic('flag',16,2)}</span><span class="sp"><span class="t">Plan fixieren</span><span class="s">Soll-Linie für den Vergleich mit dem echten Verlauf – sonst automatisch zum Reisebeginn</span></span>${ic('chev',15,2.2)}</button>`;
  return `<div class="gh3">Verlauf</div><div class="card g5grp gcv">${fx}<div class="gcvb"><div id="gRead" class="grd">${gReadH(sel!=null?sel:N)}</div>
  <svg id="gChart" width="${W}" height="${H}" viewBox="0 0 ${W} ${H}" style="display:block;max-width:100%;overflow:visible;touch-action:pan-y">${grid}
  ${R.B!=null?`<line x1="${PL}" x2="${W-PR}" y1="${ys(R.B).toFixed(1)}" y2="${ys(R.B).toFixed(1)}" stroke="var(--ink)" stroke-width="1.3" stroke-dasharray="4 3"/><text x="${PL+2}" y="${(ys(R.B)-5).toFixed(1)}" font-size="10.5" fill="var(--ink2)">Budget ${gE(R.B)}</text>`:''}
@@ -9480,7 +9493,7 @@ function gCvAt(e){const sv=document.getElementById('gChart');const C=UI.gCv;if(!
 document.addEventListener('pointerdown',e=>{const sv=e.target&&e.target.closest&&e.target.closest('#gChart');if(!sv||!UI.gCv)return;e.stopPropagation();UI.gDragOn=true;try{sv.setPointerCapture(e.pointerId)}catch(x){}gCvAt(e)},true);
 document.addEventListener('pointermove',e=>{if(!UI.gDragOn)return;gCvAt(e)},true);
 ['pointerup','pointercancel'].forEach(n=>document.addEventListener(n,()=>{UI.gDragOn=false},true));
-function planSheet(){const P=S.plan0;if(!P)return;const tot=GC_K.reduce((a,c)=>a+(P.c[c]||[]).reduce((x,y)=>x+y,0),0);const L=[['u','Unterkunft'],['t','Transfers'],['a','Ausflüge'],['d','Tagesausgaben'],['b','Puffer']];
+function planFixSheet(){const P=S.plan0;if(!P)return;const tot=GC_K.reduce((a,c)=>a+(P.c[c]||[]).reduce((x,y)=>x+y,0),0);const L=[['u','Unterkunft'],['t','Transfers'],['a','Ausflüge'],['d','Tagesausgaben'],['b','Puffer']];
  sheet(`<div class="sht">Plan (Soll-Linie)</div><div class="mut" style="margin:4px 0 12px;line-height:1.45">So viel hätte die Reise laut Etappen und Preisdaten gekostet – ohne eure Ausgaben, fixiert am ${dmD(iso(new Date(P.ts)))}. Der Plan ändert sich nicht mehr; Abweichungen zeigt der Verlauf.</div>
  <div class="card g5grp"><button class="g5r g5m" data-a="planRefix"><span class="ic">${ic('flag',16,2)}</span><span class="sp"><span class="t">Neu fixieren</span><span class="s">heutigen Stand als Plan übernehmen</span></span>${ic('chev',15,2.2)}</button>
  ${L.map(([k,l])=>`<div class="g5r"><span class="sp"><span class="t">${l}</span></span><b class="num">${gE((P.c[k]||[]).reduce((x,y)=>x+y,0))}</b></div>`).join('')}
@@ -9488,7 +9501,7 @@ function planSheet(){const P=S.plan0;if(!P)return;const tot=GC_K.reduce((a,c)=>a
  <button class="g5r g5m" data-a="planDel"><span class="ic o">${ic('trash',16,2)}</span><span class="sp"><span class="t">Plan entfernen</span><span class="s">die Soll-Linie ausblenden</span></span></button></div>`)}
 Object.assign(window.KIA,{
  planFix:()=>{planFreeze(false);UI.keepY=true;render();toast('Plan fixiert – ab jetzt zeigt der Verlauf die Abweichung.')},
- planSheet:()=>planSheet(),
+ planFixInfo:()=>planFixSheet(),
  planRefix:()=>{const old=S.plan0;planFreeze(false);closeSheet();UI.keepY=true;render();UI.undo=()=>{S.plan0=old;save();UI.keepY=true;render()};toast('Plan neu fixiert. <button class="tb" data-a="undo">Rückgängig</button>',6000)},
  planDel:()=>{const old=S.plan0;delete S.plan0;save();closeSheet();UI.keepY=true;render();UI.undo=()=>{S.plan0=old;save();UI.keepY=true;render()};toast('Plan entfernt. <button class="tb" data-a="undo">Rückgängig</button>',6000)}});
 // zum Reisebeginn automatisch fixieren, falls noch kein Plan existiert
@@ -9518,7 +9531,10 @@ Object.assign(window.KIA,{pgClose:()=>go(UI.tab,[])});
 // Kopf immer weiß mit Trennlinie, Inhalt immer auf dem Seitengrund, Karten weiß – bei Unterseiten und Blättern gleich.
 function shHeadFix(){const s=$('#sheet');if(!s||s.querySelector('.shhead'))return;const t=s.querySelector(':scope > .sht');if(!t)return;
  const kids=[...s.children];const ti=kids.indexOf(t);let end=ti;const nx=kids[ti+1];if(nx&&(nx.classList.contains('mut')||nx.classList.contains('cwtx')))end=ti+1;
- const h=document.createElement('div');h.className='shhead';s.insertBefore(h,kids[0]);kids.slice(0,end+1).forEach(k=>h.appendChild(k))}
+ const h=document.createElement('div');h.className='shhead';s.insertBefore(h,kids[0]);kids.slice(0,end+1).forEach(k=>{k.dataset.shh='1';h.appendChild(k)});shHeadObs(h)}
+// Später eingefügte Inhalte (Infotext, „Gut zu wissen“ …) gehören unter den Kopf, nicht hinein
+function shHeadTidy(h){let at=h;[...h.children].forEach(c=>{if(c.dataset.shh||c.classList.contains('shbar2')||c.classList.contains('shx')||c.classList.contains('grab'))return;at.after(c);at=c})}
+function shHeadObs(h){shHeadTidy(h);try{new MutationObserver(()=>shHeadTidy(h)).observe(h,{childList:true})}catch(e){}}
 sheet=(s0=>function(){const r=s0.apply(this,arguments);try{shHeadFix();document.body.classList.add('shon')}catch(e){console.warn(e)}return r})(sheet);
 closeSheet=(c0=>function(){const r=c0.apply(this,arguments);try{if(!sheetOpen())document.body.classList.remove('shon')}catch(e){}return r})(closeSheet);
 // Zwei feste Größen: volle Höhe für Inhalte und Formulare · kompakt unten für kurze Auswahlen und Rückfragen
@@ -9564,6 +9580,18 @@ function shStack(){const s=$('#sheet');const so=sheetOpen();const full=so&&s&&!s
 render=(r0=>function(){const r=r0.apply(this,arguments);try{shStack()}catch(e){}return r})(render);
 sheet=(s0=>function(){const r=s0.apply(this,arguments);try{shStack();setTimeout(shStack,200)}catch(e){}return r})(sheet);
 closeSheet=(c0=>function(){const r=c0.apply(this,arguments);try{if(!sheetOpen())document.body.classList.remove('shfull','shon');themeSync()}catch(e){}return r})(closeSheet);
+
+// ===================== Ort als Etappe einplanen: Ausflugs-Angaben lösen =====================
+// Wird ein eingeplanter Ausflug zur Etappe, gehört er nicht mehr zu einer anderen Etappe (Tag, Nummer, Bezug entfallen).
+addStageAt=(a0=>function(id){const p=byId(id);const was=p?{planned:p.planned,excNo:p.excNo,excAnchor:p.excAnchor,stageId:p.stageId,detachedFrom:p.detachedFrom}:null;const r=a0.apply(this,arguments);
+ try{if(r&&p){['planned','excNo','excAnchor','stageId','detachedFrom'].forEach(k=>{if(p[k]!=null)delete p[k]});save()}}catch(e){console.warn(e)}return r})(addStageAt);
+// ---------- Knöpfe unten im Blatt als ein gemeinsamer Block ----------
+function shFootFix(){const s=$('#sheet');if(!s)return;const kids=[...s.children];const run=[];for(let i=kids.length-1;i>=0;i--){const c=kids[i];if(c.matches('.fbtn,.shbar,.shfoot'))run.unshift(c);else break}
+ if(!run.length)return;let foot=run.find(c=>c.classList.contains('shfoot'));if(run.length===1&&foot)return;
+ if(!foot){foot=document.createElement('div');foot.className='shfoot'}
+ const items=[];run.forEach(c=>{if(c===foot)items.push(...foot.children);else items.push(c)});items.forEach(c=>foot.appendChild(c));if(s.lastElementChild!==foot)s.appendChild(foot)}
+sheet=(s0=>function(){const r=s0.apply(this,arguments);try{shFootFix()}catch(e){console.warn(e)}return r})(sheet);
+try{new MutationObserver(()=>{try{shFootFix()}catch(e){}}).observe(document.getElementById('sheet'),{childList:true})}catch(e){}
 // ---------- Start ----------
 applyTheme();
 (function start(){let raw=null;try{raw=localStorage.getItem(STORE)}catch(e){}
