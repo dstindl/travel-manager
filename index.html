@@ -1427,6 +1427,21 @@ body.shon.shfull #shtop{display:block}
 .giseg button:disabled{opacity:.4}
 .orqb{display:flex;align-items:center;gap:10px;width:100%;height:48px;padding:0 14px;border:0;background:none;color:var(--ink3);font:inherit;font-size:15px;text-align:left}
 .orqb svg{color:var(--ink2)}
+/* ---------- Eine Kopfleiste für alle Pop-ups: Griff, ←, Aktionen, ✕ und Titel immer an derselben Stelle ---------- */
+:root{--hbg:8px;--hbt:20px;--hbb:12px}
+.pgbar{padding:var(--hbt) 20px var(--hbb)}
+.pgbar::before{top:var(--hbg);width:36px;height:4px;margin-left:-18px}
+body.pgpop .pgtitle{padding:0 20px 18px!important}
+#sheet .grab{width:36px;height:4px;margin:var(--hbg) auto 0!important}
+#sheet .shhead{padding:0 20px 14px}
+.shbar2{height:38px;min-height:38px;margin:calc(var(--hbt) - var(--hbg) - 4px) 0 var(--hbb)!important}
+.pgbar .back,.shbar2 .back{height:38px;max-width:62%;padding:0 14px 0 10px;font-size:13px}
+.pgbar .ib,.pgbar .pgx,.shbar2 .pgx{width:38px;height:38px}
+#sheet .shhead .cwbar{margin-right:0}
+#sheet .shx{display:none}
+/* Menüzeilen im Blatt: Unterzeile vollständig statt abgeschnitten */
+#sheet .row .ss{white-space:normal;line-height:1.4}
+#sheet .shhead .cwbar{margin:12px 0 -6px}
 </style></head><body>
 <main id="main"></main>
 <button class="fab" id="fab" data-a="plus" hidden aria-label="Hinzufügen"></button>
@@ -2310,8 +2325,9 @@ function prCands(c){const out=[];S.stages.forEach((st,i)=>{if(st.gap||st.country
    Etappen-Assistent, KI-Zentrale. Arbeitet mit denselben Reisedaten wie 0.81.
    Vor der ersten Änderung eines Tages wird eine Tagessicherung angelegt.
    ====================================================== */
-const APP_VERSION='0.92_61';
+const APP_VERSION='0.92_62';
 const CHANGELOG=[
+ {v:'0.92_62',d:'06.12.2026',items:['Eine Kopfleiste für alle Pop-ups: Griff, Zurück, Aktionen und ✕ stehen bei Unterseiten und Blättern auf jeder Ebene genau an derselben Stelle, auch der Titel beginnt immer auf gleicher Höhe – beim Wechsel springt nichts mehr','Blätter der Hauptebene haben dieselbe Leiste (nur mit ✕), damit der Titel beim Weitertippen in die nächste Ebene nicht nach unten rutscht','Assistent: Fortschritt jetzt unten im Kopf, Schritt und Titel oben wie überall','Menüzeilen in Blättern zeigen die Unterzeile vollständig statt abgeschnitten']},
  {v:'0.92_61',d:'06.12.2026',items:['Eine Ortssuche für alles: „Hinzufügen → Ort“ und das Suchfeld unter Orte öffnen dieselbe Live-Suche (erst das Land, dann eure Reiseländer, dann weltweit); erst beim Treffer wählt ihr Idee, Ausflug oder Etappe','Gespeicherte Orte in klaren Kategorien statt „Eure Orte“: Gespeicherte Ideen · Aus Listen importiert · Als Ausflug eingeplant · Etappen eurer Route – danach neue Treffer aus dem Netz','Import aus Google Maps: je Ort Idee, Ausflug (zur nächsten Etappe) oder Etappe (danach Position und Nächte); „Alle übernehmen als“; importierte Orte merken sich ihre Liste','Hinzufügen schlanker: ein Eintrag „Ort“ statt „Ort“ und „Etappe“, Texte vollständig; „Etappe hinzufügen“ unten in der Route bleibt']},
  {v:'0.92_60',d:'06.12.2026',items:['Fehler behoben: „In Etappe planen“ öffnete seit 0.92_54 den Kosten-Plan statt der Etappenwahl','Orte einheitlich einplanen – überall „Als Ausflug“ (in einer Etappe, mit Tag) oder „Als Etappe“ (mit eigenen Nächten in der Route); Suchergebnisse zusätzlich „Als Idee merken“','Eingeplante Ausflüge lassen sich „stattdessen als Etappe einplanen“ – Ausflugstag und -nummer werden dabei gelöst','Blätter: Knöpfe unten als ein gemeinsamer Block; Infotext und „Gut zu wissen“ stehen unter dem Kopf als Karten']},
  {v:'0.92_59',d:'06.12.2026',items:['Alle großen Pop-ups beginnen auf genau derselben Höhe – Unterseiten und Blätter, auf jeder Ebene; runde Ecken ohne Ränder','✕ in einem Blatt schließt nur dieses Pop-up – die Seite darunter (z. B. die Etappe) bleibt offen']},
@@ -9375,7 +9391,7 @@ function cwRoom(q){const ds=stagesDated().filter(d=>!d.gap);let n=0,s=0;ds.forEa
 const cwTrL=k=>(TR_PREF.find(x=>x[0]===k)||['',''])[1];
 function cwProfOwn(W,t){const u=W.prof[t];return !!u&&Object.keys(u).length>0}
 function cwHead(W){const st=CW_ST[W.s-1];const T={u:['Unterkunft','Was darf ein Doppelzimmer pro Nacht höchstens kosten? Die Prognose bleibt in jeder Stufe darunter.'],t:['Transfers','Welche Verbindung zählt je Stufe für ungebuchte Transfers – auch zu Ausflügen?'],d:['Tagesausgaben','Euer typischer Tag – pro Person, Taxi zu zweit. Die Preise kommen je Land von Numbeo.'],b:['Puffer','Ein Aufschlag für Unvorhergesehenes auf alles, was noch nicht gebucht ist.'],o:['Überblick','Eure Annahmen auf einen Blick – antippen zum Ändern.']}[st[0]];
- return `<div class="cwbar">${CW_ST.map(([k,l],n)=>`<button class="${n+1<W.s?'d':n+1===W.s?'a':''}" data-a="cwGo" data-k="${n+1}" aria-label="${l}"><i></i></button>`).join('')}</div><div class="cwstep">Schritt ${W.s} von ${CW_ST.length}</div><div class="sht">${T[0]}</div><div class="mut cwtx">${T[1]}</div>`}
+ return `<div class="cwstep">Schritt ${W.s} von ${CW_ST.length}</div><div class="sht">${T[0]}</div><div class="mut cwtx">${T[1]}</div><div class="cwbar">${CW_ST.map(([k,l],n)=>`<button class="${n+1<W.s?'d':n+1===W.s?'a':''}" data-a="cwGo" data-k="${n+1}" aria-label="${l}"><i></i></button>`).join('')}</div>`}
 function cwBody(W){const k=CW_ST[W.s-1][0];let h='';
  if(k==='u'){const hint=q=>{const v=cwRoom(q);return v?`Reisende zahlen Ø ${gE(v)}`:'pro Nacht für euch beide'};
   h+=`<div class="card g5grp">${[['cwHl','Günstig',W.hl,0],['cwHm','Ausgewogen',W.hm,1],['cwHh','Gehoben',W.hh,2]].map(([id,l,v,q])=>`<div class="g5r"><span class="sp"><span class="t">${l}</span><span class="s">${hint(q)}</span></span><div class="cwin"><input class="fld" id="${id}" inputmode="decimal" value="${esc(String(v))}" aria-label="${l} höchstens pro Nacht"><span>€</span></div></div>`).join('')}</div>
@@ -9548,7 +9564,7 @@ Object.assign(window.KIA,{pgClose:()=>go(UI.tab,[])});
 // Jedes Pop-up (Unterseite oder Blatt) beginnt auf derselben Höhe (--pgt). Darüber: dunkler Rand und eine Kante der Ebene dahinter.
 // Kopf immer weiß mit Trennlinie, Inhalt immer auf dem Seitengrund, Karten weiß – bei Unterseiten und Blättern gleich.
 function shHeadFix(){const s=$('#sheet');if(!s||s.querySelector('.shhead'))return;const t=s.querySelector(':scope > .sht');if(!t)return;
- const kids=[...s.children];const ti=kids.indexOf(t);let end=ti;const nx=kids[ti+1];if(nx&&(nx.classList.contains('mut')||nx.classList.contains('cwtx')))end=ti+1;
+ const kids=[...s.children];const ti=kids.indexOf(t);let end=ti;const nx=kids[ti+1];if(nx&&(nx.classList.contains('mut')||nx.classList.contains('cwtx')))end=ti+1;const n2=kids[end+1];if(n2&&n2.classList.contains('cwbar'))end++; // Fortschritt des Assistenten unten im Kopf
  const h=document.createElement('div');h.className='shhead';s.insertBefore(h,kids[0]);kids.slice(0,end+1).forEach(k=>{k.dataset.shh='1';h.appendChild(k)});shHeadObs(h)}
 // Später eingefügte Inhalte (Infotext, „Gut zu wissen“ …) gehören unter den Kopf, nicht hinein
 function shHeadTidy(h){let at=h;[...h.children].forEach(c=>{if(c.dataset.shh||c.classList.contains('shbar2')||c.classList.contains('shx')||c.classList.contains('grab'))return;at.after(c);at=c})}
@@ -9573,7 +9589,7 @@ sheet=(s0=>function(h){const open=sheetOpen();
 closeSheet=(c0=>function(){const r=c0.apply(this,arguments);if(!sheetOpen())UI.shBack=[];return r})(closeSheet);
 function shBarFix(){const s=$('#sheet');if(!s)return;const hd=s.querySelector('.shhead');const host=hd||s;if(host.querySelector('.shbar2'))return;
  const B=UI.shBack[UI.shBack.length-1];const pg=!B&&UI.stack.length?prevLabel():'';
- if(!B&&!pg)return; // Hauptebene: nur ✕ neben dem Titel
+ // Leiste immer gleich: auch auf der Hauptebene (dann nur ✕), damit Titel und Knöpfe beim Wechsel der Ebene nicht springen
  const x=s.querySelector('.shx');if(x)x.remove();
  const back=B?`<button class="back" data-a="shBack">${ic('back',18)}<span>${esc(B.t)}</span></button>`:pg?`<button class="back" data-a="back">${ic('back',18)}<span>${esc(pg)}</span></button>`:'';
  const bar=`<div class="shbar2">${back}<span class="sp"></span><button class="pgx" data-a="shCloseAll" aria-label="Schließen">${ic('x',18,2.2)}</button></div>`;
@@ -9584,6 +9600,9 @@ closeSheet=(c0=>function(how){try{if(how==='pop'&&sheetOpen()&&UI.shBack.length&
 Object.assign(window.KIA,{
  shBack:()=>{if(!shBackDo())closeSheet()},
  shCloseAll:()=>{closeSheet()}}); // ✕ schließt nur dieses Pop-up (alle Ebenen des Blatts), die Seite darunter bleibt
+
+// Blätter, die ihren Inhalt später selbst neu schreiben (z. B. Wetter nach dem Laden), bekommen Kopf und Leiste erneut
+(()=>{const s=document.getElementById('sheet');if(!s)return;try{new MutationObserver(()=>{try{if(!sheetOpen())return;if(s.querySelector(':scope > .grab')&&!s.querySelector('.shbar2')){shHeadFix();shBarFix()}}catch(e){}}).observe(s,{childList:true})}catch(e){}})();
 
 // ===================== Pop-up-Stapel sauber: Kante der Ebene dahinter, runde Ecken ohne Ränder, Statusleiste passend =====================
 // Unterseite beginnt bei --pgt, große Blätter etwas tiefer bei --sht: dahinter sieht man immer die Kante der Ebene darunter.
