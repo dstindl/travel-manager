@@ -1194,6 +1194,10 @@ html.dark .seg.tg2 button.on.pos{color:#0f1a12}
 
 .c7row.hd+.c7grp{border-top:0;padding-top:6px}.c7row.hd{min-height:40px}
 .card.g5def{margin:14px 0 0;padding:12px 14px}
+/* Position der Teilstrecke */
+.lgno{display:inline-block;font-size:11px;font-weight:700;color:var(--ink2);background:var(--chip);border-radius:6px;padding:1px 6px;margin-right:7px;vertical-align:1px;letter-spacing:.02em}
+.sub.rt.lgr .s2{white-space:normal;overflow:visible;text-overflow:clip;line-height:1.4}
+.sec .lgno{margin-right:8px;vertical-align:0}
 </style></head><body>
 <main id="main"></main>
 <button class="fab" id="fab" data-a="plus" hidden aria-label="Hinzufügen"></button>
@@ -2070,9 +2074,10 @@ function prCands(c){const out=[];S.stages.forEach((st,i)=>{if(st.gap||st.country
    Etappen-Assistent, KI-Zentrale. Arbeitet mit denselben Reisedaten wie 0.81.
    Vor der ersten Änderung eines Tages wird eine Tagessicherung angelegt.
    ====================================================== */
-const APP_VERSION='0.92_43';
+const APP_VERSION='0.92_44';
 const CHANGELOG=[
- {v:'0.92_43',d:'06.12.2026',items:['Geld · „Stufen und Annahmen“ führt jetzt zur Seite „Prognose“: oben dieselbe Prognose-Karte wie im Überblick mit Aktualisieren, Annahmen ändern und „So rechnet die App“; darunter Stufe wählen, Annahmen der Stufe, woraus die Prognose besteht und das Ergebnis mit Budget','Gleiche Zahlen und Begriffe überall: Stufen heißen Günstig, Ausgewogen und Gehoben; doppelte Abschnitte (Länder, Kategorien, Verlauf) sind dort nur noch Links','Legenden und Hinweise stehen jetzt in den Karten statt lose darunter']},
+ {v:'0.92_44',d:'06.12.2026',items:['Teilstrecken mit Position: in der Route steht vor jeder Strecke T0.1, T0.2 …; auf der Transfer-Seite trägt jede Strecke ihre Nummer („1 von 3“)','Neu: Teilstrecke verschieben – eine Position nach vorne oder hinten oder zu einem anderen Transfer; Bestätigungen ziehen mit um, Rückgängig möglich','Einlesen per Teilen: Transfers werden besser zugeordnet – Datum zählt stärker, der Start (Unterkunft oder Ort der Etappe davor) wird erkannt, Mietwagen mit gleicher Rückgabe zählen nicht mehr als Ziel']},
+{v:'0.92_43',d:'06.12.2026',items:['Geld · „Stufen und Annahmen“ führt jetzt zur Seite „Prognose“: oben dieselbe Prognose-Karte wie im Überblick mit Aktualisieren, Annahmen ändern und „So rechnet die App“; darunter Stufe wählen, Annahmen der Stufe, woraus die Prognose besteht und das Ergebnis mit Budget','Gleiche Zahlen und Begriffe überall: Stufen heißen Günstig, Ausgewogen und Gehoben; doppelte Abschnitte (Länder, Kategorien, Verlauf) sind dort nur noch Links','Legenden und Hinweise stehen jetzt in den Karten statt lose darunter']},
 {v:'0.92_42',d:'06.12.2026',items:['Orte in der Reihenfolge der Reise: Etappen nach Route (mit Nummer und Daten), Eingeplantes nach Etappe und Tag, Ideen nach der nächstgelegenen Etappe','Orte: „Aus Google Maps importieren“ steht jetzt oben in der Karte mit der Suche; Zeilen zeigen ihren Text vollständig']},
 {v:'0.92_41',d:'06.12.2026',items:['Ausflüge einer Etappe: Suche jetzt ganz oben, dazu „Alle entfernen“ (mit Rückgängig)','Live-Suche ohne Ruckeln für Ausflüge und Etappen: Tippen zeigt sofort gespeicherte Orte, kurz danach Treffer aus dem Netz – nur die Liste wird ersetzt; „Suchen“ auf der Tastatur sucht gründlicher','Treffer nach Nähe sortiert: bei Ausflügen erst in und um den Ort, dann das Land, eure Reiseländer, weltweit; bei Etappen erst das gewählte Land, dann eure Reiseländer, dann weltweit','Geld: KI-Zeile bricht sauber um (Stufe bleibt zusammen)']},
 {v:'0.92_40',d:'06.12.2026',items:['Geld · Überblick erzählt jetzt in drei Schritten: 1 Steht fest (Bezahlt und Noch zu bezahlen, mit den nächsten fälligen Zahlungen und Datum), 2 Prognose (KI-Stand, Aktualisieren, Aufteilung), = Gesamt mit Budget und Spielraum','Fällige Zahlungen antippen öffnet direkt Unterkunft, Transfer oder Ausflug']},
@@ -5134,7 +5139,7 @@ function trCardH(d,st,L){const i=d.i;
  const first=!S.stages.slice(0,i).some(s=>!s.gap);
  let h=`<div class="trw"><div class="trl"></div><div class="trc ${er?'er':wn?'wn':''}"><div class="trh" role="button" data-a="leg" data-k="${i}" data-j="0"><span class="tri tno">${esc(lab)}</span><div class="sp"><div class="trt">${first?'Anreise':'Weiterreise'}${badges}${er?`<span style="color:var(--err);display:inline-flex;vertical-align:-2px;margin-left:6px">${ic('alert',14,2.3)}</span>`:''}</div></div><span class="trr">${spark}${cnHas(st)?cnInfoBtn(i):''}<span class="mn" role="button" aria-label="Transfer-Menü" data-a="trMenu" data-k="${i}" data-j="0">${ic('more',17)}</span></span></div>`;
  h+=rtRow({a:`data-a="leg" data-k="${i}" data-j="0"`,icn:'cal',lab:dd||date(l0)});
- h+=L.map((l,j)=>{const I=trInfo(d,null,j);const M=MODES[l.mode]||MODES.car;return rtRow({a:`data-a="leg" data-k="${i}" data-j="${j}"`,st:(l.rw||l.rwD)?'r':l.status==='gebucht'?'g':'o',icn:M[0],lab:`${M[1]}${l.dep?' · '+esc(l.dep):''}`,sub:`${esc(I.from)} → ${esc(I.to)}`,mini:bkMini(l)})}).join('');
+ h+=L.map((l,j)=>{const I=trInfo(d,null,j);const M=MODES[l.mode]||MODES.car;return rtRow({a:`data-a="leg" data-k="${i}" data-j="${j}"`,st:(l.rw||l.rwD)?'r':l.status==='gebucht'?'g':'o',icn:M[0],lab:`${multi?`<span class="lgno">${esc(trLabel(st,j))}</span>`:''}${M[1]}${l.dep?' · '+esc(l.dep):''}`,sub:`${esc(I.from)} → ${esc(I.to)}`,mini:bkMini(l)}).replace('class="sub rt','class="sub rt lgr')}).join('');
  if(typeof trPhRow==='function')h+=trPhRow(i);
  if(fl)h+=`<div class="trwn">${trFlagLine(fl).replace(/^<span class="small" style="display:block;margin-top:3px;/,'<span style="display:block;')}</div>`;
  return h+`</div><div class="trl"></div></div>`}
@@ -8361,8 +8366,8 @@ function vTrf(i){const d=stagesDated()[i];const st=S.stages[i];const L=legsOf(st
   <div class="sgacts"><a class="sgact" href="${maps}" target="_blank" rel="noopener">${ic('nav',18)}Route</a>${l0.link&&/^https?:\/\//.test(l0.link)?`<a class="sgact" href="${esc(l0.link)}" target="_blank" rel="noopener">${ic('link',18)}Buchung</a>`:`<button class="sgact" data-a="bkStart" data-kind="leg" data-i="${i}" data-j="0">${ic('spark',18,2.1)}Einlesen</button>`}${docL?`<button class="sgact" data-a="docOpen" data-k="${esc(st.id+':L'+L.indexOf(docL))}">${ic('book',18)}Bestätigung</button>`:`<button class="sgact" data-a="cnOpen" data-k="${i}" data-j="0">${ic('spark',18,2.1)}Vergleichen</button>`}<button class="sgact" data-a="leg" data-k="${i}" data-j="0">${ic('pen',18)}Bearbeiten</button></div></div>`;
  // Gruppen je Strecke
  L.forEach((l,j)=>{const I=trInfo(d,null,j);const a=`data-a="sgLegTg" data-i="${i}" data-j="${j}"`;const ed=`data-a="leg" data-k="${i}" data-j="${j}"`;const v=eurOf(l);
-  const head=multi?`<div class="sec">${sgLegName(l)}</div>`:`<div class="sec">Buchung</div>`;
-  let g=`<div class="sggr tg"><span class="k">Gebucht</span>${sgTg2(a,'status',l.status==='gebucht','gebucht')}</div>`;
+  const head=multi?`<div class="sec"><span class="lgno">${esc(trLabel(st,j))}</span>${sgLegName(l)}<span class="r mut" style="font-weight:500">${j+1} von ${L.length}</span></div>`:`<div class="sec">Buchung</div>`;
+  let g=sgGr('Position',`${esc(trLabel(st,j))} <span class="mut" style="font-weight:500">· verschieben</span>`,`data-a="legMove" data-i="${i}" data-j="${j}"`,false)+`<div class="sggr tg"><span class="k">Gebucht</span>${sgTg2(a,'status',l.status==='gebucht','gebucht')}</div>`;
   if(l.status==='gebucht'||!multi)g+=`<div class="sggr tg"><span class="k">Bezahlt</span>${sgTg2(a,'paid',sgPaid(l),'bezahlt')}</div>`;
   g+=sgGr('Anbieter',l.op||l.airline?esc([l.op,l.airline].filter(Boolean).join(' · ')):'–',ed,!(l.op||l.airline));
   g+=l.code?sgGr('Buchungscode',esc(l.code),`data-a="sgCopy" data-v="${esc(l.code)}"`,false,'copy'):sgGr('Buchungscode','–',ed,true);
@@ -8740,6 +8745,42 @@ vCost=(v0=>function(){const top=UI.stack[UI.stack.length-1];if(top&&top.k==='cos
 Object.assign(window.KIA,{c7Note:()=>{UI.c7note=!UI.c7note;UI.keepY=true;render()},c7Laender:()=>{UI.gTab='ct';go('geld',[])}});
 
 locLabel=(l0=>function(l){const t=l&&l.stack&&l.stack[l.stack.length-1];if(t&&t.k==='cost'&&!t.g)return 'Prognose';return l0.apply(this,arguments)})(locLabel);
+
+// ===================== Teilstrecken: Position anzeigen, verschieben (innerhalb und zu anderem Transfer) · bessere Zuordnung beim Einlesen =====================
+// Bestätigungen hängen am Schlüssel „Etappe:L<Index>“ – beim Verschieben werden sie mit umgezogen (auch beim Rückgängig machen).
+async function legDocReKey(pairs){try{const got=[];for(const [a,b] of pairs){const v=await bkGet(a);got.push([a,b,v])}for(const [a,,v] of got)if(v!=null)await bkDel(a);for(const [,b,v] of got)if(v!=null)await bkPut(b,v)}catch(e){console.warn(e)}}
+function legKeys(){const m=new Map();S.stages.forEach(st=>{(st.legs||[]).forEach((l,j)=>{if(l&&l.doc)m.set(l,st.id+':L'+j)})});return m}
+function legMoveDo(fn,msg){const before=legKeys();const snap=JSON.stringify(S.stages.map(s=>({id:s.id,legs:s.legs||null,noTr:s.noTr,mode:s.mode})));fn();
+ const after=legKeys();const pairs=[];before.forEach((k,l)=>{const n=after.get(l);if(n&&n!==k)pairs.push([k,n])});if(pairs.length)legDocReKey(pairs);
+ save();closeSheet();UI.keepY=true;render();
+ UI.undo=()=>{const o=JSON.parse(snap);o.forEach(x=>{const s=S.stages.find(q=>q.id===x.id);if(!s)return;if(x.legs)s.legs=x.legs;else delete s.legs;if(x.noTr)s.noTr=x.noTr;else delete s.noTr;if(x.mode)s.mode=x.mode});if(pairs.length)legDocReKey(pairs.map(([a,b])=>[b,a]));save();render()};
+ toast(`${typeof msg==='function'?msg():msg} <button class="tb" data-a="undo">Rückgängig</button>`,6000)}
+function legKey(l){return (l.date||'')+' '+(l.dep||'')}
+function legMvSheet(i,j){const st=S.stages[i];const L=st?legsOf(st):[];const l=L[j];if(!l)return;const ds=stagesDated();const I=trInfo(ds[i],null,j);const M=MODES[l.mode]||MODES.car;const no=stageNo();
+ let h=`<div class="sht">${esc(trLabel(st,j)||'Transfer')} verschieben</div><div class="mut" style="margin:4px 0 12px;line-height:1.45">${esc(M[1])}${l.op||l.airline?' · '+esc(l.op||l.airline):''} · ${esc(I.from)} → ${esc(I.to)}${l.date?' · '+dl(pd(l.date)):''}</div>`;
+ if(L.length>1)h+=lbl(`Reihenfolge in ${esc(trLabel(st,0).replace(/\.\d+$/,''))}`)+`<div class="card">${j>0?row({icn:'up',t:'Eine Position nach vorne',s:`wird ${esc(trLabel(st,j-1))}`,a:`data-a="legMvStep" data-i="${i}" data-j="${j}" data-d="-1"`}):''}${j<L.length-1?row({icn:'down',t:'Eine Position nach hinten',s:`wird ${esc(trLabel(st,j+1))}`,a:`data-a="legMvStep" data-i="${i}" data-j="${j}" data-d="1"`}):''}</div>`;
+ const first=ds.find(d=>!d.gap);const ld=l.date?pd(l.date):null;
+ const opts=ds.filter(d=>!d.gap&&d.i!==i).map(d=>{const s2=S.stages[d.i];const isF=first&&d.i===first.i;const prevN=(()=>{for(let k=d.i-1;k>=0;k--)if(!S.stages[k].gap)return pname(S.stages[k]);return 'Frankfurt'})();const n=legsOf(s2).length;
+  const fit=ld&&Math.abs(ld-d.from)/864e5<1;return {d,fit,html:row({icn:isF?'plane':'route',t:`${fit?'<span class="g5tag k" style="margin-right:6px">passt zum Datum</span>':''}${isF?'Anreise':'Weiterreise'} nach ${esc(pname(s2))}`,s:`${esc(prevN)} → ${esc(pname(s2))} · ${dl(d.from)} · ${n?`${esc(trLabel(s2,0).replace(/\.\d+$/,''))}, ${n} ${n===1?'Strecke':'Strecken'}`:'noch kein Transfer'}`,a:`data-a="legMvTo" data-i="${i}" data-j="${j}" data-t="${d.i}"`})}});
+ const fit=opts.filter(o=>o.fit);h+=lbl('Zu einem anderen Transfer')+`<div class="card orl">${[...fit,...opts.filter(o=>!o.fit)].map(o=>o.html).join('')}</div>`;
+ sheet(h)}
+// Einlesen: Transfer anhand Datum, Start (Unterkunft/Ort der Etappe davor) und Ziel zuordnen
+bkTrMatch=function(b){const ds=stagesDated();const T=b.T||{};const w0=s=>String(s||'').toLowerCase().split(/[\s,(&/-]+/).filter(x=>x.length>2)[0]||'';
+ const has=(txt,name)=>{const t=String(txt||'').toLowerCase(),n=String(name||'').toLowerCase();const a=w0(n),c=w0(t);return !!(t&&n&&((a&&t.includes(a))||(c&&n.includes(c))))};
+ const round=T.from&&T.to&&w0(T.from)&&w0(T.from)===w0(T.to);let best=0,bs=-1e9,prev=null,firstK=null;
+ ds.forEach((x,k)=>{const st=S.stages[k];if(st.gap)return;if(firstK==null)firstK=k;let sc=0;const p=byId(st.placeId);
+  if(T.date){const dd=Math.abs(T.date-x.from)/864e5;sc+=12-Math.min(12,dd*4)}
+  if(!round&&T.to&&(has(T.to,p&&p.name)||has(T.to,st.stay&&st.stay.name)))sc+=8;
+  if(T.from){if(prev&&(has(T.from,prev.p&&prev.p.name)||has(T.from,prev.st.stay&&prev.st.stay.name)))sc+=8;else if(k===firstK&&/frankfurt|\bfra\b/i.test(T.from))sc+=8}
+  if(sc>bs){bs=sc;best=k}prev={st,p}});return best};
+Object.assign(window.KIA,{
+ legMove:(el)=>legMvSheet(+el.dataset.i,+el.dataset.j),
+ legMvStep:(el)=>{const i=+el.dataset.i,j=+el.dataset.j,dd=+el.dataset.d;const st=S.stages[i];const L=legsOf(st);const k=j+dd;if(k<0||k>=L.length)return;
+  legMoveDo(()=>{const t=L[j];L[j]=L[k];L[k]=t;syncMode(st)},`Jetzt ${esc(trLabel(st,k))}.`)},
+ legMvTo:(el)=>{const i=+el.dataset.i,j=+el.dataset.j,t=+el.dataset.t;const A=S.stages[i],B=S.stages[t];if(!A||!B)return;let nl='';
+  legMoveDo(()=>{const L=legsOf(A);const [l]=L.splice(j,1);const T=legsOf(B);delete B.noTr;let pos=T.length;const kx=legKey(l);if(kx.trim())for(let q=0;q<T.length;q++){const kq=legKey(T[q]);if(kq.trim()&&kq>kx){pos=q;break}}T.splice(pos,0,l);syncMode(A);syncMode(B);nl=trLabel(B,pos)},()=>`Teilstrecke verschoben – jetzt ${esc(nl)}.`);
+  const at=UI.stack[UI.stack.length-1];if(at&&at.k==='stage'&&at.tab==='t'&&at.id===A.id)go(UI.tab,[...UI.stack.slice(0,-1),{k:'stage',id:B.id,tab:'t'}])},
+});
 // ---------- Start ----------
 applyTheme();
 (function start(){let raw=null;try{raw=localStorage.getItem(STORE)}catch(e){}
