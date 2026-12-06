@@ -1155,6 +1155,15 @@ html.dark .seg.tg2 button.on.pos{color:#0f1a12}
 .g6op{width:14px;flex:none;text-align:center;font-weight:700;color:var(--ink3);font-size:15px}
 .g6cr.sub{border-top:1.5px solid var(--line);margin-top:2px;padding-top:9px}.g6cr.sub .t,.g6cr.sub b{color:var(--ok)}.g6cr.sub .sp{padding-left:30px}
 .g6cr.tot{border-top:1.5px solid var(--ink);margin-top:4px;padding-top:10px}.g6cr.tot .t{font-size:15px;font-weight:700}.g6cr.tot b{font-size:24px}.g6cr.tot .sp{padding-left:30px}
+/* Live-Suche */
+.lsq{margin:2px 0 4px}.lsq .lsx{flex:none;display:inline-flex;align-items:center;justify-content:center;width:26px;height:26px;border-radius:13px;border:0;background:var(--line2);color:var(--ink2);padding:0}
+.lsres .lab:first-child{margin-top:10px!important}
+.lsbusy{display:flex;align-items:center;gap:8px;padding:12px 4px 4px;font-size:12.5px;color:var(--ink3);line-height:1.45}
+.exsr{margin:0 0 6px}
+.exall{display:flex;align-items:center;justify-content:space-between;gap:10px;margin:10px 2px 6px;font-size:12.5px;color:var(--ink2)}
+.exdel{display:inline-flex;align-items:center;gap:5px;border:0;background:none;color:var(--err);font:inherit;font-size:12.5px;font-weight:600;padding:4px 0}
+.g5st .nw{white-space:nowrap}
+.lsq input::-webkit-search-cancel-button,.lsq input::-webkit-search-decoration{-webkit-appearance:none;appearance:none;display:none}
 </style></head><body>
 <main id="main"></main>
 <button class="fab" id="fab" data-a="plus" hidden aria-label="Hinzufügen"></button>
@@ -2031,9 +2040,10 @@ function prCands(c){const out=[];S.stages.forEach((st,i)=>{if(st.gap||st.country
    Etappen-Assistent, KI-Zentrale. Arbeitet mit denselben Reisedaten wie 0.81.
    Vor der ersten Änderung eines Tages wird eine Tagessicherung angelegt.
    ====================================================== */
-const APP_VERSION='0.92_40';
+const APP_VERSION='0.92_41';
 const CHANGELOG=[
- {v:'0.92_40',d:'06.12.2026',items:['Geld · Überblick erzählt jetzt in drei Schritten: 1 Steht fest (Bezahlt und Noch zu bezahlen, mit den nächsten fälligen Zahlungen und Datum), 2 Prognose (KI-Stand, Aktualisieren, Aufteilung), = Gesamt mit Budget und Spielraum','Fällige Zahlungen antippen öffnet direkt Unterkunft, Transfer oder Ausflug']},
+ {v:'0.92_41',d:'06.12.2026',items:['Ausflüge einer Etappe: Suche jetzt ganz oben, dazu „Alle entfernen“ (mit Rückgängig)','Live-Suche ohne Ruckeln für Ausflüge und Etappen: Tippen zeigt sofort gespeicherte Orte, kurz danach Treffer aus dem Netz – nur die Liste wird ersetzt; „Suchen“ auf der Tastatur sucht gründlicher','Treffer nach Nähe sortiert: bei Ausflügen erst in und um den Ort, dann das Land, eure Reiseländer, weltweit; bei Etappen erst das gewählte Land, dann eure Reiseländer, dann weltweit','Geld: KI-Zeile bricht sauber um (Stufe bleibt zusammen)']},
+{v:'0.92_40',d:'06.12.2026',items:['Geld · Überblick erzählt jetzt in drei Schritten: 1 Steht fest (Bezahlt und Noch zu bezahlen, mit den nächsten fälligen Zahlungen und Datum), 2 Prognose (KI-Stand, Aktualisieren, Aufteilung), = Gesamt mit Budget und Spielraum','Fällige Zahlungen antippen öffnet direkt Unterkunft, Transfer oder Ausflug']},
 {v:'0.92_39',d:'06.12.2026',items:['Geld · Details: lange Bezeichnungen brechen jetzt um und überlappen nicht mehr mit dem Betrag']},
 {v:'0.92_38',d:'05.12.2026',items:['Geld · Details „Nach Etappe“: jede Etappe zeigt ihre Kategorien (Unterkunft, Transfers, Ausflüge) mit Betrag; antippen klappt die einzelnen Posten auf – mit „KI-Schätzung“, „eigener Betrag“ oder „gebucht · Betrag fehlt“ und Link zur Etappe','Bezahlt, Zu zahlen und Noch nicht gebucht zeigen oben die Aufteilung nach Kategorie; antippen öffnet genau diese Posten','Pfeile in den Geld-Zeilen werden wieder angezeigt']},
 {v:'0.92_37',d:'05.12.2026',items:['Reihenfolge ändern: Im roten Fenster gibt es jetzt „Abbrechen“ – nimmt nur die letzte Verschiebung zurück, ihr bleibt in der Ansicht; daneben „Fixierung aufheben“, danach „Fertig“']},
@@ -8441,7 +8451,7 @@ gOverview=function(){const t=UI.caT||'mid';const M=g5Model(t);const sc=UI.gSc||'
  const toBook=S5.cat.u.pr+S5.cat.t.pr+S5.cat.a.pr;const dO=S5.cat.d.pr;const dL=R.dLeft;
  const lo=gSum(gData('low'),sc).tot,hi=gSum(gData('top'),sc).tot;
  h+=`<div class="g5sec"><span class="g5dot g5pr"></span>Prognose <span class="mut">· noch geschätzt</span><span class="r num">${gE(P.pr)}</span></div><div class="card g5grp">
-  ${UI.caBusy?`<div class="g5ki busy">${kiBusyH('Claude analysiert die Kosten …',UI.caBusy.t0,45,{steps:'ca',done:UI.caBusy.done})}</div>`:`<div class="g5ki"><span class="kif">${ic('spark',10,2.4)}KI</span><button class="sp g5st" data-a="g5Tier">${A.ts?`Schätzung vom ${esc(fmtD(new Date(A.ts)))}`:'Grobe App-Schätzung'} · Stufe <b>${g5Tier()}</b>${ic('down',13,2.4)}</button>${kioBtnH(A.ts?'Aktualisieren':'Mit KI schätzen','data-a="caSetup"')}</div>`}
+  ${UI.caBusy?`<div class="g5ki busy">${kiBusyH('Claude analysiert die Kosten …',UI.caBusy.t0,45,{steps:'ca',done:UI.caBusy.done})}</div>`:`<div class="g5ki"><span class="kif">${ic('spark',10,2.4)}KI</span><button class="sp g5st" data-a="g5Tier">${A.ts?`Schätzung vom ${esc(fmtD(new Date(A.ts)))}`:'Grobe App-Schätzung'} · <span class="nw">Stufe <b>${g5Tier()}</b>${ic('down',13,2.4)}</span></button>${kioBtnH(A.ts?'Aktualisieren':'Mit KI schätzen','data-a="caSetup"')}</div>`}
   <button class="g5r" data-a="gCat" data-k="all" data-f="pr"><span class="ic k">${ic('cal',16,2)}</span><span class="sp"><span class="t">Noch nicht gebucht</span><span class="s">${bkH}</span></span><b class="num">${gE(toBook)}</b>${ic('chev',15,2.2)}</button>
   <button class="g5r" data-a="gCat" data-k="d"><span class="ic k">${ic('food',16,2)}</span><span class="sp"><span class="t">Tagesausgaben vor Ort</span><span class="s">${dL?`${g5Pl(dL,'Tag','Tage')} × Ø ${gE(dO/Math.max(1,dL))} · Essen, Fahrten, Eintritte`:'keine Reisetage mehr offen'}</span></span><b class="num">${gE(dO)}</b>${ic('chev',15,2.2)}</button>
   <button class="g5r" data-a="caSetup"><span class="ic k">${ic('layers',16,2)}</span><span class="sp"><span class="t">Puffer ${as.buf} %</span><span class="s">auf alles Geschätzte · antippen zum Ändern</span></span><b class="num">${gE(R.buf)}</b>${ic('chev',15,2.2)}</button>
@@ -8544,7 +8554,7 @@ function g6Prog(C){const {S5,R,P,L}=C;const as=caAs();const A=S.cost||{};
  const pr=L.filter(x=>x.st==='pr'&&!x.nb);const nNb=L.filter(x=>x.nb).length;const cu=pr.filter(x=>x.k==='u').length,ct=pr.filter(x=>x.k==='t').length,ca=pr.filter(x=>x.k==='a'&&!x.tt).length;
  const bk=[cu?g5Pl(cu,'Unterkunft','Unterkünfte'):'',ct?g5Pl(ct,'Transfer','Transfers'):'',ca?g5Pl(ca,'Ausflug','Ausflüge'):''].filter(Boolean).join(', ')||'alles gebucht';const bkH=nNb?`${bk} · <span style="color:var(--warn)">${nNb} gebucht ohne Betrag</span>`:bk;
  const toBook=S5.cat.u.pr+S5.cat.t.pr+S5.cat.a.pr;const dO=S5.cat.d.pr;const dL=R.dLeft;const lo=gSum(gData('low'),C.sc).tot,hi=gSum(gData('top'),C.sc).tot;
- return (UI.caBusy?`<div class="g5ki busy">${kiBusyH('Claude analysiert die Kosten …',UI.caBusy.t0,45,{steps:'ca',done:UI.caBusy.done})}</div>`:`<div class="g5ki"><span class="kif">${ic('spark',10,2.4)}KI</span><button class="sp g5st" data-a="g5Tier">${A.ts?`Schätzung vom ${esc(fmtD(new Date(A.ts)))}`:'Grobe App-Schätzung'} · Stufe <b>${g5Tier()}</b>${ic('down',13,2.4)}</button>${kioBtnH(A.ts?'Aktualisieren':'Mit KI schätzen','data-a="caSetup"')}</div>`)+`
+ return (UI.caBusy?`<div class="g5ki busy">${kiBusyH('Claude analysiert die Kosten …',UI.caBusy.t0,45,{steps:'ca',done:UI.caBusy.done})}</div>`:`<div class="g5ki"><span class="kif">${ic('spark',10,2.4)}KI</span><button class="sp g5st" data-a="g5Tier">${A.ts?`Schätzung vom ${esc(fmtD(new Date(A.ts)))}`:'Grobe App-Schätzung'} · <span class="nw">Stufe <b>${g5Tier()}</b>${ic('down',13,2.4)}</span></button>${kioBtnH(A.ts?'Aktualisieren':'Mit KI schätzen','data-a="caSetup"')}</div>`)+`
   <button class="g5r" data-a="gCat" data-k="all" data-f="pr"><span class="ic k">${ic('cal',16,2)}</span><span class="sp"><span class="t">Noch nicht gebucht</span><span class="s">${bkH}</span></span><b class="num">${gE(toBook)}</b>${ic('chev',15,2.2)}</button>
   <button class="g5r" data-a="gCat" data-k="d"><span class="ic k">${ic('food',16,2)}</span><span class="sp"><span class="t">Tagesausgaben vor Ort</span><span class="s">${dL?`${g5Pl(dL,'Tag','Tage')} × Ø ${gE(dO/Math.max(1,dL))} · Essen, Fahrten, Eintritte`:'keine Reisetage mehr offen'}</span></span><b class="num">${gE(dO)}</b>${ic('chev',15,2.2)}</button>
   <button class="g5r" data-a="caSetup"><span class="ic k">${ic('layers',16,2)}</span><span class="sp"><span class="t">Puffer ${as.buf} %</span><span class="s">auf alles Geschätzte · antippen zum Ändern</span></span><b class="num">${gE(R.buf)}</b>${ic('chev',15,2.2)}</button>
@@ -8567,6 +8577,75 @@ function g6A(){const C=g6Ctx();const {R,P,nPd,nTp,dSp}=C;
  <div class="card g6sum"><div class="g6eq"><span>Steht fest</span><b class="num">${gE(P.pd+P.tp)}</b><span>+ Prognose</span><b class="num">${gE(P.pr)}</b><span class="tt">≈ Reisekosten</span><b class="num tt">${gE(R.tot)}</b></div>${g5Bar(P,{B:R.B})}${g6Budget(C)}</div>`;
  return h+g6Cats(C)+(C.sc==='all'?gCurve(C.M.G,R).replace('<span><i class="ln"></i>Ist</span><span><i class="ln d"></i>geplant</span>','<span><i class="ln"></i>bisher</span><span><i class="ln d"></i>Prognose</span>'):'')}
 gOverview=function(){return g6A()};
+
+// ===================== Live-Suche ohne Neuaufbau (Ausflüge und Etappen) · Ergebnisse nach Nähe: Ort → Land → Reiseländer → Welt =====================
+// Tippen filtert sofort die gespeicherten Orte; nach kurzer Pause sucht die App im Netz (ohne Google, damit keine Kosten entstehen).
+// Die Taste „Suchen“ startet die volle Suche (mit Google, falls eingerichtet). Nur der Ergebnisbereich wird ersetzt – das Blatt bleibt stehen.
+const LS={},LSC={};
+const lsCC=x=>x&&x.cc&&/^[A-Z]{2}$/i.test(x.cc)?x.cc.toUpperCase():(x&&x.country&&x.country!=='_ext'?x.country:null);
+function lsBox(k,ph){const v=(LS[k]&&LS[k].q)||'';return `<label class="shq lsq">${ic('search',16,2.2)}<input data-ls="${k}" type="search" placeholder="${esc(ph)}" autocomplete="off" enterkeyhint="search" value="${esc(v)}">${`<button class="lsx" data-a="lsClr" data-k="${k}"${v?'':' hidden'} aria-label="Leeren">${ic('x',14,2.4)}</button>`}</label><div class="lsres" id="lsr-${k}"></div>`}
+function lsPaint(k){const el=document.getElementById('lsr-'+k);const C=LSC[k];if(!el||!C)return;const S0=LS[k]=LS[k]||{q:''};el.innerHTML=C.paint(S0);const x=el.previousElementSibling&&el.previousElementSibling.querySelector('.lsx');if(x)x.hidden=!S0.q}
+function lsRun(k,q,o={}){const C=LSC[k];if(!C)return;const S0=LS[k]=LS[k]||{q:''};S0.q=q;S0.open=true;if(C.sync)C.sync(q);const qq=q.trim();
+ clearTimeout(S0.t);if(qq.length<3){S0.web=null;S0.wq=null;S0.busy=null;lsPaint(k);return}
+ if(S0.wq!==qq)S0.busy=qq;lsPaint(k);
+ S0.t=setTimeout(()=>{if(S0.wq===qq&&!o.full){S0.busy=null;lsPaint(k);return}const id=(S0.n=(S0.n||0)+1);
+  C.web(qq,!!o.full).then(r=>{if(S0.n!==id)return;S0.web=Array.isArray(r)?r:[];S0.wq=qq;S0.busy=null;lsPaint(k)}).catch(()=>{if(S0.n!==id)return;S0.web=[];S0.wq=qq;S0.busy=null;S0.err=1;lsPaint(k)})},o.full?0:600)}
+document.addEventListener('input',e=>{const t=e.target;const k=t&&t.dataset&&t.dataset.ls;if(k)lsRun(k,t.value)});
+document.addEventListener('focusin',e=>{const t=e.target;const k=t&&t.dataset&&t.dataset.ls;if(k&&LSC[k]){const S0=LS[k]=LS[k]||{q:''};if(!S0.open){S0.open=true;lsPaint(k)}}});
+document.addEventListener('keydown',e=>{const t=e.target;const k=t&&t.dataset&&t.dataset.ls;if(k&&e.key==='Enter'){e.preventDefault();t.blur();lsRun(k,t.value,{full:true})}});
+// gemeinsame Darstellung: Gruppen mit Überschrift, gespeicherte Orte zuerst, dann Netz
+function lsGroups(items,labels){const G=labels.map(()=>[]);items.forEach(x=>G[Math.min(G.length-1,Math.max(0,x._t))].push(x));
+ return G.map((L,t)=>L.length?lbl(labels[t])+`<div class="card">${L.map(x=>x._h).join('')}</div>`:'').join('')}
+function lsWebState(S0){return S0.busy?`<div class="lsbusy"><span class="spin"></span>Suche im Netz …</div>`:S0.err&&S0.wq===S0.q.trim()&&!(S0.web||[]).length?`<div class="lsbusy">Suche im Netz gerade nicht möglich.</div>`:''}
+function lsNoDup(web,loc){return (web||[]).filter(x=>!x.saved&&!loc.some(p=>norm(p.name)===norm(x.name)&&(p.lat==null||x.lat==null||hav(p,x)<3)))}
+// ---------- Ausflüge: Suche rund um die Etappe ----------
+LSC.ex={sync:()=>{},
+ ctx(){const i=LS.ex&&LS.ex.i;const st=S.stages[i];if(!st)return null;const P=byId(st.placeId);const T=new Set(S.stages.filter(s=>!s.gap).map(s=>s.country));return {i,st,P,cc:st.country,T}},
+ tier(x,c){const km=c.P&&x.lat!=null?hav(c.P,x):null;const cc=lsCC(x);return km!=null&&km<=50?0:cc&&cc===c.cc?1:cc&&c.T.has(cc)?2:3},
+ labels(c){return [`In und um ${esc(pname(c.st))}`,`In ${esc(country(c.cc).name)}`,'In euren Reiseländern','Weltweit']},
+ paint(S0){const c=this.ctx();if(!c)return '';const n=norm(S0.q.trim());const mine=new Set(exOf(c.i).map(p=>p.id));
+  const loc=S.places.filter(p=>p.country!=='_ext'&&p.id!==c.st.placeId&&!mine.has(p.id)&&pState(p)!=='Etappe'&&(n?norm(p.name+' '+(p.region||'')).includes(n):pState(p)==='Idee')).map(p=>({p,km:c.P?hav(c.P,p):null}));
+  loc.sort((a,b)=>(a.km??1e9)-(b.km??1e9));const L=(n?loc.slice(0,12):loc.slice(0,6)).map(({p,km})=>({_t:this.tier(p,c),_h:row({icn:'pin',t:esc(p.name),s:`${km!=null?Math.round(km).toLocaleString('de-DE')+' km · ':''}${pState(p)==='Idee'?'Idee':esc(pState(p))} · ${cname(p.country)}`,a:`data-a="planStage" data-k="${p.id}" data-i="${c.i}"`})}));
+  if(!n)return L.length?lsGroups(L,['Ideen in der Nähe','Ideen im Land','Ideen in euren Reiseländern','Weitere Ideen']):`<div class="lsbusy">Tippen, um Ausflugsziele in und um ${esc(pname(c.st))} zu suchen.</div>`;
+  const W=(S0.wq?lsNoDup(S0.web,loc.map(o=>o.p)):[]).map((x,k)=>({x,k,_t:this.tier(x,c)})).sort((a,b)=>a._t-b._t).slice(0,12).map(o=>({_t:o._t,_h:row({icn:o.x.google?'star':'globe',t:esc(o.x.name),s:esc(o.x.type||''),a:`data-a="lsAdd" data-k="ex" data-n="${o.k}"`})}));
+  return (L.length?lsGroups(L,['Gespeichert · in der Nähe','Gespeichert · im Land','Gespeichert · Reiseländer','Gespeichert · weltweit']):'')+(W.length?lsGroups(W,this.labels(c)):'')+lsWebState(S0)+(!L.length&&!W.length&&!S0.busy&&S0.wq?`<div class="lsbusy">Keine Treffer. Tipp: „Suchen“ auf der Tastatur sucht gründlicher.</div>`:'')},
+ web(q,full){const c=this.ctx();return liveFind(q,c&&c.P&&c.P.lat!=null?c.P:null,60,{noG:!full})},
+ pick(k){const c=this.ctx();const x=(LS.ex.web||[])[k];if(!c||!x)return;const p=newPlace(x,'wei');planSheet(p.id,c.i)}};
+// ---------- Etappen: erst das Land, dann eure Reiseländer, dann die Welt ----------
+function saRef(){const ds=stagesDated().filter(d=>!d.gap);const T=new Set(ds.map(d=>d.country));let rc=UI.rc&&T.has(UI.rc)?UI.rc:null;
+ if(!rc){const now=new Date();const n=ds.find(d=>d.to>now)||ds[ds.length-1];rc=n?n.country:null}
+ const pts=ds.filter(d=>d.country===rc).map(d=>byId(d.placeId)).filter(p=>p&&p.lat!=null);const c=pts.length?{lat:pts.reduce((a,p)=>a+p.lat,0)/pts.length,lon:pts.reduce((a,p)=>a+p.lon,0)/pts.length}:null;return {rc,T,c}}
+LSC.sa={sync:q=>{if(UI.sa)UI.sa.q=q},
+ tier(x,R){const cc=lsCC(x);return cc&&cc===R.rc?0:cc&&R.T.has(cc)?1:2},
+ paint(S0){const R=saRef();const n=norm(S0.q.trim());const lab=[R.rc?`In ${esc(country(R.rc).name)}`:'In der Nähe','In euren Reiseländern','Weltweit'];
+  const loc=S.places.filter(p=>p.country!=='_ext'&&pState(p)!=='Etappe'&&(!n||norm(p.name+' '+(p.region||'')).includes(n))).map(p=>({p,t:this.tier(p,R),km:R.c?hav(R.c,p):null})).sort((a,b)=>(a.t-b.t)||((a.km??1e9)-(b.km??1e9)));
+  const L=loc.slice(0,n?12:8).map(({p,t})=>({_t:t,_h:row({icn:'pin',t:esc(p.name),s:`${esc(pState(p))} · ${cname(p.country)}`,a:`data-a="saPick" data-k="${p.id}"`})}));
+  if(!n)return L.length?lsGroups(L,[`Eure Ideen · ${lab[0].replace('In ','')}`,'Eure Ideen · andere Reiseländer','Eure Ideen · weltweit']):'';
+  const W=(S0.wq?lsNoDup(S0.web,loc.map(o=>o.p)):[]).map((x,k)=>({x,k,_t:this.tier(x,R)})).sort((a,b)=>a._t-b._t).slice(0,12).map(o=>({_t:o._t,_h:row({icn:o.x.google?'star':'globe',t:esc(o.x.name),s:esc(o.x.type||''),a:`data-a="lsAdd" data-k="sa" data-n="${o.k}"`})}));
+  return (L.length?lsGroups(L,['Gespeichert · '+lab[0].replace('In ',''),'Gespeichert · Reiseländer','Gespeichert · weltweit']):'')+(W.length?lsGroups(W,lab):'')+lsWebState(S0)+(!L.length&&!W.length&&!S0.busy&&S0.wq?`<div class="lsbusy">Keine Treffer. Tipp: „Suchen“ auf der Tastatur sucht gründlicher.</div>`:'')},
+ web(q,full){const R=saRef();return Promise.all([liveFind(q,null,60,{noG:!full}).catch(()=>[]),R.c?photon(q,R.c).catch(()=>[]):Promise.resolve([])]).then(([a,b])=>{const out=[];[...a,...b].forEach(x=>{if(!out.some(o=>(o.osm&&o.osm===x.osm)||(norm(o.name)===norm(x.name)&&o.lat!=null&&x.lat!=null&&hav(o,x)<2)))out.push(x)});return out})},
+ pick(k){const x=(LS.sa.web||[])[k];if(!x)return;const p=newPlace(x,'wei');UI.sa.pid=p.id;stageAddSheet()}};
+// Etappe hinzufügen, Schritt 1: ruhiges Blatt mit Live-Suche
+stageAddSheet=(s0=>function(){const A=UI.sa||(UI.sa={q:'',res:null,pid:null,after:null,nights:2});if(A.pid)return s0.apply(this,arguments);
+ const R=saRef();if(!LS.sa||LS.sa.q!==(A.q||''))LS.sa={q:A.q||''};LS.sa.open=true;
+ sheet(`<div class="sht">Etappe hinzufügen</div><div class="mut" style="margin:4px 0 12px">Schritt 1 von 2 · Ort wählen</div>${lsBox('sa','Ort suchen …')}`);lsPaint('sa');if(LS.sa.q.trim().length>=3&&!LS.sa.wq)lsRun('sa',LS.sa.q)})(stageAddSheet);
+// Ausflug hinzufügen: dieselbe Suche
+exAddSheet=function(i){const st=S.stages[i];if(!st)return;if(!LS.ex||LS.ex.i!==i)LS.ex={q:'',i};LS.ex.open=true;
+ sheet(`<div class="sht">Ausflug hinzufügen</div><div class="mut" style="margin:4px 0 12px">${esc(pname(st))} · Ziele in der Nähe zuerst</div>${lsBox('ex','Ausflugsziel suchen …')}`);lsPaint('ex')};
+// Ausflüge-Blatt der Etappe: Suche oben, „Alle entfernen“
+{const s0=stepSheet;stepSheet=function(i,k){const r=s0.apply(this,arguments);if(k!=='ausfluege')return r;try{const st=S.stages[i];if(!st)return r;if(!LS.ex||LS.ex.i!==i)LS.ex={q:'',i};LS.ex.open=!!LS.ex.q;
+  const pa=$('#sheet .twa')||$('#sheet');const ab=$('#sheet [data-a=exAdd]');if(ab){const box=ab.closest('.btns,.fbtn')||ab;ab.remove();if(box!==ab&&!box.children.length)box.remove()}
+  const n=exOf(i).length;const top=document.createElement('div');top.className='exsr';
+  top.innerHTML=lsBox('ex','Ausflugsziel suchen …')+(n?`<div class="exall"><span>${n} ${n===1?'Ausflug':'Ausflüge'} eingeplant</span><button class="exdel" data-a="exDelAll" data-k="${i}">${ic('trash',14,2.2)}Alle entfernen</button></div>`:'');
+  const first=pa.querySelector(':scope>.small.mut')||pa.firstElementChild;if(pa.classList.contains('twa'))pa.prepend(top);else if(first)first.before(top);else pa.appendChild(top);if(LS.ex.q)lsPaint('ex')}catch(e){console.warn(e)}return r}}
+Object.assign(window.KIA,{
+ lsAdd:(el)=>{const C=LSC[el.dataset.k];if(C)C.pick(+el.dataset.n)},
+ lsClr:(el)=>{const k=el.dataset.k;const inp=document.querySelector(`[data-ls="${k}"]`);if(inp){inp.value='';inp.focus()}lsRun(k,'')},
+ exDelAll:(el)=>{const i=+el.dataset.k;const L=exOf(i);if(!L.length)return;const prev=L.map(p=>[p,{anchorId:p.anchorId,attached:p.attached,planned:p.planned,detachedFrom:p.detachedFrom,excNo:p.excNo,excAnchor:p.excAnchor,stageId:p.stageId}]);
+  L.forEach(p=>{const aid=p.anchorId||(assign(p)||{a:{}}).a.id;delete p.excNo;delete p.excAnchor;delete p.stageId;p.attached=false;p.anchorId=null;p.detachedFrom=aid;p.planned=null});save();UI.keepY=true;render();stepSheet(i,'ausfluege');
+  UI.undo=()=>{prev.forEach(([p,o])=>Object.assign(p,o));save();render();if(sheetOpen()&&UI.sheetCtx&&UI.sheetCtx.i===i)stepSheet(i,'ausfluege')};
+  toast(`${L.length} ${L.length===1?'Ausflug ist':'Ausflüge sind'} wieder Ideen. <button class="tb" data-a="undo">Rückgängig</button>`,7000)},
+});
 // ---------- Start ----------
 applyTheme();
 (function start(){let raw=null;try{raw=localStorage.getItem(STORE)}catch(e){}
