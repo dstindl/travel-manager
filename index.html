@@ -1442,6 +1442,51 @@ body.pgpop .pgtitle{padding:0 20px 18px!important}
 /* Menüzeilen im Blatt: Unterzeile vollständig statt abgeschnitten */
 #sheet .row .ss{white-space:normal;line-height:1.4}
 #sheet .shhead .cwbar{margin:12px 0 -6px}
+/* ---------- Umschalter im Kopf ---------- */
+.shtabs{display:grid;grid-template-columns:1fr 1fr;gap:4px;padding:4px;border-radius:12px;background:var(--bg);border:1px solid var(--line);margin:14px 0 0}
+.shtabs button{height:36px;border-radius:9px;border:0;background:none;font:inherit;font-size:13.5px;font-weight:600;color:var(--ink2);display:flex;align-items:center;justify-content:center;gap:6px;min-width:0;white-space:nowrap}
+.shtabs button svg{color:var(--ki)}
+.shtabs button.on{background:var(--card);color:var(--ink);box-shadow:0 1px 3px rgba(0,0,0,.14)}
+html.dark .shtabs button.on{background:color-mix(in srgb,var(--ink) 9%,var(--card));box-shadow:none}
+.shtabs .n{font-size:11px;font-weight:700;padding:1px 7px;border-radius:9px;background:var(--kis);color:var(--ki)}
+.tw{margin-top:0}
+.tw[data-t=own] .twb{display:none}.tw[data-t=ki] .twa{display:none}
+#sheet[data-twt=ki]>.shfoot{display:none}
+/* ---------- Karten im Blatt: Überschrift oben, Zeilen mit Trennlinien ---------- */
+.dcard,.kxcard{background:var(--card);border:1px solid var(--line);border-radius:16px;margin:0 0 12px;overflow:hidden}
+.dch,.kxch{display:flex;align-items:center;gap:10px;padding:10px 14px;border-bottom:1px solid var(--line);min-height:46px}
+.dct{font-size:11.5px;font-weight:700;letter-spacing:.05em;text-transform:uppercase;color:var(--ink3)}
+.dch .btn,.kxch .btn{margin:0;flex:none}
+.kxct{flex:1;min-width:0}.kxcm{display:flex;align-items:flex-start;gap:5px;font-size:11.5px;color:var(--ink3);margin-top:3px;line-height:1.35}.kxcm svg{color:var(--ki);flex:none;margin-top:1px}
+.dcr,.kxcr{padding:12px 14px}.dcr+.dcr,.kxcr+.kxcr{border-top:1px solid var(--line)}
+.kxcr.kxgo .btn{width:100%;margin:0}.kxcr>.small{margin:0!important}
+.dcr>.lab{margin:0 2px 8px!important}.dcr .fl0{margin-top:0}.dcr .frow{margin-top:0}.dcr .fl0+.fl0,.dcr .frow+.frow,.dcr .frow+.fl0,.dcr .fl0+.frow{margin-top:12px}
+.dcr .ck{margin:10px 2px 0}.dcr .sugc{margin:8px -14px 0!important;padding:0 14px!important}.dcr>.chips{margin:0}
+.dcard input,.dcard textarea,.dcard select,.dcard .seg{background:var(--bg)}
+.kxcard .klx{margin:0;padding:0 14px}.kxcard .klx>.kxr{margin:0}
+.kxcf{display:flex;align-items:center;justify-content:center;gap:4px;width:100%;padding:13px;border:0;border-top:1px solid var(--line);background:none;font:inherit;font-weight:600;font-size:13px;color:var(--ki)}
+/* Karten: Feinschliff */
+.dcard .fl0>span{margin-left:2px}
+.twa>.small:first-child{margin:0 2px 12px!important}
+.dcr>.small{margin:8px 2px 0!important}
+.dcr .fly{margin:0}.dcr .fly .frow{margin:0}
+#sheet>.shfoot:not(:has(*)){display:none}
+/* ••• in der Leiste */
+.shbar2{position:relative}
+.shbar2 .shmb{margin-right:0}
+.shmenu{position:absolute;right:0;top:46px;z-index:20;min-width:230px;background:var(--card);border:1px solid var(--line);border-radius:14px;box-shadow:0 10px 30px rgba(0,0,0,.18);padding:6px;display:flex;flex-direction:column}
+.shmenu[hidden]{display:none}
+html.dark .shmenu{background:color-mix(in srgb,var(--ink) 7%,var(--card));box-shadow:0 10px 30px rgba(0,0,0,.5)}
+.shmi{display:flex;align-items:center;gap:10px;width:100%;padding:11px 10px;border:0;background:none;border-radius:9px;font:inherit;font-size:14px;font-weight:500;color:var(--ink);text-align:left}
+.shmi+.shmi{border-top:1px solid var(--line);border-radius:0}
+.shmi svg{color:var(--ink2)}.shmi.del,.shmi.del svg{color:var(--err)}
+.dcr .frow>.fl0{margin-top:0!important}
+.dcr:has(> .fly[hidden]:only-child){display:none}
+.dch{flex-wrap:wrap;row-gap:8px}
+.dch .btn{height:32px}
+.dch{flex-wrap:nowrap}
+.dcf{display:flex;gap:8px;padding:10px 14px;border-bottom:1px solid var(--line)}
+.dcf .btn{flex:1 1 0;min-width:0;margin:0;height:34px;justify-content:center;white-space:nowrap}
 </style></head><body>
 <main id="main"></main>
 <button class="fab" id="fab" data-a="plus" hidden aria-label="Hinzufügen"></button>
@@ -2325,8 +2370,9 @@ function prCands(c){const out=[];S.stages.forEach((st,i)=>{if(st.gap||st.country
    Etappen-Assistent, KI-Zentrale. Arbeitet mit denselben Reisedaten wie 0.81.
    Vor der ersten Änderung eines Tages wird eine Tagessicherung angelegt.
    ====================================================== */
-const APP_VERSION='0.92_62';
+const APP_VERSION='0.92_63';
 const CHANGELOG=[
+ {v:'0.92_63',d:'06.12.2026',items:['Transfer, Unterkunft, Ausflüge und Transfer zum Ausflug: Umschalter „Euer … | Vorschläge“ jetzt schmal direkt unter dem Titel. Behoben: seit 0.92_56 fehlte der Umschalter, alles stand untereinander und bei Unterkunft und Ausflügen fehlten die Vorschläge','Eingaben in Karten mit Überschrift und Trennlinien – Transfer: Fahrt, Strecke, Buchung, Notiz · Unterkunft: Unterkunft, Aufenthalt, Buchung, Kosten, Notiz · Transfer zum Ausflug: Fahrt, Buchung, Notiz','Funktionen oben in der passenden Karte (Buchung einlesen, Bestätigung, Buchung öffnen, In Maps); Teilstrecke, Verschieben und Entfernen im •••-Menü oben; unten nur noch Speichern und Abbrechen','Vorschläge als eine Karte: Stand der Suche oben, „Neu suchen“ rechts, Optionen mit Trennlinien, „Alle vergleichen“ unten; im Vorschläge-Tab keine Speichern-Leiste']},
  {v:'0.92_62',d:'06.12.2026',items:['Eine Kopfleiste für alle Pop-ups: Griff, Zurück, Aktionen und ✕ stehen bei Unterseiten und Blättern auf jeder Ebene genau an derselben Stelle, auch der Titel beginnt immer auf gleicher Höhe – beim Wechsel springt nichts mehr','Blätter der Hauptebene haben dieselbe Leiste (nur mit ✕), damit der Titel beim Weitertippen in die nächste Ebene nicht nach unten rutscht','Assistent: Fortschritt jetzt unten im Kopf, Schritt und Titel oben wie überall','Menüzeilen in Blättern zeigen die Unterzeile vollständig statt abgeschnitten']},
  {v:'0.92_61',d:'06.12.2026',items:['Eine Ortssuche für alles: „Hinzufügen → Ort“ und das Suchfeld unter Orte öffnen dieselbe Live-Suche (erst das Land, dann eure Reiseländer, dann weltweit); erst beim Treffer wählt ihr Idee, Ausflug oder Etappe','Gespeicherte Orte in klaren Kategorien statt „Eure Orte“: Gespeicherte Ideen · Aus Listen importiert · Als Ausflug eingeplant · Etappen eurer Route – danach neue Treffer aus dem Netz','Import aus Google Maps: je Ort Idee, Ausflug (zur nächsten Etappe) oder Etappe (danach Position und Nächte); „Alle übernehmen als“; importierte Orte merken sich ihre Liste','Hinzufügen schlanker: ein Eintrag „Ort“ statt „Ort“ und „Etappe“, Texte vollständig; „Etappe hinzufügen“ unten in der Route bleibt']},
  {v:'0.92_60',d:'06.12.2026',items:['Fehler behoben: „In Etappe planen“ öffnete seit 0.92_54 den Kosten-Plan statt der Etappenwahl','Orte einheitlich einplanen – überall „Als Ausflug“ (in einer Etappe, mit Tag) oder „Als Etappe“ (mit eigenen Nächten in der Route); Suchergebnisse zusätzlich „Als Idee merken“','Eingeplante Ausflüge lassen sich „stattdessen als Etappe einplanen“ – Ausflugstag und -nummer werden dabei gelöst','Blätter: Knöpfe unten als ein gemeinsamer Block; Infotext und „Gut zu wissen“ stehen unter dem Kopf als Karten']},
@@ -9706,6 +9752,96 @@ Object.assign(window.KIA,{
  giAll:(el)=>{(UI.gi.res||[]).forEach(x=>{if(!x.err&&x.on){x.as=el.dataset.k==='aus'&&!x.nr?'idee':el.dataset.k}});giPaint()}});
 // Seite Orte: das Suchfeld öffnet dieselbe Suche („Ort hinzufügen“)
 vOrte=(v0=>function(){UI.q='';let h=v0.apply(this,arguments);try{h=h.replace(/<form id="qf"[\s\S]*?<\/form>/,`<button class="orqb" data-a="addPlace">${ic('search',19)}<span>Ort suchen oder hinzufügen …</span></button>`).replace('gespeicherte Listen als Ideen übernehmen','als Idee, Ausflug oder Etappe übernehmen')}catch(e){console.warn(e)}return h})(vOrte);
+
+// ===================== Blätter mit Umschalter im Kopf und Karten (Transfer, Unterkunft, Ausflüge, Ausflug) =====================
+// Statt zwei großer Kacheln: schmaler Umschalter unter dem Titel  „Euer … | ✦ Vorschläge n“. Inhalt darunter in Karten:
+// Überschrift oben (mit Funktion rechts), Zeilen mit Trennlinien. Die Fußleiste (Speichern …) gehört zum eigenen Bereich.
+const TW_LAB={cn:['Euer Transfer','Verbindungen'],ho:['Eure Unterkunft','Vorschläge'],ex:['Eingeplant','Vorschläge'],tt:[null,'Vorschläge']};
+const twKind=key=>String(key||'').split(':')[0];
+function twTabsH(key,T,act){const L=TW_LAB[twKind(key)]||[];const a=L[0]||T.A.lab,b=L[1]||T.B.lab;const n=(/^(\d+)/.exec(String(T.B.main||''))||[])[1];
+ return `<div class="shtabs" data-tw="${esc(key)}" data-shh="1"><button class="${act==='own'?'on':''}" data-a="tileSel" data-k="${esc(key)}" data-t="own">${esc(a)}</button><button class="${act==='ki'?'on':''}" data-a="tileSel" data-k="${esc(key)}" data-t="ki">${ic('spark',13,2.3)}${esc(b)}${n?`<span class="n">${n}</span>`:''}</button></div>`}
+function tileApply(key,T,kiHtml,def,move){const sh=$('#sheet');if(!sh||sh.querySelector('.tw'))return;const hd=sh.querySelector(':scope > .shhead');if(!hd)return;
+ const act=UI.tileSel&&UI.tileSel.k===key?UI.tileSel.t:def;const w=document.createElement('div');w.className='tw';w.dataset.tw=key;w.dataset.t=act;
+ w.innerHTML=`<div class="twp twa"></div><div class="twp twb">${kiHtml||''}</div>`;
+ const kids=[...sh.children];const i=kids.indexOf(hd);const rest=kids.slice(i+1).filter(e=>!e.classList.contains('shfoot')&&!e.classList.contains('disx')&&!e.classList.contains('trw'));
+ hd.after(w);const pa=w.querySelector('.twa'),pb=w.querySelector('.twb');rest.forEach(e=>pa.appendChild(e));(move||[]).forEach(s=>{const n=pa.querySelector(s);if(n)pb.appendChild(n)});
+ // Hinweise, die noch im Kopf stecken (werden gleich darunter einsortiert), bleiben vor dem Umschalter-Inhalt
+ hd.insertAdjacentHTML('beforeend',twTabsH(key,T,act));sh.dataset.twt=act;kxCardify(pb);busyTick()}
+function tileUpd(key,T){const w=twOf(key);const t=document.querySelector(`#sheet .shtabs[data-tw="${CSS.escape(key)}"]`);if(!w||!t||!T)return;t.outerHTML=twTabsH(key,T,w.dataset.t)}
+function tileSet(key,t){const w=twOf(key);if(!w)return;w.dataset.t=t;const sh=$('#sheet');if(sh)sh.dataset.twt=t;document.querySelectorAll(`#sheet .shtabs[data-tw="${CSS.escape(key)}"] button`).forEach(b=>b.classList.toggle('on',b.dataset.t===t))}
+Object.assign(window.KIA,{tileSel:(el)=>{const k=el.dataset.k,t=el.dataset.t;UI.tileSel={k,t};tileSet(k,t);const sh=$('#sheet');if(sh)sh.scrollTop=0;busyTick()}});
+closeSheet=(c0=>function(){const r=c0.apply(this,arguments);try{if(!sheetOpen()){const s=$('#sheet');if(s)delete s.dataset.twt}}catch(e){}return r})(closeSheet);
+sheet=(s0=>function(){const s=$('#sheet');if(s)delete s.dataset.twt;return s0.apply(this,arguments)})(sheet);
+
+// ---------- KI-Liste als Karte: Titel und Stand oben, „Neu suchen“ rechts, Optionen mit Trennlinien, „Alle … vergleichen“ unten ----------
+const KX_T={cn:'Verbindungen',ho:'Unterkünfte',ex:'Ausflüge',tt:'Transfer-Optionen'};
+function kxCardify(root){if(!root)return;root.querySelectorAll('.kxtop').forEach(top=>{if(top.closest('.kxcard'))return;const par=top.parentElement;const grp=[top];let n=top.nextElementSibling;while(n&&!n.classList.contains('kxtop')){grp.push(n);n=n.nextElementSibling}
+ const tw=top.closest('.tw');const k=tw?twKind(tw.dataset.tw):'';const meta=grp.find(e=>e.classList.contains('kxmeta'));const list=grp.find(e=>e.classList.contains('klx'));
+ const tag=meta&&meta.querySelector('.kib')?meta.querySelector('.kib').textContent.trim():'';const mt=meta?(meta.lastElementChild||meta).textContent.trim():'';
+ const B=[...top.children];const b1=B[0];const b2=B.slice(1).find(e=>e.matches('button.btn'));const cost=B.find(e=>e.classList.contains('kxc'));
+ const c=document.createElement('div');c.className='kxcard';const busy=b1&&!b1.matches('button')||(b1&&b1.classList.contains('busy'));
+ c.innerHTML=`<div class="kxch"><div class="kxct"><div class="dct">${esc(KX_T[k]||tag||'Vorschläge')}</div>${mt||cost?`<div class="kxcm">${ic('spark',12,2.2)}<span>${esc(mt||(cost?cost.textContent.trim():''))}</span></div>`:''}</div></div>`;
+ const h=c.firstChild;par.insertBefore(c,top);
+ if(list&&b1&&!busy){b1.classList.add('sm');h.appendChild(b1)}else if(b1){const r=document.createElement('div');r.className='kxcr kxgo';r.appendChild(b1);c.appendChild(r)}
+ grp.forEach(e=>{if(e===top||e===meta)return;if(e===list){c.appendChild(e);return}const r=document.createElement('div');r.className='kxcr';r.appendChild(e);c.appendChild(r)});
+ if(b2){b2.className='kxcf';c.appendChild(b2)}top.remove();if(meta)meta.remove()})}
+// Inhalte, die später neu gezeichnet werden (Suche läuft, Ergebnis da), wieder als Karte
+(()=>{const s=document.getElementById('sheet');if(!s)return;let q=0;try{new MutationObserver(()=>{if(q)return;q=1;requestAnimationFrame(()=>{q=0;try{s.querySelectorAll('.twb').forEach(kxCardify)}catch(e){}})}).observe(s,{childList:true,subtree:true})}catch(e){}})();
+
+// ---------- Eigene Angaben in Karten ----------
+// Zeilen: Beschriftung + Feld bilden eine Zeile; Hinweise, Haken und Vorschlags-Chips gehören zur Zeile davor.
+// Funktionen oben in der Karte: eine → rechts neben dem Titel, mehrere → eigene Zeile direkt unter dem Titel (gleich breit)
+function dcActs(c,add){const h=c.querySelector('.dch');let f=c.querySelector('.dcf');const all=[...h.querySelectorAll(':scope > .btn'),...(f?f.children:[]),...(add||[]).filter(Boolean)];
+ all.forEach(a=>{a.classList.add('sm');a.classList.remove('gh')});if(all.length<=1){all.forEach(a=>h.appendChild(a));if(f)f.remove();return}
+ if(!f){f=document.createElement('div');f.className='dcf';h.after(f)}all.forEach(a=>f.appendChild(a))}
+function dcBuild(title,acts,items){const c=document.createElement('div');c.className='dcard';c.innerHTML=`<div class="dch"><span class="dct">${esc(title)}</span><span class="sp"></span></div>`;const h=c.firstChild;
+ dcActs(c,acts);let row=null,glue=false;
+ (items||[]).filter(Boolean).forEach(e=>{const join=glue||(row&&e.matches('.small,.ck,.sugc,.kxw'));if(!join){row=document.createElement('div');row.className='dcr';c.appendChild(row)}row.appendChild(e);glue=e.classList.contains('lab')});
+ return c}
+const dcBox=(root,id)=>{const e=root.querySelector('#'+id);return e?(e.closest('.fl0')||e.closest('.frow')||e.parentElement):null};
+const dcRow=(root,id)=>{const e=root.querySelector('#'+id);return e?(e.closest('.frow')||e.closest('.fl0')||e.parentElement):null};
+const dcSeg=(root,g)=>{const e=root.querySelector(`[data-g="${g}"]`);if(!e)return [];const l=e.previousElementSibling&&e.previousElementSibling.classList.contains('lab')?e.previousElementSibling:null;return [l,e]};
+const dcPair=(a,b)=>{const f=document.createElement('div');f.className='frow';[a,b].filter(Boolean).forEach(x=>{x.classList.add('half');f.appendChild(x)});return f};
+function dcNote(root,id){const b=dcBox(root,id);if(!b)return null;const s=b.querySelector(':scope > span');if(s)s.remove();return dcBuild('Notiz',[],[b])}
+function dcPut(pa,cards){const first=pa.querySelector('.dcard');cards.filter(Boolean).forEach(c=>pa.appendChild(c))}
+
+// ••• oben in der Leiste: seltene Aktionen (Teilstrecke, Entfernen …) statt einer zweiten Knopfreihe unten
+function shMoreSet(btns){const bar=$('#sheet .shbar2');if(!bar||!btns.length)return;let m=bar.querySelector('.shmenu');
+ if(!m){bar.querySelector('.pgx[data-a=shCloseAll]').insertAdjacentHTML('beforebegin',`<button class="pgx shmb" data-a="shMore" aria-label="Weitere Aktionen">${ic('more',18,2.2)}</button>`);bar.insertAdjacentHTML('beforeend','<div class="shmenu" hidden></div>');m=bar.querySelector('.shmenu')}
+ const T={legAdd:'Teilstrecke hinzufügen',legDel:'Entfernen'};btns.forEach(b=>{b.className='shmi'+(/err/.test(b.getAttribute('style')||'')?' del':'');b.removeAttribute('style');if(b.dataset.a==='legMv')b.lastChild.textContent=b.dataset.d==='-1'?'Nach oben schieben':'Nach unten schieben';else if(T[b.dataset.a])b.lastChild.textContent=T[b.dataset.a];m.appendChild(b)})}
+function shMoreFromFoot(){const f=$('#sheet > .shfoot');if(!f)return;const rows=[...f.querySelectorAll(':scope > .fbtn')];if(rows.length<2)return;const r=rows[rows.length-1];const b=[...r.children].filter(x=>x.matches('a,button'));if(!b.length||!b.every(x=>x.classList.contains('gh')))return;shMoreSet(b);r.remove()}
+Object.assign(window.KIA,{shMore:()=>{const m=$('#sheet .shmenu');if(m)m.hidden=!m.hidden}});
+document.addEventListener('click',e=>{const m=document.querySelector('#sheet .shmenu');if(!m||m.hidden)return;if(e.target.closest('.shmb'))return;m.hidden=true},true);
+
+// Transfer der Etappe
+legSheet=(l0=>function(i,j){const r=l0.apply(this,arguments);try{const pa=$('#sheet .twa');if(!pa||pa.querySelector('.dcard')||!pa.querySelector('#lFrom'))return r;
+ const bk=pa.querySelector(':scope > .fbtn');const acts=bk?[...bk.querySelectorAll('button')]:[];if(bk)bk.remove();
+ const fly=pa.querySelector('.fly');const links=[...pa.querySelectorAll(':scope > .chips.wrapc')].find(c=>!c.dataset.g);let lk=null;if(links){lk=document.createElement('div');lk.className='lab';lk.textContent='Direkt buchen'}
+ const F=dcBuild('Fahrt',[],[...dcSeg(pa,'mode'),fly,dcRow(pa,'lDate'),pa.querySelector('#lDepX')&&pa.querySelector('#lDepX').closest('label'),dcRow(pa,'lArr')]);
+ const R=dcBuild('Strecke',[],[dcBox(pa,'lFrom'),pa.querySelector('.sugc[data-f=lFrom]'),dcBox(pa,'lTo'),pa.querySelector('.sugc[data-f=lTo]')]);
+ const cost=dcBox(pa,'lCost');const est=cost&&cost.nextElementSibling&&cost.nextElementSibling.matches('.small')?cost.nextElementSibling:null;
+ const B=dcBuild('Buchung',acts,[...dcSeg(pa,'status'),dcRow(pa,'lOp'),cost,est,...dcSeg(pa,'paid'),lk,links]);
+ dcPut(pa,[F,R,B,dcNote(pa,'lNote')]);shMoreFromFoot()}catch(e){console.warn(e)}return r})(legSheet);
+
+// Unterkunft: die bisherigen Abschnitte werden Karten, Bewertung gehört zur Karte „Unterkunft“
+staySheet=(s0=>function(i){const r=s0.apply(this,arguments);try{const pa=$('#sheet .twa');if(!pa||pa.querySelector('.dcard')||!pa.querySelector('#hName'))return r;
+ const rt=[...pa.querySelectorAll(':scope > .small')].find(e=>!e.querySelector('input'));
+ const cards=[...pa.querySelectorAll(':scope > .sgfs')].map((g,n)=>{const t=(g.querySelector('.sgfh')||{}).textContent||'';const it=[...g.children].filter(e=>!e.classList.contains('sgfh'));const c=dcBuild(t.charAt(0)+t.slice(1).toLowerCase(),[],n===0&&rt?[rt,...it]:it);g.replaceWith(c);return c});
+ if(rt&&rt.parentElement===pa)rt.remove();const nt=dcNote(pa,'hNote');if(nt)pa.appendChild(nt);
+ // Funktionen in die passende Karte: Karte öffnen → Unterkunft, Bestätigung und Buchung öffnen → Buchung
+ const f=$('#sheet > .shfoot');const rows=f?[...f.querySelectorAll(':scope > .fbtn')]:[];const last=rows.length>1?rows[rows.length-1]:null;
+ if(last){const hd=t=>{const c=cards.find(x=>x.querySelector('.dct').textContent===t);return c&&c.querySelector('.dch')};
+  [...last.children].forEach(x=>{const to=x.dataset.a==='docOpen'||/Buchung öffnen/.test(x.textContent)?hd('Buchung'):x.matches('a[href*="google.com/maps"]')?hd('Unterkunft'):null;if(to)dcActs(to.parentElement,[x])})}
+ shMoreFromFoot()}catch(e){console.warn(e)}return r})(staySheet);
+
+// Transfer zum Ausflug
+ttSheet=(t0=>function(id){const r=t0.apply(this,arguments);try{const pa=$('#sheet .twa');if(!pa||pa.querySelector('.dcard')||!pa.querySelector('#ttFrom'))return r;
+ const dep=dcBox(pa,'ttDep'),op=dcBox(pa,'ttOp'),from=dcBox(pa,'ttFrom');const fr=dep&&dep.closest('.frow');
+ const F=dcBuild('Fahrt',[],[...dcSeg(pa,'ttMode'),...dcSeg(pa,'ttDir'),dcPair(dep,from)]);if(fr&&fr!==dep.closest('.frow'))fr.remove();
+ if(op)op.classList.remove('half');const cost=dcBox(pa,'ttCost');const est=cost&&cost.nextElementSibling&&cost.nextElementSibling.matches('.small')?cost.nextElementSibling:null;
+ const B=dcBuild('Buchung',[],[...dcSeg(pa,'ttSt'),op,cost,est,...dcSeg(pa,'ttPd')]);
+ [...pa.querySelectorAll(':scope > .frow')].forEach(x=>{if(!x.children.length)x.remove()});
+ dcPut(pa,[F,B,dcNote(pa,'ttNote')]);shMoreFromFoot()}catch(e){console.warn(e)}return r})(ttSheet);
 // ---------- Start ----------
 applyTheme();
 (function start(){let raw=null;try{raw=localStorage.getItem(STORE)}catch(e){}
