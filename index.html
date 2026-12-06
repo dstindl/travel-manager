@@ -1938,11 +1938,12 @@ async function aiCall(o){const k=aiKey();if(!k)throw new Error('Kein Claude-Schl
  const ctl=new AbortController();AI_CTL.add(ctl);const tm=setTimeout(()=>ctl.abort(),o.timeout||45000);let r,j;
  let msgs=o.messages;const hd={'content-type':'application/json','x-api-key':k,'anthropic-version':'2023-06-01','anthropic-dangerous-direct-browser-access':'true'};if(o.beta)hd['anthropic-beta']=o.beta;
  // Stufe (effort) je Aufgabe; Nachdenken vorab aus. Lehnt die API etwas ab, nur für diese Anfrage ohne den Parameter wiederholen.
- let EF=typeof aiEffort==='function'?aiEffort(o,M):null;
- const send=noTh=>fetch('https://api.anthropic.com/v1/messages',{method:'POST',signal:ctl.signal,headers:hd,body:JSON.stringify(Object.assign({model:M.id,max_tokens:o.max||1500,system:o.system||undefined,messages:msgs},o.tools?{tools:o.tools}:{},o.tools&&o.toolChoice?{tool_choice:o.toolChoice}:{},o.temperature!=null&&noTh?{temperature:o.temperature}:{},noTh?{thinking:aiNoThink(M)}:{},EF?{output_config:{effort:EF}}:{}))});
+ let EF=typeof aiEffort==='function'?aiEffort(o,M):null;let TP=o.temperature;
+ const send=noTh=>fetch('https://api.anthropic.com/v1/messages',{method:'POST',signal:ctl.signal,headers:hd,body:JSON.stringify(Object.assign({model:M.id,max_tokens:o.max||1500,system:o.system||undefined,messages:msgs},o.tools?{tools:o.tools}:{},o.tools&&o.toolChoice?{tool_choice:o.toolChoice}:{},TP!=null&&noTh?{temperature:TP}:{},noTh?{thinking:aiNoThink(M)}:{},EF?{output_config:{effort:EF}}:{}))});
  try{let th=true;r=await send(th);j=await r.json().catch(()=>({}));
   if(r.status===400&&/thinking/i.test(j?.error?.message||'')){th=false;r=await send(th);j=await r.json().catch(()=>({}))}
   if(EF&&r.status===400&&/effort|output_config/i.test(j?.error?.message||'')){EF=null;r=await send(th);j=await r.json().catch(()=>({}))}
+  if(TP!=null&&r.status===400&&/temperature/i.test(j?.error?.message||'')){TP=null;r=await send(th);j=await r.json().catch(()=>({}))}
   // lange Werkzeug-Läufe: fortsetzen
   let acc=[...(j.content||[])],ui=0,uo=0,ws=0;const addU=x=>{const u=x.usage||{};ui+=u.input_tokens||0;uo+=u.output_tokens||0;ws+=u.server_tool_use?.web_search_requests||0};if(r.ok)addU(j);
   for(let n=0;r.ok&&j.stop_reason==='pause_turn'&&n<3;n++){msgs=[...msgs,{role:'assistant',content:j.content}];r=await send(th);j=await r.json().catch(()=>({}));if(r.ok){acc=acc.concat(j.content||[]);addU(j)}}
@@ -2090,9 +2091,10 @@ function prCands(c){const out=[];S.stages.forEach((st,i)=>{if(st.gap||st.country
    Etappen-Assistent, KI-Zentrale. Arbeitet mit denselben Reisedaten wie 0.81.
    Vor der ersten Änderung eines Tages wird eine Tagessicherung angelegt.
    ====================================================== */
-const APP_VERSION='0.92_46';
+const APP_VERSION='0.92_47';
 const CHANGELOG=[
- {v:'0.92_46',d:'06.12.2026',items:['Einlesen: Buchungen mit mehreren Strecken (z. B. drei Flüge an verschiedenen Tagen) werden jetzt komplett erkannt – jede Strecke bekommt ihren eigenen Transfer, zugeordnet nach Datum und Start; Zuordnung je Strecke änderbar, einzelne Strecken abwählbar','Gesamtpreis wird gleichmäßig verteilt (oder alles beim ersten Flug / ohne Preis); Buchungscode je Strecke, Bestätigung an jeder Strecke, Rückgängig möglich','Währungen mit Buchstaben-Kürzel zeigen jetzt den ISO-Code wie in den Buchungen (MYR statt RM, LKR statt Rs, IDR statt Rp); die Vorschau beim Einlesen nennt zusätzlich den Euro-Betrag']},
+ {v:'0.92_47',d:'06.12.2026',items:['KI-Schätzung springt nicht mehr: Jeder Lauf wird je Posten mit den letzten Läufen verrechnet (Mittel aus bis zu 3 Läufen); lässt Claude einen Posten aus, bleibt der letzte Wert stehen','Ändert sich ein Posten (Datum, Nächte, Strecke) oder ändern sich die Annahmen, wird nur dieser Posten neu angesetzt','Claude schätzt jetzt ohne Zufallsanteil; nach dem Lauf steht da, wie sich die Prognose verändert hat (vorher/nachher)']},
+{v:'0.92_46',d:'06.12.2026',items:['Einlesen: Buchungen mit mehreren Strecken (z. B. drei Flüge an verschiedenen Tagen) werden jetzt komplett erkannt – jede Strecke bekommt ihren eigenen Transfer, zugeordnet nach Datum und Start; Zuordnung je Strecke änderbar, einzelne Strecken abwählbar','Gesamtpreis wird gleichmäßig verteilt (oder alles beim ersten Flug / ohne Preis); Buchungscode je Strecke, Bestätigung an jeder Strecke, Rückgängig möglich','Währungen mit Buchstaben-Kürzel zeigen jetzt den ISO-Code wie in den Buchungen (MYR statt RM, LKR statt Rs, IDR statt Rp); die Vorschau beim Einlesen nennt zusätzlich den Euro-Betrag']},
 {v:'0.92_45',d:'06.12.2026',items:['Betrag und Währung: Steht schon ein Betrag drin und ihr stellt die Währung um, fragt ein schwebendes Fenster, ob umgerechnet werden soll – mit Ergebnis und Kurs; „Nur Währung ändern“ lässt die Zahl stehen']},
 {v:'0.92_44',d:'06.12.2026',items:['Teilstrecken mit Position: in der Route steht vor jeder Strecke T0.1, T0.2 …; auf der Transfer-Seite trägt jede Strecke ihre Nummer („1 von 3“)','Neu: Teilstrecke verschieben – eine Position nach vorne oder hinten oder zu einem anderen Transfer; Bestätigungen ziehen mit um, Rückgängig möglich','Einlesen per Teilen: Transfers werden besser zugeordnet – Datum zählt stärker, der Start (Unterkunft oder Ort der Etappe davor) wird erkannt, Mietwagen mit gleicher Rückgabe zählen nicht mehr als Ziel']},
 {v:'0.92_43',d:'06.12.2026',items:['Geld · „Stufen und Annahmen“ führt jetzt zur Seite „Prognose“: oben dieselbe Prognose-Karte wie im Überblick mit Aktualisieren, Annahmen ändern und „So rechnet die App“; darunter Stufe wählen, Annahmen der Stufe, woraus die Prognose besteht und das Ergebnis mit Budget','Gleiche Zahlen und Begriffe überall: Stufen heißen Günstig, Ausgewogen und Gehoben; doppelte Abschnitte (Länder, Kategorien, Verlauf) sind dort nur noch Links','Legenden und Hinweise stehen jetzt in den Karten statt lose darunter']},
@@ -4490,7 +4492,7 @@ Länder:\n${cs.map(c=>`- ${c} | ${country(c).name} | ${rng(c)} | ${ds.filter(d=>
 Unterkünfte (Preis pro Nacht schätzen):\n${all.filter(x=>x.k==='u'&&x.fix==null).map(x=>`- ${x.id} | ${pname(S.stages[x.i])}, ${country(x.c).name} | ab ${dl(pd(x.date))} | ${x.n} Nächte${hint(x)?' | Hinweis: '+hint(x):''}`).join('\n')||'- keine'}
 Transfers (Gesamtpreis schätzen):\n${all.filter(x=>x.k==='t'&&x.fix==null).map(x=>`- ${x.id} | ${dl(pd(x.date))} | ${(MODES[x.mode]||MODES.car)[1]} | ${x.lab.replace(/^T[\d.]+\s*/,'')}${x.km?' | ca. '+caF(x.km)+' km':''}${hint(x)?' | Hinweis: '+hint(x):''}`).join('\n')||'- keine'}
 Ausflüge (Gesamtpreis schätzen):\n${all.filter(x=>x.k==='a'&&x.fix==null).map(x=>`- ${x.id} | ${x.lab} | ${pname(S.stages[x.i])}, ${country(x.c).name}${hint(x)?' | Hinweis: '+hint(x):''}`).join('\n')||'- keine'}`;
- try{const r=await aiCallWeb({system:AI_COST_SYS,max:8000,timeout:240000,messages:[{role:'user',content:msg}]},5);const J=aiJson(r.text);
+ try{const r=await aiCallWeb({system:AI_COST_SYS,max:8000,timeout:240000,temperature:0,messages:[{role:'user',content:msg}]},5);const J=aiJson(r.text);
   const tri=a=>{if(!Array.isArray(a)||a.length<3)return null;const v=a.slice(0,3).map(x=>Math.max(0,Math.round(+x||0))).sort((p,q)=>p-q);return v.some(x=>x>0)?v:null};
   const cap=v=>{if(!v)return null;const o=[Math.min(v[0],as.hl),Math.min(v[1],as.hm),Math.min(v[2],as.hh)];if(o[0]>o[1])o[0]=o[1];if(o[1]>o[2])o[1]=o[2];if(o[0]>o[1])o[0]=o[1];return o};
   const ids=k=>new Set(all.filter(x=>x.k===k).map(x=>x.id));const H={},Lg={},X={},C={};
@@ -8609,7 +8611,7 @@ function g6Prog(C){const {S5,R,P,L}=C;const as=caAs();const A=S.cost||{};
  const pr=L.filter(x=>x.st==='pr'&&!x.nb);const nNb=L.filter(x=>x.nb).length;const cu=pr.filter(x=>x.k==='u').length,ct=pr.filter(x=>x.k==='t').length,ca=pr.filter(x=>x.k==='a'&&!x.tt).length;
  const bk=[cu?g5Pl(cu,'Unterkunft','Unterkünfte'):'',ct?g5Pl(ct,'Transfer','Transfers'):'',ca?g5Pl(ca,'Ausflug','Ausflüge'):''].filter(Boolean).join(', ')||'alles gebucht';const bkH=nNb?`${bk} · <span style="color:var(--warn)">${nNb} gebucht ohne Betrag</span>`:bk;
  const toBook=S5.cat.u.pr+S5.cat.t.pr+S5.cat.a.pr;const dO=S5.cat.d.pr;const dL=R.dLeft;const lo=gSum(gData('low'),C.sc).tot,hi=gSum(gData('top'),C.sc).tot;
- return (UI.caBusy?`<div class="g5ki busy">${kiBusyH('Claude analysiert die Kosten …',UI.caBusy.t0,45,{steps:'ca',done:UI.caBusy.done})}</div>`:`<div class="g5ki"><span class="kif">${ic('spark',10,2.4)}KI</span><button class="sp g5st" data-a="g5Tier">${A.ts?`Schätzung vom ${esc(fmtD(new Date(A.ts)))}`:'Grobe App-Schätzung'} · <span class="nw">Stufe <b>${g5Tier()}</b>${ic('down',13,2.4)}</span></button>${kioBtnH(A.ts?'Aktualisieren':'Mit KI schätzen','data-a="caSetup"')}</div>`)+`
+ return (UI.caBusy?`<div class="g5ki busy">${kiBusyH('Claude analysiert die Kosten …',UI.caBusy.t0,45,{steps:'ca',done:UI.caBusy.done})}</div>`:`<div class="g5ki"><span class="kif">${ic('spark',10,2.4)}KI</span><button class="sp g5st" data-a="g5Tier">${A.ts?`Schätzung vom ${esc(fmtD(new Date(A.ts)))}${typeof caRunsN==='function'&&caRunsN()>1?` · Mittel aus ${caRunsN()} Läufen`:''}`:'Grobe App-Schätzung'} · <span class="nw">Stufe <b>${g5Tier()}</b>${ic('down',13,2.4)}</span></button>${kioBtnH(A.ts?'Aktualisieren':'Mit KI schätzen','data-a="caSetup"')}</div>`)+`
   <button class="g5r" data-a="gCat" data-k="all" data-f="pr"><span class="ic k">${ic('cal',16,2)}</span><span class="sp"><span class="t">Noch nicht gebucht</span><span class="s">${bkH}</span></span><b class="num">${gE(toBook)}</b>${ic('chev',15,2.2)}</button>
   <button class="g5r" data-a="gCat" data-k="d"><span class="ic k">${ic('food',16,2)}</span><span class="sp"><span class="t">Tagesausgaben vor Ort</span><span class="s">${dL?`${g5Pl(dL,'Tag','Tage')} × Ø ${gE(dO/Math.max(1,dL))} · Essen, Fahrten, Eintritte`:'keine Reisetage mehr offen'}</span></span><b class="num">${gE(dO)}</b>${ic('chev',15,2.2)}</button>
   <button class="g5r" data-a="caSetup"><span class="ic k">${ic('layers',16,2)}</span><span class="sp"><span class="t">Puffer ${as.buf} %</span><span class="s">auf alles Geschätzte · antippen zum Ändern</span></span><b class="num">${gE(R.buf)}</b>${ic('chev',15,2.2)}</button>
@@ -8731,7 +8733,7 @@ vOrte=function(){const all=S.places.filter(p=>p.country!=='_ext');const q=UI.q.t
 function c7Data(){const sc=UI.gSc||'all';const T=G_T.map(([t,l],n)=>{const M=g5Model(t);const S5=g5Sum(M,sc);return {t,l,n,M,S5,R:S5.R,P:S5.P}});return {sc,T,cur:T[CA_I[UI.caT||'mid']??1]}}
 function c7Mix(X){const L=X.S5.L.filter(x=>x.st==='pr');const m={geplant:0,KI:0,App:0};L.forEach(x=>{const s=G5_TAG[x.src]?x.src:'App';m[s]+=x.v});return m}
 function c7Ki(){const A=S.cost||{};if(UI.caBusy)return `<div class="g5ki busy">${kiBusyH('Claude analysiert die Kosten …',UI.caBusy.t0,45,{steps:'ca',done:UI.caBusy.done})}</div>`;
- return `<div class="g5ki"><span class="kif">${ic('spark',10,2.4)}KI</span><span class="sp c7kt">${A.ts?`Schätzung vom ${esc(fmtD(new Date(A.ts)))}`:'Noch keine KI-Schätzung'}${A.src?`<span class="c7src">Quellen: ${esc(String(A.src).slice(0,90))}</span>`:''}</span>${kioBtnH(A.ts?'Aktualisieren':'Mit KI schätzen','data-a="caSetup"')}</div>`}
+ return `<div class="g5ki"><span class="kif">${ic('spark',10,2.4)}KI</span><span class="sp c7kt">${A.ts?`Schätzung vom ${esc(fmtD(new Date(A.ts)))}${typeof caRunsN==='function'&&caRunsN()>1?` · Mittel aus ${caRunsN()} Läufen`:''}`:'Noch keine KI-Schätzung'}${A.src?`<span class="c7src">Quellen: ${esc(String(A.src).slice(0,90))}</span>`:''}</span>${kioBtnH(A.ts?'Aktualisieren':'Mit KI schätzen','data-a="caSetup"')}</div>`}
 function c7Note(){const A=S.cost||{};if(!A.note)return '';const op=!!UI.c7note;return `<button class="c7note${op?' op':''}" data-a="c7Note"><span class="c7nt">${esc(A.note)}</span><span class="c7more">${op?'weniger':'mehr lesen'}</span></button>`}
 function c7Comp(X){const S5=X.S5,R=X.R;const L=S5.L.filter(x=>x.st==='pr');const as=caAs();
  const rows=Object.keys(G5_CAT).map(k=>{const Y=L.filter(x=>x.k===k);const v=Y.reduce((a,x)=>a+x.v,0);let av='';
@@ -8867,6 +8869,29 @@ Object.assign(window.KIA,{
 });
 // Preis-Aufteilung: Anzeige sofort aktualisieren
 document.addEventListener('click',e=>{const b=e.target.closest&&e.target.closest('[data-g="bkSplit"] [data-k]');if(!b)return;setTimeout(()=>{const B=UI.bk;if(B&&B.M){B.split=b.dataset.k;bkKeepY(bkReviewMulti)}},0)});
+
+// ===================== KI-Schätzung stabil: gleiche Eingaben → ruhige Werte =====================
+// Jeder Lauf wird je Posten mit den letzten Läufen verrechnet (Median aus bis zu 3 Läufen). Lässt Claude einen Posten aus,
+// bleibt der letzte Wert stehen statt auf die grobe App-Schätzung zu springen. Ändert sich ein Posten (Datum, Nächte,
+// Verkehrsmittel, Strecke) oder ändern sich die Annahmen, fängt dieser Posten neu an.
+function caMed(L){const n=L.length;if(!n)return null;return [0,1,2].map(k=>{const v=L.map(x=>+x[k]||0).sort((a,b)=>a-b);return n%2?v[(n-1)/2]:Math.round((v[n/2-1]+v[n/2])/2)})}
+function caSigs(){const as=caAs();const A=[as.hl,as.hm,as.hh,typeof caTrAll==='function'?caTrAll().join(','):''].join('/');const m={};
+ caItems().forEach(x=>{m[x.id]=[A,x.k,x.date||'',x.n||'',x.mode||'',x.km?Math.round(x.km/10):'',x.lab||''].join('|')});
+ const ds=stagesDated().filter(d=>!d.gap);caCountries().forEach(c=>{const L=ds.filter(d=>S.stages[d.i].country===c);m['c:'+c]=[A,L.length,L.reduce((a,d)=>a+d.nights,0),L[0]?iso(L[0].from):''].join('|')});return m}
+function caRunsN(){const H=S.cost&&S.cost.hist;if(!H)return 1;let mx=1;['u','t','a','c'].forEach(g=>Object.values(H[g]||{}).forEach(e=>{if(e&&e.v&&e.v.length>mx)mx=e.v.length}));return mx}
+function caSmooth(prev,sig){const C=S.cost;const H={u:{},t:{},a:{},c:{}};const P=prev&&prev.hist||{u:{},t:{},a:{},c:{}};let kept=0;
+ const seed=!!prev&&!prev.hist;const OPEN=new Set(caItems().filter(x=>x.fix==null).map(x=>x.id));// erster Lauf nach dem Update: letzten Wert als Startpunkt nehmen
+ const step=(g,id,sg,nv,pv)=>{const old=P[g]&&P[g][id];const same=!!old&&old.s===sg;let v=same?old.v.slice():(seed&&pv?[pv]:[]);
+  if(nv)v.push(nv);else if(v.length&&(g==='c'||OPEN.has(id)))kept++;if(v.length>3)v=v.slice(-3);if(v.length)H[g][id]={s:sg,v};return v.length?caMed(v):null};
+ const run=(g,key,fld)=>{const N=C[key]||{},O=(prev&&prev[key])||{};const ids=new Set([...Object.keys(N),...Object.keys(O)]);const out={};
+  ids.forEach(id=>{const sg=sig[g==='c'?'c:'+id:id];if(sg==null)return;const nv=g==='c'?(N[id]&&N[id].d):N[id];const pv=g==='c'?(O[id]&&O[id].d):O[id];const v=step(g,id,sg,nv,pv);if(!v)return;
+   if(g==='c')out[id]={d:v,n:(N[id]&&N[id].n)||(O[id]&&O[id].n)||''};else out[id]=v});C[key]=out};
+ run('u','h');run('t','l');run('a','x');run('c','c');C.hist=H;return kept}
+caRun=(r0=>async function(as){const prev=S.cost?JSON.parse(JSON.stringify(S.cost)):null;const t0=prev&&prev.ts;let before=null;try{before=g5Sum(g5Model(UI.caT||'mid'),'all').P.pr}catch(e){}
+ const r=await r0.apply(this,arguments);if(!S.cost||!S.cost.ts||S.cost.ts===t0)return r;
+ try{const sig=caSigs();const kept=caSmooth(prev,sig);save();const after=g5Sum(g5Model(UI.caT||'mid'),'all').P.pr;const n=caRunsN();
+  setTimeout(()=>{UI.keepY=true;render();toast(`Prognose ${gE(after)}${before!=null?` · vorher ${gE(before)} (${caS(after-before)} €)`:''}${n>1?` · Mittel aus ${n} Läufen`:''}${kept?` · ${kept} Posten ohne neue Antwort behalten`:''}.`,7000)},750)}catch(e){console.warn(e)}
+ return r})(caRun);
 // ---------- Start ----------
 applyTheme();
 (function start(){let raw=null;try{raw=localStorage.getItem(STORE)}catch(e){}
