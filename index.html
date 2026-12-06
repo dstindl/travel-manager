@@ -1410,6 +1410,23 @@ body.shon.shfull #shtop{display:block}
 .fbtn.pl2 .btn{flex:1 1 0;min-width:0;white-space:nowrap}
 #sheet .shfoot .fbtn:has(.btn.gh.sm){flex-wrap:nowrap;gap:2px;overflow:hidden}
 #sheet .shfoot .btn.gh.sm{padding:0 8px}
+/* Import: Auswahl je Ort */
+.gir{display:flex;gap:12px;align-items:flex-start;padding:12px 14px;border-top:1px solid var(--line2)}
+.g5grp>.gir:first-child{border-top:0}
+.gir .sp{display:flex;flex-direction:column;min-width:0;flex:1}
+.gir .t{font-weight:600;font-size:13px}
+.gir .s{font-size:11.5px;color:var(--ink3);margin-top:1px;line-height:1.4}
+.gir.off .t{color:var(--ink3);font-weight:500}
+.gitg{border:0;background:none;padding:0;flex:none}
+.gitg .ic{width:32px;height:32px;border-radius:10px;display:inline-flex;align-items:center;justify-content:center}
+.gitg .ic.on{background:var(--acc);color:var(--acct)}
+.gitg .ic.n{background:var(--chip);color:var(--ink3)}
+.giseg{display:flex;gap:6px;margin-top:8px}
+.giseg button{flex:1;height:30px;border-radius:9px;border:1px solid var(--line);background:var(--card);color:var(--ink2);font:inherit;font-size:12px;font-weight:600}
+.giseg button.on{background:var(--accs);border-color:var(--acc);color:var(--acc)}
+.giseg button:disabled{opacity:.4}
+.orqb{display:flex;align-items:center;gap:10px;width:100%;height:48px;padding:0 14px;border:0;background:none;color:var(--ink3);font:inherit;font-size:15px;text-align:left}
+.orqb svg{color:var(--ink2)}
 </style></head><body>
 <main id="main"></main>
 <button class="fab" id="fab" data-a="plus" hidden aria-label="Hinzufügen"></button>
@@ -2293,8 +2310,9 @@ function prCands(c){const out=[];S.stages.forEach((st,i)=>{if(st.gap||st.country
    Etappen-Assistent, KI-Zentrale. Arbeitet mit denselben Reisedaten wie 0.81.
    Vor der ersten Änderung eines Tages wird eine Tagessicherung angelegt.
    ====================================================== */
-const APP_VERSION='0.92_60';
+const APP_VERSION='0.92_61';
 const CHANGELOG=[
+ {v:'0.92_61',d:'06.12.2026',items:['Eine Ortssuche für alles: „Hinzufügen → Ort“ und das Suchfeld unter Orte öffnen dieselbe Live-Suche (erst das Land, dann eure Reiseländer, dann weltweit); erst beim Treffer wählt ihr Idee, Ausflug oder Etappe','Gespeicherte Orte in klaren Kategorien statt „Eure Orte“: Gespeicherte Ideen · Aus Listen importiert · Als Ausflug eingeplant · Etappen eurer Route – danach neue Treffer aus dem Netz','Import aus Google Maps: je Ort Idee, Ausflug (zur nächsten Etappe) oder Etappe (danach Position und Nächte); „Alle übernehmen als“; importierte Orte merken sich ihre Liste','Hinzufügen schlanker: ein Eintrag „Ort“ statt „Ort“ und „Etappe“, Texte vollständig; „Etappe hinzufügen“ unten in der Route bleibt']},
  {v:'0.92_60',d:'06.12.2026',items:['Fehler behoben: „In Etappe planen“ öffnete seit 0.92_54 den Kosten-Plan statt der Etappenwahl','Orte einheitlich einplanen – überall „Als Ausflug“ (in einer Etappe, mit Tag) oder „Als Etappe“ (mit eigenen Nächten in der Route); Suchergebnisse zusätzlich „Als Idee merken“','Eingeplante Ausflüge lassen sich „stattdessen als Etappe einplanen“ – Ausflugstag und -nummer werden dabei gelöst','Blätter: Knöpfe unten als ein gemeinsamer Block; Infotext und „Gut zu wissen“ stehen unter dem Kopf als Karten']},
  {v:'0.92_59',d:'06.12.2026',items:['Alle großen Pop-ups beginnen auf genau derselben Höhe – Unterseiten und Blätter, auf jeder Ebene; runde Ecken ohne Ränder','✕ in einem Blatt schließt nur dieses Pop-up – die Seite darunter (z. B. die Etappe) bleibt offen']},
  {v:'0.92_58',d:'06.12.2026',items:['Pop-ups sauber gestapelt: große Blätter beginnen etwas tiefer, darüber sieht man die Kante der Ebene dahinter – keine eckigen oder andersfarbigen Ränder an den runden Ecken mehr','Große Blätter auf der Hauptebene zeigen oben denselben Rahmen wie Unterseiten statt der abgedunkelten Seite','Unterseiten beginnen etwas tiefer','Statusleiste färbt sich immer passend zum Bereich darunter','Knöpfe und Aktionsleiste unten in Blättern als ein Block']},
@@ -2966,7 +2984,7 @@ document.addEventListener('click',e=>{const el=e.target.closest('[data-a]');if(!
   detach:()=>detach(k),
   placeDel:()=>{const n=S.places.findIndex(p=>p.id===k);if(n<0)return;const p=S.places[n];S.places.splice(n,1);save();closeSheet();render();UI.undo=()=>{S.places.splice(n,0,p);save();render()};toast(`${esc(p.name)} gelöscht. <button class="tb" data-a="undo">Rückgängig</button>`,6000)},
   exAdd:()=>exAddSheet(+k),
-  toOrte:()=>{go('orte',[]);setTimeout(()=>$('#q')?.focus(),150)},
+  toOrte:()=>addPlaceSheet(),
   qRun:()=>runSearch(),qClear:()=>{UI.q='';UI.res=null;render()},
   resPick:()=>resSheet(+k),
   resAdd:()=>{const x=UI.res.list[+k];const m=D.m;const p=newPlace(x,m==='etappe'?'wei':'inbox');UI.res.list.splice(+k,1);if(m==='plan')return planSheet(p.id);if(m==='etappe'){UI.sa={q:'',res:null,pid:p.id,after:null,nights:2};return stageAddSheet()}closeSheet();render();toast(`${esc(p.name)} ist als Idee gespeichert.`)},
@@ -4448,7 +4466,7 @@ function giSheet(){const G=UI.gi=UI.gi||{txt:'',res:null};
  sheet(`<div class="sht">Aus Google Maps importieren</div><div class="mut" style="margin:4px 0 10px;line-height:1.45">Links einfügen, einer pro Zeile – auch Kurzlinks wie maps.app.goo.gl. Ganze Listen: unter <a href="https://takeout.google.com/" target="_blank" rel="noopener" style="color:var(--acc)">takeout.google.com</a> nur „Gespeichert“ exportieren und die CSV-Datei der Liste wählen; „Gespeicherte Orte.json“ geht auch.</div>
  <textarea class="fld" id="giTxt" rows="4" placeholder="https://maps.app.goo.gl/…" style="width:100%;font-size:13.5px;line-height:1.45">${esc(G.txt)}</textarea>
  <div style="display:flex;gap:8px;margin-top:10px"><button class="btn sm p" data-a="giRun">${ic('search',15)}Links prüfen</button><label class="btn sm" style="cursor:pointer">${ic('ul',15)}Datei wählen<input type="file" id="giFile" accept=".csv,.json,.geojson,text/csv,application/json" hidden></label></div>
- <div id="giRes">${giResHtml()}</div><div class="small mut" style="margin:10px 2px 0;line-height:1.45">Importierte Orte landen als Ideen unter Orte; Bewertungen holt die App danach automatisch.</div>`);
+ <div id="giRes">${giResHtml()}</div><div class="small mut" style="margin:10px 2px 0;line-height:1.45">Je Ort wählt ihr: als Idee merken, als Ausflug zur nächsten Etappe oder als neue Etappe. Bewertungen holt die App danach automatisch.</div>`);
  const t=$('#giTxt');if(t)t.oninput=e=>{G.txt=e.target.value};const f=$('#giFile');if(f)f.onchange=e=>{const fl=e.target.files[0];if(!fl)return;fl.text().then(tx=>{let items=[];try{items=giFromFile(tx,fl.name)}catch(err){toast('Datei konnte nicht gelesen werden: '+esc(err.message));return}if(!items.length){toast('Keine Orte in der Datei gefunden.');return}giRun(items)})}}
 const giPaint=()=>{const e=$('#giRes');if(e)e.innerHTML=giResHtml()};
 async function giRun(items){const G=UI.gi;G.res='load';giPaint();const out=[];
@@ -9592,6 +9610,83 @@ function shFootFix(){const s=$('#sheet');if(!s)return;const kids=[...s.children]
  const items=[];run.forEach(c=>{if(c===foot)items.push(...foot.children);else items.push(c)});items.forEach(c=>foot.appendChild(c));if(s.lastElementChild!==foot)s.appendChild(foot)}
 sheet=(s0=>function(){const r=s0.apply(this,arguments);try{shFootFix()}catch(e){console.warn(e)}return r})(sheet);
 try{new MutationObserver(()=>{try{shFootFix()}catch(e){}}).observe(document.getElementById('sheet'),{childList:true})}catch(e){}
+
+// ===================== „Ort hinzufügen“ vereinheitlicht: eine Suche, danach Idee · Ausflug · Etappe =====================
+// Gleiche Live-Suche wie bei Etappen (erst Land, dann Reiseländer, dann Welt) – die Entscheidung kommt erst beim Treffer.
+LSC.add={sync:()=>{},
+ tier:LSC.sa.tier,
+ paint(S0){const R=saRef();const n=norm(S0.q.trim());const lab=[R.rc?`In ${esc(country(R.rc).name)}`:'In der Nähe','In euren Reiseländern','Weltweit'];
+  const loc=S.places.filter(p=>p.country!=='_ext'&&(!n||norm(p.name+' '+(p.region||'')).includes(n))).map(p=>({p,t:this.tier(p,R),km:R.c?hav(R.c,p):null})).sort((a,b)=>(a.t-b.t)||((a.km??1e9)-(b.km??1e9)));
+  const st=p=>{const s=pState(p);return s==='Eingeplant'?'Ausflug':s};
+  const L=loc.slice(0,n?12:6).map(({p,t})=>({_t:t,_h:row({icn:pState(p)==='Etappe'?'route':'pin',t:esc(p.name),s:`Gespeichert · ${esc(st(p))} · ${cname(p.country)}`,a:`data-a="place" data-k="${p.id}"`})}));
+  if(!n)return L.length?lsGroups(L,[`Eure Orte · ${lab[0].replace('In ','')}`,'Eure Orte · andere Reiseländer','Eure Orte · weltweit']):'';
+  const W=(S0.wq?lsNoDup(S0.web,loc.map(o=>o.p)):[]).map((x,k)=>({x,k,_t:this.tier(x,R)})).sort((a,b)=>a._t-b._t).slice(0,12).map(o=>({_t:o._t,_h:row({icn:o.x.google?'star':'globe',t:esc(o.x.name),s:esc(o.x.type||''),a:`data-a="lsAdd" data-k="add" data-n="${o.k}"`})}));
+  return (L.length?lsGroups(L,['Gespeichert · '+lab[0].replace('In ',''),'Gespeichert · Reiseländer','Gespeichert · weltweit']):'')+(W.length?lsGroups(W,lab):'')+lsWebState(S0)+(!L.length&&!W.length&&!S0.busy&&S0.wq?`<div class="lsbusy">Keine Treffer. Tipp: „Suchen“ auf der Tastatur sucht gründlicher.</div>`:'')},
+ web:(q,full)=>LSC.sa.web(q,full),
+ pick(k){const x=(LS.add.web||[])[k];if(!x)return;UI.res={q:LS.add.q,list:[x]};resSheet(0)}};
+function addPlaceSheet(){if(!LS.add||!UI.shBacking)LS.add={q:''};LS.add.open=true;
+ sheet(`<div class="sht">Ort hinzufügen</div><div class="mut" style="margin:4px 0 12px">Suchen – danach als Idee merken, als Ausflug oder als Etappe einplanen</div>${lsBox('add','Ort, Sehenswürdigkeit, Stadt …')}`);lsPaint('add');if(LS.add.q.trim().length>=3&&!LS.add.wq)lsRun('add',LS.add.q)}
+// Hinzufügen: ein Eintrag „Ort“ statt „Ort“ und „Etappe“; Texte vollständig
+plusSheet=function(){sheet(`<div class="sht">Hinzufügen</div><div class="mut" style="margin:4px 0 14px">Ein Ablauf für alles Neue</div><div class="card g5grp">${[['book','Buchung einlesen','Mail, PDF oder Screenshot – Claude liest sie aus','plusBk'],['pin','Ort','suchen, dann als Idee, Ausflug oder Etappe','addPlace'],['img','Fotos','zu einer Etappe oder einem Transfer','mdQuickOpen'],['wallet','Ausgabe','Betrag, Währung, Kategorie','expense']].map(([i,t,s,a])=>`<button class="g5r" data-a="${a}"><span class="ic n">${ic(i,16,2)}</span><span class="sp"><span class="t">${t}</span><span class="s">${s}</span></span>${ic('chev',15,2.2)}</button>`).join('')}</div>`)};
+Object.assign(window.KIA,{addPlace:()=>addPlaceSheet()});
+// Zurück vom Treffer zur Suche
+addPlaceSheet=(f0=>function(){const r=f0.apply(this,arguments);try{if(sheetOpen())UI.shRe={f:'addPlaceSheet',a:[]}}catch(e){}return r})(addPlaceSheet);
+window.addPlaceSheet=addPlaceSheet;
+
+// ===================== Suche mit klaren Kategorien · Herkunft jedes gespeicherten Orts =====================
+// Gespeicherte Orte = alles, was schon in der App ist. Sie werden nach Art gezeigt, nicht als „Eure Orte“:
+//  Gespeicherte Ideen · Aus Listen importiert · Als Ausflug eingeplant · Etappen eurer Route – danach „Neu“ aus dem Netz.
+const PL_CAT=[['idee','Gespeicherte Ideen'],['imp','Aus Listen importiert'],['aus','Als Ausflug eingeplant'],['etappe','Etappen eurer Route']];
+function plImp(p){return !!(p.src&&p.src.k==='gm')||/^gm:/.test(String(p.osm||''))}
+function plCat(p){const s=pState(p);if(s==='Etappe')return 3;if(s==='Eingeplant')return 2;return plImp(p)?1:0}
+function plSrcTxt(p){if(p.src&&p.src.k==='gm')return p.src.l?`aus Liste „${p.src.l}“`:'aus Google Maps';if(/^gm:/.test(String(p.osm||'')))return 'aus Google Maps';if(p.ki||p.ai)return 'KI-Vorschlag';return ''}
+function plSub(p,km){const s=pState(p);const k=exStageIdx(p);const parts=[];
+ if(s==='Eingeplant'&&k>=0)parts.push(esc(`Ausflug von ${pname(S.stages[k])}${p.planned?' · '+dl(pd(p.planned)):''}`));
+ else if(s==='Etappe'){const st=S.stages.find(x=>x.placeId===p.id);if(st)parts.push(`Etappe ${stageNo()[st.id]}`)}
+ const src=plSrcTxt(p);if(src&&s!=='Etappe')parts.push(esc(src));parts.push(cname(p.country));if(km!=null)parts.push(`${Math.round(km).toLocaleString('de-DE')} km`);return parts.join(' · ')}
+// gespeicherte Orte nach Kategorie, innerhalb nach Land und Nähe
+function lsSaved(list,R,tierOf,act,limit){const it=list.map(p=>({p,c:plCat(p),t:tierOf(p),km:R&&R.c?hav(R.c,p):null})).sort((a,b)=>(a.c-b.c)||(a.t-b.t)||((a.km??1e9)-(b.km??1e9)));
+ const per={};const L=[];it.forEach(o=>{per[o.c]=(per[o.c]||0)+1;if(per[o.c]>limit)return;L.push({_t:o.c,_h:row({icn:o.c===3?'route':o.c===2?'pin':o.c===1?'ul':'star',t:esc(o.p.name),s:plSub(o.p,null),a:act(o.p)})})});
+ return L.length?lsGroups(L,PL_CAT.map(x=>x[1])):''}
+LSC.add.paint=function(S0){const R=saRef();const n=norm(S0.q.trim());const lab=[R.rc?`Neu · in ${esc(country(R.rc).name)}`:'Neu · in der Nähe','Neu · in euren Reiseländern','Neu · weltweit'];
+ const loc=S.places.filter(p=>p.country!=='_ext'&&(!n||norm(p.name+' '+(p.region||'')).includes(n)));
+ const saved=lsSaved(loc,R,p=>LSC.sa.tier(p,R),p=>`data-a="place" data-k="${p.id}"`,n?8:4);
+ if(!n)return saved||`<div class="lsbusy">Tippen, um Orte zu suchen – gespeicherte zuerst, dann neue aus dem Netz.</div>`;
+ const W=(S0.wq?lsNoDup(S0.web,loc):[]).map((x,k)=>({x,k,_t:LSC.sa.tier(x,R)})).sort((a,b)=>a._t-b._t).slice(0,12).map(o=>({_t:o._t,_h:row({icn:o.x.google?'star':'globe',t:esc(o.x.name),s:esc(o.x.type||''),a:`data-a="lsAdd" data-k="add" data-n="${o.k}"`})}));
+ return saved+(W.length?lsGroups(W,lab):'')+lsWebState(S0)+(!saved&&!W.length&&!S0.busy&&S0.wq?`<div class="lsbusy">Keine Treffer. Tipp: „Suchen“ auf der Tastatur sucht gründlicher.</div>`:'')};
+
+// ===================== Import aus Google Maps: je Ort Idee · Ausflug · Etappe =====================
+function giNear(x){if(x.lat==null)return null;let best=null;stagesDated().filter(d=>!d.gap).forEach(d=>{const p=byId(S.stages[d.i].placeId);if(!p||p.lat==null)return;const km=hav(p,x);if(!best||km<best.km)best={i:d.i,km}});return best}
+const GI_AS=[['idee','Idee'],['aus','Ausflug'],['etappe','Etappe']];
+giResHtml=function(){const G=UI.gi;const R=G.res;if(R==='load')return `<div class="card"><div class="empty small"><span class="spin"></span> ${esc(G.prog||'')}</div></div>`;if(!R||!R.length)return '';
+ R.forEach(x=>{if(!x.err){if(!x.as)x.as='idee';if(x.nr===undefined)x.nr=giNear(x)}});const ok=R.filter(x=>!x.err);const on=ok.filter(x=>x.on);
+ const cnt=k=>on.filter(x=>x.as===k).length;const all=on.length&&on.every(x=>x.as===on[0].as)?on[0].as:'';
+ let h=`<div class="g5sec" style="margin-top:14px">Gefunden<span class="r mut">${ok.length} von ${R.length}${G.list?` · Liste „${esc(G.list)}“`:''}</span></div>
+ <div class="card g5grp"><div class="g5r cwcol"><span class="t">Alle übernehmen als</span><div class="seg">${GI_AS.map(([k,l])=>`<button type="button" class="${all===k?'on':''}" data-a="giAll" data-k="${k}">${l}</button>`).join('')}</div><span class="s">Ausflug: zur nächsten Etappe, Tag wählt ihr später · Etappe: danach Position und Nächte je Ort</span></div></div>
+ <div class="card g5grp" style="margin-top:10px">`;
+ h+=R.map((x,i)=>{if(x.err)return `<div class="g5r"><span class="ic o">${ic('alert',16,2)}</span><span class="sp"><span class="t" style="word-break:break-all">${esc(String(x.src).slice(0,80))}</span><span class="s" style="color:var(--warn)">${esc(x.err)}</span></span></div>`;
+  const nr=x.nr;const far=nr&&nr.km>80;const sub=x.as==='aus'?(nr?`Ausflug von ${esc(pname(S.stages[nr.i]))} · ${Math.round(nr.km).toLocaleString('de-DE')} km${far?' · weit weg':''}`:'keine Etappe gefunden'):x.as==='etappe'?'neue Etappe · Position und Nächte danach':(x.country&&x.country!=='_ext'?cname(x.country)+(S.countries.some(c=>c.id===x.country)?'':' · Land nicht in der Reise'):'Land unbekannt');
+  return `<div class="gir${x.on?'':' off'}"><button class="gitg" data-a="giTog" data-k="${i}" aria-label="${x.on?'abwählen':'auswählen'}"><span class="ic${x.on?' on':' n'}">${ic(x.on?'check':'plus',15,2.4)}</span></button><span class="sp"><span class="t">${esc(x.name)}</span><span class="s"${far&&x.as==='aus'?' style="color:var(--warn)"':''}>${sub}${x.ex?' · schon vorhanden: '+esc(x.ex.name):''}</span>${x.on?`<span class="giseg">${GI_AS.map(([k,l])=>`<button type="button" class="${x.as===k?'on':''}" data-a="giAs" data-k="${i}" data-v="${k}" ${k==='aus'&&!nr?'disabled':''}>${l}</button>`).join('')}</span>`:''}</span></div>`}).join('');
+ h+=`</div>`;const parts=[[cnt('idee'),'Idee','Ideen'],[cnt('aus'),'Ausflug','Ausflüge'],[cnt('etappe'),'Etappe','Etappen']].filter(p=>p[0]).map(p=>`${p[0]} ${p[0]===1?p[1]:p[2]}`);
+ h+=btns(`<button class="btn p" style="flex:1" data-a="giOk" ${on.length?'':'disabled'}>${on.length?`Übernehmen · ${parts.join(', ')}`:'Nichts ausgewählt'}</button>`);return h};
+// Listenname aus der Datei merken
+giSheet=(g0=>function(){const r=g0.apply(this,arguments);try{const f=$('#giFile');if(f&&f.onchange){const o=f.onchange;f.onchange=e=>{const fl=e.target.files&&e.target.files[0];if(fl)UI.gi.list=fl.name.replace(/\.[^.]+$/,'').replace(/[_]+/g,' ').trim();return o(e)}}}catch(e){}return r})(giSheet);
+function giApply(){const G=UI.gi;const R=(G.res||[]).filter(x=>!x.err&&x.on);const src={k:'gm',l:G.list||null};let n={idee:0,aus:0,etappe:0};const q=[];
+ R.forEach(x=>{const p=newPlace({name:x.name,lat:x.lat,lon:x.lon,cc:x.country!=='_ext'?x.country:'',region:x.region||'',cats:x.cats,osm:x.osm,gUri:x.gmUrl||undefined},x.as==='etappe'?'wei':'inbox');p.src=src;if(x.note)p.note=x.note;
+  if(x.as==='aus'&&x.nr){const st=S.stages[x.nr.i];if(st){UI._exStage=st.id;try{attachTo(p,st.placeId)}finally{UI._exStage=null}p.planned=null}n.aus++}
+  else if(x.as==='etappe'){q.push(p.id);n.etappe++}else n.idee++});
+ save();UI.gi=null;const msg=[n.idee&&`${n.idee} ${n.idee===1?'Idee':'Ideen'}`,n.aus&&`${n.aus} ${n.aus===1?'Ausflug':'Ausflüge'}`,n.etappe&&`${n.etappe} ${n.etappe===1?'Etappe':'Etappen'} folgen`].filter(Boolean).join(', ');
+ if(q.length){UI.giQ=q.slice(1);UI.sa={q:'',res:null,pid:q[0],after:null,nights:2};stageAddSheet();toast(`Übernommen: ${msg}. Jetzt Position und Nächte – Etappe 1 von ${q.length}.`,6000)}
+ else{closeSheet();UI.keepY=true;render();toast(`Übernommen: ${msg}.`)}
+}
+// nach jeder neuen Etappe die nächste aus dem Import
+stageAddDo=(s0=>function(){const r=s0.apply(this,arguments);try{if(UI.giQ&&UI.giQ.length){const id=UI.giQ.shift();setTimeout(()=>{UI.sa={q:'',res:null,pid:id,after:null,nights:2};stageAddSheet()},400)}else UI.giQ=null}catch(e){}return r})(stageAddDo);
+Object.assign(window.KIA,{
+ giOk:()=>giApply(),
+ giAs:(el)=>{const x=UI.gi.res[+el.dataset.k];if(x&&!el.disabled){x.as=el.dataset.v;giPaint()}},
+ giAll:(el)=>{(UI.gi.res||[]).forEach(x=>{if(!x.err&&x.on){x.as=el.dataset.k==='aus'&&!x.nr?'idee':el.dataset.k}});giPaint()}});
+// Seite Orte: das Suchfeld öffnet dieselbe Suche („Ort hinzufügen“)
+vOrte=(v0=>function(){UI.q='';let h=v0.apply(this,arguments);try{h=h.replace(/<form id="qf"[\s\S]*?<\/form>/,`<button class="orqb" data-a="addPlace">${ic('search',19)}<span>Ort suchen oder hinzufügen …</span></button>`).replace('gespeicherte Listen als Ideen übernehmen','als Idee, Ausflug oder Etappe übernehmen')}catch(e){console.warn(e)}return h})(vOrte);
 // ---------- Start ----------
 applyTheme();
 (function start(){let raw=null;try{raw=localStorage.getItem(STORE)}catch(e){}
