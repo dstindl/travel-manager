@@ -1276,6 +1276,22 @@ a.g5r.dmsrc{text-decoration:none}
 .cwrad i{width:10px;height:10px;border-radius:50%;background:transparent}
 .cwop.on .cwrad{border-color:var(--ki)}
 .cwop.on .cwrad i{background:var(--ki)}
+.glg2 .ln.p{border-top:1.8px solid var(--ki)}
+.gcv .gcvb{padding:12px 12px 8px;border-top:1px solid var(--line2)}
+.grd{margin:0 2px 8px;min-height:58px}
+.grd1{display:flex;align-items:baseline;justify-content:space-between;gap:8px;font-size:12.5px}
+.grd1 b{font-weight:700;color:var(--ink)}
+.grd1 span{font-size:11.5px;color:var(--ink3);text-align:right}
+.grg{display:grid;grid-template-columns:repeat(3,1fr);gap:8px;margin-top:6px}
+.grg.g2{grid-template-columns:repeat(2,1fr)}
+.grc{display:flex;flex-direction:column;gap:1px;padding:6px 8px;border-radius:10px;background:var(--chip)}
+.grc span{font-size:11px;color:var(--ink3)}
+.grc b{font-size:13.5px;font-weight:700;color:var(--ink);white-space:nowrap}
+.grc b.caneg{color:var(--err)}
+.grc b.capos{color:var(--ok)}
+.gcv .gcvb{-webkit-user-select:none;user-select:none}
+.glg2 .ln.p{border-top:1.8px solid var(--ink3)}
+.ghint{text-align:center;font-size:11px;color:var(--ink3);margin:6px 0 2px}
 </style></head><body>
 <main id="main"></main>
 <button class="fab" id="fab" data-a="plus" hidden aria-label="Hinzufügen"></button>
@@ -2159,8 +2175,9 @@ function prCands(c){const out=[];S.stages.forEach((st,i)=>{if(st.gap||st.country
    Etappen-Assistent, KI-Zentrale. Arbeitet mit denselben Reisedaten wie 0.81.
    Vor der ersten Änderung eines Tages wird eine Tagessicherung angelegt.
    ====================================================== */
-const APP_VERSION='0.92_53';
+const APP_VERSION='0.92_54';
 const CHANGELOG=[
+ {v:'0.92_54',d:'06.12.2026',items:['Verlauf: Linie seitlich ziehen oder antippen – oben stehen für den Tag „bisher“ bzw. „Prognose“, Plan und Abweichung; der gewählte Tag bleibt stehen','Neu: Plan als graue Soll-Linie – was die Reise laut Etappen und Preisdaten ohne eure Ausgaben gekostet hätte; einmal fixiert, ändert er sich nicht mehr','Plan wird zum Reisebeginn automatisch fixiert, oder ihr fixiert ihn jederzeit selbst (Zeile oben in der Karte); im Plan-Blatt Summe je Kategorie, neu fixieren oder entfernen mit Rückgängig']},
  {v:'0.92_53',d:'06.12.2026',items:['„Annahmen ändern“ ist jetzt ein Assistent in 5 Schritten: Unterkunft (mit Richtwert, was Reisende in euren Ländern zahlen), Transfers, Tagesausgaben (euer Tagesprofil mit Wirkung je Land), Puffer und Überblick','Überblick: neue Prognose mit euren Einstellungen, jede Annahme antippbar; geändert wird erst beim Speichern','Alle Analyse-Optionen mit Kosten: Nur speichern, Neues und Geändertes suchen, Nicht ermittelbare erneut versuchen, Alles neu suchen – die sinnvolle ist mit Rahmen empfohlen und vorausgewählt','Geänderte Obergrenze sucht nur Unterkünfte neu, geänderte Transfer-Vorliebe nur Transfers (statt aller Posten); bisherige Preise bleiben gültig','Gesenkte Obergrenze wirkt sofort in der Prognose']},
  {v:'0.92_52',d:'06.12.2026',items:['Prognose nach Methode statt Schätzung: Tagesausgaben je Land = Mittel aus zwei unabhängigen Methoden – was Reisende ausgeben (BudgetYourTrip) und Preise vor Ort (Numbeo) × euer Tagesprofil. Gleiche Eingaben ergeben immer denselben Wert','Euer Tagesprofil (Streetfood, Restaurant, Kaffee, Taxi …) je Stufe einstellbar; Detail je Land zeigt beide Rechnungen mit Quelle und „einig“ bzw. „uneinig“ (über 30 % Abweichung)','Lernt aus euren Ausgaben: ab Reisebeginn zählen die erfassten Tage im Land mit (nach 7 Tagen zur Hälfte), noch nicht besuchte Länder bekommen euren bisherigen Faktor','Ohne gefundenen Preis wird nicht mehr geraten: Unterkunft = Median gefundener Preise im Land bzw. Ø Doppelzimmer laut Reisenden, Transfer = Strecke × Median €/km, Ausflug = Median gefundener Preise – jeder Posten zeigt seine Rechnung','Prognose mit Spanne (z. B. 10.500–14.000 €); Rubriken „Preis gefunden“, „methodisch“, „eigener Betrag“, „grob“','Claude schätzt keine Tagessätze mehr; für Länder ohne hinterlegte Daten werden nur nachgeschlagene Numbeo- und BudgetYourTrip-Werte mit Quelle übernommen']},
  {v:'0.92_51',d:'06.12.2026',items:['Tagesausgaben stabil: Claude bekommt eine eindeutige Definition (pro Tag für beide zusammen, ohne Unterkunft, ohne Transfers und Ausflüge) und muss den Satz aufschlüsseln (Essen · Fahrten vor Ort · Sonstiges)','Gültiger Preis = Median aus 3 Läufen statt Mittelwert – ein einzelner Ausreißer (z. B. „pro Person“ statt „für beide“) verschiebt nichts mehr','Bei abgelaufenen Preisen und „Alles neu“ bekommt Claude den bisherigen Wert als Anker','Tagesausgaben-Details zeigen den Tagessatz je Land mit Aufschlüsselung und Herkunft']},
@@ -9292,6 +9309,71 @@ caRun=(r0=>function(){caSigMig();return r0.apply(this,arguments)})(caRun);
 caChanged=(c0=>function(){caSigMig();return c0.apply(this,arguments)})(caChanged);
 // Obergrenze wirkt sofort: gefundene oder berechnete Unterkunftspreise nie über der Grenze der Stufe
 caVal=(v0=>function(it,t,all){const r=v0.apply(this,arguments);if(it.k==='u'&&(r.src==='KI'||r.src==='Methode')&&it.n){const as=caAs();const cap=[as.hl,as.hm,as.hh][CA_I[t]??1]*it.n;if(cap>0&&r.v>cap)return Object.assign({},r,{v:cap,how:(r.how?r.how+' · ':'')+'auf eure Obergrenze begrenzt'})}return r})(caVal);
+
+// ===================== Verlauf: Linie ziehbar · fixierter Plan als Soll-Linie =====================
+// Plan = was laut Etappen und Preisdaten „normal“ gewesen wäre – ohne eure Ausgaben, einmal fixiert (von Hand oder automatisch zum Reisebeginn).
+// Danach bleibt er unverändert: Umbuchungen, teurere Tage oder Sparen zeigen sich als Abweichung zwischen Plan und echtem Verlauf.
+const GC_K=['u','t','a','d','b'];
+function gCurveData(G,R,opt={}){const ds=stagesDated().filter(d=>!d.gap);if(!ds.length)return null;const start=ds[0].from;const N=Math.max(1,Math.round((ds[ds.length-1].to-start)/864e5));
+ const per={};GC_K.forEach(k=>per[k]=new Array(N+1).fill(0));const at=dt=>Math.max(0,Math.min(N,Math.round((pd(dt)-start)/864e5)));const t=G.t;const all=caItems();let est=0;
+ all.forEach(x=>{const r=caVal(x,t,all);const v=r.v||0;if(r.src!=='fest')est+=v;if(x.k==='u'&&x.n){for(let q=0;q<x.n;q++)per.u[Math.min(N,at(x.date)+q)]+=v/x.n}else if(per[x.k])per[x.k][at(x.date)]+=v});
+ const P=!!opt.plan;const ex={};if(!P)(S.expenses||[]).forEach(e=>{if(!e.date||/Unterkunft/.test(e.cat||'')||e.date>G.tIso)return;ex[e.date]=(ex[e.date]||0)+(eurOf(e,'amt')||0)});
+ const DMR=dmRates(t);ds.forEach(d=>{const rr=DMR(S.stages[d.i].country);const r=P?rr.mean:rr.v;stayDays(d).forEach(x=>{const di=iso(x);const sp=ex[di]||0;const v=P?r:di<G.tIso?sp:di===G.tIso?Math.max(sp,r):r;per.d[at(di)]+=v;if(P)est+=v})});
+ const ti=P?0:Math.round((new Date(G.tIso+'T12:00:00')-start)/864e5);
+ if(P){const b=est*caAs().buf/100;for(let k=0;k<=N;k++)per.b[k]+=b/(N+1)}else{const fut=Math.max(1,N-Math.max(0,ti));for(let k=Math.max(0,ti);k<=N;k++)per.b[k]+=R.buf/(fut+1)}
+ let acc=0;const cum=per.u.map((_,k)=>acc+=GC_K.reduce((a,c)=>a+per[c][k],0));return {per,cum,N,start,ti}}
+function planFreeze(auto){const t=UI.caT||'mid';const G=gData(t);const R=gSum(G,'all');const D=gCurveData(G,R,{plan:true});if(!D)return;
+ S.plan0={ts:Date.now(),t,s:iso(D.start),N:D.N,auto:!!auto,c:Object.fromEntries(GC_K.map(k=>[k,D.per[k].map(v=>Math.round(v*100)/100)]))};save()}
+// Plan auf die aktuellen Reisetage legen (Verschiebungen über das Datum ausgleichen)
+function planCum(start,N){const P=S.plan0;if(!P||!P.c)return null;const off=Math.round((pd(P.s)-start)/864e5);const tot=k=>GC_K.reduce((a,c)=>a+((P.c[c]||[])[k]||0),0);const n=P.N;
+ const pc=[];let acc=0;for(let k=0;k<=n;k++){acc+=tot(k);pc.push(acc)}return Array.from({length:N+1},(_,d)=>{const j=d-off;return j<0?0:j>n?pc[n]:pc[j]})}
+gCurve=function(G,R){const D=gCurveData(G,R);if(!D)return '';const {cum,N,start,ti}=D;const end=cum[N];const PC=planCum(start,N);const pEnd=PC?PC[N]:null;
+ const W=360,H=176,PL=6,PR=10,PT=18,PB=22;const maxY=Math.max(end,R.B||0,pEnd||0)*1.08||1;const xs=d=>PL+(W-PL-PR)*d/N;const ys=v=>PT+(H-PT-PB)*(1-v/maxY);
+ const step=[500,1000,2000,2500,5000,10000,20000].find(s=>maxY/s<=5)||50000;const endY=ys(end)+(R.B!=null&&Math.abs(ys(end)-ys(R.B))<16?18:-9);let grid='';
+ for(let v=step;v<maxY*0.92;v+=step){const gy=ys(v);grid+=`<line x1="${PL}" x2="${W-PR}" y1="${gy.toFixed(1)}" y2="${gy.toFixed(1)}" stroke="var(--line2)"/>${Math.abs(gy-3-endY)<14||(R.B!=null&&Math.abs(gy-ys(R.B))<12)?'':`<text x="${W-PR}" y="${(gy-3).toFixed(1)}" font-size="10" text-anchor="end" fill="var(--ink3)">${v>=1000?(v/1000).toLocaleString('de-DE')+' T€':v+' €'}</text>`}`}
+ const path=(A,a,b)=>A.slice(a,b+1).map((v,k)=>(k?'L':'M')+xs(a+k).toFixed(1)+' '+ys(v).toFixed(1)).join(' ');const tin=ti>=0&&ti<=N;const tc=Math.max(0,Math.min(N,ti));
+ const solid=ti>0?path(cum,0,Math.min(N,ti)):'';const dash=ti<N?path(cum,Math.max(0,Math.min(N,ti)),N):'';const fmt=d=>{const x=addDays(start,d);return String(x.getDate()).padStart(2,'0')+'.'+String(x.getMonth()+1).padStart(2,'0')+'.'};
+ UI.gCv={cum,PC,N,start,PL,PR,PT,PB,W,H,ti,maxY};const sel=UI.gSel!=null?Math.max(0,Math.min(N,UI.gSel)):null;const sx=sel!=null?xs(sel).toFixed(1):0;
+ const P=S.plan0;const fx=P?`<button class="g5r g5m gcvfx" data-a="planSheet"><span class="ic">${ic('flag',16,2)}</span><span class="sp"><span class="t">Plan fixiert am ${dmD(iso(new Date(P.ts)))}</span><span class="s">Soll-Linie ohne eure Ausgaben · ${esc(CA_T[CA_I[P.t]??1][1])}${P.auto?' · zum Reisebeginn':''}</span></span>${ic('chev',15,2.2)}</button>`:`<button class="g5r g5m gcvfx" data-a="planFix"><span class="ic">${ic('flag',16,2)}</span><span class="sp"><span class="t">Plan fixieren</span><span class="s">Soll-Linie für den Vergleich mit dem echten Verlauf – sonst automatisch zum Reisebeginn</span></span>${ic('chev',15,2.2)}</button>`;
+ return `<div class="gh3">Verlauf</div><div class="card g5grp gcv">${fx}<div class="gcvb"><div id="gRead" class="grd">${gReadH(sel!=null?sel:N)}</div>
+ <svg id="gChart" width="${W}" height="${H}" viewBox="0 0 ${W} ${H}" style="display:block;max-width:100%;overflow:visible;touch-action:pan-y">${grid}
+ ${R.B!=null?`<line x1="${PL}" x2="${W-PR}" y1="${ys(R.B).toFixed(1)}" y2="${ys(R.B).toFixed(1)}" stroke="var(--ink)" stroke-width="1.3" stroke-dasharray="4 3"/><text x="${PL+2}" y="${(ys(R.B)-5).toFixed(1)}" font-size="10.5" fill="var(--ink2)">Budget ${gE(R.B)}</text>`:''}
+ ${tin?`<line x1="${xs(tc).toFixed(1)}" x2="${xs(tc).toFixed(1)}" y1="${PT-4}" y2="${H-PB}" stroke="var(--ink3)" stroke-dasharray="2 3"/><text x="${xs(tc).toFixed(1)}" y="${H-6}" font-size="10" text-anchor="middle" fill="var(--ink2)">heute</text>`:''}
+ ${PC?`<path d="${path(PC,0,N)}" fill="none" stroke="var(--ink3)" stroke-width="1.8" stroke-linejoin="round"/>`:''}
+ ${solid?`<path d="${solid}" fill="none" stroke="var(--acc)" stroke-width="2.4" stroke-linejoin="round"/>`:''}${dash?`<path d="${dash}" fill="none" stroke="var(--acc)" stroke-width="2" stroke-dasharray="5 4" stroke-linejoin="round"/>`:''}
+ ${tin&&ti>0?`<circle cx="${xs(tc).toFixed(1)}" cy="${ys(cum[tc]).toFixed(1)}" r="4" fill="var(--acc)" stroke="var(--card)" stroke-width="2"/>`:''}<circle cx="${xs(N).toFixed(1)}" cy="${ys(end).toFixed(1)}" r="4" fill="var(--card)" stroke="var(--acc)" stroke-width="2"/><text x="${xs(N)-4}" y="${(ys(end)+(R.B!=null&&Math.abs(ys(end)-ys(R.B))<16?18:-9)).toFixed(1)}" font-size="11" font-weight="600" text-anchor="end" fill="var(--ink)">${gE(end)}</text>
+ ${tin?'':`<text x="${PL}" y="${H-6}" font-size="10" fill="var(--ink3)">${fmt(0)}</text>`}${tin&&xs(tc)>60?`<text x="${PL}" y="${H-6}" font-size="10" fill="var(--ink3)">${fmt(0)}</text>`:''}<text x="${W-PR}" y="${H-6}" font-size="10" text-anchor="end" fill="var(--ink3)">${fmt(N)}</text>
+ <line id="gX" x1="${sx}" x2="${sx}" y1="${PT-4}" y2="${H-PB}" stroke="var(--ink)" stroke-width="1" visibility="${sel!=null?"visible":"hidden"}"/><circle id="gXa" r="4.5" cx="${sx}" cy="${sel!=null?ys(cum[sel]).toFixed(1):0}" fill="var(--acc)" stroke="var(--card)" stroke-width="2" visibility="${sel!=null?"visible":"hidden"}"/><circle id="gXp" r="4" cx="${sx}" cy="${sel!=null&&PC?ys(PC[sel]).toFixed(1):0}" fill="var(--ink3)" stroke="var(--card)" stroke-width="2" visibility="${sel!=null&&PC?"visible":"hidden"}"/></svg>
+ <div class="glg2"><span><i class="ln"></i>Ist</span><span><i class="ln d"></i>geplant</span>${PC?'<span><i class="ln p"></i>Plan</span>':''}${R.B!=null?'<span><i class="ln b"></i>Budget</span>':''}</div><div class="ghint">Linie seitlich ziehen oder antippen für einen Tag</div></div></div>`};
+// Ablesung: Tag, echter Verlauf bzw. Prognose, Plan, Abweichung
+function gReadH(d){const C=UI.gCv;if(!C)return '';const x=addDays(C.start,d);const past=d<=C.ti;const v=C.cum[d];const pv=C.PC?C.PC[d]:null;
+ const head=`<div class="grd1"><b>${d===C.N?'Reiseende · ':''}${dl(x)}</b><span>Tag ${d+1} von ${C.N+1}</span></div>`;
+ const col=(l,val,cls)=>`<div class="grc"><span>${l}</span><b class="num${cls?' '+cls:''}">${val}</b></div>`;
+ if(pv==null)return head+`<div class="grg g2">${col(past?'bisher':'Prognose',gE(v))}${col('pro Tag Ø',gE(v/(d+1)))}</div>`;
+ const df=v-pv;const pc=pv>0?Math.round(df/pv*100):0;return head+`<div class="grg">${col(past?'bisher':'Prognose',gE(v))}${col('Plan',gE(pv))}${col('Abweichung',`${df>=0?'+':'−'}${gE(Math.abs(df))}${pv>0?` (${df>=0?'+':'−'}${Math.abs(pc)} %)`:''}`,Math.abs(df)<0.5?'':df>0?'caneg':'capos')}</div>`}
+function gCvAt(e){const sv=document.getElementById('gChart');const C=UI.gCv;if(!sv||!C)return;const r=sv.getBoundingClientRect();const sx=(e.clientX-r.left)*(C.W/r.width);
+ const d=Math.max(0,Math.min(C.N,Math.round((sx-C.PL)/(C.W-C.PL-C.PR)*C.N)));UI.gSel=d;const x=C.PL+(C.W-C.PL-C.PR)*d/C.N;const ys=v=>C.PT+(C.H-C.PT-C.PB)*(1-v/C.maxY);
+ const l=document.getElementById('gX');if(l){l.setAttribute('x1',x);l.setAttribute('x2',x);l.setAttribute('visibility','visible')}
+ const a=document.getElementById('gXa');if(a){a.setAttribute('cx',x);a.setAttribute('cy',ys(C.cum[d]));a.setAttribute('visibility','visible')}
+ const p=document.getElementById('gXp');if(p&&C.PC){p.setAttribute('cx',x);p.setAttribute('cy',ys(C.PC[d]));p.setAttribute('visibility','visible')}
+ const t=document.getElementById('gRead');if(t)t.innerHTML=gReadH(d)}
+// Ziehen: Finger auf dem Diagramm halten und seitlich bewegen (senkrecht scrollt die Seite weiter)
+document.addEventListener('pointerdown',e=>{const sv=e.target&&e.target.closest&&e.target.closest('#gChart');if(!sv||!UI.gCv)return;e.stopPropagation();UI.gDragOn=true;try{sv.setPointerCapture(e.pointerId)}catch(x){}gCvAt(e)},true);
+document.addEventListener('pointermove',e=>{if(!UI.gDragOn)return;gCvAt(e)},true);
+['pointerup','pointercancel'].forEach(n=>document.addEventListener(n,()=>{UI.gDragOn=false},true));
+function planSheet(){const P=S.plan0;if(!P)return;const tot=GC_K.reduce((a,c)=>a+(P.c[c]||[]).reduce((x,y)=>x+y,0),0);const L=[['u','Unterkunft'],['t','Transfers'],['a','Ausflüge'],['d','Tagesausgaben'],['b','Puffer']];
+ sheet(`<div class="sht">Plan (Soll-Linie)</div><div class="mut" style="margin:4px 0 12px;line-height:1.45">So viel hätte die Reise laut Etappen und Preisdaten gekostet – ohne eure Ausgaben, fixiert am ${dmD(iso(new Date(P.ts)))}. Der Plan ändert sich nicht mehr; Abweichungen zeigt der Verlauf.</div>
+ <div class="card g5grp"><button class="g5r g5m" data-a="planRefix"><span class="ic">${ic('flag',16,2)}</span><span class="sp"><span class="t">Neu fixieren</span><span class="s">heutigen Stand als Plan übernehmen</span></span>${ic('chev',15,2.2)}</button>
+ ${L.map(([k,l])=>`<div class="g5r"><span class="sp"><span class="t">${l}</span></span><b class="num">${gE((P.c[k]||[]).reduce((x,y)=>x+y,0))}</b></div>`).join('')}
+ <div class="g5r"><span class="sp"><span class="t" style="font-weight:700">Plan gesamt</span><span class="s">Stufe ${esc(CA_T[CA_I[P.t]??1][1])}</span></span><b class="num">${gE(tot)}</b></div>
+ <button class="g5r g5m" data-a="planDel"><span class="ic o">${ic('trash',16,2)}</span><span class="sp"><span class="t">Plan entfernen</span><span class="s">die Soll-Linie ausblenden</span></span></button></div>`)}
+Object.assign(window.KIA,{
+ planFix:()=>{planFreeze(false);UI.keepY=true;render();toast('Plan fixiert – ab jetzt zeigt der Verlauf die Abweichung.')},
+ planSheet:()=>planSheet(),
+ planRefix:()=>{const old=S.plan0;planFreeze(false);closeSheet();UI.keepY=true;render();UI.undo=()=>{S.plan0=old;save();UI.keepY=true;render()};toast('Plan neu fixiert. <button class="tb" data-a="undo">Rückgängig</button>',6000)},
+ planDel:()=>{const old=S.plan0;delete S.plan0;save();closeSheet();UI.keepY=true;render();UI.undo=()=>{S.plan0=old;save();UI.keepY=true;render()};toast('Plan entfernt. <button class="tb" data-a="undo">Rückgängig</button>',6000)}});
+// zum Reisebeginn automatisch fixieren, falls noch kein Plan existiert
+render=(r0=>function(){try{if(!S.plan0&&UI.tab==='geld'){const ds=stagesDated().filter(d=>!d.gap);if(ds.length&&iso(today())>=iso(ds[0].from)){planFreeze(true);setTimeout(()=>toast('Plan zum Reisebeginn fixiert – der Verlauf zeigt jetzt die Abweichung.',6000),300)}}}catch(e){console.warn(e)}return r0.apply(this,arguments)})(render);
 // ---------- Start ----------
 applyTheme();
 (function start(){let raw=null;try{raw=localStorage.getItem(STORE)}catch(e){}
