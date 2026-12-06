@@ -1518,6 +1518,29 @@ html.dark .shmenu{background:color-mix(in srgb,var(--ink) 7%,var(--card));box-sh
 .sgacts.n5{grid-template-columns:repeat(5,1fr)}.sgacts.n5 .sgact{text-align:center;line-height:1.2}
 .mapx{display:grid;grid-template-columns:1fr 1fr;gap:8px;margin-top:8px}.mapx .btn{margin:0;justify-content:center}
 .fbtn.mapx{display:grid;grid-template-columns:1fr 1fr;gap:8px;margin-top:8px}
+/* ---------- Einheitliche Bubbles (Karte und App) ---------- */
+:root{--idea:#C8417A;--log:#5F6368;--stg:#1F2326}html.dark{--idea:#F06C9B;--log:#A7ADB3;--stg:#ECEDEE}
+.bb{display:inline-flex;align-items:center;gap:4px;white-space:nowrap;pointer-events:auto}
+.bb .c{width:24px;height:24px;border-radius:50%;display:inline-flex;align-items:center;justify-content:center;color:#fff;border:2px solid #fff;box-sizing:border-box;box-shadow:0 1px 3px rgba(0,0,0,.3);position:relative;font:700 11px Inter,sans-serif;flex:none}
+html.dark .bb .c{border-color:#1b1c1d}
+.bb.stg .c{background:var(--stg);width:28px;height:28px;font-size:13px}html.dark .bb.stg .c{color:#111}
+.bb.stg.a .c{width:32px;height:32px;box-shadow:0 0 0 3px color-mix(in srgb,var(--acc) 45%,transparent),0 1px 3px rgba(0,0,0,.3)}
+.bb.exc .c{background:var(--acc)}.bb.idea .c{background:var(--idea)}.bb.log .c{background:var(--log)}html.dark .bb.log .c{color:#111}
+.bb.est .c{border-style:dashed;opacity:.85}
+.bb .st{position:absolute;right:-5px;top:-5px;width:13px;height:13px;border-radius:50%;border:1.5px solid #fff;box-sizing:border-box;display:flex;align-items:center;justify-content:center;color:#fff}
+html.dark .bb .st{border-color:#1b1c1d}
+.bb .st.g{background:var(--ok)}.bb .st.o{background:var(--warn)}
+.bb .xl{font-weight:600}.bb .xl .n{color:var(--ink3);font-weight:700;margin-right:4px}.bb .xl .n:empty{display:none}.bb .xl .n2{color:var(--ink3);font-weight:500}
+.bb.exc .xl .n{color:var(--acc)}
+.zlow .bb .xl{display:none}
+.mleg{position:absolute;left:10px;top:10px;z-index:500;background:var(--card);border-radius:12px;padding:6px 10px;display:flex;gap:10px;font:600 11px Inter,sans-serif;color:var(--ink2);box-shadow:0 2px 8px rgba(0,0,0,.15);pointer-events:none}
+.mleg.full{top:auto;bottom:calc(18px + env(safe-area-inset-bottom))}
+.mleg .bb .c{width:16px;height:16px;border-width:1.5px;box-shadow:none;font-size:9px}.mleg .bb.stg .c{width:16px;height:16px;font-size:9px}
+.mleg .bb .xl{background:none;box-shadow:none;padding:0;font-weight:600;color:var(--ink2);opacity:1}
+/* App: Bubble statt grauer Kachel */
+.ic0.bbx{background:none!important;width:34px;height:34px;display:flex;align-items:center;justify-content:center;flex:none}
+.ic0.bbx .bb .c,.bbi .bb .c{width:30px;height:30px;border:0;box-shadow:none;font-size:12.5px}
+.bbi{display:inline-flex;vertical-align:middle;margin-right:7px}.bbi .bb .c{width:20px;height:20px;font-size:10px}.bbi .bb .c svg{width:12px;height:12px}
 </style></head><body>
 <main id="main"></main>
 <button class="fab" id="fab" data-a="plus" hidden aria-label="Hinzufügen"></button>
@@ -2401,8 +2424,9 @@ function prCands(c){const out=[];S.stages.forEach((st,i)=>{if(st.gap||st.country
    Etappen-Assistent, KI-Zentrale. Arbeitet mit denselben Reisedaten wie 0.81.
    Vor der ersten Änderung eines Tages wird eine Tagessicherung angelegt.
    ====================================================== */
-const APP_VERSION='0.92_65';
+const APP_VERSION='0.92_66';
 const CHANGELOG=[
+ {v:'0.92_66',d:'06.12.2026',items:['Karte mit einheitlichen Bubbles: Etappe dunkel mit Nummer und Name, Ausflug grün mit Stecknadel und Nummer (1.1), Idee rosa mit Glühbirne','Unterkünfte mit Bett, Transfers mit ihrem Verkehrsmittel (Auto, Bus, Flug, Zug, Boot) und Nummer – beide grau, der kleine Punkt zeigt gebucht (grün) oder offen (gelb)','Legende Etappe · Ausflug · Idee auf der Karte (nur was gerade sichtbar ist)','Ideen ohne Ortsnummer; in der Kartenauswahl lässt sie sich einschalten und steht dann in Klammern hinter dem Namen','Dieselben Bubbles in der App: Orte, Ortssuche und Ort-Blatt; „Als Idee merken“ mit Glühbirne']},
  {v:'0.92_65',d:'06.12.2026',items:['Überall zwei Knöpfe: „Karte“ öffnet die App-Karte, „Google Maps“ wie bisher Google Maps – im Etappenkopf, bei Orten, Suchergebnissen, Unterkunft (Seite und Blatt) und Transfer','„Karte“ richtet die App-Karte auf das Ziel und markiert es; die passende Ebene (Ideen, Ausflüge, Unterkünfte, Transfers) und das Land werden dafür eingeblendet, eure gespeicherte Kartenauswahl bleibt','Transfer: „Karte“ zeigt die ganze Strecke','Übersicht „Als Nächstes“: neben „Navigieren“ auch „Karte“']},
  {v:'0.92_64',d:'06.12.2026',items:['Etappe: Umschalter „Planung | Tage“ im Kopf. Während ihr in der Etappe seid, öffnet die Seite mit „Tage“, sonst mit „Planung“; eure Wahl bleibt beim Wiederöffnen','Planung als eine Liste statt „Nächster Schritt“ und vier Kacheln: Anreise, Unterkunft, Ausflüge und Kosten je eine Zeile, voll lesbar, Status am Symbol (grün erledigt, gelb offen). Der nächste offene Schritt ist in der Liste markiert und hat seine Knöpfe direkt dabei','Die Weiterreise steht abgesetzt unter „Nächste Etappe“ – sie zählt zum Ring der nächsten Etappe','Tage als Karte mit „In den Kalender“ oben; Namen in den Tagen werden nicht mehr abgeschnitten']},
  {v:'0.92_63',d:'06.12.2026',items:['Transfer, Unterkunft, Ausflüge und Transfer zum Ausflug: Umschalter „Euer … | Vorschläge“ jetzt schmal direkt unter dem Titel. Behoben: seit 0.92_56 fehlte der Umschalter, alles stand untereinander und bei Unterkunft und Ausflügen fehlten die Vorschläge','Eingaben in Karten mit Überschrift und Trennlinien – Transfer: Fahrt, Strecke, Buchung, Notiz · Unterkunft: Unterkunft, Aufenthalt, Buchung, Kosten, Notiz · Transfer zum Ausflug: Fahrt, Buchung, Notiz','Funktionen oben in der passenden Karte (Buchung einlesen, Bestätigung, Buchung öffnen, In Maps); Teilstrecke, Verschieben und Entfernen im •••-Menü oben; unten nur noch Speichern und Abbrechen','Vorschläge als eine Karte: Stand der Suche oben, „Neu suchen“ rechts, Optionen mit Trennlinien, „Alle vergleichen“ unten; im Vorschläge-Tab keine Speichern-Leiste']},
@@ -2713,7 +2737,7 @@ function vRoute(){const ds=stagesDated();const no=stageNo();const fi=focusStage(
 const TILES2={plain:{name:'Schlicht',max:16,url:d=>`https://server.arcgisonline.com/ArcGIS/rest/services/Canvas/World_${d?'Dark':'Light'}_Gray_Base/MapServer/tile/{z}/{y}/{x}`,lab:d=>`https://server.arcgisonline.com/ArcGIS/rest/services/Canvas/World_${d?'Dark':'Light'}_Gray_Reference/MapServer/tile/{z}/{y}/{x}`,attr:'© Esri, HERE, Garmin, OpenStreetMap'},
  osm:{name:'Straßen',max:19,url:()=>'https://tile.openstreetmap.org/{z}/{x}/{y}.png',attr:'© OpenStreetMap-Mitwirkende'},
  sat:{name:'Satellit',max:18,url:()=>'https://server.arcgisonline.com/ArcGIS/rest/services/World_Imagery/MapServer/tile/{z}/{y}/{x}',lab:()=>'https://server.arcgisonline.com/ArcGIS/rest/services/Reference/World_Boundaries_and_Places/MapServer/tile/{z}/{y}/{x}',attr:'© Esri, Maxar, Earthstar Geographics'}};
-function mapPref(){let o={};try{o=JSON.parse(localStorage.getItem('auszeit27_v2map')||'{}')}catch(e){}return Object.assign({tiles:'plain',stay:true,tr:true,ex:true,idea:false,rate:false,min:0},o)}
+function mapPref(){let o={};try{o=JSON.parse(localStorage.getItem('auszeit27_v2map')||'{}')}catch(e){}return Object.assign({tiles:'plain',stay:true,tr:true,ex:true,idea:false,rate:false,ids:false,min:0},o)}
 function mapPrefSet(k,v){const o=mapPref();o[k]=v;try{localStorage.setItem('auszeit27_v2map',JSON.stringify(o))}catch(e){}}
 const okLL=a=>Array.isArray(a)&&isFinite(a[0])&&isFinite(a[1])&&Math.abs(a[0])<=90&&Math.abs(a[1])<=180;
 function stageLL(i){const st=S.stages[i];const p=byId(st.placeId);const sl=st.stay&&st.stay.ll;if(sl&&p&&hav(p,sl)<120)return [sl.lat,sl.lon];return p?[p.lat,p.lon]:null}
@@ -2726,7 +2750,7 @@ function drawMap(){const el=$('#map');if(!el)return;if(!window.L){el.innerHTML='
  if(T.lab)L.tileLayer(T.lab(dark),{maxZoom:19,maxNativeZoom:T.max,pane:'overlayPane'}).addTo(MAP);
  const ds=stagesDated().filter(d=>!d.gap);const no=stageNo();const fi=focusStage();const pts=[];
  ds.forEach(d=>{const ll=stageLL(d.i);if(!okLL(ll))return;pts.push(ll);const a=d.i===fi;
-  const m=L.marker(ll,{icon:L.divIcon({className:'',html:`<div class="pinl ${a?'a':''}">${no[d.id]}</div>`,iconSize:a?[28,28]:[22,22],iconAnchor:a?[14,14]:[11,11]}),zIndexOffset:a?1000:500}).addTo(MAP);if(big&&m.on)m.on('click',()=>mapInfo('stage',d.i))});
+  const m=L.marker(ll,{icon:L.divIcon({className:'',html:big?bbH('stg'+(a?' a':''),no[d.id],esc(pname(S.stages[d.i]))):`<div class="pinl ${a?'a':''}">${no[d.id]}</div>`,iconSize:big?[0,0]:a?[28,28]:[22,22],iconAnchor:big?(a?[16,16]:[14,14]):a?[14,14]:[11,11]}),zIndexOffset:a?1000:500}).addTo(MAP);if(big&&m.on)m.on('click',()=>mapInfo('stage',d.i))});
  const ink=getComputedStyle(document.body).getPropertyValue('--ink2').trim()||'#5F6368';
  let sel=UI.rc&&UI.rc!=='all'?ds.filter(d=>d.country===UI.rc).map(d=>stageLL(d.i)).filter(okLL):pts.slice();
  if(big){try{sel=sel.concat(mapDetail(MAP,ds,P).filter(okLL))}catch(e){console.warn(e)}}else if(pts.length>1)L.polyline(pts,{color:ink,weight:1.6,dashArray:'5 6',opacity:.8}).addTo(MAP);
@@ -2739,7 +2763,7 @@ function mapTools(){const big=UI.view==='karte';return `<div class="mtools">${bi
 function vMapFull(){const cs=[...new Set(stagesDated().filter(d=>!d.gap).map(d=>d.country))];
  return `<div class="mapfull"><div id="map" class="full"></div><div class="mapbar"><button class="mtb" data-a="back" aria-label="Zurück">${ic('back',19)}</button><div class="chips" style="margin:0;padding:0 4px;flex:1"><button class="chip ${UI.rc==='all'?'on':''}" data-a="rc" data-k="all">Alle</button>${cs.map(c=>`<button class="chip ${UI.rc===c?'on':''}" data-a="rc" data-k="${c}">${cname(c)}</button>`).join('')}</div><button class="mtb" data-a="mapFilter" aria-label="Filter">${ic('layers',18)}</button></div><div class="mtools bot"><button class="mtb" data-a="mapFit" aria-label="Ausschnitt zurücksetzen">${ic('route',17)}</button><button class="mtb" data-a="mapLocate" aria-label="Mein Standort">${ic('locate',18)}</button></div></div>`}
 function mapFilterSheet(){const P=mapPref();const t=(k,l,ico)=>`<button class="chip ${P[k]?'on':''}" data-a="mapT" data-k="${k}">${ic(ico,14)}${l}</button>`;
- sheet(`<div class="sht">Karte</div><div class="mut" style="margin:4px 0 6px">Was angezeigt wird</div>${lbl('Ebenen')}<div class="chips wrapc">${t('stay','Unterkünfte','bed')}${t('tr','Transfers','route')}${t('ex','Ausflüge','pin')}${t('idea','Ideen','globe')}${t('rate','Bewertungen','star')}</div>${lbl('Mindestbewertung für Ausflüge und Ideen')}<div class="seg">${[[0,'alle'],[4,'ab ★ 4,0'],[4.5,'ab ★ 4,5']].map(([v,l])=>`<button class="${(P.min||0)===v?'on':''}" data-a="mapMin" data-k="${v}">${l}</button>`).join('')}</div>${lbl('Kartenstil')}<div class="seg">${Object.entries(TILES2).map(([k,v])=>`<button class="${P.tiles===k?'on':''}" data-a="mapStyle" data-k="${k}">${v.name}</button>`).join('')}</div><div class="small mut" style="margin:12px 2px 0;line-height:1.45">Etappen sind immer sichtbar. Ausflüge tragen ihre Nummer (z. B. 6.1), Ideen ihre Ortsnummer (#012); die Namen erscheinen beim Hineinzoomen. Transfers tragen ihre Nummer (z. B. T5), gebuchte durchgezogen, offene gestrichelt; Unterkünfte ohne Position gestrichelt mit „?“. Antippen öffnet Etappe, Unterkunft, Transfer oder Ort.</div>`)}
+ sheet(`<div class="sht">Karte</div><div class="mut" style="margin:4px 0 6px">Was angezeigt wird</div>${lbl('Ebenen')}<div class="chips wrapc">${t('stay','Unterkünfte','bed')}${t('tr','Transfers','route')}${t('ex','Ausflüge','pin')}${t('idea','Ideen','bulb')}${t('rate','Bewertungen','star')}</div>${P.idea?`${lbl('Ideen')}<div class="chips wrapc">${t('ids','Ortsnummer zeigen, z. B. (#012)','info')}</div>`:''}${lbl('Mindestbewertung für Ausflüge und Ideen')}<div class="seg">${[[0,'alle'],[4,'ab ★ 4,0'],[4.5,'ab ★ 4,5']].map(([v,l])=>`<button class="${(P.min||0)===v?'on':''}" data-a="mapMin" data-k="${v}">${l}</button>`).join('')}</div>${lbl('Kartenstil')}<div class="seg">${Object.entries(TILES2).map(([k,v])=>`<button class="${P.tiles===k?'on':''}" data-a="mapStyle" data-k="${k}">${v.name}</button>`).join('')}</div><div class="small mut" style="margin:12px 2px 0;line-height:1.45">Etappen sind immer sichtbar (dunkel mit Nummer). Ausflüge grün mit Nummer (z. B. 6.1), Ideen rosa mit Glühbirne. Unterkünfte (Bett) und Transfers (Verkehrsmittel, z. B. T5) grau – der kleine Punkt zeigt gebucht (grün) oder offen (gelb); gebuchte Transfers durchgezogen, offene gestrichelt; Unterkünfte ohne Position gestrichelt mit „?“. Die Namen erscheinen beim Hineinzoomen. Antippen öffnet Etappe, Unterkunft, Transfer oder Ort.</div>`)}
 // ---------- Etappe ----------
 function vStage(i){const d=stagesDated()[i];const st=S.stages[i];const p=byId(st.placeId);const no=stageNo()[st.id];const S5=steps(i);const n=S5.filter(x=>x.ok).length;const nxI=S5.findIndex(x=>!x.ok);
  let h=backBtn();
@@ -2933,7 +2957,7 @@ function newPlace(x,role){const cc=(x.cc&&/^[A-Z]{2}$/.test(x.cc)?x.cc:null)||cc
  S.places.push(p);save();if(p.gRating==null)rateSoon([p.id]);return p}
 function resSheet(n){const x=UI.res?.list?.[n];if(!x)return;if(x.saved){const p=S.places.find(q=>q.name===x.name);if(p)return placeSheet(p.id)}
  sheet(`<div class="sht">${esc(x.name)}</div><div class="mut" style="margin:4px 0 14px">${esc(x.type||'')}</div>${kv([['Bewertung',x.gRating?'★ '+r1(x.gRating)+(x.gCount?' ('+x.gCount.toLocaleString('de-DE')+')':''):'–'],['Land',x.cc?country(x.cc).name:'–']])}
- <div class="fbtn pl2"><button class="btn p" data-a="resAdd" data-k="${n}" data-m="plan">${ic('pin',15)}Als Ausflug</button><button class="btn" data-a="resAdd" data-k="${n}" data-m="etappe">${ic('route',15)}Als Etappe</button></div>${x.lat!=null?`<div class="fbtn mapx">${mapBtn('X','btn',null,` data-ll="${x.lat},${x.lon}" data-n="${esc(x.name)}" data-c="${esc(x.cc||'')}"`)}${gmBtn(x.gUri||gmSearch(x.lat,x.lon),'btn')}</div>`:''}<div class="fbtn" style="margin-top:8px"><button class="btn gh sm" data-a="resAdd" data-k="${n}" data-m="idee">${ic('star',15)}Als Idee merken</button></div>`)}
+ <div class="fbtn pl2"><button class="btn p" data-a="resAdd" data-k="${n}" data-m="plan">${ic('pin',15)}Als Ausflug</button><button class="btn" data-a="resAdd" data-k="${n}" data-m="etappe">${ic('route',15)}Als Etappe</button></div>${x.lat!=null?`<div class="fbtn mapx">${mapBtn('X','btn',null,` data-ll="${x.lat},${x.lon}" data-n="${esc(x.name)}" data-c="${esc(x.cc||'')}"`)}${gmBtn(x.gUri||gmSearch(x.lat,x.lon),'btn')}</div>`:''}<div class="fbtn" style="margin-top:8px"><button class="btn gh sm" data-a="resAdd" data-k="${n}" data-m="idee">${ic('bulb',15)}Als Idee merken</button></div>`)}
 
 // ---------- Etappe hinzufügen ----------
 function stageAddSheet(){const A=UI.sa||(UI.sa={q:'',res:null,pid:null,after:null,nights:2});
@@ -3398,20 +3422,20 @@ function mapDetail(M,ds,P){P=P||mapPref();const css=getComputedStyle(document.bo
   let cur=A;LG.forEach((l,j)=>{const f=l.fromLL?[l.fromLL.lat,l.fromLL.lon]:cur;let t=l.toLL?[l.toLL.lat,l.toLL.lon]:j===LG.length-1?B:(LG[j+1].fromLL?[LG[j+1].fromLL.lat,LG[j+1].fromLL.lon]:legGuess(LG,j,pp,p,pv?.country,st.country,f,B));if(!okLL(t))t=B;
    const bk=l.status==='gebucht';const fl=l.mode==='flight';const pl=L.polyline([f,t],{color:bk?ink:warn,weight:fl?1.4:2.6,opacity:fl?.5:.9,dashArray:bk?null:'6 6'}).addTo(M);
    if(pl.bindTooltip)pl.bindTooltip(`${trLabel(st,j)} ${(MODES[l.mode]||MODES.car)[1]} · ${bk?'gebucht':'offen'}`,{sticky:true});if(pl.on)pl.on('click',()=>mapInfo('leg',[d.i,j]));
-   {const q=x=>Array.isArray(x)?x:[x.lat,x.lng!=null?x.lng:x.lon];const a=q(f),b=q(t);const lb=trLabel(st,j);if(lb&&okLL(a)&&okLL(b)){const lm=L.marker([(a[0]+b[0])/2,(a[1]+b[1])/2],{icon:L.divIcon({className:'',html:`<div class="trlab ${bk?'b':''}">${lb}</div>`,iconSize:[0,0],iconAnchor:[0,0]}),zIndexOffset:300}).addTo(M);if(lm.on)lm.on('click',()=>mapInfo('leg',[d.i,j]))}}cur=t})});
+   {const q=x=>Array.isArray(x)?x:[x.lat,x.lng!=null?x.lng:x.lon];const a=q(f),b=q(t);const lb=trLabel(st,j);if(lb&&okLL(a)&&okLL(b)){const lm=L.marker([(a[0]+b[0])/2,(a[1]+b[1])/2],{icon:L.divIcon({className:'',html:bbH('log tr',ic((MODES[l.mode]||MODES.car)[0],12,2.4),lb,bk?'g':'o'),iconSize:[0,0],iconAnchor:[12,12]}),zIndexOffset:300}).addTo(M);if(lm.on)lm.on('click',()=>mapInfo('leg',[d.i,j]))}}cur=t})});
  // Unterkünfte: gleiche Position zusammengefasst, ohne Position geschätzt (gestrichelt, „?“)
  if(P.stay){const G={};ds.forEach(d=>{const st=S.stages[d.i];const h=st.stay;if(!inSel(st.country)||!d.nights||!h||!h.name)return;const p=byId(st.placeId);if(!p)return;
    const has=h.ll&&p&&hav(p,h.ll)<120;const ll=has?[h.ll.lat,h.ll.lon]:[p.lat-0.012,p.lon+0.016];const key=has?ll[0].toFixed(4)+','+ll[1].toFixed(4):'x'+d.i;(G[key]=G[key]||{ll,est:!has,items:[]}).items.push({i:d.i,h,n:no[st.id]})});
   Object.values(G).forEach(g=>{const f=g.items[0];const bk=g.items.every(x=>x.h.status==='gebucht');const nums=g.items.map(x=>x.n).join('+');
-   const m=L.marker(g.ll,{icon:L.divIcon({className:'',html:`<div class="hpin ${g.est?'est':''}" style="border-color:${bk?ok:warn};background:${card}">${ic('bed',12,2.2)}<span class="hno">${nums}</span>${g.est?'<span class="hq">?</span>':''}${P.rate&&f.h.gRating!=null?`<span class="rlab">★ ${r1(f.h.gRating)}</span>`:''}<span class="xl">${esc(f.h.name)}</span></div>`,iconSize:[22,22],iconAnchor:[11,11]}),zIndexOffset:400}).addTo(M);
+   const m=L.marker(g.ll,{icon:L.divIcon({className:'',html:bbH('log'+(g.est?' est':''),ic('bed',12,2.4),`<span class="n">${nums}</span>${esc(f.h.name)}${g.est?' <span class="n2">?</span>':''}${P.rate&&f.h.gRating!=null?` · ★ ${r1(f.h.gRating)}`:''}`,bk?'g':'o'),iconSize:[0,0],iconAnchor:[12,12]}),zIndexOffset:400}).addTo(M);
    if(m.bindTooltip)m.bindTooltip(`${nums} · ${g.items.map(x=>x.h.name).filter((v,k,a)=>a.indexOf(v)===k).join(' / ')}${g.est?' · Position fehlt':''}`,{direction:'top',offset:[0,-12]});
    if(m.on)m.on('click',()=>g.items.length>1?hotelPick(g.items):mapInfo('stay',f.i));if(!g.est)pts.push(g.ll)})}
  // Ausflüge mit Nummer (z. B. 6.1) und Namen
  if(P.ex)ds.forEach(d=>{if(!inSel(S.stages[d.i].country))return;exOf(d.i).forEach(x=>{if(x.lat==null||!rOk(x))return;const n=excNo(x);
-  const m=L.marker([x.lat,x.lon],{icon:L.divIcon({className:'',html:`<div class="xpin"><span class="xn">${esc(n||'•')}${rl(x)}</span><span class="xl">${esc(x.name)}</span></div>`,iconSize:[0,0],iconAnchor:[11,10]}),zIndexOffset:300}).addTo(M);if(m.on)m.on('click',()=>mapInfo('ex',x.id));pts.push([x.lat,x.lon])})});
+  const m=L.marker([x.lat,x.lon],{icon:L.divIcon({className:'',html:bbH('exc',BB_IC.exc(),`${n?`<span class="n">${esc(n)}</span>`:''}${esc(x.name)}${rl(x)}`),iconSize:[0,0],iconAnchor:[12,12]}),zIndexOffset:300}).addTo(M);if(m.on)m.on('click',()=>mapInfo('ex',x.id));pts.push([x.lat,x.lon])})});
  // Ideen mit Ortsnummer (#012) und Namen
  if(P.idea)S.places.forEach(x=>{if(x.lat==null||pState(x)!=='Idee'||!inSel(x.country)||!rOk(x))return;
-  const m=L.marker([x.lat,x.lon],{icon:L.divIcon({className:'',html:`<div class="xpin idea"><span class="xn">${esc(pidTxt(x)||'•')}${rl(x)}</span><span class="xl">${esc(x.name)}</span></div>`,iconSize:[0,0],iconAnchor:[11,10]}),zIndexOffset:200}).addTo(M);if(m.on)m.on('click',()=>mapInfo('idea',x.id))});
+  const m=L.marker([x.lat,x.lon],{icon:L.divIcon({className:'',html:bbH('idea',BB_IC.idea(),`${esc(x.name)}${P.ids&&pidTxt(x)?` <span class="n2">(${pidTxt(x)})</span>`:''}${rl(x)}`),iconSize:[0,0],iconAnchor:[12,12]}),zIndexOffset:200}).addTo(M);if(m.on)m.on('click',()=>mapInfo('idea',x.id))});
  return pts}
 function hotelPick(items){sheet(`<div class="sht">Unterkünfte an diesem Ort</div><div class="mut" style="margin:4px 0 12px">mehrere Etappen</div><div class="card">${items.map(x=>{const d=stagesDated()[x.i];return row({left:`<div class="stn">${x.n}</div>`,t:esc(x.h.name),s:`${fmtD(d.from)}–${fmtD(d.to)} · ${x.h.status==='gebucht'?'gebucht':'offen'}`,a:`data-a="stay" data-k="${x.i}"`})}).join('')}</div>`)}
 function mapLocate(){if(!navigator.geolocation)return toast('Standort ist auf diesem Gerät nicht verfügbar.');toast('Suche Standort …',4000);
@@ -9054,7 +9078,7 @@ vOrte=function(){const all=S.places.filter(p=>p.country!=='_ext');const q=UI.q.t
   Eingeplant:p=>{const k=exStageIdx(p);const st=k>=0?S.stages[k]:null;return `${st?`Etappe ${O.no[st.id]} · ${esc(pname(st))}`:'ohne Etappe'} · ${p.planned?dl(pd(p.planned)):'ohne Tag'}`},
   Idee:p=>cname(p.country)};
  const grp=['Etappe','Eingeplant','Idee'];grp.forEach(g=>{const l=list.filter(p=>pState(p)===g).map(p=>({p,v:key[g](p)})).sort((a,b)=>a.v-b.v||a.p.name.localeCompare(b.p.name,'de')).map(o=>o.p);if(!l.length)return;const lim=q?60:(g==='Idee'?30:80);
-  h+=`<div class="sec">${g==='Etappe'?'Etappen · nach Route':g==='Idee'?'Ideen · nach Reiseverlauf':'Eingeplant · nach Etappe und Tag'}<span class="r">${l.length}</span></div><div class="card orl">${l.slice(0,lim).map(p=>row({icn:g==='Etappe'?'bed':'pin',t:esc(p.name)+kiF(p),s:`${sub[g](p)}${p.gRating!=null?` · ★ <b style="color:var(--ink);font-weight:600">${r1(p.gRating)}</b>${p.gCount?' ('+Number(p.gCount).toLocaleString('de-DE')+')':''}`:''}`,a:`data-a="place" data-k="${p.id}"`})).join('')}${l.length>lim?`<div class="row small mut">+ ${l.length-lim} weitere – Suche eingrenzen</div>`:''}</div>`});
+  h+=`<div class="sec">${g==='Etappe'?'Etappen · nach Route':g==='Idee'?'Ideen · nach Reiseverlauf':'Eingeplant · nach Etappe und Tag'}<span class="r">${l.length}</span></div><div class="card orl">${l.slice(0,lim).map(p=>row({left:plBub(p),t:esc(p.name)+kiF(p),s:`${sub[g](p)}${p.gRating!=null?` · ★ <b style="color:var(--ink);font-weight:600">${r1(p.gRating)}</b>${p.gCount?' ('+Number(p.gCount).toLocaleString('de-DE')+')':''}`:''}`,a:`data-a="place" data-k="${p.id}"`})).join('')}${l.length>lim?`<div class="row small mut">+ ${l.length-lim} weitere – Suche eingrenzen</div>`:''}</div>`});
  if(!list.length&&!q)h+='<div class="card"><div class="empty">Nichts gefunden.</div></div>';
  if(q){const R=UI.res;h+=`<div class="sec">Neu hinzufügen${R&&R.rating?`<span class="r" style="color:var(--ki)"><span class="spin"></span>Claude holt Bewertungen</span>`:R&&R.rateUsd?`<span class="r">Bewertungen über Claude · ${cents(R.rateUsd)}</span>`:''}</div>`;
   if(!R||R.q!==UI.q.trim())h+=`<div class="card">${row({icn:'globe',t:`„${esc(UI.q.trim())}“ im Netz suchen`,s:`OpenStreetMap${gplKey()?' und Google':''} · Enter drücken`,a:'data-a="qRun"'})}</div>`;
@@ -9744,7 +9768,7 @@ function plSub(p,km){const s=pState(p);const k=exStageIdx(p);const parts=[];
  const src=plSrcTxt(p);if(src&&s!=='Etappe')parts.push(esc(src));parts.push(cname(p.country));if(km!=null)parts.push(`${Math.round(km).toLocaleString('de-DE')} km`);return parts.join(' · ')}
 // gespeicherte Orte nach Kategorie, innerhalb nach Land und Nähe
 function lsSaved(list,R,tierOf,act,limit){const it=list.map(p=>({p,c:plCat(p),t:tierOf(p),km:R&&R.c?hav(R.c,p):null})).sort((a,b)=>(a.c-b.c)||(a.t-b.t)||((a.km??1e9)-(b.km??1e9)));
- const per={};const L=[];it.forEach(o=>{per[o.c]=(per[o.c]||0)+1;if(per[o.c]>limit)return;L.push({_t:o.c,_h:row({icn:o.c===3?'route':o.c===2?'pin':o.c===1?'ul':'star',t:esc(o.p.name),s:plSub(o.p,null),a:act(o.p)})})});
+ const per={};const L=[];it.forEach(o=>{per[o.c]=(per[o.c]||0)+1;if(per[o.c]>limit)return;L.push({_t:o.c,_h:row({left:plBub(o.p),t:esc(o.p.name),s:plSub(o.p,null),a:act(o.p)})})});
  return L.length?lsGroups(L,PL_CAT.map(x=>x[1])):''}
 LSC.add.paint=function(S0){const R=saRef();const n=norm(S0.q.trim());const lab=[R.rc?`Neu · in ${esc(country(R.rc).name)}`:'Neu · in der Nähe','Neu · in euren Reiseländern','Neu · weltweit'];
  const loc=S.places.filter(p=>p.country!=='_ext'&&(!n||norm(p.name+' '+(p.region||'')).includes(n)));
@@ -9938,6 +9962,22 @@ drawMap=(d0=>function(){const top=UI.stack[UI.stack.length-1];const f=top&&top.k
 // Knöpfe: „Karte“ (App) und „Google Maps“
 const mapBtn=(k,cls,lab,extra)=>`<button class="${cls}" data-a="mapAt" data-k="${esc(k)}"${extra||''}>${ic('map',cls.includes('sgact')?18:15)}${lab||'Karte'}</button>`;
 const gmBtn=(href,cls,lab)=>`<a class="${cls}" href="${esc(href)}" target="_blank" rel="noopener">${ic('ext',cls.includes('sgact')?18:15)}${lab||'Google Maps'}</a>`;
+
+// ===================== Einheitliche Bubbles: Karte und App =====================
+// Etappe dunkel mit Nummer · Ausflug grün mit Stecknadel · Idee rosa mit Glühbirne · Unterkunft (Bett) und Transfer (Verkehrsmittel) grau
+// mit Statuspunkt (grün gebucht, gelb offen). Dieselben Bubbles stehen in den Ortslisten der App.
+IC.bulb='<path d="M12 6a4.5 4.5 0 0 0-2.6 8.2c.5.4.8.9.8 1.5V17h3.6v-1.3c0-.6.3-1.1.8-1.5A4.5 4.5 0 0 0 12 6z"/><path d="M10.3 20h3.4M12 1.5v1.5M4.6 4.6l1.1 1.1M19.4 4.6l-1.1 1.1M2.5 11H4M20 11h1.5"/>';
+function bbH(k,inner,lab,st){return `<span class="bb ${k}"><span class="c">${inner}${st?`<span class="st ${st}">${ic(st==='g'?'check':'minus',8,3.4)}</span>`:''}</span>${lab!=null&&lab!==''?`<span class="xl">${lab}</span>`:''}</span>`}
+const BB_IC={exc:()=>ic('pin',12,2.5),idea:()=>ic('bulb',14,2.3)};
+// App: Bubble statt grauer Kachel für Orte
+function plBub(p){const s=pState(p);let h;if(s==='Etappe'){const i=S.stages.findIndex(x=>x.placeId===p.id);const n=i>=0?stageNo()[S.stages[i].id]:'';h=bbH('stg',n||ic('route',13,2.4))}else if(s==='Eingeplant')h=bbH('exc',ic('pin',15,2.3));else h=bbH('idea',ic('bulb',17,2.2));return `<div class="ic0 bbx">${h}</div>`}
+// Ort-Blatt: Bubble vor „Idee · Land“
+placeSheet=(p0=>function(id){const r=p0.apply(this,arguments);try{const p=byId(id);const m=$('#sheet .shhead .mut')||$('#sheet .sht+.mut');if(p&&m&&!m.querySelector('.bb'))m.insertAdjacentHTML('afterbegin',plBub(p).replace('ic0 bbx','bbi'))}catch(e){}return r})(placeSheet);
+// Karte: Legende (nur sichtbare Arten), eingebettet oben links, im Vollbild unten links
+drawMap=(d0=>function(){const r=d0.apply(this,arguments);try{const el=$('#map');if(!el)return r;const full=el.classList.contains('full');const big=full||UI.view==='karte';const box=el.parentElement;let lg=box&&box.querySelector(':scope > .mleg');
+  if(!big||!window.L){if(lg)lg.remove();return r}const top=UI.stack[UI.stack.length-1];const P=Object.assign({},mapPref(),top&&top.k==='map'&&top.f&&top.f.force||{});
+  const it=[bbH('stg','1','Etappe')];if(P.ex)it.push(bbH('exc',ic('pin',9,3),'Ausflug'));if(P.idea)it.push(bbH('idea',ic('bulb',10,2.6),'Idee'));
+  if(it.length<2){if(lg)lg.remove();return r}if(!lg){lg=document.createElement('div');lg.className='mleg';box.appendChild(lg)}lg.classList.toggle('full',full);lg.innerHTML=it.join('')}catch(e){console.warn(e)}return r})(drawMap);
 // ---------- Start ----------
 applyTheme();
 (function start(){let raw=null;try{raw=localStorage.getItem(STORE)}catch(e){}
