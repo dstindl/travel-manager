@@ -1205,6 +1205,9 @@ html.dark .seg.tg2 button.on.pos{color:#0f1a12}
 .fxqx{border:0;background:var(--chip);color:var(--ink2);width:26px;height:26px;border-radius:13px;display:inline-flex;align-items:center;justify-content:center;padding:0}
 .fxqc{margin:10px 0 0;box-shadow:none}.fxqc .g5r b{font-size:16px;color:var(--acc)}
 .fxqb{display:flex;gap:8px;margin-top:10px}.fxqb .btn{flex:1}
+/* Einlesen mit mehreren Strecken */
+.bkseg.off{opacity:.6}.bkseg .g5r .ic{background:color-mix(in srgb,var(--ok) 15%,transparent);color:var(--ok)}.bkseg .g5r .ic.n{background:var(--chip);color:var(--ink3)}
+.bkrow{padding:8px 14px}.bkrow .s{width:64px;flex:none;margin:0}.bkrow select{flex:1;min-width:0;height:40px;font-size:13px}
 </style></head><body>
 <main id="main"></main>
 <button class="fab" id="fab" data-a="plus" hidden aria-label="Hinzufügen"></button>
@@ -1361,7 +1364,7 @@ const CUR_OF={VN:'VND',KH:'KHR',TH:'THB',LK:'LKR',MY:'MYR',PH:'PHP',ID:'IDR',SG:
 const CUR_INFO={MMK:['K','Myanmar-Kyat'],BND:['B$','Brunei-Dollar'],INR:['₹','Indische Rupie'],NPR:['Rs','Nepalesische Rupie'],MVR:['Rf','Malediven-Rufiyaa'],TWD:['NT$','Taiwan-Dollar'],KRW:['₩','Südkoreanischer Won'],NZD:['NZ$','Neuseeland-Dollar'],EUR:['€','Euro'],USD:['$','US-Dollar'],VND:['₫','Vietnamesischer Dong'],KHR:['៛','Kambodschanischer Riel'],THB:['฿','Thailändischer Baht'],LKR:['Rs','Sri-Lanka-Rupie'],MYR:['RM','Malaysischer Ringgit'],PHP:['₱','Philippinischer Peso'],IDR:['Rp','Indonesische Rupiah'],SGD:['S$','Singapur-Dollar'],LAK:['₭','Laotischer Kip'],GBP:['£','Britisches Pfund'],CHF:['CHF','Schweizer Franken'],AUD:['A$','Australischer Dollar'],JPY:['¥','Japanischer Yen'],CNY:['¥','Chinesischer Yuan'],HKD:['HK$','Hongkong-Dollar'],AED:['AED','VAE-Dirham'],QAR:['QR','Katar-Riyal']};
 const FX_START={USD:1.04,VND:26500,KHR:4380,THB:37.8,LKR:330,MYR:4.9,PHP:61,IDR:17500,SGD:1.4,LAK:22500,GBP:.84,CHF:.94,AUD:1.6,JPY:160,CNY:7.5,HKD:8.1,AED:3.8,QAR:3.8};
 const NODEC=['VND','KHR','IDR','LKR','LAK','JPY','KRW','MMK'];
-const curSym=c=>(CUR_INFO[c]||[c])[0];
+const curSym=c=>{const y=(CUR_INFO[c]||[c])[0];return /^[A-Za-z]{1,3}$/.test(y)?c:y};// Buchstaben-Kürzel wie RM, Rs, Rp → ISO-Code (MYR, LKR, IDR), Zeichen wie €, $, ฿, ₫ bleiben
 function rateOf(c){if(!c||c==='EUR')return 1;const m=(S.settings.fxManual||{})[c];if(m)return m;return (S.fx&&S.fx.rates&&S.fx.rates[c])||FX_START[c]||null}
 function rateSrc(c){if(c==='EUR')return '';if((S.settings.fxManual||{})[c])return 'manuell';if(S.fx&&S.fx.rates&&S.fx.rates[c])return 'aktuell';return 'Startwert'}
 function fmtCur(a,c){if(a==null||isNaN(a))return '–';const nd=NODEC.includes(c);return (+a).toLocaleString('de-DE',{minimumFractionDigits:nd?0:(Math.abs(a)<1000?2:0),maximumFractionDigits:nd?0:2})+' '+curSym(c)}
@@ -1968,14 +1971,15 @@ Felder (fehlende Angaben als null, nichts erfinden):
  "cancel": string|null,                 // Stornobedingungen kurz auf Deutsch, z.B. "kostenlos bis 05.02.2027 18:00"
  "room": string|null, "guests": string|null, "phone": string|null,
  "transport": {"mode":"flight"|"bus"|"train"|"boat"|"car","date":"YYYY-MM-DD","dep":"HH:MM","arr":"HH:MM","from":string,"to":string,"fromIata":string|null,"toIata":string|null,"no":string|null,"airline":string|null,"operator":string|null}|null,
+ "segments": [{"mode":"flight"|"bus"|"train"|"boat"|"car","date":"YYYY-MM-DD","dep":"HH:MM","arr":"HH:MM","from":string,"to":string,"fromIata":string|null,"toIata":string|null,"no":string|null,"airline":string|null,"operator":string|null,"code":string|null,"cost":number|null}]|null,   // bei Transport: ALLE Strecken der Buchung in zeitlicher Reihenfolge (Umstiege und Flüge an anderen Tagen je eine Strecke); code = Buchungscode/PNR genau dieser Strecke, wenn je Strecke angegeben; cost nur, wenn je Strecke ausgewiesen
  "tour": {"title":string,"date":"YYYY-MM-DD","time":"HH:MM","meet":string|null,"operator":string|null}|null,
  "notes": string|null,                  // wichtige Hinweise kurz auf Deutsch (Gepäck, Abholung, Treffpunkt), sonst null
  "text": string|null                    // nur bei Screenshots: abgeschriebener Buchungstext, sonst null
 }
-Bei mehreren Flugsegmenten: transport = erstes Segment, weitere Segmente kurz in notes. Jahreszahlen ohne Angabe aus dem Reisezeitraum ableiten.`;
+Bei mehreren Strecken: transport = erste Strecke, ALLE Strecken (auch die erste) in segments – nicht in notes. Jahreszahlen ohne Angabe aus dem Reisezeitraum ableiten.`;
 async function aiBooking(text,imgs){const t=String(text||'').slice(0,40000);const ctx=`Reiseplan (zur Einordnung von Jahr und Ort):\n${aiTripCtx()}\n\n`;
  const content=imgs&&imgs.length?[...imgs.map(d=>({type:'image',source:{type:'base64',media_type:'image/jpeg',data:d}})),{type:'text',text:ctx+`Die Bilder sind Screenshots einer Buchung (bei langen Screenshots in Teilen von oben nach unten). Gib zusätzlich das Feld "text" zurück: den Buchungstext der Screenshots als reinen Text abgeschrieben (nur relevante Angaben, max. 2500 Zeichen).${t?'\n\nZusätzlicher Text:\n'+t:''}`}]:ctx+`Buchungstext:\n"""\n${t}\n"""`;
- const r=await aiCall({system:AI_BK_SYS,max:imgs&&imgs.length?2500:1500,timeout:imgs&&imgs.length?70000:45000,messages:[{role:'user',content}]});
+ const r=await aiCall({system:AI_BK_SYS,max:imgs&&imgs.length?3200:2400,timeout:imgs&&imgs.length?70000:45000,messages:[{role:'user',content}]});
  return {j:aiJson(r.text),usd:r.usd,model:r.model}}
 function aiMerge(b,j){const D=s=>{const m=/^(\d{4})-(\d{2})-(\d{2})$/.exec(s||'');return m?new Date(+m[1],+m[2]-1,+m[3],12):null};const T=s=>/^\d{1,2}:\d{2}$/.test(s||'')?s.padStart(5,'0'):'';const v=x=>x!=null&&x!==''&&x!=='null';
  if(['stay','tr','tour'].includes(j.kind))b.kind=j.kind;if(v(j.portal)){b.portal=String(j.portal);b.prov=b.prov||b.portal}
@@ -1988,6 +1992,11 @@ function aiMerge(b,j){const D=s=>{const m=/^(\d{4})-(\d{2})-(\d{2})$/.exec(s||''
   const ap=c=>typeof AIRPORTS!=='undefined'&&/^[A-Z]{3}$/.test(c||'')?AIRPORTS.find(a=>a[0]===c):null;
   [['from','fromIata','fromLL'],['to','toIata','toLL']].forEach(([f,ia,ll])=>{const A=ap(String(x[ia]||'').toUpperCase());if(A){t[f]=A[2]+' ('+A[0]+')';t[ll]={lat:A[3],lon:A[4]}}else if(v(x[f])){t[f]=String(x[f]);delete t[ll]}});
   if(v(x.no))t.no=String(x.no);if(v(x.airline))t.airline=String(x.airline);if(v(x.operator))t.op=String(x.operator)}
+ if(Array.isArray(j.segments)&&j.segments.length){const ap=c=>typeof AIRPORTS!=='undefined'&&/^[A-Z]{3}$/.test(c||'')?AIRPORTS.find(a=>a[0]===c):null;
+  b.S=j.segments.filter(x=>x&&typeof x==='object').map(x=>{const t={};const md={flight:'flight',bus:'bus',train:'bus',boat:'boat',car:'car'}[x.mode];if(md)t.mode=md;if(D(x.date))t.date=D(x.date);if(T(x.dep))t.dep=T(x.dep);if(T(x.arr))t.arr=T(x.arr);
+   [['from','fromIata','fromLL'],['to','toIata','toLL']].forEach(([f,ia,ll])=>{const A=ap(String(x[ia]||'').toUpperCase());if(A){t[f]=A[2]+' ('+A[0]+')';t[ll]={lat:A[3],lon:A[4]}}else if(v(x[f]))t[f]=String(x[f])});
+   if(v(x.no))t.no=String(x.no);if(v(x.airline))t.airline=String(x.airline);if(v(x.operator))t.op=String(x.operator);if(v(x.code))t.code=String(x.code);if(typeof x.cost==='number'&&x.cost>0)t.cost=x.cost;return t}).filter(t=>t.date||t.from||t.to);
+  if(b.S.length<2)delete b.S}
  if(j.tour&&typeof j.tour==='object'){const x=j.tour;const a=b.A=b.A||{};if(v(x.title))a.title=String(x.title);if(D(x.date))a.date=D(x.date);if(T(x.time))a.time=T(x.time);if(v(x.meet))a.meet=String(x.meet);if(v(x.operator))a.op=String(x.operator)}
  if(v(j.notes))b.extra=[b.extra,String(j.notes)].filter(Boolean).join(' · ');return b}
 function aiTripFull(scope){scope=scope&&scope!=='all'?scope:null;const ds=stagesDated();const no=stageNo();const D=d=>d?fmtD(d).replace(/\.?$/,'.')+d.getFullYear():'';const L=[];const inS=i=>!scope||S.stages[i]?.country===scope;const near=i=>scope&&!inS(i)&&(inS(i-1)||inS(i+1));
@@ -2081,9 +2090,10 @@ function prCands(c){const out=[];S.stages.forEach((st,i)=>{if(st.gap||st.country
    Etappen-Assistent, KI-Zentrale. Arbeitet mit denselben Reisedaten wie 0.81.
    Vor der ersten Änderung eines Tages wird eine Tagessicherung angelegt.
    ====================================================== */
-const APP_VERSION='0.92_45';
+const APP_VERSION='0.92_46';
 const CHANGELOG=[
- {v:'0.92_45',d:'06.12.2026',items:['Betrag und Währung: Steht schon ein Betrag drin und ihr stellt die Währung um, fragt ein schwebendes Fenster, ob umgerechnet werden soll – mit Ergebnis und Kurs; „Nur Währung ändern“ lässt die Zahl stehen']},
+ {v:'0.92_46',d:'06.12.2026',items:['Einlesen: Buchungen mit mehreren Strecken (z. B. drei Flüge an verschiedenen Tagen) werden jetzt komplett erkannt – jede Strecke bekommt ihren eigenen Transfer, zugeordnet nach Datum und Start; Zuordnung je Strecke änderbar, einzelne Strecken abwählbar','Gesamtpreis wird gleichmäßig verteilt (oder alles beim ersten Flug / ohne Preis); Buchungscode je Strecke, Bestätigung an jeder Strecke, Rückgängig möglich','Währungen mit Buchstaben-Kürzel zeigen jetzt den ISO-Code wie in den Buchungen (MYR statt RM, LKR statt Rs, IDR statt Rp); die Vorschau beim Einlesen nennt zusätzlich den Euro-Betrag']},
+{v:'0.92_45',d:'06.12.2026',items:['Betrag und Währung: Steht schon ein Betrag drin und ihr stellt die Währung um, fragt ein schwebendes Fenster, ob umgerechnet werden soll – mit Ergebnis und Kurs; „Nur Währung ändern“ lässt die Zahl stehen']},
 {v:'0.92_44',d:'06.12.2026',items:['Teilstrecken mit Position: in der Route steht vor jeder Strecke T0.1, T0.2 …; auf der Transfer-Seite trägt jede Strecke ihre Nummer („1 von 3“)','Neu: Teilstrecke verschieben – eine Position nach vorne oder hinten oder zu einem anderen Transfer; Bestätigungen ziehen mit um, Rückgängig möglich','Einlesen per Teilen: Transfers werden besser zugeordnet – Datum zählt stärker, der Start (Unterkunft oder Ort der Etappe davor) wird erkannt, Mietwagen mit gleicher Rückgabe zählen nicht mehr als Ziel']},
 {v:'0.92_43',d:'06.12.2026',items:['Geld · „Stufen und Annahmen“ führt jetzt zur Seite „Prognose“: oben dieselbe Prognose-Karte wie im Überblick mit Aktualisieren, Annahmen ändern und „So rechnet die App“; darunter Stufe wählen, Annahmen der Stufe, woraus die Prognose besteht und das Ergebnis mit Budget','Gleiche Zahlen und Begriffe überall: Stufen heißen Günstig, Ausgewogen und Gehoben; doppelte Abschnitte (Länder, Kategorien, Verlauf) sind dort nur noch Links','Legenden und Hinweise stehen jetzt in den Karten statt lose darunter']},
 {v:'0.92_42',d:'06.12.2026',items:['Orte in der Reihenfolge der Reise: Etappen nach Route (mit Nummer und Daten), Eingeplantes nach Etappe und Tag, Ideen nach der nächstgelegenen Etappe','Orte: „Aus Google Maps importieren“ steht jetzt oben in der Karte mit der Suche; Zeilen zeigen ihren Text vollständig']},
@@ -2977,7 +2987,7 @@ async function bkRun(o){const B=UI.bk={text:'',links:[],imgs:null,src:null};cons
  catch(e){sheet(`<div class="sht">Buchung einlesen</div><div class="small" style="color:var(--err);margin:10px 2px;line-height:1.5">${esc(e.message||String(e))}</div>${btns(`<button class="btn" style="flex:1" data-a="bkStart">Erneut versuchen</button>`,`<button class="btn gh" data-a="close">Schließen</button>`)}`)}}
 const bkMatchK=B=>B.kind==='tr'?bkTrMatch(B.b):B.kind==='tour'?bkTourMatch(B.b):bkMatch(B.b);
 function bkLegGuess(B){const st=S.stages[B.st];if(!st)return 0;const L=legsOf(st);const m=B.b.T&&B.b.T.mode;const k=m?L.findIndex(l=>l.mode===m&&l.status!=='gebucht'):-1;return k>=0?k:Math.max(0,L.findIndex(l=>l.status!=='gebucht'))}
-function bkReview(){const B=UI.bk;const b=B.b;const ds=stagesDated();const D=x=>x?dl(x):'–';const T=b.T||{},A=b.A||{};const price=b.cost!=null?fmtCur(b.cost,b.cur||'EUR'):'–';
+function bkReview(){const B=UI.bk;const b=B.b;const ds=stagesDated();const D=x=>x?dl(x):'–';const T=b.T||{},A=b.A||{};const price=b.cost!=null?fmtCur(b.cost,b.cur||'EUR')+(b.cur&&b.cur!=='EUR'&&toEUR(b.cost,b.cur)!=null?' (≈ '+eur(toEUR(b.cost,b.cur))+')':''):'–';
  const rows=B.kind==='tr'?[['Verkehrsmittel',(MODES[T.mode]||[0,T.mode||'–'])[1]],['Datum',D(T.date)+(T.dep?' · ab '+T.dep:'')+(T.arr?' · an '+T.arr:'')],['Strecke',[T.from,T.to].filter(Boolean).join(' → ')||'–'],['Nummer',[T.airline,T.no].filter(Boolean).join(' ')||'–'],['Buchungscode',b.code||'–'],['Preis',price]]
   :B.kind==='tour'?[['Ausflug',A.title||b.name||'–'],['Datum',D(A.date)+(A.time?' · '+A.time:'')],['Treffpunkt',A.meet||'–'],['Anbieter',A.op||b.portal||'–'],['Buchungscode',b.code||'–'],['Preis',price]]
   :[['Unterkunft',b.name||'–'],['Zeitraum',b.cin?`${fmtD(b.cin)}–${b.cout?fmtD(b.cout):'?'}`:'–'],['Check-in',[b.cinT&&'ab '+b.cinT,b.coutT&&'Check-out '+b.coutT].filter(Boolean).join(' · ')||'–'],['Buchungscode',b.code||'–'],['Preis',price+(b.paid===false?' · vor Ort zahlen':'')],['Portal',b.portal||b.prov||'–']];
@@ -8813,6 +8823,50 @@ Object.assign(window.KIA,{
 });
 // Popup verschwindet, wenn das Blatt geschlossen wird
 closeSheet=(c0=>function(){fxqClose();return c0.apply(this,arguments)})(closeSheet);
+
+// ===================== Einlesen: Buchungen mit mehreren Strecken (z. B. drei Flüge an drei Tagen) – jede Strecke ihrem Transfer zuordnen =====================
+function bkSegTitle(s){return [s.from,s.to].filter(Boolean).join(' → ')||'Strecke'}
+function bkSegInit(B){const b=B.b;if(B.M&&B.M.length===b.S.length)return;const claim={};
+ B.M=b.S.map(s=>{const st=bkTrMatch({T:s});const L=legsOf(S.stages[st]);const used=claim[st]=claim[st]||new Set();let j='new';
+  const k=L.findIndex((l,q)=>!used.has(q)&&l.status!=='gebucht'&&(!s.mode||l.mode===s.mode));if(k>=0){j=k;used.add(k)}return {s,on:true,st,j}})}
+function bkSegCost(B,split){const b=B.b;const on=B.M.filter(m=>m.on);const own=on.some(m=>m.s.cost!=null);if(own)return on.map(m=>m.s.cost??null);
+ if(b.cost==null||split==='none')return on.map(()=>null);if(split==='first')return on.map((m,k)=>k===0?b.cost:null);
+ const n=on.length;const base=Math.floor(b.cost/n*100)/100;return on.map((m,k)=>k<n-1?base:Math.round((b.cost-base*(n-1))*100)/100)}
+function bkReviewMulti(){const B=UI.bk;const b=B.b;bkSegInit(B);const ds=stagesDated();const no=stageNo();const nOn=B.M.filter(m=>m.on).length;const own=B.M.some(m=>m.s.cost!=null);
+ const codes=[...new Set(B.M.map(m=>m.s.code).filter(Boolean))];const split=B.split||'eq';const per=bkSegCost(B,split);let pk=0;
+ let h=`<div class="sht">${B.M.length} Strecken erkannt</div><div class="mut" style="margin:4px 0 10px">${esc(B.src?.name||'')}${B.ai?' · von Claude gelesen · '+cents(B.ai.usd):''}</div>
+ ${seg('bkKind',[['stay','Unterkunft'],['tr','Transfer'],['tour','Ausflug']],B.kind)}
+ <div class="card g5grp" style="margin-top:12px">${[['Anbieter',b.portal||b.prov||'–'],['Buchungscode',codes.length?codes.join(', '):(b.code||'–')],['Preis gesamt',b.cost!=null?fmtCur(b.cost,b.cur||'EUR')+(b.cur&&b.cur!=='EUR'&&toEUR(b.cost,b.cur)!=null?' (≈ '+eur(toEUR(b.cost,b.cur))+')':'')+(b.paid===false?' · vor Ort zahlen':''):'–']].map(([k,v])=>`<div class="g5r"><span class="sp"><span class="s" style="margin:0">${k}</span></span><b style="font-weight:600;white-space:normal;text-align:right">${esc(v)}</b></div>`).join('')}
+ ${b.cost!=null&&!own?`<div class="g5r" style="display:block"><span class="s" style="display:block;margin-bottom:8px;font-size:12px;color:var(--ink3)">Preis auf die Strecken verteilen</span>${seg('bkSplit',[['eq','Gleichmäßig'],['first','Alles beim 1.'],['none','Ohne Preis']],split)}</div>`:''}</div>`;
+ B.M.forEach((m,k)=>{const s=m.s;const Md=MODES[s.mode]||MODES.flight;const st=S.stages[m.st];const L=legsOf(st);const pr=m.on?per[pk++]:null;
+  h+=`<div class="sec" style="margin-top:16px"><span class="lgno">${k+1}</span>${esc(Md[1])} · ${s.date?dl(s.date):'Datum offen'}<span class="r mut" style="font-weight:500">${m.on?(pr!=null?fmtCur(pr,b.cur||'EUR'):'ohne Preis'):'wird nicht übernommen'}</span></div>
+  <div class="card g5grp bkseg${m.on?'':' off'}"><button class="g5r" data-a="bkSegOn" data-k="${k}"><span class="ic ${m.on?'':'n'}">${ic(m.on?'check':Md[0],16,2.3)}</span><span class="sp"><span class="t">${esc(bkSegTitle(s))}</span><span class="s">${[s.dep&&s.arr?s.dep+'–'+s.arr:s.dep||'',[s.airline,s.no].filter(Boolean).join(' '),s.code?'Code '+s.code:''].filter(Boolean).map(esc).join(' · ')}</span></span><span class="tgl${m.on?' on':''}"><i></i></span></button>
+  ${m.on?`<div class="g5r bkrow"><span class="s">Transfer</span><select class="fld bkMs" data-k="${k}">${ds.filter(d=>!d.gap).map(d=>{const s2=S.stages[d.i];const first=!S.stages.slice(0,d.i).some(x=>!x.gap);return `<option value="${d.i}" ${d.i===m.st?'selected':''}>${esc(trLabel(s2,0).replace(/\.\d+$/,'')||'E'+no[s2.id])} · ${first?'Anreise':'nach'} ${esc(pname(s2))} · ${fmtD(d.from)}</option>`}).join('')}</select></div>
+  <div class="g5r bkrow"><span class="s">Strecke</span><select class="fld bkMj" data-k="${k}">${L.map((l,j)=>{const I=trInfo(ds[m.st],null,j);return `<option value="${j}" ${String(j)===String(m.j)?'selected':''}>${esc(trLabel(st,j))} ${(MODES[l.mode]||MODES.car)[1]} · ${esc(I.from)} → ${esc(I.to)}${l.status==='gebucht'?' · schon gebucht':''}</option>`}).join('')}<option value="new" ${m.j==='new'?'selected':''}>als neue Teilstrecke</option></select></div>`:''}</div>`});
+ h+=btns(`<button class="btn p" style="flex:1" data-a="bkApply"${nOn?'':' disabled'}>${nOn===B.M.length?'Alle übernehmen':nOn+' übernehmen'}</button>`,`<button class="btn" data-a="close">Abbrechen</button>`);
+ sheet(h)}
+document.addEventListener('change',e=>{const t=e.target;if(!t||!t.classList)return;const B=UI.bk;if(!B||!B.M)return;
+ if(t.classList.contains('bkMs')){const m=B.M[+t.dataset.k];m.st=+t.value;const L=legsOf(S.stages[m.st]);const k=L.findIndex(l=>l.status!=='gebucht'&&(!m.s.mode||l.mode===m.s.mode));m.j=k>=0?k:'new';bkKeepY(bkReviewMulti)}
+ else if(t.classList.contains('bkMj')){B.M[+t.dataset.k].j=t.value==='new'?'new':+t.value}});
+function bkKeepY(fn){const sh=$('#sheet');const y=sh?sh.scrollTop:0;fn();const s2=$('#sheet');if(s2)s2.scrollTop=y}
+bkReview=(r0=>function(){const B=UI.bk;if(B&&B.kind==='tr'&&B.b&&Array.isArray(B.b.S)&&B.b.S.length>1)return bkReviewMulti();return r0.apply(this,arguments)})(bkReview);
+function bkApplyMulti(){const B=UI.bk,b=B.b;const split=gv('bkSplit')||B.split||'eq';const on=B.M.filter(m=>m.on);if(!on.length)return;const per=bkSegCost(B,split);
+ const snap=JSON.stringify({stages:S.stages});const done=[];
+ on.forEach((m,k)=>{const st=S.stages[m.st];if(!st)return;const L=legsOf(st);delete st.noTr;let j;if(m.j==='new'||m.j==null||!L[m.j]){L.push({mode:m.s.mode||'flight'});j=L.length-1}else j=+m.j;const l=L[j];const T=m.s;
+  const F={status:'gebucht',code:T.code||b.code||null,portal:b.portal||b.prov||null,paid:b.paid!==false};if(k===0){const n=bkNote(b,[l.note]);if(n)F.note=n}
+  if(T.mode)F.mode=T.mode;if(T.date)F.date=iso(T.date);if(T.dep)F.dep=T.dep;if(T.arr)F.arr=T.arr;if(T.no)F.no=T.no;if(T.airline)F.airline=T.airline;if(T.op&&T.mode!=='flight')F.op=T.op;
+  if(T.from){F.from=T.from;if(T.fromLL)F.fromLL=T.fromLL}if(T.to){F.to=T.to;if(T.toLL)F.toLL=T.toLL}
+  if(per[k]!=null){F.cost=String(per[k]).replace('.',',');F.cur=b.cur||'EUR';delete l.costEst}
+  Object.assign(l,F);Object.keys(l).forEach(q=>{if(l[q]==null||l[q]==='')delete l[q]});fixRate(l);syncMode(st);done.push([st,j,l])});
+ save();done.forEach(([st,j,l])=>bkDocSave(st.id+':L'+j,l));closeSheet();render();
+ UI.undo=()=>{const o=JSON.parse(snap);S.stages=o.stages;save();render()};
+ toast(`${done.length} Strecken übernommen: ${done.map(([st,j])=>esc(trLabel(st,j))).join(', ')} <button class="tb" data-a="undo">Rückgängig</button>`,8000)}
+bkApply2=(a0=>function(){const B=UI.bk;if(B&&B.kind==='tr'&&B.M&&B.b&&Array.isArray(B.b.S)&&B.b.S.length>1)return bkApplyMulti();return a0.apply(this,arguments)})(bkApply2);
+Object.assign(window.KIA,{
+ bkSegOn:(el)=>{const B=UI.bk;if(!B||!B.M)return;const m=B.M[+el.dataset.k];m.on=!m.on;B.split=gv('bkSplit')||B.split;bkKeepY(bkReviewMulti)},
+});
+// Preis-Aufteilung: Anzeige sofort aktualisieren
+document.addEventListener('click',e=>{const b=e.target.closest&&e.target.closest('[data-g="bkSplit"] [data-k]');if(!b)return;setTimeout(()=>{const B=UI.bk;if(B&&B.M){B.split=b.dataset.k;bkKeepY(bkReviewMulti)}},0)});
 // ---------- Start ----------
 applyTheme();
 (function start(){let raw=null;try{raw=localStorage.getItem(STORE)}catch(e){}
