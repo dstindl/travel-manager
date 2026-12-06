@@ -1360,6 +1360,18 @@ body.pgpop .pgbar{top:var(--pgt);z-index:9}
 .sheet.shmeas{top:auto!important;transition:none}
 .sheet.shcmp{top:auto}
 .sheet.shcmp{max-height:calc(100% - var(--pgt))}
+/* Zurück-Leiste im Blatt (wie bei Unterseiten) */
+.shbar2{display:flex;align-items:center;gap:8px;margin:0 0 10px;min-height:38px}
+.shbar2 .back{margin:0;padding:0 14px 0 10px;height:38px;border-radius:19px;background:var(--bg);border:1px solid var(--line);font-weight:600;font-size:13px;color:var(--ink);gap:4px;max-width:70%;overflow:hidden;white-space:nowrap}
+.shbar2 .back span{overflow:hidden;text-overflow:ellipsis}
+.shbar2 .pgx{background:var(--bg)}
+#sheet .shhead .sht{padding-right:0}
+/* kein dunkler Rand unten im Pop-up */
+body.pgpop{padding-bottom:0}
+body.pgpop main{padding-bottom:calc(40px + env(safe-area-inset-bottom))}
+/* runde Ecken der Leiste auch beim Scrollen */
+body.pgpop .pgbar::after{content:'';position:absolute;left:0;right:0;top:0;height:20px;pointer-events:none;z-index:-1;
+ background:radial-gradient(circle at 20px 20px,transparent 19.5px,var(--pgbd) 20px) left top/20px 20px no-repeat,radial-gradient(circle at 0 20px,transparent 19.5px,var(--pgbd) 20px) right top/20px 20px no-repeat}
 </style></head><body>
 <main id="main"></main>
 <button class="fab" id="fab" data-a="plus" hidden aria-label="Hinzufügen"></button>
@@ -2243,8 +2255,9 @@ function prCands(c){const out=[];S.stages.forEach((st,i)=>{if(st.gap||st.country
    Etappen-Assistent, KI-Zentrale. Arbeitet mit denselben Reisedaten wie 0.81.
    Vor der ersten Änderung eines Tages wird eine Tagessicherung angelegt.
    ====================================================== */
-const APP_VERSION='0.92_56';
+const APP_VERSION='0.92_57';
 const CHANGELOG=[
+ {v:'0.92_57',d:'06.12.2026',items:['Zurück in jeder Pop-up-Ebene: auch Blätter haben oben „← vorherige Ebene“ (z. B. Ort → Ausflüge → Etappe → Route) und ✕ zurück zur Hauptebene','Zurück-Taste des Handys geht in verschachtelten Blättern ebenfalls eine Ebene zurück','Runde Ecken oben bleiben beim Scrollen erhalten','Kein dunkler Rand mehr unten in Pop-ups']},
  {v:'0.92_56',d:'06.12.2026',items:['Eine Pop-up-Höhe für alle Ebenen: Unterseiten, Blätter und Assistent beginnen immer auf derselben Höhe; darüber dunkler Rand und die Kante der Ebene dahinter','Blätter aufgebaut wie Unterseiten: weißer Kopf mit Linie, heller Inhaltsgrund, weiße Karten, Knöpfe immer unten in einer weißen Leiste','Zwei feste Größen: kompakt unten für kurze Auswahlen und Rückfragen (ohne Eingabefelder, wenig Inhalt), volle Höhe für alles andere','Heller Hintergrund wieder wie zuvor']},
  {v:'0.92_55',d:'06.12.2026',items:['Alle Unterseiten öffnen als Pop-up über der Hauptebene (Etappe, Prognose, Tagesausgaben, Einstellungen, Checklisten, Verbindungen …) – die Karte bleibt Vollbild','Einheitlicher Kopf: oben „← Zurück-Ziel“, Aktionen und ✕ (schließt direkt zur Hauptebene), darunter Symbol, Titel und Zeile – weiß abgesetzt mit Trennlinie; beim Scrollen bleibt die Leiste stehen','Blätter haben oben rechts ein ✕','Heller Hintergrund etwas dunkler, Karten heben sich deutlicher ab','Verlauf: Erläuterungen statt Legende – bisher, Prognose, Plan, Abweichung, Budget und wie aufsummiert wird; „±0 €“ ohne Abweichung']},
  {v:'0.92_54',d:'06.12.2026',items:['Verlauf: Linie seitlich ziehen oder antippen – oben stehen für den Tag „bisher“ bzw. „Prognose“, Plan und Abweichung; der gewählte Tag bleibt stehen','Neu: Plan als graue Soll-Linie – was die Reise laut Etappen und Preisdaten ohne eure Ausgaben gekostet hätte; einmal fixiert, ändert er sich nicht mehr','Plan wird zum Reisebeginn automatisch fixiert, oder ihr fixiert ihn jederzeit selbst (Zeile oben in der Karte); im Plan-Blatt Summe je Kategorie, neu fixieren oder entfernen mit Rückgängig']},
@@ -9485,6 +9498,30 @@ closeSheet=(c0=>function(){const r=c0.apply(this,arguments);try{if(!sheetOpen())
 function shSize(){const s=$('#sheet');if(!s)return;const was=s.classList.contains('shcmp');s.classList.remove('shcmp');s.classList.add('shmeas');const h=s.scrollHeight;s.classList.remove('shmeas');UI._shH=h;
  const form=!!s.querySelector('input:not([type=hidden]),textarea,select');s.classList.toggle('shcmp',!form&&h<=window.innerHeight*0.62)}
 sheet=(s0=>function(){const r=s0.apply(this,arguments);try{shSize();requestAnimationFrame(()=>{try{shSize()}catch(e){}});setTimeout(()=>{try{if(sheetOpen())shSize()}catch(e){}},180)}catch(e){}return r})(sheet);
+
+// ===================== Zurück in jeder Pop-up-Ebene · Ecken beim Scrollen · kein dunkler Rand unten =====================
+// ← geht immer eine Ebene zurück (mit Namen der vorherigen Ebene), ✕ immer zurück zur Hauptebene – bei Unterseiten und Blättern gleich.
+UI.shBack=[];
+const shTitle=()=>{const t=(($('#sheet .sht')||{}).textContent||'').trim();return t.length>28?t.slice(0,27)+'…':t};
+sheet=(s0=>function(h){const open=sheetOpen();
+ if(!open)UI.shBack=[];
+ else if(!UI.shBacking){const cur=shTitle();const m=/<div class="sht">([\s\S]*?)<\/div>/.exec(String(h||''));const nt=m?m[1].replace(/<[^>]+>/g,'').trim():'';
+  if(UI.shRe&&cur&&nt&&nt!==cur){UI.shBack.push({re:JSON.parse(JSON.stringify(UI.shRe)),t:cur});UI.shRe=null}}
+ const r=s0.apply(this,arguments);try{shBarFix()}catch(e){console.warn(e)}return r})(sheet);
+closeSheet=(c0=>function(){const r=c0.apply(this,arguments);if(!sheetOpen())UI.shBack=[];return r})(closeSheet);
+function shBarFix(){const s=$('#sheet');if(!s)return;const hd=s.querySelector('.shhead');const host=hd||s;if(host.querySelector('.shbar2'))return;
+ const B=UI.shBack[UI.shBack.length-1];const pg=!B&&UI.stack.length?prevLabel():'';
+ if(!B&&!pg)return; // Hauptebene: nur ✕ neben dem Titel
+ const x=s.querySelector('.shx');if(x)x.remove();
+ const back=B?`<button class="back" data-a="shBack">${ic('back',18)}<span>${esc(B.t)}</span></button>`:pg?`<button class="back" data-a="back">${ic('back',18)}<span>${esc(pg)}</span></button>`:'';
+ const bar=`<div class="shbar2">${back}<span class="sp"></span><button class="pgx" data-a="shCloseAll" aria-label="Schließen">${ic('x',18,2.2)}</button></div>`;
+ const g=host.querySelector('.grab');if(g)g.insertAdjacentHTML('afterend',bar);else host.insertAdjacentHTML('afterbegin',bar)}
+function shBackDo(){const B=UI.shBack.pop();if(!B)return false;const f=window[B.re.f];if(typeof f!=='function')return false;UI.shBacking=true;try{f(...(B.re.a||[]))}finally{UI.shBacking=false}return true}
+// Zurück-Taste des Handys: in verschachtelten Blättern eine Ebene zurück statt alles zu schließen
+closeSheet=(c0=>function(how){try{if(how==='pop'&&sheetOpen()&&UI.shBack.length&&shBackDo()){const n=curN()+1;history.pushState({app:1,n,loc:locSnap(),sheet:1,y:window.scrollY},'');navSet(n,locSnap(),true);return}}catch(x){console.warn(x)}return c0.apply(this,arguments)})(closeSheet);
+Object.assign(window.KIA,{
+ shBack:()=>{if(!shBackDo())closeSheet()},
+ shCloseAll:()=>{const deep=UI.stack.length>0;closeSheet();if(deep)go(UI.tab,[])}});
 // ---------- Start ----------
 applyTheme();
 (function start(){let raw=null;try{raw=localStorage.getItem(STORE)}catch(e){}
