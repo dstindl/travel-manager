@@ -1372,6 +1372,25 @@ body.pgpop main{padding-bottom:calc(40px + env(safe-area-inset-bottom))}
 /* runde Ecken der Leiste auch beim Scrollen */
 body.pgpop .pgbar::after{content:'';position:absolute;left:0;right:0;top:0;height:20px;pointer-events:none;z-index:-1;
  background:radial-gradient(circle at 20px 20px,transparent 19.5px,var(--pgbd) 20px) left top/20px 20px no-repeat,radial-gradient(circle at 0 20px,transparent 19.5px,var(--pgbd) 20px) right top/20px 20px no-repeat}
+/* ---------- Pop-up-Stapel: Unterseite bei --pgt, große Blätter bei --sht (etwas tiefer) ---------- */
+:root{--pgt:calc(env(safe-area-inset-top) + 30px);--sht:calc(var(--pgt) + 14px);--shk:65%;--shcol:rgb(20,22,23)}
+html.dark{--shk:45%;--shcol:#000}
+body.pgpop::after{top:calc(var(--pgt) - 14px);height:14px}
+.sheet{top:var(--sht)}
+.sheet.shcmp{top:auto;max-height:calc(100% - var(--sht))}
+#shtop{display:none;position:fixed;left:0;right:0;top:0;height:calc(var(--sht) + 28px);z-index:40;pointer-events:none;background:color-mix(in srgb,var(--pgbd) var(--shk),var(--shcol))}
+#shtop::before{content:'';position:absolute;left:18px;right:18px;top:calc(var(--pgt) - 14px);height:14px;border-radius:14px 14px 0 0;background:color-mix(in srgb,color-mix(in srgb,var(--card) 45%,var(--pgbd)) var(--shk),var(--shcol))}
+#shtop::after{content:'';position:absolute;left:0;right:0;top:var(--pgt);bottom:0;border-radius:20px 20px 0 0;background:color-mix(in srgb,var(--card) var(--shk),var(--shcol))}
+body.shon.shfull:not(.pgpop) #shtop{display:block}
+/* Knöpfe und Aktionsleiste im Blatt als ein Block unten */
+#sheet .shbar{background:var(--card);border-top:1px solid var(--line)}
+#sheet>.shbar{margin-top:auto}
+#sheet>.fbtn:has(+.shbar){position:relative;bottom:auto;margin-bottom:0;padding-bottom:8px}
+#sheet>.fbtn+.shbar{margin-top:0;border-top:0;padding-top:4px}
+/* Dunkel: feine Lichtkante, damit die Ebenen erkennbar bleiben */
+html.dark .sheet{box-shadow:inset 0 1px 0 rgba(255,255,255,.12)}
+html.dark #shtop::after,html.dark #shtop::before,html.dark body.pgpop::after{box-shadow:inset 0 1px 0 rgba(255,255,255,.10)}
+html.dark body.pgpop .pgbar{box-shadow:inset 0 1px 0 rgba(255,255,255,.10)}
 </style></head><body>
 <main id="main"></main>
 <button class="fab" id="fab" data-a="plus" hidden aria-label="Hinzufügen"></button>
@@ -2255,8 +2274,9 @@ function prCands(c){const out=[];S.stages.forEach((st,i)=>{if(st.gap||st.country
    Etappen-Assistent, KI-Zentrale. Arbeitet mit denselben Reisedaten wie 0.81.
    Vor der ersten Änderung eines Tages wird eine Tagessicherung angelegt.
    ====================================================== */
-const APP_VERSION='0.92_57';
+const APP_VERSION='0.92_58';
 const CHANGELOG=[
+ {v:'0.92_58',d:'06.12.2026',items:['Pop-ups sauber gestapelt: große Blätter beginnen etwas tiefer, darüber sieht man die Kante der Ebene dahinter – keine eckigen oder andersfarbigen Ränder an den runden Ecken mehr','Große Blätter auf der Hauptebene zeigen oben denselben Rahmen wie Unterseiten statt der abgedunkelten Seite','Unterseiten beginnen etwas tiefer','Statusleiste färbt sich immer passend zum Bereich darunter','Knöpfe und Aktionsleiste unten in Blättern als ein Block']},
  {v:'0.92_57',d:'06.12.2026',items:['Zurück in jeder Pop-up-Ebene: auch Blätter haben oben „← vorherige Ebene“ (z. B. Ort → Ausflüge → Etappe → Route) und ✕ zurück zur Hauptebene','Zurück-Taste des Handys geht in verschachtelten Blättern ebenfalls eine Ebene zurück','Runde Ecken oben bleiben beim Scrollen erhalten','Kein dunkler Rand mehr unten in Pop-ups']},
  {v:'0.92_56',d:'06.12.2026',items:['Eine Pop-up-Höhe für alle Ebenen: Unterseiten, Blätter und Assistent beginnen immer auf derselben Höhe; darüber dunkler Rand und die Kante der Ebene dahinter','Blätter aufgebaut wie Unterseiten: weißer Kopf mit Linie, heller Inhaltsgrund, weiße Karten, Knöpfe immer unten in einer weißen Leiste','Zwei feste Größen: kompakt unten für kurze Auswahlen und Rückfragen (ohne Eingabefelder, wenig Inhalt), volle Höhe für alles andere','Heller Hintergrund wieder wie zuvor']},
  {v:'0.92_55',d:'06.12.2026',items:['Alle Unterseiten öffnen als Pop-up über der Hauptebene (Etappe, Prognose, Tagesausgaben, Einstellungen, Checklisten, Verbindungen …) – die Karte bleibt Vollbild','Einheitlicher Kopf: oben „← Zurück-Ziel“, Aktionen und ✕ (schließt direkt zur Hauptebene), darunter Symbol, Titel und Zeile – weiß abgesetzt mit Trennlinie; beim Scrollen bleibt die Leiste stehen','Blätter haben oben rechts ein ✕','Heller Hintergrund etwas dunkler, Karten heben sich deutlicher ab','Verlauf: Erläuterungen statt Legende – bisher, Prognose, Plan, Abweichung, Budget und wie aufsummiert wird; „±0 €“ ohne Abweichung']},
@@ -9522,6 +9542,20 @@ closeSheet=(c0=>function(how){try{if(how==='pop'&&sheetOpen()&&UI.shBack.length&
 Object.assign(window.KIA,{
  shBack:()=>{if(!shBackDo())closeSheet()},
  shCloseAll:()=>{const deep=UI.stack.length>0;closeSheet();if(deep)go(UI.tab,[])}});
+
+// ===================== Pop-up-Stapel sauber: Kante der Ebene dahinter, runde Ecken ohne Ränder, Statusleiste passend =====================
+// Unterseite beginnt bei --pgt, große Blätter etwas tiefer bei --sht: dahinter sieht man immer die Kante der Ebene darunter.
+// Auf der Hauptebene zeichnet #shtop dieselbe Kante (statt der abgedunkelten Seite), damit alle großen Pop-ups gleich aussehen.
+function shTopEl(){let e=document.getElementById('shtop');if(!e){e=document.createElement('div');e.id='shtop';document.body.appendChild(e)}return e}
+const thHex=h=>{h=String(h).trim().replace('#','');if(h.length===3)h=h.split('').map(c=>c+c).join('');const n=parseInt(h,16);return [n>>16&255,n>>8&255,n&255]};
+const thMix=(a,b,k)=>{const A=thHex(a),B=thHex(b);return '#'+A.map((v,i)=>Math.round(v*k+B[i]*(1-k)).toString(16).padStart(2,'0')).join('')};
+function themeSync(){try{const d=isDark();const cs=getComputedStyle(document.documentElement);const bg=cs.getPropertyValue('--bg').trim()||'#F6F5F1';const pg=cs.getPropertyValue('--pgbd').trim()||'#45474A';
+ const s=$('#sheet');const so=sheetOpen();const full=so&&s&&!s.classList.contains('shcmp');const pop=document.body.classList.contains('pgpop');
+ let c=(pop||full)?pg:bg;if(so)c=thMix(c,d?'#000000':'#141617',d?.45:.65);document.querySelectorAll('meta[name=theme-color]').forEach(x=>x.setAttribute('content',c))}catch(e){}}
+function shStack(){const s=$('#sheet');const so=sheetOpen();const full=so&&s&&!s.classList.contains('shcmp');shTopEl();document.body.classList.toggle('shfull',!!full);themeSync()}
+render=(r0=>function(){const r=r0.apply(this,arguments);try{shStack()}catch(e){}return r})(render);
+sheet=(s0=>function(){const r=s0.apply(this,arguments);try{shStack();setTimeout(shStack,200)}catch(e){}return r})(sheet);
+closeSheet=(c0=>function(){const r=c0.apply(this,arguments);try{if(!sheetOpen())document.body.classList.remove('shfull','shon');themeSync()}catch(e){}return r})(closeSheet);
 // ---------- Start ----------
 applyTheme();
 (function start(){let raw=null;try{raw=localStorage.getItem(STORE)}catch(e){}
