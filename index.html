@@ -1198,6 +1198,13 @@ html.dark .seg.tg2 button.on.pos{color:#0f1a12}
 .lgno{display:inline-block;font-size:11px;font-weight:700;color:var(--ink2);background:var(--chip);border-radius:6px;padding:1px 6px;margin-right:7px;vertical-align:1px;letter-spacing:.02em}
 .sub.rt.lgr .s2{white-space:normal;overflow:visible;text-overflow:clip;line-height:1.4}
 .sec .lgno{margin-right:8px;vertical-align:0}
+/* Währung umstellen: Umrechnen? */
+.fxq{position:fixed;left:12px;right:12px;top:calc(14px + env(safe-area-inset-top));max-width:536px;margin:0 auto;z-index:400;background:var(--card);border:1.5px solid var(--acc);border-radius:18px;padding:12px 14px;box-shadow:0 12px 34px rgba(0,0,0,.28);animation:fxqin .18s ease-out}
+@keyframes fxqin{from{transform:translateY(-16px);opacity:0}to{transform:none;opacity:1}}
+.fxqt{display:flex;align-items:center;gap:8px;font-weight:700;font-size:14.5px;color:var(--ink)}.fxqt svg{color:var(--acc);flex:none}
+.fxqx{border:0;background:var(--chip);color:var(--ink2);width:26px;height:26px;border-radius:13px;display:inline-flex;align-items:center;justify-content:center;padding:0}
+.fxqc{margin:10px 0 0;box-shadow:none}.fxqc .g5r b{font-size:16px;color:var(--acc)}
+.fxqb{display:flex;gap:8px;margin-top:10px}.fxqb .btn{flex:1}
 </style></head><body>
 <main id="main"></main>
 <button class="fab" id="fab" data-a="plus" hidden aria-label="Hinzufügen"></button>
@@ -2074,9 +2081,10 @@ function prCands(c){const out=[];S.stages.forEach((st,i)=>{if(st.gap||st.country
    Etappen-Assistent, KI-Zentrale. Arbeitet mit denselben Reisedaten wie 0.81.
    Vor der ersten Änderung eines Tages wird eine Tagessicherung angelegt.
    ====================================================== */
-const APP_VERSION='0.92_44';
+const APP_VERSION='0.92_45';
 const CHANGELOG=[
- {v:'0.92_44',d:'06.12.2026',items:['Teilstrecken mit Position: in der Route steht vor jeder Strecke T0.1, T0.2 …; auf der Transfer-Seite trägt jede Strecke ihre Nummer („1 von 3“)','Neu: Teilstrecke verschieben – eine Position nach vorne oder hinten oder zu einem anderen Transfer; Bestätigungen ziehen mit um, Rückgängig möglich','Einlesen per Teilen: Transfers werden besser zugeordnet – Datum zählt stärker, der Start (Unterkunft oder Ort der Etappe davor) wird erkannt, Mietwagen mit gleicher Rückgabe zählen nicht mehr als Ziel']},
+ {v:'0.92_45',d:'06.12.2026',items:['Betrag und Währung: Steht schon ein Betrag drin und ihr stellt die Währung um, fragt ein schwebendes Fenster, ob umgerechnet werden soll – mit Ergebnis und Kurs; „Nur Währung ändern“ lässt die Zahl stehen']},
+{v:'0.92_44',d:'06.12.2026',items:['Teilstrecken mit Position: in der Route steht vor jeder Strecke T0.1, T0.2 …; auf der Transfer-Seite trägt jede Strecke ihre Nummer („1 von 3“)','Neu: Teilstrecke verschieben – eine Position nach vorne oder hinten oder zu einem anderen Transfer; Bestätigungen ziehen mit um, Rückgängig möglich','Einlesen per Teilen: Transfers werden besser zugeordnet – Datum zählt stärker, der Start (Unterkunft oder Ort der Etappe davor) wird erkannt, Mietwagen mit gleicher Rückgabe zählen nicht mehr als Ziel']},
 {v:'0.92_43',d:'06.12.2026',items:['Geld · „Stufen und Annahmen“ führt jetzt zur Seite „Prognose“: oben dieselbe Prognose-Karte wie im Überblick mit Aktualisieren, Annahmen ändern und „So rechnet die App“; darunter Stufe wählen, Annahmen der Stufe, woraus die Prognose besteht und das Ergebnis mit Budget','Gleiche Zahlen und Begriffe überall: Stufen heißen Günstig, Ausgewogen und Gehoben; doppelte Abschnitte (Länder, Kategorien, Verlauf) sind dort nur noch Links','Legenden und Hinweise stehen jetzt in den Karten statt lose darunter']},
 {v:'0.92_42',d:'06.12.2026',items:['Orte in der Reihenfolge der Reise: Etappen nach Route (mit Nummer und Daten), Eingeplantes nach Etappe und Tag, Ideen nach der nächstgelegenen Etappe','Orte: „Aus Google Maps importieren“ steht jetzt oben in der Karte mit der Suche; Zeilen zeigen ihren Text vollständig']},
 {v:'0.92_41',d:'06.12.2026',items:['Ausflüge einer Etappe: Suche jetzt ganz oben, dazu „Alle entfernen“ (mit Rückgängig)','Live-Suche ohne Ruckeln für Ausflüge und Etappen: Tippen zeigt sofort gespeicherte Orte, kurz danach Treffer aus dem Netz – nur die Liste wird ersetzt; „Suchen“ auf der Tastatur sucht gründlicher','Treffer nach Nähe sortiert: bei Ausflügen erst in und um den Ort, dann das Land, eure Reiseländer, weltweit; bei Etappen erst das gewählte Land, dann eure Reiseländer, dann weltweit','Geld: KI-Zeile bricht sauber um (Stufe bleibt zusammen)']},
@@ -8781,6 +8789,30 @@ Object.assign(window.KIA,{
   legMoveDo(()=>{const L=legsOf(A);const [l]=L.splice(j,1);const T=legsOf(B);delete B.noTr;let pos=T.length;const kx=legKey(l);if(kx.trim())for(let q=0;q<T.length;q++){const kq=legKey(T[q]);if(kq.trim()&&kq>kx){pos=q;break}}T.splice(pos,0,l);syncMode(A);syncMode(B);nl=trLabel(B,pos)},()=>`Teilstrecke verschoben – jetzt ${esc(nl)}.`);
   const at=UI.stack[UI.stack.length-1];if(at&&at.k==='stage'&&at.tab==='t'&&at.id===A.id)go(UI.tab,[...UI.stack.slice(0,-1),{k:'stage',id:B.id,tab:'t'}])},
 });
+
+// ===================== Betrag + Währung: Beim Umstellen der Währung fragen, ob der Betrag umgerechnet werden soll =====================
+const FXQ={};
+function fxqClose(){const e=document.getElementById('fxq');if(e)e.remove();FXQ.cur=null}
+function fxqFmt(a,c){const nd=NODEC.includes(c);const v=nd?Math.round(a):Math.round(a*100)/100;return {v,t:fmtCur(v,c)}}
+document.addEventListener('focusin',e=>{const t=e.target;if(t&&t.tagName==='SELECT'&&/_cur$/.test(t.id)&&t.dataset.prev==null)t.dataset.prev=t.value});
+document.addEventListener('change',e=>{const s=e.target;if(!s||s.tagName!=='SELECT'||!/_cur$/.test(s.id))return;
+ const prev=s.dataset.prev||([...s.options].find(o=>o.defaultSelected)||{}).value||'EUR';const nxt=s.value;s.dataset.prev=nxt;if(prev===nxt)return;
+ const inp=document.getElementById(s.id.replace(/_cur$/,''));const a=inp?numOf(inp.value):null;fxqClose();if(a==null||!(a>0))return;
+ const r0=rateOf(prev),r1=rateOf(nxt);
+ if(!r0||!r1){toast(`Für ${esc(!r0?prev:nxt)} ist kein Kurs bekannt – nur die Währung wurde geändert.`,4500);return}
+ const conv=a/r0*r1;const F=fxqFmt(conv,nxt);const rate=nxt==='EUR'?`1 € = ${fmtCur(r0,prev)}`:prev==='EUR'?`1 € = ${fmtCur(r1,nxt)}`:`1 ${prev} = ${fmtCur(r1/r0,nxt)}`;
+ FXQ.cur={inp:inp.id,sel:s.id,prev,nxt,a,v:F.v};
+ const box=document.createElement('div');box.id='fxq';box.className='fxq';
+ box.innerHTML=`<div class="fxqt">${ic('wallet',16,2.1)}<span class="sp">Betrag umrechnen?</span><button class="fxqx" data-a="fxqKeep" aria-label="Schließen">${ic('x',14,2.4)}</button></div>
+ <div class="card g5grp fxqc"><div class="g5r"><span class="sp"><span class="t">${esc(fmtCur(a,prev))}</span><span class="s">bisher in ${esc(prev)}</span></span><b class="num">→ ${esc(F.t)}</b></div><div class="c7keyrow" style="display:block">Kurs ${esc(rate)}</div></div>
+ <div class="fxqb"><button class="btn sm" data-a="fxqKeep">Nur Währung ändern</button><button class="btn sm p" data-a="fxqConv">Umrechnen</button></div>`;
+ document.body.appendChild(box)});
+Object.assign(window.KIA,{
+ fxqConv:()=>{const C=FXQ.cur;if(C){const inp=document.getElementById(C.inp);if(inp){inp.value=grpIn(C.v);inp.dispatchEvent(new Event('input',{bubbles:true}))}}fxqClose()},
+ fxqKeep:()=>fxqClose(),
+});
+// Popup verschwindet, wenn das Blatt geschlossen wird
+closeSheet=(c0=>function(){fxqClose();return c0.apply(this,arguments)})(closeSheet);
 // ---------- Start ----------
 applyTheme();
 (function start(){let raw=null;try{raw=localStorage.getItem(STORE)}catch(e){}
