@@ -2091,9 +2091,10 @@ function prCands(c){const out=[];S.stages.forEach((st,i)=>{if(st.gap||st.country
    Etappen-Assistent, KI-Zentrale. Arbeitet mit denselben Reisedaten wie 0.81.
    Vor der ersten Änderung eines Tages wird eine Tagessicherung angelegt.
    ====================================================== */
-const APP_VERSION='0.92_48';
+const APP_VERSION='0.92_49';
 const CHANGELOG=[
- {v:'0.92_48',d:'06.12.2026',items:['Prognose bleibt stabil: „Analysieren“ schätzt nur noch Posten, die neu sind oder sich geändert haben – ohne Änderung kein KI-Aufruf, die Zahl bleibt exakt gleich (spart auch Geld)','Änderungen wirken gezielt: eine Nacht mehr schätzt nur die betroffenen Posten neu, nicht die ganze Reise (Reisemonat statt genauem Tag)','Neu: „Alles neu schätzen“ im Annahmen-Blatt – holt frische Preise für alles und mittelt je Posten über die bisherigen Läufe (bis zu 10)']},
+ {v:'0.92_49',d:'06.12.2026',items:['KI-Preise haben jetzt eine Gültigkeit (7, 14 oder 30 Tage oder unbegrenzt, Standard 14): Abgelaufene Preise werden beim nächsten Analysieren neu geschätzt – nur diese','Automatisch: Beim Öffnen von Geld schätzt Claude abgelaufene Preise im Hintergrund neu (höchstens alle 10 Minuten, abschaltbar im Annahmen-Blatt)','Ein KI-Preis gilt erst als Mittelwert aus 3 Läufen: Neue, geänderte oder abgelaufene Posten werden automatisch in 3 Runden geschätzt; bis dahin heißen sie „vorläufig“','„Alles neu schätzen“ holt für alle Posten 3 frische Läufe','Die KI-Zeile zeigt, bis wann die Preise gelten, wie viele abgelaufen oder noch vorläufig sind']},
+{v:'0.92_48',d:'06.12.2026',items:['Prognose bleibt stabil: „Analysieren“ schätzt nur noch Posten, die neu sind oder sich geändert haben – ohne Änderung kein KI-Aufruf, die Zahl bleibt exakt gleich (spart auch Geld)','Änderungen wirken gezielt: eine Nacht mehr schätzt nur die betroffenen Posten neu, nicht die ganze Reise (Reisemonat statt genauem Tag)','Neu: „Alles neu schätzen“ im Annahmen-Blatt – holt frische Preise für alles und mittelt je Posten über die bisherigen Läufe (bis zu 10)']},
 {v:'0.92_47',d:'06.12.2026',items:['KI-Schätzung springt nicht mehr: Jeder Lauf wird je Posten mit den letzten Läufen verrechnet (Mittel aus bis zu 3 Läufen); lässt Claude einen Posten aus, bleibt der letzte Wert stehen','Ändert sich ein Posten (Datum, Nächte, Strecke) oder ändern sich die Annahmen, wird nur dieser Posten neu angesetzt','Claude schätzt jetzt ohne Zufallsanteil; nach dem Lauf steht da, wie sich die Prognose verändert hat (vorher/nachher)']},
 {v:'0.92_46',d:'06.12.2026',items:['Einlesen: Buchungen mit mehreren Strecken (z. B. drei Flüge an verschiedenen Tagen) werden jetzt komplett erkannt – jede Strecke bekommt ihren eigenen Transfer, zugeordnet nach Datum und Start; Zuordnung je Strecke änderbar, einzelne Strecken abwählbar','Gesamtpreis wird gleichmäßig verteilt (oder alles beim ersten Flug / ohne Preis); Buchungscode je Strecke, Bestätigung an jeder Strecke, Rückgängig möglich','Währungen mit Buchstaben-Kürzel zeigen jetzt den ISO-Code wie in den Buchungen (MYR statt RM, LKR statt Rs, IDR statt Rp); die Vorschau beim Einlesen nennt zusätzlich den Euro-Betrag']},
 {v:'0.92_45',d:'06.12.2026',items:['Betrag und Währung: Steht schon ein Betrag drin und ihr stellt die Währung um, fragt ein schwebendes Fenster, ob umgerechnet werden soll – mit Ergebnis und Kurs; „Nur Währung ändern“ lässt die Zahl stehen']},
@@ -8612,7 +8613,7 @@ function g6Prog(C){const {S5,R,P,L}=C;const as=caAs();const A=S.cost||{};
  const pr=L.filter(x=>x.st==='pr'&&!x.nb);const nNb=L.filter(x=>x.nb).length;const cu=pr.filter(x=>x.k==='u').length,ct=pr.filter(x=>x.k==='t').length,ca=pr.filter(x=>x.k==='a'&&!x.tt).length;
  const bk=[cu?g5Pl(cu,'Unterkunft','Unterkünfte'):'',ct?g5Pl(ct,'Transfer','Transfers'):'',ca?g5Pl(ca,'Ausflug','Ausflüge'):''].filter(Boolean).join(', ')||'alles gebucht';const bkH=nNb?`${bk} · <span style="color:var(--warn)">${nNb} gebucht ohne Betrag</span>`:bk;
  const toBook=S5.cat.u.pr+S5.cat.t.pr+S5.cat.a.pr;const dO=S5.cat.d.pr;const dL=R.dLeft;const lo=gSum(gData('low'),C.sc).tot,hi=gSum(gData('top'),C.sc).tot;
- return (UI.caBusy?`<div class="g5ki busy">${kiBusyH('Claude analysiert die Kosten …',UI.caBusy.t0,45,{steps:'ca',done:UI.caBusy.done})}</div>`:`<div class="g5ki"><span class="kif">${ic('spark',10,2.4)}KI</span><button class="sp g5st" data-a="g5Tier">${A.ts?`Schätzung vom ${esc(fmtD(new Date(A.ts)))}${typeof caRunsN==='function'&&caRunsN()>1?` · Mittel aus ${caRunsN()} Läufen`:''}`:'Grobe App-Schätzung'} · <span class="nw">Stufe <b>${g5Tier()}</b>${ic('down',13,2.4)}</span></button>${kioBtnH(A.ts?'Aktualisieren':'Mit KI schätzen','data-a="caSetup"')}</div>`)+`
+ return (UI.caBusy?`<div class="g5ki busy">${kiBusyH('Claude analysiert die Kosten …',UI.caBusy.t0,45,{steps:'ca',done:UI.caBusy.done})}</div>`:`<div class="g5ki"><span class="kif">${ic('spark',10,2.4)}KI</span><button class="sp g5st" data-a="g5Tier">${A.ts?`Schätzung vom ${esc(fmtD(new Date(A.ts)))}${typeof caKiTxt==='function'?caKiTxt():''}`:'Grobe App-Schätzung'} · <span class="nw">Stufe <b>${g5Tier()}</b>${ic('down',13,2.4)}</span></button>${kioBtnH(A.ts?'Aktualisieren':'Mit KI schätzen','data-a="caSetup"')}</div>`)+`
   <button class="g5r" data-a="gCat" data-k="all" data-f="pr"><span class="ic k">${ic('cal',16,2)}</span><span class="sp"><span class="t">Noch nicht gebucht</span><span class="s">${bkH}</span></span><b class="num">${gE(toBook)}</b>${ic('chev',15,2.2)}</button>
   <button class="g5r" data-a="gCat" data-k="d"><span class="ic k">${ic('food',16,2)}</span><span class="sp"><span class="t">Tagesausgaben vor Ort</span><span class="s">${dL?`${g5Pl(dL,'Tag','Tage')} × Ø ${gE(dO/Math.max(1,dL))} · Essen, Fahrten, Eintritte`:'keine Reisetage mehr offen'}</span></span><b class="num">${gE(dO)}</b>${ic('chev',15,2.2)}</button>
   <button class="g5r" data-a="caSetup"><span class="ic k">${ic('layers',16,2)}</span><span class="sp"><span class="t">Puffer ${as.buf} %</span><span class="s">auf alles Geschätzte · antippen zum Ändern</span></span><b class="num">${gE(R.buf)}</b>${ic('chev',15,2.2)}</button>
@@ -8734,7 +8735,7 @@ vOrte=function(){const all=S.places.filter(p=>p.country!=='_ext');const q=UI.q.t
 function c7Data(){const sc=UI.gSc||'all';const T=G_T.map(([t,l],n)=>{const M=g5Model(t);const S5=g5Sum(M,sc);return {t,l,n,M,S5,R:S5.R,P:S5.P}});return {sc,T,cur:T[CA_I[UI.caT||'mid']??1]}}
 function c7Mix(X){const L=X.S5.L.filter(x=>x.st==='pr');const m={geplant:0,KI:0,App:0};L.forEach(x=>{const s=G5_TAG[x.src]?x.src:'App';m[s]+=x.v});return m}
 function c7Ki(){const A=S.cost||{};if(UI.caBusy)return `<div class="g5ki busy">${kiBusyH('Claude analysiert die Kosten …',UI.caBusy.t0,45,{steps:'ca',done:UI.caBusy.done})}</div>`;
- return `<div class="g5ki"><span class="kif">${ic('spark',10,2.4)}KI</span><span class="sp c7kt">${A.ts?`Schätzung vom ${esc(fmtD(new Date(A.ts)))}${typeof caRunsN==='function'&&caRunsN()>1?` · Mittel aus ${caRunsN()} Läufen`:''}`:'Noch keine KI-Schätzung'}${A.src?`<span class="c7src">Quellen: ${esc(String(A.src).slice(0,90))}</span>`:''}</span>${kioBtnH(A.ts?'Aktualisieren':'Mit KI schätzen','data-a="caSetup"')}</div>`}
+ return `<div class="g5ki"><span class="kif">${ic('spark',10,2.4)}KI</span><span class="sp c7kt">${A.ts?`Schätzung vom ${esc(fmtD(new Date(A.ts)))}${typeof caKiTxt==='function'?caKiTxt():''}`:'Noch keine KI-Schätzung'}${A.src?`<span class="c7src">Quellen: ${esc(String(A.src).slice(0,90))}</span>`:''}</span>${kioBtnH(A.ts?'Aktualisieren':'Mit KI schätzen','data-a="caSetup"')}</div>`}
 function c7Note(){const A=S.cost||{};if(!A.note)return '';const op=!!UI.c7note;return `<button class="c7note${op?' op':''}" data-a="c7Note"><span class="c7nt">${esc(A.note)}</span><span class="c7more">${op?'weniger':'mehr lesen'}</span></button>`}
 function c7Comp(X){const S5=X.S5,R=X.R;const L=S5.L.filter(x=>x.st==='pr');const as=caAs();
  const rows=Object.keys(G5_CAT).map(k=>{const Y=L.filter(x=>x.k===k);const v=Y.reduce((a,x)=>a+x.v,0);let av='';
@@ -8882,32 +8883,58 @@ function caSigs(as){as=as||caAs();const A=[as.hl,as.hm,as.hh,typeof caTrAll==='f
  const mo=d=>d?String(d).slice(0,7):'';
  caItems().forEach(x=>{m[x.id]=[A,x.k,mo(x.date),x.mode||'',x.km?Math.round(x.km/25):'',String(x.lab||'').replace(/^T[\d.]+\s*/,'')].join('|')});
  const ds=stagesDated().filter(d=>!d.gap);caCountries().forEach(c=>{const L=ds.filter(d=>S.stages[d.i].country===c);m['c:'+c]=[A,L[0]?iso(L[0].from).slice(0,7):'',L.length?iso(L[L.length-1].to).slice(0,7):''].join('|')});return m}
-function caChanged(as){const sig=caSigs(as);const C=S.cost||{};const H=C.hist||{};const ids=new Set(),cs=new Set();
- caItems().filter(x=>x.fix==null&&CA_KEYS[x.k]).forEach(x=>{const g=x.k;const e=H[g]&&H[g][x.id];const have=C[CA_KEYS[g]]&&C[CA_KEYS[g]][x.id];if(!e||e.s!==sig[x.id]||!have)ids.add(x.id)});
- caCountries().forEach(c=>{const e=H.c&&H.c[c];const have=C.c&&C.c[c];if(!e||e.s!==sig['c:'+c]||!have)cs.add(c)});return {ids,cs,sig}}
-function caRunsN(){const H=S.cost&&S.cost.hist;if(!H)return 1;let mx=1;['u','t','a','c'].forEach(g=>Object.values(H[g]||{}).forEach(e=>{if(e&&e.v&&e.v.length>mx)mx=e.v.length}));return mx}
-function caSmooth(prev,sig,full){const C=S.cost;const P=prev&&prev.hist||{};const seed=!!prev&&!prev.hist;const H={u:{},t:{},a:{},c:{}};
- const step=(g,id,sg,nv,pv)=>{const old=P[g]&&P[g][id];const same=!!old&&old.s===sg;let v;
-  if(nv)v=same&&full?old.v.concat([nv]):(seed&&pv&&full?[pv,nv]:[nv]);else v=same?old.v.slice():(seed&&pv?[pv]:[]);
-  if(v.length>10)v=v.slice(-10);if(v.length)H[g][id]={s:sg,v};return v.length?caMean(v):null};
+const caValDays=()=>{const v=S.settings&&S.settings.caVal;return v==null?14:+v};
+const caExp=(e,C)=>{const d=caValDays();if(!d||!e)return false;const t=e.t||(C&&C.ts)||0;return Date.now()-t>d*864e5};
+const CA_NEED=3;// ein Preis gilt als gültig, wenn er der Mittelwert aus 3 Läufen ist
+function caChanged(as){const sig=caSigs(as);const C=S.cost||{};const H=C.hist||{};const ids=new Set(),cs=new Set();let exp=0,few=0;const why={};
+ const chk=(g,id,key,have,set)=>{const e=H[g]&&H[g][id];if(!e||e.s!==sig[key]||!have){set.add(id);why[key]='new'}else if(caExp(e,C)){set.add(id);why[key]='exp';exp++}else if((e.v||[]).length<CA_NEED){set.add(id);why[key]='few';few++}};
+ caItems().filter(x=>x.fix==null&&CA_KEYS[x.k]).forEach(x=>chk(x.k,x.id,x.id,C[CA_KEYS[x.k]]&&C[CA_KEYS[x.k]][x.id],ids));
+ caCountries().forEach(c=>chk('c',c,'c:'+c,C.c&&C.c[c],cs));return {ids,cs,sig,exp,few,why}}
+// frühestes Ablaufdatum der geltenden KI-Preise
+function caValidTo(){const d=caValDays();const C=S.cost||{};const H=C.hist;if(!d||!H||!C.ts)return null;const open=new Set(caItems().filter(x=>x.fix==null).map(x=>x.id));let mn=null;
+ ['u','t','a'].forEach(g=>Object.entries(H[g]||{}).forEach(([id,e])=>{if(!open.has(id))return;const t=(e.t||C.ts)+d*864e5;if(mn==null||t<mn)mn=t}));Object.values(H.c||{}).forEach(e=>{const t=(e.t||C.ts)+d*864e5;if(mn==null||t<mn)mn=t});return mn}
+function caRunsN(){const H=S.cost&&S.cost.hist;if(!H)return 1;let mx=1;['u','t','a','c'].forEach(g=>Object.values(H[g]||{}).forEach(e=>{if(e&&e.v&&e.v.length>mx)mx=e.v.length}));return Math.min(mx,CA_NEED)}
+function caSmooth(prev,sig,full,why){const C=S.cost;const P=prev&&prev.hist||{};const seed=!!prev&&!prev.hist;const H={u:{},t:{},a:{},c:{}};why=why||{};
+ const step=(g,id,sg,nv,pv)=>{const old=P[g]&&P[g][id];const same=!!old&&old.s===sg;const w=why[g==='c'?'c:'+id:id];let v,t;
+  if(nv){if(full||!same||w==='exp'||w==='new'){v=[nv];t=Date.now()}else{v=old.v.concat([nv]).slice(-CA_NEED);t=old.t||Date.now()}}
+  else{v=same?old.v.slice():(seed&&pv?[pv]:[]);t=(old&&old.t)||(prev&&prev.ts)||Date.now()}
+  if(v.length)H[g][id]={s:sg,v,t};return v.length?caMean(v):null};
  [['u','h'],['t','l'],['a','x'],['c','c']].forEach(([g,key])=>{const N=C[key]||{},O=(prev&&prev[key])||{};const out={};
   new Set([...Object.keys(N),...Object.keys(O)]).forEach(id=>{const sg=sig[g==='c'?'c:'+id:id];if(sg==null)return;const nv=g==='c'?(N[id]&&N[id].d):N[id];const pv=g==='c'?(O[id]&&O[id].d):O[id];const v=step(g,id,sg,nv,pv);if(!v)return;
    out[id]=g==='c'?{d:v,n:(N[id]&&N[id].n)||(O[id]&&O[id].n)||''}:v});C[key]=out});
  if(!full&&prev){if(!C.note&&prev.note)C.note=prev.note;if(!C.src&&prev.src)C.src=prev.src}
  C.hist=H}
-caRun=(r0=>async function(as,opt={}){if(!aiKey()||UI.caBusy)return r0.apply(this,arguments);as=as||caAs();
+caRun=(r0=>async function(as,opt={}){if(!aiKey()||UI.caBusy)return r0.apply(this,arguments);as=as||caAs();const round=opt.round||1;
  const prev=S.cost?JSON.parse(JSON.stringify(S.cost)):null;const t0=prev&&prev.ts;let before=null;try{before=g5Sum(g5Model(UI.caT||'mid'),'all').P.pr}catch(e){}
  let ch=null;if(!opt.full){ch=caChanged(as);if(!ch.ids.size&&!ch.cs.size&&prev&&prev.ts){S.cost=Object.assign(S.cost||{},{as});save();UI.keepY=true;render();
    toast(`Seit der letzten Schätzung hat sich nichts geändert – die Prognose bleibt bei ${gE(g5Sum(g5Model(UI.caT||'mid'),'all').P.pr)}. <button class="tb" data-a="caFull">Alles neu schätzen</button>`,9000);return}
   opt=Object.assign({},opt,{only:{ids:ch.ids,cs:ch.cs}})}
+ if(opt.full)ch={why:{}};
  const r=await r0.call(this,as,opt);if(!S.cost||!S.cost.ts||S.cost.ts===t0)return r;
- try{const sig=caSigs(as);if(!window.__caRaw)caSmooth(prev,sig,!!opt.full);save();const after=g5Sum(g5Model(UI.caT||'mid'),'all').P.pr;const n=caRunsN();const k=ch?ch.ids.size+ch.cs.size:0;
-  setTimeout(()=>{UI.keepY=true;render();toast(opt.full?`Prognose ${gE(after)}${before!=null?` · vorher ${gE(before)} (${caS(after-before)} €)`:''} · Mittel aus ${n} ${n===1?'Lauf':'Läufen'}.`:`${k} Posten neu geschätzt, alles andere unverändert · Prognose ${gE(after)}${before!=null?` (${caS(after-before)} €)`:''}.`,7000)},750)}catch(e){console.warn(e)}
+ try{const sig=caSigs(as);if(!window.__caRaw)caSmooth(prev,sig,!!opt.full,ch&&ch.why);save();const after=g5Sum(g5Model(UI.caT||'mid'),'all').P.pr;
+  const nx=caChanged(as);const more=nx.few>0&&round<CA_NEED&&!window.__caRaw;const k=ch&&ch.ids?ch.ids.size+ch.cs.size:0;
+  if(UI.caB0==null||round===1)UI.caB0=before;
+  if(more){setTimeout(()=>{UI.keepY=true;render();toast(`Runde ${round} von ${CA_NEED} fertig – ein Preis gilt erst als Mittel aus ${CA_NEED} Läufen. Runde ${round+1} läuft …`,5000);setTimeout(()=>caRun(as,{round:round+1}),600)},750)}
+  else{const b0=UI.caB0;UI.caB0=null;setTimeout(()=>{UI.keepY=true;render();toast(`${opt.full||round>1?'Fertig':`${k} Posten neu geschätzt, alles andere unverändert`} · Prognose ${gE(after)}${b0!=null?` · vorher ${gE(b0)} (${caS(after-b0)} €)`:''}${nx.few?` · ${nx.few} noch vorläufig`:` · Mittel aus ${CA_NEED} Läufen je Posten`}.`,8000)},750)}}catch(e){console.warn(e)}
  return r})(caRun);
 // Annahmen-Blatt: erklären, was geschätzt wird, und „Alles neu schätzen“ anbieten
 caSetupSheet=(s0=>function(){const r=s0.apply(this,arguments);try{const ch=caChanged(caAs());const n=ch.ids.size+ch.cs.size;const f=$('#sheet .fbtn');if(f&&S.cost&&S.cost.ts){[...document.querySelectorAll('#sheet .small.mut')].forEach(e=>{if(/Analysiert werden/.test(e.textContent))e.textContent='Gebuchtes zählt immer mit dem echten Betrag. Neu geschätzt wird nur, was neu ist oder sich geändert hat (ca. 1–15 ct je Lauf).'});
-  f.insertAdjacentHTML('beforebegin',`<div class="card g5grp" style="margin:12px 0 0"><div class="g5r"><span class="ic k">${ic('spark',16,2)}</span><span class="sp"><span class="t">${n?`${n} ${n===1?'Posten ist':'Posten sind'} neu oder geändert`:'Nichts neu oder geändert'}</span><span class="s">„Analysieren“ schätzt nur diese – gleiche Eingaben ergeben dieselbe Prognose. Geänderte Annahmen gelten für alle Posten.</span></span></div><button class="g5r g5m" data-a="caFull"><span class="ic">${ic('spark',16,2)}</span><span class="sp"><span class="t">Alles neu schätzen</span><span class="s">neue Preise für alle Posten, gemittelt mit den bisherigen Läufen${caRunsN()>1?' ('+caRunsN()+')':''}</span></span>${ic('chev',15,2.2)}</button></div>`)}}catch(e){console.warn(e)}return r})(caSetupSheet);
+  f.insertAdjacentHTML('beforebegin',`<div class="card g5grp" style="margin:12px 0 0"><div class="g5r"><span class="ic k">${ic('spark',16,2)}</span><span class="sp"><span class="t">${n?`${n} ${n===1?'Posten ist':'Posten sind'} neu, geändert oder abgelaufen${ch.exp?` (${ch.exp} abgelaufen)`:''}`:'Nichts neu, geändert oder abgelaufen'}</span><span class="s">„Analysieren“ schätzt nur diese – jeweils in ${CA_NEED} Runden, der Preis ist der Mittelwert. Gleiche Eingaben ergeben dieselbe Prognose.</span></span></div><button class="g5r g5m" data-a="caFull"><span class="ic">${ic('spark',16,2)}</span><span class="sp"><span class="t">Alles neu schätzen</span><span class="s">frische Preise für alle Posten, je ${CA_NEED} Läufe gemittelt (ca. 15–45 ct)</span></span>${ic('chev',15,2.2)}</button></div>`)}}catch(e){console.warn(e)}return r})(caSetupSheet);
 Object.assign(window.KIA,{caFull:()=>{const as=$('#caHl')?caReadAs():caAs();if(!as)return;closeSheet();caRun(as,{full:true})}});
+
+// ===================== KI-Preise mit Gültigkeit: nach x Tagen neu schätzen (auf Wunsch automatisch beim Öffnen von Geld) =====================
+const caAutoOn=()=>!(S.settings&&S.settings.caAuto===false);
+function caKiTxt(){let t='';try{const ch=caChanged(caAs());if(ch.few)t+=` · ${ch.few} ${ch.few===1?'Preis':'Preise'} vorläufig`;else if(caRunsN()>1)t+=` · Mittel aus ${caRunsN()} Läufen`;if(ch.exp)t+=` · ${ch.exp} ${ch.exp===1?'Preis':'Preise'} abgelaufen`;else{const v=caValidTo();if(v&&!ch.few)t+=` · gültig bis ${fmtD(new Date(v))}`}}catch(e){}return t}
+// Annahmen-Blatt: Gültigkeit und Automatik
+caSetupSheet=(s0=>function(){const r=s0.apply(this,arguments);try{const f=$('#sheet .fbtn');if(f){const d=caValDays();
+  f.insertAdjacentHTML('beforebegin',`<div class="card g5grp" style="margin:12px 0 0"><div class="g5r" style="display:block"><span class="t" style="display:block;font-weight:600">Gültigkeit der KI-Preise</span><span class="s" style="display:block;margin:2px 0 10px;font-size:11.5px;color:var(--ink3);line-height:1.4">Ältere Preise gelten als abgelaufen und werden beim nächsten Analysieren neu geschätzt – nur diese.</span>${seg('caVal',[[7,'7 Tage'],[14,'14 Tage'],[30,'30 Tage'],[0,'Unbegrenzt']],d)}</div>
+  <button class="g5r" data-a="caAutoTg"><span class="sp"><span class="t">Automatisch neu schätzen</span><span class="s">beim Öffnen von Geld, wenn Preise abgelaufen oder noch vorläufig sind · ca. 1–5 ct je Runde</span></span><span class="tgl${caAutoOn()?' on':''}"><i></i></span></button></div>`)}}catch(e){console.warn(e)}return r})(caSetupSheet);
+document.addEventListener('click',e=>{const b=e.target.closest&&e.target.closest('[data-g="caVal"] [data-k]');if(!b)return;S.settings=S.settings||{};S.settings.caVal=+b.dataset.k;save()});
+Object.assign(window.KIA,{caAutoTg:(el)=>{S.settings=S.settings||{};S.settings.caAuto=!caAutoOn();save();const t=el.querySelector('.tgl');if(t)t.classList.toggle('on',caAutoOn())}});
+// Automatik: beim Öffnen von Geld abgelaufene Preise nachschätzen (höchstens alle 10 Minuten)
+function caAutoCheck(){try{if(UI.tab!=='geld'||!caAutoOn()||!aiKey()||UI.caBusy||!S.cost||!S.cost.ts||navigator.onLine===false)return;const now=Date.now();if(now-(UI.caAutoT||0)<10*60e3)return;
+ const ch=caChanged(caAs());if(!ch.exp&&!ch.few)return;UI.caAutoT=now;toast(ch.exp?`${ch.exp} ${ch.exp===1?'KI-Preis ist':'KI-Preise sind'} älter als ${caValDays()} Tage – Claude schätzt ${ch.exp===1?'ihn':'sie'} neu.`:`${ch.few} ${ch.few===1?'Preis ist':'Preise sind'} noch vorläufig – Claude schätzt weiter, bis jeder Preis ein Mittel aus ${CA_NEED} Läufen ist.`,4500);caRun(caAs())}catch(e){console.warn(e)}}
+render=(r0=>function(){const r=r0.apply(this,arguments);if(UI.tab==='geld'&&!UI.stack.length)setTimeout(caAutoCheck,1500);return r})(render);
 // ---------- Start ----------
 applyTheme();
 (function start(){let raw=null;try{raw=localStorage.getItem(STORE)}catch(e){}
