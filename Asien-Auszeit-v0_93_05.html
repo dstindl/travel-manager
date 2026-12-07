@@ -1775,8 +1775,8 @@ html.dark{--ink3:#8E9297;--warnd:var(--warn);--okd:var(--ok);--warnf:var(--warn)
 .rqci.ok .rqct{color:var(--ink3)}
 .rqci .rqsi{margin-top:1px}
 /* 0.93_04 · App-Standard: Kopf und Karten mit Trennlinien */
-:root{--hdb:color-mix(in srgb,var(--chip) 80%,var(--card))}
-html.dark{--hdb:color-mix(in srgb,#000 30%,var(--card))}
+:root{--hdb:var(--card)}
+html.dark{--hdb:var(--card)}
 .rqhd{background:var(--hdb);border-bottom:1px solid var(--line2)}
 .rqhd .rqh{padding-bottom:11px}
 .rqback .rqhd{padding-bottom:0}
@@ -1817,9 +1817,52 @@ html.dark{--hdb:color-mix(in srgb,#000 30%,var(--card))}
 .rqr+.rqr::before{content:'';position:absolute;left:46px;right:0;top:0;border-top:1px solid var(--line2)}
 .rqr{min-height:52px}
 /* Kopf der Seiten (Leiste + Titel) im selben dunkleren Ton wie der Kopf der Etappenkarte */
-body.pgpop .pgbar,body.pgpop .pgtitle{background:var(--hdb)}
 body.pgpop .aph.pgtitle{display:flex}
 body.pgpop .pgtitle .aphT{font-size:17px}
+
+/* 0.93_05 · Kopf wieder hell, Leiste als eigener Bereich, Funktionskarte, Seiten wie Checklisten */
+.rqhd{border-bottom:0}
+.rqqr{border-top:1px solid var(--line2);padding:10px 14px 10px 16px;margin-top:0}
+.rqhd+.rqsec,.rqhd~.rqsec:first-of-type{border-top:1px solid var(--line2)}
+.rqback{display:flex;flex-direction:column;gap:12px}
+.rqback>.card{margin:0}
+.rqhc{padding:0;overflow:hidden}
+.rqhc .rqbh{padding:10px 8px 10px 6px;gap:10px}
+.rqhc .rqbp{border-top:1px solid var(--line2);padding:10px 14px 10px 16px}
+.rqbic{width:38px;height:38px;border-radius:12px;background:var(--chip);color:var(--ink2);display:flex;align-items:center;justify-content:center;flex:none}
+.rqbic.w{background:color-mix(in srgb,var(--trv) 15%,var(--card));color:var(--trv)}
+.rqsec0{padding:0 14px 8px 16px}
+.apf{display:grid;grid-template-columns:repeat(var(--n),minmax(0,1fr));padding:0;overflow:hidden;margin:0 0 12px}
+.rqback .apf{margin:0}
+.apfs{display:grid;grid-template-columns:repeat(var(--n),minmax(0,1fr));border-top:1px solid var(--line2);border-bottom:1px solid var(--line2)}
+.apfb{display:flex;flex-direction:column;align-items:center;justify-content:center;gap:5px;min-height:62px;padding:8px 4px;border:0;border-left:1px solid var(--line2);background:none;color:var(--ink);font-family:inherit;font-size:12px;font-weight:500;text-decoration:none;cursor:pointer;text-align:center;line-height:1.2}
+.apfb:first-child{border-left:0}
+.apfb svg{color:var(--ink2)}
+.apfb.ki,.apfb.ki svg{color:var(--ki)}
+.apf.n5 .apfb,.apfs.n5 .apfb{font-size:11px}
+.apc{margin:0 0 12px}
+.rqback .apc{margin:0}
+.apl{min-height:40px}
+.apleg .apl{gap:8px}
+.apli{width:26px;height:26px;border-radius:8px;background:color-mix(in srgb,var(--trv) 15%,var(--card));color:var(--trv);display:inline-flex;align-items:center;justify-content:center;flex:none}
+.apleg .apt{color:var(--ink);font-size:13px;font-weight:600;letter-spacing:0;text-transform:none}
+.apsi{margin-left:auto;display:inline-flex;margin-right:2px}
+.apcd{display:flex;align-items:center;gap:8px;padding:0!important}
+.apcdv{flex:1;display:flex;align-items:center;gap:12px;padding:11px 0 11px 16px;background:none;border:0;font:inherit;color:inherit;text-align:left;cursor:pointer;min-width:0}
+.apcdv .k{flex:1;color:var(--ink2)}.apcdv .v{font-weight:500}
+.apcp,.apcd .chev{width:44px;height:44px;display:flex;align-items:center;justify-content:center;background:none;border:0;color:var(--ink3);flex:none;cursor:pointer}
+.apcd .chev{width:36px}
+.pgic.w{background:color-mix(in srgb,var(--trv) 15%,var(--card))!important;color:var(--trv)!important;border-color:transparent!important}
+/* Seitenkopf aller Unterseiten gleich hoch: Unterzeile einzeilig */
+body.pgpop .hd.pgh .meta{flex-wrap:nowrap;overflow:hidden;white-space:nowrap}
+body.pgpop .hd.pgh .meta span{flex:none}
+body.pgpop .hd.pgh .meta span:last-child{flex:0 1 auto;min-width:0;overflow:hidden;text-overflow:ellipsis}
+body.pgpop .g5hd.pgtitle{display:grid!important;grid-template-columns:44px 1fr;column-gap:12px;align-items:center}
+body.pgpop .g5hd.pgtitle .ic{width:44px;height:44px;border-radius:13px}
+body.pgpop .g5hd.pgtitle .g5meta{white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+/* kleines Pop-up für ein Feld */
+#sheet.fpsh .fpb{margin-bottom:6px}
+#sheet.fpsh .seg button{flex:1}
 </style></head><body>
 <main id="main"></main>
 <button class="fab" id="fab" data-a="plus" hidden aria-label="Hinzufügen"></button>
@@ -2703,8 +2746,9 @@ function prCands(c){const out=[];S.stages.forEach((st,i)=>{if(st.gap||st.country
    Etappen-Assistent, KI-Zentrale. Arbeitet mit denselben Reisedaten wie 0.81.
    Vor der ersten Änderung eines Tages wird eine Tagessicherung angelegt.
    ====================================================== */
-const APP_VERSION='0.93_04';
+const APP_VERSION='0.93_05';
 const CHANGELOG=[
+ {v:'0.93_05',d:'07.12.2026',items:['Kopf wieder hell wie die Karten','Status-Leiste als eigener Bereich mit Trennlinien – vorne unter dem Etappen-Kopf und auf der Rückseite unter dem Titel; Transfer mit einheitlichem Transfer-Symbol statt Auto, Bus oder Flugzeug','Funktionen in einer eigenen Funktionskarte oben: Karte, Google Maps, Bestätigung bzw. Buchung, Einlesen und Vorschläge bzw. Verbindungen (KI) – gleich breit, mit Trennlinien','Unterkunft und Transfer ohne zweite Formularseite: Tipp auf eine Zeile öffnet ein kleines Pop-up nur für dieses Feld (z. B. Check-in, Name und Adresse, Portal, Buchungscode, Zeitraum, Kosten, Link, Notiz; beim Transfer Verkehrsmittel, Von, Nach, Abfahrt, Ankunft, Dauer, Anbieter, Nummer, Preis). Gebucht/Bezahlt direkt umschalten, Buchungscode mit eigenem Kopier-Knopf. Das komplette Formular gibt es noch unter •••','Transfer mit mehreren Teilstrecken: oben die Strecke im Überblick, darunter jede Teilstrecke als eigene Karte mit Stand, eigenen Funktionen und allen Angaben','Kopf aller Unterseiten wie bei den Checklisten: Kachel, Titel, Unterzeile in einer Zeile – überall gleich hoch']},
  {v:'0.93_04',d:'07.12.2026',items:['Neuer App-Standard für Seiten: einheitlicher Kopf mit Symbol-Kachel, Titel (eine Stufe kleiner als der Etappen-Kopf) und Unterzeile – wie bei den Checklisten','Inhalt als eine Karte mit Abschnitten und Trennlinien: je Abschnitt eine Überschrift, Funktionen als kleine Knöpfe rechts daneben (z. B. Karte, Google Maps, Bestätigung, Einlesen), darunter Zeile für Zeile mit Trennlinie','Unterkunft aufgeräumt: Name mit Bewertung und Adresse, Check-in und Check-out als eigene Zeilen statt Kasten; Buchung, Kosten und Notiz als Abschnitte. Ohne Unterkunft: Vorschläge mit KI, Buchung einlesen, Booking.com, Selbst eintragen als Zeilen','Transfer aufgeräumt: Fahrt mit Verkehrsmittel, Dauer und Fahrkarte; Buchung je Teilstrecke; Notiz – alles im selben Kartenstil','„Vorschläge“ bzw. „Verbindungen“ (KI) jetzt als ✦ oben im Kopf statt eigenem Umschalter','Route: Kopf der Etappenkarte und der Rückseite dunkler hinterlegt; Rückseite mit Titel und Unterzeile (z. B. „Unterkunft · Hanoi · Di 02.02. – Fr 05.02.“); Einträge in der Etappenkarte mit Trennlinien']},
  {v:'0.93_03',d:'07.12.2026',items:['Route: Die Status-Leiste steht jetzt als eigene Zeile über die ganze Breite der Etappenkarte – die Kacheln sind gleich breit und brechen nicht mehr in eine zweite Zeile um (geprüft bis 360 px Breite)','Fixiertes Datum als kleines Schloss hinter dem Zeitraum statt „Datum fixiert“ – das Datum bleibt einzeilig','Einreise zählt im Reiseband mit: Die erste Etappe eines Landes ist erst „fertig“, wenn die Einreise-Checkliste abgehakt ist; teilweise abgehakt zählt als „teils“','Einreise-Checkliste auf der Rückseite: jeder Punkt in einer eigenen Zeile mit Trennlinie, Texte vollständig lesbar statt abgeschnitten, Bereich (Einreise, Vor Ort, Gesundheit …) darunter']},
  {v:'0.93_02',d:'07.12.2026',items:['Route: Unter dem Namen der Etappe eine kleine Status-Leiste – Einreise (bei der ersten Etappe eines Landes), Unterkunft, Ausflüge mit Anzahl und Weiterreise, jeweils mit dem Zeichen für den Stand. So ist auch die Weiterreise sofort sichtbar, ohne nach unten zu scrollen','Tipp auf eine Kategorie dreht die Karte: Auf der Rückseite stehen die Details – Unterkunft und Weiterreise wie auf ihrer Seite (mit Gebucht/Bezahlt, Buchung, Kosten, Notiz), Ausflüge vollständig, Einreise als Liste zum Abhaken. Band und Kopf bleiben stehen','Auf der Rückseite: ‹ dreht zurück, ✎ öffnet das Formular, ••• die weiteren Aktionen; über die Leiste direkt zu einer anderen Kategorie wechseln. Die Zurück-Taste des Handys dreht die Karte ebenfalls zurück','Über das Band ziehen oder wischen, während die Karte gedreht ist: Die gewählte Kategorie bleibt – so lassen sich z. B. alle Unterkünfte nacheinander ansehen','Vorne stehen höchstens 3 Ausflüge, darunter „n weitere“ bzw. freie Tage – ein Tipp zeigt alle auf der Rückseite. Auch die Zeilen Unterkunft, Weiterreise und Einreise drehen die Karte']},
@@ -10949,6 +10993,155 @@ rqBack=function(i,k){const I=rqInfo(i);const {d,st}=I;let acts='',body='',t='',s
   body=rqSec('Checkliste',b,`${dn}/${L.length}`)+rqSec('Mehr',rqRow({icn:'flag',t:'Checkliste öffnen',s:'Fristen, Hinweise, eigene Punkte',a:`data-a="chkGo" data-k="${c}"`}))}
  const hd=`<div class="rqhd"><div class="rqbh"><button class="rqbk" data-a="rqFlip" data-k="" aria-label="Zurück zur Etappe ${esc(pname(st))}">${ic('back',18,2.2)}</button><span class="sp"><span class="aphT">${t}</span>${s?`<span class="aphS">${s}</span>`:''}</span>${acts}</div><div class="rqbp">${rqPills(i,k==='ta'?'':k)}</div></div>`;
  return `<span class="rqpk l${rqPrev(i)<0?' x':''}"></span><span class="rqpk r${I.nx<0?' x':''}"></span><div class="card rqback rqface">${hd}${body}</div>`};
+// ======================================================================
+// 0.93_05 · Direkt bearbeiten statt zweiter Formularseite, Funktionskarte,
+// Teilstrecken als eigene Karten, Seitenkopf wie bei den Checklisten
+// ======================================================================
+IC.trf='<path d="m16 3 4 4-4 4"/><path d="M20 7H4"/><path d="m8 21-4-4 4-4"/><path d="M4 17h16"/>';
+// ---------- Bausteine ----------
+// Funktionskarte: alle Funktionen einer Seite in einer eigenen Box, gleich breit, mit Trennlinien
+function apFn(items,inl){items=(items||[]).filter(Boolean);if(!items.length)return '';const n=Math.min(items.length,5);
+ return `<div class="${inl?'apfs':'card apf'}${n>=5?' n5':''}" style="--n:${n}">${items.map(o=>{const inner=`${ic(o.icn,18,o.ki?2.1:1.9)}<span>${o.t}</span>`;
+  return o.href?`<a class="apfb${o.ki?' ki':''}" href="${esc(o.href)}" target="_blank" rel="noopener">${inner}</a>`:`<button class="apfb${o.ki?' ki':''}" ${o.a}>${inner}</button>`}).join('')}</div>`}
+// Inhaltskarte: Überschrift + Zeilen mit Trennlinien
+function apBox(lab,rows,cnt){rows=(rows||[]).filter(Boolean);if(!rows.length)return '';return `<div class="card apc"><div class="apl"><span class="apt">${lab}</span>${cnt!=null?`<span class="apn">${cnt}</span>`:''}</div><div class="apr">${rows.join('')}</div></div>`}
+// Seitenkopf wie Checklisten (Kachel, Titel, Unterzeile)
+const apPgh=(icn,t,meta,cls)=>`<div class="hd pgh"><span class="pgic${cls?' '+cls:''}">${ic(icn,20)}</span><div class="hdt"><div class="t sp">${t}</div></div><div class="meta">${meta.filter(Boolean).map(m=>`<span>${m}</span>`).join('')}</div></div>`;
+const fpA=k=>`data-a="fpOpen" data-k="${k}"`;
+const apCode=(code,k)=>`<div class="sggr apcd"><button class="apcdv" ${fpA(k)}><span class="k">Buchungscode</span><span class="v${code?'':' mut'}">${code?esc(code):'–'}</span></button>${code?`<button class="apcp" data-a="sgCopy" data-v="${esc(code)}" aria-label="Buchungscode kopieren">${ic('copy',16)}</button>`:`<span class="chev">${ic('chev',15)}</span>`}</div>`;
+// ---------- Unterkunft ----------
+function stFns(i){const d=stagesDated()[i];const st=S.stages[i];const h=st.stay||{};const p=byId(st.placeId);const F=[];
+ if(h.name){F.push({a:`data-a="mapAt" data-k="H:${i}"`,icn:'map',t:'Karte'},{href:`https://www.google.com/maps/search/?api=1&query=${encodeURIComponent(h.name+' '+(h.addr||p?.name||''))}`,icn:'ext',t:'Google Maps'});
+  if(h.link&&/^https?:\/\//.test(h.link))F.push({href:h.link,icn:'link',t:'Buchung'});
+  if(h.doc)F.push({a:`data-a="docOpen" data-k="${esc(st.id)}"`,icn:'book',t:'Bestätigung'});
+  if(!h.doc&&!h.link)F.push({a:`data-a="bkStart" data-kind="stay" data-i="${i}"`,icn:'spark',t:'Einlesen',ki:1})}
+ if(d.nights)F.push({a:`data-a="hoOpen" data-k="${i}"`,icn:'spark',t:'Vorschläge',ki:1});
+ return F}
+function stBoxes(i){const d=stagesDated()[i];const st=S.stages[i];const p=byId(st.placeId);const h=st.stay||{};const K=f=>fpA(`s:${i}:${f}`);
+ if(!d.nights)return apBox('Durchreise',[apInfo('Keine Übernachtung – Anreise und Abreise am selben Tag.'),sgGr('Zeitraum',dl(d.from),`data-a="stDates" data-k="${i}"`)]);
+ if(!h.name){const q=encodeURIComponent((p?.name||'')+', '+country(st.country).name);
+  const bk=`https://www.booking.com/searchresults.de.html?ss=${q}&checkin=${iso(d.from)}&checkout=${iso(d.to)}&group_adults=${paxN()}&no_rooms=${paxRooms()}&group_children=0&selected_currency=EUR`;
+  return apBox('Noch keine Unterkunft',[apInfo(`${nN(d.nights)} · ${dl(d.from)} – ${dl(d.to)} · ${paxTxt()}`),apRow('pen','Name eintragen','Name und Adresse',K('nm')),apRow('spark','Buchung einlesen','Bestätigung als Foto, PDF oder Text',`data-a="bkStart" data-kind="stay" data-i="${i}"`,'ki'),apRowA(bk,'search','Auf Booking.com suchen','mit Zeitraum und Personen')])}
+ const ok=h.status==='gebucht',pd2=sgPaid(h);const v=eurOf(h);const cov=typeof stayCover==='function'?stayCover(d,h.bkIn,h.bkOut):null;
+ const tg=(f,val,l1)=>`<span class="tgs2"><button class="${val?'':'on o'}" data-a="sgTg" data-i="${i}" data-f="${f}" data-v="${f==='status'?'offen':'0'}">offen</button><button class="${val?'on g':''}" data-a="sgTg" data-i="${i}" data-f="${f}" data-v="${f==='status'?'gebucht':'1'}">${val?ic('check',12,2.8):''}${l1}</button></span>`;
+ const rt=h.gRating!=null?`<span class="rt">${ic('star',12,2.2)}${String(Math.round(h.gRating*10)/10).replace('.',',')}</span>${h.gCount?' · '+h.gCount.toLocaleString('de-DE')+' Bewertungen':''}`:'';
+ const nm=`<button class="sggr apnm" ${K('nm')}><span class="sp"><span class="k2">${esc(h.name)}${h.ki?` <span class="kif">${ic('spark',10,2.4)}KI</span>`:''}</span>${rt||h.addr?`<span class="s2">${rt}${rt&&h.addr?' · ':''}${h.addr?esc(h.addr):''}</span>`:''}</span><span class="chev">${ic('chev',15)}</span></button>`;
+ return apBox('Unterkunft',[nm,sgGr('Check-in',`${dl(d.from)} · ${h.cin?'ab '+esc(h.cin):'Zeit offen'}`,K('cin'),!h.cin),sgGr('Check-out',`${dl(d.to)} · ${h.cout?'bis '+esc(h.cout):'Zeit offen'}`,K('cout'),!h.cout),
+   cov?apInfo(`<span style="color:var(--${cov.lvl==='err'?'err':'warn'})">${esc(cov.t)}.</span>`):''])
+  +apBox('Buchung',[`<div class="sggr tg"><span class="k">Gebucht</span>${tg('status',ok,'gebucht')}</div>`,`<div class="sggr tg"><span class="k">Bezahlt</span>${tg('paid',pd2,'bezahlt')}</div>`,
+   sgGr('Portal',h.portal?esc(h.portal):'–',K('portal'),!h.portal),apCode(h.code,`s:${i}:code`),
+   sgGr('Gebucht für',h.bkIn||h.bkOut?`${h.bkIn?dl(pd(h.bkIn)):'?'} – ${h.bkOut?dl(pd(h.bkOut)):'?'}`:'ganzer Aufenthalt',K('bk'),!(h.bkIn||h.bkOut)),
+   sgGr('Link zur Buchung',h.link?'hinterlegt':'–',K('link'),!h.link)])
+  +apBox('Kosten',[sgGr('Gesamt',h.cost?`${h.costEst?'≈ ':''}${esc(fmtCur(+h.cost,h.cur||'EUR'))}${h.cur&&h.cur!=='EUR'&&v!=null?` <span class="mut">≈ ${eur(v)}</span>`:''}${h.costEst?' <span class="kif">KI</span>':''}`:'–',K('cost'),!h.cost),sgGr('Pro Nacht',v!=null?eur(v/Math.max(1,d.nights)):'–',K('cost'),v==null)])
+  +apBox('Notiz',[`<button class="sggr nt" ${K('note')}><span class="k ${h.note?'':'mut'}">${h.note?esc(h.note):'Noch keine Notiz'}</span><span class="chev">${ic('chev',15)}</span></button>`])}
+// ---------- Transfer (Anreise/Weiterreise zu Etappe i) ----------
+function trFns(i){const d=stagesDated()[i];const st=S.stages[i];const L=legsOf(st);const F=[];
+ if(L.length){const I0=trInfo(d,null,0),In=trInfo(d,null,L.length-1);F.push({a:`data-a="mapAt" data-k="L:${i}"`,icn:'map',t:'Karte'},{href:`https://www.google.com/maps/dir/?api=1&origin=${encodeURIComponent(I0.from)}&destination=${encodeURIComponent(In.to)}`,icn:'ext',t:'Google Maps'})}
+ F.push({a:`data-a="cnOpen" data-k="${i}" data-j="0"`,icn:'spark',t:'Verbindungen',ki:1});
+ if(L.length===1)F.push(...legFns(st,i,0,L[0]));
+ return F}
+function legFns(st,i,j,l){const F=[];if(l.link&&/^https?:\/\//.test(l.link))F.push({href:l.link,icn:'link',t:'Buchung'});if(l.doc)F.push({a:`data-a="docOpen" data-k="${esc(st.id+':L'+j)}"`,icn:'book',t:'Bestätigung'});
+ if(!l.link&&!l.doc)F.push({a:`data-a="bkStart" data-kind="leg" data-i="${i}" data-j="${j}"`,icn:'spark',t:'Einlesen',ki:1});return F}
+function legRows(i,j){const d=stagesDated()[i];const st=S.stages[i];const L=legsOf(st);const l=L[j];const I=trInfo(d,null,j);const K=f=>fpA(`l:${i}:${j}:${f}`);const M=MODES[l.mode]||MODES.car;const a=`data-a="sgLegTg" data-i="${i}" data-j="${j}"`;
+ const day=l.date?pd(l.date):d.from;const [pv,pm]=trPrice(l);const multi=L.length>1;
+ return {fahrt:[sgGr('Verkehrsmittel',`${M[1]}${l.ki?` <span class="kif">${ic('spark',10,2.4)}KI</span>`:''}`,K('mode')),
+   sgGr('Von',esc(I.from||'–'),K('from'),!l.from),sgGr('Nach',esc(I.to||'–'),K('to'),!l.to),
+   sgGr('Abfahrt',`${dl(day)}${l.dep?' · '+esc(l.dep):' · Zeit offen'}`,K('dep'),!l.dep),sgGr('Ankunft',l.arr?esc(l.arr):'–',K('arr'),!l.arr),
+   sgGr('Dauer',l.dur?esc(l.dur):I.est?'≈ '+rqMin(I.est):'–',K('dur'),!l.dur),
+   (l.mode==='flight'||l.mode==='train'||l.mode==='bus'||l.no)?sgGr(l.mode==='flight'?'Flugnummer':'Nummer',l.no?esc(l.no):'–',K('no'),!l.no):''],
+  buchung:[`<div class="sggr tg"><span class="k">Gebucht</span>${sgTg2(a,'status',l.status==='gebucht','gebucht')}</div>`,
+   l.status==='gebucht'||!multi?`<div class="sggr tg"><span class="k">Bezahlt</span>${sgTg2(a,'paid',sgPaid(l),'bezahlt')}</div>`:'',
+   sgGr('Anbieter',l.op||l.airline?esc([l.op,l.airline].filter(Boolean).join(' · ')):'–',K('op'),!(l.op||l.airline)),apCode(l.code,`l:${i}:${j}:code`),
+   sgGr('Preis gesamt',pv,K('cost'),pm),sgGr('Link zur Buchung',l.link?'hinterlegt':'–',K('link'),!l.link)],
+  note:`<button class="sggr nt" ${K('note')}><span class="k ${l.note?'':'mut'}">${l.note?esc(l.note):'Noch keine Notiz'}</span><span class="chev">${ic('chev',15)}</span></button>`}}
+function trBoxes(i){const d=stagesDated()[i];const st=S.stages[i];const L=legsOf(st);const first=sgPrev(i)<0;
+ if(!L.length)return st.noTr?apBox('Kein Transfer nötig',[apInfo('Gleicher Ort oder zu Fuß erreichbar.'),apRow('plus','Doch einen Transfer einplanen','',`data-a="trNeed" data-k="${i}"`)])
+  :apBox('Noch kein Transfer',[apRow('plus','Selbst eintragen','',`data-a="legAdd" data-k="${i}"`)]);
+ const er=L.some(l=>l.rw||l.rwD);const erH=er?`<div class="card apc"><div class="apr">${apInfo(`<span style="color:var(--err)">${L.map(l=>trFlagLine(l)).join('').replace(/<[^>]+>/g,' ').trim()}</span>`)}</div></div>`:'';
+ if(L.length===1){const R=legRows(i,0);return erH+apBox('Fahrt',R.fahrt)+apBox('Buchung',R.buchung)+apBox('Notiz',[R.note])}
+ // mehrere Teilstrecken: Übersicht, dann jede Teilstrecke als eigene Karte
+ let h=erH+`<div class="card apc"><div class="apl"><span class="apt">Strecke</span><span class="apn">${L.length} Teilstrecken</span></div><div class="apr"><div class="sggr aptk">${trTicket(d,st,L,first)}</div></div></div>`;
+ L.forEach((l,j)=>{const R=legRows(i,j);const M=MODES[l.mode]||MODES.car;
+  h+=`<div class="card apc apleg"><div class="apl"><span class="apli">${ic(M[0],15)}</span><span class="apt">${esc(trLabel(st,j))} · ${M[1]}</span><span class="apsi">${rqSt(rqBk(l))}</span></div>${apFn(legFns(st,i,j,l),1)}<div class="apr">${R.fahrt.concat(R.buchung,[R.note]).filter(Boolean).join('')}</div></div>`});
+ return h}
+// ---------- Seiten: Kopf wie Checklisten, Funktionskarte, Inhaltskarten ----------
+// Kopfleiste der Seite ohne ✦ und ✎ (beides jetzt in der Funktionskarte bzw. direkt in den Zeilen)
+const apTop3=o=>{const p=o.indexOf('<div class="aph"');const t=p>=0?o.slice(0,p):'';return t.replace(/<button class="ib apki"[^>]*>[\s\S]*?<\/button>/g,'').replace(/<button class="ib" data-a="(stay|leg)"[^>]*>[\s\S]*?<\/button>/g,'')};
+vStay=(v0=>function(i){const o=v0.apply(this,arguments);const d=stagesDated()[i];const st=S.stages[i];
+ const top=apTop3(o);
+ return top+apPgh('bed','Unterkunft',[`Etappe ${stageNo()[st.id]}`,`${dl(d.from)} – ${dl(d.to)}`,d.nights?nN(d.nights):'Durchreise'])+apFn(stFns(i))+stBoxes(i)})(vStay);
+vTrf=(v0=>function(i){const o=v0.apply(this,arguments);const H=trHead(i);const top=apTop3(o);
+ return top+apPgh('trf',H.t,H.s.split(' · '),'w')+apFn(trFns(i))+trBoxes(i)})(vTrf);
+// ---------- Rückseite der Etappenkarte: Kopf-Karte (Titel + Leiste), Funktionskarte, Inhaltskarten ----------
+rqBack=function(i,k){const I=rqInfo(i);const {d,st}=I;let more='',fns=[],body='',t='',s='',icn='bed',cls='';
+ if(k==='u'){t='Unterkunft';s=`${esc(pname(st))} · ${dl(d.from)} – ${dl(d.to)}`;if((st.stay||{}).name)more=`<button class="ib" data-a="stPgMenu" data-k="${i}" aria-label="Weitere Aktionen">${ic('more',19)}</button>`;fns=stFns(i);body=stBoxes(i)}
+ else if(k==='t'||k==='ta'){const j=k==='t'?I.nx:i;const L=legsOf(S.stages[j]);const H=trHead(j);t=H.t;s=H.s;icn='trf';cls=' w';if(L.length)more=`<button class="ib" data-a="trPgMenu" data-k="${j}" aria-label="Weitere Aktionen">${ic('more',19)}</button>`;fns=trFns(j);body=trBoxes(j)}
+ else if(k==='a'){t='Ausflüge';icn='pin';s=`${esc(pname(st))} · ${I.E.length} ${I.E.length===1?'Ausflug':'Ausflüge'}${I.free.length?` · ${I.free.length} ${I.free.length===1?'Tag':'Tage'} frei`:''}`;
+  fns=[{a:`data-a="exOpen" data-k="${i}"`,icn:'spark',t:'Ausflüge finden',ki:1},{a:`data-a="step" data-k="${i}" data-s="ausfluege"`,icn:'cal',t:'Tage planen'}];
+  let b=I.E.map(({x,s})=>rqExRow(x,s)).join('');
+  if(I.free.length)b+=rqRow({icn:'cal',e:1,t:`${I.free.length} ${I.free.length===1?'Tag':'Tage'} ohne Ausflug`,s:I.free.slice(0,4).map(f=>dl(pd(f))).join(', ')+(I.free.length>4?' …':''),st:'offen',a:`data-a="step" data-k="${i}" data-s="ausfluege"`});
+  body=`<div class="card apc"><div class="apl"><span class="apt">Ausflüge</span>${I.E.length?`<span class="apn">${I.E.length}</span>`:''}</div><div class="rqsec0">${b||'<div class="rqemp">Noch keine Ausflüge geplant.</div>'}</div></div>`}
+ else if(k==='e'){const c=st.country;const L=chkList(c);const dn=L.filter(x=>S.chk&&S.chk[x.id]).length;t=`Einreise ${esc(country(c).name)}`;s=`${dn} von ${L.length} erledigt`;icn='flag';
+  fns=[{a:`data-a="chkGo" data-k="${c}"`,icn:'flag',t:'Checkliste öffnen'}];
+  const b=L.length?`<div class="rqcl">${L.map(x=>{const ok=!!(S.chk&&S.chk[x.id]);return `<div class="rqci${ok?' ok':''}" role="button" data-a="chkT" data-k="${esc(x.id)}" aria-pressed="${ok}"><span class="sp"><span class="rqct">${esc(x.t)}</span>${x.g?`<span class="rqcg">${esc(x.g)}</span>`:''}</span><span class="rqsi">${rqSt(ok?'bezahlt':'offen')}</span></div>`}).join('')}</div>`:'<div class="rqemp">Keine Punkte.</div>';
+  body=`<div class="card apc"><div class="apl"><span class="apt">Checkliste</span><span class="apn">${dn}/${L.length}</span></div><div class="rqsec0">${b}</div></div>`}
+ const hd=`<div class="card rqhc"><div class="rqbh"><button class="rqbk" data-a="rqFlip" data-k="" aria-label="Zurück zur Etappe ${esc(pname(st))}">${ic('back',18,2.2)}</button><span class="rqbic${cls}">${ic(icn,17)}</span><span class="sp"><span class="aphT">${t}</span>${s?`<span class="aphS">${s}</span>`:''}</span>${more}</div><div class="rqbp">${rqPills(i,k==='ta'?'':k)}</div></div>`;
+ return `<span class="rqpk l${rqPrev(i)<0?' x':''}"></span><span class="rqpk r${I.nx<0?' x':''}"></span><div class="rqback rqface">${hd}${apFn(fns)}${body}</div>`};
+// Leiste: universelles Transfer-Symbol
+rqCats=(c0=>function(i){return c0.apply(this,arguments).map(c=>c.k==='t'?Object.assign(c,{icn:'trf'}):c)})(rqCats);
+// ••• : Formular für alle Angaben bleibt erreichbar
+stPgMenu=(m0=>function(i){const r=m0.apply(this,arguments);try{const c=$('#sheet .card');if(c&&!c.querySelector('[data-a=stay]'))c.insertAdjacentHTML('afterbegin',row({icn:'pen',t:'Alle Angaben im Formular',s:'alle Felder auf einmal bearbeiten',a:`data-a="stay" data-k="${i}"`}))}catch(e){}return r})(stPgMenu);
+trPgMenu=(m0=>function(i){const r=m0.apply(this,arguments);try{const c=$('#sheet .card');if(c&&!c.querySelector('[data-a=leg]'))c.insertAdjacentHTML('afterbegin',row({icn:'pen',t:'Alle Angaben im Formular',s:'Verkehrsmittel, Orte, Zeiten, Buchung auf einmal',a:`data-a="leg" data-k="${i}" data-j="0"`}))}catch(e){}return r})(trPgMenu);
+// ---------- Kleines Pop-up für genau ein Feld ----------
+const FPL={nm:'Name und Adresse',cin:'Check-in',cout:'Check-out',bk:'Gebucht für',portal:'Portal',code:'Buchungscode',cost:'Kosten',link:'Link zur Buchung',note:'Notiz',
+ mode:'Verkehrsmittel',from:'Von',to:'Nach',dep:'Abfahrt',arr:'Ankunft',dur:'Dauer',op:'Anbieter',no:'Nummer'};
+function fpOpen(key){const P=key.split(':');const kind=P[0],i=+P[1];const st=S.stages[i];if(!st)return;const d=stagesDated()[i];
+ let f,j=0,o;if(kind==='s'){f=P[2];o=st.stay||{}}else{j=+P[2];f=P[3];o=legsOf(st)[j]||{}}UI.fp={kind,i,j,f};
+ let sub='',body='';
+ if(kind==='s'){sub=`${esc(pname(st))} · ${dl(d.from)} – ${dl(d.to)}`;
+  if(f==='nm')body=fld('fpA','Name',o.name,{ph:'z. B. La Siesta Classic'})+fld('fpB','Adresse',o.addr,{ph:'Straße, Viertel oder Link'});
+  else if(f==='cin')body=fld('fpA',`Check-in ab · ${dl(d.from)}`,o.cin,{type:'time'});
+  else if(f==='cout')body=fld('fpA',`Check-out bis · ${dl(d.to)}`,o.cout,{type:'time'});
+  else if(f==='bk')body=`<div class="frow">${fld('fpA','Gebucht von',o.bkIn||iso(d.from),{type:'date',half:1})}${fld('fpB','bis',o.bkOut||iso(d.to),{type:'date',half:1})}</div><div class="small mut" style="margin:6px 2px 0">Nur nötig, wenn die Buchung nicht den ganzen Aufenthalt abdeckt.</div>`;
+  else if(f==='cost')body=money('fpA',o.cost,o.cur||curDefault(st.country),`Kosten gesamt · ${nN(d.nights)}`);}
+ else{const I=trInfo(d,null,j);sub=`${esc(trLabel(st,j))} · ${esc(I.from)} → ${esc(I.to)}`;
+  if(f==='mode')body=seg('fpMode',Object.keys(MODES).map(m=>[m,MODES[m][1]]),o.mode||'car');
+  else if(f==='from')body=fld('fpA','Von',o.from||I.from,{ph:I.defFrom});
+  else if(f==='to')body=fld('fpA','Nach',o.to||I.to,{ph:I.defTo});
+  else if(f==='dep')body=`<div class="frow">${fld('fpA','Datum',o.date||I.defDate,{type:'date',half:1})}${fld('fpB','Abfahrt',o.dep,{type:'time',half:1})}</div>`;
+  else if(f==='arr')body=fld('fpA','Ankunft',o.arr,{type:'time'});
+  else if(f==='dur')body=fld('fpA','Dauer',o.dur,{ph:'z. B. 6 h oder 1 h 20'});
+  else if(f==='op')body=fld('fpA','Anbieter',o.op,{ph:'z. B. Vietjet, Grab, Futa Bus'})+(o.mode==='flight'?fld('fpB','Fluggesellschaft',o.airline):'');
+  else if(f==='no')body=fld('fpA',o.mode==='flight'?'Flugnummer':'Nummer',o.no);
+  else if(f==='cost')body=money('fpA',o.cost,o.cur||curDefault(st.country),'Preis gesamt');}
+ if(!body){if(f==='portal')body=fld('fpA','Portal',o.portal,{ph:'z. B. Booking.com'});
+  else if(f==='code')body=fld('fpA','Buchungscode',o.code)+(o.code?`<button class="btn sm" style="margin-top:10px" data-a="sgCopy" data-v="${esc(o.code)}">${ic('copy',14)}Kopieren</button>`:'');
+  else if(f==='link')body=fld('fpA','Link zur Buchung',o.link,{type:'url',ph:'https://…'});
+  else if(f==='note')body=`<label class="fl0"><span>Notiz</span><textarea class="fld" id="fpA" rows="4">${esc(o.note||'')}</textarea></label>`}
+ sheet(`<div class="sht">${FPL[f]||'Bearbeiten'}</div><div class="mut" style="margin:4px 0 12px">${sub}</div><div class="fpb">${body}</div>${btns('<button class="btn p" style="flex:1" data-a="fpSave">Speichern</button>','<button class="btn" data-a="close">Abbrechen</button>')}`);
+ try{$('#sheet').classList.add('fpsh');try{shSize();shStack()}catch(x){}const e=$('#fpA');if(e&&e.type!=='date'&&e.type!=='time')setTimeout(()=>{try{e.focus()}catch(x){}},120)}catch(e){}}
+function fpSave(){const F=UI.fp;if(!F)return;const st=S.stages[F.i];if(!st)return;const f=F.f;const A=fv('fpA'),B=fv('fpB');
+ if(F.kind==='s'){const h=Object.assign({},st.stay||{});const oldName=(h.name||'').toLowerCase();const oc=h.cost;
+  if(f==='nm'){h.name=A;h.addr=B}else if(f==='cin')h.cin=A;else if(f==='cout')h.cout=A;
+  else if(f==='bk'){const d=stagesDated()[F.i];h.bkIn=A&&A!==iso(d.from)?A:null;h.bkOut=B&&B!==iso(d.to)?B:null}
+  else if(f==='cost'){h.cost=A;h.cur=fv('fpA_cur')}else h[f]=A;
+  if(String(h.cost||'')!==String(oc||''))delete h.costEst;
+  if((h.name||'').toLowerCase()!==oldName)['gRating','gCount','gSrc','gVia','gNone','gTs','ki'].forEach(k=>delete h[k]);
+  Object.keys(h).forEach(k=>{if(h[k]==null||h[k]==='')delete h[k]});fixRate(h);st.stay=h;save();closeSheet();UI.keepY=true;render();toast('Gespeichert.');if(f==='nm'&&h.name&&(h.name||'').toLowerCase()!==oldName)try{rateSoon(null,[st.id])}catch(e){}}
+ else{const L=legsOf(st);const l=Object.assign({},L[F.j]||{});const oc=l.cost;const I=trInfo(stagesDated()[F.i],null,F.j);
+  if(f==='mode'){l.mode=gv('fpMode')||l.mode||'car';if(l.est&&l.est.mode&&l.est.mode!==l.mode)delete l.est}
+  else if(f==='from'){l.from=A&&A!==I.defFrom?A:null;if(!l.from)delete l.fromLL}
+  else if(f==='to'){l.to=A&&A!==I.defTo?A:null;if(!l.to)delete l.toLL}
+  else if(f==='dep'){l.date=A&&A!==I.defDate?A:null;l.dep=B;if(B)delete l.depX}
+  else if(f==='op'){l.op=A;if(l.mode==='flight')l.airline=B}
+  else if(f==='cost'){l.cost=A;l.cur=fv('fpA_cur')}else l[f]=A;
+  if(String(l.cost||'')!==String(oc||''))delete l.costEst;['redo','rw','rwD','auto'].forEach(k=>delete l[k]);
+  Object.keys(l).forEach(k=>{if(l[k]==null||l[k]==='')delete l[k]});fixRate(l);L[F.j]=l;syncMode(st);save();closeSheet();UI.keepY=true;render();toast('Gespeichert.')}
+ UI.fp=null}
+Object.assign(window.KIA=window.KIA||{},{fpOpen:(el)=>fpOpen(el.dataset.k),fpSave:()=>fpSave()});
+sheet=(s0=>function(){try{$('#sheet').classList.remove('fpsh')}catch(e){}return s0.apply(this,arguments)})(sheet);
+// kleines Pop-up: kompakte Höhe statt ganzer Seite
+shSize=(s0=>function(){const r=s0.apply(this,arguments);try{const s=$('#sheet');if(s&&s.classList.contains('fpsh'))s.classList.add('shcmp')}catch(e){}return r})(shSize);
 // ---------- Start ----------
 applyTheme();
 (function start(){let raw=null;try{raw=localStorage.getItem(STORE)}catch(e){}
