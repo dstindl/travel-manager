@@ -1628,6 +1628,9 @@ button.dcr{display:flex;width:100%;background:none;border:0;font:inherit;color:i
 .ftab .ftr.stack{padding-top:9px;padding-bottom:10px}
 .ftab .ftr.stack>.ftl{min-height:0}
 .ftab .seg{height:38px}
+/* Kosten einer Etappe */
+.dcard .dcrs>.g5it:first-child{border-top:0}
+.sgk .dch b.num{font-size:13px;font-weight:600}
 </style></head><body>
 <main id="main"></main>
 <button class="fab" id="fab" data-a="plus" hidden aria-label="Hinzufügen"></button>
@@ -2511,8 +2514,9 @@ function prCands(c){const out=[];S.stages.forEach((st,i)=>{if(st.gap||st.country
    Etappen-Assistent, KI-Zentrale. Arbeitet mit denselben Reisedaten wie 0.81.
    Vor der ersten Änderung eines Tages wird eine Tagessicherung angelegt.
    ====================================================== */
-const APP_VERSION='0.92_72';
+const APP_VERSION='0.92_73';
 const CHANGELOG=[
+ {v:'0.92_73',d:'07.12.2026',items:['Etappe → Kosten zeigt jetzt, wie sich die Summe zusammensetzt: Zusammen (Bezahlt · Zu zahlen · Prognose), Unterkunft, Weiterreise, Ausflüge samt Transfer dorthin, Tagesausgaben und Puffer – jeweils mit Betrag, Herkunft (bezahlt, KI · Preis gefunden, methodisch …) und Rechenweg','Tagesausgaben aufgeteilt nach eurem Tagesprofil: Essen, Getränke, Fahrten vor Ort und Sonstiges pro Tag, dazu Tagessatz des Landes und Tagesprofil direkt erreichbar','Gleiche Zahlen wie unter Geld (Länder → Etappe); die Kachel „Kosten“ auf der Etappe zeigt dieselbe Summe – jetzt auch ohne KI-Schätzung und inklusive Puffer','Hinweis, wenn die Anreise bei der vorigen Etappe zählt (Transfers zählen dort, wo sie beginnen)']},
  {v:'0.92_72',d:'07.12.2026',items:['Einheitliche Schriften in der ganzen App: statt 26 Schriftgrößen in 54 Kombinationen nur noch 7 Größen (11 · 12 · 13 · 15 · 17 · 19 · 28) mit festen Rollen – Vorbild ist die Seite „Orte“','Rollen: Seitentitel 19 · Blatt-Titel 17 · Namen in Karten 15 · Abschnitt, Zeile, Beschriftung und Knöpfe 13 · Unterzeile, kleine Knöpfe und Chips 12 · Kartenkopf und Etiketten 11 · Eingabefelder 15 · Beträge 13, Summen 17, Kennzahlen 19, große Gesamtsumme 28','Überschriften höchstens 19 (z. B. Etappenname vorher 26)','Formulare kompakter: schmalere Beschriftung, flachere Zeilen, „Preis gesamt“ mit Hinweis „für zwei“ im Feld, „noch unbekannt“ direkt unter der Abfahrt']},
  {v:'0.92_71',d:'07.12.2026',items:['Transfer- und Unterkunftsseite aufgeräumt: dieselben Karten wie beim Bearbeiten, nur zum Lesen – Transfer: Fahrt (Verkehrsmittel und Fahrkarte), Buchung, Notiz · Unterkunft: Unterkunft (mit Check-in und Check-out), Buchung, Kosten, Notiz. Alles steht nur noch einmal','Funktionen oben in der passenden Karte: Karte und Google Maps bei Fahrt bzw. Unterkunft, Buchung einlesen, Buchung öffnen oder Bestätigung bei Buchung; Vergleichen steckt im Reiter „Verbindungen“, Bearbeiten im Stift oben','Seltenes im •••-Menü oben: Fotos vom Transfer, Teilstrecke hinzufügen, Flughafenwege, Verschieben, Kein Transfer nötig, Löschen · bei der Unterkunft Bewertung holen und Entfernen','Gebucht und Bezahlt lassen sich weiter direkt auf der Seite umschalten; bei mehreren Teilstrecken je eine Buchungskarte','Formulare (Transfer, Unterkunft, Transfer zum Ausflug) tabellarisch: je Angabe eine Zeile – Beschriftung links, Feld rechts, mit Trennlinien; Verkehrsmittel und Richtung über die ganze Breite']},
  {v:'0.92_70',d:'07.12.2026',items:['Transfer zum Ausflug: bekam fälschlich den Preis des Ausflugs (doppelt gezählt). Jetzt eigener Wert – euer Betrag, sonst die KI-Berechnung des Transfers, sonst Taxi-Tarif des Landes × Strecke (Numbeo); die Ausflugssuche fragt Transfers nicht mehr mit ab','Prognose · Ausflüge: Transfers dorthin werden eigens genannt („dazu 2 Transfers dorthin, gebucht ohne Betrag“) und nicht als Ausflug gezählt','Ausflugspreise: „neu“ heißt jetzt noch nie gesucht. Bleibt ein Ausflug bei der Suche ohne Treffer, zählt er nicht mehr als neu, sondern als „ohne Treffer“ – mit eigener Wahl „Ohne Treffer erneut“ (auch im Assistenten)','Bei „Alle neu prüfen“ ersetzt eine bloße Schätzung keinen schon gefundenen Preis','Suchparameter: Tagesprofil zum Aufklappen – alle Posten des Profils, Abweichungen mit „typisch …“, darunter „Profil ändern“ (zurück führt wieder in die Suchparameter)']},
@@ -8721,8 +8725,8 @@ function sgTiles(i){const d=stagesDated()[i];const st=S.stages[i];const h=st.sta
  if(nx>=0){const sn=S.stages[nx];const L=legsOf(sn);const lab=trLabel(sn,0).replace(/\.\d+$/,'');const l0=L[0];const M=l0?(MODES[l0.mode]||MODES.car):MODES.car;const ok=L.length&&L.every(sgDone);const dd=l0?(l0.date?pd(l0.date):stagesDated()[nx].from):null;
   t+=tile(L.length?`data-a="leg" data-k="${nx}" data-j="0"`:`data-a="step" data-k="${nx}" data-s="anreise"`,L.length?(ok?'g':'o'):'o',M[0],`Weiterreise ${lab}`,L.length?`${L.length>1?[...new Set(L.map(l=>(MODES[l.mode]||MODES.car)[1]))].join(' + '):M[1]}${dd?' · '+dl(dd):''}${l0&&l0.dep?' '+esc(l0.dep):''}`:'Noch offen',`<b>${L.length?(ok?'gebucht':'offen'):'planen'}</b> · nach ${esc(pname(sn))}`)}
  else t+=tile('data-a="tab" data-k="route"','','home','Rückreise','Letzte Etappe','Ende der Reise');
- const cm=typeof caModel==='function'&&S.cost&&S.cost.ts?(()=>{try{const M=caModel(UI.caT||'mid',st.country);const it=M.items.filter(x=>(x.k==='t'?x.dep:x.i)===i);const D=M.daily[st.country]||{rate:0};const v=it.reduce((a,x)=>a+x.v,0)+D.rate*d.nights;const fx=it.filter(x=>x.src==='fest').reduce((a,x)=>a+x.v,0);return {v,fx}}catch(e){return null}})():null;
- t+=tile(`data-a="step" data-k="${i}" data-s="kosten"`,'','wallet','Kosten',cm?'≈ '+eur(cm.v):(S5[4].ok?'Beträge erfasst':'offen'),cm?`<b>${cm.v?Math.round(cm.fx/cm.v*100):0} % fest</b>${d.nights?' · Ø '+eur(cm.v/Math.max(1,d.nights))+' pro Tag':''}`:esc(S5[4].sub||''));
+ const cm=(()=>{try{const C=sgCost(i);return C.tot>0.5?{v:C.tot,fx:C.fx,est:C.p.pr>0.5}:null}catch(e){return null}})();
+ t+=tile(`data-a="step" data-k="${i}" data-s="kosten"`,'','wallet','Kosten',cm?(cm.est?'≈ ':'')+eur(cm.v):(S5[4].ok?'Beträge erfasst':'offen'),cm?`<b>${cm.v?Math.round(cm.fx/cm.v*100):0} % fest</b>${d.nights?' · Ø '+eur(cm.v/Math.max(1,d.nights))+' pro Tag':''}`:esc(S5[4].sub||''));
  return `<div class="sec">Auf einen Blick</div><div class="sgtiles">${t}</div>`}
 function sgDays(i){const d=stagesDated()[i];const st=S.stages[i];const h=st.stay||{};const L=legsOf(st);const nx=sgNext(i);const LN=nx>=0?legsOf(S.stages[nx]):[];const ex=exOf(i);const ll=stageLL(i);
  const days=[];for(let k=0;k<=d.nights;k++)days.push(iso(addDays(d.from,k)));
@@ -10005,9 +10009,9 @@ function sgPlanData(i){const d=stagesDated()[i];const st=S.stages[i];const h=st.
  const hok=h.status==='gebucht';
  R.push({k:'unterkunft',icn:'bed',l:'Unterkunft',v:d.nights?(h.name?esc(h.name):'Noch offen'):'Durchreise',s:d.nights?(h.name?`<b>${hok?'gebucht':'offen'}</b>${sgPaid(h)?' · bezahlt':''}${eurOf(h)!=null?' · '+eur(eurOf(h)):''}`:'Vorschläge mit KI'):'keine Übernachtung',ok:S5[2].ok,a:d.nights?sgTab(i,'u'):`data-a="stDates" data-k="${i}"`});
  R.push({k:'ausfluege',icn:'pin',l:'Ausflüge',v:ex.length?`${ex.length} geplant`:'Noch keine',s:fr&&d.nights>1?`<b>${fr} ${fr===1?'Tag':'Tage'} frei</b>`:ex.length?'alle Tage verplant':'Ideen und Vorschläge',ok:S5[3].ok,a:`data-a="step" data-k="${i}" data-s="ausfluege"`});
- let cm=null;try{if(typeof caModel==='function'&&S.cost&&S.cost.ts){const M=caModel(UI.caT||'mid',st.country);const it=M.items.filter(x=>(x.k==='t'?x.dep:x.i)===i);const D=M.daily[st.country]||{rate:0};const v=it.reduce((a,x)=>a+x.v,0)+D.rate*d.nights;const fx=it.filter(x=>x.src==='fest').reduce((a,x)=>a+x.v,0);cm={v,fx}}}catch(e){}
+ let cm=null;try{const C=sgCost(i);if(C.tot>0.5)cm={v:C.tot,fx:C.fx,est:C.p.pr>0.5}}catch(e){}
  const ks=[S5[4].ok?'':`<b>${esc(S5[4].sub)}</b>`,cm?`${cm.v?Math.round(cm.fx/cm.v*100):0} % fest`:'',cm&&d.nights?'Ø '+eur(cm.v/Math.max(1,d.nights))+' pro Tag':''].filter(Boolean).join(' · ');
- R.push({k:'kosten',icn:'wallet',l:'Kosten',v:cm?'≈ '+eur(cm.v):(S5[4].ok?'Beträge erfasst':'Noch offen'),s:ks||(S5[4].ok?'alle Beträge erfasst':''),ok:S5[4].ok,a:`data-a="step" data-k="${i}" data-s="kosten"`});
+ R.push({k:'kosten',icn:'wallet',l:'Kosten',v:cm?(cm.est?'≈ ':'')+eur(cm.v):(S5[4].ok?'Beträge erfasst':'Noch offen'),s:ks||(S5[4].ok?'alle Beträge erfasst':''),ok:S5[4].ok,a:`data-a="step" data-k="${i}" data-s="kosten"`});
  let W=null;if(nx>=0){const sn=S.stages[nx];const LN=legsOf(sn);const w=legV(nx,LN);W={k:'weiter',icn:w.icn,l:'Weiterreise '+trLabel(sn,0).replace(/\.\d+$/,''),v:w.v,s:`<b>${LN.length?(w.ok?'gebucht':'offen'):'planen'}</b> · nach ${esc(pname(sn))}`,ok:w.ok,a:`data-a="sgGo" data-k="${sn.id}" data-t="t"`}}
  const nk=S5.findIndex(x=>!x.ok);return {R,W,next:nk>=0?S5[nk].k:null}}
 function sgPlanRow(x,nx,btns){return `<div class="sgpr${nx?' nx':''}" ${x.a?x.a+' role="button"':''}><span class="ico ${x.ok?'g':'o'}">${ic(x.icn,17)}</span><div class="b">${nx?'<div class="k">Als Nächstes</div>':''}<div class="l">${x.l}</div><div class="v">${x.v}</div>${x.s?`<div class="s">${x.s}</div>`:''}</div>${x.a?`<span class="c">${ic('chev',16)}</span>`:''}${nx&&btns?`<div class="nb">${btns}</div>`:''}</div>`}
@@ -10412,6 +10416,38 @@ const dcTabAll=()=>{try{document.querySelectorAll('#sheet .twa .dcard').forEach(
 legSheet=(f0=>function(){const r=f0.apply(this,arguments);dcTabAll();return r})(legSheet);
 staySheet=(f0=>function(){const r=f0.apply(this,arguments);dcTabAll();return r})(staySheet);
 ttSheet=(f0=>function(){const r=f0.apply(this,arguments);dcTabAll();return r})(ttSheet);
+
+// ===================== Kosten einer Etappe: Zusammensetzung wie in „Geld“ =====================
+// Gleiche Zahlen wie Geld → Länder → Etappe: Unterkunft, Weiterreise (Transfers zählen dort, wo sie beginnen), Ausflüge samt Transfer dorthin,
+// Tagesausgaben (vor Ort ausgegeben + Prognose, aufgeteilt nach eurem Tagesprofil) und Puffer auf das Geschätzte.
+function sgCost(i,t){t=t||UI.caT||'mid';const M=g5Model(t);const o=M.G.st.find(x=>x.i===i)||null;const L=M.items.filter(x=>x.i===i);
+ const p={pd:0,tp:0,pr:0};L.forEach(x=>p[x.st]+=x.v);const buf=o?o.buf:0;p.pr+=buf;const tot=p.pd+p.tp+p.pr;return {t,L,o,buf,p,tot,fx:p.pd+p.tp}}
+function sgCostRow(x,c){const tg=x.st==='pr'?g5TagH(x):` <span class="g5tag ${x.st==='pd'?'m':'e'}">${x.st==='pd'?'bezahlt':'zu zahlen'}</span>`;
+ const a=x.k==='d'?`data-a="dmLand" data-k="${c}"`:(x.a||g5Nav(x));
+ return `<button class="g5it" ${a}><span class="sp"><span class="t">${esc(x.lab)}</span><span class="s">${x.sub||''}${tg}</span>${x.how&&x.st==='pr'?`<span class="s dmhow">${esc(x.how)}</span>`:''}</span><b class="num">${x.st==='pr'?'≈ ':''}${gE(x.v)}</b></button>`}
+// Tagessatz aufgeteilt nach eurem Tagesprofil (Anteile der Stückpreise, skaliert auf den Tagessatz)
+function sgDaySplit(c,t){try{const r=dmRates(t)(c);if(!r||r.kind!=='m'||!r.parts)return null;const tot=Object.values(r.parts).reduce((a,v)=>a+(+v||0),0);if(!(tot>0))return null;
+ const G=[['Essen','m','r','g'],['Getränke','c','s','b','w'],['Fahrten vor Ort','t','o'],['Sonstiges','x']];return {v:r.v,rows:G.map(([l,...ks])=>[l,ks.reduce((a,k)=>a+(+r.parts[k]||0),0)/tot*r.v]).filter(x=>x[1]>0.5)}}catch(e){return null}}
+function sgCostSheet(i){const d=stagesDated()[i];const st=S.stages[i];const no=stageNo()[st.id];const C=sgCost(i);const c=st.country;const prev=sgPrev(i);
+ const sum=L=>L.reduce((a,x)=>a+x.v,0);const ap=L=>L.some(x=>x.st==='pr')?'≈ ':'';
+ const card=(t,L,body,v,a)=>`<div class="dcard sgk"><div class="dch"><span class="dct">${t}</span><span class="sp"></span><b class="num">${a||''}${gE(v)}</b></div>${body}</div>`;
+ const rows=(L,empty)=>L.length?`<div class="dcrs">${L.map(x=>sgCostRow(x,c)).join('')}</div>`:`<div class="dcr small mut">${empty}</div>`;
+ const U=C.L.filter(x=>x.k==='u'),T=C.L.filter(x=>x.k==='t'),A=C.L.filter(x=>x.k==='a'),D=C.L.filter(x=>x.k==='d');
+ let h=`<div class="sht">Kosten</div><div class="mut" style="margin:4px 0 12px">${esc(pname(st))} · Etappe ${no}${d.nights?' · '+nN(d.nights):''} · Stufe ${esc(g5Tier())}</div>`;
+ h+=`<div class="dcard"><div class="dch"><span class="dct">Zusammen</span><span class="sp"></span><b class="num g5tt">${C.p.pr>0.5?'≈ ':''}${gE(C.tot)}</b></div><div class="dcr">${g5Bar(C.p)}
+  <div class="g53" style="margin-top:10px">${G5_ST.map(([s,lb])=>`<div><span><i class="g5${s}"></i>${lb}</span><b class="num">${gE(C.p[s])}</b></div>`).join('')}</div>
+  <div class="small mut" style="margin-top:10px">${d.nights?`Ø ${gE(C.tot/d.nights)} pro Tag · `:''}${C.tot?Math.round(C.fx/C.tot*100):0} % stehen fest · gleiche Zahlen wie unter Geld</div></div></div>`;
+ if(d.nights)h+=card('Unterkunft',U,rows(U,'Noch keine Unterkunft'),sum(U),ap(U));
+ const nx=sgNext(i);const anr=prev>=0&&legsOf(st).length?`<div class="dcr small mut">Die Anreise ${esc(trLabel(st,0).replace(/\.\d+$/,''))} von ${esc(pname(S.stages[prev]))} zählt bei ${esc(pname(S.stages[prev]))} – Transfers zählen dort, wo sie beginnen.</div>`:'';
+ h+=card(prev<0&&T.some(x=>x.di===i)?'Anreise und Weiterreise':'Weiterreise',T,rows(T,nx<0?'Keine – letzte Etappe':'Noch keine Kosten')+anr,sum(T),ap(T));
+ h+=card('Ausflüge',A,rows(A,'Keine Ausflüge mit Kosten'),sum(A),ap(A));
+ const sp=sgDaySplit(c,C.t);const dd=C.o?C.o.dLeft:0;
+ const split=sp&&dd?`<div class="dcr"><div class="kvd">Tagessatz Ø ${gE(sp.v)} für zwei – so verteilt er sich nach eurem Tagesprofil:</div><div class="kvs" style="margin-top:8px">${sp.rows.map(([l,v])=>`<div class="kvr"><span>${l}</span><b>≈ ${gE(v)} pro Tag</b></div>`).join('')}</div>
+  <div class="fbtn" style="margin:12px 0 0"><button class="btn sm" data-a="dmLand" data-k="${c}">${ic('info',14)}Tagessatz ${esc(country(c).name)}</button><button class="btn sm" data-a="dmProfOpen">${ic('pen',14)}Tagesprofil</button></div></div>`:'';
+ h+=card('Tagesausgaben',D,rows(D,'Keine Reisetage offen')+split,sum(D),ap(D));
+ if(C.buf>0.5)h+=card('Puffer',[],`<div class="dcrs"><button class="g5it" data-a="caSetup"><span class="sp"><span class="t">${caAs().buf} % auf das Geschätzte</span><span class="s">für Unvorhergesehenes · antippen zum Ändern</span></span><b class="num">≈ ${gE(C.buf)}</b></button></div>`,C.buf,'≈ ');
+ sheet(h)}
+stepSheet=(f0=>function(i,k){if(k!=='kosten')return f0.apply(this,arguments);UI.sheetCtx={i,k};sgCostSheet(i);try{if(sheetOpen())UI.shRe={f:'stepSheet',a:[i,k]}}catch(e){}})(stepSheet);
 // ---------- Start ----------
 applyTheme();
 (function start(){let raw=null;try{raw=localStorage.getItem(STORE)}catch(e){}
