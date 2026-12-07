@@ -1875,6 +1875,11 @@ body.pgpop .pgic.sgnoic{background:var(--ink);color:var(--bg);border-color:var(-
 .apfb[disabled]{opacity:.6;cursor:default}
 body.pgpop .pgtitle .t{white-space:nowrap;overflow:hidden;text-overflow:ellipsis;min-width:0}
 body.pgpop .hd.pgh>.hdt{min-width:0}
+/* 0.93_07 · Band ruhiger: keine Legende, „n offen ›“ in der Kopfzeile */
+.rqmo{display:inline-flex;align-items:center;gap:2px;background:none;border:0;padding:0;margin:0;font:inherit;font-weight:600;color:var(--warn);cursor:pointer;position:relative}
+.rqmo::after{content:'';position:absolute;inset:-12px -8px}
+.rqmok{color:var(--ok);font-weight:600}
+.rqbw+.rqcw,#rqtop+.rqcw{margin-top:18px}
 </style></head><body>
 <main id="main"></main>
 <button class="fab" id="fab" data-a="plus" hidden aria-label="Hinzufügen"></button>
@@ -2758,8 +2763,9 @@ function prCands(c){const out=[];S.stages.forEach((st,i)=>{if(st.gap||st.country
    Etappen-Assistent, KI-Zentrale. Arbeitet mit denselben Reisedaten wie 0.81.
    Vor der ersten Änderung eines Tages wird eine Tagessicherung angelegt.
    ====================================================== */
-const APP_VERSION='0.93_06';
+const APP_VERSION='0.93_07';
 const CHANGELOG=[
+ {v:'0.93_07',d:'07.12.2026',items:['Route ruhiger: unter dem Reiseband stehen nur noch die Flaggen – keine Legende mit Kästchen und kein Kasten „offen“ mehr','„n offen ›“ steht jetzt in der Kopfzeile neben Zeitraum und Etappen und springt wie bisher zur nächsten Etappe mit Offenem; ist alles erledigt, steht dort „alles fertig“','Die Farben im Band erklären sich über die Status-Leiste der Etappenkarte (grün erledigt, gelb offen)']},
  {v:'0.93_06',d:'07.12.2026',items:['Etappen-Seite im neuen Standard: Kopf wie bei den Checklisten (Nummer als Kachel, Name, Zeitraum · Nächte · Land), darunter die Status-Leiste als eigene Box (Tipp öffnet Einreise, Unterkunft, Ausflüge oder Transfer), dann die Funktionskarte mit Zeitraum, Karte, Google Maps, Fotos und Tagesplan (KI)','Planung als Karte mit Trennlinien: Anreise, Unterkunft, Ausflüge und Kosten mit Zeichen für den Stand; Weiterreise und Notiz als eigene Karten','Einreise ohne eigene Unterseite: auf der Rückseite der Etappenkarte direkt „Jetzt prüfen“ (KI, aktuelle Einreiseregeln), „Hinweise AA“ und „Eigener Punkt“ (kleines Pop-up); darunter Einreisedatum, Aufenthalt mit Visum-Regel und Stand der KI-Prüfung, dann die Checkliste zum Abhaken. Alle Checklisten weiter über •••','Behoben: Ausflugspreise, die die KI in Landeswährung statt in Euro lieferte (z. B. 880.000 Dong), wurden als Euro gezählt – die Prognose zeigte dadurch fast 1 Mio. €. Solche Beträge werden jetzt erkannt und umgerechnet; die KI wird zusätzlich ausdrücklich auf Euro festgelegt','Pop-up zum Bearbeiten öffnet ohne Tastatur – erst ein Tipp ins Feld startet die Eingabe','Seitenköpfe: Titel immer einzeilig, alle Unterseiten gleich hoch']},
  {v:'0.93_05',d:'07.12.2026',items:['Kopf wieder hell wie die Karten','Status-Leiste als eigener Bereich mit Trennlinien – vorne unter dem Etappen-Kopf und auf der Rückseite unter dem Titel; Transfer mit einheitlichem Transfer-Symbol statt Auto, Bus oder Flugzeug','Funktionen in einer eigenen Funktionskarte oben: Karte, Google Maps, Bestätigung bzw. Buchung, Einlesen und Vorschläge bzw. Verbindungen (KI) – gleich breit, mit Trennlinien','Unterkunft und Transfer ohne zweite Formularseite: Tipp auf eine Zeile öffnet ein kleines Pop-up nur für dieses Feld (z. B. Check-in, Name und Adresse, Portal, Buchungscode, Zeitraum, Kosten, Link, Notiz; beim Transfer Verkehrsmittel, Von, Nach, Abfahrt, Ankunft, Dauer, Anbieter, Nummer, Preis). Gebucht/Bezahlt direkt umschalten, Buchungscode mit eigenem Kopier-Knopf. Das komplette Formular gibt es noch unter •••','Transfer mit mehreren Teilstrecken: oben die Strecke im Überblick, darunter jede Teilstrecke als eigene Karte mit Stand, eigenen Funktionen und allen Angaben','Kopf aller Unterseiten wie bei den Checklisten: Kachel, Titel, Unterzeile in einer Zeile – überall gleich hoch']},
  {v:'0.93_04',d:'07.12.2026',items:['Neuer App-Standard für Seiten: einheitlicher Kopf mit Symbol-Kachel, Titel (eine Stufe kleiner als der Etappen-Kopf) und Unterzeile – wie bei den Checklisten','Inhalt als eine Karte mit Abschnitten und Trennlinien: je Abschnitt eine Überschrift, Funktionen als kleine Knöpfe rechts daneben (z. B. Karte, Google Maps, Bestätigung, Einlesen), darunter Zeile für Zeile mit Trennlinie','Unterkunft aufgeräumt: Name mit Bewertung und Adresse, Check-in und Check-out als eigene Zeilen statt Kasten; Buchung, Kosten und Notiz als Abschnitte. Ohne Unterkunft: Vorschläge mit KI, Buchung einlesen, Booking.com, Selbst eintragen als Zeilen','Transfer aufgeräumt: Fahrt mit Verkehrsmittel, Dauer und Fahrkarte; Buchung je Teilstrecke; Notiz – alles im selben Kartenstil','„Vorschläge“ bzw. „Verbindungen“ (KI) jetzt als ✦ oben im Kopf statt eigenem Umschalter','Route: Kopf der Etappenkarte und der Rückseite dunkler hinterlegt; Rückseite mit Titel und Unterzeile (z. B. „Unterkunft · Hanoi · Di 02.02. – Fr 05.02.“); Einträge in der Etappenkarte mit Trennlinien']},
@@ -10780,7 +10786,7 @@ function rqBandZ(sel,c){const ds=stagesDated().filter(d=>!d.gap&&S.stages[d.i].c
 function rqTop(){const i=rqIdx();const R=stagesDated().filter(d=>!d.gap);const n0=R.filter(d=>rqInfo(d.i).lv<2).length;
  const lg=`<span class="rqlg"><b class="l2"></b>fertig</span><span class="rqlg"><b class="l1"></b>teils</span><span class="rqlg"><b class="l0"></b>offen</span>`;
  const ob=n0?`<button class="rqo" data-a="rqNextOpen" aria-label="Zur nächsten Etappe mit Offenem">${rqSt('offen',15)}${n0} offen</button>`:`<span class="rqo">${rqSt('bezahlt',15)}alles fertig</span>`;
- return (RBQ.z?rqBandZ(i,RBQ.z):rqBandFull(i))+`<div class="rqn">${lg}${ob}</div>`}
+ return (RBQ.z?rqBandZ(i,RBQ.z):rqBandFull(i))}
 // ---------- Etappenkarte ----------
 function rqRow(o){return `<div class="rqr" role="button" ${o.a||''}><span class="rqt${o.w?' w':''}${o.e?' e':''}">${ic(o.icn,17)}</span><span class="sp"><span class="rqk${o.e?' e':''}">${o.t}</span>${o.s?`<span class="rqs">${o.s}</span>`:''}</span>${o.st?`<span class="rqsi">${rqSt(o.st)}</span>`:''}<span class="rqchv">${ic(o.ext?'ext':'chev',o.ext?15:16)}</span></div>`}
 const rqSec=(t,body,r)=>`<div class="rqsec"><div class="rqlb"><span>${t}</span>${r!=null?`<span>${r}</span>`:''}</div>${body}</div>`;
@@ -10856,7 +10862,9 @@ function rqView(){const ds=stagesDated();const R=ds.filter(d=>!d.gap);
  if(rqIdx()<0||S.stages[rqIdx()].gap){const td=stageAt(iso(today()));const fi=td?td.i:focusStage();RBQ.id=S.stages[fi>=0?fi:R[0].i].id}
  if(RBQ.z&&!R.some(d=>S.stages[d.i].country===RBQ.z))RBQ.z=null;
  const btn=`<div style="display:flex;gap:4px"><button class="ib ibfilm" data-a="filmOpen" aria-label="Reise-Film">${ic('film',20)}</button><button class="ib" data-a="rqView" data-k="karte" aria-label="Karte">${ic('map',20)}</button><button class="ib" data-a="rqMenu" aria-label="Mehr">${ic('more',20)}</button></div>`;
- let h=head('Route',[`${fmtD(R[0].from)} – ${fmtD(R[R.length-1].to)}`,nN(totalN()),`${R.length} Etappen`],btn);
+ const n0=R.filter(d=>rqInfo(d.i).lv<2).length;
+ const mo=n0?`<button class="rqmo" data-a="rqNextOpen" aria-label="Zur nächsten Etappe mit Offenem">${n0} offen ${ic('chev',13,2.4)}</button>`:`<span class="rqmok">alles fertig</span>`;
+ let h=head('Route',[`${fmtD(R[0].from)} – ${fmtD(R[R.length-1].to)}`,`${R.length} Etappen`,mo],btn);
  h+=`<div id="rqtop">${rqTop()}</div><div class="rqcw" id="rqcw">${rqFace(rqIdx())}</div>`;
  return h}
 vRoute=(v0=>function(){if(UI.view==='band'&&!sortOn())return rqView();const h=v0.apply(this,arguments);
