@@ -1762,6 +1762,18 @@ html.dark{--ink3:#8E9297;--warnd:var(--warn);--okd:var(--ok);--warnf:var(--warn)
 .rqback .dch{border-bottom:0}
 .rqemp{font-size:13px;color:var(--ink3);padding:6px 0}
 .rqck{min-height:40px}
+
+/* 0.93_03 · Status-Leiste als eigene Zeile, Checkliste lesbar */
+.rqqr{padding:0 14px 13px 16px;margin-top:-2px}
+.rqqr .rqq,.rqbp .rqq{display:grid;grid-template-columns:repeat(var(--n,4),minmax(0,1fr));gap:6px;margin-top:0;flex-wrap:nowrap}
+.rqq .rqp{justify-content:center;padding:0 6px;min-width:0;gap:5px}
+.rqlk{display:inline-flex;vertical-align:-1px;color:var(--ink3)}
+.rqcl .rqci{display:flex;align-items:flex-start;gap:12px;padding:11px 0;border-top:1px solid var(--line2);cursor:pointer}
+.rqcl .rqci:first-child{border-top:0;padding-top:2px}
+.rqct{display:block;font-size:13px;font-weight:500;line-height:1.4;color:var(--ink);white-space:normal;overflow-wrap:anywhere}
+.rqcg{display:block;font-size:12px;color:var(--ink2);margin-top:2px}
+.rqci.ok .rqct{color:var(--ink3)}
+.rqci .rqsi{margin-top:1px}
 </style></head><body>
 <main id="main"></main>
 <button class="fab" id="fab" data-a="plus" hidden aria-label="Hinzufügen"></button>
@@ -2645,8 +2657,9 @@ function prCands(c){const out=[];S.stages.forEach((st,i)=>{if(st.gap||st.country
    Etappen-Assistent, KI-Zentrale. Arbeitet mit denselben Reisedaten wie 0.81.
    Vor der ersten Änderung eines Tages wird eine Tagessicherung angelegt.
    ====================================================== */
-const APP_VERSION='0.93_02';
+const APP_VERSION='0.93_03';
 const CHANGELOG=[
+ {v:'0.93_03',d:'07.12.2026',items:['Route: Die Status-Leiste steht jetzt als eigene Zeile über die ganze Breite der Etappenkarte – die Kacheln sind gleich breit und brechen nicht mehr in eine zweite Zeile um (geprüft bis 360 px Breite)','Fixiertes Datum als kleines Schloss hinter dem Zeitraum statt „Datum fixiert“ – das Datum bleibt einzeilig','Einreise zählt im Reiseband mit: Die erste Etappe eines Landes ist erst „fertig“, wenn die Einreise-Checkliste abgehakt ist; teilweise abgehakt zählt als „teils“','Einreise-Checkliste auf der Rückseite: jeder Punkt in einer eigenen Zeile mit Trennlinie, Texte vollständig lesbar statt abgeschnitten, Bereich (Einreise, Vor Ort, Gesundheit …) darunter']},
  {v:'0.93_02',d:'07.12.2026',items:['Route: Unter dem Namen der Etappe eine kleine Status-Leiste – Einreise (bei der ersten Etappe eines Landes), Unterkunft, Ausflüge mit Anzahl und Weiterreise, jeweils mit dem Zeichen für den Stand. So ist auch die Weiterreise sofort sichtbar, ohne nach unten zu scrollen','Tipp auf eine Kategorie dreht die Karte: Auf der Rückseite stehen die Details – Unterkunft und Weiterreise wie auf ihrer Seite (mit Gebucht/Bezahlt, Buchung, Kosten, Notiz), Ausflüge vollständig, Einreise als Liste zum Abhaken. Band und Kopf bleiben stehen','Auf der Rückseite: ‹ dreht zurück, ✎ öffnet das Formular, ••• die weiteren Aktionen; über die Leiste direkt zu einer anderen Kategorie wechseln. Die Zurück-Taste des Handys dreht die Karte ebenfalls zurück','Über das Band ziehen oder wischen, während die Karte gedreht ist: Die gewählte Kategorie bleibt – so lassen sich z. B. alle Unterkünfte nacheinander ansehen','Vorne stehen höchstens 3 Ausflüge, darunter „n weitere“ bzw. freie Tage – ein Tipp zeigt alle auf der Rückseite. Auch die Zeilen Unterkunft, Weiterreise und Einreise drehen die Karte']},
  {v:'0.93_01',d:'07.12.2026',items:['Neue Arbeitsversion auf Basis der Vollversion 0.93 – Konzept „Route als Reiseband“','Route neu: oben das Reiseband mit der ganzen Reise in der Breite – jede Etappe so breit wie ihre Nächte, Farbe zeigt den Stand (grün fertig, hellgrün teils, gelb offen), Länder über Lücken und Flaggen','Finger über das Band ziehen wählt die Etappe, eine Blase nennt sie. Flagge antippen zoomt auf das Land (Etappen mit Nummer und Verkehrsmittel), ✕ oder die Flagge zeigt wieder die ganze Reise','„n offen“ springt zur nächsten Etappe, bei der noch etwas offen ist','Darunter eine Karte pro Etappe – seitlich wischen wechselt die Etappe. Jede Zeile gleich gebaut: Kachel links (neutral, Weiterreise blau), Zeichen rechts für den Stand, Pfeil, wenn es weitergeht','Zeichen für den Stand: gestrichelter Kreis = offen, grüner Ring mit Haken = gebucht, noch nicht bezahlt, grün gefüllt mit Haken = gebucht und bezahlt, grauer Kreis mit Strich = ohne Buchung (z. B. vor Ort, kein Transfer nötig)','Bei offener Unterkunft oder freien Tagen direkt „Unterkunft finden“ bzw. „Ausflüge finden“ (KI)','Die bisherige Liste und die Karte bleiben erreichbar: Kartensymbol oben bzw. ••• → Als Liste; dort führt „Etappen“ zurück zum Reiseband']},
  {v:'0.93',d:'07.12.2026',items:['Vollversion 0.93 – dauerhaft gesichert unter releases/Asien-Auszeit-v0_93.html. Neu seit 0.92:','Reise-Film: neue 3D-Modelle (u. a. Hochlandzug Sri Lanka, Taxi Bangkok), Ausflüge als eigene Fahrt oder als Ziele auf der Karte, Vorlagen als Kacheln, echte Straßenverläufe (Genau oder Weich), Anreise und Rückreise als 3D-Flug mit Fotos, Länderwechsel mit Banner','Fotos: einheitliche Foto-Masken, Anreise und Rückreise in allen Listen, Sortieren per langem Drücken und Ziehen, schärfere Fotos (bis 2400 px), Teilen an die App zuverlässiger; schnellerer Start aus dem Speicher des Handys','Route: Blöcke aus Etappe und Weiterreise, Stand als Etikett (bezahlt, gebucht, offen), Weiterreise in Blau an einer Linie; eigene Seiten für Etappe, Transfer (Teilstrecken T0.1 …) und Unterkunft, zum Lesen aufgebaut wie das Formular; Reihenfolge ändern prüft fixierte Daten','Geld neu gegliedert: Steht fest, Prognose und Details nach Etappe; Prognose nach Methode statt freier Schätzung, stabile KI-Werte (Mittel aus Runden, Gültigkeit), Assistent „Annahmen ändern“, Verlauf zum Ziehen; Etappe → Kosten mit Zusammensetzung','Ausflugspreise: nur neue suchen oder ohne Treffer erneut, Transfer zum Ausflug mit eigenem Wert, Tagesprofil als Auswahl; Einlesen erkennt Buchungen mit mehreren Strecken; Währung umstellen mit Umrechnen','Pop-ups: alle Unterseiten als Ebenen auf gleicher Höhe mit einheitlicher Kopfleiste und Zurück zur vorherigen Ebene; Orte in der Reihenfolge der Reise, eine Live-Ortssuche für alles, überall „Karte“ und „Google Maps“','Karte: einheitliche Markierungen (Etappe, Ausflug, Idee), Blätter halbhoch, aktive Markierung hervorgehoben','Einheitliches Schriftsystem (7 Größen, Überschriften höchstens 19), besserer Kontrast im hellen Modus, größere Tippflächen']},
@@ -10640,10 +10653,11 @@ function rqInfo(i){const d=stagesDated()[i];const st=S.stages[i];
  const ex=exOf(i).slice().sort((a,b)=>(a.planned||'9').localeCompare(b.planned||'9'));
  const E=ex.map(x=>({x,s:x.tt&&x.tt.status==='gebucht'?rqBk(x.tt):x.planned?'ohne':'offen'}));
  let free=[];try{free=d.nights>1?(steps(i)[3].free||[]):[]}catch(e){}
+ let EN=null;try{const pv=rqPrev(i);if((pv<0||S.stages[pv].country!==st.country)&&entryOf(st.country)){const L=chkList(st.country);if(L.length)EN={dn:L.filter(x=>S.chk&&S.chk[x.id]).length,n:L.length}}}catch(e){}
  const P=[U,W].filter(v=>v!=null);
- const done=P.every(v=>v!=='offen')&&!free.length&&E.every(e=>e.s!=='offen');
- const any=P.some(v=>v!=='offen')||E.some(e=>e.s==='gebucht'||e.s==='bezahlt');
- return {d,st,U,W,nx,E,free,lv:done?2:any?1:0}}
+ const done=P.every(v=>v!=='offen')&&!free.length&&E.every(e=>e.s!=='offen')&&(!EN||EN.dn===EN.n);
+ const any=P.some(v=>v!=='offen')||E.some(e=>e.s==='gebucht'||e.s==='bezahlt')||!!(EN&&EN.dn>0);
+ return {d,st,U,W,nx,E,free,EN,lv:done?2:any?1:0}}
 // ---------- Band ----------
 function rqBandFull(sel){const ds=stagesDated();let b='',f='',pc=null,first=true;
  ds.forEach(d=>{const w=Math.max(d.nights,.6);
@@ -10674,18 +10688,17 @@ function rqTrRow(j,anreise,fk){const st=S.stages[j];const L=legsOf(st);const ds=
  const s=[`${dl(day)}${l0.dep?' '+esc(l0.dep):''}`,L.length===1&&I.est?'≈ '+rqMin(I.est):'',L.length===1&&I.km?I.km.toLocaleString('de-DE')+' km':'',anreise&&I.from?'ab '+esc(I.from):''].filter(Boolean).join(' · ');
  return rqRow({icn:md[0],w:1,t,s,st:rqTrSt(j),a:fk?`data-a="rqFlip" data-k="${fk}"`:`data-a="sgGo" data-k="${st.id}" data-t="t"`})}
 // Kurzer Stand je Kategorie (für Leiste und Rückseite)
-function rqCats(i){const I=rqInfo(i);const {d,st}=I;const c=st.country;const C=[];
- try{const pv=rqPrev(i);if((pv<0||S.stages[pv].country!==c)&&entryOf(c)){const L=chkList(c);const dn=L.filter(x=>S.chk&&S.chk[x.id]).length;C.push({k:'e',icn:'flag',lab:'Einreise',n:L.length?`${dn}/${L.length}`:'',st:L.length&&dn===L.length?'bezahlt':'offen'})}}catch(e){}
+function rqCats(i){const I=rqInfo(i);const {d,st}=I;const C=[];
+ if(I.EN)C.push({k:'e',icn:'flag',lab:'Einreise',n:`${I.EN.dn}/${I.EN.n}`,st:I.EN.dn===I.EN.n?'bezahlt':'offen'});
  if(d.nights)C.push({k:'u',icn:'bed',lab:'Unterkunft',st:I.U});
  const ao=I.free.length||I.E.some(e=>e.s==='offen');C.push({k:'a',icn:'pin',lab:'Ausflüge',n:I.E.length?String(I.E.length):'',st:ao?'offen':I.E.length?(I.E.every(e=>e.s==='bezahlt'||e.s==='ohne')&&I.E.some(e=>e.s==='bezahlt')?'bezahlt':I.E.some(e=>e.s==='gebucht'||e.s==='bezahlt')?'gebucht':'ohne'):'ohne'});
  if(I.nx>=0){const L=legsOf(S.stages[I.nx]);C.push({k:'t',icn:L.length?(MODES[L[0].mode]||MODES.car)[0]:'walk',lab:'Weiterreise',w:1,st:I.W})}
  return C}
-function rqPills(i,on){return `<span class="rqq">${rqCats(i).map(c=>`<button class="rqp${c.w?' w':''}${on===c.k?' on':''}" data-a="rqFlip" data-k="${c.k}" aria-label="${c.lab}: ${RBQ_L[c.st]}">${ic(c.icn,14,2)}${c.n?`<b>${c.n}</b>`:''}${rqSt(c.st,14)}</button>`).join('')}</span>`}
+function rqPills(i,on){const C=rqCats(i);return `<span class="rqq" style="--n:${C.length}">${C.map(c=>`<button class="rqp${c.w?' w':''}${on===c.k?' on':''}" data-a="rqFlip" data-k="${c.k}" aria-label="${c.lab}: ${RBQ_L[c.st]}">${ic(c.icn,14,2)}${c.n?`<b>${c.n}</b>`:''}${rqSt(c.st,14)}</button>`).join('')}</span>`}
 function rqCard(i){const I=rqInfo(i);const {d,st}=I;const c=st.country;const no=stageNo()[st.id];
- let h=`<div class="rqh" role="button" data-a="stage" data-k="${i}"><span class="rqno">${no}</span><span class="sp"><span class="rqnm">${esc(pname(st))} <span class="rqflg">${flag(c)}</span></span><span class="rqdt">${dl(d.from)} – ${dl(d.to)} · ${d.nights?nN(d.nights):'Durchreise'}${st.pinFrom||st.pinTo?' · Datum fixiert':''}</span>${rqPills(i)}</span><span class="rqchv">${ic('chev',18)}</span></div>`;
+ let h=`<div class="rqh" role="button" data-a="stage" data-k="${i}"><span class="rqno">${no}</span><span class="sp"><span class="rqnm">${esc(pname(st))} <span class="rqflg">${flag(c)}</span></span><span class="rqdt">${dl(d.from)} – ${dl(d.to)} · ${d.nights?nN(d.nights):'Durchreise'}${st.pinFrom||st.pinTo?` <span class="rqlk" title="Datum fixiert">${ic('lock',12,2.2)}</span>`:''}</span></span><span class="rqchv">${ic('chev',18)}</span></div><div class="rqqr">${rqPills(i)}</div>`;
  if(rqPrev(i)<0&&legsOf(st).length)h+=rqSec('Anreise',rqTrRow(i,true,'ta'));
- try{const pv=rqPrev(i);if((pv<0||S.stages[pv].country!==c)&&entryOf(c)){const L=chkList(c);const dn=L.filter(x=>S.chk&&S.chk[x.id]).length;
-  h+=rqSec('Einreise',rqRow({icn:'flag',t:`Einreise ${esc(country(c).name)}`,s:L.length?`${dn} von ${L.length} erledigt`:'',st:L.length&&dn===L.length?'bezahlt':'offen',a:'data-a="rqFlip" data-k="e"'}))}}catch(e){}
+ if(I.EN)h+=rqSec('Einreise',rqRow({icn:'flag',t:`Einreise ${esc(country(c).name)}`,s:`${I.EN.dn} von ${I.EN.n} erledigt`,st:I.EN.dn===I.EN.n?'bezahlt':'offen',a:'data-a="rqFlip" data-k="e"'}));
  if(d.nights){const y=st.stay||{};const v=y.name?eurOf(y):null;
   h+=rqSec('Unterkunft',y.name?rqRow({icn:'bed',t:esc(y.name),s:`${nN(d.nights)}${v!=null?' · '+eur(v):''}`,st:I.U,a:'data-a="rqFlip" data-k="u"'})
    :rqRow({icn:'bed',e:1,t:'noch keine',s:'eintragen oder Vorschläge holen',st:'offen',a:'data-a="rqFlip" data-k="u"'}))}
@@ -10712,7 +10725,7 @@ function rqBack(i,k){const I=rqInfo(i);const {d,st}=I;let acts='',body='';
   b+=`<div class="rqki"><button data-a="exOpen" data-k="${i}">${ic('spark',15,2)}Ausflüge finden</button></div>`;
   body=rqSec('Ausflüge',b,I.E.length||null)+rqSec('Planen',rqRow({icn:'cal',t:'Ausflüge und Tage planen',s:'Tage zuordnen, hinzufügen, entfernen',a:`data-a="step" data-k="${i}" data-s="ausfluege"`}))}
  else if(k==='e'){const c=st.country;const L=chkList(c);const dn=L.filter(x=>S.chk&&S.chk[x.id]).length;
-  const b=L.map(x=>{const ok=!!(S.chk&&S.chk[x.id]);return `<div class="rqr rqck" role="button" data-a="chkT" data-k="${esc(x.id)}"><span class="sp"><span class="rqk${ok?' e':''}">${esc(x.t)}</span>${x.g?`<span class="rqs">${esc(x.g)}</span>`:''}</span><span class="rqsi">${rqSt(ok?'bezahlt':'offen')}</span></div>`}).join('');
+  const b=L.length?`<div class="rqcl">${L.map(x=>{const ok=!!(S.chk&&S.chk[x.id]);return `<div class="rqci${ok?' ok':''}" role="button" data-a="chkT" data-k="${esc(x.id)}" aria-pressed="${ok}"><span class="sp"><span class="rqct">${esc(x.t)}</span>${x.g?`<span class="rqcg">${esc(x.g)}</span>`:''}</span><span class="rqsi">${rqSt(ok?'bezahlt':'offen')}</span></div>`}).join('')}</div>`:'';
   body=rqSec(`Einreise ${esc(country(c).name)}`,b||'<div class="rqemp">Keine Punkte.</div>',`${dn}/${L.length}`)+rqSec('Mehr',rqRow({icn:'flag',t:'Checkliste öffnen',s:'Fristen, Hinweise, eigene Punkte',a:`data-a="chkGo" data-k="${c}"`}))}
  const bar=`<div class="rqbh"><button class="rqbk" data-a="rqFlip" data-k="" aria-label="Zurück zur Etappe">${ic('back',16,2.2)}<span>${esc(pname(st))}</span></button><span class="sp"></span>${acts}</div><div class="rqbp">${rqPills(i,k==='ta'?'':k)}</div>`;
  return `<span class="rqpk l${rqPrev(i)<0?' x':''}"></span><span class="rqpk r${I.nx<0?' x':''}"></span><div class="card rqback rqface">${bar}${body}</div>`}
