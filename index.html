@@ -1564,6 +1564,17 @@ body.shmapon .shade.on{opacity:0;pointer-events:none}
 .kvr{display:flex;justify-content:space-between;gap:14px;font-size:13px;line-height:1.4}.kvr span{color:var(--ink3);flex:none;max-width:42%}.kvr b{font-weight:600;text-align:right}
 .kvd{font-size:12.5px;color:var(--ink3);line-height:1.45}
 .kvr span{max-width:none;flex:1}.kvr b{max-width:62%}
+/* Suchparameter: Tagesprofil aufklappbar */
+.kvx{display:flex;flex-direction:column}
+.kvx .kvt{width:100%;background:none;border:0;padding:0;margin:0;font:inherit;color:inherit;cursor:pointer;text-align:left;align-items:center;-webkit-tap-highlight-color:transparent}
+.kvx .kvt b{display:inline-flex;align-items:center;gap:6px}
+.kvr b .gchev{flex:none;color:var(--acc)}
+.kvx.op .kvt .gchev{transform:rotate(180deg)}
+.kvx .kvl{display:none;flex-direction:column;gap:8px;margin-top:10px;padding:2px 0 2px 12px;border-left:2px solid var(--line)}
+.kvx.op .kvl{display:flex}
+.kvr b .kvo{flex:none;display:block;font-weight:500;font-size:11.5px;color:var(--ink3)}
+.kvr b:has(.kvo){display:flex;flex-direction:column;align-items:flex-end}
+.kvl .btn{align-self:flex-start;margin-top:4px}
 </style></head><body>
 <main id="main"></main>
 <button class="fab" id="fab" data-a="plus" hidden aria-label="Hinzufügen"></button>
@@ -2447,8 +2458,9 @@ function prCands(c){const out=[];S.stages.forEach((st,i)=>{if(st.gap||st.country
    Etappen-Assistent, KI-Zentrale. Arbeitet mit denselben Reisedaten wie 0.81.
    Vor der ersten Änderung eines Tages wird eine Tagessicherung angelegt.
    ====================================================== */
-const APP_VERSION='0.92_69';
+const APP_VERSION='0.92_70';
 const CHANGELOG=[
+ {v:'0.92_70',d:'07.12.2026',items:['Transfer zum Ausflug: bekam fälschlich den Preis des Ausflugs (doppelt gezählt). Jetzt eigener Wert – euer Betrag, sonst die KI-Berechnung des Transfers, sonst Taxi-Tarif des Landes × Strecke (Numbeo); die Ausflugssuche fragt Transfers nicht mehr mit ab','Prognose · Ausflüge: Transfers dorthin werden eigens genannt („dazu 2 Transfers dorthin, gebucht ohne Betrag“) und nicht als Ausflug gezählt','Ausflugspreise: „neu“ heißt jetzt noch nie gesucht. Bleibt ein Ausflug bei der Suche ohne Treffer, zählt er nicht mehr als neu, sondern als „ohne Treffer“ – mit eigener Wahl „Ohne Treffer erneut“ (auch im Assistenten)','Bei „Alle neu prüfen“ ersetzt eine bloße Schätzung keinen schon gefundenen Preis','Suchparameter: Tagesprofil zum Aufklappen – alle Posten des Profils, Abweichungen mit „typisch …“, darunter „Profil ändern“ (zurück führt wieder in die Suchparameter)']},
  {v:'0.92_69',d:'07.12.2026',items:['Geld · Prognose: Unterkünfte, Transfers und Ausflüge einzeln statt „Noch nicht gebucht“; bei Ausflügen direkt „Preise suchen“','Info-Knopf an „Prognose“: alle Suchparameter auf einen Blick (Stand, Läufe, Modell, Obergrenzen, Verbindung je Stufe, Ausflugspreise, Tagesprofil, Puffer)','Ausflugspreise: Wahl „Nur neue Ausflüge“ oder „Alle neu prüfen“ – gefundene Preise werden sonst nicht erneut gesucht; zwei Pakete laufen gleichzeitig','Assistent: Abschnitt „Ausflugspreise“ im Überblick (Nur neue · Alle · Nicht suchen), der Start sucht beides','Die große Kostenanalyse fragt Ausflüge nicht mehr mit ab – das macht die genauere Suche je Ausflug']},
  {v:'0.92_68',d:'07.12.2026',items:['Karte: nur der erste Tipp zoomt etwas heran (bis Stufe 12); bei offenem Blatt wird nur noch verschoben','Transfer-Symbol sitzt wieder genau auf seiner Linie','Kartenblatt am Griff ziehen: hoch = groß, runter = wieder halb, nochmal runter = zu','Durchblättern auf der Karte: ‹ 3 / 14 › oben im Blatt oder nach links/rechts wischen – nächste Etappe, nächster Ausflug oder nächste Idee, die Karte folgt','Geld · Ausflüge: neue Karte „Ausflugspreise“ – Claude sucht je Ausflug Eintritt und typische Kosten vor Ort mit Quelle (8 Ausflüge je Abfrage); freier Eintritt zählt als 0 €; die Ergebnisse bleiben bei einer neuen Kostenanalyse erhalten']},
  {v:'0.92_67',d:'07.12.2026',items:['Karte: Blätter öffnen dort niedrig – höchstens halbe Höhe, die Karte darüber bleibt hell und bedienbar; ein Tipp auf die freie Karte schließt das Blatt','Tipp auf eine Bubble (oder Transferlinie) zentriert sie im freien Bereich über dem Blatt und zoomt etwas heran; bei der Karte in der Route scrollt die Seite dafür hoch']},
@@ -10076,16 +10088,20 @@ const AI_XP_SYS=`Du ermittelst für eine Reise-App die Kosten einzelner Ausflüg
 Drei Stufen je Ausflug, jeweils für beide Personen: low = nur Eintritt bzw. Ticket, selbst organisiert (freier Eintritt = 0); mid = was man vor Ort typischerweise zahlt (Eintritt plus übliche Pflicht- oder Nebenkosten wie Bootsanteil, Pflicht-Guide, Leihausrüstung); top = mit geführter Tour oder privatem Guide. Die Anreise zum Ausflugsort zählt NICHT dazu (die plant die App separat).
 q = "p", wenn mindestens der Eintritt bzw. Ticketpreis aus einer konkreten Quelle stammt oder der Eintritt nachweislich frei ist, sonst "s".
 w = kurz, worauf low beruht, mit Originalpreis pro Person (z. B. „Eintritt 150.000 VND p. P.“, „Eintritt frei“, „Boot 700.000 VND je Boot, max. 12 P.“), höchstens 60 Zeichen. u = URL der wichtigsten Quelle.
+Frei zugängliche Orte (Straße, Markt, Park, Viewpoint, Strand ohne Gebühr) haben low = 0 und q = "p". Lass keine ID aus: findest du keinen konkreten Preis, schätze realistisch und setze q = "s".
 Antworte am Ende NUR mit JSON ohne Kommentare: {"x":[{"id":"…","p":[low,mid,top],"q":"p|s","w":"…","u":"https://…"}]}. Für jede ID genau einen Eintrag; low ≤ mid ≤ top.`;
 const xpOf=id=>{const X=(S.cost||{}).xp;return X&&X[id]||null};
-function xpTodo(){return caItems().filter(x=>x.k==='a'&&x.fix==null&&x.plan==null&&!(x.xq==='p'))}
+// Ausflüge (ohne Transfer dorthin) ohne eigenen Betrag · neu = noch nie gesucht · ohne Treffer = gesucht, aber kein konkreter Preis
+function xpAllItems(){return caItems().filter(x=>x.k==='a'&&!x.tt&&x.fix==null&&x.plan==null)}
+function xpTodo(){return xpAllItems().filter(x=>!xpOf(x.id))}
+function xpMiss(){return xpAllItems().filter(x=>{const X=xpOf(x.id);return X&&(X.none||X.q!=='p')})}
 // Posten: gefundene Ausflugspreise als Schätzung des Postens, mit Herkunft
-caItems=(c0=>function(){const L=c0.apply(this,arguments);try{L.forEach(x=>{if(x.k!=='a')return;const X=xpOf(x.id);if(!X)return;x.est=X.p.slice();x.xq=X.q;x.xw=X.w+(X.u?' · '+String(X.u).replace(/^https?:\/\/(www\.)?/,'').split('/')[0]:'')})}catch(e){}return L})(caItems);
-function dmFound(all){const Q=(S.cost||{}).q||{};return all.filter(x=>x.fix==null&&x.est&&(Q[x.id]==='p'||x.xq==='p'))}
+caItems=(c0=>function(){const L=c0.apply(this,arguments);try{L.forEach(x=>{if(x.k!=='a'||x.tt)return;const X=xpOf(x.id);if(!X||X.none||!Array.isArray(X.p))return;x.est=X.p.slice();x.xq=X.q;x.xw=X.w+(X.u?' · '+String(X.u).replace(/^https?:\/\/(www\.)?/,'').split('/')[0]:'')})}catch(e){}return L})(caItems);
+function dmFound(all){const Q=(S.cost||{}).q||{};return all.filter(x=>x.fix==null&&x.est&&!x.tt&&(Q[x.id]==='p'||x.xq==='p'))}
 caVal=(v0=>function(it,t,all){if(it&&it.k==='a'&&it.fix==null&&it.plan==null&&it.xq&&it.est){const q=CA_I[t]??1;
   if(it.xq==='p')return {v:it.est[q],src:'KI',how:it.xw};const r=v0.apply(this,arguments);return r&&r.src==='App'?{v:it.est[q],src:'KI',how:it.xw}:r}
  return v0.apply(this,arguments)})(caVal);
-g5Q=(q0=>function(x){try{if(x&&x.k==='a'&&x.src==='KI'&&x.st==='pr'&&!x.nb){const X=xpOf(x.id);if(X)return X.q==='p'?'p':'s'}}catch(e){}return q0.apply(this,arguments)})(g5Q);
+g5Q=(q0=>function(x){try{if(x&&x.k==='a'&&!x.tt&&x.src==='KI'&&x.st==='pr'&&!x.nb){const X=xpOf(x.id);if(X&&!X.none)return X.q==='p'?'p':'s'}}catch(e){}return q0.apply(this,arguments)})(g5Q);
 async function xpRun(){if(!aiKey())return kiNoKey();if(UI.xpBusy)return;const L=xpTodo();if(!L.length)return toast('Alle Ausflüge haben schon einen gefundenen Preis.');
  UI.xpBusy={t0:Date.now(),n:L.length,d:0};xpUi();let ok=0,usd=0,calls=0;const mdl=kmodel('xprice');
  for(let i=0;i<L.length;i+=XP_B){const B=L.slice(i,i+XP_B);
@@ -10111,39 +10127,50 @@ g5Page=(p0=>function(top){let h=p0.apply(this,arguments);try{const g=top&&top.g;
 // Einmal gefundene Ausflugspreise bleiben stabil und werden nur auf ausdrücklichen Wunsch („Alle neu prüfen“) erneut gesucht.
 delete CA_KEYS.a;
 IC.refresh=IC.refresh||'<path d="M20 11a8 8 0 1 0-2.3 5.7"/><path d="M20 4v7h-7"/>';
-const xpAllItems=()=>caItems().filter(x=>x.k==='a'&&x.fix==null&&x.plan==null);
 function xpPerBatch(){let L=[];try{L=JSON.parse(localStorage.getItem(KCOST_K)||'{}')['xprice:'+kmodel('xprice')]||[]}catch(e){}if(L.length)return L.slice().sort((a,b)=>a-b)[Math.floor(L.length/2)];return kmodel('xprice')==='sonnet'?0.22:0.08}
 const xpCt=n=>n?cents(Math.ceil(n/XP_B)*xpPerBatch()):'0 ct';
-async function xpRun(opt={}){if(!aiKey())return kiNoKey();if(UI.xpBusy)return;const L=opt.all?xpAllItems():xpTodo();if(!L.length)return toast('Alle Ausflüge haben schon einen gefundenen Preis.');
- UI.xpBusy={t0:Date.now(),n:L.length,d:0};xpUi();let ok=0,usd=0,calls=0,err=null;const mdl=kmodel('xprice');const P=[];for(let i=0;i<L.length;i+=XP_B)P.push(L.slice(i,i+XP_B));let nx=0;
+const XP_L={new:()=>xpTodo(),miss:()=>xpMiss(),all:()=>xpAllItems()};
+async function xpRun(opt={}){if(!aiKey())return kiNoKey();if(UI.xpBusy)return;const md=opt.all?'all':XP_L[opt.mode]?opt.mode:'new';const L=XP_L[md]();if(!L.length)return toast(md==='new'?'Keine neuen Ausflüge – alle wurden schon gesucht.':'Keine Ausflüge für diese Suche.');
+ UI.xpBusy={t0:Date.now(),n:L.length,d:0};xpUi();let ok=0,nf=0,usd=0,calls=0,err=null;const mdl=kmodel('xprice');const P=[];for(let i=0;i<L.length;i+=XP_B)P.push(L.slice(i,i+XP_B));let nx=0;
  const one=async B=>{const msg='Ausflüge (Kosten vor Ort für zwei Personen):\n'+B.map(x=>{const p=byId(x.id)||{};return `- ${x.id} | ${x.lab} | ${pname(S.stages[x.i])}, ${country(x.c).name}${p.type?' | '+p.type:''}${x.date?' | '+dl(pd(x.date)):''}`}).join('\n');
   const r=await aiCallWeb({system:AI_XP_SYS,max:3000,timeout:160000,temperature:0,model:mdl,messages:[{role:'user',content:msg}]},Math.min(8,B.length+2));calls++;usd+=r.usd||0;const J=aiJson(r.text);const ids=new Set(B.map(x=>String(x.id)));
   S.cost=S.cost||{};const XP=S.cost.xp=S.cost.xp||{};
-  (J.x||[]).forEach(o=>{if(!o||!ids.has(String(o.id))||!Array.isArray(o.p)||o.p.length<3)return;const v=o.p.slice(0,3).map(z=>Math.max(0,Math.round(+z||0))).sort((a,b)=>a-b);
-   XP[o.id]={p:v,q:o.q==='p'?'p':'s',w:String(o.w||'').slice(0,90),u:/^https?:\/\//.test(String(o.u||''))?String(o.u).slice(0,300):'',ts:Date.now()};ok++});save();
+  const got=new Set();(J.x||[]).forEach(o=>{if(!o||!ids.has(String(o.id))||!Array.isArray(o.p)||o.p.length<3)return;const v=o.p.slice(0,3).map(z=>Math.max(0,Math.round(+z||0))).sort((a,b)=>a-b);
+   const q=o.q==='p'?'p':'s';const old=XP[o.id];got.add(String(o.id));
+   // „Alle neu prüfen“: ein gefundener Preis wird nicht durch eine bloße Schätzung ersetzt
+   if(q==='s'&&old&&old.q==='p'&&!old.none){old.ts=Date.now();ok++;return}
+   XP[o.id]={p:v,q,w:String(o.w||'').slice(0,90),u:/^https?:\/\//.test(String(o.u||''))?String(o.u).slice(0,300):'',ts:Date.now()};ok++});
+  // ohne Antwort: als „gesucht, ohne Treffer“ merken – zählt nicht mehr als neu; ein früher gefundener Preis bleibt
+  B.forEach(x=>{const k=String(x.id);if(got.has(k))return;const old=XP[k];if(old&&!old.none&&old.q==='p')return;if(!old||old.none)XP[k]={none:1,ts:Date.now()};nf++});save();
   if(UI.xpBusy){UI.xpBusy.d=Math.min(L.length,UI.xpBusy.d+B.length);xpUi()}};
  const worker=async()=>{while(nx<P.length&&!err){const B=P[nx++];try{await one(B)}catch(e){err=e}}};
  await Promise.all([worker(),worker()]);
  if(err)toast('Ausflugspreise: '+esc(err.message||err),6000);
  if(calls)kcostAdd('xprice',mdl,usd/calls);UI.xpBusy=null;xpUi();const F=L.filter(x=>{const X=xpOf(x.id);return X&&X.q==='p'}).length;
- if(ok)toast(`Ausflugspreise: ${F} von ${L.length} mit gefundenem Preis${ok>F?` · ${ok-F} nur geschätzt`:''}.`,6000)}
+ const Sx=L.filter(x=>{const X=xpOf(x.id);return X&&!X.none&&X.q!=='p'}).length;
+ if(ok||nf)toast(`Ausflugspreise: ${F} von ${L.length} mit gefundenem Preis${Sx?` · ${Sx} nur geschätzt`:''}${nf?` · ${nf} ohne Treffer`:''}.`,6000)}
 // Auswahl: nur neue (Standard) oder alle neu prüfen
-function xpChooser(){const n=xpTodo().length,N=xpAllItems().length;
+function xpChooser(){const n=xpTodo().length,m=xpMiss().length,N=xpAllItems().length;
  sheet(`<div class="sht">Ausflugspreise suchen</div><div class="mut" style="margin:4px 0 12px">Claude sucht je Ausflug Eintritt und typische Kosten vor Ort, mit Quelle – zwei Pakete zu je ${XP_B} gleichzeitig.</div>
- <div class="card g5grp"><button class="g5r" data-a="xpGo" data-k="new" ${n?'':'disabled'}><span class="ic k">${ic('spark',16,2)}</span><span class="sp"><span class="t">Nur neue Ausflüge${n?' <span class="g5tag k">Empfohlen</span>':''}</span><span class="s">${n?`${g5Pl(n,'Ausflug','Ausflüge')} ohne gefundenen Preis · gefundene Preise bleiben`:'alle Ausflüge haben schon einen gefundenen Preis'}</span></span><b class="num">${xpCt(n)}</b></button>
+ <div class="card g5grp"><button class="g5r" data-a="xpGo" data-k="new" ${n?'':'disabled'}><span class="ic k">${ic('spark',16,2)}</span><span class="sp"><span class="t">Nur neue Ausflüge${n?' <span class="g5tag k">Empfohlen</span>':''}</span><span class="s">${n?`${g5Pl(n,'Ausflug','Ausflüge')} noch nie gesucht · Ergebnisse bleiben`:'keine neuen – alle wurden schon gesucht'}</span></span><b class="num">${xpCt(n)}</b></button>
+ ${m?`<button class="g5r" data-a="xpGo" data-k="miss"><span class="ic n">${ic('spark',16,2)}</span><span class="sp"><span class="t">Ohne Treffer erneut</span><span class="s">${g5Pl(m,'Ausflug','Ausflüge')} ohne gefundenen Preis bei der letzten Suche</span></span><b class="num">${xpCt(m)}</b></button>`:''}
  <button class="g5r" data-a="xpGo" data-k="all"><span class="ic n">${ic('refresh',16,2)}</span><span class="sp"><span class="t">Alle neu prüfen</span><span class="s">alle ${g5Pl(N,'Ausflug','Ausflüge')} – ersetzt auch gefundene Preise</span></span><b class="num">${xpCt(N)}</b></button></div>
  <div class="small mut" style="margin:10px 2px 0;line-height:1.45">Eintrittspreise ändern sich selten – gefundene Preise werden deshalb nicht automatisch erneut geprüft.</div>`)}
-Object.assign(window.KIA,{xpOpen:()=>xpChooser(),xpRun:()=>xpChooser(),xpGo:(el)=>{if(el.disabled)return;closeSheet();xpRun({all:el.dataset.k==='all'})}});
+Object.assign(window.KIA,{xpOpen:()=>xpChooser(),xpRun:()=>xpChooser(),xpGo:(el)=>{if(el.disabled)return;closeSheet();xpRun({mode:el.dataset.k})}});
 // große Analyse: keine Ausflüge mehr im Auftrag
 // (Filter steht in caRun: CA_KEYS.a fehlt → Liste leer)
 
 // ---------- Prognose: Unterkünfte, Transfers, Ausflüge einzeln (statt „Noch nicht gebucht“), bei Ausflügen die Preissuche ----------
 function xpRowBtn(){const B=UI.xpBusy;if(B)return `<span class="g6xs">${ic('spark',12,2.4)}Claude sucht Preise … ${B.d} von ${B.n}</span>`;const n=xpTodo().length;
- return `<span class="g6xb">${kioBtnH(n?`Preise suchen · ${n} neu`:'Preise prüfen','data-a="xpOpen"')}</span>`}
+ return `<span class="g6xb">${kioBtnH(n?`Preise suchen · ${n} neu`:'Preise suchen','data-a="xpOpen"')}</span>`}
 function g6CatRows(C){const {S5,L}=C;return [['u','Unterkünfte','Unterkunft','Unterkünfte'],['t','Transfers','Transfer','Transfers'],['a','Ausflüge','Ausflug','Ausflüge']].map(([k,t,s1,s2])=>{
   const X=(L||[]).filter(x=>x.k===k&&x.st==='pr');const nb=X.filter(x=>x.nb).length;const P=X.filter(x=>!x.nb);const v=S5.cat[k]?S5.cat[k].pr:0;
-  const src=Object.keys(G5_TAG).map(q=>{const n=P.filter(x=>x.src===q).length;return n?`${n} ${G5_TAG[q][0]}`:''}).filter(Boolean).join(', ');
-  const sub=[P.length?g5Pl(P.length,s1,s2):'alles gebucht',src].filter(Boolean).join(' · ')+(nb?` · <span style="color:var(--warn)">${nb} gebucht ohne Betrag</span>`:'');
+  const W=t=>`<span style="color:var(--warn)">${t}</span>`;
+  // Ausflüge: Transfers dorthin gehören dazu, werden aber eigens genannt (nicht als Ausflug gezählt)
+  const T=k==='a'?X.filter(x=>x.tt):[];const nbT=T.filter(x=>x.nb).length;const E=k==='a'?P.filter(x=>!x.tt):P;const nbE=nb-nbT;
+  const src=Object.keys(G5_TAG).map(q=>{const n=E.filter(x=>x.src===q).length;return n?`${n} ${G5_TAG[q][0]}`:''}).filter(Boolean).join(', ');
+  const tr=T.length?`dazu ${g5Pl(T.length,'Transfer','Transfers')} dorthin`+(nbT?W(`, ${nbT===T.length?'':nbT+' '}gebucht ohne Betrag`):''):'';
+  const sub=[E.length?g5Pl(E.length,s1,s2):(T.length?'':'alles gebucht'),src,tr].filter(Boolean).join(' · ')+(nbE?` · ${W(nbE+' gebucht ohne Betrag')}`:'');
   return `<div class="g5r g6c" role="button" data-a="gCat" data-k="${k}" data-f="pr"><span class="ic k">${ic(G5_CAT[k][1],16,2)}</span><span class="sp"><span class="t">${t}</span><span class="s">${sub}</span>${k==='a'&&(P.length||UI.xpBusy)?xpRowBtn():''}</span><b class="num">${gE(v)}</b>${ic('chev',15,2.2)}</div>`}).join('')}
 g6Prog=(p0=>function(C){let h=p0.apply(this,arguments);try{const a='<button class="g5r" data-a="gCat" data-k="all" data-f="pr">';const i=h.indexOf(a);if(i>=0){const j=h.indexOf('</button>',i)+9;h=h.slice(0,i)+g6CatRows(C)+h.slice(j)}}catch(e){console.warn(e)}return h})(g6Prog);
 // Info-Knopf an „Prognose“: Suchparameter auf einen Blick
@@ -10151,27 +10178,72 @@ g6A=(a0=>function(){let h=a0.apply(this,arguments);return h.replace('Prognose<sp
 function caParamsSheet(){const A=S.cost||{};const as=caAs();const t=UI.caT||'mid';const M=g5Model(t);const S5=g5Sum(M,'all');const L=M.items.filter(x=>x.st==='pr'&&!x.nb);
  const cnt=k=>{const X=L.filter(x=>x.k===k);return Object.keys(G5_TAG).map(q=>{const n=X.filter(x=>x.src===q).length;return n?`${n} ${G5_TAG[q][0]}`:''}).filter(Boolean).join(' · ')||'–'};
  const kv=(l,v)=>`<div class="kvr"><span>${l}</span><b>${v}</b></div>`;const kd=tx=>`<div class="kvd">${tx}</div>`;const TR={cheap:'günstigste Verbindung',bal:'ausgewogene Verbindung',fast:'schnellste Verbindung'};const tr=caTrAll();
- const XP=A.xp||{};const xv=Object.values(XP);const xF=xv.filter(o=>o.q==='p').length,xS=xv.length-xF,xN=xpTodo().length;const xT=xv.length?Math.max(...xv.map(o=>o.ts||0)):0;
+ const XP=A.xp||{};const xv=Object.values(XP);const xA=xpAllItems();const xO=xA.map(x=>XP[x.id]).filter(Boolean);const xF=xO.filter(o=>!o.none&&o.q==='p').length,xS=xO.filter(o=>!o.none&&o.q!=='p').length,xM=xO.filter(o=>o.none).length,xN=xpTodo().length;const xT=xv.length?Math.max(...xv.map(o=>o.ts||0)):0;
  const dL=S5.R.dLeft;const dO=S5.cat.d.pr;const mdl=AI_MODELS[aiModel()]||{};
  const card=(ttl,act,rows)=>`<div class="dcard"><div class="dch"><span class="dct">${ttl}</span><span class="sp"></span>${act||''}</div><div class="dcr kvs">${rows.filter(Boolean).join('')}</div></div>`;
  sheet(`<div class="sht">Suchparameter</div><div class="mut" style="margin:4px 0 12px">So entsteht die Prognose · Stufe ${esc(g5Tier())}</div>
  ${card('KI-Schätzung',`<button class="btn sm" data-a="caSetup">${ic('pen',14)}Annahmen ändern</button>`,[kd(`Je Posten ${CA_NEED} Läufe mit Websuche, der Preis ist das Mittel.`),kv('Stand',A.ts?esc(fmtD(new Date(A.ts))):'noch keine KI-Schätzung'),A.ts&&typeof caKiTxt==='function'&&caKiTxt()?kv('Läufe',esc(caKiTxt().replace(/^ · /,''))):'',kv('KI-Modell',esc(mdl.name||aiModel())),A.src?kv('Quellen',esc(A.src)):''])}
  ${card('Unterkünfte','',[kd('Preis pro Nacht für ein Doppelzimmer, höchstens bis zur Obergrenze der Stufe.'),kv('Günstig',`≤ ${as.hl} €`),kv('Ausgewogen',`≤ ${as.hm} €`),kv('Gehoben',`≤ ${as.hh} €`),kv('Stand',cnt('u'))])}
  ${card('Transfers','',[kd('Gesamtpreis der Strecke für beide.'),kv('Günstig',TR[tr[0]]||tr[0]),kv('Ausgewogen',TR[tr[1]]||tr[1]),kv('Gehoben',TR[tr[2]]||tr[2]),kv('Stand',cnt('t'))])}
- ${card('Ausflüge',kioBtnH('Preise suchen','data-a="xpOpen"'),[kd('Eigene Suche je Ausflug mit Quelle. Gefundene Preise werden nur auf Wunsch („Alle neu prüfen“) erneut gesucht.'),kv('Günstig','nur Eintritt'),kv('Ausgewogen','typisch vor Ort'),kv('Gehoben','mit Führung'),kv('Gefunden',String(xF)),xS?kv('Nur geschätzt',String(xS)):'',kv('Noch offen',String(xN)),xT?kv('Zuletzt gesucht',esc(fmtD(new Date(xT)))):''])}
- ${card('Tagesausgaben','',[kd('BudgetYourTrip und Numbeo-Preise × euer Tagesprofil.'),kv('Tagesprofil',typeof dmProfOwn==='function'&&dmProfOwn(t)?'angepasst':'Standard'),kv('Ø pro Tag',dL?gE(dO/Math.max(1,dL))+' für zwei':'–')])}
+ ${card('Ausflüge',kioBtnH('Preise suchen','data-a="xpOpen"'),[kd('Eigene Suche je Ausflug mit Quelle. Gefundene Preise werden nur auf Wunsch („Alle neu prüfen“) erneut gesucht.'),kv('Günstig','nur Eintritt'),kv('Ausgewogen','typisch vor Ort'),kv('Gehoben','mit Führung'),kv('Gefunden',String(xF)),xS?kv('Nur geschätzt',String(xS)):'',xM?kv('Ohne Treffer',String(xM)):'',kv('Neu, noch nie gesucht',String(xN)),xT?kv('Zuletzt gesucht',esc(fmtD(new Date(xT)))):'',kd('Transfers dorthin zählen bei den Ausflügen: euer Betrag, sonst die KI-Berechnung, sonst Taxi-Tarif × Strecke (Numbeo).')])}
+ ${card('Tagesausgaben','',[kd('BudgetYourTrip und Numbeo-Preise × euer Tagesprofil.'),caProfDrop(t),kv('Ø pro Tag',dL?gE(dO/Math.max(1,dL))+' für zwei':'–')])}
  ${card('Puffer','',[kv('Aufschlag',`${as.buf} % auf alles Geschätzte`)])}`)}
 Object.assign(window.KIA,{caParams:()=>caParamsSheet()});
 
 // ---------- Assistent: Ausflugspreise im Überblick ----------
-function cwXpH(W){const n=xpTodo().length,N=xpAllItems().length;if(!N)return '';if(W.xp==null)W.xp=n?'new':'none';const rec=n?'new':'none';
- const O=[['new','Nur neue Ausflüge',n?`${g5Pl(n,'Ausflug','Ausflüge')} ohne gefundenen Preis · gefundene bleiben`:'keine neuen – alle haben einen gefundenen Preis',xpCt(n),!n],['all','Alle neu prüfen',`alle ${g5Pl(N,'Ausflug','Ausflüge')} neu suchen`,xpCt(N),false],['none','Nicht suchen','Ausflugspreise bleiben, wie sie sind','0 ct',false]];
+function cwXpH(W){const n=xpTodo().length,m=xpMiss().length,N=xpAllItems().length;if(!N)return '';if(W.xp==null)W.xp=n?'new':'none';const rec=n?'new':'none';
+ const O=[['new','Nur neue Ausflüge',n?`${g5Pl(n,'Ausflug','Ausflüge')} noch nie gesucht · Ergebnisse bleiben`:'keine neuen – alle wurden schon gesucht',xpCt(n),!n],m?['miss','Ohne Treffer erneut',`${g5Pl(m,'Ausflug','Ausflüge')} ohne gefundenen Preis bei der letzten Suche`,xpCt(m),false]:null,['all','Alle neu prüfen',`alle ${g5Pl(N,'Ausflug','Ausflüge')} neu suchen`,xpCt(N),false],['none','Nicht suchen','Ausflugspreise bleiben, wie sie sind','0 ct',false]].filter(Boolean);
  return `<div class="g5sec">Ausflugspreise<span class="r mut" style="font-weight:500">eigene Suche je Ausflug</span></div>${O.map(([k,t,s,c,dis])=>`<button class="cwop${k===rec?' rec':''}${k===W.xp?' on':''}" data-a="cwXp" data-k="${k}" ${dis?'disabled':''}><span class="cwrad"><i></i></span><span class="sp"><span class="t">${t}${k===rec?' <span class="g5tag k">Empfohlen</span>':''}</span><span class="s">${s}</span></span><b class="num">${c}</b></button>`).join('')}`}
 cwBody=(b0=>function(W){let h=b0.apply(this,arguments);try{if(CW_ST[W.s-1][0]==='o'){const x=cwXpH(W);const k=h.indexOf('<div class="g5sec">Gefundene Preise');h=k>0?h.slice(0,k)+x+h.slice(k):h+x}}catch(e){console.warn(e)}return h})(cwBody);
-cwFoot=(f0=>function(W){let h=f0.apply(this,arguments);try{if(W.s===CW_ST.length&&W.xp&&W.xp!=='none'){const n=W.xp==='all'?xpAllItems().length:xpTodo().length;if(n){const o=(cwOpts(W).L.find(x=>x.k===W.opt)||{});const lab=W.opt==='save'?`Speichern + ${g5Pl(n,'Ausflug','Ausflüge')} suchen`:`${o.b||'Suche starten'} + ${g5Pl(n,'Ausflug','Ausflüge')}`;
+cwFoot=(f0=>function(W){let h=f0.apply(this,arguments);try{if(W.s===CW_ST.length&&W.xp&&W.xp!=='none'){const n=(XP_L[W.xp]||XP_L.new)().length;if(n){const o=(cwOpts(W).L.find(x=>x.k===W.opt)||{});const lab=W.opt==='save'?`Speichern + ${g5Pl(n,'Ausflug','Ausflüge')} suchen`:`${o.b||'Suche starten'} + ${g5Pl(n,'Ausflug','Ausflüge')}`;
   h=h.replace(/<button class="btn (p|ki)" style="flex:1" data-a="cwRunSel">[\s\S]*?<\/button>/,`<button class="btn ki" style="flex:1" data-a="cwRunSel">${ic('spark',16,2.2)}${esc(lab)}</button>`)}}}catch(e){console.warn(e)}return h})(cwFoot);
 Object.assign(window.KIA,{cwXp:(el)=>{const W=UI.caW;if(!W||el.disabled)return;W.xp=el.dataset.k;cwRender(true)}});
-KIA.cwRunSel=(r0=>function(){const W=UI.caW;const xp=W&&W.xp;const r=r0.apply(this,arguments);if(xp&&xp!=='none'&&!UI.caW)setTimeout(()=>xpRun({all:xp==='all'}),300);return r})(KIA.cwRunSel);
+KIA.cwRunSel=(r0=>function(){const W=UI.caW;const xp=W&&W.xp;const r=r0.apply(this,arguments);if(xp&&xp!=='none'&&!UI.caW)setTimeout(()=>xpRun({mode:xp}),300);return r})(KIA.cwRunSel);
+
+// ===================== Transfers zu Ausflügen mit eigenem Wert · Ausflugssuche „ohne Treffer“ · Tagesprofil aufklappbar =====================
+// Ein Transfer zum Ausflug zählt bei den Ausflügen, bekommt aber nie den Preis des Ausflugs: euer Betrag, sonst die KI-Berechnung
+// des Transfers, sonst Taxi-Tarif des Landes (Numbeo) × Strecke, sonst Median eurer Transfers zu Ausflügen im Land, sonst grob.
+const TT_TAXI={taxi:[.8,1,1.4],tuktuk:[.6,.8,1.1],car:[1.2,1.6,2.4]};
+function ttKiPick(p){const R=p&&p.ttKi;if(!R||!Array.isArray(R.opts)||!R.opts.length)return null;const T=caTrAll();
+ const ev=T.map(q=>{const o=R.opts[ttRec(R,q)];return o?toEUR(ttMid(o),o.cur):null});if(!ev[1])return null;const o=R.opts[ttRec(R,T[1])]||R.opts[0];
+ return {est:ev.map(v=>v||ev[1]),how:`KI-Transfer vom ${fmtD(new Date(R.ts))}: ${o.title||ttModeL(o.mode)}`,real:!!o.real}}
+caItems=(c0=>function(){const L=c0.apply(this,arguments);try{L.forEach(x=>{if(!x.tt)return;const p=byId(x.id);const K=ttKiPick(p);if(!K)return;
+  if(x.fix==null&&x.plan==null&&!x.est)x.est=K.est;if(x.est){x.ttHow=K.how;x.ttReal=K.real}})}catch(e){console.warn(e)}return L})(caItems);
+function ttMeth(it,t,all){const p=byId(it.id);const tt=(p&&p.tt)||{};const md=tt.mode||it.mode||'taxi';const q=CA_I[t]??1;const nm=country(it.c).name;
+ if(md==='walk')return {v:0,how:'zu Fuß'};
+ const k=p?exStageIdx(p):-1;const lv=k>=0?lvOf(p,k):null;const w=tt.dir&&tt.dir!=='both'?1:2;const D=dmData(it.c);const f=TT_TAXI[md];
+ if(lv&&lv.km!=null&&f&&D&&D.p&&D.p.ts&&D.p.tm){const km=Math.max(1,lv.src==='live'?Math.round(lv.km):Math.round(lv.km*1.3));const one=toEUR(D.p.ts+D.p.tm*km,D.cur);
+  if(one>0)return {v:one*w*f[q],how:`${lv.src==='live'?'':'ca. '}${km} km${w===2?' hin und zurück':''} · Taxi-Tarif ${nm} (Numbeo)${f[q]!==1?` · ${md==='car'?'Fahrer':md==='tuktuk'?'Tuk-Tuk':'Stufe'} ≈ ${dmQ(f[q])} × Taxi`:''}`}}
+ const V=(all||caItems()).filter(x=>x.tt&&x.c===it.c&&x.id!==it.id).map(x=>x.fix??x.plan??(x.est?x.est[q]:null)).filter(v=>v>0);
+ if(V.length>=2){const v=dmMed(V);return {v,how:`Median von ${V.length} euren Transfers zu Ausflügen in ${nm}`}}
+ return null}
+caVal=(v0=>function(it,t,all){if(!it||!it.tt)return v0.apply(this,arguments);const q=CA_I[t]??1;
+ if(it.fix!=null)return {v:it.fix,src:'fest'};if(it.plan!=null)return {v:it.plan,src:'geplant'};
+ if(it.est)return {v:it.est[q],src:'KI',how:it.ttHow||'KI-Transfer'};
+ try{const m=ttMeth(it,t,all);if(m)return {v:m.v,src:'Methode',how:m.how}}catch(e){console.warn(e)}
+ return {v:[6,10,20][q],src:'App',how:'grob – Strecke oder Tarif fehlt'}})(caVal);
+// Ausflug ohne Treffer: Hinweis an der Schätzung
+caVal=(v0=>function(it,t,all){const r=v0.apply(this,arguments);try{if(it&&it.k==='a'&&!it.tt&&r&&r.src!=='fest'&&r.src!=='geplant'){const X=xpOf(it.id);
+  if(X&&X.none)return Object.assign({},r,{how:(r.how?r.how+' · ':'')+`KI-Suche vom ${fmtD(new Date(X.ts))} ohne Treffer`})}}catch(e){}return r})(caVal);
+// Kennzeichnung: KI-Transfer mit echtem Preis = gefunden, sonst geschätzt
+g5Q=(q0=>function(x){try{if(x&&x.tt&&x.st==='pr'&&!x.nb){if(x.src==='KI'){const K=ttKiPick(byId(x.id));return K&&K.real?'p':'s'}if(x.src==='Methode')return 'm';if(x.src==='geplant')return 'e';if(x.src==='App')return 'app'}}catch(e){}return q0.apply(this,arguments)})(g5Q);
+
+// ---------- Karte „Ausflugspreise“ in der Liste: neu und ohne Treffer getrennt ----------
+function xpCard(){const B=UI.xpBusy;const n=xpTodo().length,m=xpMiss().length;if(!n&&!m&&!B)return '';
+ const L=B?[`<b>${g5Pl(B.n,'Ausflug','Ausflüge')}</b> werden gesucht`]:[n?`<b>${g5Pl(n,'Ausflug','Ausflüge')}</b> noch nie gesucht – bisher grob geschätzt`:'',m?`<b>${g5Pl(m,'Ausflug','Ausflüge')}</b> ohne gefundenen Preis bei der letzten Suche – geschätzt`:''].filter(Boolean);
+ return `<div class="dcard xpc" style="margin-top:12px"><div class="dch"><span class="dct">Ausflugspreise</span><span class="sp"></span>${B?'':kioBtnH('Preise suchen','data-a="xpOpen"')}</div>
+  <div class="dcr">${L.map(x=>`<div class="xpt">${x}</div>`).join('')}<div class="small mut" style="margin-top:4px;line-height:1.45">Claude sucht je Ausflug den Eintritt und die typischen Kosten vor Ort, mit Quelle. Freier Eintritt zählt als 0 €; Ergebnisse werden nicht automatisch erneut geprüft. ${esc(kcostTxt('xprice',kmodel('xprice')))} je ${XP_B} Ausflüge.</div></div>
+  ${B?`<div class="dcr">${kiBusyH(`Claude sucht Preise … ${B.d} von ${B.n}`,B.t0,45)}</div>`:''}</div>`}
+
+// ---------- Suchparameter: Tagesprofil zum Aufklappen ----------
+function caProfDrop(t){t=dmT(t);const P=dmProf(t);const T=DM_PROF[t];const own=dmProfOwn(t);const op=!!UI.kvProf;const f=(k,n)=>k==='x'?dmQ(n)+' €':dmQ(n)+' ×';
+ const rows=DM_IT.filter(([k])=>(+P[k]||0)>0||T[k]>0).map(([k,l])=>{const n=+P[k]||0;const d=n!==T[k];return `<div class="kvr"><span>${l}</span><b>${f(k,n)}${d?`<span class="kvo">typisch ${f(k,T[k])}</span>`:''}</b></div>`}).join('');
+ return `<div class="kvx${op?' op':''}"><button class="kvr kvt" data-a="kvProf" aria-expanded="${op}"><span>Tagesprofil</span><b>${own?'angepasst':'typisch'}<span class="gchev">${ic('down',14,2.4)}</span></b></button>
+  <div class="kvl"><div class="kvd">Ein typischer Tag pro Person, Taxi zu zweit · Stufe ${esc(CA_T[CA_I[t]??1][1])}</div>${rows}<button class="btn sm" data-a="dmProfOpen">${ic('pen',14)}Profil ändern</button></div></div>`}
+Object.assign(window.KIA,{kvProf:(el)=>{const x=el.closest('.kvx');if(!x)return;UI.kvProf=x.classList.toggle('op');el.setAttribute('aria-expanded',String(UI.kvProf))}});
+// Zurück aus „Profil ändern“ bzw. „Ausflugspreise suchen“ führt wieder in die Suchparameter
+caParamsSheet=(f0=>function(){const r=f0.apply(this,arguments);try{if(sheetOpen())UI.shRe={f:'caParamsSheet',a:[]}}catch(e){}return r})(caParamsSheet);
+KIA.caParams=()=>{UI.kvProf=false;caParamsSheet()};
 // ---------- Start ----------
 applyTheme();
 (function start(){let raw=null;try{raw=localStorage.getItem(STORE)}catch(e){}
