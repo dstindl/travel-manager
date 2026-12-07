@@ -1774,6 +1774,52 @@ html.dark{--ink3:#8E9297;--warnd:var(--warn);--okd:var(--ok);--warnf:var(--warn)
 .rqcg{display:block;font-size:12px;color:var(--ink2);margin-top:2px}
 .rqci.ok .rqct{color:var(--ink3)}
 .rqci .rqsi{margin-top:1px}
+/* 0.93_04 · App-Standard: Kopf und Karten mit Trennlinien */
+:root{--hdb:color-mix(in srgb,var(--chip) 80%,var(--card))}
+html.dark{--hdb:color-mix(in srgb,#000 30%,var(--card))}
+.rqhd{background:var(--hdb);border-bottom:1px solid var(--line2)}
+.rqhd .rqh{padding-bottom:11px}
+.rqback .rqhd{padding-bottom:0}
+.rqback .rqbh{padding:10px 8px 6px 6px;gap:6px;align-items:center}
+.rqback .rqbk{width:38px;height:38px;padding:0;justify-content:center;flex:none;max-width:none}
+.aphT{display:block;font-size:15px;font-weight:600;color:var(--ink);line-height:1.25;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.aphS{display:block;font-size:12px;color:var(--ink2);margin-top:1px;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.aph{display:flex;align-items:center;gap:12px;margin:4px 2px 14px}
+.apic{width:38px;height:38px;border-radius:12px;background:var(--chip);color:var(--ink2);display:flex;align-items:center;justify-content:center;flex:none}
+.apic.w{background:color-mix(in srgb,var(--trv) 15%,var(--card));color:var(--trv)}
+.ib.apki{color:var(--ki)}
+.apc{padding:0;overflow:hidden;margin:0 0 14px}
+.aps+.aps,.rqhd+.aps{border-top:1px solid var(--line2)}
+.rqback .rqhd+.aps{border-top:0}
+.apl{display:flex;align-items:center;gap:8px;min-height:44px;padding:8px 12px 2px 16px}
+.apt{font-size:11px;font-weight:700;letter-spacing:.05em;text-transform:uppercase;color:var(--ink3);flex:none}
+.apn{font-size:11px;font-weight:700;color:var(--ink3)}
+.apa{margin-left:auto;display:flex;gap:6px;flex-wrap:nowrap}
+.apch{height:28px;padding:0 9px;border-radius:9px;border:1px solid var(--line);background:var(--card);color:var(--ink);font-size:12px;font-weight:600;display:inline-flex;align-items:center;gap:5px;white-space:nowrap;text-decoration:none;font-family:inherit;cursor:pointer}
+.apch.ki{color:var(--ki);border-color:color-mix(in srgb,var(--ki) 45%,transparent)}
+.apr>.sggr{padding:11px 14px 11px 16px;border-top:1px solid var(--line2)}
+.apr>.sggr:first-child{border-top:0}
+.apr>.sggr .k{color:var(--ink2)}
+.apr .apnm .sp{display:flex;flex-direction:column;gap:2px}
+.apr .k2{display:block;font-size:13px;font-weight:600;color:var(--ink);text-align:left}
+.apr .aprw .k2{font-weight:500}
+.apr .s2{display:block;font-size:12px;color:var(--ink2);text-align:left;line-height:1.35}
+.apr .s2 .rt{display:inline-flex;align-items:center;gap:3px;color:var(--ink)}
+.apr .aprw{gap:12px;text-decoration:none;color:var(--ink)}
+.apti{width:32px;height:32px;border-radius:10px;background:var(--chip);color:var(--ink2);display:flex;align-items:center;justify-content:center;flex:none}
+.apti.ki{background:color-mix(in srgb,var(--ki) 14%,var(--card));color:var(--ki)}
+.apinfo{font-size:12px;color:var(--ink2);line-height:1.45;display:block}
+.apr .aptk{display:block;padding-top:6px;padding-bottom:12px}
+.apr .aptk .tkt{background:none;padding:0;margin:0;border:0}
+.apr>.sggr.tg{padding-top:8px;padding-bottom:8px}
+/* Zeilen in der Etappenkarte: Trennlinien zwischen Einträgen */
+.rqr+.rqr{margin-top:0;position:relative}
+.rqr+.rqr::before{content:'';position:absolute;left:46px;right:0;top:0;border-top:1px solid var(--line2)}
+.rqr{min-height:52px}
+/* Kopf der Seiten (Leiste + Titel) im selben dunkleren Ton wie der Kopf der Etappenkarte */
+body.pgpop .pgbar,body.pgpop .pgtitle{background:var(--hdb)}
+body.pgpop .aph.pgtitle{display:flex}
+body.pgpop .pgtitle .aphT{font-size:17px}
 </style></head><body>
 <main id="main"></main>
 <button class="fab" id="fab" data-a="plus" hidden aria-label="Hinzufügen"></button>
@@ -2657,8 +2703,9 @@ function prCands(c){const out=[];S.stages.forEach((st,i)=>{if(st.gap||st.country
    Etappen-Assistent, KI-Zentrale. Arbeitet mit denselben Reisedaten wie 0.81.
    Vor der ersten Änderung eines Tages wird eine Tagessicherung angelegt.
    ====================================================== */
-const APP_VERSION='0.93_03';
+const APP_VERSION='0.93_04';
 const CHANGELOG=[
+ {v:'0.93_04',d:'07.12.2026',items:['Neuer App-Standard für Seiten: einheitlicher Kopf mit Symbol-Kachel, Titel (eine Stufe kleiner als der Etappen-Kopf) und Unterzeile – wie bei den Checklisten','Inhalt als eine Karte mit Abschnitten und Trennlinien: je Abschnitt eine Überschrift, Funktionen als kleine Knöpfe rechts daneben (z. B. Karte, Google Maps, Bestätigung, Einlesen), darunter Zeile für Zeile mit Trennlinie','Unterkunft aufgeräumt: Name mit Bewertung und Adresse, Check-in und Check-out als eigene Zeilen statt Kasten; Buchung, Kosten und Notiz als Abschnitte. Ohne Unterkunft: Vorschläge mit KI, Buchung einlesen, Booking.com, Selbst eintragen als Zeilen','Transfer aufgeräumt: Fahrt mit Verkehrsmittel, Dauer und Fahrkarte; Buchung je Teilstrecke; Notiz – alles im selben Kartenstil','„Vorschläge“ bzw. „Verbindungen“ (KI) jetzt als ✦ oben im Kopf statt eigenem Umschalter','Route: Kopf der Etappenkarte und der Rückseite dunkler hinterlegt; Rückseite mit Titel und Unterzeile (z. B. „Unterkunft · Hanoi · Di 02.02. – Fr 05.02.“); Einträge in der Etappenkarte mit Trennlinien']},
  {v:'0.93_03',d:'07.12.2026',items:['Route: Die Status-Leiste steht jetzt als eigene Zeile über die ganze Breite der Etappenkarte – die Kacheln sind gleich breit und brechen nicht mehr in eine zweite Zeile um (geprüft bis 360 px Breite)','Fixiertes Datum als kleines Schloss hinter dem Zeitraum statt „Datum fixiert“ – das Datum bleibt einzeilig','Einreise zählt im Reiseband mit: Die erste Etappe eines Landes ist erst „fertig“, wenn die Einreise-Checkliste abgehakt ist; teilweise abgehakt zählt als „teils“','Einreise-Checkliste auf der Rückseite: jeder Punkt in einer eigenen Zeile mit Trennlinie, Texte vollständig lesbar statt abgeschnitten, Bereich (Einreise, Vor Ort, Gesundheit …) darunter']},
  {v:'0.93_02',d:'07.12.2026',items:['Route: Unter dem Namen der Etappe eine kleine Status-Leiste – Einreise (bei der ersten Etappe eines Landes), Unterkunft, Ausflüge mit Anzahl und Weiterreise, jeweils mit dem Zeichen für den Stand. So ist auch die Weiterreise sofort sichtbar, ohne nach unten zu scrollen','Tipp auf eine Kategorie dreht die Karte: Auf der Rückseite stehen die Details – Unterkunft und Weiterreise wie auf ihrer Seite (mit Gebucht/Bezahlt, Buchung, Kosten, Notiz), Ausflüge vollständig, Einreise als Liste zum Abhaken. Band und Kopf bleiben stehen','Auf der Rückseite: ‹ dreht zurück, ✎ öffnet das Formular, ••• die weiteren Aktionen; über die Leiste direkt zu einer anderen Kategorie wechseln. Die Zurück-Taste des Handys dreht die Karte ebenfalls zurück','Über das Band ziehen oder wischen, während die Karte gedreht ist: Die gewählte Kategorie bleibt – so lassen sich z. B. alle Unterkünfte nacheinander ansehen','Vorne stehen höchstens 3 Ausflüge, darunter „n weitere“ bzw. freie Tage – ein Tipp zeigt alle auf der Rückseite. Auch die Zeilen Unterkunft, Weiterreise und Einreise drehen die Karte']},
  {v:'0.93_01',d:'07.12.2026',items:['Neue Arbeitsversion auf Basis der Vollversion 0.93 – Konzept „Route als Reiseband“','Route neu: oben das Reiseband mit der ganzen Reise in der Breite – jede Etappe so breit wie ihre Nächte, Farbe zeigt den Stand (grün fertig, hellgrün teils, gelb offen), Länder über Lücken und Flaggen','Finger über das Band ziehen wählt die Etappe, eine Blase nennt sie. Flagge antippen zoomt auf das Land (Etappen mit Nummer und Verkehrsmittel), ✕ oder die Flagge zeigt wieder die ganze Reise','„n offen“ springt zur nächsten Etappe, bei der noch etwas offen ist','Darunter eine Karte pro Etappe – seitlich wischen wechselt die Etappe. Jede Zeile gleich gebaut: Kachel links (neutral, Weiterreise blau), Zeichen rechts für den Stand, Pfeil, wenn es weitergeht','Zeichen für den Stand: gestrichelter Kreis = offen, grüner Ring mit Haken = gebucht, noch nicht bezahlt, grün gefüllt mit Haken = gebucht und bezahlt, grauer Kreis mit Strich = ohne Buchung (z. B. vor Ort, kein Transfer nötig)','Bei offener Unterkunft oder freien Tagen direkt „Unterkunft finden“ bzw. „Ausflüge finden“ (KI)','Die bisherige Liste und die Karte bleiben erreichbar: Kartensymbol oben bzw. ••• → Als Liste; dort führt „Etappen“ zurück zum Reiseband']},
@@ -9902,7 +9949,7 @@ function pgBarFix(){const m=$('#main');if(!m||m.querySelector('.pgbar'))return;c
  if(row&&row!==m&&!row.classList.contains('card')&&row.querySelectorAll('button').length<=4){[...row.children].forEach(ch=>{if(ch!==b&&!ch.classList.contains('sp'))acts.push(ch)});row.remove()}else b.remove();
  bar.appendChild(b);const sp=document.createElement('span');sp.className='sp';bar.appendChild(sp);acts.forEach(a=>bar.appendChild(a));
  bar.insertAdjacentHTML('beforeend',`<button class="pgx" data-a="pgClose" aria-label="Schließen">${ic('x',18,2.2)}</button>`);m.prepend(bar);
- const t=bar.nextElementSibling;if(t&&t.matches('.sgh,.sgst,.hd,.g5hd'))t.classList.add('pgtitle')}
+ const t=bar.nextElementSibling;if(t&&t.matches('.sgh,.sgst,.hd,.g5hd,.aph'))t.classList.add('pgtitle')}
 // Leiste bekommt beim Scrollen eine Kante
 window.addEventListener('scroll',()=>{if(document.body.classList.contains('pgpop'))document.body.classList.toggle('pgsc',window.scrollY>40)},{passive:true});
 render=(r0=>function(){const was=document.body.classList.contains('pgpop');const r=r0.apply(this,arguments);try{const top=UI.stack[UI.stack.length-1];const pop=!!top&&top.k!=='map';document.body.classList.toggle('pgpop',pop);try{document.querySelectorAll('meta[name=theme-color]').forEach(x=>x.setAttribute('content',pop?(isDark()?'#000000':'#45474A'):(isDark()?'#121314':'#F6F5F1')))}catch(e){}
@@ -10696,7 +10743,7 @@ function rqCats(i){const I=rqInfo(i);const {d,st}=I;const C=[];
  return C}
 function rqPills(i,on){const C=rqCats(i);return `<span class="rqq" style="--n:${C.length}">${C.map(c=>`<button class="rqp${c.w?' w':''}${on===c.k?' on':''}" data-a="rqFlip" data-k="${c.k}" aria-label="${c.lab}: ${RBQ_L[c.st]}">${ic(c.icn,14,2)}${c.n?`<b>${c.n}</b>`:''}${rqSt(c.st,14)}</button>`).join('')}</span>`}
 function rqCard(i){const I=rqInfo(i);const {d,st}=I;const c=st.country;const no=stageNo()[st.id];
- let h=`<div class="rqh" role="button" data-a="stage" data-k="${i}"><span class="rqno">${no}</span><span class="sp"><span class="rqnm">${esc(pname(st))} <span class="rqflg">${flag(c)}</span></span><span class="rqdt">${dl(d.from)} – ${dl(d.to)} · ${d.nights?nN(d.nights):'Durchreise'}${st.pinFrom||st.pinTo?` <span class="rqlk" title="Datum fixiert">${ic('lock',12,2.2)}</span>`:''}</span></span><span class="rqchv">${ic('chev',18)}</span></div><div class="rqqr">${rqPills(i)}</div>`;
+ let h=`<div class="rqhd"><div class="rqh" role="button" data-a="stage" data-k="${i}"><span class="rqno">${no}</span><span class="sp"><span class="rqnm">${esc(pname(st))} <span class="rqflg">${flag(c)}</span></span><span class="rqdt">${dl(d.from)} – ${dl(d.to)} · ${d.nights?nN(d.nights):'Durchreise'}${st.pinFrom||st.pinTo?` <span class="rqlk" title="Datum fixiert">${ic('lock',12,2.2)}</span>`:''}</span></span><span class="rqchv">${ic('chev',18)}</span></div><div class="rqqr">${rqPills(i)}</div></div>`;
  if(rqPrev(i)<0&&legsOf(st).length)h+=rqSec('Anreise',rqTrRow(i,true,'ta'));
  if(I.EN)h+=rqSec('Einreise',rqRow({icn:'flag',t:`Einreise ${esc(country(c).name)}`,s:`${I.EN.dn} von ${I.EN.n} erledigt`,st:I.EN.dn===I.EN.n?'bezahlt':'offen',a:'data-a="rqFlip" data-k="e"'}));
  if(d.nights){const y=st.stay||{};const v=y.name?eurOf(y):null;
@@ -10804,6 +10851,104 @@ Object.assign(window.KIA=window.KIA||{},{
 })();
 
 render=(r0=>function(){const r=r0.apply(this,arguments);try{if(UI.tab==='route'&&!UI.stack.length&&UI.view==='band'){const cw=$('#rqcw');if(cw){dcFitAll(cw);if(RBQ.anim&&!rqReduce()){const n=cw.querySelector('.rqface');if(n){n.style.transition='none';n.style.transform=`rotateY(${90*RBQ.anim}deg)`;requestAnimationFrame(()=>requestAnimationFrame(()=>{n.style.transition='transform .18s ease-out';n.style.transform=''}))}}}}RBQ.anim=0}catch(e){}return r})(render);
+// ======================================================================
+// 0.93_04 · App-Standard für Seiten und Rückseiten
+// Kopf: Symbol-Kachel, Titel (15, kleiner als der Etappen-Kopf), Unterzeile – leicht dunkler hinterlegt.
+// Inhalt: eine Karte mit Abschnitten; je Abschnitt Überschrift (Funktionen als kleine Knöpfe rechts daneben)
+// und Zeilen mit Trennlinien. Zuerst für Unterkunft und Transfer.
+// ======================================================================
+const apChip=(a,icn,t,cls)=>`<button class="apch${cls?' '+cls:''}" ${a}>${ic(icn,13,2.1)}${t}</button>`;
+const apChipA=(href,icn,t)=>`<a class="apch" href="${esc(href)}" target="_blank" rel="noopener">${ic(icn,13,2.1)}${t}</a>`;
+function apSec(lab,acts,rows,cnt){rows=(rows||[]).filter(Boolean);acts=(acts||[]).filter(Boolean);
+ return `<div class="aps"><div class="apl"><span class="apt">${lab}</span>${cnt!=null?`<span class="apn">${cnt}</span>`:''}${acts.length?`<span class="apa">${acts.join('')}</span>`:''}</div>${rows.length?`<div class="apr">${rows.join('')}</div>`:''}</div>`}
+const apCard=secs=>`<div class="card apc">${secs.filter(Boolean).join('')}</div>`;
+const apHead=(icn,t,s,cls)=>`<div class="aph"><span class="apic${cls?' '+cls:''}">${ic(icn,18)}</span><span class="sp"><span class="aphT">${t}</span>${s?`<span class="aphS">${s}</span>`:''}</span></div>`;
+// Zeile mit kleiner Kachel (Aktion), Pfeil bzw. Pfeil nach außen
+const apRow=(icn,t,s,a,cls,ext)=>`<button class="sggr aprw" ${a}><span class="apti${cls?' '+cls:''}">${ic(icn,16,cls==='ki'?2.1:1.9)}</span><span class="sp"><span class="k2">${t}</span>${s?`<span class="s2">${s}</span>`:''}</span><span class="chev">${ic(ext?'ext':'chev',15)}</span></button>`;
+const apRowA=(href,icn,t,s)=>`<a class="sggr aprw" href="${esc(href)}" target="_blank" rel="noopener"><span class="apti">${ic(icn,16)}</span><span class="sp"><span class="k2">${t}</span>${s?`<span class="s2">${s}</span>`:''}</span><span class="chev">${ic('ext',15)}</span></a>`;
+const apInfo=t=>`<div class="sggr apinfo">${t}</div>`;
+// ---------- Unterkunft ----------
+function stHeadSub(i){const d=stagesDated()[i];const st=S.stages[i];return `${stageNo()[st.id]} ${esc(pname(st))} · ${dl(d.from)} – ${dl(d.to)} · ${d.nights?nN(d.nights):'Durchreise'}`}
+function stSecs(i){const d=stagesDated()[i];const st=S.stages[i];const p=byId(st.placeId);const h=st.stay||{};
+ if(!d.nights)return [apSec('Durchreise',[],[apInfo('Keine Übernachtung – Anreise und Abreise am selben Tag.'),sgGr('Zeitraum',dl(d.from),`data-a="stDates" data-k="${i}"`)])];
+ if(!h.name){const q=encodeURIComponent((p?.name||'')+', '+country(st.country).name);
+  const bk=`https://www.booking.com/searchresults.de.html?ss=${q}&checkin=${iso(d.from)}&checkout=${iso(d.to)}&group_adults=${paxN()}&no_rooms=${paxRooms()}&group_children=0&selected_currency=EUR`;
+  return [apSec('Noch keine Unterkunft',[],[apInfo(`${nN(d.nights)} · ${dl(d.from)} – ${dl(d.to)} · ${paxTxt()}`),
+   apRow('spark','Vorschläge mit KI','passend zu Lage, Budget und Bewertung',`data-a="hoOpen" data-k="${i}"`,'ki'),
+   apRow('spark','Buchung einlesen','Bestätigung als Foto, PDF oder Text',`data-a="bkStart" data-kind="stay" data-i="${i}"`,'ki'),
+   apRowA(bk,'search','Auf Booking.com suchen','mit Zeitraum und Personen'),
+   apRow('pen','Selbst eintragen','',`data-a="stay" data-k="${i}"`)])]}
+ const ok=h.status==='gebucht',pd2=sgPaid(h);const v=eurOf(h);const cov=typeof stayCover==='function'?stayCover(d,h.bkIn,h.bkOut):null;const ed=`data-a="stay" data-k="${i}"`;
+ const maps=`https://www.google.com/maps/search/?api=1&query=${encodeURIComponent(h.name+' '+(h.addr||p?.name||''))}`;
+ const tg=(f,val,l1)=>`<span class="tgs2"><button class="${val?'':'on o'}" data-a="sgTg" data-i="${i}" data-f="${f}" data-v="${f==='status'?'offen':'0'}">offen</button><button class="${val?'on g':''}" data-a="sgTg" data-i="${i}" data-f="${f}" data-v="${f==='status'?'gebucht':'1'}">${val?ic('check',12,2.8):''}${l1}</button></span>`;
+ const rt=h.gRating!=null?`<span class="rt">${ic('star',12,2.2)}${String(Math.round(h.gRating*10)/10).replace('.',',')}</span>${h.gCount?' · '+h.gCount.toLocaleString('de-DE')+' Bewertungen':''}`:'';
+ const nm=`<button class="sggr apnm" ${ed}><span class="sp"><span class="k2">${esc(h.name)}${h.ki?` <span class="kif">${ic('spark',10,2.4)}KI</span>`:''}</span>${rt||h.addr?`<span class="s2">${rt}${rt&&h.addr?' · ':''}${h.addr?esc(h.addr):''}</span>`:''}</span><span class="chev">${ic('chev',15)}</span></button>`;
+ const A=[];if(h.link&&/^https?:\/\//.test(h.link))A.push(apChipA(h.link,'link','Buchung'));if(h.doc)A.push(apChip(`data-a="docOpen" data-k="${esc(st.id)}"`,'book','Bestätigung'));
+ if(!A.length)A.push(apChip(`data-a="bkStart" data-kind="stay" data-i="${i}"`,'spark','Einlesen','ki'));
+ return [
+  apSec('Unterkunft',[mapBtn('H:'+i,'apch'),gmBtn(maps,'apch')],[nm,
+   sgGr('Check-in',`${dl(d.from)} · ${h.cin?'ab '+esc(h.cin):'Zeit offen'}`,ed,!h.cin),
+   sgGr('Check-out',`${dl(d.to)} · ${h.cout?'bis '+esc(h.cout):'Zeit offen'}`,ed,!h.cout),
+   cov?apInfo(`<span style="color:var(--${cov.lvl==='err'?'err':'warn'})">${esc(cov.t)}.</span>`):'']),
+  apSec('Buchung',A,[`<div class="sggr tg"><span class="k">Gebucht</span>${tg('status',ok,'gebucht')}</div>`,`<div class="sggr tg"><span class="k">Bezahlt</span>${tg('paid',pd2,'bezahlt')}</div>`,
+   sgGr('Portal',h.portal?esc(h.portal):'–',ed,!h.portal),h.code?sgGr('Buchungscode',esc(h.code),`data-a="sgCopy" data-v="${esc(h.code)}"`,false,'copy'):sgGr('Buchungscode','–',ed,true),
+   sgGr('Gebucht für',h.bkIn||h.bkOut?`${h.bkIn?dl(pd(h.bkIn)):'?'} – ${h.bkOut?dl(pd(h.bkOut)):'?'}`:'ganzer Aufenthalt',ed,!(h.bkIn||h.bkOut))]),
+  apSec('Kosten',[],[sgGr('Gesamt',h.cost?`${h.costEst?'≈ ':''}${esc(fmtCur(+h.cost,h.cur||'EUR'))}${h.cur&&h.cur!=='EUR'&&v!=null?` <span class="mut">≈ ${eur(v)}</span>`:''}${h.costEst?' <span class="kif">KI</span>':''}`:'–',ed,!h.cost),sgGr('Pro Nacht',v!=null?eur(v/Math.max(1,d.nights)):'–',ed,v==null)]),
+  apSec('Notiz',[],[`<button class="sggr nt" ${ed}><span class="k ${h.note?'':'mut'}">${h.note?esc(h.note):'Noch keine Notiz'}</span><span class="chev">${ic('chev',15)}</span></button>`])]}
+// ---------- Transfer (Anreise/Weiterreise zu Etappe i) ----------
+function trHead(i){const d=stagesDated()[i];const st=S.stages[i];const L=legsOf(st);const first=sgPrev(i)<0;const lab=trLabel(st,0).replace(/\.\d+$/,'');
+ const nmA=first?'Frankfurt':pname(S.stages[sgPrev(i)]);let km='';try{const I0=trInfo(d,null,0);km=L.length===1&&I0.km?' · ca. '+I0.km.toLocaleString('de-DE')+' km':''}catch(e){}
+ const day=L.length?(L[0].date?pd(L[0].date):d.from):d.from;
+ return {icn:L.length?(MODES[L[0].mode]||MODES.car)[0]:'walk',t:`${first?'Anreise':'Weiterreise'}${lab?' '+esc(lab):''}`,s:`${esc(nmA)} → ${esc(pname(st))} · ${dl(day)}${km}`}}
+function trSecs(i){const d=stagesDated()[i];const st=S.stages[i];const L=legsOf(st);const first=sgPrev(i)<0;
+ if(!L.length)return st.noTr?[apSec('Kein Transfer nötig',[],[apInfo('Gleicher Ort oder zu Fuß erreichbar.'),apRow('plus','Doch einen Transfer einplanen','',`data-a="trNeed" data-k="${i}"`)])]
+  :[apSec('Noch kein Transfer',[],[apRow('spark','Verbindungen mit KI','Bus, Bahn, Flug, Auto im Vergleich',`data-a="cnOpen" data-k="${i}" data-j="0"`,'ki'),apRow('plus','Selbst eintragen','',`data-a="legAdd" data-k="${i}"`)])];
+ const I0=trInfo(d,null,0),In=trInfo(d,null,Math.max(0,L.length-1));const multi=L.length>1;const l0=L[0];const M0=MODES[l0.mode]||MODES.car;const er=L.some(l=>l.rw||l.rwD);const ed=j=>`data-a="leg" data-k="${i}" data-j="${j}"`;
+ const maps=`https://www.google.com/maps/dir/?api=1&origin=${encodeURIComponent(I0.from)}&destination=${encodeURIComponent(In.to)}`;
+ const title=multi?[...new Set(L.map(l=>(MODES[l.mode]||MODES.car)[1]))].join(' + '):sgLegName(l0);
+ const right=multi?`${L.length} Teilstrecken`:l0.dur?esc(l0.dur):'Dauer offen';
+ const out=[apSec('Fahrt',[mapBtn('L:'+i,'apch'),gmBtn(maps,'apch')],[
+  `<button class="sggr" ${ed(0)}><span class="k">Verkehrsmittel</span><span class="v">${title}${l0.ki&&!multi?` <span class="kif">${ic('spark',10,2.4)}KI</span>`:''}</span><span class="chev">${ic('chev',15)}</span></button>`,
+  sgGr('Dauer',right,ed(0),!multi&&!l0.dur),
+  er?apInfo(`<span style="color:var(--err)">${L.map(l=>trFlagLine(l)).join('').replace(/<[^>]+>/g,' ').trim()}</span>`):'',
+  `<div class="sggr aptk">${trTicket(d,st,L,first)}</div>`])];
+ L.forEach((l,j)=>{const a=`data-a="sgLegTg" data-i="${i}" data-j="${j}"`;const [pv,pm]=trPrice(l);
+  const acts=trBkActs(st,i,j,l).map(x=>x.replace('class="btn sm kio"','class="apch ki"').replace('class="btn sm"','class="apch"').replace(/Buchung einlesen/,'Einlesen').replace(/Buchung öffnen/,'Buchung'));
+  out.push(apSec(multi?`Buchung · ${esc(trLabel(st,j))}`:'Buchung',acts,[multi?sgGr('Fahrt',`${(MODES[l.mode]||MODES.car)[1]}${l.no?' '+esc(l.no):''}${l.dep?' · '+esc(l.dep):''}`,ed(j)):'',
+   `<div class="sggr tg"><span class="k">Gebucht</span>${sgTg2(a,'status',l.status==='gebucht','gebucht')}</div>`,
+   l.status==='gebucht'||!multi?`<div class="sggr tg"><span class="k">Bezahlt</span>${sgTg2(a,'paid',sgPaid(l),'bezahlt')}</div>`:'',
+   sgGr('Anbieter',l.op||l.airline?esc([l.op,l.airline].filter(Boolean).join(' · ')):'–',ed(j),!(l.op||l.airline)),
+   l.code?sgGr('Buchungscode',esc(l.code),`data-a="sgCopy" data-v="${esc(l.code)}"`,false,'copy'):sgGr('Buchungscode','–',ed(j),true),
+   sgGr('Preis gesamt',pv,ed(j),pm),multi&&l.note?sgGr('Notiz',esc(l.note),ed(j)):'']))});
+ if(!multi)out.push(apSec('Notiz',[],[`<button class="sggr nt" ${ed(0)}><span class="k ${l0.note?'':'mut'}">${l0.note?esc(l0.note):'Noch keine Notiz'}</span><span class="chev">${ic('chev',15)}</span></button>`]));
+ return out}
+// ---------- Seiten: Standard-Kopf + eine Karte mit Abschnitten ----------
+const apTop=(o,ki)=>{const p=o.indexOf('<div class="sgst"');const top=p>=0?o.slice(0,p):'';return ki?top.replace('<span class="sp"></span>',`<span class="sp"></span>${ki}`):top};
+vStay=(v0=>function(i){const o=v0.apply(this,arguments);const d=stagesDated()[i];
+ const ki=d&&d.nights?`<button class="ib apki" data-a="hoOpen" data-k="${i}" aria-label="Vorschläge mit KI">${ic('spark',19,2.1)}</button>`:'';
+ return apTop(o,ki)+apHead('bed','Unterkunft',stHeadSub(i))+apCard(stSecs(i))})(vStay);
+vTrf=(v0=>function(i){const o=v0.apply(this,arguments);const H=trHead(i);
+ const ki=`<button class="ib apki" data-a="cnOpen" data-k="${i}" data-j="0" aria-label="Verbindungen mit KI vergleichen">${ic('spark',19,2.1)}</button>`;
+ return apTop(o,ki)+apHead(H.icn,H.t,H.s,'w')+apCard(trSecs(i))})(vTrf);
+// ---------- Rückseite der Etappenkarte: derselbe Standard ----------
+rqBack=function(i,k){const I=rqInfo(i);const {d,st}=I;let acts='',body='',t='',s='';
+ if(k==='u'){const y=st.stay||{};t='Unterkunft';s=`${esc(pname(st))} · ${dl(d.from)} – ${dl(d.to)}`;
+  acts=`${d.nights?`<button class="ib apki" data-a="hoOpen" data-k="${i}" aria-label="Vorschläge mit KI">${ic('spark',18,2.1)}</button>`:''}${y.name?`<button class="ib" data-a="stay" data-k="${i}" aria-label="Bearbeiten">${ic('pen',18)}</button><button class="ib" data-a="stPgMenu" data-k="${i}" aria-label="Weitere Aktionen">${ic('more',19)}</button>`:''}`;
+  body=stSecs(i).join('')}
+ else if(k==='t'||k==='ta'){const j=k==='t'?I.nx:i;const L=legsOf(S.stages[j]);const H=trHead(j);t=H.t;s=H.s;
+  acts=`<button class="ib apki" data-a="cnOpen" data-k="${j}" data-j="0" aria-label="Verbindungen mit KI vergleichen">${ic('spark',18,2.1)}</button>${L.length?`<button class="ib" data-a="leg" data-k="${j}" data-j="0" aria-label="Bearbeiten">${ic('pen',18)}</button><button class="ib" data-a="trPgMenu" data-k="${j}" aria-label="Weitere Aktionen">${ic('more',19)}</button>`:''}`;
+  body=trSecs(j).join('')}
+ else if(k==='a'){t='Ausflüge';s=`${esc(pname(st))} · ${I.E.length} ${I.E.length===1?'Ausflug':'Ausflüge'}${I.free.length?` · ${I.free.length} ${I.free.length===1?'Tag':'Tage'} frei`:''}`;
+  acts=`<button class="ib apki" data-a="exOpen" data-k="${i}" aria-label="Ausflüge mit KI finden">${ic('spark',18,2.1)}</button>`;
+  let b=I.E.map(({x,s})=>rqExRow(x,s)).join('');
+  if(I.free.length)b+=rqRow({icn:'cal',e:1,t:`${I.free.length} ${I.free.length===1?'Tag':'Tage'} ohne Ausflug`,s:I.free.slice(0,4).map(f=>dl(pd(f))).join(', ')+(I.free.length>4?' …':''),st:'offen',a:`data-a="step" data-k="${i}" data-s="ausfluege"`});
+  if(!b)b=`<div class="rqemp">Noch keine Ausflüge geplant.</div>`;
+  body=rqSec('Ausflüge',b,I.E.length||null)+rqSec('Planen',rqRow({icn:'cal',t:'Ausflüge und Tage planen',s:'Tage zuordnen, hinzufügen, entfernen',a:`data-a="step" data-k="${i}" data-s="ausfluege"`}))}
+ else if(k==='e'){const c=st.country;const L=chkList(c);const dn=L.filter(x=>S.chk&&S.chk[x.id]).length;t=`Einreise ${esc(country(c).name)}`;s=`${dn} von ${L.length} erledigt`;
+  const b=L.length?`<div class="rqcl">${L.map(x=>{const ok=!!(S.chk&&S.chk[x.id]);return `<div class="rqci${ok?' ok':''}" role="button" data-a="chkT" data-k="${esc(x.id)}" aria-pressed="${ok}"><span class="sp"><span class="rqct">${esc(x.t)}</span>${x.g?`<span class="rqcg">${esc(x.g)}</span>`:''}</span><span class="rqsi">${rqSt(ok?'bezahlt':'offen')}</span></div>`}).join('')}</div>`:'<div class="rqemp">Keine Punkte.</div>';
+  body=rqSec('Checkliste',b,`${dn}/${L.length}`)+rqSec('Mehr',rqRow({icn:'flag',t:'Checkliste öffnen',s:'Fristen, Hinweise, eigene Punkte',a:`data-a="chkGo" data-k="${c}"`}))}
+ const hd=`<div class="rqhd"><div class="rqbh"><button class="rqbk" data-a="rqFlip" data-k="" aria-label="Zurück zur Etappe ${esc(pname(st))}">${ic('back',18,2.2)}</button><span class="sp"><span class="aphT">${t}</span>${s?`<span class="aphS">${s}</span>`:''}</span>${acts}</div><div class="rqbp">${rqPills(i,k==='ta'?'':k)}</div></div>`;
+ return `<span class="rqpk l${rqPrev(i)<0?' x':''}"></span><span class="rqpk r${I.nx<0?' x':''}"></span><div class="card rqback rqface">${hd}${body}</div>`};
 // ---------- Start ----------
 applyTheme();
 (function start(){let raw=null;try{raw=localStorage.getItem(STORE)}catch(e){}
