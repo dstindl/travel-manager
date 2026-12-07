@@ -1555,6 +1555,15 @@ body.shmapon .shade.on{opacity:0;pointer-events:none}
 .mapnav .mnc{font-size:12.5px;font-weight:600;color:var(--ink2);min-width:44px;text-align:center}
 .shbar2 .mapnav+.pgx{margin-left:0}
 .sheet.shmap .shhead,.sheet.shmap>.grab{-webkit-user-select:none;user-select:none}
+/* ---------- Prognose nach Kategorien · Ausflugspreise · Suchparameter ---------- */
+.g6cap .g6inf{margin-left:auto;width:32px;height:32px;border-radius:50%;border:1px solid var(--line);background:var(--card);display:inline-flex;align-items:center;justify-content:center;color:var(--ink2);flex:none}
+.g5r.g6c{cursor:pointer}
+.g6xb{display:block;margin-top:8px}.g6xb .btn{margin:0}
+.g6xs{display:inline-flex;align-items:center;gap:5px;margin-top:6px;font-size:12px;font-weight:600;color:var(--ki)}
+.kvs{display:flex;flex-direction:column;gap:9px}
+.kvr{display:flex;justify-content:space-between;gap:14px;font-size:13px;line-height:1.4}.kvr span{color:var(--ink3);flex:none;max-width:42%}.kvr b{font-weight:600;text-align:right}
+.kvd{font-size:12.5px;color:var(--ink3);line-height:1.45}
+.kvr span{max-width:none;flex:1}.kvr b{max-width:62%}
 </style></head><body>
 <main id="main"></main>
 <button class="fab" id="fab" data-a="plus" hidden aria-label="Hinzufügen"></button>
@@ -2438,8 +2447,9 @@ function prCands(c){const out=[];S.stages.forEach((st,i)=>{if(st.gap||st.country
    Etappen-Assistent, KI-Zentrale. Arbeitet mit denselben Reisedaten wie 0.81.
    Vor der ersten Änderung eines Tages wird eine Tagessicherung angelegt.
    ====================================================== */
-const APP_VERSION='0.92_68';
+const APP_VERSION='0.92_69';
 const CHANGELOG=[
+ {v:'0.92_69',d:'07.12.2026',items:['Geld · Prognose: Unterkünfte, Transfers und Ausflüge einzeln statt „Noch nicht gebucht“; bei Ausflügen direkt „Preise suchen“','Info-Knopf an „Prognose“: alle Suchparameter auf einen Blick (Stand, Läufe, Modell, Obergrenzen, Verbindung je Stufe, Ausflugspreise, Tagesprofil, Puffer)','Ausflugspreise: Wahl „Nur neue Ausflüge“ oder „Alle neu prüfen“ – gefundene Preise werden sonst nicht erneut gesucht; zwei Pakete laufen gleichzeitig','Assistent: Abschnitt „Ausflugspreise“ im Überblick (Nur neue · Alle · Nicht suchen), der Start sucht beides','Die große Kostenanalyse fragt Ausflüge nicht mehr mit ab – das macht die genauere Suche je Ausflug']},
  {v:'0.92_68',d:'07.12.2026',items:['Karte: nur der erste Tipp zoomt etwas heran (bis Stufe 12); bei offenem Blatt wird nur noch verschoben','Transfer-Symbol sitzt wieder genau auf seiner Linie','Kartenblatt am Griff ziehen: hoch = groß, runter = wieder halb, nochmal runter = zu','Durchblättern auf der Karte: ‹ 3 / 14 › oben im Blatt oder nach links/rechts wischen – nächste Etappe, nächster Ausflug oder nächste Idee, die Karte folgt','Geld · Ausflüge: neue Karte „Ausflugspreise“ – Claude sucht je Ausflug Eintritt und typische Kosten vor Ort mit Quelle (8 Ausflüge je Abfrage); freier Eintritt zählt als 0 €; die Ergebnisse bleiben bei einer neuen Kostenanalyse erhalten']},
  {v:'0.92_67',d:'07.12.2026',items:['Karte: Blätter öffnen dort niedrig – höchstens halbe Höhe, die Karte darüber bleibt hell und bedienbar; ein Tipp auf die freie Karte schließt das Blatt','Tipp auf eine Bubble (oder Transferlinie) zentriert sie im freien Bereich über dem Blatt und zoomt etwas heran; bei der Karte in der Route scrollt die Seite dafür hoch']},
  {v:'0.92_66',d:'06.12.2026',items:['Karte mit einheitlichen Bubbles: Etappe dunkel mit Nummer und Name, Ausflug grün mit Stecknadel und Nummer (1.1), Idee rosa mit Glühbirne','Unterkünfte mit Bett, Transfers mit ihrem Verkehrsmittel (Auto, Bus, Flug, Zug, Boot) und Nummer – beide grau, der kleine Punkt zeigt gebucht (grün) oder offen (gelb)','Legende Etappe · Ausflug · Idee auf der Karte (nur was gerade sichtbar ist)','Ideen ohne Ortsnummer; in der Kartenauswahl lässt sie sich einschalten und steht dann in Klammern hinter dem Namen','Dieselben Bubbles in der App: Orte, Ortssuche und Ort-Blatt; „Als Idee merken“ mit Glühbirne']},
@@ -4864,7 +4874,7 @@ async function caRun(as,opt={}){if(!aiKey())return kiNoKey();if(UI.caBusy)return
 Länder (Numbeo- und BudgetYourTrip-Werte suchen):\n${cs.length?cs.map(c=>`- ${c} | ${country(c).name} | ${rng(c)}`).join('\n'):'- keine'}
 Unterkünfte (Preis pro Nacht schätzen):\n${all.filter(x=>x.k==='u'&&x.fix==null).map(x=>`- ${x.id} | ${pname(S.stages[x.i])}, ${country(x.c).name} | ab ${dl(pd(x.date))} | ${x.n} Nächte${hint(x)?' | Hinweis: '+hint(x):''}`).join('\n')||'- keine'}
 Transfers (Gesamtpreis schätzen):\n${all.filter(x=>x.k==='t'&&x.fix==null).map(x=>`- ${x.id} | ${dl(pd(x.date))} | ${(MODES[x.mode]||MODES.car)[1]} | ${x.lab.replace(/^T[\d.]+\s*/,'')}${x.km?' | ca. '+caF(x.km)+' km':''}${hint(x)?' | Hinweis: '+hint(x):''}`).join('\n')||'- keine'}
-Ausflüge (Gesamtpreis schätzen):\n${all.filter(x=>x.k==='a'&&x.fix==null).map(x=>`- ${x.id} | ${x.lab} | ${pname(S.stages[x.i])}, ${country(x.c).name}${hint(x)?' | Hinweis: '+hint(x):''}`).join('\n')||'- keine'}`;
+Ausflüge (Gesamtpreis schätzen):\n${all.filter(x=>x.k==='a'&&x.fix==null&&CA_KEYS.a).map(x=>`- ${x.id} | ${x.lab} | ${pname(S.stages[x.i])}, ${country(x.c).name}${hint(x)?' | Hinweis: '+hint(x):''}`).join('\n')||'- keine'}`;
  try{const r=await aiCallWeb({system:AI_COST_SYS,max:8000,timeout:240000,temperature:0,messages:[{role:'user',content:msg}]},5);const J=aiJson(r.text);
   const tri=a=>{if(!Array.isArray(a)||a.length<3)return null;const v=a.slice(0,3).map(x=>Math.max(0,Math.round(+x||0))).sort((p,q)=>p-q);return v.some(x=>x>0)?v:null};
   const cap=v=>{if(!v)return null;const o=[Math.min(v[0],as.hl),Math.min(v[1],as.hm),Math.min(v[2],as.hh)];if(o[0]>o[1])o[0]=o[1];if(o[1]>o[2])o[1]=o[2];if(o[0]>o[1])o[0]=o[1];return o};
@@ -10091,10 +10101,77 @@ async function xpRun(){if(!aiKey())return kiNoKey();if(UI.xpBusy)return;const L=
 function xpUi(){if(sheetOpen())return;const t=UI.stack[UI.stack.length-1];if(t&&(t.k==='g5'||t.k==='cost'||String(t.k).startsWith('g5'))||UI.tab==='geld'){UI.keepY=true;render()}}
 Object.assign(window.KIA,{xpRun:()=>xpRun()});
 function xpCard(){const B=UI.xpBusy;const n=xpTodo().length;if(!n&&!B)return '';
- return `<div class="dcard xpc" style="margin-top:12px"><div class="dch"><span class="dct">Ausflugspreise</span><span class="sp"></span>${B?'':kioBtnH('Preise suchen','data-a="xpRun"')}</div>
-  <div class="dcr"><div class="xpt"><b>${B?B.n:n} ${(B?B.n:n)===1?'Ausflug':'Ausflüge'}</b> ohne gefundenen Preis${B?'':' – bisher grob oder geschätzt'}</div><div class="small mut" style="margin-top:4px;line-height:1.45">Claude sucht je Ausflug den Eintritt und die typischen Kosten vor Ort, mit Quelle. Freier Eintritt zählt als 0 €. ${esc(kcostTxt('xprice',kmodel('xprice')))} je ${XP_B} Ausflüge.</div></div>
+ return `<div class="dcard xpc" style="margin-top:12px"><div class="dch"><span class="dct">Ausflugspreise</span><span class="sp"></span>${B?'':kioBtnH('Preise suchen','data-a="xpOpen"')}</div>
+  <div class="dcr"><div class="xpt"><b>${B?B.n:n} ${(B?B.n:n)===1?'Ausflug':'Ausflüge'}</b> ohne gefundenen Preis${B?'':' – bisher grob oder geschätzt'}</div><div class="small mut" style="margin-top:4px;line-height:1.45">Claude sucht je Ausflug den Eintritt und die typischen Kosten vor Ort, mit Quelle. Freier Eintritt zählt als 0 €; gefundene Preise werden nicht erneut geprüft. ${esc(kcostTxt('xprice',kmodel('xprice')))} je ${XP_B} Ausflüge.</div></div>
   ${B?`<div class="dcr">${kiBusyH(`Claude sucht Preise … ${B.d} von ${B.n}`,B.t0,45)}</div>`:''}</div>`}
 g5Page=(p0=>function(top){let h=p0.apply(this,arguments);try{const g=top&&top.g;if(g==='a'||(g==='all'&&(top.f==='pr'||!top.f))){const c=xpCard();if(c){const k=h.indexOf('<div class="seg g5sw"');h=k>0?h.slice(0,k)+c+h.slice(k):h+c}}}catch(e){console.warn(e)}return h})(g5Page);
+
+// ===================== Ausflugspreise: nur neue oder alle · zwei Pakete gleichzeitig · im Assistenten · Prognose nach Kategorien · Suchparameter =====================
+// Ausflüge sucht die App separat und genauer (je Ausflug, mit Quelle) – die große Kostenanalyse nimmt nur noch Unterkünfte, Transfers und Länder.
+// Einmal gefundene Ausflugspreise bleiben stabil und werden nur auf ausdrücklichen Wunsch („Alle neu prüfen“) erneut gesucht.
+delete CA_KEYS.a;
+IC.refresh=IC.refresh||'<path d="M20 11a8 8 0 1 0-2.3 5.7"/><path d="M20 4v7h-7"/>';
+const xpAllItems=()=>caItems().filter(x=>x.k==='a'&&x.fix==null&&x.plan==null);
+function xpPerBatch(){let L=[];try{L=JSON.parse(localStorage.getItem(KCOST_K)||'{}')['xprice:'+kmodel('xprice')]||[]}catch(e){}if(L.length)return L.slice().sort((a,b)=>a-b)[Math.floor(L.length/2)];return kmodel('xprice')==='sonnet'?0.22:0.08}
+const xpCt=n=>n?cents(Math.ceil(n/XP_B)*xpPerBatch()):'0 ct';
+async function xpRun(opt={}){if(!aiKey())return kiNoKey();if(UI.xpBusy)return;const L=opt.all?xpAllItems():xpTodo();if(!L.length)return toast('Alle Ausflüge haben schon einen gefundenen Preis.');
+ UI.xpBusy={t0:Date.now(),n:L.length,d:0};xpUi();let ok=0,usd=0,calls=0,err=null;const mdl=kmodel('xprice');const P=[];for(let i=0;i<L.length;i+=XP_B)P.push(L.slice(i,i+XP_B));let nx=0;
+ const one=async B=>{const msg='Ausflüge (Kosten vor Ort für zwei Personen):\n'+B.map(x=>{const p=byId(x.id)||{};return `- ${x.id} | ${x.lab} | ${pname(S.stages[x.i])}, ${country(x.c).name}${p.type?' | '+p.type:''}${x.date?' | '+dl(pd(x.date)):''}`}).join('\n');
+  const r=await aiCallWeb({system:AI_XP_SYS,max:3000,timeout:160000,temperature:0,model:mdl,messages:[{role:'user',content:msg}]},Math.min(8,B.length+2));calls++;usd+=r.usd||0;const J=aiJson(r.text);const ids=new Set(B.map(x=>String(x.id)));
+  S.cost=S.cost||{};const XP=S.cost.xp=S.cost.xp||{};
+  (J.x||[]).forEach(o=>{if(!o||!ids.has(String(o.id))||!Array.isArray(o.p)||o.p.length<3)return;const v=o.p.slice(0,3).map(z=>Math.max(0,Math.round(+z||0))).sort((a,b)=>a-b);
+   XP[o.id]={p:v,q:o.q==='p'?'p':'s',w:String(o.w||'').slice(0,90),u:/^https?:\/\//.test(String(o.u||''))?String(o.u).slice(0,300):'',ts:Date.now()};ok++});save();
+  if(UI.xpBusy){UI.xpBusy.d=Math.min(L.length,UI.xpBusy.d+B.length);xpUi()}};
+ const worker=async()=>{while(nx<P.length&&!err){const B=P[nx++];try{await one(B)}catch(e){err=e}}};
+ await Promise.all([worker(),worker()]);
+ if(err)toast('Ausflugspreise: '+esc(err.message||err),6000);
+ if(calls)kcostAdd('xprice',mdl,usd/calls);UI.xpBusy=null;xpUi();const F=L.filter(x=>{const X=xpOf(x.id);return X&&X.q==='p'}).length;
+ if(ok)toast(`Ausflugspreise: ${F} von ${L.length} mit gefundenem Preis${ok>F?` · ${ok-F} nur geschätzt`:''}.`,6000)}
+// Auswahl: nur neue (Standard) oder alle neu prüfen
+function xpChooser(){const n=xpTodo().length,N=xpAllItems().length;
+ sheet(`<div class="sht">Ausflugspreise suchen</div><div class="mut" style="margin:4px 0 12px">Claude sucht je Ausflug Eintritt und typische Kosten vor Ort, mit Quelle – zwei Pakete zu je ${XP_B} gleichzeitig.</div>
+ <div class="card g5grp"><button class="g5r" data-a="xpGo" data-k="new" ${n?'':'disabled'}><span class="ic k">${ic('spark',16,2)}</span><span class="sp"><span class="t">Nur neue Ausflüge${n?' <span class="g5tag k">Empfohlen</span>':''}</span><span class="s">${n?`${g5Pl(n,'Ausflug','Ausflüge')} ohne gefundenen Preis · gefundene Preise bleiben`:'alle Ausflüge haben schon einen gefundenen Preis'}</span></span><b class="num">${xpCt(n)}</b></button>
+ <button class="g5r" data-a="xpGo" data-k="all"><span class="ic n">${ic('refresh',16,2)}</span><span class="sp"><span class="t">Alle neu prüfen</span><span class="s">alle ${g5Pl(N,'Ausflug','Ausflüge')} – ersetzt auch gefundene Preise</span></span><b class="num">${xpCt(N)}</b></button></div>
+ <div class="small mut" style="margin:10px 2px 0;line-height:1.45">Eintrittspreise ändern sich selten – gefundene Preise werden deshalb nicht automatisch erneut geprüft.</div>`)}
+Object.assign(window.KIA,{xpOpen:()=>xpChooser(),xpRun:()=>xpChooser(),xpGo:(el)=>{if(el.disabled)return;closeSheet();xpRun({all:el.dataset.k==='all'})}});
+// große Analyse: keine Ausflüge mehr im Auftrag
+// (Filter steht in caRun: CA_KEYS.a fehlt → Liste leer)
+
+// ---------- Prognose: Unterkünfte, Transfers, Ausflüge einzeln (statt „Noch nicht gebucht“), bei Ausflügen die Preissuche ----------
+function xpRowBtn(){const B=UI.xpBusy;if(B)return `<span class="g6xs">${ic('spark',12,2.4)}Claude sucht Preise … ${B.d} von ${B.n}</span>`;const n=xpTodo().length;
+ return `<span class="g6xb">${kioBtnH(n?`Preise suchen · ${n} neu`:'Preise prüfen','data-a="xpOpen"')}</span>`}
+function g6CatRows(C){const {S5,L}=C;return [['u','Unterkünfte','Unterkunft','Unterkünfte'],['t','Transfers','Transfer','Transfers'],['a','Ausflüge','Ausflug','Ausflüge']].map(([k,t,s1,s2])=>{
+  const X=(L||[]).filter(x=>x.k===k&&x.st==='pr');const nb=X.filter(x=>x.nb).length;const P=X.filter(x=>!x.nb);const v=S5.cat[k]?S5.cat[k].pr:0;
+  const src=Object.keys(G5_TAG).map(q=>{const n=P.filter(x=>x.src===q).length;return n?`${n} ${G5_TAG[q][0]}`:''}).filter(Boolean).join(', ');
+  const sub=[P.length?g5Pl(P.length,s1,s2):'alles gebucht',src].filter(Boolean).join(' · ')+(nb?` · <span style="color:var(--warn)">${nb} gebucht ohne Betrag</span>`:'');
+  return `<div class="g5r g6c" role="button" data-a="gCat" data-k="${k}" data-f="pr"><span class="ic k">${ic(G5_CAT[k][1],16,2)}</span><span class="sp"><span class="t">${t}</span><span class="s">${sub}</span>${k==='a'&&(P.length||UI.xpBusy)?xpRowBtn():''}</span><b class="num">${gE(v)}</b>${ic('chev',15,2.2)}</div>`}).join('')}
+g6Prog=(p0=>function(C){let h=p0.apply(this,arguments);try{const a='<button class="g5r" data-a="gCat" data-k="all" data-f="pr">';const i=h.indexOf(a);if(i>=0){const j=h.indexOf('</button>',i)+9;h=h.slice(0,i)+g6CatRows(C)+h.slice(j)}}catch(e){console.warn(e)}return h})(g6Prog);
+// Info-Knopf an „Prognose“: Suchparameter auf einen Blick
+g6A=(a0=>function(){let h=a0.apply(this,arguments);return h.replace('Prognose<span class="mut">· noch nicht gebucht, geschätzt</span></div>',`Prognose<span class="mut">· noch nicht gebucht, geschätzt</span><button class="g6inf" data-a="caParams" aria-label="Suchparameter">${ic('info',17,2)}</button></div>`)})(g6A);
+function caParamsSheet(){const A=S.cost||{};const as=caAs();const t=UI.caT||'mid';const M=g5Model(t);const S5=g5Sum(M,'all');const L=M.items.filter(x=>x.st==='pr'&&!x.nb);
+ const cnt=k=>{const X=L.filter(x=>x.k===k);return Object.keys(G5_TAG).map(q=>{const n=X.filter(x=>x.src===q).length;return n?`${n} ${G5_TAG[q][0]}`:''}).filter(Boolean).join(' · ')||'–'};
+ const kv=(l,v)=>`<div class="kvr"><span>${l}</span><b>${v}</b></div>`;const kd=tx=>`<div class="kvd">${tx}</div>`;const TR={cheap:'günstigste Verbindung',bal:'ausgewogene Verbindung',fast:'schnellste Verbindung'};const tr=caTrAll();
+ const XP=A.xp||{};const xv=Object.values(XP);const xF=xv.filter(o=>o.q==='p').length,xS=xv.length-xF,xN=xpTodo().length;const xT=xv.length?Math.max(...xv.map(o=>o.ts||0)):0;
+ const dL=S5.R.dLeft;const dO=S5.cat.d.pr;const mdl=AI_MODELS[aiModel()]||{};
+ const card=(ttl,act,rows)=>`<div class="dcard"><div class="dch"><span class="dct">${ttl}</span><span class="sp"></span>${act||''}</div><div class="dcr kvs">${rows.filter(Boolean).join('')}</div></div>`;
+ sheet(`<div class="sht">Suchparameter</div><div class="mut" style="margin:4px 0 12px">So entsteht die Prognose · Stufe ${esc(g5Tier())}</div>
+ ${card('KI-Schätzung',`<button class="btn sm" data-a="caSetup">${ic('pen',14)}Annahmen ändern</button>`,[kd(`Je Posten ${CA_NEED} Läufe mit Websuche, der Preis ist das Mittel.`),kv('Stand',A.ts?esc(fmtD(new Date(A.ts))):'noch keine KI-Schätzung'),A.ts&&typeof caKiTxt==='function'&&caKiTxt()?kv('Läufe',esc(caKiTxt().replace(/^ · /,''))):'',kv('KI-Modell',esc(mdl.name||aiModel())),A.src?kv('Quellen',esc(A.src)):''])}
+ ${card('Unterkünfte','',[kd('Preis pro Nacht für ein Doppelzimmer, höchstens bis zur Obergrenze der Stufe.'),kv('Günstig',`≤ ${as.hl} €`),kv('Ausgewogen',`≤ ${as.hm} €`),kv('Gehoben',`≤ ${as.hh} €`),kv('Stand',cnt('u'))])}
+ ${card('Transfers','',[kd('Gesamtpreis der Strecke für beide.'),kv('Günstig',TR[tr[0]]||tr[0]),kv('Ausgewogen',TR[tr[1]]||tr[1]),kv('Gehoben',TR[tr[2]]||tr[2]),kv('Stand',cnt('t'))])}
+ ${card('Ausflüge',kioBtnH('Preise suchen','data-a="xpOpen"'),[kd('Eigene Suche je Ausflug mit Quelle. Gefundene Preise werden nur auf Wunsch („Alle neu prüfen“) erneut gesucht.'),kv('Günstig','nur Eintritt'),kv('Ausgewogen','typisch vor Ort'),kv('Gehoben','mit Führung'),kv('Gefunden',String(xF)),xS?kv('Nur geschätzt',String(xS)):'',kv('Noch offen',String(xN)),xT?kv('Zuletzt gesucht',esc(fmtD(new Date(xT)))):''])}
+ ${card('Tagesausgaben','',[kd('BudgetYourTrip und Numbeo-Preise × euer Tagesprofil.'),kv('Tagesprofil',typeof dmProfOwn==='function'&&dmProfOwn(t)?'angepasst':'Standard'),kv('Ø pro Tag',dL?gE(dO/Math.max(1,dL))+' für zwei':'–')])}
+ ${card('Puffer','',[kv('Aufschlag',`${as.buf} % auf alles Geschätzte`)])}`)}
+Object.assign(window.KIA,{caParams:()=>caParamsSheet()});
+
+// ---------- Assistent: Ausflugspreise im Überblick ----------
+function cwXpH(W){const n=xpTodo().length,N=xpAllItems().length;if(!N)return '';if(W.xp==null)W.xp=n?'new':'none';const rec=n?'new':'none';
+ const O=[['new','Nur neue Ausflüge',n?`${g5Pl(n,'Ausflug','Ausflüge')} ohne gefundenen Preis · gefundene bleiben`:'keine neuen – alle haben einen gefundenen Preis',xpCt(n),!n],['all','Alle neu prüfen',`alle ${g5Pl(N,'Ausflug','Ausflüge')} neu suchen`,xpCt(N),false],['none','Nicht suchen','Ausflugspreise bleiben, wie sie sind','0 ct',false]];
+ return `<div class="g5sec">Ausflugspreise<span class="r mut" style="font-weight:500">eigene Suche je Ausflug</span></div>${O.map(([k,t,s,c,dis])=>`<button class="cwop${k===rec?' rec':''}${k===W.xp?' on':''}" data-a="cwXp" data-k="${k}" ${dis?'disabled':''}><span class="cwrad"><i></i></span><span class="sp"><span class="t">${t}${k===rec?' <span class="g5tag k">Empfohlen</span>':''}</span><span class="s">${s}</span></span><b class="num">${c}</b></button>`).join('')}`}
+cwBody=(b0=>function(W){let h=b0.apply(this,arguments);try{if(CW_ST[W.s-1][0]==='o'){const x=cwXpH(W);const k=h.indexOf('<div class="g5sec">Gefundene Preise');h=k>0?h.slice(0,k)+x+h.slice(k):h+x}}catch(e){console.warn(e)}return h})(cwBody);
+cwFoot=(f0=>function(W){let h=f0.apply(this,arguments);try{if(W.s===CW_ST.length&&W.xp&&W.xp!=='none'){const n=W.xp==='all'?xpAllItems().length:xpTodo().length;if(n){const o=(cwOpts(W).L.find(x=>x.k===W.opt)||{});const lab=W.opt==='save'?`Speichern + ${g5Pl(n,'Ausflug','Ausflüge')} suchen`:`${o.b||'Suche starten'} + ${g5Pl(n,'Ausflug','Ausflüge')}`;
+  h=h.replace(/<button class="btn (p|ki)" style="flex:1" data-a="cwRunSel">[\s\S]*?<\/button>/,`<button class="btn ki" style="flex:1" data-a="cwRunSel">${ic('spark',16,2.2)}${esc(lab)}</button>`)}}}catch(e){console.warn(e)}return h})(cwFoot);
+Object.assign(window.KIA,{cwXp:(el)=>{const W=UI.caW;if(!W||el.disabled)return;W.xp=el.dataset.k;cwRender(true)}});
+KIA.cwRunSel=(r0=>function(){const W=UI.caW;const xp=W&&W.xp;const r=r0.apply(this,arguments);if(xp&&xp!=='none'&&!UI.caW)setTimeout(()=>xpRun({all:xp==='all'}),300);return r})(KIA.cwRunSel);
 // ---------- Start ----------
 applyTheme();
 (function start(){let raw=null;try{raw=localStorage.getItem(STORE)}catch(e){}
