@@ -1541,6 +1541,10 @@ html.dark .bb .st{border-color:#1b1c1d}
 .ic0.bbx{background:none!important;width:34px;height:34px;display:flex;align-items:center;justify-content:center;flex:none}
 .ic0.bbx .bb .c,.bbi .bb .c{width:30px;height:30px;border:0;box-shadow:none;font-size:12.5px}
 .bbi{display:inline-flex;vertical-align:middle;margin-right:7px}.bbi .bb .c{width:20px;height:20px;font-size:10px}.bbi .bb .c svg{width:12px;height:12px}
+/* ---------- Karte: Blätter höchstens halbe Höhe ---------- */
+.sheet.shmap{top:auto!important;max-height:50vh!important;max-height:50dvh!important}
+body.shmapon .shade.on{opacity:0;pointer-events:none}
+.sheet.shmap{box-shadow:0 -8px 28px rgba(0,0,0,.18)}html.dark .sheet.shmap{box-shadow:0 -8px 28px rgba(0,0,0,.55)}
 </style></head><body>
 <main id="main"></main>
 <button class="fab" id="fab" data-a="plus" hidden aria-label="Hinzufügen"></button>
@@ -2424,8 +2428,9 @@ function prCands(c){const out=[];S.stages.forEach((st,i)=>{if(st.gap||st.country
    Etappen-Assistent, KI-Zentrale. Arbeitet mit denselben Reisedaten wie 0.81.
    Vor der ersten Änderung eines Tages wird eine Tagessicherung angelegt.
    ====================================================== */
-const APP_VERSION='0.92_66';
+const APP_VERSION='0.92_67';
 const CHANGELOG=[
+ {v:'0.92_67',d:'07.12.2026',items:['Karte: Blätter öffnen dort niedrig – höchstens halbe Höhe, die Karte darüber bleibt hell und bedienbar; ein Tipp auf die freie Karte schließt das Blatt','Tipp auf eine Bubble (oder Transferlinie) zentriert sie im freien Bereich über dem Blatt und zoomt etwas heran; bei der Karte in der Route scrollt die Seite dafür hoch']},
  {v:'0.92_66',d:'06.12.2026',items:['Karte mit einheitlichen Bubbles: Etappe dunkel mit Nummer und Name, Ausflug grün mit Stecknadel und Nummer (1.1), Idee rosa mit Glühbirne','Unterkünfte mit Bett, Transfers mit ihrem Verkehrsmittel (Auto, Bus, Flug, Zug, Boot) und Nummer – beide grau, der kleine Punkt zeigt gebucht (grün) oder offen (gelb)','Legende Etappe · Ausflug · Idee auf der Karte (nur was gerade sichtbar ist)','Ideen ohne Ortsnummer; in der Kartenauswahl lässt sie sich einschalten und steht dann in Klammern hinter dem Namen','Dieselben Bubbles in der App: Orte, Ortssuche und Ort-Blatt; „Als Idee merken“ mit Glühbirne']},
  {v:'0.92_65',d:'06.12.2026',items:['Überall zwei Knöpfe: „Karte“ öffnet die App-Karte, „Google Maps“ wie bisher Google Maps – im Etappenkopf, bei Orten, Suchergebnissen, Unterkunft (Seite und Blatt) und Transfer','„Karte“ richtet die App-Karte auf das Ziel und markiert es; die passende Ebene (Ideen, Ausflüge, Unterkünfte, Transfers) und das Land werden dafür eingeblendet, eure gespeicherte Kartenauswahl bleibt','Transfer: „Karte“ zeigt die ganze Strecke','Übersicht „Als Nächstes“: neben „Navigieren“ auch „Karte“']},
  {v:'0.92_64',d:'06.12.2026',items:['Etappe: Umschalter „Planung | Tage“ im Kopf. Während ihr in der Etappe seid, öffnet die Seite mit „Tage“, sonst mit „Planung“; eure Wahl bleibt beim Wiederöffnen','Planung als eine Liste statt „Nächster Schritt“ und vier Kacheln: Anreise, Unterkunft, Ausflüge und Kosten je eine Zeile, voll lesbar, Status am Symbol (grün erledigt, gelb offen). Der nächste offene Schritt ist in der Liste markiert und hat seine Knöpfe direkt dabei','Die Weiterreise steht abgesetzt unter „Nächste Etappe“ – sie zählt zum Ring der nächsten Etappe','Tage als Karte mit „In den Kalender“ oben; Namen in den Tagen werden nicht mehr abgeschnitten']},
@@ -9978,6 +9983,29 @@ drawMap=(d0=>function(){const r=d0.apply(this,arguments);try{const el=$('#map');
   if(!big||!window.L){if(lg)lg.remove();return r}const top=UI.stack[UI.stack.length-1];const P=Object.assign({},mapPref(),top&&top.k==='map'&&top.f&&top.f.force||{});
   const it=[bbH('stg','1','Etappe')];if(P.ex)it.push(bbH('exc',ic('pin',9,3),'Ausflug'));if(P.idea)it.push(bbH('idea',ic('bulb',10,2.6),'Idee'));
   if(it.length<2){if(lg)lg.remove();return r}if(!lg){lg=document.createElement('div');lg.className='mleg';box.appendChild(lg)}lg.classList.toggle('full',full);lg.innerHTML=it.join('')}catch(e){console.warn(e)}return r})(drawMap);
+
+// ===================== Karte: niedrige Blätter (max. 50 %) und Bubble beim Antippen zentrieren =====================
+function mapViewOn(){try{const m=$('#map');if(!m||!window.L||!MAP)return false;const t=UI.stack[UI.stack.length-1];return !!((t&&t.k==='map')||(UI.tab==='route'&&!UI.stack.length&&UI.view==='karte'))}catch(e){return false}}
+// Blätter in der Kartenansicht: immer unten, höchstens halbe Höhe; die Karte darüber bleibt hell und bedienbar (Tipp auf freie Karte schließt)
+shSize=(s0=>function(){const r=s0.apply(this,arguments);try{const s=$('#sheet');if(!s)return r;const on=mapViewOn();s.classList.toggle('shmap',on);if(on)s.classList.add('shcmp');document.body.classList.toggle('shmapon',on&&sheetOpen())}catch(e){}return r})(shSize);
+closeSheet=(c0=>function(){const r=c0.apply(this,arguments);try{if(!sheetOpen()){document.body.classList.remove('shmapon');const s=$('#sheet');if(s)s.classList.remove('shmap')}}catch(e){}return r})(closeSheet);
+themeSync=(t0=>function(){if(!document.body.classList.contains('shmapon'))return t0.apply(this,arguments);try{const d=isDark();const bg=getComputedStyle(document.documentElement).getPropertyValue('--bg').trim()||'#F6F5F1';const c=thMix(bg,d?'#000000':'#141617',d?.2:.18);document.querySelectorAll('meta[name=theme-color]').forEach(x=>x.setAttribute('content',c))}catch(e){}})(themeSync);
+// Ziel in die Mitte des freien Kartenbereichs (über dem Blatt) und etwas heranzoomen
+function mapCenterOn(ll,zf){try{if(!MAP||!mapViewOn()||!ll)return;const el=MAP.getContainer();const full=el.classList.contains('full');let R=el.getBoundingClientRect();
+ const s=$('#sheet');const sh=sheetOpen()&&s?Math.min(s.offsetHeight,innerHeight*0.5):0;
+ // eingebettete Karte: so weit hochscrollen, dass über dem Blatt genug Karte frei ist
+ if(!full&&sh){const want=64;const dy=R.top-want;if(Math.abs(dy)>8){window.scrollBy(0,dy);R=el.getBoundingClientRect()}}
+ const vt=Math.max(R.top+(full?76:10),10),vb=Math.min(R.bottom,innerHeight-sh)-10;if(vb-vt<40)return;
+ const tx=(R.left+R.right)/2,ty=(vt+vb)/2,cx=(R.left+R.right)/2,cy=(R.top+R.bottom)/2;
+ const cur=MAP.getZoom();const z=zf!=null?zf:cur>=16?cur:Math.min(16,Math.round(cur)+2);
+ const p=MAP.project(ll,z).subtract(L.point(tx-cx,ty-cy));MAP.setView(MAP.unproject(p,z),z,{animate:true});return z}catch(e){console.warn(e)}}
+// sofort zentrieren, und noch einmal mit gleichem Zoom, sobald das Blatt seine endgültige Höhe hat
+const mapCenterTap=ll=>setTimeout(()=>{const z=mapCenterOn(ll);if(z!=null)setTimeout(()=>mapCenterOn(ll,z),260)},40);
+// an jede antippbare Markierung und Linie hängen (läuft nach dem Öffnen des Blatts)
+drawMap=(d0=>function(){const r=d0.apply(this,arguments);try{if(window.L&&MAP&&!MAP._shc&&MAP.on){MAP._shc=1;MAP.on('click',()=>{if(document.body.classList.contains('shmapon')&&sheetOpen())closeSheet()})}
+ if(window.L&&MAP&&MAP.eachLayer&&L.Marker){MAP.eachLayer(l=>{if(l._mc)return;
+  if(l instanceof L.Marker){if(l.options&&l.options.interactive===false)return;l._mc=1;l.on('click',()=>mapCenterTap(l.getLatLng()))}
+  else if(L.Polyline&&l instanceof L.Polyline&&l.listens&&l.listens('click')){l._mc=1;l.on('click',e=>mapCenterTap(e&&e.latlng))}})}}catch(e){console.warn(e)}return r})(drawMap);
 // ---------- Start ----------
 applyTheme();
 (function start(){let raw=null;try{raw=localStorage.getItem(STORE)}catch(e){}
