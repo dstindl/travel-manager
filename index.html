@@ -1890,6 +1890,21 @@ body.pgpop .hd.pgh>.hdt{min-width:0}
 .rqbt .rqbic{width:44px;height:44px;border-radius:13px;background:var(--bg);border:1px solid var(--line)}
 .rqbt .rqbic.w{background:color-mix(in srgb,var(--trv) 15%,var(--card));border-color:transparent}
 .rqbt .aphT{font-size:17px}
+/* 0.93_09 · Zurück nur als runder Knopf mit Pfeil (Petrol) */
+.pgbar .back,.shbar2 .back,.bk2{font-size:0!important;width:38px!important;min-width:38px;max-width:38px!important;padding:0!important;justify-content:center!important;gap:0!important;border-radius:50%!important}
+.pgbar .back svg,.shbar2 .back svg,.bk2 svg{width:18px;height:18px}
+.bk2 span{display:none}
+/* Etappe: drei Reiter, Tage als Ausflugsplaner, Kosten in der Seite */
+.sg3{display:grid!important;grid-template-columns:repeat(3,1fr)}
+.sgdh{font-size:11px;color:var(--ink3);margin:0 4px 8px}
+.sgdz.dropon{outline:2px dashed var(--acc);outline-offset:-2px}
+.sgdz [data-drag=ex]{position:relative}
+.sgdz [data-drag=ex]+[data-drag=ex]>.rqr::before,.sgdz .rqr+[data-drag=ex]>.rqr::before{content:'';position:absolute;left:46px;right:0;top:0;border-top:1px solid var(--line2)}
+.sgdz [data-drag=ex]>.rqr{position:relative}
+.sgdz .row{padding:6px 0 8px 46px}.sgdz .row .tt{font-size:13px;font-weight:500}.sgdz .row .ss{font-size:12px}.sgdz .row .ic0{width:28px;height:28px}
+.sgexall{display:flex;justify-content:center;margin:4px 0 12px}
+.sgcost .dcard{margin:0 0 12px}
+.sgdz .trt{font-size:13px!important;font-weight:500}.sgdz .trs{font-size:12px!important}
 </style></head><body>
 <main id="main"></main>
 <button class="fab" id="fab" data-a="plus" hidden aria-label="Hinzufügen"></button>
@@ -2773,8 +2788,9 @@ function prCands(c){const out=[];S.stages.forEach((st,i)=>{if(st.gap||st.country
    Etappen-Assistent, KI-Zentrale. Arbeitet mit denselben Reisedaten wie 0.81.
    Vor der ersten Änderung eines Tages wird eine Tagessicherung angelegt.
    ====================================================== */
-const APP_VERSION='0.93_08';
+const APP_VERSION='0.93_09';
 const CHANGELOG=[
+ {v:'0.93_09',d:'07.12.2026',items:['Zurück überall nur noch als runder Knopf mit Pfeil (Petrol) – auf Seiten, in Pop-ups und auf der Rückseite der Etappenkarte','Etappe mit drei Reitern: Planung · Tage · Kosten. Die Funktionskarte passt sich dem Reiter an','Tage ist jetzt der Ausflugsplaner und ersetzt das Ausflüge-Blatt: jeder Tag eine Karte mit Ankunft, Check-in, Ausflügen und Transfers dorthin, „Noch frei“ mit Tagesplan (KI), Abreise mit Check-out und Weiterreise, unten „Ohne Tag“. Ausflüge lange drücken und auf einen anderen Tag ziehen wie bisher. Funktionen: Ausflug suchen (kleines Pop-up), Vorschläge (KI), Tagesplan (KI), Kalender','Kosten ist ein Reiter statt eines Blatts: Zusammen mit Balken, Unterkunft, Weiterreise, Ausflüge, Tagesausgaben und Puffer. Funktionen: Preise suchen, Geld, Annahmen','Überall, wo bisher das Ausflüge- oder Kosten-Blatt aufging (Route, Etappenkarte, Planung), öffnet jetzt die Etappe mit dem passenden Reiter','Zeitraum und Notiz öffnen als kleines Pop-up unten statt als große Seite']},
  {v:'0.93_08',d:'07.12.2026',items:['Zurück-Knopf überall gleich: Pille oben links mit Pfeil und Ziel in Petrol – auf allen Unterseiten, in allen Pop-ups und auf der Rückseite der Etappenkarte','Kopf der Rückseite wie auf den Seiten aufgebaut: oben Zurück und •••, darunter Kachel, Titel und Unterzeile, dann die Status-Leiste','Transfer: Ankunft mit Datum und Uhrzeit – z. B. Folgetag bei Langstrecke oder Nachtbus; das Datum erscheint auch in der Zeile und in der Fahrkarte','Behoben: geschätzte Dauer wie „≈ 227 h“ (Auto über die ganze Anreise-Strecke) – Schätzungen werden nur noch gezeigt, wenn sie zum Verkehrsmittel passen']},
  {v:'0.93_07',d:'07.12.2026',items:['Route ruhiger: unter dem Reiseband stehen nur noch die Flaggen – keine Legende mit Kästchen und kein Kasten „offen“ mehr','„n offen ›“ steht jetzt in der Kopfzeile neben Zeitraum und Etappen und springt wie bisher zur nächsten Etappe mit Offenem; ist alles erledigt, steht dort „alles fertig“','Die Farben im Band erklären sich über die Status-Leiste der Etappenkarte (grün erledigt, gelb offen)']},
  {v:'0.93_06',d:'07.12.2026',items:['Etappen-Seite im neuen Standard: Kopf wie bei den Checklisten (Nummer als Kachel, Name, Zeitraum · Nächte · Land), darunter die Status-Leiste als eigene Box (Tipp öffnet Einreise, Unterkunft, Ausflüge oder Transfer), dann die Funktionskarte mit Zeitraum, Karte, Google Maps, Fotos und Tagesplan (KI)','Planung als Karte mit Trennlinien: Anreise, Unterkunft, Ausflüge und Kosten mit Zeichen für den Stand; Weiterreise und Notiz als eigene Karten','Einreise ohne eigene Unterseite: auf der Rückseite der Etappenkarte direkt „Jetzt prüfen“ (KI, aktuelle Einreiseregeln), „Hinweise AA“ und „Eigener Punkt“ (kleines Pop-up); darunter Einreisedatum, Aufenthalt mit Visum-Regel und Stand der KI-Prüfung, dann die Checkliste zum Abhaken. Alle Checklisten weiter über •••','Behoben: Ausflugspreise, die die KI in Landeswährung statt in Euro lieferte (z. B. 880.000 Dong), wurden als Euro gezählt – die Prognose zeigte dadurch fast 1 Mio. €. Solche Beträge werden jetzt erkannt und umgerechnet; die KI wird zusätzlich ausdrücklich auf Euro festgelegt','Pop-up zum Bearbeiten öffnet ohne Tastatur – erst ein Tipp ins Feld startet die Eingabe','Seitenköpfe: Titel immer einzeilig, alle Unterseiten gleich hoch']},
@@ -11252,6 +11268,62 @@ function xpSane(p,c){if(!Array.isArray(p)||!p.length)return p;const mid=p[1]!=nu
  for(const cur of C){const r=toEUR(mid,cur);if(r!=null&&r>=1&&r<=2500)return p.map(v=>Math.max(0,Math.round(toEUR(v,cur)||0)))}
  return mid<=15000?p:null}
 caItems=(c0=>function(){const L=c0.apply(this,arguments);try{L.forEach(x=>{if(x.k!=='a'||x.tt||!x.xq||!x.est)return;const s=xpSane(x.est,x.c);if(s===x.est)return;if(s)x.est=s;else{delete x.est;delete x.xq;delete x.xw}})}catch(e){}return L})(caItems);
+// ======================================================================
+// 0.93_09 · Etappe mit drei Reitern statt zusätzlicher Blätter
+// Planung · Tage (Ausflugsplaner, ersetzt das Ausflüge-Blatt) · Kosten (ersetzt das Kosten-Blatt).
+// Zeitraum und Notiz als kleines Pop-up. Zurück überall nur als runder Knopf mit Pfeil.
+// ======================================================================
+const sgTab3=i=>{const st=S.stages[i];const v=UI.sgTabs[st.id];if(v==='plan'||v==='tage'||v==='kosten')return v;return sgTabOf(i)==='tage'?'tage':'plan'};
+const sgGoTab=(i,t)=>`data-a="sgTabSel" data-k="${S.stages[i].id}" data-t="${t}"`;
+function sgTabs3(i,tab){const d=stagesDated()[i];return `<div class="sgtabw"><div class="shtabs sgtabs sg3">${[['plan','Planung'],['tage',d.nights?'Tage':'Durchreise'],['kosten','Kosten']].map(([k,l])=>`<button class="${tab===k?'on':''}" ${sgGoTab(i,k)}>${l}</button>`).join('')}</div></div>`}
+function sgFns3(i,tab,gm){const st=S.stages[i];const d=stagesDated()[i];
+ if(tab==='tage')return [{a:`data-a="sgExFind" data-k="${i}"`,icn:'search',t:'Ausflug suchen'},{a:`data-a="exOpen" data-k="${i}"`,icn:'spark',t:'Vorschläge',ki:1},d.nights>1?{a:`data-a="kiTask" data-k="ex" data-i="${i}"`,icn:'spark',t:'Tagesplan',ki:1}:null,{a:'data-a="icsExport"',icn:'cal',t:'Kalender'}].filter(Boolean);
+ if(tab==='kosten')return [{a:'data-a="xpOpen"',icn:'spark',t:'Preise suchen',ki:1},{a:'data-a="tab" data-k="geld"',icn:'wallet',t:'Geld'},{a:'data-a="caSetup"',icn:'pen',t:'Annahmen'}];
+ return sgFns(i,gm)}
+// ---------- Tage: Ausflugsplaner ----------
+function sgDayPlan(i){const d=stagesDated()[i];const st=S.stages[i];const I=rqInfo(i);const L=legsOf(st);const h=st.stay||{};UI.sheetCtx={i,k:'ausfluege'};
+ const days=[];for(let q=0;q<Math.max(1,d.nights);q++)days.push(iso(addDays(d.from,q)));
+ const exRow=(e,s)=>`<div data-drag="ex" data-id="${e.id}">${rqRow({icn:'pin',t:esc(e.name)+kiF(e),s:`${excNo(e)}${e.time?' · '+esc(e.time):''}${e.gRating?' · ★ '+r1(e.gRating):''}`,st:s,a:`data-a="place" data-k="${e.id}"`})}${typeof ttSub==='function'?ttSub(e,i):''}</div>`;
+ let o='<div class="sgdh">Ausflug lange drücken und auf einen anderen Tag ziehen.</div>';
+ days.forEach((t,q)=>{const ex=I.E.filter(x=>x.x.planned===t);const rows=[];
+  if(q===0){if(L.length){const l0=L[L.length-1];rows.push(rqRow({icn:(MODES[l0.mode]||MODES.car)[0],w:1,t:`Ankunft ${esc(trLabel(st,0).replace(/\.\d+$/,''))}`,s:`${l0.arr?esc(l0.arr)+' · ':''}${sgPrev(i)>=0?'aus '+esc(pname(S.stages[sgPrev(i)])):'Anreise'}`,st:rqTrSt(i),a:`data-a="sgGo" data-k="${st.id}" data-t="t"`}))}
+   if(d.nights)rows.push(rqRow({icn:'bed',e:!h.name,t:h.name?`Check-in ${esc(h.name)}`:'Unterkunft noch offen',s:h.cin?'ab '+esc(h.cin):'',st:I.U,a:`data-a="sgGo" data-k="${st.id}" data-t="u"`}))}
+  const free=!ex.length&&q>0;
+  o+=`<div class="card apc sgdz" data-day="${t}"><div class="apl"><span class="apt">${dl(pd(t))}${q===0?' · Ankunft':''}</span>${free?'<span class="apn">frei</span>':''}</div><div class="rqsec0">${rows.join('')}${ex.map(({x,s})=>exRow(x,s)).join('')}${free&&d.nights>1?rqRow({icn:'spark',e:1,t:'Noch frei',s:'Tagesplan oder Ausflug vorschlagen lassen',a:`data-a="kiTask" data-k="ex" data-i="${i}"`}):''}</div></div>`});
+ // Abreise
+ if(d.nights){const nx=I.nx;const rows=[rqRow({icn:'bed',e:!h.name,t:h.name?`Check-out ${esc(h.name)}`:'Check-out',s:h.cout?'bis '+esc(h.cout):'',a:`data-a="sgGo" data-k="${st.id}" data-t="u"`})];if(nx>=0)rows.push(rqTrRow(nx,false));
+  o+=`<div class="card apc"><div class="apl"><span class="apt">${dl(d.to)} · Abreise</span></div><div class="rqsec0">${rows.join('')}</div></div>`}
+ const un=I.E.filter(x=>!x.x.planned||!days.includes(x.x.planned));
+ o+=`<div class="card apc sgdz" data-day=""><div class="apl"><span class="apt">Ohne Tag</span>${un.length?`<span class="apn">${un.length}</span>`:''}</div><div class="rqsec0">${un.length?un.map(({x,s})=>exRow(x,s)).join(''):'<div class="rqemp">Hierher ziehen, um einen Ausflug ohne festen Tag zu behalten.</div>'}</div></div>`;
+ if(I.E.length)o+=`<div class="sgexall"><button class="exdel" data-a="exDelAll" data-k="${i}">${ic('trash',14,2.2)}Alle Ausflüge entfernen</button></div>`;
+ return o}
+// ---------- Kosten: Inhalt des bisherigen Kosten-Blatts direkt in der Seite ----------
+function sgCostBody(i){let cap='';const s0=sheet;sheet=h=>{cap=h};try{sgCostSheet(i)}catch(e){console.warn(e)}finally{sheet=s0}
+ const st=S.stages[i];cap=cap.replace(/^<div class="sht">[\s\S]*?<\/div><div class="mut"[^>]*>[\s\S]*?<\/div>/,'').replace(new RegExp(`data-a="stay" data-k="${i}"`,'g'),`data-a="sgGo" data-k="${st.id}" data-t="u"`).replace(/data-a="leg" data-k="(\d+)" data-j="\d+"/g,(m,k)=>S.stages[+k]?`data-a="sgGo" data-k="${S.stages[+k].id}" data-t="t"`:m);
+ return `<div class="sgcost">${cap}</div>`}
+// ---------- Seite neu zusammensetzen ----------
+vStage=(v0=>function(i){let h=v0.apply(this,arguments);const top=UI.stack[UI.stack.length-1];const st=S.stages[i];if(!st||!top||top.k!=='stage'||top.tab)return h;
+ try{const T=document.createElement('div');T.innerHTML=h;const bar=T.querySelector('.sgtop');const gmA=T.querySelector('a[href*="google.com/maps"]');const gm=gmA?gmA.getAttribute('href'):null;
+  const note=T.querySelector('.sgnote')?null:T.querySelector('.sgpl2~.apc [data-a=noteEdit]');const noteCard=note?note.closest('.apc').outerHTML:'';
+  const tab=sgTab3(i);let body='';
+  if(tab==='tage')body=sgDayPlan(i);else if(tab==='kosten')body=sgCostBody(i);else body=sgPlanCards(i)+noteCard;
+  return (bar?bar.outerHTML:'')+sgHead(i)+sgQv(i)+apFn(sgFns3(i,tab,gm))+sgTabs3(i,tab)+body}catch(e){console.warn(e);return h}})(vStage);
+// Planung: Ausflüge und Kosten öffnen den Reiter statt eines Blatts
+sgPlanCards=(p0=>function(i){const st=S.stages[i];return p0.apply(this,arguments).replace(`data-a="step" data-k="${i}" data-s="ausfluege"`,sgGoTab(i,'tage')).replace(`data-a="step" data-k="${i}" data-s="kosten"`,sgGoTab(i,'kosten'))})(sgPlanCards);
+sgQv=(q0=>function(i){return q0.apply(this,arguments).replace(`data-a="step" data-k="${i}" data-s="ausfluege"`,sgGoTab(i,'tage'))})(sgQv);
+// Überall: „Ausflüge“ und „Kosten“ einer Etappe öffnen die Etappe mit dem passenden Reiter
+stepSheet=(f0=>function(i,k){if(k!=='ausfluege'&&k!=='kosten')return f0.apply(this,arguments);const st=S.stages[i];if(!st)return;UI.sgTabs[st.id]=k==='ausfluege'?'tage':'kosten';
+ const top=UI.stack[UI.stack.length-1];if(sheetOpen())closeSheet();
+ if(top&&top.k==='stage'&&top.id===st.id&&!top.tab){UI.keepY=true;render();return}
+ go(UI.tab,[...UI.stack,{k:'stage',id:st.id}])})(stepSheet);
+// Ausflug suchen: kleines Pop-up mit der bekannten Live-Suche
+function sgExFind(i){const st=S.stages[i];if(!st)return;LS.ex={q:'',i,open:true};
+ sheet(`<div class="sht">Ausflug hinzufügen</div><div class="mut" style="margin:4px 0 12px">${esc(pname(st))} · Ausflugsziel suchen oder aus euren Ideen wählen</div>${lsBox('ex','Ausflugsziel suchen …')}`);
+ try{$('#sheet').classList.add('fpsh');shSize();shStack();lsPaint('ex')}catch(e){}}
+Object.assign(window.KIA=window.KIA||{},{sgExFind:(el)=>sgExFind(+el.dataset.k)});
+// Zeitraum und Notiz: kleines Pop-up statt großes Blatt
+stDatesSheet=(f0=>function(){const r=f0.apply(this,arguments);try{$('#sheet').classList.add('fpsh');shSize();shStack()}catch(e){}return r})(stDatesSheet);
+noteSheet=(f0=>function(){const r=f0.apply(this,arguments);try{$('#sheet').classList.add('fpsh');shSize();shStack()}catch(e){}return r})(noteSheet);
 // ---------- Start ----------
 applyTheme();
 (function start(){let raw=null;try{raw=localStorage.getItem(STORE)}catch(e){}
