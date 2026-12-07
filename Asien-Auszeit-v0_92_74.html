@@ -1631,6 +1631,37 @@ button.dcr{display:flex;width:100%;background:none;border:0;font:inherit;color:i
 /* Kosten einer Etappe */
 .dcard .dcrs>.g5it:first-child{border-top:0}
 .sgk .dch b.num{font-size:13px;font-weight:600}
+/* ===================== Route: Stand als Etikett, Etappenkopf in Teal, Weiterreise in Blau an einer Linie ===================== */
+:root{--trv:#3A6EA5}html.dark{--trv:#8DB4E2}
+.sub.rt .ico{width:30px;height:30px;border-radius:9px;margin-right:12px;margin-left:-2px;background:var(--chip)}
+.sub.rt[data-st=g] .ico{background:color-mix(in srgb,var(--ok) 15%,var(--card));color:var(--ok)}
+.sub.rt[data-st=o] .ico{background:color-mix(in srgb,var(--warn) 17%,var(--card));color:var(--warn)}
+.sub.rt[data-st=r] .ico{background:color-mix(in srgb,var(--err) 15%,var(--card));color:var(--err)}
+.sub.rt .mic:has(.bkp){width:auto}
+.bkp{display:inline-flex;align-items:center;gap:4px;height:22px;padding:0 8px;border-radius:11px;font-size:11px;font-weight:700;white-space:nowrap;line-height:1}
+.bkp.g{background:var(--ok);color:#fff}.bkp.g2{background:color-mix(in srgb,var(--ok) 15%,transparent);color:var(--ok)}.bkp.o{background:color-mix(in srgb,var(--warn) 18%,transparent);color:var(--warn)}
+html.dark .bkp.g{color:#0f1a12}
+.blk{border:1px solid var(--line);box-shadow:0 1px 2px rgba(0,0,0,.05),0 6px 18px rgba(0,0,0,.05)}
+.blk.foc{border:1.5px solid var(--acc)}
+html.dark .blk{box-shadow:none}
+.blk .sth{background:color-mix(in srgb,var(--acc) 11%,var(--card));border-bottom:1px solid color-mix(in srgb,var(--acc) 18%,transparent)}
+.blk .sth .stn:not(.a){background:var(--acc);color:#fff;border-color:var(--acc)}
+html.dark .blk .sth .stn:not(.a){color:#0f1a19}
+.blkgap{height:26px;border-left:2px dashed color-mix(in srgb,var(--ink) 22%,transparent);opacity:1}
+/* Weiterreise: Blau, T-Nummer und Fahrt an einer Linie */
+.trc{position:relative}
+.trc .trh .tri{background:var(--trv);color:#fff;border-color:var(--trv)}
+html.dark .trc .trh .tri{color:#0e1a26}
+.trc .trh .trt{color:var(--trv)}
+.trc>.trh{background:transparent}
+.trc{background:color-mix(in srgb,var(--trv) 4%,var(--card))}
+.blk>.trw .trc{background:color-mix(in srgb,var(--trv) 4%,var(--card));border-top:1px solid color-mix(in srgb,var(--trv) 25%,transparent)}
+.trc>.trh{padding-left:12px;position:relative}
+.trc:has(>.sub.rt)>.trh::after{content:'';position:absolute;left:27px;top:44px;bottom:0;border-left:2px solid color-mix(in srgb,var(--trv) 50%,transparent);pointer-events:none}
+.trc>.sub.rt::after{content:'';position:absolute;left:27px;top:-1px;height:calc(50% + 1px);border-left:2px solid color-mix(in srgb,var(--trv) 50%,transparent);pointer-events:none}
+.trc .sub.rt .ico{position:relative;z-index:1}
+.trc .sub.rt:not([data-st=g]):not([data-st=o]):not([data-st=r]) .ico{background:color-mix(in srgb,var(--trv) 14%,var(--card))}
+.trc>.sub.rt:not(:last-of-type)::after{height:calc(100% + 2px)}
 </style></head><body>
 <main id="main"></main>
 <button class="fab" id="fab" data-a="plus" hidden aria-label="Hinzufügen"></button>
@@ -2514,8 +2545,9 @@ function prCands(c){const out=[];S.stages.forEach((st,i)=>{if(st.gap||st.country
    Etappen-Assistent, KI-Zentrale. Arbeitet mit denselben Reisedaten wie 0.81.
    Vor der ersten Änderung eines Tages wird eine Tagessicherung angelegt.
    ====================================================== */
-const APP_VERSION='0.92_73';
+const APP_VERSION='0.92_74';
 const CHANGELOG=[
+ {v:'0.92_74',d:'07.12.2026',items:['Route: Stand jetzt als Etikett statt grauer Beleg- und Geldsymbole – „bezahlt“ (grün gefüllt), „gebucht“ (grün hell) und „offen“ (orange) bei Unterkunft und jedem Transfer','Symbole in getönten Kacheln: grün erledigt, orange offen, rot Problem','Etappen klarer abgesetzt: Kopf in Teal mit gefüllter Etappennummer, Karten mit leichtem Schatten, deutlichere Verbindungslinie','Weiterreise in Blau: T-Nummer gefüllt, Titel blau, Zeilen leicht blau getönt; eine blaue Linie verbindet T-Nummer, Datum und Fahrten – gilt auch für die Anreise und im dunklen Modus']},
  {v:'0.92_73',d:'07.12.2026',items:['Etappe → Kosten zeigt jetzt, wie sich die Summe zusammensetzt: Zusammen (Bezahlt · Zu zahlen · Prognose), Unterkunft, Weiterreise, Ausflüge samt Transfer dorthin, Tagesausgaben und Puffer – jeweils mit Betrag, Herkunft (bezahlt, KI · Preis gefunden, methodisch …) und Rechenweg','Tagesausgaben aufgeteilt nach eurem Tagesprofil: Essen, Getränke, Fahrten vor Ort und Sonstiges pro Tag, dazu Tagessatz des Landes und Tagesprofil direkt erreichbar','Gleiche Zahlen wie unter Geld (Länder → Etappe); die Kachel „Kosten“ auf der Etappe zeigt dieselbe Summe – jetzt auch ohne KI-Schätzung und inklusive Puffer','Hinweis, wenn die Anreise bei der vorigen Etappe zählt (Transfers zählen dort, wo sie beginnen)']},
  {v:'0.92_72',d:'07.12.2026',items:['Einheitliche Schriften in der ganzen App: statt 26 Schriftgrößen in 54 Kombinationen nur noch 7 Größen (11 · 12 · 13 · 15 · 17 · 19 · 28) mit festen Rollen – Vorbild ist die Seite „Orte“','Rollen: Seitentitel 19 · Blatt-Titel 17 · Namen in Karten 15 · Abschnitt, Zeile, Beschriftung und Knöpfe 13 · Unterzeile, kleine Knöpfe und Chips 12 · Kartenkopf und Etiketten 11 · Eingabefelder 15 · Beträge 13, Summen 17, Kennzahlen 19, große Gesamtsumme 28','Überschriften höchstens 19 (z. B. Etappenname vorher 26)','Formulare kompakter: schmalere Beschriftung, flachere Zeilen, „Preis gesamt“ mit Hinweis „für zwei“ im Feld, „noch unbekannt“ direkt unter der Abfahrt']},
  {v:'0.92_71',d:'07.12.2026',items:['Transfer- und Unterkunftsseite aufgeräumt: dieselben Karten wie beim Bearbeiten, nur zum Lesen – Transfer: Fahrt (Verkehrsmittel und Fahrkarte), Buchung, Notiz · Unterkunft: Unterkunft (mit Check-in und Check-out), Buchung, Kosten, Notiz. Alles steht nur noch einmal','Funktionen oben in der passenden Karte: Karte und Google Maps bei Fahrt bzw. Unterkunft, Buchung einlesen, Buchung öffnen oder Bestätigung bei Buchung; Vergleichen steckt im Reiter „Verbindungen“, Bearbeiten im Stift oben','Seltenes im •••-Menü oben: Fotos vom Transfer, Teilstrecke hinzufügen, Flughafenwege, Verschieben, Kein Transfer nötig, Löschen · bei der Unterkunft Bewertung holen und Entfernen','Gebucht und Bezahlt lassen sich weiter direkt auf der Seite umschalten; bei mehreren Teilstrecken je eine Buchungskarte','Formulare (Transfer, Unterkunft, Transfer zum Ausflug) tabellarisch: je Angabe eine Zeile – Beschriftung links, Feld rechts, mit Trennlinien; Verkehrsmittel und Richtung über die ganze Breite']},
@@ -8473,7 +8505,8 @@ Object.assign(window.KIA=window.KIA||{},{
   setTimeout(()=>{const have=new Set(mdAll().map(m=>m.id));ids.forEach(id=>{if(!have.has(id)){bkDel('M:'+id).catch(()=>{});bkDel('M:'+id+':t').catch(()=>{})}})},15000)}});
 // ---------- Einheitliche Kopf-Karten und Aktionen der Foto-Ansichten ----------
 // Mini-Symbole statt Text: Beleg = gebucht, Geld = bezahlt (grau wie Zusatztexte)
-function bkMini(o){if(!o)return '';const b=o.status==='gebucht';const p=o.paid===true||(o.paid==null&&b);return (b?`<span class="mini" title="gebucht">${ic('doc',12,2)}</span>`:'')+(p?`<span class="mini" title="bezahlt">${ic('wallet',12,2)}</span>`:'')}
+// Stand als Etikett: bezahlt (grün gefüllt) · gebucht (grün hell) · offen (orange)
+function bkMini(o){if(!o)return '';const b=o.status==='gebucht';const p=b&&(o.paid===true||o.paid==null);return p?`<span class="bkp g" title="gebucht und bezahlt">${ic('check',11,2.8)}bezahlt</span>`:b?`<span class="bkp g2" title="gebucht, noch nicht bezahlt">${ic('check',11,2.8)}gebucht</span>`:'<span class="bkp o" title="noch nicht gebucht">offen</span>'}
 function mdAlbRowsH(i,x){const st=S.stages[+i];if(!st)return '';const A=mdAlbOf(st,x||'');const da=`data-k="${i}"${x?` data-x="${x}"`:''}`;
  return A.u?`<div class="mlrow"><a class="mlm" href="${esc(A.u)}" target="_blank" rel="noopener"><span class="mlb tool">${ic('link',14,2.2)}</span><span class="mlt"><span class="t">Google-Fotos-Album öffnen</span><span class="s">${esc(A.n||'verknüpftes Album')}</span></span></a><button class="mlra" data-a="mdAlb" ${da} aria-label="Album-Link ändern">${ic('pen',15,2)}</button></div>`
   :`<div class="mlrow"><button class="mlm" data-a="mdAlb" ${da}><span class="mlb tool">${ic('link',14,2.2)}</span><span class="mlt"><span class="t">Google-Fotos-Album verknüpfen</span><span class="s">Link hinterlegen, um das Album schnell zu öffnen</span></span></button></div>`}
