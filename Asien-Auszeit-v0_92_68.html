@@ -1545,6 +1545,16 @@ html.dark .bb .st{border-color:#1b1c1d}
 .sheet.shmap{top:auto!important;max-height:50vh!important;max-height:50dvh!important}
 body.shmapon .shade.on{opacity:0;pointer-events:none}
 .sheet.shmap{box-shadow:0 -8px 28px rgba(0,0,0,.18)}html.dark .sheet.shmap{box-shadow:0 -8px 28px rgba(0,0,0,.55)}
+/* ---------- Kartenblatt: ziehen und blättern ---------- */
+.sheet.shmap{touch-action:pan-y}
+.sheet.shmap .shhead,.sheet.shmap>.grab{touch-action:none;cursor:grab}
+.sheet.shmap.shmapx{top:var(--sht)!important;max-height:none!important}
+.sheet.shmap .grab{width:44px!important;height:5px!important}
+.mapnav{display:inline-flex;align-items:center;gap:2px;margin-left:auto;margin-right:8px;background:var(--chip);border-radius:20px;padding:0 2px}
+.mapnav .pgx{width:34px;height:34px;background:none;border:0}
+.mapnav .mnc{font-size:12.5px;font-weight:600;color:var(--ink2);min-width:44px;text-align:center}
+.shbar2 .mapnav+.pgx{margin-left:0}
+.sheet.shmap .shhead,.sheet.shmap>.grab{-webkit-user-select:none;user-select:none}
 </style></head><body>
 <main id="main"></main>
 <button class="fab" id="fab" data-a="plus" hidden aria-label="Hinzufügen"></button>
@@ -2428,8 +2438,9 @@ function prCands(c){const out=[];S.stages.forEach((st,i)=>{if(st.gap||st.country
    Etappen-Assistent, KI-Zentrale. Arbeitet mit denselben Reisedaten wie 0.81.
    Vor der ersten Änderung eines Tages wird eine Tagessicherung angelegt.
    ====================================================== */
-const APP_VERSION='0.92_67';
+const APP_VERSION='0.92_68';
 const CHANGELOG=[
+ {v:'0.92_68',d:'07.12.2026',items:['Karte: nur der erste Tipp zoomt etwas heran (bis Stufe 12); bei offenem Blatt wird nur noch verschoben','Transfer-Symbol sitzt wieder genau auf seiner Linie','Kartenblatt am Griff ziehen: hoch = groß, runter = wieder halb, nochmal runter = zu','Durchblättern auf der Karte: ‹ 3 / 14 › oben im Blatt oder nach links/rechts wischen – nächste Etappe, nächster Ausflug oder nächste Idee, die Karte folgt','Geld · Ausflüge: neue Karte „Ausflugspreise“ – Claude sucht je Ausflug Eintritt und typische Kosten vor Ort mit Quelle (8 Ausflüge je Abfrage); freier Eintritt zählt als 0 €; die Ergebnisse bleiben bei einer neuen Kostenanalyse erhalten']},
  {v:'0.92_67',d:'07.12.2026',items:['Karte: Blätter öffnen dort niedrig – höchstens halbe Höhe, die Karte darüber bleibt hell und bedienbar; ein Tipp auf die freie Karte schließt das Blatt','Tipp auf eine Bubble (oder Transferlinie) zentriert sie im freien Bereich über dem Blatt und zoomt etwas heran; bei der Karte in der Route scrollt die Seite dafür hoch']},
  {v:'0.92_66',d:'06.12.2026',items:['Karte mit einheitlichen Bubbles: Etappe dunkel mit Nummer und Name, Ausflug grün mit Stecknadel und Nummer (1.1), Idee rosa mit Glühbirne','Unterkünfte mit Bett, Transfers mit ihrem Verkehrsmittel (Auto, Bus, Flug, Zug, Boot) und Nummer – beide grau, der kleine Punkt zeigt gebucht (grün) oder offen (gelb)','Legende Etappe · Ausflug · Idee auf der Karte (nur was gerade sichtbar ist)','Ideen ohne Ortsnummer; in der Kartenauswahl lässt sie sich einschalten und steht dann in Klammern hinter dem Namen','Dieselben Bubbles in der App: Orte, Ortssuche und Ort-Blatt; „Als Idee merken“ mit Glühbirne']},
  {v:'0.92_65',d:'06.12.2026',items:['Überall zwei Knöpfe: „Karte“ öffnet die App-Karte, „Google Maps“ wie bisher Google Maps – im Etappenkopf, bei Orten, Suchergebnissen, Unterkunft (Seite und Blatt) und Transfer','„Karte“ richtet die App-Karte auf das Ziel und markiert es; die passende Ebene (Ideen, Ausflüge, Unterkünfte, Transfers) und das Land werden dafür eingeblendet, eure gespeicherte Kartenauswahl bleibt','Transfer: „Karte“ zeigt die ganze Strecke','Übersicht „Als Nächstes“: neben „Navigieren“ auch „Karte“']},
@@ -3427,7 +3438,7 @@ function mapDetail(M,ds,P){P=P||mapPref();const css=getComputedStyle(document.bo
   let cur=A;LG.forEach((l,j)=>{const f=l.fromLL?[l.fromLL.lat,l.fromLL.lon]:cur;let t=l.toLL?[l.toLL.lat,l.toLL.lon]:j===LG.length-1?B:(LG[j+1].fromLL?[LG[j+1].fromLL.lat,LG[j+1].fromLL.lon]:legGuess(LG,j,pp,p,pv?.country,st.country,f,B));if(!okLL(t))t=B;
    const bk=l.status==='gebucht';const fl=l.mode==='flight';const pl=L.polyline([f,t],{color:bk?ink:warn,weight:fl?1.4:2.6,opacity:fl?.5:.9,dashArray:bk?null:'6 6'}).addTo(M);
    if(pl.bindTooltip)pl.bindTooltip(`${trLabel(st,j)} ${(MODES[l.mode]||MODES.car)[1]} · ${bk?'gebucht':'offen'}`,{sticky:true});if(pl.on)pl.on('click',()=>mapInfo('leg',[d.i,j]));
-   {const q=x=>Array.isArray(x)?x:[x.lat,x.lng!=null?x.lng:x.lon];const a=q(f),b=q(t);const lb=trLabel(st,j);if(lb&&okLL(a)&&okLL(b)){const lm=L.marker([(a[0]+b[0])/2,(a[1]+b[1])/2],{icon:L.divIcon({className:'',html:bbH('log tr',ic((MODES[l.mode]||MODES.car)[0],12,2.4),lb,bk?'g':'o'),iconSize:[0,0],iconAnchor:[12,12]}),zIndexOffset:300}).addTo(M);if(lm.on)lm.on('click',()=>mapInfo('leg',[d.i,j]))}}cur=t})});
+   {const q=x=>Array.isArray(x)?x:[x.lat,x.lng!=null?x.lng:x.lon];const a=q(f),b=q(t);const lb=trLabel(st,j);if(lb&&okLL(a)&&okLL(b)){const lm=L.marker([(a[0]+b[0])/2,(a[1]+b[1])/2],{icon:L.divIcon({className:'',html:bbH('log mtr',ic((MODES[l.mode]||MODES.car)[0],12,2.4),lb,bk?'g':'o'),iconSize:[0,0],iconAnchor:[12,12]}),zIndexOffset:300}).addTo(M);if(lm.on)lm.on('click',()=>mapInfo('leg',[d.i,j]))}}cur=t})});
  // Unterkünfte: gleiche Position zusammengefasst, ohne Position geschätzt (gestrichelt, „?“)
  if(P.stay){const G={};ds.forEach(d=>{const st=S.stages[d.i];const h=st.stay;if(!inSel(st.country)||!d.nights||!h||!h.name)return;const p=byId(st.placeId);if(!p)return;
    const has=h.ll&&p&&hav(p,h.ll)<120;const ll=has?[h.ll.lat,h.ll.lon]:[p.lat-0.012,p.lon+0.016];const key=has?ll[0].toFixed(4)+','+ll[1].toFixed(4):'x'+d.i;(G[key]=G[key]||{ll,est:!has,items:[]}).items.push({i:d.i,h,n:no[st.id]})});
@@ -4860,10 +4871,10 @@ Ausflüge (Gesamtpreis schätzen):\n${all.filter(x=>x.k==='a'&&x.fix==null).map(
   const ids=k=>new Set(all.filter(x=>x.k===k).map(x=>x.id));const H={},Lg={},X={},C={},Q={};const qq=(k,o)=>{if(o&&(o.q==='p'||o.q==='s'))Q[k]=o.q};
   (J.h||[]).forEach(o=>{if(o&&ids('u').has(String(o.id))){const v=cap(tri(o.n));if(v){H[o.id]=v;qq(o.id,o)}}});
   (J.l||[]).forEach(o=>{if(o&&ids('t').has(String(o.id))){const v=tri(o.p);if(v){Lg[o.id]=v;qq(o.id,o)}}});
-  (J.x||[]).forEach(o=>{if(o&&ids('a').has(String(o.id))){const v=tri(o.p);if(v){X[o.id]=v;qq(o.id,o)}}});
+  (J.x||[]).forEach(o=>{if(o&&ids('a').has(String(o.id))&&Array.isArray(o.p)&&o.p.length>=3){const v=o.p.slice(0,3).map(z=>Math.max(0,Math.round(+z||0))).sort((p,q)=>p-q);X[o.id]=v;qq(o.id,o)}});
   const now=Date.now();const DMN=dmParseKi(J.c,cs,now);const prevDM=(S.cost&&S.cost.dm)||{};
   if(!Object.keys(DMN).length&&!Object.keys(H).length&&(!O||(!Object.keys(Lg).length&&!Object.keys(X).length)))throw new Error('keine verwertbare Antwort');
-  S.cost={as,ts:now,sv:2,usd:r.usd,c:C,dm:Object.assign({},prevDM,DMN),h:H,l:Lg,x:X,q:Q,note:String(J.note||'').slice(0,400),src:String(J.src||'').slice(0,160)};save();
+  S.cost={as,ts:now,sv:2,usd:r.usd,xp:(S.cost&&S.cost.xp)||undefined,c:C,dm:Object.assign({},prevDM,DMN),h:H,l:Lg,x:X,q:Q,note:String(J.note||'').slice(0,400),src:String(J.src||'').slice(0,160)};save();
   const m=caModel('mid','all');toast(`Kostenanalyse fertig: Ausgewogen ${caE(m.tot)}${m.sp!=null?' · Spielraum '+caS(m.sp)+' €':''}.`,6000)}
  catch(e){toast('Kostenanalyse: '+esc(e.message||e),7000);UI.caBusy=null;clearInterval(CA_TICK);caUi();return}
  UI.caBusy.done=true;document.querySelectorAll('.caprog .caprogb i').forEach(e=>e.style.width='100%');document.querySelectorAll('.caprog .caprogt').forEach(e=>e.textContent='Fertig');
@@ -8831,7 +8842,7 @@ const g5Pl=(n,a,b)=>`${n} ${n===1?a:b}`;
 // Alle Posten einzeln – gleiche Zuordnung wie gData (Transfers bei der Etappe, an der sie beginnen)
 function g5Model(t){t=t||UI.caT||'mid';const G=gData(t);const all=caItems();const no=stageNo();const items=[];
  G.st.forEach(o=>{const s=S.stages[o.i];
-  all.filter(x=>(x.k==='t'&&x.dep!=null?x.dep:x.i)===o.i).forEach(x=>{const r=caVal(x,t,all);if(r.src!=='fest'&&!(r.v>0.5))return;
+  all.filter(x=>(x.k==='t'&&x.dep!=null?x.dep:x.i)===o.i).forEach(x=>{const r=caVal(x,t,all);if(r.src!=='fest'&&!(r.v>0.5)&&!(x.k==='a'&&x.xq&&r.src==='KI'))return;
    const st=r.src==='fest'?(x.paid?'pd':'tp'):'pr';items.push({id:x.id,k:x.k,i:o.i,di:x.i,c:o.c,sid:s.id,no:no[s.id],lab:x.lab,sub:x.sub,v:r.v||0,st,src:r.src,how:r.how||null,n:x.n||0,tt:!!x.tt,a:x.a,nb:st==='pr'&&g5Booked(x)})});
   if(o.ist.d>0.5)items.push({k:'d',i:o.i,di:o.i,c:o.c,sid:s.id,no:no[s.id],lab:`Vor Ort ausgegeben · ${pname(s)}`,sub:g5Pl(o.dPast,'Tag','Tage')+(o.dPast?` · Ø ${gE(o.ist.d/o.dPast)}`:''),v:o.ist.d,st:'pd',n:o.dPast});
   if(o.off.d>0.5)items.push({k:'d',i:o.i,di:o.i,c:o.c,sid:s.id,no:no[s.id],id:'c:'+o.c,lab:`Tagesausgaben ${pname(s)}`,sub:`${g5Pl(o.dLeft,'Tag','Tage')} × Ø ${gE(o.off.d/Math.max(1,o.dLeft))}`,v:o.off.d,st:'pr',src:o.dmk==='g'?'grob':'Methode',n:o.dLeft})});
@@ -9997,15 +10008,93 @@ function mapCenterOn(ll,zf){try{if(!MAP||!mapViewOn()||!ll)return;const el=MAP.g
  if(!full&&sh){const want=64;const dy=R.top-want;if(Math.abs(dy)>8){window.scrollBy(0,dy);R=el.getBoundingClientRect()}}
  const vt=Math.max(R.top+(full?76:10),10),vb=Math.min(R.bottom,innerHeight-sh)-10;if(vb-vt<40)return;
  const tx=(R.left+R.right)/2,ty=(vt+vb)/2,cx=(R.left+R.right)/2,cy=(R.top+R.bottom)/2;
- const cur=MAP.getZoom();const z=zf!=null?zf:cur>=16?cur:Math.min(16,Math.round(cur)+2);
+ const cur=MAP.getZoom();const z=zf!=null?zf:cur;
  const p=MAP.project(ll,z).subtract(L.point(tx-cx,ty-cy));MAP.setView(MAP.unproject(p,z),z,{animate:true});return z}catch(e){console.warn(e)}}
 // sofort zentrieren, und noch einmal mit gleichem Zoom, sobald das Blatt seine endgültige Höhe hat
-const mapCenterTap=ll=>setTimeout(()=>{const z=mapCenterOn(ll);if(z!=null)setTimeout(()=>mapCenterOn(ll,z),260)},40);
+const MAP_ZT=12;const mapCenterTap=ll=>{const was=!!UI._shWas;setTimeout(()=>{if(!MAP)return;const c=MAP.getZoom();const zf=!was&&c<MAP_ZT?Math.min(MAP_ZT,Math.round(c)+2):c;const z=mapCenterOn(ll,zf);if(z!=null)setTimeout(()=>mapCenterOn(ll,z),260)},40)};
+// war vor dem Tipp schon ein Blatt offen? (dann nur verschieben, nicht weiter zoomen)
+document.addEventListener('pointerdown',e=>{if(e.target.closest&&e.target.closest('#map'))UI._shWas=sheetOpen()},true);
 // an jede antippbare Markierung und Linie hängen (läuft nach dem Öffnen des Blatts)
 drawMap=(d0=>function(){const r=d0.apply(this,arguments);try{if(window.L&&MAP&&!MAP._shc&&MAP.on){MAP._shc=1;MAP.on('click',()=>{if(document.body.classList.contains('shmapon')&&sheetOpen())closeSheet()})}
  if(window.L&&MAP&&MAP.eachLayer&&L.Marker){MAP.eachLayer(l=>{if(l._mc)return;
   if(l instanceof L.Marker){if(l.options&&l.options.interactive===false)return;l._mc=1;l.on('click',()=>mapCenterTap(l.getLatLng()))}
   else if(L.Polyline&&l instanceof L.Polyline&&l.listens&&l.listens('click')){l._mc=1;l.on('click',e=>mapCenterTap(e&&e.latlng))}})}}catch(e){console.warn(e)}return r})(drawMap);
+
+IC.chevl=IC.chevl||'<path d="m15 6-6 6 6 6"/>';
+// ===================== Kartenblatt: ziehen (groß / halb / zu) und wischen zum nächsten Ausflug, zur nächsten Idee oder Etappe =====================
+// Reihenfolge wie auf der Karte sichtbar: Etappen nach Route, Ausflüge nach Etappe und Tag, Ideen nach Reiseverlauf.
+function mapSeq(kind){const top=UI.stack[UI.stack.length-1];const P=Object.assign({},mapPref(),top&&top.k==='map'&&top.f&&top.f.force||{});
+ const inSel=c=>!UI.rc||UI.rc==='all'||c===UI.rc;const rOk=x=>!P.min||(x.gRating!=null&&x.gRating>=P.min);const ds=stagesDated().filter(d=>!d.gap);
+ if(kind==='stage')return ds.filter(d=>inSel(S.stages[d.i].country)&&okLL(stageLL(d.i))).map(d=>({ref:d.i,ll:stageLL(d.i)}));
+ if(kind==='ex'){const L=[],seen=new Set();ds.filter(d=>inSel(S.stages[d.i].country)).forEach(d=>exOf(d.i).forEach(x=>{if(x.lat==null||!rOk(x)||seen.has(x.id))return;seen.add(x.id);L.push({ref:x.id,ll:[+x.lat,+x.lon]})}));return L}
+ if(kind==='idea'){const O=orteOrder();return S.places.filter(x=>x.lat!=null&&pState(x)==='Idee'&&inSel(x.country)&&rOk(x)).sort((a,b)=>O.nearK(a)-O.nearK(b)).map(x=>({ref:x.id,ll:[+x.lat,+x.lon]}))}
+ return []}
+const MAP_NAV={stage:['Etappe','Etappen'],ex:['Ausflug','Ausflüge'],idea:['Idee','Ideen']};
+function mapNavBar(){const c=UI.mapCur;const bar=$('#sheet .shbar2');if(!c||!bar||bar.querySelector('.mapnav'))return;const L=mapSeq(c.kind);if(L.length<2)return;
+ const k=L.findIndex(o=>String(o.ref)===String(c.ref));if(k<0)return;const x=bar.querySelector('[data-a=shCloseAll]');
+ x.insertAdjacentHTML('beforebegin',`<span class="mapnav" aria-label="${MAP_NAV[c.kind][1]} durchblättern"><button class="pgx" data-a="mapNav" data-d="-1" aria-label="Vorherige">${ic('chevl',18,2.3)}</button><span class="mnc num">${k+1} / ${L.length}</span><button class="pgx" data-a="mapNav" data-d="1" aria-label="Nächste">${ic('chev',18,2.3)}</button></span>`)}
+mapInfo=(m0=>function(kind,ref,ctx){let r;const keep=mapViewOn()&&sheetOpen();const b0=UI.shBacking;if(keep){UI.shBacking=true;UI.shBack=[]}try{r=m0.apply(this,arguments)}finally{if(keep)UI.shBacking=b0}try{if(mapViewOn()&&MAP_NAV[kind]){UI.mapCur={kind,ref};mapNavBar()}else UI.mapCur=null}catch(e){}return r})(mapInfo);
+function mapGo(dir){const c=UI.mapCur;if(!c)return false;const L=mapSeq(c.kind);if(L.length<2)return false;let k=L.findIndex(o=>String(o.ref)===String(c.ref));k=((k<0?0:k+dir)%L.length+L.length)%L.length;const o=L[k];
+ mapInfo(c.kind,o.ref);if(MAP){const z=MAP.getZoom();mapCenterOn(o.ll,z);setTimeout(()=>mapCenterOn(o.ll,z),260)}return true}
+Object.assign(window.KIA,{mapNav:(el)=>{mapGo(+el.dataset.d||1)}});
+// Gesten am Blatt: Griff/Kopf senkrecht ziehen · überall waagerecht wischen
+(()=>{let D=null,stop=false;const sh=()=>$('#sheet');const maxH=()=>{const t=parseFloat(getComputedStyle(document.documentElement).getPropertyValue('--sht'))||60;return innerHeight-Math.max(t,40)};
+ const reset=s=>{s.style.transition='';s.style.transform='';s.style.removeProperty('max-height')};
+ document.addEventListener('pointerdown',e=>{const s=sh();if(!s||!s.classList.contains('shmap')||!sheetOpen()||!e.isPrimary)return;if(!e.target.closest||!e.target.closest('#sheet'))return;
+  if(e.target.closest('input,textarea,select,.seg,.chips'))return;const head=!!e.target.closest('#sheet .shhead,#sheet > .grab')&&!e.target.closest('button,a');if(head&&e.cancelable)e.preventDefault();D={x0:e.clientX,y0:e.clientY,h0:s.offsetHeight,id:e.pointerId,head,m:null}},true);
+ document.addEventListener('pointermove',e=>{if(!D||e.pointerId!==D.id)return;const s=sh();if(!s)return;const dx=e.clientX-D.x0,dy=e.clientY-D.y0;
+  if(!D.m){if(Math.abs(dx)<8&&Math.abs(dy)<8)return;if(Math.abs(dx)>Math.abs(dy)*1.4&&UI.mapCur)D.m='x';else if(D.head&&Math.abs(dy)>=Math.abs(dx))D.m='y';else{D=null;return}
+   s.style.transition='none';try{s.setPointerCapture(e.pointerId)}catch(_){}}
+  if(D.m==='y'){if(dy>0){s.style.removeProperty('max-height');s.style.transform=`translateY(${dy}px)`}else{s.style.transform='';s.style.setProperty('max-height',Math.min(maxH(),D.h0-dy)+'px','important')}}
+  else s.style.transform=`translateX(${dx*0.55}px)`;if(e.cancelable)e.preventDefault()},{passive:false});
+ const up=e=>{if(!D||e.pointerId!==D.id)return;const d=D;D=null;const s=sh();if(!s||!d.m)return;stop=true;setTimeout(()=>stop=false,60);const dx=e.clientX-d.x0,dy=e.clientY-d.y0;
+  if(d.m==='y'){const big=s.classList.contains('shmapx');reset(s);
+   if(dy<-50)s.classList.add('shmapx');else if(dy>90){if(big&&dy<d.h0*0.6)s.classList.remove('shmapx');else{s.classList.remove('shmapx');closeSheet()}}return}
+  const dir=dx<0?1:-1;if(Math.abs(dx)<60){reset(s);return}
+  s.style.transition='transform .14s';s.style.transform=`translateX(${-dir*110}%)`;setTimeout(()=>{s.style.transition='none';s.style.transform=`translateX(${dir*60}px)`;mapGo(dir);requestAnimationFrame(()=>{s.style.transition='transform .18s';s.style.transform='';setTimeout(()=>reset(s),200)})},140)};
+ document.addEventListener('pointerup',up,true);document.addEventListener('pointercancel',e=>{if(D&&e.pointerId===D.id){const s=sh();if(s)reset(s);D=null}},true);
+ document.addEventListener('click',e=>{if(stop&&e.target.closest&&e.target.closest('#sheet')){e.stopPropagation();e.preventDefault()}},true)})();
+// groß gezogenes Blatt beim Schließen zurücksetzen
+closeSheet=(c0=>function(){const r=c0.apply(this,arguments);try{if(!sheetOpen()){const s=$('#sheet');if(s)s.classList.remove('shmapx');UI.mapCur=null}}catch(e){}return r})(closeSheet);
+
+// ===================== Ausflugspreise gezielt suchen (statt „30 € grob“) =====================
+// Eigene KI-Suche je Ausflug: Eintritt bzw. Ticket mit Quelle, typische Kosten vor Ort, mit Führung – für zwei Personen.
+// Freier Eintritt zählt als 0 €. Ergebnisse liegen getrennt (S.cost.xp) und bleiben bei einer neuen Kostenanalyse erhalten.
+KC_DEF.xprice={haiku:'5–10 ct',sonnet:'15–30 ct'};
+const XP_B=8;
+const AI_XP_SYS=`Du ermittelst für eine Reise-App die Kosten einzelner Ausflüge vor Ort – für zwei Personen zusammen, in ganzen Euro. Suche für jeden Ausflug gezielt im Web nach dem aktuellen Eintritts- bzw. Ticketpreis (offizielle Seite, Wikivoyage, Reiseführer, aktuelle Reiseberichte, Klook oder GetYourGuide). Rechne Preise in Landeswährung zum aktuellen Kurs in Euro um.
+Drei Stufen je Ausflug, jeweils für beide Personen: low = nur Eintritt bzw. Ticket, selbst organisiert (freier Eintritt = 0); mid = was man vor Ort typischerweise zahlt (Eintritt plus übliche Pflicht- oder Nebenkosten wie Bootsanteil, Pflicht-Guide, Leihausrüstung); top = mit geführter Tour oder privatem Guide. Die Anreise zum Ausflugsort zählt NICHT dazu (die plant die App separat).
+q = "p", wenn mindestens der Eintritt bzw. Ticketpreis aus einer konkreten Quelle stammt oder der Eintritt nachweislich frei ist, sonst "s".
+w = kurz, worauf low beruht, mit Originalpreis pro Person (z. B. „Eintritt 150.000 VND p. P.“, „Eintritt frei“, „Boot 700.000 VND je Boot, max. 12 P.“), höchstens 60 Zeichen. u = URL der wichtigsten Quelle.
+Antworte am Ende NUR mit JSON ohne Kommentare: {"x":[{"id":"…","p":[low,mid,top],"q":"p|s","w":"…","u":"https://…"}]}. Für jede ID genau einen Eintrag; low ≤ mid ≤ top.`;
+const xpOf=id=>{const X=(S.cost||{}).xp;return X&&X[id]||null};
+function xpTodo(){return caItems().filter(x=>x.k==='a'&&x.fix==null&&x.plan==null&&!(x.xq==='p'))}
+// Posten: gefundene Ausflugspreise als Schätzung des Postens, mit Herkunft
+caItems=(c0=>function(){const L=c0.apply(this,arguments);try{L.forEach(x=>{if(x.k!=='a')return;const X=xpOf(x.id);if(!X)return;x.est=X.p.slice();x.xq=X.q;x.xw=X.w+(X.u?' · '+String(X.u).replace(/^https?:\/\/(www\.)?/,'').split('/')[0]:'')})}catch(e){}return L})(caItems);
+function dmFound(all){const Q=(S.cost||{}).q||{};return all.filter(x=>x.fix==null&&x.est&&(Q[x.id]==='p'||x.xq==='p'))}
+caVal=(v0=>function(it,t,all){if(it&&it.k==='a'&&it.fix==null&&it.plan==null&&it.xq&&it.est){const q=CA_I[t]??1;
+  if(it.xq==='p')return {v:it.est[q],src:'KI',how:it.xw};const r=v0.apply(this,arguments);return r&&r.src==='App'?{v:it.est[q],src:'KI',how:it.xw}:r}
+ return v0.apply(this,arguments)})(caVal);
+g5Q=(q0=>function(x){try{if(x&&x.k==='a'&&x.src==='KI'&&x.st==='pr'&&!x.nb){const X=xpOf(x.id);if(X)return X.q==='p'?'p':'s'}}catch(e){}return q0.apply(this,arguments)})(g5Q);
+async function xpRun(){if(!aiKey())return kiNoKey();if(UI.xpBusy)return;const L=xpTodo();if(!L.length)return toast('Alle Ausflüge haben schon einen gefundenen Preis.');
+ UI.xpBusy={t0:Date.now(),n:L.length,d:0};xpUi();let ok=0,usd=0,calls=0;const mdl=kmodel('xprice');
+ for(let i=0;i<L.length;i+=XP_B){const B=L.slice(i,i+XP_B);
+  const msg='Ausflüge (Kosten vor Ort für zwei Personen):\n'+B.map(x=>{const p=byId(x.id)||{};return `- ${x.id} | ${x.lab} | ${pname(S.stages[x.i])}, ${country(x.c).name}${p.type?' | '+p.type:''}${x.date?' | '+dl(pd(x.date)):''}`}).join('\n');
+  try{const r=await aiCallWeb({system:AI_XP_SYS,max:3000,timeout:160000,temperature:0,model:mdl,messages:[{role:'user',content:msg}]},Math.min(8,B.length+2));calls++;usd+=r.usd||0;const J=aiJson(r.text);const ids=new Set(B.map(x=>String(x.id)));
+   S.cost=S.cost||{};const XP=S.cost.xp=S.cost.xp||{};
+   (J.x||[]).forEach(o=>{if(!o||!ids.has(String(o.id))||!Array.isArray(o.p)||o.p.length<3)return;const v=o.p.slice(0,3).map(z=>Math.max(0,Math.round(+z||0))).sort((a,b)=>a-b);
+    XP[o.id]={p:v,q:o.q==='p'?'p':'s',w:String(o.w||'').slice(0,90),u:/^https?:\/\//.test(String(o.u||''))?String(o.u).slice(0,300):'',ts:Date.now()};ok++});save()}
+  catch(e){toast('Ausflugspreise: '+esc(e.message||e),6000);break}
+  if(UI.xpBusy){UI.xpBusy.d=Math.min(L.length,i+XP_B);xpUi()}}
+ if(calls)kcostAdd('xprice',mdl,usd/calls);UI.xpBusy=null;xpUi();const P=L.filter(x=>{const X=xpOf(x.id);return X&&X.q==='p'}).length;
+ if(ok)toast(`Ausflugspreise: ${P} von ${L.length} mit gefundenem Preis${ok>P?` · ${ok-P} nur geschätzt`:''}.`,6000)}
+function xpUi(){if(sheetOpen())return;const t=UI.stack[UI.stack.length-1];if(t&&(t.k==='g5'||t.k==='cost'||String(t.k).startsWith('g5'))||UI.tab==='geld'){UI.keepY=true;render()}}
+Object.assign(window.KIA,{xpRun:()=>xpRun()});
+function xpCard(){const B=UI.xpBusy;const n=xpTodo().length;if(!n&&!B)return '';
+ return `<div class="dcard xpc" style="margin-top:12px"><div class="dch"><span class="dct">Ausflugspreise</span><span class="sp"></span>${B?'':kioBtnH('Preise suchen','data-a="xpRun"')}</div>
+  <div class="dcr"><div class="xpt"><b>${B?B.n:n} ${(B?B.n:n)===1?'Ausflug':'Ausflüge'}</b> ohne gefundenen Preis${B?'':' – bisher grob oder geschätzt'}</div><div class="small mut" style="margin-top:4px;line-height:1.45">Claude sucht je Ausflug den Eintritt und die typischen Kosten vor Ort, mit Quelle. Freier Eintritt zählt als 0 €. ${esc(kcostTxt('xprice',kmodel('xprice')))} je ${XP_B} Ausflüge.</div></div>
+  ${B?`<div class="dcr">${kiBusyH(`Claude sucht Preise … ${B.d} von ${B.n}`,B.t0,45)}</div>`:''}</div>`}
+g5Page=(p0=>function(top){let h=p0.apply(this,arguments);try{const g=top&&top.g;if(g==='a'||(g==='all'&&(top.f==='pr'||!top.f))){const c=xpCard();if(c){const k=h.indexOf('<div class="seg g5sw"');h=k>0?h.slice(0,k)+c+h.slice(k):h+c}}}catch(e){console.warn(e)}return h})(g5Page);
 // ---------- Start ----------
 applyTheme();
 (function start(){let raw=null;try{raw=localStorage.getItem(STORE)}catch(e){}
