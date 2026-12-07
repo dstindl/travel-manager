@@ -1662,6 +1662,17 @@ html.dark .trc .trh .tri{color:#0e1a26}
 .trc .sub.rt .ico{position:relative;z-index:1}
 .trc .sub.rt:not([data-st=g]):not([data-st=o]):not([data-st=r]) .ico{background:color-mix(in srgb,var(--trv) 14%,var(--card))}
 .trc>.sub.rt:not(:last-of-type)::after{height:calc(100% + 2px)}
+/* Karte: aktive Markierung */
+.bb.stg{--hl:var(--stg)}.bb.exc{--hl:var(--acc)}.bb.idea{--hl:var(--idea)}.bb.log{--hl:var(--log)}
+.bb.bbon .c{transform:scale(1.28);box-shadow:0 0 0 3px var(--card),0 0 0 6px var(--hl,var(--acc)),0 6px 16px rgba(0,0,0,.35);animation:bbpulse 1.4s ease-out 3}
+.bb .c{transition:transform .18s ease,box-shadow .18s ease}
+.bb.bbon .xl{background:var(--ink)!important;color:var(--card)!important;font-weight:600;box-shadow:0 4px 12px rgba(0,0,0,.3)}
+.bb.bbon .xl .n,.bb.bbon .xl .n2{color:inherit;opacity:.8}
+.pinl.bbon{transform:scale(1.3);box-shadow:0 0 0 3px var(--card),0 0 0 6px var(--acc)}
+.mhion .bb:not(.bbon) .xl{opacity:.72}
+@keyframes bbpulse{0%{box-shadow:0 0 0 3px var(--card),0 0 0 6px var(--hl,var(--acc)),0 0 0 6px color-mix(in srgb,var(--hl,var(--acc)) 45%,transparent),0 6px 16px rgba(0,0,0,.35)}100%{box-shadow:0 0 0 3px var(--card),0 0 0 6px var(--hl,var(--acc)),0 0 0 18px transparent,0 6px 16px rgba(0,0,0,.35)}}
+@media (prefers-reduced-motion:reduce){.bb.bbon .c{animation:none}}
+.zlow .bb.bbon .xl{display:inline-flex}
 </style></head><body>
 <main id="main"></main>
 <button class="fab" id="fab" data-a="plus" hidden aria-label="Hinzufügen"></button>
@@ -2545,8 +2556,9 @@ function prCands(c){const out=[];S.stages.forEach((st,i)=>{if(st.gap||st.country
    Etappen-Assistent, KI-Zentrale. Arbeitet mit denselben Reisedaten wie 0.81.
    Vor der ersten Änderung eines Tages wird eine Tagessicherung angelegt.
    ====================================================== */
-const APP_VERSION='0.92_74';
+const APP_VERSION='0.92_75';
 const CHANGELOG=[
+ {v:'0.92_75',d:'07.12.2026',items:['Karte: Die angetippte bzw. aktive Markierung ist hervorgehoben – etwas größer, weißer Ring mit Farbsaum in ihrer Farbe (Etappe, Ausflug, Idee, Unterkunft), kurzes Pulsieren und immer ganz oben über den Nachbarn','Ihr Name steht als dunkles Schild (im dunklen Modus hell) und bleibt auch beim Herauszoomen sichtbar; die übrigen Namen treten etwas zurück','Beim Blättern mit ‹ › oder Wischen wandert die Hervorhebung mit; schließt das Blatt, ist sie wieder weg']},
  {v:'0.92_74',d:'07.12.2026',items:['Route: Stand jetzt als Etikett statt grauer Beleg- und Geldsymbole – „bezahlt“ (grün gefüllt), „gebucht“ (grün hell) und „offen“ (orange) bei Unterkunft und jedem Transfer','Symbole in getönten Kacheln: grün erledigt, orange offen, rot Problem','Etappen klarer abgesetzt: Kopf in Teal mit gefüllter Etappennummer, Karten mit leichtem Schatten, deutlichere Verbindungslinie','Weiterreise in Blau: T-Nummer gefüllt, Titel blau, Zeilen leicht blau getönt; eine blaue Linie verbindet T-Nummer, Datum und Fahrten – gilt auch für die Anreise und im dunklen Modus']},
  {v:'0.92_73',d:'07.12.2026',items:['Etappe → Kosten zeigt jetzt, wie sich die Summe zusammensetzt: Zusammen (Bezahlt · Zu zahlen · Prognose), Unterkunft, Weiterreise, Ausflüge samt Transfer dorthin, Tagesausgaben und Puffer – jeweils mit Betrag, Herkunft (bezahlt, KI · Preis gefunden, methodisch …) und Rechenweg','Tagesausgaben aufgeteilt nach eurem Tagesprofil: Essen, Getränke, Fahrten vor Ort und Sonstiges pro Tag, dazu Tagessatz des Landes und Tagesprofil direkt erreichbar','Gleiche Zahlen wie unter Geld (Länder → Etappe); die Kachel „Kosten“ auf der Etappe zeigt dieselbe Summe – jetzt auch ohne KI-Schätzung und inklusive Puffer','Hinweis, wenn die Anreise bei der vorigen Etappe zählt (Transfers zählen dort, wo sie beginnen)']},
  {v:'0.92_72',d:'07.12.2026',items:['Einheitliche Schriften in der ganzen App: statt 26 Schriftgrößen in 54 Kombinationen nur noch 7 Größen (11 · 12 · 13 · 15 · 17 · 19 · 28) mit festen Rollen – Vorbild ist die Seite „Orte“','Rollen: Seitentitel 19 · Blatt-Titel 17 · Namen in Karten 15 · Abschnitt, Zeile, Beschriftung und Knöpfe 13 · Unterzeile, kleine Knöpfe und Chips 12 · Kartenkopf und Etiketten 11 · Eingabefelder 15 · Beträge 13, Summen 17, Kennzahlen 19, große Gesamtsumme 28','Überschriften höchstens 19 (z. B. Etappenname vorher 26)','Formulare kompakter: schmalere Beschriftung, flachere Zeilen, „Preis gesamt“ mit Hinweis „für zwei“ im Feld, „noch unbekannt“ direkt unter der Abfahrt']},
@@ -10481,6 +10493,22 @@ function sgCostSheet(i){const d=stagesDated()[i];const st=S.stages[i];const no=s
  if(C.buf>0.5)h+=card('Puffer',[],`<div class="dcrs"><button class="g5it" data-a="caSetup"><span class="sp"><span class="t">${caAs().buf} % auf das Geschätzte</span><span class="s">für Unvorhergesehenes · antippen zum Ändern</span></span><b class="num">≈ ${gE(C.buf)}</b></button></div>`,C.buf,'≈ ');
  sheet(h)}
 stepSheet=(f0=>function(i,k){if(k!=='kosten')return f0.apply(this,arguments);UI.sheetCtx={i,k};sgCostSheet(i);try{if(sheetOpen())UI.shRe={f:'stepSheet',a:[i,k]}}catch(e){}})(stepSheet);
+
+// ===================== Karte: angetippte bzw. aktive Markierung hervorheben =====================
+// Größer, weißer Ring mit Farbsaum, ganz oben; Name als dunkles Schild. Gilt auch beim Blättern (‹ ›, Wischen) und bis das Blatt schließt.
+let MAP_ON=null;
+function mapHiOff(){const m=MAP_ON;MAP_ON=null;if(!m)return;m._bbon=false;try{const el=m.getElement&&m.getElement();if(el)el.querySelectorAll('.bbon').forEach(x=>x.classList.remove('bbon'));if(m.setZIndexOffset)m.setZIndexOffset(0)}catch(e){}try{const c=MAP&&MAP.getContainer&&MAP.getContainer();if(c)c.classList.remove('mhion')}catch(e){}}
+function mapHi(m){if(m===MAP_ON)return;mapHiOff();if(!m)return;MAP_ON=m;m._bbon=true;try{const el=m.getElement&&m.getElement();const b=el&&el.querySelector('.bb,.pinl');if(b)b.classList.add('bbon');if(m.setZIndexOffset)m.setZIndexOffset(1000);const c=MAP.getContainer();if(c)c.classList.add('mhion')}catch(e){}}
+// Markierung zur aktuellen Auswahl (Etappe, Ausflug, Idee) über Ort und Art finden
+const MAP_HK={stage:'stg',ex:'exc',idea:'idea'};
+function mapHiCur(){try{const c=UI.mapCur;if(!c||!MAP||!MAP.eachLayer||!window.L)return;const o=mapSeq(c.kind).find(x=>String(x.ref)===String(c.ref));if(!o)return;let hit=null;
+ MAP.eachLayer(l=>{if(hit||!(l instanceof L.Marker)||(l.options&&l.options.interactive===false))return;const p=l.getLatLng?l.getLatLng():null;const a=p?[p.lat,p.lng]:(l.a||null);if(!a||Math.abs(a[0]-o.ll[0])>1e-6||Math.abs(a[1]-o.ll[1])>1e-6)return;
+  const el=l.getElement&&l.getElement();const html=(l.options&&l.options.icon&&(l.options.icon.options||l.options.icon.o)||{}).html||'';const k=MAP_HK[c.kind];if(k&&!(el?el.querySelector('.bb.'+k+',.pinl'):new RegExp('bb '+k+'|pinl').test(html)))return;hit=l});
+ if(hit)mapHi(hit)}catch(e){console.warn(e)}}
+drawMap=(d0=>function(){const r=d0.apply(this,arguments);try{MAP_ON=null;if(window.L&&MAP&&MAP.eachLayer&&L.Marker)MAP.eachLayer(l=>{if(l._hi||!(l instanceof L.Marker)||(l.options&&l.options.interactive===false))return;l._hi=1;l.on('click',()=>mapHi(l))});
+ if(sheetOpen()&&UI.mapCur)setTimeout(mapHiCur,0)}catch(e){console.warn(e)}return r})(drawMap);
+mapInfo=(m0=>function(){const r=m0.apply(this,arguments);try{if(UI.mapCur)mapHiCur()}catch(e){}return r})(mapInfo);
+closeSheet=(c0=>function(){const r=c0.apply(this,arguments);try{if(!sheetOpen())mapHiOff()}catch(e){}return r})(closeSheet);
 // ---------- Start ----------
 applyTheme();
 (function start(){let raw=null;try{raw=localStorage.getItem(STORE)}catch(e){}
