@@ -1934,6 +1934,26 @@ body.pgpop .hd.pgh>.hdt{min-width:0}
 .shhead .shpg .t{font-size:19px!important;font-weight:600!important;letter-spacing:-.01em}
 .shhead .shpg>.hdt{min-width:0}.shhead .shpg .t{white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
 .shhead .shpg .meta{margin-top:3px;font-size:12px;flex-wrap:nowrap;overflow:hidden;white-space:nowrap}.shhead .shpg .meta span{flex:none}.shhead .shpg .meta span:last-child{flex:0 1 auto;min-width:0;overflow:hidden;text-overflow:ellipsis}
+/* 0.93_12: Reiseband in eigener Box */
+.rqbox{margin:16px 0 0!important;padding:12px 14px 10px!important;overflow:visible!important}
+.rqbxh{display:flex;justify-content:space-between;align-items:center;margin-bottom:8px;min-height:20px}
+.rqbxh .k{font-size:11px;font-weight:600;letter-spacing:.07em;text-transform:uppercase;color:var(--ink3)}
+.rqbox .rqmo{font-size:12px}.rqbox .rqmok{font-size:12px}
+.rqbox .rqbw{margin-top:0}
+.rqbox .rqbb{height:24px;align-items:center}
+.rqbox .rqbb i{height:9px}
+.rqbox .rqbb i.on{height:18px;border-radius:4px}
+.rqbox .rqbb i.l2{background:color-mix(in srgb,var(--okf) 55%,var(--card))}
+.rqbox .rqbb i.l1{background:color-mix(in srgb,var(--okf) 25%,var(--card))}
+.rqbox .rqbb i.l0{background:color-mix(in srgb,var(--warnf) 60%,var(--card))}
+.rqbox .rqbb i.rqg{background:transparent;box-shadow:inset 0 0 0 1px var(--line)}
+.rqbox .rqbb i.on{background:var(--ink)!important}
+.rqbox .rqf{margin-top:3px}
+.rqbox .rqbub{top:-30px}
+.rqbox.z .rqzb{margin-top:0;margin-bottom:10px}.rqbox.z .rqzb .rqmo,.rqbox.z .rqzb .rqmok{margin-left:auto}
+.rqbox .rqbw.z{margin-top:0}.rqbox .rqbb.z{height:38px;align-items:flex-end}.rqbox .rqbb.z i{height:30px}.rqbox .rqbb.z i.on{height:36px}
+.rqbox .rqbb.z i.l2{color:var(--ink)}
+.rqbox+.rqcw,#rqtop+.rqcw{margin-top:12px}
 </style></head><body>
 <main id="main"></main>
 <button class="fab" id="fab" data-a="plus" hidden aria-label="Hinzufügen"></button>
@@ -2817,8 +2837,9 @@ function prCands(c){const out=[];S.stages.forEach((st,i)=>{if(st.gap||st.country
    Etappen-Assistent, KI-Zentrale. Arbeitet mit denselben Reisedaten wie 0.81.
    Vor der ersten Änderung eines Tages wird eine Tagessicherung angelegt.
    ====================================================== */
-const APP_VERSION='0.93_11';
+const APP_VERSION='0.93_12';
 const CHANGELOG=[
+ {v:'0.93_12',d:'13.12.2026',items:['Route: Das Reiseband steht in einer eigenen Box „Reiseverlauf“ – klar getrennt von Kopf und Etappenkarte. Balken halb so hoch, Farben gedämpft, „offen ›“ steht jetzt rechts in der Box statt in der Kopfzeile. Wischen über das Band und Tipp auf eine Flagge (Zoom) wie bisher']},
  {v:'0.93_11',d:'13.12.2026',items:['Reise-Film hing nach dem ersten Ausflug: Zwei Funktionen hießen gleich (Untertitel der Orte-Liste und Teilstück einer Strecke). Bei echten Straßenverläufen brach dadurch die Mini-Karte ab, danach malte der Film nur noch in deren Feld – das große Bild blieb stehen. Behoben; Straßenverläufe werden im Film wieder gezeichnet','Reise-Film: Zeichenzustand wird vor jedem Bild zurückgesetzt, damit ein einzelner Fehler das Bild nicht mehr einfriert']},
  {v:'0.93_10',d:'12.12.2026',items:['Reise-Film: Setzt das Handy die 3D-Karte wegen knappem Grafikspeicher zurück, baut der Film sie neu auf und läuft weiter – vorher liefen nur noch Hintergrund und Fotos, die weiteren Etappen fehlten. Klappt der Neuaufbau nicht, geht es mit 2D-Karte weiter. Fotos und Clips, die keine spätere Szene mehr braucht, werden freigegeben; ein hängender Clip hält den Film nicht mehr an','Ausflüge finden: Preise in Landeswährung (z. B. ₫) wurden als Euro angezeigt (300.000 €). Die App erkennt jetzt Zeichen und Namen der Währung und rechnet um; schon gespeicherte Vorschläge und übernommene Notizen werden korrigiert','Durchreise (0 Nächte): im Zeitraum per Schnellwahl „Durchreise · 0 Nächte“ – auch wenn die Daten der Etappe fixiert sind; die Fixierung wandert mit','Transfer-Menü (•••) kurz: Formular, Teilstrecke hinzufügen, Verschieben, Fotos, kein Transfer, löschen. Jede Teilstrecke hat ihr eigenes ••• (Formular, Verschieben, Entfernen) – oder die Karte der Teilstrecke nach links wischen','Ausflugsziel im Standard: Kopf mit Kachel, Funktionskarte (Karte, Google Maps, Fotos, Notiz, Bewertung), Karte „Planung“ mit Etappe und Tag zum Antippen. ••• kurz: andere Etappe, als eigene Etappe, nicht mehr einplanen','Reiter Tage: einen Ausflug nach links wischen öffnet sein •••','Hinweis-Blasen (z. B. Rückgängig) verdecken keine Funktionen mehr: nur ihre Knöpfe sind antippbar, ein Tipp daneben blendet sie aus','Suchfelder mit türkiser Lupe']},
  {v:'0.93_09',d:'07.12.2026',items:['Zurück überall nur noch als runder Knopf mit Pfeil (Petrol) – auf Seiten, in Pop-ups und auf der Rückseite der Etappenkarte','Etappe mit drei Reitern: Planung · Tage · Kosten. Die Funktionskarte passt sich dem Reiter an','Tage ist jetzt der Ausflugsplaner und ersetzt das Ausflüge-Blatt: jeder Tag eine Karte mit Ankunft, Check-in, Ausflügen und Transfers dorthin, „Noch frei“ mit Tagesplan (KI), Abreise mit Check-out und Weiterreise, unten „Ohne Tag“. Ausflüge lange drücken und auf einen anderen Tag ziehen wie bisher. Funktionen: Ausflug suchen (kleines Pop-up), Vorschläge (KI), Tagesplan (KI), Kalender','Kosten ist ein Reiter statt eines Blatts: Zusammen mit Balken, Unterkunft, Weiterreise, Ausflüge, Tagesausgaben und Puffer. Funktionen: Preise suchen, Geld, Annahmen','Überall, wo bisher das Ausflüge- oder Kosten-Blatt aufging (Route, Etappenkarte, Planung), öffnet jetzt die Etappe mit dem passenden Reiter','Zeitraum und Notiz öffnen als kleines Pop-up unten statt als große Seite']},
@@ -11495,6 +11516,22 @@ document.addEventListener('pointerdown',e=>{const t=$('#toast');if(!t||!t.classL
 // Bleibt nach einem Zeichenfehler ein Ausschnitt (clip) oder eine Verschiebung stehen, malt der Film nur noch in diesem Feld –
 // das Bild wirkt eingefroren. Deshalb vor jedem Bild alles zurücksetzen.
 function fCtxReset(g){try{if(typeof g.reset==='function')g.reset();else{for(let i=0;i<48;i++)g.restore();g.setTransform(1,0,0,1,0,0)}}catch(e){}g.globalAlpha=1;g.globalCompositeOperation='source-over';g.imageSmoothingEnabled=true;g.imageSmoothingQuality='high'}
+
+// ===================== 0.93_12: Reiseband in eigener Box „Reiseverlauf“ =====================
+// Das Band war das Lauteste auf der Seite und klebte an Kopf und Etappenkarte. Jetzt: eigene Karte mit Überschrift,
+// „n offen ›“ wandert aus der Kopfzeile in die Box, Balken halb so hoch, Farben gedämpft.
+rqView=function(){const ds=stagesDated();const R=ds.filter(d=>!d.gap);
+ if(!R.length){UI.view='liste';return vRoute()}
+ if(rqIdx()<0||S.stages[rqIdx()].gap){const td=stageAt(iso(today()));const fi=td?td.i:focusStage();RBQ.id=S.stages[fi>=0?fi:R[0].i].id}
+ if(RBQ.z&&!R.some(d=>S.stages[d.i].country===RBQ.z))RBQ.z=null;
+ const btn=`<div style="display:flex;gap:4px"><button class="ib ibfilm" data-a="filmOpen" aria-label="Reise-Film">${ic('film',20)}</button><button class="ib" data-a="rqView" data-k="karte" aria-label="Karte">${ic('map',20)}</button><button class="ib" data-a="rqMenu" aria-label="Mehr">${ic('more',20)}</button></div>`;
+ let h=head('Route',[`${fmtD(R[0].from)} – ${fmtD(R[R.length-1].to)}`,`${R.length} Etappen`],btn);
+ h+=`<div id="rqtop">${rqTop()}</div><div class="rqcw" id="rqcw">${rqFace(rqIdx())}</div>`;
+ return h};
+rqTop=(t0=>function(){const inner=t0.apply(this,arguments);const R=stagesDated().filter(d=>!d.gap);const n0=R.filter(d=>rqInfo(d.i).lv<2).length;
+ const right=n0?`<button class="rqmo" data-a="rqNextOpen" aria-label="Zur nächsten Etappe mit Offenem">${n0} offen ${ic('chev',13,2.4)}</button>`:`<span class="rqmok">alles fertig</span>`;
+ if(RBQ.z){const k=inner.indexOf('<div class="rqbw z">');const a=k>0?inner.slice(0,k).replace(/<\/div>\s*$/,right+'</div>'):inner;return `<div class="card rqbox z">${a}${k>0?inner.slice(k):''}</div>`}
+ return `<div class="card rqbox"><div class="rqbxh"><span class="k">Reiseverlauf</span>${right}</div>${inner}</div>`})(rqTop);
 // ---------- Start ----------
 applyTheme();
 (function start(){let raw=null;try{raw=localStorage.getItem(STORE)}catch(e){}
