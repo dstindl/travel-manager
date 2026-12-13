@@ -2030,6 +2030,14 @@ body.orqon #main>#lsr-add~*{display:none!important}
 .rqback>.rqhd{background:var(--card);border:1px solid var(--line);border-radius:20px;overflow:hidden;padding-bottom:0;margin:0}
 .rqback>.rqbody>.rqhc .rqbh{padding:10px 10px 4px 12px}
 .rqback>.rqbody>.card{margin:0}
+
+/* 0.93_21 · Karussell-Rückseiten: Titel neben dem kleineren Zurück-Pfeil, ohne Symbol-Kachel */
+.rqhc.rqhc1 .rqbh{padding:12px 8px 12px 12px!important;gap:12px!important;align-items:center}
+.rqhc1 .bk2{width:32px!important;min-width:32px;max-width:32px!important;height:32px!important}
+.rqhc1 .bk2 svg{width:15px;height:15px}
+.rqhc1 .rqbtx{flex:1;min-width:0;display:flex;flex-direction:column}
+.rqhc1 .rqbtx .aphT{font-size:max(8px,calc(17px - var(--fsd,0px)))}
+.rqhc1 .rqbh .ib{flex:none}
 </style></head><body>
 <main id="main"></main>
 <button class="fab" id="fab" data-a="plus" hidden aria-label="Hinzufügen"></button>
@@ -2913,8 +2921,9 @@ function prCands(c){const out=[];S.stages.forEach((st,i)=>{if(st.gap||st.country
    Etappen-Assistent, KI-Zentrale. Arbeitet mit denselben Reisedaten wie 0.81.
    Vor der ersten Änderung eines Tages wird eine Tagessicherung angelegt.
    ====================================================== */
-const APP_VERSION='0.93_20';
+const APP_VERSION='0.93_21';
 const CHANGELOG=[
+ {v:'0.93_21',d:'13.12.2026',items:['Route, Rückseiten: Der Titel steht jetzt direkt neben dem kleineren Zurück-Pfeil, die Symbol-Kachel davor entfällt. Gilt für Einreise, Anreise, Unterkunft, Ausflüge und Weiterreise – die Kategorie-Box ist dadurch deutlich flacher']},
  {v:'0.93_20',d:'13.12.2026',items:['Route, Rückseiten: Oben steht jetzt derselbe Etappenkopf wie auf der Vorderseite – Nummer, Name, Flagge, Datum und die Reiter, der geöffnete ist hervorgehoben. Beim Umschalten dreht sich nur der Teil darunter. So ist auch nach dem Wischen über das Band immer klar, welche Etappe man sieht','Ausflüge: „N Tage ohne Ausflug“ steht vorne und in der Ausflugskarte immer ganz oben, darunter die Ausflüge. Bei mehr als drei Ausflügen kommt „N weitere“ ans Ende']},
  {v:'0.93_19',d:'13.12.2026',items:['Gruppentitel einheitlich in der Box: Steht ein Titel über einer einzelnen Karte (z. B. Offen, Einstellungen, Checklisten, Orte-Listen, Geld, Prognose), ist er jetzt deren Kopfzeile – klein in Großbuchstaben, mit etwas Luft und einer feinen Linie darunter. Titel, die schon in der Box standen (Etappenkarte, Etappen-Seite), haben dieselbe Linie','Über Kachelreihen (Aufgaben, Stufe) bleibt der Titel darüber; das „Mehr“ über den Kacheln der Übersicht entfällt']},
  {v:'0.93_18',d:'13.12.2026',items:['Route: Der Zeitstrahl steht jetzt in der Kopfzeile unter Datum und Etappen, „offen ›“ wieder daneben. Die eigene Box entfällt, die Etappenkarte rückt nach oben. Wischen, Zoom per Flagge und Blase wie bisher','Orte: Suche direkt auf der Seite – ins Feld tippen zeigt sofort eure passenden Orte und neue Treffer aus dem Netz, ohne Pop-up und zweites Suchfeld. × oder leeres Feld zeigt wieder die Liste, beim Öffnen des Feldes erscheinen die letzten Suchen']},
@@ -11703,6 +11712,9 @@ rqBack=(b0=>function(i,k){const out=b0.apply(this,arguments);
   const bp=f.querySelector('.rqhc .rqbp');if(bp)bp.remove();
   const body=document.createElement('div');body.className='rqbody';while(f.firstChild)body.appendChild(f.firstChild);
   const h=document.createElement('template');h.innerHTML=rqHd(i,k==='ta'?'':k);f.appendChild(h.content);f.appendChild(body);
+  // 0.93_21: Titel direkt neben dem (kleineren) Zurück-Pfeil, ohne Symbol-Kachel
+  const hc=body.querySelector('.rqhc'),bh=hc&&hc.querySelector(':scope>.rqbh'),bt=hc&&hc.querySelector(':scope>.rqbt');
+  if(bh&&bt){const tx=bt.querySelector(':scope>.sp');if(tx){tx.className='rqbtx';const sp=bh.querySelector(':scope>.sp');if(sp)sp.replaceWith(tx);else{const b=bh.querySelector('.bk2');if(b)b.after(tx);else bh.prepend(tx)}}bt.remove();hc.classList.add('rqhc1')}
   return t.innerHTML}catch(e){return out}})(rqBack);
 // ---------- Start ----------
 applyTheme();
