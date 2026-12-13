@@ -2056,6 +2056,11 @@ html.dark .bb .dirp::after{filter:drop-shadow(0 0 1px #1b1c1d)}
 html.dark .bb .bdg{border-color:#1b1c1d;color:#111}
 .bb.stg.wbed .bdg{display:flex}
 .bbhide{display:none!important}
+/* 0.93_25 · gleiche Etappenorte (z. B. 1 und 3 Hanoi) als eine Bubble */
+.bb.stg.multi .c{width:auto!important;min-width:28px;padding:0 6px;border-radius:14px}
+.bb.stg.multi .c>span[data-si]{display:inline-block;width:16px;text-align:center}
+.bb.stg.multi .c .sep{display:inline-block;width:1.5px;height:12px;background:currentColor;opacity:.4;margin:0 3px}
+.pinl.multi{width:auto!important;padding:0 5px;border-radius:11px}
 </style></head><body>
 <main id="main"></main>
 <button class="fab" id="fab" data-a="plus" hidden aria-label="Hinzufügen"></button>
@@ -2939,8 +2944,9 @@ function prCands(c){const out=[];S.stages.forEach((st,i)=>{if(st.gap||st.country
    Etappen-Assistent, KI-Zentrale. Arbeitet mit denselben Reisedaten wie 0.81.
    Vor der ersten Änderung eines Tages wird eine Tagessicherung angelegt.
    ====================================================== */
-const APP_VERSION='0.93_24';
+const APP_VERSION='0.93_25';
 const CHANGELOG=[
+ {v:'0.93_25',d:'13.12.2026',items:['Karte: Kommt ihr zweimal an denselben Ort (z. B. Etappe 1 und 3 Hanoi), zeigt die Karte eine gemeinsame Bubble „1 | 3“ statt zwei übereinanderliegender – jede Nummer lässt sich einzeln antippen. Das Bett-Abzeichen fasst beide Unterkünfte zusammen']},
  {v:'0.93_24',d:'13.12.2026',items:['Karte: Transfer-Symbole zeigen in Fahrtrichtung – Auto, Boot, Roller und zu Fuß werden nach Westen gespiegelt, das Flugzeug dreht sich auf den Kurs. Eine kleine Spitze am Kreis zeigt genau, wohin es geht. Bus und Zug sind Frontansichten und bleiben gleich','Karte: Die Etappen-Nummer steht am Ortskern, die Unterkunft an ihrer echten Stelle. Liegen beide übereinander, bekommt die Nummer ein kleines Bett-Abzeichen (grün gebucht, gelb offen) statt die Unterkunft zu verdecken – beim Hineinzoomen trennen sie sich automatisch']},
  {v:'0.93_23',d:'13.12.2026',items:['Teilstrecke im App-Standard: Kopf mit Symbol-Kachel, Funktionskarte (Karte, Google Maps, Verbindungen, Einlesen) und Karten Fahrt, Buchung, Notiz mit Zeilen. Jede Zeile öffnet das kleine Pop-up und speichert sofort, danach geht es zurück auf die Teilstrecke – kein Formular mit Eingabekästen und kein Speichern-Knopf mehr. Weitere Teilstrecke, Verschieben und Entfernen unter •••','Von und Nach mit echter Ortssuche: oben zuletzt gesucht, dann passende Orte zur Strecke (Unterkünfte, Etappenorte, Flughäfen, Bahnhöfe, Häfen in der Nähe) und eure Orte in der Nähe. Beim Tippen echte Orte aus dem Netz, „Suchen“ auf der Tastatur sucht gründlicher. Der gewählte Ort wird mit Kartenpunkt gespeichert – Karte, Entfernung und Dauer stimmen dann genau. Freier Text geht weiterhin','Notiz-Pop-up deutlich größer und besser lesbar']},
  {v:'0.93_22',d:'13.12.2026',items:['Route, Rückseiten: Titelzeile und Funktionen (Karte, Google Maps, Vorschläge …) bilden jetzt eine gemeinsame Karte – oben der Titel, darunter eine feine Linie und die Funktionen, aufgebaut wie die Etappenkarte']},
@@ -3299,8 +3305,11 @@ function drawMap(){const el=$('#map');if(!el)return;if(!window.L){el.innerHTML='
  if(tl.on)tl.on('tileerror',()=>{if(++err===8&&P.tiles!=='osm'){mapPrefSet('tiles','osm');toast('Kartenkacheln laden nicht, wechsle zu „Straßen“.');drawMap()}});
  if(T.lab)L.tileLayer(T.lab(dark),{maxZoom:19,maxNativeZoom:T.max,pane:'overlayPane'}).addTo(MAP);
  const ds=stagesDated().filter(d=>!d.gap);const no=stageNo();const fi=focusStage();const pts=[];
- ds.forEach(d=>{const ll=stagePinLL(d.i);if(!okLL(ll))return;pts.push(ll);const a=d.i===fi;
-  const m=L.marker(ll,{icon:L.divIcon({className:'',html:big?bbH('stg'+(a?' a':''),no[d.id]+stgBdg(d.i),esc(pname(S.stages[d.i]))):`<div class="pinl ${a?'a':''}">${no[d.id]}</div>`,iconSize:big?[0,0]:a?[28,28]:[22,22],iconAnchor:big?(a?[16,16]:[14,14]):a?[14,14]:[11,11]}),zIndexOffset:a?1000:500}).addTo(MAP);(MAP.__stg=MAP.__stg||[]).push({m,i:d.i});if(big&&m.on)m.on('click',()=>mapInfo('stage',d.i))});
+ const SG={};ds.forEach(d=>{const ll=stagePinLL(d.i);if(!okLL(ll))return;pts.push(ll);const k=(+ll[0]).toFixed(4)+','+(+ll[1]).toFixed(4);(SG[k]=SG[k]||{ll,is:[]}).is.push(d.i)});
+ Object.values(SG).forEach(g=>{const a=g.is.includes(fi);const ids=g.is.map(i=>no[S.stages[i].id]);const multi=g.is.length>1;const w=multi?12+16*ids.length+7*(ids.length-1):28;
+  const inner=multi?ids.map((n,k)=>`<span data-si="${g.is[k]}">${n}</span>`).join('<i class="sep"></i>'):ids[0];
+  const m=L.marker(g.ll,{icon:L.divIcon({className:'',html:big?bbH('stg'+(a?' a':'')+(multi?' multi':''),inner+stgBdgG(g.is),esc(pname(S.stages[g.is[0]]))):`<div class="pinl ${a?'a':''}${multi?' multi':''}">${ids.join('·')}</div>`,iconSize:big?[0,0]:a?[28,28]:[22,22],iconAnchor:big?(a?[Math.round(w/2)+2,16]:[Math.round(w/2),14]):a?[14,14]:[11,11]}),zIndexOffset:a?1000:500}).addTo(MAP);(MAP.__stg=MAP.__stg||[]).push({m,i:g.is[0],is:g.is});
+  if(big&&m.on)m.on('click',e=>{const t=e&&e.originalEvent&&e.originalEvent.target;const si=t&&t.closest&&t.closest('[data-si]');mapInfo('stage',si?+si.dataset.si:(a?fi:g.is[0]))})});
  const ink=getComputedStyle(document.body).getPropertyValue('--ink2').trim()||'#5F6368';
  let sel=UI.rc&&UI.rc!=='all'?ds.filter(d=>d.country===UI.rc).map(d=>stageLL(d.i)).filter(okLL):pts.slice();
  if(big){try{sel=sel.concat(mapDetail(MAP,ds,P).filter(okLL))}catch(e){console.warn(e)}}else if(pts.length>1)L.polyline(pts,{color:ink,weight:1.6,dashArray:'5 6',opacity:.8}).addTo(MAP);
@@ -11837,13 +11846,14 @@ function trDirIc(mode,a,b){const M=MODES[mode]||MODES.car;let t=0;try{t=trAng(a,
  return `<span class="mic"${tf?` style="transform:${tf}"`:''}>${ic(M[0],12,2.4)}</span><i class="dirp" style="transform:rotate(${Math.round(t)}deg)"></i>`}
 // Etappen-Nummer am Ortskern, die Unterkunft an ihrer echten Stelle (die Strecken enden weiter an der Unterkunft)
 function stagePinLL(i){const st=S.stages[i];const p=st&&byId(st.placeId);return p&&p.lat!=null&&p.lon!=null?[+p.lat,+p.lon]:stageLL(i)}
+function stgBdgG(is){const H=is.map(i=>({st:S.stages[i],d:stagesDated()[i]})).filter(o=>o.st&&o.st.stay&&o.st.stay.name&&o.d&&o.d.nights);if(!H.length)return '';return `<span class="bdg ${H.every(o=>o.st.stay.status==='gebucht')?'g':'o'}">${ic('bed',9,2.6)}</span>`}
 function stgBdg(i){const st=S.stages[i];const d=stagesDated()[i];const h=st&&st.stay;if(!h||!h.name||!d||!d.nights)return '';return `<span class="bdg ${h.status==='gebucht'?'g':'o'}">${ic('bed',9,2.6)}</span>`}
 // Liegen Nummer und Unterkunft übereinander, bekommt die Nummer ein Bett-Abzeichen und die Unterkunft wird ausgeblendet
 function bbOverlap(){const M=MAP;if(!M||!M.latLngToLayerPoint)return;const S1=M.__stg||[],S2=M.__sty||[];if(!S1.length||!S2.length)return;
  const el=m=>{try{return m.getElement?m.getElement():m._icon}catch(e){return null}};const pos=m=>{try{return M.latLngToLayerPoint(m.getLatLng())}catch(e){return null}};
  S1.forEach(o=>{const e=el(o.m);const b=e&&e.querySelector('.bb.stg');if(b)b.classList.remove('wbed')});
  S2.forEach(o=>{const e=el(o.m);if(!e)return;const p=pos(o.m);let hide=false;
-  if(p)o.is.forEach(i=>{const s=S1.find(x=>x.i===i);if(!s)return;const q=pos(s.m);if(!q||Math.hypot(p.x-q.x,p.y-q.y)>=30)return;const se=el(s.m);const b=se&&se.querySelector('.bb.stg');if(b&&b.querySelector('.bdg')){b.classList.add('wbed');hide=true}});
+  if(p)o.is.forEach(i=>{const s=S1.find(x=>(x.is||[x.i]).includes(i));if(!s)return;const q=pos(s.m);if(!q||Math.hypot(p.x-q.x,p.y-q.y)>=30)return;const se=el(s.m);const b=se&&se.querySelector('.bb.stg');if(b&&b.querySelector('.bdg')){b.classList.add('wbed');hide=true}});
   e.classList.toggle('bbhide',hide)})}
 drawMap=(d0=>function(){const r=d0.apply(this,arguments);try{if(window.L&&MAP){bbOverlap();setTimeout(bbOverlap,90);setTimeout(bbOverlap,400);if(MAP.on&&!MAP._bbo){MAP._bbo=1;MAP.on('zoomend',bbOverlap)}}}catch(e){console.warn(e)}return r})(drawMap);
 // ---------- Start ----------
