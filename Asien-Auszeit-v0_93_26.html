@@ -2061,6 +2061,35 @@ html.dark .bb .bdg{border-color:#1b1c1d;color:#111}
 .bb.stg.multi .c>span[data-si]{display:inline-block;width:16px;text-align:center}
 .bb.stg.multi .c .sep{display:inline-block;width:1.5px;height:12px;background:currentColor;opacity:.4;margin:0 3px}
 .pinl.multi{width:auto!important;padding:0 5px;border-radius:11px}
+
+/* 0.93_26 · Einlesen: erkannte Orte nach Etappe gruppiert */
+.imc{display:flex;align-items:flex-start;gap:12px;padding:12px 14px;border-top:1px solid var(--line2);box-sizing:border-box}
+.apc>.apl+.imc{border-top:0}
+.imck{width:24px;height:24px;border-radius:50%;display:inline-flex;align-items:center;justify-content:center;flex:none;margin-top:2px;box-shadow:inset 0 0 0 1.5px var(--line);color:transparent;background:none;border:0;padding:0}
+.imc.on .imck{background:var(--acc);color:var(--acct);box-shadow:none}
+.imc.dim .imt,.imc.dim .imb{opacity:.55}
+.imb{width:30px;height:30px;border-radius:50%;display:inline-flex;align-items:center;justify-content:center;flex:none;color:#fff}
+.imb.i{background:var(--idea)}.imb.a{background:var(--acc);color:var(--acct)}.imb.e{background:var(--stg);color:var(--bg)}
+html.dark .imb.i{color:#111}
+.imt{flex:1;min-width:0}.imt .n{font-size:max(8px,calc(15px - var(--fsd,0px)));font-weight:600;color:var(--ink)}.imt .s{font-size:max(8px,calc(12.5px - var(--fsd,0px)));color:var(--ink3);margin-top:1px}
+.imas{display:inline-flex;max-width:100%;box-sizing:border-box;align-items:center;gap:5px;margin-top:7px;font:600 max(8px,calc(12.5px - var(--fsd,0px))) Inter,sans-serif;color:var(--acc);background:color-mix(in srgb,var(--acc) 12%,var(--card));padding:4px 9px;border-radius:9px;border:0;cursor:pointer}
+.imas .tx{white-space:nowrap;overflow:hidden;text-overflow:ellipsis;min-width:0}
+.imas.i{color:var(--idea);background:color-mix(in srgb,var(--idea) 12%,var(--card))}
+.imas.e{color:var(--ink);background:var(--chip)}
+.imas .k{opacity:.75;font-weight:500}
+.imgh{display:flex;align-items:center;gap:8px}
+.imga{margin-left:auto;font:600 max(8px,calc(12px - var(--fsd,0px))) Inter,sans-serif;text-transform:none;letter-spacing:0;color:var(--acc);background:none;border:0;padding:6px 0;cursor:pointer}
+.imseg{display:grid;grid-template-columns:repeat(3,1fr);gap:6px;padding:10px 14px 12px 16px}
+.imseg button{border:0;border-radius:11px;background:var(--chip);color:var(--ink2);font:600 max(8px,calc(13px - var(--fsd,0px))) Inter,sans-serif;padding:9px 4px;display:flex;align-items:center;justify-content:center;gap:6px;cursor:pointer}
+.imseg button.on{background:var(--ink);color:var(--bg)}
+.impk{display:flex;gap:8px;flex-wrap:wrap;padding:10px 14px 14px 16px}
+.impk .chip.on{background:var(--ink);color:var(--bg)}
+.imno{width:30px;height:30px;border-radius:10px;background:var(--chip);color:var(--ink2);display:inline-flex;align-items:center;justify-content:center;font-size:max(8px,calc(12px - var(--fsd,0px)));font-weight:700;flex:none}
+.imno.on{background:var(--ink);color:var(--bg)}
+.imc .sanear{display:inline-block;font-size:max(8px,calc(11px - var(--fsd,0px)));font-weight:600;color:var(--acc);background:color-mix(in srgb,var(--acc) 13%,var(--card));padding:1px 7px;border-radius:8px;margin-left:4px;white-space:nowrap}
+.imgh .apt{min-width:0;overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
+.imgh .apn{flex:none}
+.imga{flex:none;white-space:nowrap}
 </style></head><body>
 <main id="main"></main>
 <button class="fab" id="fab" data-a="plus" hidden aria-label="Hinzufügen"></button>
@@ -2944,8 +2973,9 @@ function prCands(c){const out=[];S.stages.forEach((st,i)=>{if(st.gap||st.country
    Etappen-Assistent, KI-Zentrale. Arbeitet mit denselben Reisedaten wie 0.81.
    Vor der ersten Änderung eines Tages wird eine Tagessicherung angelegt.
    ====================================================== */
-const APP_VERSION='0.93_25';
+const APP_VERSION='0.93_26';
 const CHANGELOG=[
+ {v:'0.93_26',d:'13.12.2026',items:['Einlesen erkennt jetzt auch Orte: Reisetipps, Blog-Screenshots, PDF-Reiseführer oder Ortslisten über „+ › Einlesen“. Claude erkennt, ob es eine Buchung ist (dann wie bisher) oder eine Liste von Orten','Erkannte Orte stehen nach vorgeschlagener Etappe sortiert: in der Nähe einer Etappe als Ausflug mit dem nächsten freien Tag, etwas weiter weg als Idee, Städte abseits der Route als neue Etappe an passender Stelle. Schon gespeicherte Orte sind abgewählt','Je Gruppe „Alle als …“: Ausflug, Idee, auswählen oder abwählen. Ein Tipp auf den Vorschlag passt Art, Etappe und Tag einzeln an. „Übernehmen“ legt alles auf einmal an – mit Rückgängig']},
  {v:'0.93_25',d:'13.12.2026',items:['Karte: Kommt ihr zweimal an denselben Ort (z. B. Etappe 1 und 3 Hanoi), zeigt die Karte eine gemeinsame Bubble „1 | 3“ statt zwei übereinanderliegender – jede Nummer lässt sich einzeln antippen. Das Bett-Abzeichen fasst beide Unterkünfte zusammen']},
  {v:'0.93_24',d:'13.12.2026',items:['Karte: Transfer-Symbole zeigen in Fahrtrichtung – Auto, Boot, Roller und zu Fuß werden nach Westen gespiegelt, das Flugzeug dreht sich auf den Kurs. Eine kleine Spitze am Kreis zeigt genau, wohin es geht. Bus und Zug sind Frontansichten und bleiben gleich','Karte: Die Etappen-Nummer steht am Ortskern, die Unterkunft an ihrer echten Stelle. Liegen beide übereinander, bekommt die Nummer ein kleines Bett-Abzeichen (grün gebucht, gelb offen) statt die Unterkunft zu verdecken – beim Hineinzoomen trennen sie sich automatisch']},
  {v:'0.93_23',d:'13.12.2026',items:['Teilstrecke im App-Standard: Kopf mit Symbol-Kachel, Funktionskarte (Karte, Google Maps, Verbindungen, Einlesen) und Karten Fahrt, Buchung, Notiz mit Zeilen. Jede Zeile öffnet das kleine Pop-up und speichert sofort, danach geht es zurück auf die Teilstrecke – kein Formular mit Eingabekästen und kein Speichern-Knopf mehr. Weitere Teilstrecke, Verschieben und Entfernen unter •••','Von und Nach mit echter Ortssuche: oben zuletzt gesucht, dann passende Orte zur Strecke (Unterkünfte, Etappenorte, Flughäfen, Bahnhöfe, Häfen in der Nähe) und eure Orte in der Nähe. Beim Tippen echte Orte aus dem Netz, „Suchen“ auf der Tastatur sucht gründlicher. Der gewählte Ort wird mit Kartenpunkt gespeichert – Karte, Entfernung und Dauer stimmen dann genau. Freier Text geht weiterhin','Notiz-Pop-up deutlich größer und besser lesbar']},
@@ -10318,7 +10348,7 @@ LSC.add={sync:()=>{},
 function addPlaceSheet(){if(!LS.add||!UI.shBacking)LS.add={q:''};LS.add.open=true;
  sheet(`<div class="sht">Ort hinzufügen</div><div class="mut" style="margin:4px 0 12px">Suchen – danach als Idee merken, als Ausflug oder als Etappe einplanen</div>${lsBox('add','Ort, Sehenswürdigkeit, Stadt …')}`);lsPaint('add');if(LS.add.q.trim().length>=3&&!LS.add.wq)lsRun('add',LS.add.q)}
 // Hinzufügen: ein Eintrag „Ort“ statt „Ort“ und „Etappe“; Texte vollständig
-plusSheet=function(){sheet(`<div class="sht">Hinzufügen</div><div class="mut" style="margin:4px 0 14px">Ein Ablauf für alles Neue</div><div class="card g5grp">${[['book','Buchung einlesen','Mail, PDF oder Screenshot – Claude liest sie aus','plusBk'],['pin','Ort','suchen, dann als Idee, Ausflug oder Etappe','addPlace'],['img','Fotos','zu einer Etappe oder einem Transfer','mdQuickOpen'],['wallet','Ausgabe','Betrag, Währung, Kategorie','expense']].map(([i,t,s,a])=>`<button class="g5r" data-a="${a}"><span class="ic n">${ic(i,16,2)}</span><span class="sp"><span class="t">${t}</span><span class="s">${s}</span></span>${ic('chev',15,2.2)}</button>`).join('')}</div>`)};
+plusSheet=function(){sheet(`<div class="sht">Hinzufügen</div><div class="mut" style="margin:4px 0 14px">Ein Ablauf für alles Neue</div><div class="card g5grp">${[['book','Einlesen','Buchung, Reisetipps oder Ortsliste – Claude erkennt, was es ist','plusBk'],['pin','Ort','suchen, dann als Idee, Ausflug oder Etappe','addPlace'],['img','Fotos','zu einer Etappe oder einem Transfer','mdQuickOpen'],['wallet','Ausgabe','Betrag, Währung, Kategorie','expense']].map(([i,t,s,a])=>`<button class="g5r" data-a="${a}"><span class="ic n">${ic(i,16,2)}</span><span class="sp"><span class="t">${t}</span><span class="s">${s}</span></span>${ic('chev',15,2.2)}</button>`).join('')}</div>`)};
 Object.assign(window.KIA,{addPlace:()=>addPlaceSheet()});
 // Zurück vom Treffer zur Suche
 addPlaceSheet=(f0=>function(){const r=f0.apply(this,arguments);try{if(sheetOpen())UI.shRe={f:'addPlaceSheet',a:[]}}catch(e){}return r})(addPlaceSheet);
@@ -11856,6 +11886,128 @@ function bbOverlap(){const M=MAP;if(!M||!M.latLngToLayerPoint)return;const S1=M.
   if(p)o.is.forEach(i=>{const s=S1.find(x=>(x.is||[x.i]).includes(i));if(!s)return;const q=pos(s.m);if(!q||Math.hypot(p.x-q.x,p.y-q.y)>=30)return;const se=el(s.m);const b=se&&se.querySelector('.bb.stg');if(b&&b.querySelector('.bdg')){b.classList.add('wbed');hide=true}});
   e.classList.toggle('bbhide',hide)})}
 drawMap=(d0=>function(){const r=d0.apply(this,arguments);try{if(window.L&&MAP){bbOverlap();setTimeout(bbOverlap,90);setTimeout(bbOverlap,400);if(MAP.on&&!MAP._bbo){MAP._bbo=1;MAP.on('zoomend',bbOverlap)}}}catch(e){console.warn(e)}return r})(drawMap);
+// ===================== 0.93_25 · Einlesen: mehrere Orte als Ideen, Ausflüge oder Etappen =====================
+// Ein Einstieg für Buchungen, Reisetipps, Blog-Screenshots, PDFs und Ortslisten. Claude erkennt, ob es eine Buchung ist
+// (dann wie bisher) oder Orte. Erkannte Orte stehen nach vorgeschlagener Etappe gruppiert, jede Gruppe lässt sich auf einmal einstellen.
+const AI_PL_SYS=`Du liest Inhalte für eine private Reiseplanungs-App: Reisetipps, Blogartikel, Listen, Screenshots aus Karten-Apps oder Reiseführern – manchmal auch Buchungsbestätigungen. Antworte NUR mit einem JSON-Objekt, ohne Erklärung.
+Ist der Inhalt eine Buchungsbestätigung (Unterkunft, Flug, Bus, Zug, Fähre, gebuchte Tour) mit Buchungsdaten, antworte {"kind":"buchung"}.
+Sonst liste die konkreten Orte, die man besuchen oder wo man übernachten kann:
+{"kind":"orte","titel":"kurzer Titel des Inhalts","orte":[{"name":"Name, wie er üblicherweise geschrieben wird","ort":"Stadt oder Region","land":"ISO-3166 Alpha-2","typ":"kurz auf Deutsch, z. B. Höhle, Altstadt, Strand, Tempel, Stadt, Insel","lat":Zahl oder null,"lon":Zahl oder null,"stadt":true wenn es ein Ort zum Übernachten ist (Stadt, Insel, Region), sonst false,"notiz":"ein kurzer Satz aus dem Inhalt oder leer"}]}
+Höchstens 30 Orte, keine Dopplungen, keine allgemeinen Begriffe wie „Strände“ oder „Märkte“. Koordinaten nur, wenn du sie sicher kennst (3 Nachkommastellen), sonst null.`;
+async function aiPlacesRead(text,imgs){const t=String(text||'').slice(0,30000);const ctx=`Reiseplan zur Einordnung:\n${aiTripCtx()}\n\n`;
+ const content=imgs&&imgs.length?[...imgs.map(d=>({type:'image',source:{type:'base64',media_type:'image/jpeg',data:d}})),{type:'text',text:ctx+'Die Bilder sind Screenshots (bei langen Screenshots in Teilen von oben nach unten).'+(t?'\n\nZusätzlicher Text:\n'+t:'')}]:ctx+`Inhalt:\n"""\n${t}\n"""`;
+ const r=await aiCall({system:AI_PL_SYS,max:3200,timeout:imgs&&imgs.length?70000:45000,messages:[{role:'user',content}]});return {j:aiJson(r.text),usd:r.usd,model:r.model}}
+const BK_HINT=/buchungs(nummer|code|bestätigung)|bestätigungsnummer|reservierungs?(nummer|bestätigung)|booking (number|confirmation|reference|id)|confirmation (number|code)|reservation (number|code)|\bPNR\b|e-?ticket|itinerary|check-?in\s*(ab|from|:)|order (number|id)/i;
+// Einstieg: allgemeines Einlesen erkennt Orte; mit Bezug (Unterkunft, Transfer) bleibt es beim Buchungs-Einlesen
+bkStart=(s0=>function(pre){const r=s0.apply(this,arguments);try{if(!pre){const t=$('#sheet .sht');if(t)t.textContent='Einlesen';const m=$('#sheet .mut');if(m)m.innerHTML=`Buchung, Reisetipps oder eine Liste von Orten – PDF, Mail, Screenshot oder kopierter Text. ${aiKey()?'Claude erkennt, was es ist.':'Orte und Screenshots erkennt nur Claude – dafür einen Claude-Schlüssel eintragen.'}`;const ta=$('#bkT');if(ta)ta.placeholder='Buchungsbestätigung, Blog-Artikel oder Ortsliste einfügen …';try{shSize()}catch(e){}}}catch(e){}return r})(bkStart);
+bkRun=(r0=>async function(o){if(UI.bkPre||!aiKey())return r0.apply(this,arguments);
+ let text='',imgs=null,name='';
+ try{bkWait('Lese den Inhalt …');
+  if(o.files){const im=o.files.filter(f=>/^image\//.test(f.type||'')||/\.(png|jpe?g|webp|heic)$/i.test(f.name||''));
+   if(im.length){const parts=[];for(const f of im.slice(0,6)){parts.push(...await bkImgParts(f));if(parts.length>=8)break}imgs=parts.slice(0,8);name=im.length>1?im.length+' Screenshots':(im[0].name||'Screenshot')}
+   else{const f=o.files[0];const nm=f.name||'Datei',ty=f.type||'';let r;if(/pdf/i.test(ty)||/\.pdf$/i.test(nm))r=await bkPdfText(await f.arrayBuffer());else{const raw=await f.text();if(/\.eml$|rfc822/i.test(nm+ty))r={text:bkEml(raw)};else if(/html/i.test(ty)||/\.html?$/i.test(nm))r=bkHtmlText(raw);else r={text:raw}}text=r.text||'';name=nm}}
+  else{text=String(o.text||'');name='Eingefügter Text'}
+  let strong=false;if(!imgs){try{const b=parseBooking(text,[]);strong=BK_HINT.test(text)||!!(b.code||b.cin)}catch(e){strong=BK_HINT.test(text)}}
+  if(strong)return r0.apply(this,arguments);
+  bkWait('Claude liest den Inhalt … (einige Sekunden)');
+  const r=await aiPlacesRead(text,imgs);const j=r.j||{};
+  if(j.kind!=='orte'||!Array.isArray(j.orte)||!j.orte.length)return r0.apply(this,arguments);
+  await imPrep(j,{usd:r.usd,name,title:String(j.titel||'').slice(0,60)});imReview()}
+ catch(e){sheet(`<div class="sht">Einlesen</div><div class="small" style="color:var(--err);margin:10px 2px;line-height:1.5">${esc(e.message||String(e))}</div>${btns(`<button class="btn" style="flex:1" data-a="bkStart">Erneut versuchen</button>`,`<button class="btn gh" data-a="close">Schließen</button>`)}`)}})(bkRun);
+
+// ---------- Vorschläge: Etappe in der Nähe → Ausflug (mit freiem Tag), weiter weg → Idee, Stadt abseits der Route → neue Etappe ----------
+const IM_GRP_KM=80,IM_EX_KM=45;
+function imStages(){return stagesDated().filter(d=>!d.gap).map(d=>({d,i:d.i,st:S.stages[d.i],p:byId(S.stages[d.i].placeId)})).filter(o=>o.p&&o.p.lat!=null)}
+function imInsertAfter(x){const A=imStages();if(!A.length)return -1;let best={after:A[A.length-1].i,c:hav(A[A.length-1].p,x)};
+ for(let k=0;k<A.length-1;k++){const a=A[k],b=A[k+1];const c=hav(a.p,x)+hav(x,b.p)-hav(a.p,b.p);if(c<best.c)best={after:a.i,c}}
+ const c0=hav(x,A[0].p);if(c0<best.c)best={after:-1,c:c0};return best.after}
+function imFree(i){try{return (rqInfo(i).free||[]).slice()}catch(e){return []}}
+function imDup(x){const n=norm(x.name);return S.places.find(p=>p.country!=='_ext'&&(norm(p.name)===n||(p.lat!=null&&x.lat!=null&&hav(p,x)<0.4&&(norm(p.name).includes(n)||n.includes(norm(p.name))))))}
+async function imPrep(j,meta){const L=(j.orte||[]).slice(0,30).map(x=>{const la=x.lat==null||x.lat===''?NaN:+x.lat,lo=x.lon==null||x.lon===''?NaN:+x.lon;
+  return {name:String(x.name||'').trim().slice(0,80),ort:String(x.ort||'').slice(0,60),cc:/^[A-Z]{2}$/i.test(x.land||'')?String(x.land).toUpperCase():null,typ:String(x.typ||'').slice(0,30),lat:isFinite(la)&&Math.abs(la)<=90?la:null,lon:isFinite(lo)&&Math.abs(lo)<=180?lo:null,town:!!x.stadt,note:String(x.notiz||'').slice(0,240)}}).filter(x=>x.name);
+ const miss=L.filter(x=>x.lat==null);
+ if(miss.length){bkWait('Suche die Orte auf der Karte …');const ref=(()=>{const A=imStages();return A.length?A[Math.floor(A.length/2)].p:null})();
+  await Promise.all(miss.map(async x=>{try{const r=await Promise.race([photon([x.name,x.ort].filter(Boolean).join(' '),ref),new Promise((_,rj)=>setTimeout(()=>rj(new Error('t')),9000))]);const h=(r||[]).find(o=>o.lat!=null&&(!x.cc||!lsCC(o)||lsCC(o)===x.cc))||null;if(h){x.lat=+h.lat;x.lon=+h.lon;x.cc=x.cc||lsCC(h)}}catch(e){}}))}
+ const used={};L.forEach(x=>{const dp=imDup(x);x.dup=dp?pState(dp):null;
+  if(x.lat==null){x.t='i';x.g='none';x.on=false;return}
+  let best=null;imStages().forEach(o=>{const km=hav(o.p,x);if(!best||km<best.km)best={i:o.i,km}});x.km=best?best.km:null;x.si=best?best.i:null;
+  if(best&&best.km<=IM_GRP_KM){x.g='s'+best.i;if(best.km<=IM_EX_KM&&(stagesDated()[best.i]||{}).nights>=1&&!x.town||best.km<=IM_EX_KM&&x.town&&best.km>8){x.t='a';if(!x.dup){const fr=imFree(best.i).filter(f=>!(used[best.i]||[]).includes(f));x.day=fr[0]||null;if(x.day)(used[best.i]=used[best.i]||[]).push(x.day)}else x.day=null}else x.t='i'}
+  else{x.g='far';if(x.town){x.t='e';x.after=imInsertAfter(x);x.n=2}else x.t='i'}
+  x.on=!x.dup});
+ UI.im={L,meta}}
+// ---------- Prüfblatt ----------
+const IM_T={i:'Idee',a:'Ausflug',e:'Etappe'};
+function imGroups(){const U=UI.im;const G=[];const add=(k,t)=>{let g=G.find(x=>x.k===k);if(!g){g={k,t,n:[]};G.push(g)}return g};
+ const no=stageNo();imStages().forEach(o=>{if(U.L.some(x=>x.g==='s'+o.i))add('s'+o.i,`Etappe ${no[o.st.id]} · ${esc(pname(o.st))}`)});
+ U.L.forEach((x,k)=>{if(x.g==='far')add('far','Nicht auf der Route');else if(x.g==='none')add('none','Ohne Position')});
+ U.L.forEach((x,k)=>{const g=G.find(o=>o.k===x.g);if(g)g.n.push(k)});return G}
+function imLab(x){const no=stageNo();if(x.t==='a'){const st=S.stages[x.si];return `Ausflug → Etappe ${st?no[st.id]:'?'}<span class="k"> · ${x.day?dl(pd(x.day)):'ohne Tag'}</span>`}
+ if(x.t==='e'){const st=S.stages[x.after];return `Neue Etappe ${x.after<0?'am Anfang':'nach '+(st?no[st.id]:'?')}<span class="k"> · ${nN(x.n||2)}</span>`}return `Idee<span class="k"> · ${esc(x.cc?country(x.cc).name:'ohne Land')}</span>`}
+function imRow(x,k){const ico={i:ic('bulb',15,2.3),a:ic('pin',14,2.4),e:ic('route',14,2.4)};const ref=x.si!=null&&S.stages[x.si]?pname(S.stages[x.si]):'';
+ const sub=x.dup?`schon gespeichert · ${esc(x.dup==='Eingeplant'?'Ausflug':x.dup)}`:x.lat==null?'Position nicht gefunden':[esc(x.typ||''),x.km!=null&&ref?`${Math.round(x.km).toLocaleString('de-DE')} km von ${esc(ref)}`:''].filter(Boolean).join(' · ');
+ return `<div class="imc ${x.on?'on':''} ${x.dup||x.lat==null?'dim':''}"><button class="imck" data-a="imTg" data-n="${k}" aria-label="${x.on?'Abwählen':'Auswählen'}" ${x.lat==null?'disabled':''}>${ic('check',13,3)}</button><span class="imb ${x.t}">${ico[x.t]}</span><div class="imt"><div class="n">${esc(x.name)}</div><div class="s">${sub}</div>${x.lat==null?'':`<button class="imas ${x.t}" data-a="imEd" data-n="${k}"><span class="tx">${imLab(x)}</span>${ic('chev',12,2.4)}</button>`}</div></div>`}
+function imReview(){const U=UI.im;if(!U)return;const G=imGroups();const n=U.L.filter(x=>x.on).length;const tot=U.L.length;
+ const grpAct=g=>g.k==='none'?'':`<button class="imga" data-a="imGrp" data-g="${g.k}">Alle ${g.k==='far'?'einstellen':'als …'} ▾</button>`;
+ const body=G.map(g=>`<div class="card apc"><div class="apl imgh"><span class="apt">${g.t}</span><span class="apn">${g.n.length}</span>${grpAct(g)}</div>${g.n.map(k=>imRow(U.L[k],k)).join('')}</div>`).join('');
+ sheet(`<div class="sht">${tot} ${tot===1?'Ort':'Orte'} erkannt</div><span class="imm" hidden></span>${body}${btns(`<button class="btn p" style="flex:1" data-a="imApply" ${n?'':'disabled'}>${n?`${n} übernehmen`:'Nichts ausgewählt'}</button>`,`<button class="btn" data-a="close">Abbrechen</button>`)}`);
+ try{const sh=$('#sheet');const hd=sh.querySelector('.shhead');const t0=hd&&hd.querySelector('.sht');if(hd&&t0){const H=document.createElement('div');H.innerHTML=apPgh('spark',`${tot} ${tot===1?'Ort':'Orte'} erkannt`,[esc(U.meta.title||U.meta.name||''),U.meta.usd!=null?'Claude · '+cents(U.meta.usd):''],'');const ph=H.firstElementChild;ph.classList.add('shpg');ph.setAttribute('data-shh','1');ph.querySelector('.t').classList.add('sht');t0.replaceWith(ph)}sh.classList.add('imsh');shSize();shStack()}catch(e){console.warn(e)}
+ UI.shRe={f:'imReview',a:[]}}
+function imBack(){const B=UI.shBack[UI.shBack.length-1];if(B&&B.re&&B.re.f==='imReview')UI.shBack.pop();const b0=UI.shBacking;UI.shBacking=true;try{imReview()}finally{UI.shBacking=b0}}
+function imRefresh(){const s=$('#sheet');const y=s?s.scrollTop:0;const b0=UI.shBacking;UI.shBacking=true;try{imReview()}finally{UI.shBacking=b0}const s2=$('#sheet');if(s2)s2.scrollTop=y}
+// Gruppe auf einmal einstellen
+function imGrpSheet(gk){const U=UI.im;if(!U)return;const G=imGroups().find(g=>g.k===gk);if(!G)return;
+ const R=[];if(gk!=='far')R.push(row({icn:'pin',t:'Alle als Ausflug',s:'zu dieser Etappe, freie Tage der Reihe nach',a:`data-a="imGrpSet" data-g="${gk}" data-v="a"`}));
+ R.push(row({icn:'bulb',t:'Alle als Idee',s:'nur merken, später einplanen',a:`data-a="imGrpSet" data-g="${gk}" data-v="i"`}));
+ if(gk==='far')R.push(row({icn:'route',t:'Städte als neue Etappe',s:'Orte zum Übernachten an passender Stelle einfügen',a:`data-a="imGrpSet" data-g="${gk}" data-v="e"`}));
+ R.push(row({icn:'check',t:'Alle auswählen',a:`data-a="imGrpSet" data-g="${gk}" data-v="on"`}),row({icn:'x',t:'Alle abwählen',a:`data-a="imGrpSet" data-g="${gk}" data-v="off"`}));
+ sheet(`<div class="sht">${G.t.replace(/<[^>]+>/g,'')} · alle</div><div class="mut" style="margin:4px 0 14px">${G.n.length} ${G.n.length===1?'Ort':'Orte'}</div><div class="card">${R.join('')}</div>`)}
+function imGrpSet(gk,v){const U=UI.im;if(!U)return;const used={};U.L.forEach((x,k)=>{if(x.g!==gk||x.lat==null)return;
+  if(v==='on'){x.on=true;return}if(v==='off'){x.on=false;return}
+  if(v==='a'&&x.si!=null){x.t='a';x.on=x.on||!x.dup;if(x.on){const fr=imFree(x.si).filter(f=>!(used[x.si]||[]).includes(f));x.day=fr[0]||null;if(x.day)(used[x.si]=used[x.si]||[]).push(x.day)}else x.day=null}
+  else if(v==='i'){x.t='i';x.on=x.on||!x.dup}
+  else if(v==='e'){if(x.town){x.t='e';x.after=x.after!=null?x.after:imInsertAfter(x);x.n=x.n||2;x.on=x.on||!x.dup}}});imBack()}
+// Einen Ort anpassen: Art, Etappe, Tag bzw. Position und Nächte
+function imEdit(k){const U=UI.im;const x=U&&U.L[k];if(!x)return;UI.imK=k;const no=stageNo();const A=imStages();
+ const seg3=`<div class="imseg">${['i','a','e'].map(t=>`<button class="${x.t===t?'on':''}" data-a="imSetT" data-v="${t}">${t==='i'?ic('bulb',15,2.3):t==='a'?ic('pin',14,2.4):ic('route',14,2.4)}${IM_T[t]}</button>`).join('')}</div>`;
+ let more='';
+ if(x.t==='a'){const L=A.map(o=>({o,km:hav(o.p,x)})).sort((a,b)=>a.km-b.km).slice(0,6);
+  more=`<div class="card apc"><div class="apl"><span class="apt">Zu welcher Etappe</span></div>${L.map(({o,km},n)=>{const fr=imFree(o.i).length;return `<button class="imc ${x.si===o.i?'on':''}" style="align-items:center;width:100%;text-align:left;background:none;border-left:0;border-right:0;border-bottom:0;font:inherit;color:inherit" data-a="imSetS" data-i="${o.i}"><span class="imno ${x.si===o.i?'on':''}">${no[o.st.id]}</span><div class="imt"><div class="n">${esc(pname(o.st))}${n===0?' <span class="sanear">am nächsten</span>':''}</div><div class="s">${Math.round(km).toLocaleString('de-DE')} km · ${dl(o.d.from)} – ${dl(o.d.to)} · ${fr?fr+(fr===1?' Tag':' Tage')+' frei':'ohne freien Tag'}</div></div><span class="imck">${ic('check',13,3)}</span></button>`}).join('')}</div>`;
+  const D=x.si!=null?stayDays(stagesDated()[x.si]).map(d=>iso(d)):[];const fr=new Set(imFree(x.si));
+  more+=`<div class="card apc"><div class="apl"><span class="apt">Tag</span><span class="apn">optional</span></div><div class="impk">${D.map(d=>`<button class="chip ${x.day===d?'on':''}" data-a="imSetD" data-d="${d}">${dl(pd(d))}${fr.has(d)?'':' ·'}</button>`).join('')}<button class="chip ${!x.day?'on':''}" data-a="imSetD" data-d="">ohne Tag</button></div></div>`}
+ else if(x.t==='e'){const L=[{i:-1,t:'Ganz an den Anfang',s:''}].concat(A.map(o=>({i:o.i,t:`nach ${no[o.st.id]} ${pname(o.st)}`,s:`${dl(o.d.from)} – ${dl(o.d.to)}`})));const best=imInsertAfter(x);
+  more=`<div class="card apc"><div class="apl"><span class="apt">Einfügen</span></div>${L.map(o=>`<button class="imc ${x.after===o.i?'on':''}" style="align-items:center;width:100%;text-align:left;background:none;border-left:0;border-right:0;border-bottom:0;font:inherit;color:inherit" data-a="imSetA" data-i="${o.i}"><div class="imt"><div class="n">${esc(o.t)}${o.i===best?' <span class="sanear">passt am besten</span>':''}</div>${o.s?`<div class="s">${o.s}</div>`:''}</div><span class="imck">${ic('check',13,3)}</span></button>`).join('')}</div>
+   <div class="card apc"><div class="apl"><span class="apt">Nächte</span></div><div class="impk">${[0,1,2,3,4,5].map(n=>`<button class="chip ${(x.n??2)===n?'on':''}" data-a="imSetN" data-v="${n}">${n===0?'Durchreise':n}</button>`).join('')}</div></div>`}
+ else more=`<div class="card apc"><div class="apl"><span class="apt">Idee</span></div><div class="imt" style="padding:12px 16px 14px"><div class="s" style="font-size:max(8px,calc(13px - var(--fsd,0px)));line-height:1.45">Wird als Idee gespeichert${x.cc?' in '+esc(country(x.cc).name):''} – später als Ausflug oder Etappe einplanen.</div></div></div>`;
+ sheet(`<div class="sht">${esc(x.name)}</div><span class="imm" hidden></span><div class="card apc"><div class="apl"><span class="apt">Art</span></div>${seg3}</div>${more}${btns(`<button class="btn p" style="flex:1" data-a="imEdOk">Fertig</button>`)}`);
+ try{const sh=$('#sheet');const hd=sh.querySelector('.shhead');const t0=hd&&hd.querySelector('.sht');if(hd&&t0){const H=document.createElement('div');H.innerHTML=apPgh(x.t==='i'?'bulb':x.t==='e'?'route':'pin',esc(x.name),[esc(x.typ||''),esc(x.cc?country(x.cc).name:''),x.note?'':''],x.t==='a'?'ex':'');const ph=H.firstElementChild;ph.classList.add('shpg');ph.setAttribute('data-shh','1');ph.querySelector('.t').classList.add('sht');t0.replaceWith(ph)}sh.classList.add('imsh');shSize();shStack()}catch(e){}}
+function imEdRe(){const s=$('#sheet');const y=s?s.scrollTop:0;const b0=UI.shBacking;UI.shBacking=true;try{imEdit(UI.imK)}finally{UI.shBacking=b0}const s2=$('#sheet');if(s2)s2.scrollTop=y}
+// Übernehmen
+function imApply(){const U=UI.im;if(!U)return;const sel=U.L.filter(x=>x.on&&x.lat!=null);if(!sel.length)return;
+ const snap=JSON.stringify({stages:S.stages,places:S.places});const cnt={i:0,a:0,e:0};const ids=[];
+ const sid=i=>S.stages[i]?S.stages[i].id:null;sel.forEach(x=>{x._sid=x.t==='a'?sid(x.si):null;x._aid=x.t==='e'&&x.after>=0?sid(x.after):null});
+ const rs=rateSoon;rateSoon=()=>{};
+ try{sel.forEach(x=>{const p=newPlace({name:x.name,lat:x.lat,lon:x.lon,cc:x.cc,region:x.ort},'wei');if(x.note)p.note=x.note;p.src={k:'imp',l:U.meta.title||U.meta.name||''};ids.push(p.id);x._pid=p.id});
+  sel.filter(x=>x.t==='a').forEach(x=>{const p=byId(x._pid);const i=S.stages.findIndex(s=>s.id===x._sid);const st=S.stages[i];if(!p||!st){cnt.i++;return}UI._exStage=st.id;attachTo(p,st.placeId);UI._exStage=null;p.planned=x.day||null;cnt.a++});
+  sel.filter(x=>x.t==='e').forEach(x=>{const after=x._aid?S.stages.findIndex(s=>s.id===x._aid):-1;const ok=addStageAt(x._pid,after,x.n??2);if(ok)cnt.e++;else cnt.i++});
+  sel.filter(x=>x.t==='i').forEach(()=>cnt.i++)}
+ finally{rateSoon=rs}
+ try{ensureCountries()}catch(e){}save();try{rateSoon(ids)}catch(e){}UI.im=null;closeSheet();render();
+ UI.undo=()=>{const o=JSON.parse(snap);S.stages=o.stages;S.places=o.places;save();render()};
+ const parts=[cnt.a&&`${cnt.a} ${cnt.a===1?'Ausflug':'Ausflüge'}`,cnt.e&&`${cnt.e} ${cnt.e===1?'Etappe':'Etappen'}`,cnt.i&&`${cnt.i} ${cnt.i===1?'Idee':'Ideen'}`].filter(Boolean).join(', ');
+ toast(`Übernommen: ${parts}. <button class="tb" data-a="undo">Rückgängig</button>`,7000)}
+Object.assign(window.KIA,{
+ imTg:(el)=>{const x=UI.im&&UI.im.L[+el.dataset.n];if(!x||x.lat==null)return;x.on=!x.on;imRefresh()},
+ imEd:(el)=>imEdit(+el.dataset.n),
+ imGrp:(el)=>imGrpSheet(el.dataset.g),
+ imGrpSet:(el)=>imGrpSet(el.dataset.g,el.dataset.v),
+ imSetT:(el)=>{const x=UI.im&&UI.im.L[UI.imK];if(!x)return;const v=el.dataset.v;if(v==='a'){if(x.si==null){const A=imStages();let b=null;A.forEach(o=>{const km=hav(o.p,x);if(!b||km<b.km)b={i:o.i,km}});x.si=b?b.i:null}if(x.si==null)return;if(x.t!=='a')x.day=imFree(x.si)[0]||null}
+  if(v==='e'){if(x.after==null)x.after=imInsertAfter(x);x.n=x.n??2}x.t=v;x.on=true;imEdRe()},
+ imSetS:(el)=>{const x=UI.im&&UI.im.L[UI.imK];if(!x)return;const i=+el.dataset.i;if(x.si!==i){x.si=i;x.day=imFree(i)[0]||null}imEdRe()},
+ imSetD:(el)=>{const x=UI.im&&UI.im.L[UI.imK];if(!x)return;x.day=el.dataset.d||null;imEdRe()},
+ imSetA:(el)=>{const x=UI.im&&UI.im.L[UI.imK];if(!x)return;x.after=+el.dataset.i;imEdRe()},
+ imSetN:(el)=>{const x=UI.im&&UI.im.L[UI.imK];if(!x)return;x.n=+el.dataset.v;imEdRe()},
+ imEdOk:()=>imBack(),
+ imApply:()=>imApply()});
 // ---------- Start ----------
 applyTheme();
 (function start(){let raw=null;try{raw=localStorage.getItem(STORE)}catch(e){}
