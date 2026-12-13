@@ -1957,8 +1957,8 @@ body.pgpop .hd.pgh>.hdt{min-width:0}
 /* 0.93_13: Etappenkarte – jede Kategorie eine eigene Box (K1); Etappennummer in der Kontur der Symbol-Kacheln */
 .rqcard{background:transparent!important;border:0!important;box-shadow:none!important;border-radius:0!important;overflow:visible!important;display:flex;flex-direction:column;gap:10px}
 .rqcard>.rqhd{background:var(--card);border:1px solid var(--line);border-radius:20px;overflow:hidden}
-.rqcard>.rqsec{background:var(--card);border:1px solid var(--line)!important;border-radius:18px;padding:12px 14px 12px 16px}
-.rqcard>.rqsec>.rqr+.rqr{border-top:1px solid var(--line2)}
+:is(.rqcard,.rqcard>.rqbody)>.rqsec{background:var(--card);border:1px solid var(--line)!important;border-radius:18px;padding:12px 14px 12px 16px}
+:is(.rqcard,.rqcard>.rqbody)>.rqsec>.rqr+.rqr{border-top:1px solid var(--line2)}
 .rqno{border-radius:11px!important}
 .sgnoic{border-radius:13px!important}
 /* 0.93_15: Etappe hinzufügen – Stelle als Liste, Durchreise */
@@ -2018,10 +2018,18 @@ body.orqon #main>#lsr-add~*{display:none!important}
 .g6cap:not(.card *):has(+.card) .g6inf{margin:-8px -6px -8px auto}
 /* schon vorhandene Titel in der Box bekommen dieselbe Linie */
 .apc:not(.apleg)>.apl:first-child{min-height:0;padding:13px 12px 10px 16px;border-bottom:1px solid var(--line2)}
-.rqcard>.rqsec>.rqlb{margin:-12px -14px 0 -16px;padding:13px 14px 10px 16px;border-bottom:1px solid var(--line2)}
-.rqcard>.rqsec>.rqlb+*{margin-top:6px}
+:is(.rqcard,.rqcard>.rqbody)>.rqsec>.rqlb{margin:-12px -14px 0 -16px;padding:13px 14px 10px 16px;border-bottom:1px solid var(--line2)}
+:is(.rqcard,.rqcard>.rqbody)>.rqsec>.rqlb+*{margin-top:6px}
 /* Übersicht: Kachelreihe ohne „Mehr“ */
 .car.hmore{margin-top:14px}
+
+/* 0.93_20 · Rückseite: Etappenkopf bleibt stehen, nur der Teil darunter dreht sich */
+.rqface{perspective:1400px}
+.rqbody{display:flex;flex-direction:column;gap:10px;transform-origin:50% 40%;backface-visibility:hidden}
+.rqback>.rqbody{gap:12px}
+.rqback>.rqhd{background:var(--card);border:1px solid var(--line);border-radius:20px;overflow:hidden;padding-bottom:0;margin:0}
+.rqback>.rqbody>.rqhc .rqbh{padding:10px 10px 4px 12px}
+.rqback>.rqbody>.card{margin:0}
 </style></head><body>
 <main id="main"></main>
 <button class="fab" id="fab" data-a="plus" hidden aria-label="Hinzufügen"></button>
@@ -2905,8 +2913,9 @@ function prCands(c){const out=[];S.stages.forEach((st,i)=>{if(st.gap||st.country
    Etappen-Assistent, KI-Zentrale. Arbeitet mit denselben Reisedaten wie 0.81.
    Vor der ersten Änderung eines Tages wird eine Tagessicherung angelegt.
    ====================================================== */
-const APP_VERSION='0.93_19';
+const APP_VERSION='0.93_20';
 const CHANGELOG=[
+ {v:'0.93_20',d:'13.12.2026',items:['Route, Rückseiten: Oben steht jetzt derselbe Etappenkopf wie auf der Vorderseite – Nummer, Name, Flagge, Datum und die Reiter, der geöffnete ist hervorgehoben. Beim Umschalten dreht sich nur der Teil darunter. So ist auch nach dem Wischen über das Band immer klar, welche Etappe man sieht','Ausflüge: „N Tage ohne Ausflug“ steht vorne und in der Ausflugskarte immer ganz oben, darunter die Ausflüge. Bei mehr als drei Ausflügen kommt „N weitere“ ans Ende']},
  {v:'0.93_19',d:'13.12.2026',items:['Gruppentitel einheitlich in der Box: Steht ein Titel über einer einzelnen Karte (z. B. Offen, Einstellungen, Checklisten, Orte-Listen, Geld, Prognose), ist er jetzt deren Kopfzeile – klein in Großbuchstaben, mit etwas Luft und einer feinen Linie darunter. Titel, die schon in der Box standen (Etappenkarte, Etappen-Seite), haben dieselbe Linie','Über Kachelreihen (Aufgaben, Stufe) bleibt der Titel darüber; das „Mehr“ über den Kacheln der Übersicht entfällt']},
  {v:'0.93_18',d:'13.12.2026',items:['Route: Der Zeitstrahl steht jetzt in der Kopfzeile unter Datum und Etappen, „offen ›“ wieder daneben. Die eigene Box entfällt, die Etappenkarte rückt nach oben. Wischen, Zoom per Flagge und Blase wie bisher','Orte: Suche direkt auf der Seite – ins Feld tippen zeigt sofort eure passenden Orte und neue Treffer aus dem Netz, ohne Pop-up und zweites Suchfeld. × oder leeres Feld zeigt wieder die Liste, beim Öffnen des Feldes erscheinen die letzten Suchen']},
  {v:'0.93_17',d:'13.12.2026',items:['Übersicht und Route: Überschrift und Zeile darunter stehen jetzt auf derselben Höhe wie bei Orte und Geld – die Knöpfe rechts machen den Kopf nicht mehr höher']},
@@ -10968,21 +10977,26 @@ function rqCats(i){const I=rqInfo(i);const {d,st}=I;const C=[];
  if(I.nx>=0){const L=legsOf(S.stages[I.nx]);C.push({k:'t',icn:L.length?(MODES[L[0].mode]||MODES.car)[0]:'walk',lab:'Weiterreise',w:1,st:I.W})}
  return C}
 function rqPills(i,on){const C=rqCats(i);return `<span class="rqq" style="--n:${C.length}">${C.map(c=>`<button class="rqp${c.w?' w':''}${on===c.k?' on':''}" data-a="rqFlip" data-k="${c.k}" aria-label="${c.lab}: ${RBQ_L[c.st]}">${ic(c.icn,14,2)}${c.n?`<b>${c.n}</b>`:''}${rqSt(c.st,14)}</button>`).join('')}</span>`}
+// Etappenkopf – vorne und auf jeder Rückseite gleich (0.93_20)
+function rqHd(i,on){const I=rqInfo(i);const {d,st}=I;const c=st.country;const no=stageNo()[st.id];
+ return `<div class="rqhd"><div class="rqh" role="button" data-a="stage" data-k="${i}"><span class="rqno">${no}</span><span class="sp"><span class="rqnm">${esc(pname(st))} <span class="rqflg">${flag(c)}</span></span><span class="rqdt">${dl(d.from)} – ${dl(d.to)} · ${d.nights?nN(d.nights):'Durchreise'}${st.pinFrom||st.pinTo?` <span class="rqlk" title="Datum fixiert">${ic('lock',12,2.2)}</span>`:''}</span></span><span class="rqchv">${ic('chev',18)}</span></div><div class="rqqr">${rqPills(i,on)}</div></div>`}
 function rqCard(i){const I=rqInfo(i);const {d,st}=I;const c=st.country;const no=stageNo()[st.id];
- let h=`<div class="rqhd"><div class="rqh" role="button" data-a="stage" data-k="${i}"><span class="rqno">${no}</span><span class="sp"><span class="rqnm">${esc(pname(st))} <span class="rqflg">${flag(c)}</span></span><span class="rqdt">${dl(d.from)} – ${dl(d.to)} · ${d.nights?nN(d.nights):'Durchreise'}${st.pinFrom||st.pinTo?` <span class="rqlk" title="Datum fixiert">${ic('lock',12,2.2)}</span>`:''}</span></span><span class="rqchv">${ic('chev',18)}</span></div><div class="rqqr">${rqPills(i)}</div></div>`;
+ const hd=rqHd(i);let h='';
  if(rqPrev(i)<0&&legsOf(st).length)h+=rqSec('Anreise',rqTrRow(i,true,'ta'));
  if(I.EN)h+=rqSec('Einreise',rqRow({icn:'flag',t:`Einreise ${esc(country(c).name)}`,s:`${I.EN.dn} von ${I.EN.n} erledigt`,st:I.EN.dn===I.EN.n?'bezahlt':'offen',a:'data-a="rqFlip" data-k="e"'}));
  if(d.nights){const y=st.stay||{};const v=y.name?eurOf(y):null;
   h+=rqSec('Unterkunft',y.name?rqRow({icn:'bed',t:esc(y.name),s:`${nN(d.nights)}${v!=null?' · '+eur(v):''}`,st:I.U,a:'data-a="rqFlip" data-k="u"'})
    :rqRow({icn:'bed',e:1,t:'noch keine',s:'eintragen oder Vorschläge holen',st:'offen',a:'data-a="rqFlip" data-k="u"'}))}
- {const MX=3;let b=I.E.slice(0,MX).map(({x,s})=>rqExRow(x,s)).join('');const more=I.E.length-MX;
-  if(more>0||I.free.length)b+=rqRow({icn:more>0?'more':'cal',e:1,t:[more>0?`${more} weitere`:'',I.free.length?`${I.free.length} ${I.free.length===1?'Tag':'Tage'} ohne Ausflug`:''].filter(Boolean).join(' · '),s:more>0?'':I.free.slice(0,3).map(f=>dl(pd(f))).join(', ')+(I.free.length>3?' …':''),st:I.free.length?'offen':null,a:'data-a="rqFlip" data-k="a"'});
+ {const MX=3;let b='';const more=I.E.length-MX;
+  if(I.free.length)b+=rqRow({icn:'cal',e:1,t:`${I.free.length} ${I.free.length===1?'Tag':'Tage'} ohne Ausflug`,s:I.free.slice(0,3).map(f=>dl(pd(f))).join(', ')+(I.free.length>3?' …':''),st:'offen',a:'data-a="rqFlip" data-k="a"'});
+  b+=I.E.slice(0,MX).map(({x,s})=>rqExRow(x,s)).join('');
+  if(more>0)b+=rqRow({icn:'more',e:1,t:`${more} weitere`,s:'',st:null,a:'data-a="rqFlip" data-k="a"'});
   if(!b)b=rqRow({icn:'pin',e:1,t:'keine Ausflüge',s:d.nights>1?'':'bei einer Nacht meist nicht nötig',a:'data-a="rqFlip" data-k="a"'});
   const kU=d.nights&&!(st.stay&&st.stay.name),kA=I.free.length>0;
   if(kU||kA)b+=`<div class="rqki">${kU?`<button data-a="hoOpen" data-k="${i}">${ic('spark',15,2)}Unterkunft finden</button>`:''}${kA?`<button data-a="exOpen" data-k="${i}">${ic('spark',15,2)}Ausflüge finden</button>`:''}</div>`;
   h+=rqSec('Ausflüge',b,I.E.length||null)}
  if(I.nx>=0)h+=rqSec('Weiterreise',rqTrRow(I.nx,false,'t'));
- return `<span class="rqpk l${rqPrev(i)<0?' x':''}"></span><span class="rqpk r${I.nx<0?' x':''}"></span><div class="card rqcard rqface">${h}</div>`}
+ return `<span class="rqpk l${rqPrev(i)<0?' x':''}"></span><span class="rqpk r${I.nx<0?' x':''}"></span><div class="card rqcard rqface">${hd}<div class="rqbody">${h}</div></div>`}
 function rqExRow(x,s){const v=x.tt?eurOf(x.tt):null;return rqRow({icn:'pin',t:esc(x.name),s:`${x.planned?dl(pd(x.planned)):'noch ohne Tag'}${v!=null?' · '+eur(v):''}`,st:s,a:`data-a="place" data-k="${x.id}"`})}
 // ---------- Rückseite: eine Kategorie der Etappe, Band und Kopf bleiben stehen ----------
 function rqHas(i,k){if(!k)return true;return rqCats(i).some(c=>c.k===k)||(k==='ta'&&rqPrev(i)<0&&legsOf(S.stages[i]).length>0)}
@@ -11006,9 +11020,9 @@ function rqFace(i){if(RBQ.flip&&!rqHas(i,RBQ.flip))RBQ.flip=null;return RBQ.flip
 const rqReduce=()=>{try{return matchMedia('(prefers-reduced-motion: reduce)').matches}catch(e){return false}};
 function rqFlipTo(k,dir){const cw=$('#rqcw');const i=rqIdx();if(!cw||i<0)return;k=k||null;
  const swap=()=>{RBQ.flip=k;cw.innerHTML=rqFace(i);try{dcFitAll(cw)}catch(e){}const r=cw.getBoundingClientRect();if(r.top<0)window.scrollBy(0,r.top-90)};
- const f=cw.querySelector('.rqface');if(!f||rqReduce()){swap();return}
+ const fb=()=>cw.querySelector('.rqface>.rqbody')||cw.querySelector('.rqface');const f=fb();if(!f||rqReduce()){swap();return}
  const g=dir||(k?1:-1);f.style.transition='transform .14s ease-in';f.style.transform=`rotateY(${90*g}deg)`;
- setTimeout(()=>{swap();const n=cw.querySelector('.rqface');if(!n)return;n.style.transition='none';n.style.transform=`rotateY(${-90*g}deg)`;
+ setTimeout(()=>{swap();const n=fb();if(!n)return;n.style.transition='none';n.style.transform=`rotateY(${-90*g}deg)`;
   requestAnimationFrame(()=>requestAnimationFrame(()=>{n.style.transition='transform .18s ease-out';n.style.transform=''}))},140)}
 // Verlauf: Rückseite ist eine Ebene – Zurück-Taste dreht die Karte zurück
 function rqHist(k){try{const s=history.state||{};const id=RBQ.id;
@@ -11265,8 +11279,9 @@ rqBack=function(i,k){const I=rqInfo(i);const {d,st}=I;let more='',fns=[],body=''
  else if(k==='t'||k==='ta'){const j=k==='t'?I.nx:i;const L=legsOf(S.stages[j]);const H=trHead(j);t=H.t;s=H.s;icn='trf';cls=' w';if(L.length)more=`<button class="ib" data-a="trPgMenu" data-k="${j}" aria-label="Weitere Aktionen">${ic('more',19)}</button>`;fns=trFns(j);body=trBoxes(j)}
  else if(k==='a'){t='Ausflüge';icn='pin';s=`${I.E.length} ${I.E.length===1?'Ausflug':'Ausflüge'}${I.free.length?` · ${I.free.length} ${I.free.length===1?'Tag':'Tage'} frei`:''}`;
   fns=[{a:`data-a="exOpen" data-k="${i}"`,icn:'spark',t:'Ausflüge finden',ki:1},{a:`data-a="step" data-k="${i}" data-s="ausfluege"`,icn:'cal',t:'Tage planen'}];
-  let b=I.E.map(({x,s})=>rqExRow(x,s)).join('');
+  let b='';
   if(I.free.length)b+=rqRow({icn:'cal',e:1,t:`${I.free.length} ${I.free.length===1?'Tag':'Tage'} ohne Ausflug`,s:I.free.slice(0,4).map(f=>dl(pd(f))).join(', ')+(I.free.length>4?' …':''),st:'offen',a:`data-a="step" data-k="${i}" data-s="ausfluege"`});
+  b+=I.E.map(({x,s})=>rqExRow(x,s)).join('');
   body=`<div class="card apc"><div class="apl"><span class="apt">Ausflüge</span>${I.E.length?`<span class="apn">${I.E.length}</span>`:''}</div><div class="rqsec0">${b||'<div class="rqemp">Noch keine Ausflüge geplant.</div>'}</div></div>`}
  else if(k==='e'){const c=st.country;const L=chkList(c);const dn=L.filter(x=>S.chk&&S.chk[x.id]).length;t=`Einreise ${esc(country(c).name)}`;s=`${dn} von ${L.length} erledigt`;icn='flag';
   fns=[{a:`data-a="chkGo" data-k="${c}"`,icn:'flag',t:'Checkliste öffnen'}];
@@ -11680,6 +11695,15 @@ addPlaceSheet=(a0=>function(){if(orqOn()&&!sheetOpen()&&!UI.stack.length&&UI.tab
  const e=document.querySelector('#main #lsr-add');if(e){e.id='lsr-addp';const i=document.querySelector('#main [data-ls=add]');if(i)i.dataset.ls='addp';document.body.classList.remove('orqon')}return a0.apply(this,arguments)})(addPlaceSheet);
 window.addPlaceSheet=addPlaceSheet;
 closeSheet=(c0=>function(){const r=c0.apply(this,arguments);setTimeout(()=>{if(sheetOpen())return;const e=document.getElementById('lsr-addp');if(e)e.id='lsr-add';const i=document.querySelector('#main [data-ls=addp]');if(i)i.dataset.ls='add'},0);return r})(closeSheet);
+// ===================== 0.93_20 · Rückseite: Etappenkopf bleibt stehen =====================
+// Oben steht auf jeder Rückseite derselbe Etappenkopf wie vorne (Nummer, Name, Datum, Reiter mit aktivem Reiter).
+// Darunter liegt die Kategorie in .rqbody – nur dieser Teil dreht sich beim Umschalten.
+rqBack=(b0=>function(i,k){const out=b0.apply(this,arguments);
+ try{const t=document.createElement('template');t.innerHTML=out;const f=t.content.querySelector('.rqface');if(!f||f.querySelector(':scope>.rqbody'))return out;
+  const bp=f.querySelector('.rqhc .rqbp');if(bp)bp.remove();
+  const body=document.createElement('div');body.className='rqbody';while(f.firstChild)body.appendChild(f.firstChild);
+  const h=document.createElement('template');h.innerHTML=rqHd(i,k==='ta'?'':k);f.appendChild(h.content);f.appendChild(body);
+  return t.innerHTML}catch(e){return out}})(rqBack);
 // ---------- Start ----------
 applyTheme();
 (function start(){let raw=null;try{raw=localStorage.getItem(STORE)}catch(e){}
