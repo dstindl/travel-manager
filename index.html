@@ -1975,6 +1975,12 @@ body.pgpop .hd.pgh>.hdt{min-width:0}
 .sanew .tt{font-weight:600}.sanew .ss{color:var(--acc)}
 .sanights .sb[disabled]{opacity:.35}
 .sar .sanear{display:inline-block;font-size:max(8px,calc(11px - var(--fsd,0px)));font-weight:600;color:var(--acc);background:color-mix(in srgb,var(--acc) 13%,var(--card));padding:1px 7px;border-radius:8px;margin-left:4px;white-space:nowrap}
+/* 0.93_16: Zuletzt gesucht */
+.lsrec{display:flex;flex-wrap:wrap;gap:6px;align-items:center;margin:12px 0 6px}
+.lsrl{width:100%;font-size:max(8px,calc(11px - var(--fsd,0px)));font-weight:600;letter-spacing:.06em;text-transform:uppercase;color:var(--ink3);margin:0 2px 2px}
+.lsrec .chip{display:inline-flex;align-items:center;gap:6px;max-width:100%}.lsrec .chip svg{color:var(--ink3);flex:none}.lsrec .chip span{overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
+/* Etappennummern überall in der Kachel-Form */
+.stn{border-radius:10px!important}
 </style></head><body>
 <main id="main"></main>
 <button class="fab" id="fab" data-a="plus" hidden aria-label="Hinzufügen"></button>
@@ -2858,8 +2864,9 @@ function prCands(c){const out=[];S.stages.forEach((st,i)=>{if(st.gap||st.country
    Etappen-Assistent, KI-Zentrale. Arbeitet mit denselben Reisedaten wie 0.81.
    Vor der ersten Änderung eines Tages wird eine Tagessicherung angelegt.
    ====================================================== */
-const APP_VERSION='0.93_15';
+const APP_VERSION='0.93_16';
 const CHANGELOG=[
+ {v:'0.93_16',d:'13.12.2026',items:['Rückseite „Ausflüge“ der Etappenkarte: Ausflug suchen, Vorschläge und Tagesplan direkt dort – wie im Reiter Tage. „Tage planen“ führt weiter zur Etappe','Suchfelder zeigen „Zuletzt gesucht“: die letzten 3 Suchen je Suchfeld als Chips, ein Tipp sucht erneut. Gemerkt wird nach „Suchen“ oder wenn ein Treffer gewählt wird; nur auf diesem Gerät','Etappennummern auch in der Etappen-Auswahl (z. B. „Als Ausflug einplanen“) und in der Listenansicht der Route in der Kachel-Form']},
  {v:'0.93_15',d:'13.12.2026',items:['Etappe hinzufügen: 0 Nächte möglich – die Etappe wird eine Durchreise (Transit) ohne Übernachtung, die Reise wird nicht länger. Der Minus-Knopf blieb bisher bei 1 stehen','Etappe hinzufügen, Schritt 2: Die Stelle wählt ihr jetzt aus einer Liste wie beim Verschieben – alle Etappen nach Ländern, mit Datum, Nächten und Entfernung, die nächstgelegene ist markiert. Die neue Etappe erscheint als Vorschau an der gewählten Stelle']},
  {v:'0.93_14',d:'13.12.2026',items:['Einstellungen → Darstellung → Schriftgröße: Standard, Klein (alle Schriften 2 Punkte kleiner) oder Sehr klein (3 Punkte kleiner). Symbole und Abstände bleiben gleich, die Wahl gilt nur auf diesem Gerät']},
  {v:'0.93_13',d:'13.12.2026',items:['Etappenkarte: jede Kategorie in eigener Box – Kopf mit Status-Leiste, dann Anreise, Einreise, Unterkunft, Ausflüge und Weiterreise je für sich. Wischen und Drehen wie bisher','Etappennummer in der Form der Symbol-Kacheln (abgerundetes Quadrat statt Kreis) – auf der Etappenkarte und im Kopf der Etappe']},
@@ -11591,6 +11598,24 @@ Object.assign(window.KIA,{saAt:(el)=>{const A=UI.sa;if(!A)return;A.after=+el.dat
 
 // Meldung nach dem Einfügen: Durchreise statt „mit 0 Nächte“
 stageAddDo=(d0=>function(){const A=UI.sa;const z=A&&A.pid&&A.nights===0;const nm=A&&byId(A.pid)?.name;const r=d0.apply(this,arguments);if(z&&!UI.sa){const i=S.stages.findIndex(s=>byId(s.placeId)?.name===nm);if(i>=0)toast(`${esc(nm||'')} ist jetzt Etappe ${stageNo()[S.stages[i].id]} – Durchreise ohne Übernachtung.`)}return r})(stageAddDo);
+
+// ---------- Rückseite „Ausflüge“: dieselben Funktionen wie im Reiter Tage – direkt suchen, ohne Umweg über die Etappe ----------
+rqBack=(r0=>function(i,k){if(k!=='a')return r0.apply(this,arguments);const o=apFn;
+ apFn=function(items,inl){if(!inl&&items&&items[0]&&/exOpen/.test(items[0].a||'')){const d=stagesDated()[i];
+  items=[{a:`data-a="sgExFind" data-k="${i}"`,icn:'search',t:'Ausflug suchen'},{a:`data-a="exOpen" data-k="${i}"`,icn:'spark',t:'Vorschläge',ki:1},d&&d.nights>1?{a:`data-a="kiTask" data-k="ex" data-i="${i}"`,icn:'spark',t:'Tagesplan',ki:1}:null,{a:`data-a="step" data-k="${i}" data-s="ausfluege"`,icn:'cal',t:'Tage planen'}]}
+  return o.apply(this,[items,inl])};
+ try{return r0.apply(this,arguments)}finally{apFn=o}})(rqBack);
+
+// ---------- Suchfelder: „Zuletzt gesucht“ (die letzten 3, je Suchfeld, nur auf diesem Gerät) ----------
+const LSREC_K='auszeit27_lsrec';
+function lsRecAll(){try{return JSON.parse(localStorage.getItem(LSREC_K)||'{}')||{}}catch(e){return {}}}
+function lsRecAdd(k,q){q=String(q||'').trim();if(q.length<2||!k)return;const A=lsRecAll();A[k]=[q,...(A[k]||[]).filter(x=>x.toLowerCase()!==q.toLowerCase())].slice(0,3);try{localStorage.setItem(LSREC_K,JSON.stringify(A))}catch(e){}}
+lsPaint=(p0=>function(k){p0.apply(this,arguments);const el=document.getElementById('lsr-'+k);const S0=LS[k];if(!el||!S0||(S0.q||'').trim())return;const L=lsRecAll()[k]||[];if(!L.length||el.querySelector('.lsrec'))return;
+ el.insertAdjacentHTML('afterbegin',`<div class="lsrec"><span class="lsrl">Zuletzt gesucht</span>${L.map(q=>`<button class="chip" data-a="lsRec" data-k="${k}" data-q="${esc(q)}">${ic('clock',13,2.2)}<span>${esc(q)}</span></button>`).join('')}</div>`)})(lsPaint);
+// gemerkt wird, was wirklich gesucht wurde: Taste „Suchen“ oder ein Treffer wird angetippt
+document.addEventListener('keydown',e=>{const t=e.target;const k=t&&t.dataset&&t.dataset.ls;if(k&&e.key==='Enter')lsRecAdd(k,t.value)},true);
+document.addEventListener('click',e=>{const r=e.target.closest&&e.target.closest('.lsres');if(!r||!r.id||e.target.closest('[data-a=lsRec]'))return;const a=e.target.closest('[data-a]');if(!a)return;const k=r.id.replace(/^lsr-/,'');lsRecAdd(k,LS[k]&&LS[k].q)},true);
+Object.assign(window.KIA,{lsRec:(el)=>{const k=el.dataset.k,q=el.dataset.q||'';const inp=document.querySelector(`[data-ls="${k}"]`);if(inp)inp.value=q;lsRun(k,q)}});
 // ---------- Start ----------
 applyTheme();
 (function start(){let raw=null;try{raw=localStorage.getItem(STORE)}catch(e){}
