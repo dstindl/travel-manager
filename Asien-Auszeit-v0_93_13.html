@@ -1954,6 +1954,13 @@ body.pgpop .hd.pgh>.hdt{min-width:0}
 .rqbox .rqbw.z{margin-top:0}.rqbox .rqbb.z{height:38px;align-items:flex-end}.rqbox .rqbb.z i{height:30px}.rqbox .rqbb.z i.on{height:36px}
 .rqbox .rqbb.z i.l2{color:var(--ink)}
 .rqbox+.rqcw,#rqtop+.rqcw{margin-top:12px}
+/* 0.93_13: Etappenkarte – jede Kategorie eine eigene Box (K1); Etappennummer in der Kontur der Symbol-Kacheln */
+.rqcard{background:transparent!important;border:0!important;box-shadow:none!important;border-radius:0!important;overflow:visible!important;display:flex;flex-direction:column;gap:10px}
+.rqcard>.rqhd{background:var(--card);border:1px solid var(--line);border-radius:20px;overflow:hidden}
+.rqcard>.rqsec{background:var(--card);border:1px solid var(--line)!important;border-radius:18px;padding:12px 14px 12px 16px}
+.rqcard>.rqsec>.rqr+.rqr{border-top:1px solid var(--line2)}
+.rqno{border-radius:11px!important}
+.sgnoic{border-radius:13px!important}
 </style></head><body>
 <main id="main"></main>
 <button class="fab" id="fab" data-a="plus" hidden aria-label="Hinzufügen"></button>
@@ -2837,8 +2844,9 @@ function prCands(c){const out=[];S.stages.forEach((st,i)=>{if(st.gap||st.country
    Etappen-Assistent, KI-Zentrale. Arbeitet mit denselben Reisedaten wie 0.81.
    Vor der ersten Änderung eines Tages wird eine Tagessicherung angelegt.
    ====================================================== */
-const APP_VERSION='0.93_12';
+const APP_VERSION='0.93_13';
 const CHANGELOG=[
+ {v:'0.93_13',d:'13.12.2026',items:['Etappenkarte: jede Kategorie in eigener Box – Kopf mit Status-Leiste, dann Anreise, Einreise, Unterkunft, Ausflüge und Weiterreise je für sich. Wischen und Drehen wie bisher','Etappennummer in der Form der Symbol-Kacheln (abgerundetes Quadrat statt Kreis) – auf der Etappenkarte und im Kopf der Etappe']},
  {v:'0.93_12',d:'13.12.2026',items:['Route: Das Reiseband steht in einer eigenen Box „Reiseverlauf“ – klar getrennt von Kopf und Etappenkarte. Balken halb so hoch, Farben gedämpft, „offen ›“ steht jetzt rechts in der Box statt in der Kopfzeile. Wischen über das Band und Tipp auf eine Flagge (Zoom) wie bisher']},
  {v:'0.93_11',d:'13.12.2026',items:['Reise-Film hing nach dem ersten Ausflug: Zwei Funktionen hießen gleich (Untertitel der Orte-Liste und Teilstück einer Strecke). Bei echten Straßenverläufen brach dadurch die Mini-Karte ab, danach malte der Film nur noch in deren Feld – das große Bild blieb stehen. Behoben; Straßenverläufe werden im Film wieder gezeichnet','Reise-Film: Zeichenzustand wird vor jedem Bild zurückgesetzt, damit ein einzelner Fehler das Bild nicht mehr einfriert']},
  {v:'0.93_10',d:'12.12.2026',items:['Reise-Film: Setzt das Handy die 3D-Karte wegen knappem Grafikspeicher zurück, baut der Film sie neu auf und läuft weiter – vorher liefen nur noch Hintergrund und Fotos, die weiteren Etappen fehlten. Klappt der Neuaufbau nicht, geht es mit 2D-Karte weiter. Fotos und Clips, die keine spätere Szene mehr braucht, werden freigegeben; ein hängender Clip hält den Film nicht mehr an','Ausflüge finden: Preise in Landeswährung (z. B. ₫) wurden als Euro angezeigt (300.000 €). Die App erkennt jetzt Zeichen und Namen der Währung und rechnet um; schon gespeicherte Vorschläge und übernommene Notizen werden korrigiert','Durchreise (0 Nächte): im Zeitraum per Schnellwahl „Durchreise · 0 Nächte“ – auch wenn die Daten der Etappe fixiert sind; die Fixierung wandert mit','Transfer-Menü (•••) kurz: Formular, Teilstrecke hinzufügen, Verschieben, Fotos, kein Transfer, löschen. Jede Teilstrecke hat ihr eigenes ••• (Formular, Verschieben, Entfernen) – oder die Karte der Teilstrecke nach links wischen','Ausflugsziel im Standard: Kopf mit Kachel, Funktionskarte (Karte, Google Maps, Fotos, Notiz, Bewertung), Karte „Planung“ mit Etappe und Tag zum Antippen. ••• kurz: andere Etappe, als eigene Etappe, nicht mehr einplanen','Reiter Tage: einen Ausflug nach links wischen öffnet sein •••','Hinweis-Blasen (z. B. Rückgängig) verdecken keine Funktionen mehr: nur ihre Knöpfe sind antippbar, ein Tipp daneben blendet sie aus','Suchfelder mit türkiser Lupe']},
