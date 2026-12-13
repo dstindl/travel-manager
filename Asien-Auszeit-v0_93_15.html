@@ -1961,6 +1961,20 @@ body.pgpop .hd.pgh>.hdt{min-width:0}
 .rqcard>.rqsec>.rqr+.rqr{border-top:1px solid var(--line2)}
 .rqno{border-radius:11px!important}
 .sgnoic{border-radius:13px!important}
+/* 0.93_15: Etappe hinzufügen – Stelle als Liste, Durchreise */
+.sarlab{display:flex;align-items:center;gap:6px;margin:14px 2px 8px}
+.sarl{padding:0}
+.sar{align-items:center}
+.sar .sarno,.sanew .sanno{width:30px;height:30px;border-radius:10px;background:var(--chip);color:var(--ink2);display:inline-flex;align-items:center;justify-content:center;font-size:max(8px,calc(12px - var(--fsd,0px)));font-weight:700;flex:none}
+.sar .sarck{width:24px;height:24px;border-radius:50%;display:inline-flex;align-items:center;justify-content:center;color:transparent;box-shadow:inset 0 0 0 1.5px var(--line);flex:none}
+.sar.on .sarck{background:var(--acc);color:var(--acct);box-shadow:none}
+.sar.on .sarno{background:var(--ink);color:var(--bg)}
+.sar .sanear{font-weight:600;color:var(--acc)}
+.sanew{display:flex;align-items:center;gap:12px;margin:0 12px 10px 12px;padding:9px 12px;border:1.5px dashed color-mix(in srgb,var(--acc) 60%,var(--line));border-radius:12px;background:color-mix(in srgb,var(--acc) 7%,var(--card))}
+.sanew .sanno{background:var(--acc);color:var(--acct)}
+.sanew .tt{font-weight:600}.sanew .ss{color:var(--acc)}
+.sanights .sb[disabled]{opacity:.35}
+.sar .sanear{display:inline-block;font-size:max(8px,calc(11px - var(--fsd,0px)));font-weight:600;color:var(--acc);background:color-mix(in srgb,var(--acc) 13%,var(--card));padding:1px 7px;border-radius:8px;margin-left:4px;white-space:nowrap}
 </style></head><body>
 <main id="main"></main>
 <button class="fab" id="fab" data-a="plus" hidden aria-label="Hinzufügen"></button>
@@ -2844,8 +2858,9 @@ function prCands(c){const out=[];S.stages.forEach((st,i)=>{if(st.gap||st.country
    Etappen-Assistent, KI-Zentrale. Arbeitet mit denselben Reisedaten wie 0.81.
    Vor der ersten Änderung eines Tages wird eine Tagessicherung angelegt.
    ====================================================== */
-const APP_VERSION='0.93_14';
+const APP_VERSION='0.93_15';
 const CHANGELOG=[
+ {v:'0.93_15',d:'13.12.2026',items:['Etappe hinzufügen: 0 Nächte möglich – die Etappe wird eine Durchreise (Transit) ohne Übernachtung, die Reise wird nicht länger. Der Minus-Knopf blieb bisher bei 1 stehen','Etappe hinzufügen, Schritt 2: Die Stelle wählt ihr jetzt aus einer Liste wie beim Verschieben – alle Etappen nach Ländern, mit Datum, Nächten und Entfernung, die nächstgelegene ist markiert. Die neue Etappe erscheint als Vorschau an der gewählten Stelle']},
  {v:'0.93_14',d:'13.12.2026',items:['Einstellungen → Darstellung → Schriftgröße: Standard, Klein (alle Schriften 2 Punkte kleiner) oder Sehr klein (3 Punkte kleiner). Symbole und Abstände bleiben gleich, die Wahl gilt nur auf diesem Gerät']},
  {v:'0.93_13',d:'13.12.2026',items:['Etappenkarte: jede Kategorie in eigener Box – Kopf mit Status-Leiste, dann Anreise, Einreise, Unterkunft, Ausflüge und Weiterreise je für sich. Wischen und Drehen wie bisher','Etappennummer in der Form der Symbol-Kacheln (abgerundetes Quadrat statt Kreis) – auf der Etappenkarte und im Kopf der Etappe']},
  {v:'0.93_12',d:'13.12.2026',items:['Route: Das Reiseband steht in einer eigenen Box „Reiseverlauf“ – klar getrennt von Kopf und Etappenkarte. Balken halb so hoch, Farben gedämpft, „offen ›“ steht jetzt rechts in der Box statt in der Kopfzeile. Wischen über das Band und Tipp auf eine Flagge (Zoom) wie bisher']},
@@ -3531,7 +3546,7 @@ document.addEventListener('click',e=>{const el=e.target.closest('[data-a]');if(!
   saPick:()=>{UI.sa.pid=k;stageAddSheet()},
   saRes:()=>{const x=UI.sa.res[+k];const p=newPlace(x,'wei');UI.sa.pid=p.id;stageAddSheet()},
   saBack:()=>{UI.sa.pid=null;UI.sa.after=null;stageAddSheet()},
-  saN:()=>{UI.sa.after=+($('#saAfter')?.value??UI.sa.after);UI.sa.nights=Math.max(1,UI.sa.nights+(+D.d));stageAddSheet()},
+  saN:()=>{UI.sa.after=+($('#saAfter')?.value??UI.sa.after);{const sh=$('#sheet');UI.saY=sh?sh.scrollTop:null}UI.sa.nights=Math.max(0,UI.sa.nights+(+D.d));stageAddSheet()},
   saDo:()=>stageAddDo(),
   noteEdit:()=>noteSheet(k),noteSave:()=>{const p=byId(k);p.note=($('#nTxt').value||'').trim();save();closeSheet();render();toast('Notiz gespeichert.')},
   // Transfers und Unterkunft
@@ -11551,6 +11566,31 @@ applyFs();
 vSettings=(s0=>function(){const h=s0.apply(this,arguments);const k='Automatisch folgt der Einstellung des Handys.</div>';if(typeof h!=='string'||!h.includes(k))return h;const f=fsPref();
  return h.replace(k,k+`<div class="lab" style="margin:16px 0 8px">Schriftgröße</div><div class="seg">${FS_OPT.map(([x,l])=>`<button class="${f===x?'on':''}" data-a="fsSet" data-k="${x}">${l}</button>`).join('')}</div><div class="small mut" style="margin-top:8px">Klein: alle Schriften 2 Punkte kleiner, sehr klein: 3 Punkte. Gilt nur auf diesem Gerät.</div>`)})(vSettings);
 Object.assign(window.KIA,{fsSet:(el)=>{try{localStorage.setItem('auszeit27_fs',el.dataset.k)}catch(e){}applyFs();UI.keepY=true;render()}});
+
+// ---------- Etappe hinzufügen, Schritt 2: Liste statt Auswahlfeld, 0 Nächte = Durchreise (Transit) ----------
+// Wie beim Verschieben: alle Etappen als Zeilen (nach Ländern), Tipp wählt „danach einfügen“; die neue Etappe erscheint als Vorschau an der Stelle.
+function saStep2(){const A=UI.sa;const p=byId(A.pid);if(!p)return;const ds=stagesDated().filter(d=>!d.gap);const no=stageNo();
+ if(A.after==null){const same=ds.filter(d=>d.country===p.country);const nr=ds.map(d=>({d,km:hav(p,byId(d.placeId)||p)})).sort((a,b)=>a.km-b.km)[0];A.after=same.length?same[same.length-1].i:nr?nr.d.i:ds[ds.length-1].i}
+ const kmOf=d=>{const q=byId(S.stages[d.i].placeId);return q&&q.lat!=null&&p.lat!=null?hav(p,q):null};
+ let best=null;ds.forEach(d=>{const k=kmOf(d);if(k!=null&&(best==null||k<best.k))best={i:d.i,k}});
+ const z=A.nights===0;
+ const prev=`<div class="sanew"><span class="sanno">${ic('plus',14,2.4)}</span><div class="sp"><div class="tt">${esc(p.name)}</div><div class="ss">${z?'Durchreise · ohne Übernachtung':nN(A.nights)} · neu</div></div></div>`;
+ const rowH=d=>{const k=kmOf(d);const on=A.after===d.i;return `<button class="row sar${on?' on':''}" data-a="saAt" data-k="${d.i}"><span class="sarno">${no[S.stages[d.i].id]}</span><div class="sp"><div class="tt">${esc(pname(S.stages[d.i]))}${best&&best.i===d.i?' <span class="sanear">am nächsten</span>':''}</div><div class="ss">${fmtD(d.from)}–${fmtD(d.to)} · ${d.nights?nN(d.nights):'Durchreise'}${k!=null?` · ${Math.round(k).toLocaleString('de-DE')} km`:''}</div></div><span class="sarck">${ic('check',16,2.6)}</span></button>${on?prev:''}`};
+ let L='';let pc=null;
+ L+=`<div class="card sarl"><button class="row sar${A.after===-1?' on':''}" data-a="saAt" data-k="-1"><span class="sarno">${ic('flag',14,2.2)}</span><div class="sp"><div class="tt">Ganz an den Anfang</div><div class="ss">vor Etappe 1</div></div><span class="sarck">${ic('check',16,2.6)}</span></button>${A.after===-1?prev:''}</div>`;
+ ds.forEach(d=>{const c=S.stages[d.i].country;if(c!==pc){if(pc)L+='</div>';L+=`<div class="lab sarlab">${flag(c)} ${esc(country(c).name)}</div><div class="card sarl">`;pc=c}L+=rowH(d)});if(pc)L+='</div>';
+ sheet(`<div class="sht">${esc(p.name)}</div><div class="mut" style="margin:4px 0 12px">Schritt 2 von 2 · Nächte und Stelle</div>
+ <div class="card stp sanights"><span class="sp">Nächte</span><button class="sb" data-a="saN" data-d="-1" ${z?'disabled':''}>${ic('minus',18,2.2)}</button><b class="num" id="saNv">${A.nights}</b><button class="sb" data-a="saN" data-d="1">${ic('plus',18,2.2)}</button></div>
+ <div class="small mut" style="margin:8px 2px 0;line-height:1.45">${z?'Durchreise (Transit): Ort, Transfers und Ausflüge am selben Tag – ohne Übernachtung, die Reise wird nicht länger.':`Die Reise wird dadurch ${nN(A.nights)} länger, außer ein fixiertes Datum begrenzt das. Mit 0 Nächten wird es eine Durchreise (Transit).`}</div>
+ <div class="lab sarlab" style="margin-top:18px">Einfügen nach</div>${L}
+ ${btns(`<button class="btn p" style="flex:1" data-a="saDo">Einfügen</button>`,`<button class="btn" data-a="saBack">Zurück</button>`)}`);
+ {const y=UI.saY;UI.saY=null;const sh=$('#sheet');if(sh&&y!=null){sh.scrollTop=y;setTimeout(()=>{const s2=$('#sheet');if(s2)s2.scrollTop=y},0);setTimeout(()=>{const s2=$('#sheet');if(s2)s2.scrollTop=y},80)}else if(A.scr!==A.pid){A.scr=A.pid;setTimeout(()=>{const sh=$('#sheet');const e=sh&&(sh.querySelector('.sanew')||sh.querySelector('.sar.on'));if(!e)return;const r=e.getBoundingClientRect(),R=sh.getBoundingClientRect();sh.scrollTop+=r.top-R.top-R.height*.45},320)}}}
+stageAddSheet=(s0=>function(){const A=UI.sa;if(A&&A.pid)return saStep2();return s0.apply(this,arguments)})(stageAddSheet);
+Object.assign(window.KIA,{saAt:(el)=>{const A=UI.sa;if(!A)return;A.after=+el.dataset.k;const sh=$('#sheet');if(!sh)return;sh.querySelectorAll('.sar.on').forEach(e=>e.classList.remove('on'));el.classList.add('on');const pv=sh.querySelector('.sanew');if(pv)el.after(pv);navigator.vibrate&&navigator.vibrate(6)},
+ saN:(el)=>{const A=UI.sa;if(!A)return;A.nights=Math.max(0,A.nights+(+el.dataset.d));const sh=$('#sheet');UI.saY=sh?sh.scrollTop:null;stageAddSheet()}});
+
+// Meldung nach dem Einfügen: Durchreise statt „mit 0 Nächte“
+stageAddDo=(d0=>function(){const A=UI.sa;const z=A&&A.pid&&A.nights===0;const nm=A&&byId(A.pid)?.name;const r=d0.apply(this,arguments);if(z&&!UI.sa){const i=S.stages.findIndex(s=>byId(s.placeId)?.name===nm);if(i>=0)toast(`${esc(nm||'')} ist jetzt Etappe ${stageNo()[S.stages[i].id]} – Durchreise ohne Übernachtung.`)}return r})(stageAddDo);
 // ---------- Start ----------
 applyTheme();
 (function start(){let raw=null;try{raw=localStorage.getItem(STORE)}catch(e){}
