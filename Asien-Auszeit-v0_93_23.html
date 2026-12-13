@@ -2041,6 +2041,10 @@ body.orqon #main>#lsr-add~*{display:none!important}
 
 /* 0.93_22 · Rückseite: Titelzeile und Funktionen in einer Karte */
 .rqhc.rqhcf>.apf{border:0!important;border-top:1px solid var(--line2)!important;border-radius:0!important;margin:0!important;background:transparent!important;box-shadow:none!important}
+
+/* 0.93_23 · Notiz-Pop-up größer · Von/Nach-Suche */
+#sheet.fpnote textarea#fpA,#sheet textarea#nTxt{min-height:min(52vh,480px);line-height:1.5}
+.lgfon{color:var(--acc);display:inline-flex;vertical-align:-2px;margin-left:4px}
 </style></head><body>
 <main id="main"></main>
 <button class="fab" id="fab" data-a="plus" hidden aria-label="Hinzufügen"></button>
@@ -2924,8 +2928,9 @@ function prCands(c){const out=[];S.stages.forEach((st,i)=>{if(st.gap||st.country
    Etappen-Assistent, KI-Zentrale. Arbeitet mit denselben Reisedaten wie 0.81.
    Vor der ersten Änderung eines Tages wird eine Tagessicherung angelegt.
    ====================================================== */
-const APP_VERSION='0.93_22';
+const APP_VERSION='0.93_23';
 const CHANGELOG=[
+ {v:'0.93_23',d:'13.12.2026',items:['Teilstrecke im App-Standard: Kopf mit Symbol-Kachel, Funktionskarte (Karte, Google Maps, Verbindungen, Einlesen) und Karten Fahrt, Buchung, Notiz mit Zeilen. Jede Zeile öffnet das kleine Pop-up und speichert sofort, danach geht es zurück auf die Teilstrecke – kein Formular mit Eingabekästen und kein Speichern-Knopf mehr. Weitere Teilstrecke, Verschieben und Entfernen unter •••','Von und Nach mit echter Ortssuche: oben zuletzt gesucht, dann passende Orte zur Strecke (Unterkünfte, Etappenorte, Flughäfen, Bahnhöfe, Häfen in der Nähe) und eure Orte in der Nähe. Beim Tippen echte Orte aus dem Netz, „Suchen“ auf der Tastatur sucht gründlicher. Der gewählte Ort wird mit Kartenpunkt gespeichert – Karte, Entfernung und Dauer stimmen dann genau. Freier Text geht weiterhin','Notiz-Pop-up deutlich größer und besser lesbar']},
  {v:'0.93_22',d:'13.12.2026',items:['Route, Rückseiten: Titelzeile und Funktionen (Karte, Google Maps, Vorschläge …) bilden jetzt eine gemeinsame Karte – oben der Titel, darunter eine feine Linie und die Funktionen, aufgebaut wie die Etappenkarte']},
  {v:'0.93_21',d:'13.12.2026',items:['Route, Rückseiten: Der Titel steht jetzt direkt neben dem kleineren Zurück-Pfeil, die Symbol-Kachel davor entfällt. Gilt für Einreise, Anreise, Unterkunft, Ausflüge und Weiterreise – die Kategorie-Box ist dadurch deutlich flacher']},
  {v:'0.93_20',d:'13.12.2026',items:['Route, Rückseiten: Oben steht jetzt derselbe Etappenkopf wie auf der Vorderseite – Nummer, Name, Flagge, Datum und die Reiter, der geöffnete ist hervorgehoben. Beim Umschalten dreht sich nur der Teil darunter. So ist auch nach dem Wischen über das Band immer klar, welche Etappe man sieht','Ausflüge: „N Tage ohne Ausflug“ steht vorne und in der Ausflugskarte immer ganz oben, darunter die Ausflüge. Bei mehr als drei Ausflügen kommt „N weitere“ ans Ende']},
@@ -11545,7 +11550,7 @@ trPgMenu=function(i){const st=S.stages[i];if(!st)return;const L=legsOf(st);const
  if(L.length)R.push(row({icn:'trash',t:'<span style="color:var(--err)">Transfer löschen</span>',s:L.length>1?'alle Teilstrecken':'',a:`data-a="trDelAsk" data-k="${i}"`}));
  sheet(`<div class="sht">${esc(lab)} · ${first?'Anreise':'Weiterreise'}</div><div class="mut" style="margin:4px 0 14px">${esc(first?'Frankfurt':pname(S.stages[sgPrev(i)]))} → ${esc(pname(st))}</div><div class="card">${R.join('')}</div>${L.length>1?`<div class="small mut" style="margin:10px 4px 0;line-height:1.45">Eine Teilstrecke bearbeiten, verschieben oder entfernen: ••• an der Teilstrecke – oder ihre Karte nach links wischen.</div>`:''}`)};
 function legMenu(i,j){const st=S.stages[i];const L=st?legsOf(st):[];const l=L[j];if(!l)return;const I=trInfo(stagesDated()[i],null,j);const M=MODES[l.mode]||MODES.car;
- const R=[row({icn:'pen',t:'Alle Angaben im Formular',s:'Verkehrsmittel, Orte, Zeiten, Buchung',a:`data-a="leg" data-k="${i}" data-j="${j}"`}),
+ const R=[row({icn:'pen',t:'Teilstrecke öffnen',s:'Verkehrsmittel, Orte, Zeiten, Buchung',a:`data-a="leg" data-k="${i}" data-j="${j}"`}),
   row({icn:'sort',t:'Verschieben',s:L.length>1?'Reihenfolge oder anderer Transfer':'an eine andere Stelle der Route',a:`data-a="legMove" data-i="${i}" data-j="${j}"`}),
   row({icn:'trash',t:`<span style="color:var(--err)">${L.length>1?'Teilstrecke entfernen':'Transfer löschen'}</span>`,s:trBooked(l)?'gebucht – Stornierung beim Anbieter prüfen':'',a:L.length>1?`data-a="legDel" data-k="${i}" data-j="${j}"`:`data-a="trDelAsk" data-k="${i}"`})];
  sheet(`<div class="sht">${esc(trLabel(st,j))} · ${esc(M[1])}</div><div class="mut" style="margin:4px 0 14px">${esc(I.from||'–')} → ${esc(I.to||'–')}</div><div class="card">${R.join('')}</div>`)}
@@ -11722,6 +11727,93 @@ rqBack=(b0=>function(i,k){const out=b0.apply(this,arguments);
   // 0.93_22: Titelzeile und Funktionen in einer Karte (wie die Etappenkarte: Kopf, Linie, Reihe)
   const fn=body.querySelector(':scope>.apf');if(hc&&fn){hc.appendChild(fn);hc.classList.add('rqhcf')}
   return t.innerHTML}catch(e){return out}})(rqBack);
+// ===================== 0.93_23 · Teilstrecke im App-Standard · Von/Nach mit echter Ortssuche · größere Notiz =====================
+// Die Teilstrecke sieht aus wie die Transfer-Seite: Kopf mit Symbol-Kachel, Funktionskarte, Karten Fahrt/Buchung/Notiz.
+// Jede Zeile öffnet das kleine Pop-up und speichert sofort – danach geht es zurück auf die Teilstrecke. Das alte Formular bleibt intern erhalten.
+const legForm=legSheet;
+function lgShort(s){s=String(s||'');return s.length>26?s.slice(0,25)+'…':s}
+function lgLL(o){return o&&o.lat!=null?`${(+o.lat).toFixed(5)},${(+(o.lon??o.lng)).toFixed(5)}`:''}
+function lgFns(st,i,j,l){const I=trInfo(stagesDated()[i],null,j);const o=lgLL(I.t.fromLL)||I.from,d=lgLL(I.t.toLL)||I.to;
+ return [{a:`data-a="mapAt" data-k="L:${i}"`,icn:'map',t:'Karte'},{href:`https://www.google.com/maps/dir/?api=1&origin=${encodeURIComponent(o)}&destination=${encodeURIComponent(d)}`,icn:'ext',t:'Google Maps'},
+  {a:`data-a="cnOpen" data-k="${i}" data-j="0"`,icn:'spark',t:'Verbindungen',ki:1},...legFns(st,i,j,l)]}
+function legPage(i,j){i=+i;j=+j||0;const st=S.stages[i];if(!st)return;const L=legsOf(st);
+ if(!L.length){if(st.noTr)return legForm(i,j);L.push({mode:st.mode||'car',status:'offen'});syncMode(st);save();UI.keepY=true;render()}
+ if(j<0||j>=L.length)j=Math.max(0,Math.min(j,L.length-1));
+ const l=L[j];const d=stagesDated()[i];const I=trInfo(d,null,j);const M=MODES[l.mode]||MODES.car;const R=legRows(i,j);const day=l.date?pd(l.date):d.from;
+ const pv=sgPrev(i);const route=L.length>1||pv<0?`${esc(lgShort(I.from))} → ${esc(lgShort(I.to))}`:`${esc(pname(S.stages[pv]))} → ${esc(pname(st))}`;
+ let hint='';
+ if(l.rw||l.rwD||l.redo)hint+=`<div class="card trw" style="border-color:var(${l.redo?'--warn':'--err'});padding:10px 14px;margin:0 0 12px">${trFlagLine(l)}<button class="small" style="color:var(--ki);font-weight:600;margin-top:6px" data-a="trOk" data-k="${i}" data-j="${j}">Passt so – Hinweis ausblenden</button></div>`;
+ try{const D=disFor(x=>x===`L:${st.id}:${j}`,true);if(D.length)hint+=disBox(D,D.length>1?'Reisehinweise':'Reisehinweis')}catch(e){}
+ let kn='';try{kn=kiNote(l,'Von KI angelegt (Verbindungen) – Zeiten und Preise bitte prüfen')||''}catch(e){}
+ sheet(`<div class="sht">${esc(trLabel(st,j)||'Transfer')} · ${M[1]}</div><span class="lgpgm" data-i="${i}" data-j="${j}" hidden></span>${kn}${hint}${apFn(lgFns(st,i,j,l))}${apBox('Fahrt',R.fahrt)}${apBox('Buchung',R.buchung)}${apBox('Notiz',[R.note])}`);
+ try{const sh=$('#sheet');const hd=sh.querySelector('.shhead');const t0=hd&&hd.querySelector('.sht');
+  if(hd&&t0){const H=document.createElement('div');H.innerHTML=apPgh(M[0],`${esc(trLabel(st,j)||'Transfer')} · ${M[1]}`,[route,dl(day)],'');const ph=H.firstElementChild;ph.classList.add('shpg');ph.setAttribute('data-shh','1');ph.querySelector('.t').classList.add('sht');t0.replaceWith(ph)}
+  const bar=hd&&hd.querySelector('.shbar2');if(bar&&!bar.querySelector('[data-a=lgMenu]')){const x=bar.querySelector('.pgx');const b=document.createElement('button');b.className='pgx shmb';b.dataset.a='lgMenu';b.dataset.i=i;b.dataset.j=j;b.setAttribute('aria-label','Weitere Aktionen');b.innerHTML=ic('more',18,2.2);if(x)x.before(b);else bar.appendChild(b)}
+  sh.classList.add('lgsh');shSize();shStack()}catch(e){console.warn(e)}
+ UI.shRe={f:'legSheet',a:[i,j]}}
+legSheet=legPage;window.legSheet=legPage;
+// Teilstrecke neu zeichnen, ohne Ebene und Scrollposition zu verlieren
+function lgRefresh(){const m=$('#sheet .lgpgm');if(!m||!sheetOpen())return;const s=$('#sheet');const sc=[s,...s.querySelectorAll('.shs,.twa')];const ys=sc.map(e=>e.scrollTop);const b0=UI.shBacking;UI.shBacking=true;
+ try{legPage(+m.dataset.i,+m.dataset.j)}finally{UI.shBacking=b0}const s2=$('#sheet');[s2,...s2.querySelectorAll('.shs,.twa')].forEach((e,n)=>{if(ys[n])e.scrollTop=ys[n]})}
+{const t0=KIA.sgLegTg;KIA.sgLegTg=function(el){const inPg=!!(el.closest&&el.closest('#sheet'))&&!!$('#sheet .lgpgm');const r=t0.apply(this,arguments);if(inPg)lgRefresh();return r}}
+// Aktionen der Teilstrecke (•••)
+function lgMenu(i,j){const st=S.stages[i];const L=st?legsOf(st):[];const l=L[j];if(!l)return;const I=trInfo(stagesDated()[i],null,j);
+ const R=[row({icn:'plus',t:'Weitere Teilstrecke',s:'z. B. Umstieg oder Anschlussfahrt',a:`data-a="legAdd" data-k="${i}"`}),
+  row({icn:'sort',t:'Verschieben',s:L.length>1?'Reihenfolge oder anderer Transfer':'an eine andere Stelle der Route',a:`data-a="legMove" data-i="${i}" data-j="${j}"`}),
+  row({icn:'trash',t:`<span style="color:var(--err)">${L.length>1?'Teilstrecke entfernen':'Transfer löschen'}</span>`,s:trBooked(l)?'gebucht – Stornierung beim Anbieter prüfen':'',a:L.length>1?`data-a="legDel" data-k="${i}" data-j="${j}"`:`data-a="trDelAsk" data-k="${i}"`})];
+ sheet(`<div class="sht">${esc(trLabel(st,j))} · Aktionen</div><div class="mut" style="margin:4px 0 14px">${esc(I.from||'–')} → ${esc(I.to||'–')}</div><div class="card">${R.join('')}</div>`)}
+// Pop-ups aus der Teilstrecke: Abbrechen und Speichern führen zurück auf die Teilstrecke
+function lgBackArgs(){const B=UI.shBack[UI.shBack.length-1];return B&&B.re&&B.re.f==='legSheet'?(B.re.a||[]).slice():null}
+fpOpen=(f0=>function(key){const fromLeg=sheetOpen()&&!!$('#sheet .lgpgm');const r=f0.apply(this,arguments);
+ if(fromLeg&&sheetOpen()&&lgBackArgs())document.querySelectorAll('#sheet [data-a=close]').forEach(b=>{b.dataset.a='shBack'});
+ try{if($('#sheet #fpA')&&$('#sheet #fpA').tagName==='TEXTAREA')$('#sheet').classList.add('fpnote')}catch(e){}return r})(fpOpen);
+fpSave=(f0=>function(){const back=lgBackArgs();const r=f0.apply(this,arguments);if(back&&!sheetOpen())legPage(...back);return r})(fpSave);
+sheet=(s0=>function(){try{$('#sheet').classList.remove('lgsh','fpnote','lgfsh')}catch(e){}return s0.apply(this,arguments)})(sheet);
+
+// ---------- Von / Nach: echte Ortssuche ----------
+// Leer: zuletzt gesucht, passende Orte zur Strecke, eure Orte in der Nähe. Beim Tippen: Treffer aus dem Netz (kostenlos),
+// „Suchen“ auf der Tastatur fragt zusätzlich Google. Der gewählte Ort wird mit Koordinaten gespeichert.
+const LGF_IC={Unterkunft:'bed',Flughafen:'plane',Ort:'route',Bahnhof:'train',Busbahnhof:'bus',Hafen:'boat','Fähre':'boat'};
+LSC.lgf={sync:()=>{},
+ ctx(){const S0=LS.lgf;if(!S0)return null;const st=S.stages[S0.i];if(!st)return null;const I=trInfo(stagesDated()[S0.i],null,S0.j);const pv=sgPrev(S0.i);const pvSt=pv>=0?S.stages[pv]:null;
+  const from=S0.side==='from';const ref=(from?I.t.fromLL:I.t.toLL)||(from?(pvSt?byId(pvSt.placeId):FRA_LL):byId(st.placeId))||byId(st.placeId);
+  const cc=from?(pvSt?pvSt.country:null):st.country;const T=new Set(S.stages.filter(s=>!s.gap).map(s=>s.country));return {S0,st,I,ref:ref&&ref.lat!=null?ref:null,cc,T,cur:from?I.from:I.to,def:from?I.defFrom:I.defTo}},
+ tier(x,c){const cc=lsCC(x);return cc&&cc===c.cc?0:cc&&c.T.has(cc)?1:2},
+ paint(S0){const c=this.ctx();if(!c)return '';const q=(S0.q||'').trim();const n=norm(q);const curN=norm(c.cur||'');
+  const sug=trSugs(S0.i,S0.j,S0.side);UI.lgfS=sug;
+  const sRow=(x,k)=>row({icn:LGF_IC[x.tag]||'pin',t:esc(x.v)+(norm(x.v)===curN?` <span class="lgfon">${ic('check',13,2.6)}</span>`:''),s:esc([k===0?'Standard':'',x.tag].filter(Boolean).join(' · ')||'Vorschlag'),a:`data-a="lgfPick" data-s="s" data-n="${k}"`});
+  const pRow=(p,km)=>row({icn:'pin',t:esc(p.name)+(norm(p.name)===curN?` <span class="lgfon">${ic('check',13,2.6)}</span>`:''),s:`${esc(pState(p))} · ${cname(p.country)}${km!=null?' · '+Math.round(km).toLocaleString('de-DE')+' km':''}`,a:`data-a="lgfPick" data-s="p" data-k="${p.id}"`});
+  if(!n){const near=c.ref?S.places.filter(p=>p.country!=='_ext'&&p.lat!=null&&!sug.some(x=>norm(x.v)===norm(p.name))).map(p=>({p,km:hav(c.ref,p)})).filter(o=>o.km<=40).sort((a,b)=>a.km-b.km).slice(0,5):[];
+   return lsGroups([...sug.map((x,k)=>({_t:0,_h:sRow(x,k)})),...near.map(o=>({_t:1,_h:pRow(o.p,o.km)}))],['Passend zur Strecke','Eure Orte in der Nähe'])}
+  const sM=sug.map((x,k)=>({x,k})).filter(o=>norm(o.x.v).includes(n));
+  const pM=S.places.filter(p=>p.country!=='_ext'&&norm(p.name+' '+(p.region||'')).includes(n)&&!sug.some(x=>norm(x.v)===norm(p.name))).map(p=>({p,t:this.tier(p,c),km:c.ref&&p.lat!=null?hav(c.ref,p):null})).sort((a,b)=>(a.t-b.t)||((a.km??1e9)-(b.km??1e9))).slice(0,8);
+  const saved=[...sM.map(o=>({_t:0,_h:sRow(o.x,o.k)})),...pM.map(o=>({_t:0,_h:pRow(o.p,o.km)}))];
+  const W=S0.wq?lsNoDup(S0.web,[...pM.map(o=>o.p),...sM.map(o=>({name:o.x.v,lat:o.x.ll&&o.x.ll.lat,lon:o.x.ll&&(o.x.ll.lon??o.x.ll.lng)}))]).map(x=>({x,_t:this.tier(x,c)})).sort((a,b)=>a._t-b._t).slice(0,12):[];UI.lgfW=W.map(o=>o.x);
+  const web=W.map((o,k)=>({_t:o._t,_h:row({icn:o.x.google?'star':'globe',t:esc(o.x.name),s:esc(o.x.type||''),a:`data-a="lgfPick" data-s="w" data-n="${k}"`})}));
+  const cn=c.cc?country(c.cc).name:'';
+  return (saved.length?lsGroups(saved,['Gespeichert']):'')+(web.length?lsGroups(web,[cn?`Neu · in ${esc(cn)}`:'Neu · in der Nähe','Neu · in euren Reiseländern','Neu · weltweit']):'')+lsWebState(S0)
+   +lbl('Ohne Kartenpunkt')+`<div class="card">${row({icn:'pen',t:`„${esc(q)}“ übernehmen`,s:'als Text, ohne Ort auf der Karte',a:'data-a="lgfPick" data-s="t"'})}</div>`
+   +(!S0.busy&&S0.wq&&!S0.full?`<div class="lsbusy">Tipp: „Suchen“ auf der Tastatur sucht gründlicher${gplKey()?' (mit Google)':''}.</div>`:'')},
+ web(q,full){const c=this.ctx();LS.lgf.full=!!full;return liveFind(q,c&&c.ref?c.ref:null,80,{noG:!full})},
+ pick(){}};
+function lgfOpen(i,j,side){const st=S.stages[i];const l=st&&legsOf(st)[j];if(!l)return;const I=trInfo(stagesDated()[i],null,j);
+ LS.lgf={q:'',i,j,side,open:true};UI.fp=null;
+ sheet(`<div class="sht">${side==='from'?'Von':'Nach'}</div><div class="mut" style="margin:4px 0 12px">${esc(trLabel(st,j))} · ${side==='from'?'Abfahrtsort':'Ankunftsort'} · jetzt ${esc(side==='from'?I.from:I.to)}</div>${lsBox('lgf','Ort, Hotel, Hafen, Bahnhof, Flughafen …')}`);
+ try{$('#sheet').classList.add('lgfsh');shSize();shStack()}catch(e){}lsPaint('lgf')}
+fpOpen=(f0=>function(key){const P=String(key).split(':');if(P[0]==='l'&&(P[3]==='from'||P[3]==='to'))return lgfOpen(+P[1],+P[2],P[3]);return f0.apply(this,arguments)})(fpOpen);
+function lgfSet(i,j,side,v,ll){const st=S.stages[i];const L=st?legsOf(st):[];const l=L[j];if(!l)return;const I=trInfo(stagesDated()[i],null,j);const def=side==='from'?I.defFrom:I.defTo;const kLL=side+'LL';
+ v=String(v||'').trim();if(!v||(norm(v)===norm(def)&&!(ll&&ll.lat!=null&&l[kLL]))){delete l[side];delete l[kLL]}
+ else{l[side]=v;if(ll&&ll.lat!=null)l[kLL]={lat:+ll.lat,lon:+(ll.lon??ll.lng)};else delete l[kLL]}
+ ['redo','rw','rwD','auto'].forEach(k=>delete l[k]);Object.keys(l).forEach(k=>{if(l[k]==null||l[k]==='')delete l[k]});syncMode(st);save();
+ const back=lgBackArgs();closeSheet();UI.keepY=true;render();if(back)legPage(...back);toast(`${side==='from'?'Von':'Nach'}: ${esc(v||def)}`)}
+Object.assign(window.KIA,{
+ lgMenu:(el)=>lgMenu(+el.dataset.i,+el.dataset.j),
+ lgfPick:(el)=>{const S0=LS.lgf;if(!S0)return;const s=el.dataset.s,k=+el.dataset.n;let v=null,ll=null;
+  if(s==='s'){const x=(UI.lgfS||[])[k];if(!x)return;v=x.v;ll=x.ll}
+  else if(s==='p'){const p=byId(el.dataset.k);if(!p)return;v=p.name;ll=p.lat!=null?{lat:p.lat,lon:p.lon}:null}
+  else if(s==='w'){const x=(UI.lgfW||[])[k];if(!x)return;v=x.name;ll=x.lat!=null?{lat:+x.lat,lon:+x.lon}:null}
+  else if(s==='t'){v=(S0.q||'').trim();if(!v)return}
+  lgfSet(S0.i,S0.j,S0.side,v,ll)}});
 // ---------- Start ----------
 applyTheme();
 (function start(){let raw=null;try{raw=localStorage.getItem(STORE)}catch(e){}
