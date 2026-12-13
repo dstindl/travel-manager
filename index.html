@@ -2817,8 +2817,9 @@ function prCands(c){const out=[];S.stages.forEach((st,i)=>{if(st.gap||st.country
    Etappen-Assistent, KI-Zentrale. Arbeitet mit denselben Reisedaten wie 0.81.
    Vor der ersten Änderung eines Tages wird eine Tagessicherung angelegt.
    ====================================================== */
-const APP_VERSION='0.93_10';
+const APP_VERSION='0.93_11';
 const CHANGELOG=[
+ {v:'0.93_11',d:'13.12.2026',items:['Reise-Film hing nach dem ersten Ausflug: Zwei Funktionen hießen gleich (Untertitel der Orte-Liste und Teilstück einer Strecke). Bei echten Straßenverläufen brach dadurch die Mini-Karte ab, danach malte der Film nur noch in deren Feld – das große Bild blieb stehen. Behoben; Straßenverläufe werden im Film wieder gezeichnet','Reise-Film: Zeichenzustand wird vor jedem Bild zurückgesetzt, damit ein einzelner Fehler das Bild nicht mehr einfriert']},
  {v:'0.93_10',d:'12.12.2026',items:['Reise-Film: Setzt das Handy die 3D-Karte wegen knappem Grafikspeicher zurück, baut der Film sie neu auf und läuft weiter – vorher liefen nur noch Hintergrund und Fotos, die weiteren Etappen fehlten. Klappt der Neuaufbau nicht, geht es mit 2D-Karte weiter. Fotos und Clips, die keine spätere Szene mehr braucht, werden freigegeben; ein hängender Clip hält den Film nicht mehr an','Ausflüge finden: Preise in Landeswährung (z. B. ₫) wurden als Euro angezeigt (300.000 €). Die App erkennt jetzt Zeichen und Namen der Währung und rechnet um; schon gespeicherte Vorschläge und übernommene Notizen werden korrigiert','Durchreise (0 Nächte): im Zeitraum per Schnellwahl „Durchreise · 0 Nächte“ – auch wenn die Daten der Etappe fixiert sind; die Fixierung wandert mit','Transfer-Menü (•••) kurz: Formular, Teilstrecke hinzufügen, Verschieben, Fotos, kein Transfer, löschen. Jede Teilstrecke hat ihr eigenes ••• (Formular, Verschieben, Entfernen) – oder die Karte der Teilstrecke nach links wischen','Ausflugsziel im Standard: Kopf mit Kachel, Funktionskarte (Karte, Google Maps, Fotos, Notiz, Bewertung), Karte „Planung“ mit Etappe und Tag zum Antippen. ••• kurz: andere Etappe, als eigene Etappe, nicht mehr einplanen','Reiter Tage: einen Ausflug nach links wischen öffnet sein •••','Hinweis-Blasen (z. B. Rückgängig) verdecken keine Funktionen mehr: nur ihre Knöpfe sind antippbar, ein Tipp daneben blendet sie aus','Suchfelder mit türkiser Lupe']},
  {v:'0.93_09',d:'07.12.2026',items:['Zurück überall nur noch als runder Knopf mit Pfeil (Petrol) – auf Seiten, in Pop-ups und auf der Rückseite der Etappenkarte','Etappe mit drei Reitern: Planung · Tage · Kosten. Die Funktionskarte passt sich dem Reiter an','Tage ist jetzt der Ausflugsplaner und ersetzt das Ausflüge-Blatt: jeder Tag eine Karte mit Ankunft, Check-in, Ausflügen und Transfers dorthin, „Noch frei“ mit Tagesplan (KI), Abreise mit Check-out und Weiterreise, unten „Ohne Tag“. Ausflüge lange drücken und auf einen anderen Tag ziehen wie bisher. Funktionen: Ausflug suchen (kleines Pop-up), Vorschläge (KI), Tagesplan (KI), Kalender','Kosten ist ein Reiter statt eines Blatts: Zusammen mit Balken, Unterkunft, Weiterreise, Ausflüge, Tagesausgaben und Puffer. Funktionen: Preise suchen, Geld, Annahmen','Überall, wo bisher das Ausflüge- oder Kosten-Blatt aufging (Route, Etappenkarte, Planung), öffnet jetzt die Etappe mit dem passenden Reiter','Zeitraum und Notiz öffnen als kleines Pop-up unten statt als große Seite']},
  {v:'0.93_08',d:'07.12.2026',items:['Zurück-Knopf überall gleich: Pille oben links mit Pfeil und Ziel in Petrol – auf allen Unterseiten, in allen Pop-ups und auf der Rückseite der Etappenkarte','Kopf der Rückseite wie auf den Seiten aufgebaut: oben Zurück und •••, darunter Kachel, Titel und Unterzeile, dann die Status-Leiste','Transfer: Ankunft mit Datum und Uhrzeit – z. B. Folgetag bei Langstrecke oder Nachtbus; das Datum erscheint auch in der Zeile und in der Fahrkarte','Behoben: geschätzte Dauer wie „≈ 227 h“ (Auto über die ganze Anreise-Strecke) – Schätzungen werden nur noch gezeigt, wenn sie zum Verkehrsmittel passen']},
@@ -6942,7 +6943,7 @@ async function filmRun(rec){if(UI.film&&UI.film.run)return;const F=filmCfg();con
     // Videos im Transfer: an ihrer Stelle abspielen (Fahrt hält dort an), Musik leiser
     let vOn=null;if((x.t==='tr'||x.t==='hm')&&x.ps){const tk=t-x.t0-(x.lead||0);x.ps.forEach(Q=>{if(!Q.v)return;if(tk>=Q.va&&tk<Q.vb){vOn=Q;if(!Q.pl0){Q.pl0=1;loadVid(Q.m).then(o=>{if(o&&Q.pl0===1){try{o.el.currentTime=(Q.m.a||0)+Math.max(0,tk-Q.va)}catch(e){}o.el.play().catch(()=>{})}})}}else if(Q.pl0===1){Q.pl0=2;loadVid(Q.m).then(o=>o&&o.el.pause())}})}
     if(musG){const duck=(x.t==='vid'&&x.m.vol!=='mute')||(!!vOn&&vOn.m.vol!=='mute');if(duck!==R.duck){R.duck=duck;musG.gain.setTargetAtTime(duck?0.18:0.8,ac.currentTime,0.25)}}
-    const p=(t-x.t0)/x.dur;g.globalAlpha=1;g.fillStyle='#000';g.fillRect(0,0,W,H);const mOn=!!(F.mini&&C.mini&&x.c&&C.mini[x.c]&&/^(map|tr)$/.test(x.t)&&!x.ex&&!x.hm);FCAP.w=mOn?C.mini[x.c].capW:0;FCAP.tx=x.txk?ftxGet(x.txk,F.txt):'';FCAP.ca=F.capd>0&&x.crs!=null?f01((t-x.crs)/.35)*(1-f01((t-x.crs-F.capd)/.45)):1;FCAP.ta=x.t==='map'?f01((t-x.t0-(x.lead||0)-(x.mv||0)-.35)/.5):f01((t-x.t0-.25)/.4);
+    const p=(t-x.t0)/x.dur;fCtxReset(g);g.globalAlpha=1;g.fillStyle='#000';g.fillRect(0,0,W,H);const mOn=!!(F.mini&&C.mini&&x.c&&C.mini[x.c]&&/^(map|tr)$/.test(x.t)&&!x.ex&&!x.hm);FCAP.w=mOn?C.mini[x.c].capW:0;FCAP.tx=x.txk?ftxGet(x.txk,F.txt):'';FCAP.ca=F.capd>0&&x.crs!=null?f01((t-x.crs)/.35)*(1-f01((t-x.crs-F.capd)/.45)):1;FCAP.ta=x.t==='map'?f01((t-x.t0-(x.lead||0)-(x.mv||0)-.35)/.5):f01((t-x.t0-.25)/.4);
     try{filmDraw(g,W,H,x,p,C)}catch(e){if(!R.err){R.err=1;console.warn('Film',e)}}
     const pv=P.T[k-1],nx=P.T[k+1];const glue=(pv&&pv.t==='intro'&&x.t==='title'&&!x.tb);const glueOut=(x.t==='intro'&&nx&&nx.t==='title'&&!nx.tb);
     const tst=R.tst||'black';if(snap&&pv&&!glue&&tst!=='black'&&t-x.t0<0.5){try{filmTrnDraw(g,W,H,tst,(t-x.t0)/0.5,snap,tmp,k)}catch(e){}g.globalAlpha=1}
@@ -7878,7 +7879,9 @@ function fMiniPrep(c,C,W,H,V2){const R=C.route;const ks=R.map((i,k)=>k).filter(k
 function fMiniPos(x,p,C){const R=C.route;if(x.t==='tr'){const ci=R.indexOf(x.i);const K=filmTrQ(x);const Tm=K[K.length-1][0];const q=fTrQ(K,Math.min(Math.max(p*x.dur-(x.lead||.7),0),Tm));return [ci,q]}
  if(x.t==='map'){const ci=R.indexOf(x.i);const moving=x.mv>0&&x.prev!=null&&!x.drop&&!x.arr;return [ci,moving?fEase(f01((p*x.dur-(x.lead||0))/x.mv)):1]}
  const m=x.m||(x.ms&&x.ms[0]);if(!m)return null;const si=S.stages.findIndex(s=>s.id===m.sid);return [R.indexOf(si),1]}
-function fMini(g,W,H,x,p,C,a,t){const M=C.mini&&C.mini[x.c];if(!M||a<=0)return;const pos=fMiniPos(x,p,C);if(!pos||pos[0]<0)return;const [X,Y,pw,ph]=M.box;const R=C.route;const [ci,q]=pos;
+// Mini-Karte: Zeichenzustand immer zurücksetzen – ein Fehler nach clip() ließ sonst nur noch das Mini-Karten-Feld neu zeichnen (Film „hing“)
+function fMini(g,W,H,x,p,C,a,t){g.save();try{return fMini0(g,W,H,x,p,C,a,t)}finally{g.restore()}}
+function fMini0(g,W,H,x,p,C,a,t){const M=C.mini&&C.mini[x.c];if(!M||a<=0)return;const pos=fMiniPos(x,p,C);if(!pos||pos[0]<0)return;const [X,Y,pw,ph]=M.box;const R=C.route;const [ci,q]=pos;
  const P=k=>{const ll=stageLL(R[k]);const u=M.pr(ll);return [X+u[0]*pw,Y+u[1]*ph]};const r=Math.max(6,pw*.04);const lw=Math.max(2,pw*.016);
  g.save();g.globalAlpha=a;g.shadowColor='rgba(0,0,0,.55)';g.shadowBlur=pw*.08;g.shadowOffsetY=pw*.02;g.fillStyle='#fff';fRR(g,X-2,Y-2,pw+4,ph+4,pw*.09);g.fill();g.shadowColor='transparent';
  fRR(g,X,Y,pw,ph,pw*.08);g.clip();g.drawImage(M.cv,X,Y,pw,ph);
@@ -10184,13 +10187,13 @@ const PL_CAT=[['idee','Gespeicherte Ideen'],['imp','Aus Listen importiert'],['au
 function plImp(p){return !!(p.src&&p.src.k==='gm')||/^gm:/.test(String(p.osm||''))}
 function plCat(p){const s=pState(p);if(s==='Etappe')return 3;if(s==='Eingeplant')return 2;return plImp(p)?1:0}
 function plSrcTxt(p){if(p.src&&p.src.k==='gm')return p.src.l?`aus Liste „${p.src.l}“`:'aus Google Maps';if(/^gm:/.test(String(p.osm||'')))return 'aus Google Maps';if(p.ki||p.ai)return 'KI-Vorschlag';return ''}
-function plSub(p,km){const s=pState(p);const k=exStageIdx(p);const parts=[];
+function plSubT(p,km){const s=pState(p);const k=exStageIdx(p);const parts=[];
  if(s==='Eingeplant'&&k>=0)parts.push(esc(`Ausflug von ${pname(S.stages[k])}${p.planned?' · '+dl(pd(p.planned)):''}`));
  else if(s==='Etappe'){const st=S.stages.find(x=>x.placeId===p.id);if(st)parts.push(`Etappe ${stageNo()[st.id]}`)}
  const src=plSrcTxt(p);if(src&&s!=='Etappe')parts.push(esc(src));parts.push(cname(p.country));if(km!=null)parts.push(`${Math.round(km).toLocaleString('de-DE')} km`);return parts.join(' · ')}
 // gespeicherte Orte nach Kategorie, innerhalb nach Land und Nähe
 function lsSaved(list,R,tierOf,act,limit){const it=list.map(p=>({p,c:plCat(p),t:tierOf(p),km:R&&R.c?hav(R.c,p):null})).sort((a,b)=>(a.c-b.c)||(a.t-b.t)||((a.km??1e9)-(b.km??1e9)));
- const per={};const L=[];it.forEach(o=>{per[o.c]=(per[o.c]||0)+1;if(per[o.c]>limit)return;L.push({_t:o.c,_h:row({left:plBub(o.p),t:esc(o.p.name),s:plSub(o.p,null),a:act(o.p)})})});
+ const per={};const L=[];it.forEach(o=>{per[o.c]=(per[o.c]||0)+1;if(per[o.c]>limit)return;L.push({_t:o.c,_h:row({left:plBub(o.p),t:esc(o.p.name),s:plSubT(o.p,null),a:act(o.p)})})});
  return L.length?lsGroups(L,PL_CAT.map(x=>x[1])):''}
 LSC.add.paint=function(S0){const R=saRef();const n=norm(S0.q.trim());const lab=[R.rc?`Neu · in ${esc(country(R.rc).name)}`:'Neu · in der Nähe','Neu · in euren Reiseländern','Neu · weltweit'];
  const loc=S.places.filter(p=>p.country!=='_ext'&&(!n||norm(p.name+' '+(p.region||'')).includes(n)));
@@ -11487,6 +11490,11 @@ sgDayPlan=(f0=>function(i){return f0.apply(this,arguments).replace(/<div data-dr
 let TOAST_T=0;
 toast=(f0=>function(){TOAST_T=Date.now();return f0.apply(this,arguments)})(toast);
 document.addEventListener('pointerdown',e=>{const t=$('#toast');if(!t||!t.classList.contains('on'))return;if(e.target.closest&&e.target.closest('#toast .tb,#toast .click,#toast [data-a]'))return;if(Date.now()-TOAST_T<400)return;t.classList.remove('on')},true);
+
+// ---------- Reise-Film: Zeichenzustand je Bild frisch ----------
+// Bleibt nach einem Zeichenfehler ein Ausschnitt (clip) oder eine Verschiebung stehen, malt der Film nur noch in diesem Feld –
+// das Bild wirkt eingefroren. Deshalb vor jedem Bild alles zurücksetzen.
+function fCtxReset(g){try{if(typeof g.reset==='function')g.reset();else{for(let i=0;i<48;i++)g.restore();g.setTransform(1,0,0,1,0,0)}}catch(e){}g.globalAlpha=1;g.globalCompositeOperation='source-over';g.imageSmoothingEnabled=true;g.imageSmoothingQuality='high'}
 // ---------- Start ----------
 applyTheme();
 (function start(){let raw=null;try{raw=localStorage.getItem(STORE)}catch(e){}
