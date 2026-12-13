@@ -1981,6 +1981,9 @@ body.pgpop .hd.pgh>.hdt{min-width:0}
 .lsrec .chip{display:inline-flex;align-items:center;gap:6px;max-width:100%}.lsrec .chip svg{color:var(--ink3);flex:none}.lsrec .chip span{overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
 /* Etappennummern überall in der Kachel-Form */
 .stn{border-radius:10px!important}
+/* 0.93_17: Kopf der Haupt-Reiter überall auf gleicher Höhe (wie Orte und Geld) – Knöpfe rechts machen die Zeile nicht höher */
+body:not(.pgpop) #main>.hd:not(.pgh)>.hdt{align-items:center}
+body:not(.pgpop) #main>.hd:not(.pgh)>.hdt>:not(.t){margin-top:-8px;margin-bottom:-8px}
 </style></head><body>
 <main id="main"></main>
 <button class="fab" id="fab" data-a="plus" hidden aria-label="Hinzufügen"></button>
@@ -2864,8 +2867,9 @@ function prCands(c){const out=[];S.stages.forEach((st,i)=>{if(st.gap||st.country
    Etappen-Assistent, KI-Zentrale. Arbeitet mit denselben Reisedaten wie 0.81.
    Vor der ersten Änderung eines Tages wird eine Tagessicherung angelegt.
    ====================================================== */
-const APP_VERSION='0.93_16';
+const APP_VERSION='0.93_17';
 const CHANGELOG=[
+ {v:'0.93_17',d:'13.12.2026',items:['Übersicht und Route: Überschrift und Zeile darunter stehen jetzt auf derselben Höhe wie bei Orte und Geld – die Knöpfe rechts machen den Kopf nicht mehr höher']},
  {v:'0.93_16',d:'13.12.2026',items:['Rückseite „Ausflüge“ der Etappenkarte: Ausflug suchen, Vorschläge und Tagesplan direkt dort – wie im Reiter Tage. „Tage planen“ führt weiter zur Etappe','Suchfelder zeigen „Zuletzt gesucht“: die letzten 3 Suchen je Suchfeld als Chips, ein Tipp sucht erneut. Gemerkt wird nach „Suchen“ oder wenn ein Treffer gewählt wird; nur auf diesem Gerät','Etappennummern auch in der Etappen-Auswahl (z. B. „Als Ausflug einplanen“) und in der Listenansicht der Route in der Kachel-Form']},
  {v:'0.93_15',d:'13.12.2026',items:['Etappe hinzufügen: 0 Nächte möglich – die Etappe wird eine Durchreise (Transit) ohne Übernachtung, die Reise wird nicht länger. Der Minus-Knopf blieb bisher bei 1 stehen','Etappe hinzufügen, Schritt 2: Die Stelle wählt ihr jetzt aus einer Liste wie beim Verschieben – alle Etappen nach Ländern, mit Datum, Nächten und Entfernung, die nächstgelegene ist markiert. Die neue Etappe erscheint als Vorschau an der gewählten Stelle']},
  {v:'0.93_14',d:'13.12.2026',items:['Einstellungen → Darstellung → Schriftgröße: Standard, Klein (alle Schriften 2 Punkte kleiner) oder Sehr klein (3 Punkte kleiner). Symbole und Abstände bleiben gleich, die Wahl gilt nur auf diesem Gerät']},
