@@ -2007,6 +2007,21 @@ body:not(.pgpop) #main>.hd:not(.pgh)>.hdt>:not(.t){margin-top:-8px;margin-bottom
 .orres:empty{display:none}
 .orres{margin-top:4px}
 body.orqon #main>#lsr-add~*{display:none!important}
+
+/* 0.93_19 · Gruppentitel in der Box (T1): ein Titel über genau einer Box wird zu ihrer Kopfzeile – etwas Luft und eine feine Linie darunter. Über Kachelreihen bleibt er darüber. */
+:is(.sec,.g5sec,.gh3,.g6cap,.mllab):not(.card *):has(+.card){margin:18px 0 0;margin-bottom:0!important;margin-left:0!important;margin-right:0!important;background:var(--card);border:1px solid var(--line);border-bottom:0;border-radius:14px 14px 0 0;padding:13px 14px 10px 16px;min-height:0;font-size:max(8px,calc(11px - var(--fsd,0px)))!important;font-weight:700!important;letter-spacing:.05em;text-transform:uppercase;color:var(--ink3)!important;line-height:1.35}
+:is(.sec,.g5sec,.gh3,.g6cap,.mllab):not(.card *):has(+.card) :is(.r,.mut,.r *){text-transform:none;letter-spacing:0;font-size:max(8px,calc(12px - var(--fsd,0px)))!important;font-weight:500!important}
+:is(.sec,.g5sec,.gh3,.g6cap,.mllab):not(.card *)+.card{border-top:1px solid var(--line2)!important;border-top-left-radius:0!important;border-top-right-radius:0!important;margin-top:0!important}
+.g6cap:not(.card *):has(+.card.g6fix){border-color:color-mix(in srgb,var(--okf) 45%,var(--line))}
+.g6cap:not(.card *):has(+.card.g6pr){border-color:color-mix(in srgb,var(--ki) 40%,var(--line))}
+.g6cap:not(.card *):has(+.card) .g6n{width:18px;height:18px;border-radius:9px;font-size:max(8px,calc(10px - var(--fsd,0px)));letter-spacing:0}
+.g6cap:not(.card *):has(+.card) .g6inf{margin:-8px -6px -8px auto}
+/* schon vorhandene Titel in der Box bekommen dieselbe Linie */
+.apc:not(.apleg)>.apl:first-child{min-height:0;padding:13px 12px 10px 16px;border-bottom:1px solid var(--line2)}
+.rqcard>.rqsec>.rqlb{margin:-12px -14px 0 -16px;padding:13px 14px 10px 16px;border-bottom:1px solid var(--line2)}
+.rqcard>.rqsec>.rqlb+*{margin-top:6px}
+/* Übersicht: Kachelreihe ohne „Mehr“ */
+.car.hmore{margin-top:14px}
 </style></head><body>
 <main id="main"></main>
 <button class="fab" id="fab" data-a="plus" hidden aria-label="Hinzufügen"></button>
@@ -2890,8 +2905,9 @@ function prCands(c){const out=[];S.stages.forEach((st,i)=>{if(st.gap||st.country
    Etappen-Assistent, KI-Zentrale. Arbeitet mit denselben Reisedaten wie 0.81.
    Vor der ersten Änderung eines Tages wird eine Tagessicherung angelegt.
    ====================================================== */
-const APP_VERSION='0.93_18';
+const APP_VERSION='0.93_19';
 const CHANGELOG=[
+ {v:'0.93_19',d:'13.12.2026',items:['Gruppentitel einheitlich in der Box: Steht ein Titel über einer einzelnen Karte (z. B. Offen, Einstellungen, Checklisten, Orte-Listen, Geld, Prognose), ist er jetzt deren Kopfzeile – klein in Großbuchstaben, mit etwas Luft und einer feinen Linie darunter. Titel, die schon in der Box standen (Etappenkarte, Etappen-Seite), haben dieselbe Linie','Über Kachelreihen (Aufgaben, Stufe) bleibt der Titel darüber; das „Mehr“ über den Kacheln der Übersicht entfällt']},
  {v:'0.93_18',d:'13.12.2026',items:['Route: Der Zeitstrahl steht jetzt in der Kopfzeile unter Datum und Etappen, „offen ›“ wieder daneben. Die eigene Box entfällt, die Etappenkarte rückt nach oben. Wischen, Zoom per Flagge und Blase wie bisher','Orte: Suche direkt auf der Seite – ins Feld tippen zeigt sofort eure passenden Orte und neue Treffer aus dem Netz, ohne Pop-up und zweites Suchfeld. × oder leeres Feld zeigt wieder die Liste, beim Öffnen des Feldes erscheinen die letzten Suchen']},
  {v:'0.93_17',d:'13.12.2026',items:['Übersicht und Route: Überschrift und Zeile darunter stehen jetzt auf derselben Höhe wie bei Orte und Geld – die Knöpfe rechts machen den Kopf nicht mehr höher']},
  {v:'0.93_16',d:'13.12.2026',items:['Rückseite „Ausflüge“ der Etappenkarte: Ausflug suchen, Vorschläge und Tagesplan direkt dort – wie im Reiter Tage. „Tage planen“ führt weiter zur Etappe','Suchfelder zeigen „Zuletzt gesucht“: die letzten 3 Suchen je Suchfeld als Chips, ein Tipp sucht erneut. Gemerkt wird nach „Suchen“ oder wenn ein Treffer gewählt wird; nur auf diesem Gerät','Etappennummern auch in der Etappen-Auswahl (z. B. „Als Ausflug einplanen“) und in der Listenansicht der Route in der Kachel-Form']},
@@ -3158,7 +3174,7 @@ function vUebersicht(){const ds=stagesDated();const end=ds[ds.length-1].to;const
  {const c=chkStat();cards.push(`<button class="card mc" data-a="page" data-k="chk"><div style="color:var(--ink2)">${ic('flag',18)}</div><div style="font-weight:600;margin-top:10px">Checklisten</div><div class="small mut" style="margin-top:3px">${c.d} von ${c.n} erledigt</div></button>`)}
  cards.push(`<button class="card mc" data-a="preview"><div style="color:var(--ink2)">${ic('sun',18)}</div><div style="font-weight:600;margin-top:10px">Vorschau unterwegs</div><div class="small mut" style="margin-top:3px">So sieht „Heute“ aus</div></button>`);
  const fi=focusStage();if(fi>=0){const s=S.stages[fi];cards.push(`<button class="card mc" data-a="stage" data-k="${fi}"><div style="color:var(--acc)">${ic('route',18,2)}</div><div style="font-weight:600;margin-top:10px">Etappe ${stageNo()[s.id]} vervollständigen</div><div class="small mut" style="margin-top:3px">${esc(pname(s))} · ${doneN(fi)} von 5</div></button>`)}
- h+=`<div class="sec">Mehr</div><div class="car">${cards.join('')}</div>`;
+ h+=`<div class="car hmore">${cards.join('')}</div>`;
  return h}
 function dayItems(t){const out=[];const ds=stagesDated();ds.forEach(d=>{if(d.gap)return;const st=S.stages[d.i];legsOf(st).forEach((l,j)=>{const ld=l.date||iso(d.from);if(ld===t){const I=trInfo(d,null,j);out.push({time:l.dep||'',icn:(MODES[l.mode]||MODES.car)[0],t:`${I.from} → ${I.to}`,s:`${trLabel(st,j)} · ${(MODES[l.mode]||MODES.car)[1]} · ${l.status==='gebucht'?'gebucht':'offen'}`,dot:l.status==='gebucht'?'g':'',a:`data-a="leg" data-k="${d.i}" data-j="${j}"`,nav:I.to})}})});
  S.places.forEach(p=>{if(p.planned===t&&p.role!=='anchor')out.push({time:p.time||'',icn:'pin',t:p.name,s:`Ausflug ${excNo(p)}${p.tt?.status==='gebucht'?' · gebucht':''}${(k=>k>=0&&typeof lvTxt==='function'&&lvTxt(p,k)?' · '+lvTxt(p,k)+' ab Unterkunft':'')(exStageIdx(p))}`,dot:p.tt?.status==='gebucht'?'g':'n',a:`data-a="place" data-k="${p.id}"`,ll:p})});
