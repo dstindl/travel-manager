@@ -1984,6 +1984,29 @@ body.pgpop .hd.pgh>.hdt{min-width:0}
 /* 0.93_17: Kopf der Haupt-Reiter überall auf gleicher Höhe (wie Orte und Geld) – Knöpfe rechts machen die Zeile nicht höher */
 body:not(.pgpop) #main>.hd:not(.pgh)>.hdt{align-items:center}
 body:not(.pgpop) #main>.hd:not(.pgh)>.hdt>:not(.t){margin-top:-8px;margin-bottom:-8px}
+/* 0.93_18: Zeitstrahl im Kopf der Route (H1) */
+.hd .rqhtop{width:100%;margin-top:14px}
+.hd .rqhb .rqbw{margin-top:0}
+.hd .rqhb .rqbb{height:24px;align-items:center}
+.hd .rqhb .rqbb i{height:9px}
+.hd .rqhb .rqbb i.on{height:18px;border-radius:4px;background:var(--ink)!important}
+.hd .rqhb .rqbb i.l2{background:color-mix(in srgb,var(--okf) 55%,var(--bg))}
+.hd .rqhb .rqbb i.l1{background:color-mix(in srgb,var(--okf) 25%,var(--bg))}
+.hd .rqhb .rqbb i.l0{background:color-mix(in srgb,var(--warnf) 60%,var(--bg))}
+.hd .rqhb .rqbb i.rqg{background:transparent;box-shadow:inset 0 0 0 1px var(--line)}
+.hd .rqhb .rqf{margin-top:3px}
+.hd .rqhb .rqbub{top:-30px}
+.hd .rqhb.z .rqzb{margin-top:0;margin-bottom:10px}
+.hd .rqhb .rqbb.z{height:38px;align-items:flex-end}.hd .rqhb .rqbb.z i{height:30px}.hd .rqhb .rqbb.z i.on{height:36px}
+.hd .rqhb .rqbb.z i.l2{color:var(--ink)}
+#main>.hd+.rqcw{margin-top:0}
+/* 0.93_18: Orte – Suche direkt auf der Seite */
+.orin .lsq{margin:0;border:0;background:transparent;border-radius:14px 14px 0 0;height:48px;padding:0 14px}
+.orin .lsq input{font-size:max(8px,calc(15px - var(--fsd,0px)))}
+.orin .lsq>svg{color:var(--acc)!important}
+.orres:empty{display:none}
+.orres{margin-top:4px}
+body.orqon #main>#lsr-add~*{display:none!important}
 </style></head><body>
 <main id="main"></main>
 <button class="fab" id="fab" data-a="plus" hidden aria-label="Hinzufügen"></button>
@@ -2867,8 +2890,9 @@ function prCands(c){const out=[];S.stages.forEach((st,i)=>{if(st.gap||st.country
    Etappen-Assistent, KI-Zentrale. Arbeitet mit denselben Reisedaten wie 0.81.
    Vor der ersten Änderung eines Tages wird eine Tagessicherung angelegt.
    ====================================================== */
-const APP_VERSION='0.93_17';
+const APP_VERSION='0.93_18';
 const CHANGELOG=[
+ {v:'0.93_18',d:'13.12.2026',items:['Route: Der Zeitstrahl steht jetzt in der Kopfzeile unter Datum und Etappen, „offen ›“ wieder daneben. Die eigene Box entfällt, die Etappenkarte rückt nach oben. Wischen, Zoom per Flagge und Blase wie bisher','Orte: Suche direkt auf der Seite – ins Feld tippen zeigt sofort eure passenden Orte und neue Treffer aus dem Netz, ohne Pop-up und zweites Suchfeld. × oder leeres Feld zeigt wieder die Liste, beim Öffnen des Feldes erscheinen die letzten Suchen']},
  {v:'0.93_17',d:'13.12.2026',items:['Übersicht und Route: Überschrift und Zeile darunter stehen jetzt auf derselben Höhe wie bei Orte und Geld – die Knöpfe rechts machen den Kopf nicht mehr höher']},
  {v:'0.93_16',d:'13.12.2026',items:['Rückseite „Ausflüge“ der Etappenkarte: Ausflug suchen, Vorschläge und Tagesplan direkt dort – wie im Reiter Tage. „Tage planen“ führt weiter zur Etappe','Suchfelder zeigen „Zuletzt gesucht“: die letzten 3 Suchen je Suchfeld als Chips, ein Tipp sucht erneut. Gemerkt wird nach „Suchen“ oder wenn ein Treffer gewählt wird; nur auf diesem Gerät','Etappennummern auch in der Etappen-Auswahl (z. B. „Als Ausflug einplanen“) und in der Listenansicht der Route in der Kachel-Form']},
  {v:'0.93_15',d:'13.12.2026',items:['Etappe hinzufügen: 0 Nächte möglich – die Etappe wird eine Durchreise (Transit) ohne Übernachtung, die Reise wird nicht länger. Der Minus-Knopf blieb bisher bei 1 stehen','Etappe hinzufügen, Schritt 2: Die Stelle wählt ihr jetzt aus einer Liste wie beim Verschieben – alle Etappen nach Ländern, mit Datum, Nächten und Entfernung, die nächstgelegene ist markiert. Die neue Etappe erscheint als Vorschau an der gewählten Stelle']},
@@ -11560,13 +11584,14 @@ rqView=function(){const ds=stagesDated();const R=ds.filter(d=>!d.gap);
  if(rqIdx()<0||S.stages[rqIdx()].gap){const td=stageAt(iso(today()));const fi=td?td.i:focusStage();RBQ.id=S.stages[fi>=0?fi:R[0].i].id}
  if(RBQ.z&&!R.some(d=>S.stages[d.i].country===RBQ.z))RBQ.z=null;
  const btn=`<div style="display:flex;gap:4px"><button class="ib ibfilm" data-a="filmOpen" aria-label="Reise-Film">${ic('film',20)}</button><button class="ib" data-a="rqView" data-k="karte" aria-label="Karte">${ic('map',20)}</button><button class="ib" data-a="rqMenu" aria-label="Mehr">${ic('more',20)}</button></div>`;
- let h=head('Route',[`${fmtD(R[0].from)} – ${fmtD(R[R.length-1].to)}`,`${R.length} Etappen`],btn);
- h+=`<div id="rqtop">${rqTop()}</div><div class="rqcw" id="rqcw">${rqFace(rqIdx())}</div>`;
+ const n0=R.filter(d=>rqInfo(d.i).lv<2).length;
+ const mo=n0?`<button class="rqmo" data-a="rqNextOpen" aria-label="Zur nächsten Etappe mit Offenem">${n0} offen ${ic('chev',13,2.4)}</button>`:`<span class="rqmok">alles fertig</span>`;
+ let h=head('Route',[`${fmtD(R[0].from)} – ${fmtD(R[R.length-1].to)}`,`${R.length} Etappen`,mo],btn);
+ // Zeitstrahl im Kopf (H1): unter Datum und Etappen, vor der Trennlinie des Kopfs
+ h=h.replace(/<\/div>$/,`<div id="rqtop" class="rqhtop">${rqTop()}</div></div>`);
+ h+=`<div class="rqcw" id="rqcw">${rqFace(rqIdx())}</div>`;
  return h};
-rqTop=(t0=>function(){const inner=t0.apply(this,arguments);const R=stagesDated().filter(d=>!d.gap);const n0=R.filter(d=>rqInfo(d.i).lv<2).length;
- const right=n0?`<button class="rqmo" data-a="rqNextOpen" aria-label="Zur nächsten Etappe mit Offenem">${n0} offen ${ic('chev',13,2.4)}</button>`:`<span class="rqmok">alles fertig</span>`;
- if(RBQ.z){const k=inner.indexOf('<div class="rqbw z">');const a=k>0?inner.slice(0,k).replace(/<\/div>\s*$/,right+'</div>'):inner;return `<div class="card rqbox z">${a}${k>0?inner.slice(k):''}</div>`}
- return `<div class="card rqbox"><div class="rqbxh"><span class="k">Reiseverlauf</span>${right}</div>${inner}</div>`})(rqTop);
+rqTop=(t0=>function(){const inner=t0.apply(this,arguments);return `<div class="rqhb${RBQ.z?' z':''}">${inner}</div>`})(rqTop);
 
 // ---------- Schriftgröße: Standard · Klein (−2) · Sehr klein (−3) ----------
 // Gilt nur auf diesem Gerät (wie Hell/Dunkel). Alle festen Schriftgrößen rechnen mit var(--fsd) (siehe build.py).
@@ -11620,6 +11645,25 @@ lsPaint=(p0=>function(k){p0.apply(this,arguments);const el=document.getElementBy
 document.addEventListener('keydown',e=>{const t=e.target;const k=t&&t.dataset&&t.dataset.ls;if(k&&e.key==='Enter')lsRecAdd(k,t.value)},true);
 document.addEventListener('click',e=>{const r=e.target.closest&&e.target.closest('.lsres');if(!r||!r.id||e.target.closest('[data-a=lsRec]'))return;const a=e.target.closest('[data-a]');if(!a)return;const k=r.id.replace(/^lsr-/,'');lsRecAdd(k,LS[k]&&LS[k].q)},true);
 Object.assign(window.KIA,{lsRec:(el)=>{const k=el.dataset.k,q=el.dataset.q||'';const inp=document.querySelector(`[data-ls="${k}"]`);if(inp)inp.value=q;lsRun(k,q)}});
+
+// ---------- Orte: Suche direkt auf der Seite (Variante A) – kein Pop-up, kein zweites Suchfeld ----------
+// Tippen zeigt sofort eure passenden Orte und darunter neue Treffer aus dem Netz; leeres Feld = normale Orte-Liste.
+const orqOn=()=>!!document.querySelector('#main #lsr-add');
+vOrte=(v0=>function(){let h=v0.apply(this,arguments);if(typeof h!=='string')return h;const bx=lsBox('add','Ort suchen oder hinzufügen …');const k=bx.indexOf('<div class="lsres"');
+ h=h.replace(/<button class="orqb" data-a="addPlace">[\s\S]*?<\/button>/,`<div class="orin">${bx.slice(0,k)}</div>`);
+ const c=h.indexOf('<div class="chips"');if(c>0)h=h.slice(0,c)+'<div class="lsres orres" id="lsr-add"></div>'+h.slice(c);
+ const q=((LS.add&&LS.add.q)||'').trim();document.body.classList.toggle('orqon',!!q);if(q)setTimeout(()=>lsPaint('add'),0);return h})(vOrte);
+LSC.add.paint=(p0=>function(S0){if(orqOn()&&!(S0.q||'').trim())return '';return p0.apply(this,arguments)})(LSC.add.paint);
+lsRun=(r0=>function(k,q){if(k==='add')document.body.classList.toggle('orqon',!!String(q||'').trim()&&orqOn());return r0.apply(this,arguments)})(lsRun);
+// beim Wechsel in den Reiter Orte startet die Seite ohne alte Suche
+go=(g0=>function(tab){if(tab==='orte'&&UI.tab!=='orte'&&LS.add){LS.add={q:''};document.body.classList.remove('orqon')}return g0.apply(this,arguments)})(go);
+// „Ort hinzufügen“ (z. B. über +) auf der Orte-Seite: ins Suchfeld oben statt Pop-up
+Object.assign(window.KIA,{addPlace:()=>{if(UI.tab==='orte'&&!UI.stack.length&&orqOn()){window.scrollTo({top:0,behavior:'smooth'});const i=document.querySelector('#main [data-ls=add]');if(i)setTimeout(()=>i.focus(),250);return}addPlaceSheet()}});
+// Pop-up „Ort hinzufügen“ über der Orte-Seite: ohne offenes Blatt einfach ins Suchfeld oben; mit offenem Blatt Feld der Seite kurz umbenennen (keine doppelten IDs)
+addPlaceSheet=(a0=>function(){if(orqOn()&&!sheetOpen()&&!UI.stack.length&&UI.tab==='orte'){window.scrollTo({top:0,behavior:'smooth'});const i=document.querySelector('#main [data-ls=add]');if(i)setTimeout(()=>i.focus(),200);return}
+ const e=document.querySelector('#main #lsr-add');if(e){e.id='lsr-addp';const i=document.querySelector('#main [data-ls=add]');if(i)i.dataset.ls='addp';document.body.classList.remove('orqon')}return a0.apply(this,arguments)})(addPlaceSheet);
+window.addPlaceSheet=addPlaceSheet;
+closeSheet=(c0=>function(){const r=c0.apply(this,arguments);setTimeout(()=>{if(sheetOpen())return;const e=document.getElementById('lsr-addp');if(e)e.id='lsr-add';const i=document.querySelector('#main [data-ls=addp]');if(i)i.dataset.ls='add'},0);return r})(closeSheet);
 // ---------- Start ----------
 applyTheme();
 (function start(){let raw=null;try{raw=localStorage.getItem(STORE)}catch(e){}
