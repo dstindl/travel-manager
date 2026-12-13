@@ -2045,6 +2045,17 @@ body.orqon #main>#lsr-add~*{display:none!important}
 /* 0.93_23 · Notiz-Pop-up größer · Von/Nach-Suche */
 #sheet.fpnote textarea#fpA,#sheet textarea#nTxt{min-height:min(52vh,480px);line-height:1.5}
 .lgfon{color:var(--acc);display:inline-flex;vertical-align:-2px;margin-left:4px}
+
+/* 0.93_24 · Karte: Fahrtrichtung und Bett-Abzeichen */
+.bb .c .mic{display:inline-flex;align-items:center;justify-content:center}
+.bb .dirp{position:absolute;left:50%;top:50%;width:0;height:0;pointer-events:none}
+.bb .dirp::after{content:'';position:absolute;left:11px;top:-5px;border-left:7px solid var(--log);border-top:5px solid transparent;border-bottom:5px solid transparent;filter:drop-shadow(0 0 1px #fff)}
+html.dark .bb .dirp::after{filter:drop-shadow(0 0 1px #1b1c1d)}
+.bb .bdg{display:none;position:absolute;right:-7px;bottom:-6px;width:16px;height:16px;border-radius:50%;background:var(--warn);border:1.5px solid #fff;align-items:center;justify-content:center;color:#fff;box-sizing:border-box}
+.bb .bdg.g{background:var(--ok)}
+html.dark .bb .bdg{border-color:#1b1c1d;color:#111}
+.bb.stg.wbed .bdg{display:flex}
+.bbhide{display:none!important}
 </style></head><body>
 <main id="main"></main>
 <button class="fab" id="fab" data-a="plus" hidden aria-label="Hinzufügen"></button>
@@ -2928,8 +2939,9 @@ function prCands(c){const out=[];S.stages.forEach((st,i)=>{if(st.gap||st.country
    Etappen-Assistent, KI-Zentrale. Arbeitet mit denselben Reisedaten wie 0.81.
    Vor der ersten Änderung eines Tages wird eine Tagessicherung angelegt.
    ====================================================== */
-const APP_VERSION='0.93_23';
+const APP_VERSION='0.93_24';
 const CHANGELOG=[
+ {v:'0.93_24',d:'13.12.2026',items:['Karte: Transfer-Symbole zeigen in Fahrtrichtung – Auto, Boot, Roller und zu Fuß werden nach Westen gespiegelt, das Flugzeug dreht sich auf den Kurs. Eine kleine Spitze am Kreis zeigt genau, wohin es geht. Bus und Zug sind Frontansichten und bleiben gleich','Karte: Die Etappen-Nummer steht am Ortskern, die Unterkunft an ihrer echten Stelle. Liegen beide übereinander, bekommt die Nummer ein kleines Bett-Abzeichen (grün gebucht, gelb offen) statt die Unterkunft zu verdecken – beim Hineinzoomen trennen sie sich automatisch']},
  {v:'0.93_23',d:'13.12.2026',items:['Teilstrecke im App-Standard: Kopf mit Symbol-Kachel, Funktionskarte (Karte, Google Maps, Verbindungen, Einlesen) und Karten Fahrt, Buchung, Notiz mit Zeilen. Jede Zeile öffnet das kleine Pop-up und speichert sofort, danach geht es zurück auf die Teilstrecke – kein Formular mit Eingabekästen und kein Speichern-Knopf mehr. Weitere Teilstrecke, Verschieben und Entfernen unter •••','Von und Nach mit echter Ortssuche: oben zuletzt gesucht, dann passende Orte zur Strecke (Unterkünfte, Etappenorte, Flughäfen, Bahnhöfe, Häfen in der Nähe) und eure Orte in der Nähe. Beim Tippen echte Orte aus dem Netz, „Suchen“ auf der Tastatur sucht gründlicher. Der gewählte Ort wird mit Kartenpunkt gespeichert – Karte, Entfernung und Dauer stimmen dann genau. Freier Text geht weiterhin','Notiz-Pop-up deutlich größer und besser lesbar']},
  {v:'0.93_22',d:'13.12.2026',items:['Route, Rückseiten: Titelzeile und Funktionen (Karte, Google Maps, Vorschläge …) bilden jetzt eine gemeinsame Karte – oben der Titel, darunter eine feine Linie und die Funktionen, aufgebaut wie die Etappenkarte']},
  {v:'0.93_21',d:'13.12.2026',items:['Route, Rückseiten: Der Titel steht jetzt direkt neben dem kleineren Zurück-Pfeil, die Symbol-Kachel davor entfällt. Gilt für Einreise, Anreise, Unterkunft, Ausflüge und Weiterreise – die Kategorie-Box ist dadurch deutlich flacher']},
@@ -3287,8 +3299,8 @@ function drawMap(){const el=$('#map');if(!el)return;if(!window.L){el.innerHTML='
  if(tl.on)tl.on('tileerror',()=>{if(++err===8&&P.tiles!=='osm'){mapPrefSet('tiles','osm');toast('Kartenkacheln laden nicht, wechsle zu „Straßen“.');drawMap()}});
  if(T.lab)L.tileLayer(T.lab(dark),{maxZoom:19,maxNativeZoom:T.max,pane:'overlayPane'}).addTo(MAP);
  const ds=stagesDated().filter(d=>!d.gap);const no=stageNo();const fi=focusStage();const pts=[];
- ds.forEach(d=>{const ll=stageLL(d.i);if(!okLL(ll))return;pts.push(ll);const a=d.i===fi;
-  const m=L.marker(ll,{icon:L.divIcon({className:'',html:big?bbH('stg'+(a?' a':''),no[d.id],esc(pname(S.stages[d.i]))):`<div class="pinl ${a?'a':''}">${no[d.id]}</div>`,iconSize:big?[0,0]:a?[28,28]:[22,22],iconAnchor:big?(a?[16,16]:[14,14]):a?[14,14]:[11,11]}),zIndexOffset:a?1000:500}).addTo(MAP);if(big&&m.on)m.on('click',()=>mapInfo('stage',d.i))});
+ ds.forEach(d=>{const ll=stagePinLL(d.i);if(!okLL(ll))return;pts.push(ll);const a=d.i===fi;
+  const m=L.marker(ll,{icon:L.divIcon({className:'',html:big?bbH('stg'+(a?' a':''),no[d.id]+stgBdg(d.i),esc(pname(S.stages[d.i]))):`<div class="pinl ${a?'a':''}">${no[d.id]}</div>`,iconSize:big?[0,0]:a?[28,28]:[22,22],iconAnchor:big?(a?[16,16]:[14,14]):a?[14,14]:[11,11]}),zIndexOffset:a?1000:500}).addTo(MAP);(MAP.__stg=MAP.__stg||[]).push({m,i:d.i});if(big&&m.on)m.on('click',()=>mapInfo('stage',d.i))});
  const ink=getComputedStyle(document.body).getPropertyValue('--ink2').trim()||'#5F6368';
  let sel=UI.rc&&UI.rc!=='all'?ds.filter(d=>d.country===UI.rc).map(d=>stageLL(d.i)).filter(okLL):pts.slice();
  if(big){try{sel=sel.concat(mapDetail(MAP,ds,P).filter(okLL))}catch(e){console.warn(e)}}else if(pts.length>1)L.polyline(pts,{color:ink,weight:1.6,dashArray:'5 6',opacity:.8}).addTo(MAP);
@@ -3960,12 +3972,12 @@ function mapDetail(M,ds,P){P=P||mapPref();const css=getComputedStyle(document.bo
   let cur=A;LG.forEach((l,j)=>{const f=l.fromLL?[l.fromLL.lat,l.fromLL.lon]:cur;let t=l.toLL?[l.toLL.lat,l.toLL.lon]:j===LG.length-1?B:(LG[j+1].fromLL?[LG[j+1].fromLL.lat,LG[j+1].fromLL.lon]:legGuess(LG,j,pp,p,pv?.country,st.country,f,B));if(!okLL(t))t=B;
    const bk=l.status==='gebucht';const fl=l.mode==='flight';const pl=L.polyline([f,t],{color:bk?ink:warn,weight:fl?1.4:2.6,opacity:fl?.5:.9,dashArray:bk?null:'6 6'}).addTo(M);
    if(pl.bindTooltip)pl.bindTooltip(`${trLabel(st,j)} ${(MODES[l.mode]||MODES.car)[1]} · ${bk?'gebucht':'offen'}`,{sticky:true});if(pl.on)pl.on('click',()=>mapInfo('leg',[d.i,j]));
-   {const q=x=>Array.isArray(x)?x:[x.lat,x.lng!=null?x.lng:x.lon];const a=q(f),b=q(t);const lb=trLabel(st,j);if(lb&&okLL(a)&&okLL(b)){const lm=L.marker([(a[0]+b[0])/2,(a[1]+b[1])/2],{icon:L.divIcon({className:'',html:bbH('log mtr',ic((MODES[l.mode]||MODES.car)[0],12,2.4),lb,bk?'g':'o'),iconSize:[0,0],iconAnchor:[12,12]}),zIndexOffset:300}).addTo(M);if(lm.on)lm.on('click',()=>mapInfo('leg',[d.i,j]))}}cur=t})});
+   {const q=x=>Array.isArray(x)?x:[x.lat,x.lng!=null?x.lng:x.lon];const a=q(f),b=q(t);const lb=trLabel(st,j);if(lb&&okLL(a)&&okLL(b)){const lm=L.marker([(a[0]+b[0])/2,(a[1]+b[1])/2],{icon:L.divIcon({className:'',html:bbH('log mtr',trDirIc(l.mode,a,b),lb,bk?'g':'o'),iconSize:[0,0],iconAnchor:[12,12]}),zIndexOffset:300}).addTo(M);if(lm.on)lm.on('click',()=>mapInfo('leg',[d.i,j]))}}cur=t})});
  // Unterkünfte: gleiche Position zusammengefasst, ohne Position geschätzt (gestrichelt, „?“)
  if(P.stay){const G={};ds.forEach(d=>{const st=S.stages[d.i];const h=st.stay;if(!inSel(st.country)||!d.nights||!h||!h.name)return;const p=byId(st.placeId);if(!p)return;
    const has=h.ll&&p&&hav(p,h.ll)<120;const ll=has?[h.ll.lat,h.ll.lon]:[p.lat-0.012,p.lon+0.016];const key=has?ll[0].toFixed(4)+','+ll[1].toFixed(4):'x'+d.i;(G[key]=G[key]||{ll,est:!has,items:[]}).items.push({i:d.i,h,n:no[st.id]})});
   Object.values(G).forEach(g=>{const f=g.items[0];const bk=g.items.every(x=>x.h.status==='gebucht');const nums=g.items.map(x=>x.n).join('+');
-   const m=L.marker(g.ll,{icon:L.divIcon({className:'',html:bbH('log'+(g.est?' est':''),ic('bed',12,2.4),`<span class="n">${nums}</span>${esc(f.h.name)}${g.est?' <span class="n2">?</span>':''}${P.rate&&f.h.gRating!=null?` · ★ ${r1(f.h.gRating)}`:''}`,bk?'g':'o'),iconSize:[0,0],iconAnchor:[12,12]}),zIndexOffset:400}).addTo(M);
+   const m=L.marker(g.ll,{icon:L.divIcon({className:'',html:bbH('log'+(g.est?' est':''),ic('bed',12,2.4),`<span class="n">${nums}</span>${esc(f.h.name)}${g.est?' <span class="n2">?</span>':''}${P.rate&&f.h.gRating!=null?` · ★ ${r1(f.h.gRating)}`:''}`,bk?'g':'o'),iconSize:[0,0],iconAnchor:[12,12]}),zIndexOffset:400}).addTo(M);(M.__sty=M.__sty||[]).push({m,is:g.items.map(x=>x.i)});
    if(m.bindTooltip)m.bindTooltip(`${nums} · ${g.items.map(x=>x.h.name).filter((v,k,a)=>a.indexOf(v)===k).join(' / ')}${g.est?' · Position fehlt':''}`,{direction:'top',offset:[0,-12]});
    if(m.on)m.on('click',()=>g.items.length>1?hotelPick(g.items):mapInfo('stay',f.i));if(!g.est)pts.push(g.ll)})}
  // Ausflüge mit Nummer (z. B. 6.1) und Namen
@@ -11814,6 +11826,26 @@ Object.assign(window.KIA,{
   else if(s==='w'){const x=(UI.lgfW||[])[k];if(!x)return;v=x.name;ll=x.lat!=null?{lat:+x.lat,lon:+x.lon}:null}
   else if(s==='t'){v=(S0.q||'').trim();if(!v)return}
   lgfSet(S0.i,S0.j,S0.side,v,ll)}});
+// ===================== 0.93_24 · Karte: Transfers in Fahrtrichtung · Etappe und Unterkunft ohne Überlagerung =====================
+// Auto, Boot, Roller und zu Fuß schauen in Fahrtrichtung (nach Westen gespiegelt), das Flugzeug dreht sich auf den Kurs.
+// Eine kleine Spitze am Kreis zeigt genau die Fahrtrichtung. Bus und Zug sind Frontansichten und bleiben gleich.
+const DIR_FLIP=new Set(['car','boat','walk','moto','taxi']);
+const mercY=v=>Math.log(Math.tan(Math.PI/4+v*Math.PI/360))*180/Math.PI;
+function trAng(a,b){const q=x=>Array.isArray(x)?x:[x.lat,x.lng!=null?x.lng:x.lon];a=q(a);b=q(b);return Math.atan2(-(mercY(b[0])-mercY(a[0])),b[1]-a[1])*180/Math.PI}
+function trDirIc(mode,a,b){const M=MODES[mode]||MODES.car;let t=0;try{t=trAng(a,b)}catch(e){}if(!isFinite(t))t=0;let tf='';
+ if(mode==='flight')tf=`rotate(${Math.round(t+45)}deg)`;else if(DIR_FLIP.has(mode||'car')&&Math.abs(t)>90)tf='scaleX(-1)';
+ return `<span class="mic"${tf?` style="transform:${tf}"`:''}>${ic(M[0],12,2.4)}</span><i class="dirp" style="transform:rotate(${Math.round(t)}deg)"></i>`}
+// Etappen-Nummer am Ortskern, die Unterkunft an ihrer echten Stelle (die Strecken enden weiter an der Unterkunft)
+function stagePinLL(i){const st=S.stages[i];const p=st&&byId(st.placeId);return p&&p.lat!=null&&p.lon!=null?[+p.lat,+p.lon]:stageLL(i)}
+function stgBdg(i){const st=S.stages[i];const d=stagesDated()[i];const h=st&&st.stay;if(!h||!h.name||!d||!d.nights)return '';return `<span class="bdg ${h.status==='gebucht'?'g':'o'}">${ic('bed',9,2.6)}</span>`}
+// Liegen Nummer und Unterkunft übereinander, bekommt die Nummer ein Bett-Abzeichen und die Unterkunft wird ausgeblendet
+function bbOverlap(){const M=MAP;if(!M||!M.latLngToLayerPoint)return;const S1=M.__stg||[],S2=M.__sty||[];if(!S1.length||!S2.length)return;
+ const el=m=>{try{return m.getElement?m.getElement():m._icon}catch(e){return null}};const pos=m=>{try{return M.latLngToLayerPoint(m.getLatLng())}catch(e){return null}};
+ S1.forEach(o=>{const e=el(o.m);const b=e&&e.querySelector('.bb.stg');if(b)b.classList.remove('wbed')});
+ S2.forEach(o=>{const e=el(o.m);if(!e)return;const p=pos(o.m);let hide=false;
+  if(p)o.is.forEach(i=>{const s=S1.find(x=>x.i===i);if(!s)return;const q=pos(s.m);if(!q||Math.hypot(p.x-q.x,p.y-q.y)>=30)return;const se=el(s.m);const b=se&&se.querySelector('.bb.stg');if(b&&b.querySelector('.bdg')){b.classList.add('wbed');hide=true}});
+  e.classList.toggle('bbhide',hide)})}
+drawMap=(d0=>function(){const r=d0.apply(this,arguments);try{if(window.L&&MAP){bbOverlap();setTimeout(bbOverlap,90);setTimeout(bbOverlap,400);if(MAP.on&&!MAP._bbo){MAP._bbo=1;MAP.on('zoomend',bbOverlap)}}}catch(e){console.warn(e)}return r})(drawMap);
 // ---------- Start ----------
 applyTheme();
 (function start(){let raw=null;try{raw=localStorage.getItem(STORE)}catch(e){}
