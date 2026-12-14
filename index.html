@@ -2090,6 +2090,9 @@ html.dark .imb.i{color:#111}
 .imgh .apt{flex:0 1 auto!important;min-width:0;overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
 .imgh .apn{flex:none}
 .imga{flex:none;white-space:nowrap}
+
+/* 0.93_28 · Suche im Filter: Hinweis auf Treffer in anderen Gruppen */
+.lsmore{display:flex;align-items:center;justify-content:space-between;gap:8px;width:100%;margin:8px 0 4px;padding:11px 14px 11px 16px;border-radius:14px;border:1px dashed var(--line);background:none;color:var(--acc);font:600 max(8px,calc(13px - var(--fsd,0px))) Inter,sans-serif;cursor:pointer;text-align:left}
 </style></head><body>
 <main id="main"></main>
 <button class="fab" id="fab" data-a="plus" hidden aria-label="Hinzufügen"></button>
@@ -2973,8 +2976,9 @@ function prCands(c){const out=[];S.stages.forEach((st,i)=>{if(st.gap||st.country
    Etappen-Assistent, KI-Zentrale. Arbeitet mit denselben Reisedaten wie 0.81.
    Vor der ersten Änderung eines Tages wird eine Tagessicherung angelegt.
    ====================================================== */
-const APP_VERSION='0.93_27';
+const APP_VERSION='0.93_28';
 const CHANGELOG=[
+ {v:'0.93_28',d:'14.12.2026',items:['Orte: Die Suche gilt jetzt für den gewählten Filter – bei „Ideen“ findet sie nur Ideen („In Ideen suchen oder hinzufügen …“). Treffer in anderen Gruppen stehen als eine Zeile darunter, ein Tipp hebt den Filter auf. Neue Orte aus dem Netz gibt es weiterhin','Teilen an die App: „Einlesen“ statt „Beleg“ – Claude erkennt Buchungen und Orte; Reise-Film und Einlesen mit klareren Beschreibungen','Aus Google Maps importieren (Links, Takeout-CSV, „Gespeicherte Orte.json“) nutzt jetzt dasselbe Prüfblatt wie Einlesen: nach Etappe sortiert, Ausflug mit freiem Tag, Idee oder neue Etappe, „Alle als …“ je Gruppe, Rückgängig. Die Herkunft „aus Liste …“ bleibt erhalten']},
  {v:'0.93_27',d:'13.12.2026',items:['Einlesen: Lange Etappennamen werden in der Gruppen-Kopfzeile gekürzt, „Alle als …“ bleibt immer sichtbar']},
  {v:'0.93_26',d:'13.12.2026',items:['Einlesen erkennt jetzt auch Orte: Reisetipps, Blog-Screenshots, PDF-Reiseführer oder Ortslisten über „+ › Einlesen“. Claude erkennt, ob es eine Buchung ist (dann wie bisher) oder eine Liste von Orten','Erkannte Orte stehen nach vorgeschlagener Etappe sortiert: in der Nähe einer Etappe als Ausflug mit dem nächsten freien Tag, etwas weiter weg als Idee, Städte abseits der Route als neue Etappe an passender Stelle. Schon gespeicherte Orte sind abgewählt','Je Gruppe „Alle als …“: Ausflug, Idee, auswählen oder abwählen. Ein Tipp auf den Vorschlag passt Art, Etappe und Tag einzeln an. „Übernehmen“ legt alles auf einmal an – mit Rückgängig']},
  {v:'0.93_25',d:'13.12.2026',items:['Karte: Kommt ihr zweimal an denselben Ort (z. B. Etappe 1 und 3 Hanoi), zeigt die Karte eine gemeinsame Bubble „1 | 3“ statt zwei übereinanderliegender – jede Nummer lässt sich einzeln antippen. Das Bett-Abzeichen fasst beide Unterkünfte zusammen']},
@@ -11926,6 +11930,8 @@ function imFree(i){try{return (rqInfo(i).free||[]).slice()}catch(e){return []}}
 function imDup(x){const n=norm(x.name);return S.places.find(p=>p.country!=='_ext'&&(norm(p.name)===n||(p.lat!=null&&x.lat!=null&&hav(p,x)<0.4&&(norm(p.name).includes(n)||n.includes(norm(p.name))))))}
 async function imPrep(j,meta){const L=(j.orte||[]).slice(0,30).map(x=>{const la=x.lat==null||x.lat===''?NaN:+x.lat,lo=x.lon==null||x.lon===''?NaN:+x.lon;
   return {name:String(x.name||'').trim().slice(0,80),ort:String(x.ort||'').slice(0,60),cc:/^[A-Z]{2}$/i.test(x.land||'')?String(x.land).toUpperCase():null,typ:String(x.typ||'').slice(0,30),lat:isFinite(la)&&Math.abs(la)<=90?la:null,lon:isFinite(lo)&&Math.abs(lo)<=180?lo:null,town:!!x.stadt,note:String(x.notiz||'').slice(0,240)}}).filter(x=>x.name);
+ return imPrepL(L,meta)}
+async function imPrepL(L,meta){
  const miss=L.filter(x=>x.lat==null);
  if(miss.length){bkWait('Suche die Orte auf der Karte …');const ref=(()=>{const A=imStages();return A.length?A[Math.floor(A.length/2)].p:null})();
   await Promise.all(miss.map(async x=>{try{const r=await Promise.race([photon([x.name,x.ort].filter(Boolean).join(' '),ref),new Promise((_,rj)=>setTimeout(()=>rj(new Error('t')),9000))]);const h=(r||[]).find(o=>o.lat!=null&&(!x.cc||!lsCC(o)||lsCC(o)===x.cc))||null;if(h){x.lat=+h.lat;x.lon=+h.lon;x.cc=x.cc||lsCC(h)}}catch(e){}}))}
@@ -11945,7 +11951,7 @@ function imGroups(){const U=UI.im;const G=[];const add=(k,t)=>{let g=G.find(x=>x
 function imLab(x){const no=stageNo();if(x.t==='a'){const st=S.stages[x.si];return `Ausflug → Etappe ${st?no[st.id]:'?'}<span class="k"> · ${x.day?dl(pd(x.day)):'ohne Tag'}</span>`}
  if(x.t==='e'){const st=S.stages[x.after];return `Neue Etappe ${x.after<0?'am Anfang':'nach '+(st?no[st.id]:'?')}<span class="k"> · ${nN(x.n||2)}</span>`}return `Idee<span class="k"> · ${esc(x.cc?country(x.cc).name:'ohne Land')}</span>`}
 function imRow(x,k){const ico={i:ic('bulb',15,2.3),a:ic('pin',14,2.4),e:ic('route',14,2.4)};const ref=x.si!=null&&S.stages[x.si]?pname(S.stages[x.si]):'';
- const sub=x.dup?`schon gespeichert · ${esc(x.dup==='Eingeplant'?'Ausflug':x.dup)}`:x.lat==null?'Position nicht gefunden':[esc(x.typ||''),x.km!=null&&ref?`${Math.round(x.km).toLocaleString('de-DE')} km von ${esc(ref)}`:''].filter(Boolean).join(' · ');
+ const sub=x.dup?`schon gespeichert · ${esc(x.dup==='Eingeplant'?'Ausflug':x.dup)}`:x.lat==null?esc(x.err||'Position nicht gefunden'):[esc(x.typ||''),x.km!=null&&ref?`${Math.round(x.km).toLocaleString('de-DE')} km von ${esc(ref)}`:''].filter(Boolean).join(' · ');
  return `<div class="imc ${x.on?'on':''} ${x.dup||x.lat==null?'dim':''}"><button class="imck" data-a="imTg" data-n="${k}" aria-label="${x.on?'Abwählen':'Auswählen'}" ${x.lat==null?'disabled':''}>${ic('check',13,3)}</button><span class="imb ${x.t}">${ico[x.t]}</span><div class="imt"><div class="n">${esc(x.name)}</div><div class="s">${sub}</div>${x.lat==null?'':`<button class="imas ${x.t}" data-a="imEd" data-n="${k}"><span class="tx">${imLab(x)}</span>${ic('chev',12,2.4)}</button>`}</div></div>`}
 function imReview(){const U=UI.im;if(!U)return;const G=imGroups();const n=U.L.filter(x=>x.on).length;const tot=U.L.length;
  const grpAct=g=>g.k==='none'?'':`<button class="imga" data-a="imGrp" data-g="${g.k}">Alle ${g.k==='far'?'einstellen':'als …'} ▾</button>`;
@@ -11987,7 +11993,7 @@ function imApply(){const U=UI.im;if(!U)return;const sel=U.L.filter(x=>x.on&&x.la
  const snap=JSON.stringify({stages:S.stages,places:S.places});const cnt={i:0,a:0,e:0};const ids=[];
  const sid=i=>S.stages[i]?S.stages[i].id:null;sel.forEach(x=>{x._sid=x.t==='a'?sid(x.si):null;x._aid=x.t==='e'&&x.after>=0?sid(x.after):null});
  const rs=rateSoon;rateSoon=()=>{};
- try{sel.forEach(x=>{const p=newPlace({name:x.name,lat:x.lat,lon:x.lon,cc:x.cc,region:x.ort},'wei');if(x.note)p.note=x.note;p.src={k:'imp',l:U.meta.title||U.meta.name||''};ids.push(p.id);x._pid=p.id});
+ try{sel.forEach(x=>{const p=newPlace({name:x.name,lat:x.lat,lon:x.lon,cc:x.cc||'',region:x.ort,cats:x.cats,osm:x.osm,gUri:x.gUri||undefined},x.t==='e'?'wei':'inbox');if(x.note)p.note=x.note;p.src=U.meta.src||{k:'imp',l:U.meta.title||U.meta.name||''};ids.push(p.id);x._pid=p.id});
   sel.filter(x=>x.t==='a').forEach(x=>{const p=byId(x._pid);const i=S.stages.findIndex(s=>s.id===x._sid);const st=S.stages[i];if(!p||!st){cnt.i++;return}UI._exStage=st.id;attachTo(p,st.placeId);UI._exStage=null;p.planned=x.day||null;cnt.a++});
   sel.filter(x=>x.t==='e').forEach(x=>{const after=x._aid?S.stages.findIndex(s=>s.id===x._aid):-1;const ok=addStageAt(x._pid,after,x.n??2);if(ok)cnt.e++;else cnt.i++});
   sel.filter(x=>x.t==='i').forEach(()=>cnt.i++)}
@@ -12009,6 +12015,39 @@ Object.assign(window.KIA,{
  imSetN:(el)=>{const x=UI.im&&UI.im.L[UI.imK];if(!x)return;x.n=+el.dataset.v;imEdRe()},
  imEdOk:()=>imBack(),
  imApply:()=>imApply()});
+// ===================== 0.93_28 · Suche im aktiven Filter · „Einlesen“ beim Teilen · Google-Maps-Import im gruppierten Prüfblatt =====================
+// Orte-Seite: Steht der Filter auf Etappen, Eingeplant oder Ideen, zeigt die Suche nur gespeicherte Orte dieser Art.
+// Treffer in anderen Gruppen stehen als eine Zeile darunter – ein Tipp hebt den Filter auf. Neue Orte aus dem Netz bleiben.
+const OF_LAB={Etappe:['Etappen','In Etappen suchen …'],Eingeplant:['Eingeplant','In eingeplanten Orten suchen …'],Idee:['Ideen','In Ideen suchen oder hinzufügen …']};
+function ofActive(){return UI.tab==='orte'&&!UI.stack.length&&!sheetOpen()&&typeof orqOn==='function'&&orqOn()&&UI.of&&UI.of!=='alle'&&!!OF_LAB[UI.of]}
+LSC.add.paint=(p0=>function(S0){const n=norm((S0.q||'').trim());if(!n||!ofActive())return p0.apply(this,arguments);
+ const f=UI.of;const R=saRef();const lab=[R.rc?`Neu · in ${esc(country(R.rc).name)}`:'Neu · in der Nähe','Neu · in euren Reiseländern','Neu · weltweit'];
+ const all=S.places.filter(p=>p.country!=='_ext'&&norm(p.name+' '+(p.region||'')).includes(n));const loc=all.filter(p=>pState(p)===f);const oth=all.filter(p=>pState(p)!==f);
+ const saved=lsSaved(loc,R,p=>LSC.sa.tier(p,R),p=>`data-a="place" data-k="${p.id}"`,8);
+ const oc={};oth.forEach(p=>{const s=pState(p);oc[s]=(oc[s]||0)+1});const ks=Object.keys(oc);
+ const more=ks.length?`<button class="lsmore" data-a="ofAll">${oth.length} ${oth.length===1?'weiterer Treffer':'weitere Treffer'} in ${ks.map(k=>(OF_LAB[k]||[k])[0]).join(' und ')}${ic('chev',13,2.4)}</button>`:'';
+ const W=(S0.wq?lsNoDup(S0.web,all):[]).map((x,k)=>({x,k,_t:LSC.sa.tier(x,R)})).sort((a,b)=>a._t-b._t).slice(0,12).map(o=>({_t:o._t,_h:row({icn:o.x.google?'star':'globe',t:esc(o.x.name),s:esc(o.x.type||''),a:`data-a="lsAdd" data-k="add" data-n="${o.k}"`})}));
+ const none=!saved?`<div class="lsbusy">Keine ${esc(OF_LAB[f][0])} mit „${esc(S0.q.trim())}“.</div>`:'';
+ return none+saved+more+(W.length?lsGroups(W,lab):'')+lsWebState(S0)})(LSC.add.paint);
+// Platzhalter passt sich dem Filter an
+vOrte=(v0=>function(){let h=v0.apply(this,arguments);try{if(typeof h==='string'&&UI.of&&OF_LAB[UI.of])h=h.replace('placeholder="Ort suchen oder hinzufügen …"',`placeholder="${OF_LAB[UI.of][1]}"`)}catch(e){}return h})(vOrte);
+Object.assign(window.KIA,{ofAll:()=>{UI.of='alle';const q=LS.add?LS.add.q:'';UI.keepY=true;render();setTimeout(()=>{if(LS.add)LS.add.q=q;const i=document.querySelector('#main [data-ls=add]');if(i){i.value=q}try{lsPaint('add')}catch(e){}document.body.classList.toggle('orqon',!!String(q||'').trim())},0)}});
+
+// ---------- Teilen an die App: „Einlesen“ statt „Beleg“ ----------
+shSortSheet=(s0=>function(){const r=s0.apply(this,arguments);try{const sh=$('#sheet');
+ sh.querySelectorAll('[data-a=shCls][data-v=beleg]').forEach(b=>{b.innerHTML=`${ic('book',14,2)} Einlesen`});
+ sh.querySelectorAll('.fghint').forEach(e=>{if(/Buchungs-Auswertung/.test(e.textContent))e.textContent='Claude erkennt Buchungen und Orte – Orte stehen danach nach Etappe sortiert.';else if(/ordnet sie gleich/.test(e.textContent))e.textContent='Fotos und Videos für den Reise-Film – die App ordnet sie Etappen, Ausflügen und Transfers zu.'});
+ sh.querySelectorAll('.fgs').forEach(e=>{if(/ohne Kameradaten/.test(e.textContent))e.textContent='Screenshots, PDFs und Mails'});
+ sh.querySelectorAll('.fgi').forEach(e=>{if(e.innerHTML.includes(ic('wallet',17,2)))e.innerHTML=ic('book',17,2)})}catch(e){}return r})(shSortSheet);
+
+// ---------- Google-Maps-Import (Links, Takeout-CSV oder „Gespeicherte Orte.json“) → gruppiertes Prüfblatt ----------
+const GI_TOWN=/locality|city|town|village|island|stadt|insel|admin/i;
+async function giToIm(G){const R=G.res||[];const L=R.map(x=>x.err?{name:String(x.src||'Link').replace(/^https?:\/\//,'').slice(0,60),typ:'',lat:null,lon:null,err:x.err}:
+  {name:String(x.name||'Ort').slice(0,80),ort:x.region||'',cc:x.country&&x.country!=='_ext'?x.country:null,typ:(x.cats||[]).filter(c=>c&&c!=='Sonstiges').slice(0,1).join(''),lat:x.lat!=null?+x.lat:null,lon:x.lon!=null?+x.lon:null,town:GI_TOWN.test((x.cats||[]).join(' ')),note:x.note||'',cats:x.cats,osm:x.osm,gUri:x.gmUrl||''});
+ try{await imPrepL(L,{name:G.list||'Google Maps',title:G.list?`Liste „${G.list}“`:'Google Maps',src:{k:'gm',l:G.list||null}})}catch(e){toast('Zuordnen nicht möglich: '+esc(e.message||String(e)));return}
+ L.forEach(x=>{if(x.err){x.on=false;x.g='none'}});UI.gi=null;imReview()}
+giResHtml=(g0=>function(){const G=UI.gi;const R=G&&G.res;if(Array.isArray(R)&&R.length&&!G._im){G._im=1;setTimeout(()=>giToIm(G),0);return `<div class="card"><div class="empty small"><span class="spin"></span> Ordne die Orte eurer Route zu …</div></div>`}return g0.apply(this,arguments)})(giResHtml);
+giSheet=(g0=>function(){if(UI.gi)UI.gi._im=0;const r=g0.apply(this,arguments);try{document.querySelectorAll('#sheet .small.mut').forEach(e=>{if(/Je Ort wählt ihr/.test(e.textContent))e.textContent='Danach ordnet die App die Orte nach Etappe: Ausflug mit freiem Tag, Idee oder neue Etappe – auch für ganze Gruppen auf einmal.'})}catch(e){}return r})(giSheet);
 // ---------- Start ----------
 applyTheme();
 (function start(){let raw=null;try{raw=localStorage.getItem(STORE)}catch(e){}
