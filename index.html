@@ -2264,6 +2264,9 @@ body.cnmap .rdst{top:calc(110px + env(safe-area-inset-top,0px))}
 .dvw .dvm button{display:flex;align-items:center;gap:10px;padding:13px 16px;background:none;border:0;color:#eceded;font:inherit;font-size:max(8px,calc(14.5px - var(--fsd,0px)));text-align:left;cursor:pointer;border-top:1px solid rgba(255,255,255,.06)}.dvw .dvm button:first-child{border-top:0}.dvw .dvm .del{color:#ff8a80}
 .dvw .dvr{position:absolute;inset:0;background:rgba(0,0,0,.55);display:flex;align-items:center;justify-content:center;padding:24px;z-index:3}.dvw .dvr .bx{background:#1d1f21;border-radius:18px;padding:18px;width:100%;max-width:360px;display:flex;flex-direction:column;gap:12px}.dvw .dvr .bt{display:flex;gap:10px;justify-content:flex-end}
 .shseg2.n3 button{font-size:max(8px,calc(13px - var(--fsd,0px)));padding-left:4px;padding-right:4px}
+/* 0.93_40 Hinweis auf offene Umrechnungs-Frage */
+.fxq.fxqhi{animation:fxqhi .9s ease}
+@keyframes fxqhi{0%,100%{box-shadow:0 10px 30px rgba(0,0,0,.35)}30%{box-shadow:0 0 0 4px var(--acc),0 10px 30px rgba(0,0,0,.35)}60%{box-shadow:0 0 0 2px var(--acc),0 10px 30px rgba(0,0,0,.35)}}
 </style></head><body>
 <main id="main"></main>
 <button class="fab" id="fab" data-a="plus" hidden aria-label="Hinzufügen"></button>
@@ -3147,8 +3150,9 @@ function prCands(c){const out=[];S.stages.forEach((st,i)=>{if(st.gap||st.country
    Etappen-Assistent, KI-Zentrale. Arbeitet mit denselben Reisedaten wie 0.81.
    Vor der ersten Änderung eines Tages wird eine Tagessicherung angelegt.
    ====================================================== */
-const APP_VERSION='0.93_39';
+const APP_VERSION='0.93_40';
 const CHANGELOG=[
+ {v:'0.93_40',d:'14.12.2026',items:['Preis zeigte „–“: Beträge mit Komma oder Tausenderpunkt (z. B. nach „Umrechnen“ 181,21 € oder 5.099.886 ₫) wurden in der Anzeige nicht gelesen – gespeichert und in „Geld“ gezählt waren sie. Jetzt stehen sie überall richtig da, auch bei Unterkunft und in „Euer Transfer“ der Verbindungs-Karte (dort zusätzlich in Euro umgerechnet statt VND als Euro).','Bezahlt einheitlich: Bezahlt ist nur, was ihr ausdrücklich als bezahlt markiert – so wie es „Geld“ schon immer zählt. Bisher zeigte der Schalter bei gebuchten Einträgen ohne Angabe „bezahlt“, während „Geld“ sie unter „Noch zu bezahlen“ führte.','Währung wechseln: Solange die Frage „Betrag umrechnen?“ offen ist, wird nicht gespeichert – erst „Umrechnen“ oder „Nur Währung ändern“ wählen.']},
  {v:'0.93_39',d:'14.12.2026',items:['Dokumente: Die Karte „Dokumente“ steht jetzt auch in der Routen-Ansicht auf der Rückseite der Etappenkarte (Weiterreise und Unterkunft) – bisher nur auf der einzelnen Etappen-Seite, daher war ein angehängtes Dokument dort nicht zu sehen. Gespeichert war es.','„Dokument anhängen“ zusätzlich im Menü „Mehr“ von Transfer, Unterkunft und Ausflug.','Vorschaubilder in der Liste ohne darübergelegtes Symbol.']},
  {v:'0.93_38',d:'14.12.2026',items:['Dokumente ohne KI: Transfer, Unterkunft und Ausflug haben eine Karte „Dokumente“. Dort hängt ihr Fotos, Screenshots oder PDFs an – z. B. einen Chatverlauf mit der Agentur. Ein Dokument kann an mehreren Stellen hängen (Transfer und Ausflug), wird aber nur einmal gespeichert; jede Seite zeigt „auch an …“.','Beim Anhängen: Name ändern und Ziele ankreuzen – vorgeschlagen sind Unterkunft, Transfer und Ausflüge der Etappen drumherum, weitere über „Andere Etappe wählen“.','Ansicht im Vollbild: lange Screenshots scrollen, zweimal tippen vergrößert, Teilen/Öffnen, Umbenennen, an weitere anhängen, von hier lösen oder überall löschen (mit Rückgängig). Unten steht, woran es hängt – antippen springt hin.','Eingelesene Buchungsbestätigungen stehen mit in der Karte. Im Einlesen-Blatt gibt es „Nur anhängen – ohne KI“, und findet Claude nichts, bietet die App „Als Dokument anhängen“ an. Beim Teilen an die App gibt es das Ziel „Dokument“.','Dokumente gehen über den verschlüsselten Abgleich auf das zweite Handy.','Verbindungs-Karte: Bei „Euer Transfer“ stehen die Bubbles eurer Teilstrecken (T12.1 …) jetzt kräftig mit Namen über dem Weg statt blass.','Fehler behoben: „Einlesen“ auf der Transfer-Seite schrieb „Für Unterkunft“ und übernahm die Buchung in die Unterkunft statt in den Transfer.']},
  {v:'0.93_37',d:'14.12.2026',items:['Straßenverlauf: Start und Ziel einer Fahrt werden nicht mehr an eine Fährlinie angebunden. Anleger wie der Kuan Tung Ku Pier liegen genau am Ende der Fährlinie – bisher „kam“ das Auto deshalb per Fähre am Pier an und fuhr dafür über Koh Kradan und Koh Mook. Fähren nimmt eine Fahrt jetzt nur noch, wenn es ohne nicht geht.','Strecken, die auf einer Fähre beginnen oder enden oder weit vom Punkt entfernt angebunden sind (z. B. Insel → Festland), gelten als unplausibel und bleiben eine gerade Linie. Bereits gespeicherte Strecken mit Fähre werden einmal still neu geladen – auch für den Reisefilm.','Verbindungs-Karte: Namen überlappen sich nicht mehr. Pier vor Unterkunft vor Ortsname; die Unterkunft weicht nach links aus, sonst wird ein Name ausgeblendet und erscheint beim Hineinzoomen wieder.','Die Kärtchen unten zeigen „laut Karte 262 km · 4:40 Std. Fahrzeit“ kürzer, damit nichts abgeschnitten wird.']},
@@ -3632,7 +3636,7 @@ function legSheet(i,j){const st=S.stages[i];if(!st)return;const d=stagesDated()[
  <div class="fly" ${m==='flight'?'':'hidden'}><div class="frow">${fld('lNo','Flugnummer',l.no,{half:1,ph:'z. B. VN 512'})}${fld('lAir','Airline',l.airline,{half:1})}</div></div>
  <div class="frow">${fld('lOp','Anbieter',l.op,{half:1,ph:'z. B. 12Go'})}${fld('lCode','Buchungscode',l.code,{half:1})}</div>
  ${money('lCost',l.cost,l.cur||(m==='flight'||i===0?'EUR':curDefault(st.country)),'Preis gesamt ('+paxTxt()+')')}
- ${lbl('Bezahlt')}${seg('paid',[['1','ja'],['0','nein']],l.paid===true||(l.paid==null&&l.status==='gebucht')?'1':'0')}
+ ${lbl('Bezahlt')}${seg('paid',[['1','ja'],['0','nein']],l.paid===true?'1':'0')}
  ${area('lNote','Notiz',l.note)}
  ${btns(`<button class="btn p" style="flex:1" data-a="legSave">Speichern</button>`,`<button class="btn" data-a="close">Abbrechen</button>`)}
  <div class="fbtn" style="margin-top:8px">${L.length>1&&j>0?`<button class="btn gh sm" data-a="legMv" data-k="${i}" data-j="${j}" data-d="-1">${ic('up',15)}nach oben</button>`:''}${L.length>1&&j<L.length-1?`<button class="btn gh sm" data-a="legMv" data-k="${i}" data-j="${j}" data-d="1">${ic('down',15)}nach unten</button>`:''}<button class="btn gh sm" data-a="legAdd" data-k="${i}">${ic('plus',15)}Teilstrecke</button>${L[j]?`<button class="btn gh sm" style="color:var(--err);margin-left:auto" data-a="legDel" data-k="${i}" data-j="${j}">${ic('trash',15)}Entfernen</button>`:''}</div>`)}
@@ -3658,7 +3662,7 @@ function staySheet(i){const st=S.stages[i];if(!st)return;const d=stagesDated()[i
  ${cov?`<div class="small" style="color:var(--${cov.lvl==='err'?'err':'warn'});margin:6px 2px 0">${esc(cov.t)}.</div>`:''}
  <div class="frow">${fld('hCode','Buchungscode',h.code,{half:1})}${fld('hPortal','Portal',h.portal,{half:1,ph:'z. B. Booking.com'})}</div>
  ${money('hCost',h.cost,h.cur||curDefault(st.country),'Kosten gesamt')}
- ${lbl('Bezahlt')}${seg('paid',[['1','ja'],['0','nein']],h.paid===true||(h.paid==null&&h.status==='gebucht')?'1':'0')}
+ ${lbl('Bezahlt')}${seg('paid',[['1','ja'],['0','nein']],h.paid===true?'1':'0')}
  ${fld('hLink','Buchungslink',h.link,{type:'url',ph:'https://…'})}${area('hNote','Notiz',h.note)}
  ${btns(`<button class="btn p" style="flex:1" data-a="staySave">Speichern</button>`,`<button class="btn" data-a="close">Abbrechen</button>`)}
  ${st.stay?`<div class="fbtn" style="margin-top:8px">${docBtn(st.id,st.stay)}${h.link?`<a class="btn gh sm" href="${esc(h.link)}" target="_blank" rel="noopener">${ic('link',15)}Buchung öffnen</a>`:''}${h.name?mapBtn('H:'+i,'btn gh sm')+gmBtn('https://www.google.com/maps/search/?api=1&query='+encodeURIComponent(h.name+' '+(h.addr||p?.name||'')),'btn gh sm'):''}<button class="btn gh sm" style="color:var(--err);margin-left:auto" data-a="stayDel" data-k="${i}">${ic('trash',15)}Entfernen</button></div>`:''}`)}
@@ -4518,7 +4522,7 @@ const legEmpty=l=>!l.cost&&!l.dep&&!l.op&&!l.airline&&!l.no&&!l.code&&!l.from&&!
 function connAsk(i,k,pv,ret){const st=S.stages[i];const B=connBuild(i,k,pv);if(!B)return;const L=legsOf(st);const E=connEnds(i);UI.cnAsk={i,k,pv:!!pv,ret:ret||'page'};
  const bk=L.filter(l=>l.status==='gebucht'||l.paid);const tb=trBase(st);const lab=n=>B.legs.length>1?`${tb}.${n+1}`:tb;
  const rows=B.legs.map((x,n)=>row({icn:(MODES[x.mode]||MODES.car)[0],w2:1,t:`${lab(n)} · ${esc(modeLabel(x.mode))} · ${esc(x.from||(n===0?E.fromT:B.legs[n-1].to||''))} → ${esc(x.to||(n===B.legs.length-1?E.toT:''))}`,
-  s:[dl(pd(x.date||B.def)),x.dep?x.dep+(x.arr?'–'+x.arr:''):'',x.dur,x.airline||x.op,x.cost?'≈ '+eur(+x.cost):''].filter(Boolean).map(v=>esc(String(v))).join(' · ')})).join('');
+  s:[dl(pd(x.date||B.def)),x.dep?x.dep+(x.arr?'–'+x.arr:''):'',x.dur,x.airline||x.op,x.cost&&numOf(x.cost)?'≈ '+eur(numOf(x.cost)):''].filter(Boolean).map(v=>esc(String(v))).join(' · ')})).join('');
  const rep=L.every(legEmpty)?'Trägt die Verbindung in den offenen Transfer ein.':`Ersetzt ${L.length===1?'den bisherigen Transfer':'die bisherigen '+L.length+' Teilstrecken'}${bk.length?` – davon ${bk.map(l=>trLabel(st,L.indexOf(l))).join(', ')} gebucht oder bezahlt. Deren Buchungsdaten gehen verloren (Rückgängig bleibt möglich).`:'.'}`;
  sheet(`<div class="sht">Verbindung übernehmen</div><div class="mut" style="margin:4px 0 12px;line-height:1.45">${esc(B.o.title||modeLabel(B.o.mode))} · ≈ ${eur(B.mid)} ${paxTxt()}</div>
  <div class="card">${rows}</div><div class="small" style="margin:10px 4px 0;line-height:1.45;color:var(${bk.length?'--warn':'--ink2'})">${rep}</div>
@@ -9168,7 +9172,7 @@ Object.assign(window.KIA=window.KIA||{},{
 // ---------- Einheitliche Kopf-Karten und Aktionen der Foto-Ansichten ----------
 // Mini-Symbole statt Text: Beleg = gebucht, Geld = bezahlt (grau wie Zusatztexte)
 // Stand als Etikett: bezahlt (grün gefüllt) · gebucht (grün hell) · offen (orange)
-function bkMini(o){if(!o)return '';const b=o.status==='gebucht';const p=b&&(o.paid===true||o.paid==null);return p?`<span class="bkp g" title="gebucht und bezahlt">${ic('check',11,2.8)}bezahlt</span>`:b?`<span class="bkp g2" title="gebucht, noch nicht bezahlt">${ic('check',11,2.8)}gebucht</span>`:'<span class="bkp o" title="noch nicht gebucht">offen</span>'}
+function bkMini(o){if(!o)return '';const b=o.status==='gebucht';const p=b&&o.paid===true;return p?`<span class="bkp g" title="gebucht und bezahlt">${ic('check',11,2.8)}bezahlt</span>`:b?`<span class="bkp g2" title="gebucht, noch nicht bezahlt">${ic('check',11,2.8)}gebucht</span>`:'<span class="bkp o" title="noch nicht gebucht">offen</span>'}
 function mdAlbRowsH(i,x){const st=S.stages[+i];if(!st)return '';const A=mdAlbOf(st,x||'');const da=`data-k="${i}"${x?` data-x="${x}"`:''}`;
  return A.u?`<div class="mlrow"><a class="mlm" href="${esc(A.u)}" target="_blank" rel="noopener"><span class="mlb tool">${ic('link',14,2.2)}</span><span class="mlt"><span class="t">Google-Fotos-Album öffnen</span><span class="s">${esc(A.n||'verknüpftes Album')}</span></span></a><button class="mlra" data-a="mdAlb" ${da} aria-label="Album-Link ändern">${ic('pen',15,2)}</button></div>`
   :`<div class="mlrow"><button class="mlm" data-a="mdAlb" ${da}><span class="mlb tool">${ic('link',14,2.2)}</span><span class="mlt"><span class="t">Google-Fotos-Album verknüpfen</span><span class="s">Link hinterlegen, um das Album schnell zu öffnen</span></span></button></div>`}
@@ -9386,7 +9390,7 @@ sheet=(s0=>function(h){const r=s0.apply(this,arguments);try{tgFix($('#sheet'))}c
 const sgNext=i=>{const ds=stagesDated();for(let k=i+1;k<S.stages.length;k++){if(!S.stages[k].gap)return k}return -1};
 const sgPrev=i=>{for(let k=i-1;k>=0;k--){if(!S.stages[k].gap)return k}return -1};
 const sgDone=l=>l&&l.status==='gebucht';
-const sgPaid=o=>!!o&&(o.paid===true||(o.paid==null&&o.status==='gebucht'));
+const sgPaid=o=>!!o&&o.paid===true;
 function sgPill(ok,t1,t0){return `<span class="sgp ${ok?'g':'o'}">${ok?ic('check',11,2.8):''}${ok?t1:t0}</span>`}
 function sgTab(i,tab){const st=S.stages[i];return `data-a="sgGo" data-k="${st.id}" data-t="${tab}"`}
 Object.assign(window.KIA=window.KIA||{},{
@@ -9473,7 +9477,7 @@ function vStay(i){const d=stagesDated()[i];const st=S.stages[i];const p=byId(st.
  const gr=(k,v,a,mut,icn)=>`<button class="sggr" ${a||`data-a="stay" data-k="${i}"`}><span class="k">${k}</span><span class="v ${mut?'mut':''}">${v}</span><span class="chev">${ic(icn||'chev',15)}</span></button>`;
  o+=`<div class="sec">Buchung</div><div class="card sggrp"><div class="sggr tg"><span class="k">Gebucht</span>${tg('status',ok,'offen','gebucht')}</div><div class="sggr tg"><span class="k">Bezahlt</span>${tg('paid',pd2,'offen','bezahlt')}</div>
   ${gr('Portal',h.portal?esc(h.portal):'–',null,!h.portal)}${h.code?gr('Buchungscode',esc(h.code),`data-a="sgCopy" data-v="${esc(h.code)}"`,false,'copy'):gr('Buchungscode','–',null,true)}${gr('Gebucht für',h.bkIn||h.bkOut?`${h.bkIn?dl(pd(h.bkIn)):'?'} – ${h.bkOut?dl(pd(h.bkOut)):'?'}`:'ganzen Aufenthalt',null,!(h.bkIn||h.bkOut))}</div>`;
- o+=`<div class="sec">Kosten</div><div class="card sggrp">${gr('Gesamt',h.cost?`${esc(fmtCur(+h.cost,h.cur||'EUR'))}${h.cur&&h.cur!=='EUR'&&v!=null?` <span class="mut">≈ ${eur(v)}</span>`:''}`:'–',null,!h.cost)}${gr('Pro Nacht',v!=null?eur(v/Math.max(1,d.nights)):'–',null,v==null)}</div>`;
+ o+=`<div class="sec">Kosten</div><div class="card sggrp">${gr('Gesamt',h.cost?`${esc(fmtCur(numOf(h.cost),h.cur||'EUR'))}${h.cur&&h.cur!=='EUR'&&v!=null?` <span class="mut">≈ ${eur(v)}</span>`:''}`:'–',null,!h.cost)}${gr('Pro Nacht',v!=null?eur(v/Math.max(1,d.nights)):'–',null,v==null)}</div>`;
  o+=`<div class="sec">Adresse und Notiz</div><div class="card sggrp">${gr('Adresse',h.addr?esc(h.addr):'–',null,!h.addr)}${gr('Notiz',h.note?esc(h.note):'–',null,!h.note)}</div>`;
  o+=`<div class="sgfoot"><button class="sglink" data-a="hoOpen" data-k="${i}">${ic('spark',14,2.2)}Andere Unterkunft suchen</button><button class="sglink" style="color:var(--err)" data-a="stayDel" data-k="${i}">${ic('trash',14)}Entfernen</button></div>`;
  return o}
@@ -9543,7 +9547,7 @@ function vTrf(i){const d=stagesDated()[i];const st=S.stages[i];const L=legsOf(st
   if(multi){g+=sgGr('Abfahrt',[l.dep?esc(l.dep):'',esc(I.from)].filter(Boolean).join(' · '),ed);g+=sgGr('Preis',v!=null?`${l.costEst?'≈ ':''}${eur(v)}${l.costEst?' <span class="kif">KI</span>':''}`:'–',ed,v==null)}
   o+=head+`<div class="card sggrp">${g}</div>`;
   if(!multi){o+=`<div class="sec">Strecke</div><div class="card sggrp">${sgGr('Von',esc(I.from),ed)}${sgGr('Nach',esc(I.to),ed)}${sgGr('Datum und Zeit',`${dl(date(l))}${l.dep?' · '+esc(l.dep):''}${l.arr?' – '+esc(l.arr):''}`,ed)}</div>`;
-   o+=`<div class="sec">Kosten und Notiz</div><div class="card sggrp">${sgGr('Gesamt',l.cost?`${esc(fmtCur(+l.cost,l.cur||'EUR'))}${l.cur&&l.cur!=='EUR'&&v!=null?` <span class="mut">≈ ${eur(v)}</span>`:''}${l.costEst?' <span class="kif">KI</span>':''}`:'–',ed,!l.cost)}${sgGr('Notiz',l.note?esc(l.note):'–',ed,!l.note)}</div>`}});
+   o+=`<div class="sec">Kosten und Notiz</div><div class="card sggrp">${sgGr('Gesamt',l.cost?`${esc(fmtCur(numOf(l.cost),l.cur||'EUR'))}${l.cur&&l.cur!=='EUR'&&v!=null?` <span class="mut">≈ ${eur(v)}</span>`:''}${l.costEst?' <span class="kif">KI</span>':''}`:'–',ed,!l.cost)}${sgGr('Notiz',l.note?esc(l.note):'–',ed,!l.note)}</div>`}});
  o+=`<div class="sgfoot"><button class="sglink" data-a="legAdd" data-k="${i}">${ic('plus',14,2.2)}Teilstrecke</button>${L.length===1&&!first?`<button class="sglink" data-a="legSplit" data-k="${i}">${ic('plane',14)}Flughafenwege</button>`:''}</div>`;
  return o}
 vStage=(v0=>function(i){const top=UI.stack[UI.stack.length-1];if(top&&top.k==='stage'&&top.tab==='t')return vTrf(i);return v0.apply(this,arguments)})(vStage);
@@ -11037,7 +11041,7 @@ function trTicket(d,st,L,first){const date=l=>l.date?pd(l.date):d.from;const mul
   if(j===L.length-1){const In=trInfo(d,null,j);tk+=`<div class="r"><div class="tm">${l.arr?esc(l.arr):''}${l.arrDate?`<small>${WD[pd(l.arrDate).getDay()]} ${fmtD(pd(l.arrDate))}</small>`:''}</div><div class="ax"><i class="dot f"></i></div><div class="pl">${esc(In.to)}<small>${st.stay&&st.stay.name&&st.stay.cin&&In.to===st.stay.name?'Check-in ab '+esc(st.stay.cin):''}</small></div></div>`}});
  return `<div class="tkt">${tk}</div>`}
 function trPrice(l){const v=eurOf(l);if(!l.cost&&v==null)return ['–',true];
- return [`${l.costEst?'≈ ':''}${l.cost?esc(fmtCur(+l.cost,l.cur||'EUR')):eur(v)}${l.cost&&l.cur&&l.cur!=='EUR'&&v!=null?` <span class="mut">≈ ${eur(v)}</span>`:''}${l.costEst?' <span class="kif">KI</span>':''}`,false]}
+ return [`${l.costEst?'≈ ':''}${l.cost?esc(fmtCur(numOf(l.cost),l.cur||'EUR')):eur(v)}${l.cost&&l.cur&&l.cur!=='EUR'&&v!=null?` <span class="mut">≈ ${eur(v)}</span>`:''}${l.costEst?' <span class="kif">KI</span>':''}`,false]}
 function trBkActs(st,i,j,l){const A=[];if(l.link&&/^https?:\/\//.test(l.link))A.push(`<a class="btn sm" href="${esc(l.link)}" target="_blank" rel="noopener">${ic('link',14)}Buchung öffnen</a>`);
  if(l.doc)A.push(`<button class="btn sm" data-a="docOpen" data-k="${esc(st.id+':L'+j)}">${ic('book',14)}Bestätigung</button>`);
  if(!A.length)A.push(`<button class="btn sm kio" data-a="bkStart" data-kind="leg" data-i="${i}" data-j="${j}">${ic('spark',14,2.2)}Buchung einlesen</button>`);return A}
@@ -11098,7 +11102,7 @@ function vStay(i){const d=stagesDated()[i];const st=S.stages[i];const p=byId(st.
  o+=dcCard('Buchung',A,dcRows([`<div class="sggr tg"><span class="k">Gebucht</span>${tg('status',ok,'gebucht')}</div>`,`<div class="sggr tg"><span class="k">Bezahlt</span>${tg('paid',pd2,'bezahlt')}</div>`,
   sgGr('Portal',h.portal?esc(h.portal):'–',ed,!h.portal),h.code?sgGr('Buchungscode',esc(h.code),`data-a="sgCopy" data-v="${esc(h.code)}"`,false,'copy'):sgGr('Buchungscode','–',ed,true),
   sgGr('Gebucht für',h.bkIn||h.bkOut?`${h.bkIn?dl(pd(h.bkIn)):'?'} – ${h.bkOut?dl(pd(h.bkOut)):'?'}`:'ganzen Aufenthalt',ed,!(h.bkIn||h.bkOut))]));
- o+=dcCard('Kosten',[],dcRows([sgGr('Gesamt',h.cost?`${h.costEst?'≈ ':''}${esc(fmtCur(+h.cost,h.cur||'EUR'))}${h.cur&&h.cur!=='EUR'&&v!=null?` <span class="mut">≈ ${eur(v)}</span>`:''}${h.costEst?' <span class="kif">KI</span>':''}`:'–',ed,!h.cost),sgGr('Pro Nacht',v!=null?eur(v/Math.max(1,d.nights)):'–',ed,v==null)]));
+ o+=dcCard('Kosten',[],dcRows([sgGr('Gesamt',h.cost?`${h.costEst?'≈ ':''}${esc(fmtCur(numOf(h.cost),h.cur||'EUR'))}${h.cur&&h.cur!=='EUR'&&v!=null?` <span class="mut">≈ ${eur(v)}</span>`:''}${h.costEst?' <span class="kif">KI</span>':''}`:'–',ed,!h.cost),sgGr('Pro Nacht',v!=null?eur(v/Math.max(1,d.nights)):'–',ed,v==null)]));
  o+=dcCard('Notiz',[],dcRows([`<button class="sggr nt" ${ed}><span class="k ${h.note?'':'mut'}">${h.note?esc(h.note):'Noch keine Notiz'}</span><span class="chev">${ic('chev',15)}</span></button>`]));
  return o}
 function stPgMenu(i){const st=S.stages[i];const h=st.stay||{};const R=[];
@@ -11201,7 +11205,7 @@ function rqSt(k,s=18){const a=`width="${s}" height="${s}" viewBox="0 0 20 20" ro
  if(k==='bezahlt')return `<svg ${a}><title>${RBQ_L[k]}</title><circle cx="10" cy="10" r="8.6" fill="var(--okf)"/><path d="m6.6 10.2 2.4 2.4 4.4-4.8" fill="none" stroke="var(--card)" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"/></svg>`;
  return `<svg ${a}><title>${RBQ_L.ohne}</title><circle cx="10" cy="10" r="7.6" fill="none" stroke="var(--ink3)" stroke-width="2"/><path d="M6.8 10h6.4" stroke="var(--ink3)" stroke-width="2" stroke-linecap="round"/></svg>`}
 // Gleiche Regel wie die bisherigen Etiketten: gebucht ohne Angabe zur Zahlung gilt als bezahlt
-const rqBk=o=>!o||o.status!=='gebucht'?'offen':(o.paid===true||o.paid==null)?'bezahlt':'gebucht';
+const rqBk=o=>!o||o.status!=='gebucht'?'offen':o.paid===true?'bezahlt':'gebucht';
 const rqIdx=()=>S.stages.findIndex(s=>s.id===RBQ.id);
 function rqNext(i){for(let k=i+1;k<S.stages.length;k++)if(!S.stages[k].gap)return k;return -1}
 function rqPrev(i){for(let k=i-1;k>=0;k--)if(!S.stages[k].gap)return k;return -1}
@@ -11417,7 +11421,7 @@ function stSecs(i){const d=stagesDated()[i];const st=S.stages[i];const p=byId(st
   apSec('Buchung',A,[`<div class="sggr tg"><span class="k">Gebucht</span>${tg('status',ok,'gebucht')}</div>`,`<div class="sggr tg"><span class="k">Bezahlt</span>${tg('paid',pd2,'bezahlt')}</div>`,
    sgGr('Portal',h.portal?esc(h.portal):'–',ed,!h.portal),h.code?sgGr('Buchungscode',esc(h.code),`data-a="sgCopy" data-v="${esc(h.code)}"`,false,'copy'):sgGr('Buchungscode','–',ed,true),
    sgGr('Gebucht für',h.bkIn||h.bkOut?`${h.bkIn?dl(pd(h.bkIn)):'?'} – ${h.bkOut?dl(pd(h.bkOut)):'?'}`:'ganzer Aufenthalt',ed,!(h.bkIn||h.bkOut))]),
-  apSec('Kosten',[],[sgGr('Gesamt',h.cost?`${h.costEst?'≈ ':''}${esc(fmtCur(+h.cost,h.cur||'EUR'))}${h.cur&&h.cur!=='EUR'&&v!=null?` <span class="mut">≈ ${eur(v)}</span>`:''}${h.costEst?' <span class="kif">KI</span>':''}`:'–',ed,!h.cost),sgGr('Pro Nacht',v!=null?eur(v/Math.max(1,d.nights)):'–',ed,v==null)]),
+  apSec('Kosten',[],[sgGr('Gesamt',h.cost?`${h.costEst?'≈ ':''}${esc(fmtCur(numOf(h.cost),h.cur||'EUR'))}${h.cur&&h.cur!=='EUR'&&v!=null?` <span class="mut">≈ ${eur(v)}</span>`:''}${h.costEst?' <span class="kif">KI</span>':''}`:'–',ed,!h.cost),sgGr('Pro Nacht',v!=null?eur(v/Math.max(1,d.nights)):'–',ed,v==null)]),
   apSec('Notiz',[],[`<button class="sggr nt" ${ed}><span class="k ${h.note?'':'mut'}">${h.note?esc(h.note):'Noch keine Notiz'}</span><span class="chev">${ic('chev',15)}</span></button>`])]}
 // ---------- Transfer (Anreise/Weiterreise zu Etappe i) ----------
 function trHead(i){const d=stagesDated()[i];const st=S.stages[i];const L=legsOf(st);const first=sgPrev(i)<0;const lab=trLabel(st,0).replace(/\.\d+$/,'');
@@ -11512,7 +11516,7 @@ function stBoxes(i){const d=stagesDated()[i];const st=S.stages[i];const p=byId(s
    sgGr('Portal',h.portal?esc(h.portal):'–',K('portal'),!h.portal),apCode(h.code,`s:${i}:code`),
    sgGr('Gebucht für',h.bkIn||h.bkOut?`${h.bkIn?dl(pd(h.bkIn)):'?'} – ${h.bkOut?dl(pd(h.bkOut)):'?'}`:'ganzer Aufenthalt',K('bk'),!(h.bkIn||h.bkOut)),
    sgGr('Link zur Buchung',h.link?'hinterlegt':'–',K('link'),!h.link)])
-  +apBox('Kosten',[sgGr('Gesamt',h.cost?`${h.costEst?'≈ ':''}${esc(fmtCur(+h.cost,h.cur||'EUR'))}${h.cur&&h.cur!=='EUR'&&v!=null?` <span class="mut">≈ ${eur(v)}</span>`:''}${h.costEst?' <span class="kif">KI</span>':''}`:'–',K('cost'),!h.cost),sgGr('Pro Nacht',v!=null?eur(v/Math.max(1,d.nights)):'–',K('cost'),v==null)])
+  +apBox('Kosten',[sgGr('Gesamt',h.cost?`${h.costEst?'≈ ':''}${esc(fmtCur(numOf(h.cost),h.cur||'EUR'))}${h.cur&&h.cur!=='EUR'&&v!=null?` <span class="mut">≈ ${eur(v)}</span>`:''}${h.costEst?' <span class="kif">KI</span>':''}`:'–',K('cost'),!h.cost),sgGr('Pro Nacht',v!=null?eur(v/Math.max(1,d.nights)):'–',K('cost'),v==null)])
   +apBox('Notiz',[`<button class="sggr nt" ${K('note')}><span class="k ${h.note?'':'mut'}">${h.note?esc(h.note):'Noch keine Notiz'}</span><span class="chev">${ic('chev',15)}</span></button>`])}
 // ---------- Transfer (Anreise/Weiterreise zu Etappe i) ----------
 function trFns(i){const d=stagesDated()[i];const st=S.stages[i];const L=legsOf(st);const F=[];
@@ -12650,7 +12654,7 @@ function cnRoadI(Q){if(typeof rdInfo!=='function')return null;const g=[];for(let
 const cnRoadH=I=>I?`<div class="s rdk2">${ic('route',11,2.4)}laut Karte ${[rdKmT(I.km),I.t?rdTime(I.t)+' Fahrzeit':''].filter(Boolean).join(' · ')}${I.ferry?' · mit Fähre':''}</div>`:'';
 function cnStrip(i,f){const st=S.stages[i];const O=cnOpts(st);const l=legsOf(st)[0];const L0=legsOf(st);
  const segTxt=G=>G.map(s=>`${modeLabel(s.mode)}${s.dur?' '+esc(s.dur):''}`).join(' → ');
- const pc=L0.reduce((a,x)=>a+(+x.cost||0),0);const PQ=cnPlanPts(i);const pl=`<div class="cnc${String(f.sel)==='p'?' on':''}" data-a="cnSelC" data-o="p"><div class="h"><span class="lt ltp" style="background:var(--ink);color:var(--card)">${ic('check',12,3)}</span><span class="t">Euer Transfer</span>${pc?`<span class="p">${eur(pc)}</span>`:''}</div><div class="s">${L0.map(x=>modeLabel(x.mode||'car')).join(' → ')}${L0.length>1?` · ${L0.length} Teilstrecken`:''}</div>${cnRoadH(cnRoadI(PQ))}${cnGapH(PQ)}<div class="g">${l&&l.connSel!=null&&O[l.connSel]?`<span>aus Vorschlag ${CN_LET[l.connSel]}</span>`:''}<span>${L0.every(x=>x.status==='gebucht'||x.paid)?'gebucht':'offen'}</span></div></div>`;
+ const pc=L0.reduce((a,x)=>a+(eurOf(x)||0),0);const PQ=cnPlanPts(i);const pl=`<div class="cnc${String(f.sel)==='p'?' on':''}" data-a="cnSelC" data-o="p"><div class="h"><span class="lt ltp" style="background:var(--ink);color:var(--card)">${ic('check',12,3)}</span><span class="t">Euer Transfer</span>${pc?`<span class="p">${eur(pc)}</span>`:''}</div><div class="s">${L0.map(x=>modeLabel(x.mode||'car')).join(' → ')}${L0.length>1?` · ${L0.length} Teilstrecken`:''}</div>${cnRoadH(cnRoadI(PQ))}${cnGapH(PQ)}<div class="g">${l&&l.connSel!=null&&O[l.connSel]?`<span>aus Vorschlag ${CN_LET[l.connSel]}</span>`:''}<span>${L0.every(x=>x.status==='gebucht'||x.paid)?'gebucht':'offen'}</span></div></div>`;
  if(!O.length)return `<div class="cnstrip">${pl}</div>`;
  let m={},rec=null;try{m=connMarks(O);rec=cnRec(l.conn,O,m)}catch(e){}
  const tg=k=>[rec===k?'<span class="k">Empfehlung</span>':'',m.fast===k?'<span>Schnellste</span>':'',m.cheap===k?'<span>Günstigste</span>':''].join('');
@@ -13005,6 +13009,12 @@ Object.assign(window.KIA=window.KIA||{},{
 {const sg=KIA.shSortGo;KIA.shSortGo=(el)=>{const R=UI.shr;if(!R)return sg(el);const D=R.items.filter(i=>i.cls==='dok');if(!D.length)return sg(el);
  const rest=R.items.filter(i=>i.cls!=='dok');UI.shr=null;let cont=null;if(rest.length){const R2=Object.assign({},R,{items:rest,film:rest.filter(i=>i.cls==='film'),bk:rest.filter(i=>i.cls==='beleg')});cont=()=>{UI.shr=R2;sg(el)}}
  atPickFiles(D.map(i=>i.f),null,cont)}}
+// ===================== 0.93_40 · Speichern erst nach der Frage „Betrag umrechnen?“ =====================
+// Wird die Währung gewechselt, fragt die App „Umrechnen“ oder „Nur Währung ändern“. Wer vorher speichert, würde den alten Betrag
+// in der neuen Währung sichern (z. B. 5.099.886 als Euro) – darum erst die Entscheidung, dann speichern.
+document.addEventListener('click',e=>{const q=document.getElementById('fxq');if(!q)return;const b=e.target.closest&&e.target.closest('[data-a]');if(!b||q.contains(b))return;
+ if(!/save|Save|apply|Apply/.test(b.dataset.a||''))return;e.preventDefault();e.stopPropagation();e.stopImmediatePropagation();
+ q.classList.remove('fxqhi');void q.offsetWidth;q.classList.add('fxqhi');toast('Erst wählen: „Umrechnen“ oder „Nur Währung ändern“.',3500)},true);
 // ---------- Start ----------
 applyTheme();
 (function start(){let raw=null;try{raw=localStorage.getItem(STORE)}catch(e){}
