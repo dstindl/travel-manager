@@ -3105,8 +3105,9 @@ function prCands(c){const out=[];S.stages.forEach((st,i)=>{if(st.gap||st.country
    Etappen-Assistent, KI-Zentrale. Arbeitet mit denselben Reisedaten wie 0.81.
    Vor der ersten Änderung eines Tages wird eine Tagessicherung angelegt.
    ====================================================== */
-const APP_VERSION='0.93_35';
+const APP_VERSION='0.93_36';
 const CHANGELOG=[
+ {v:'0.93_36',d:'14.12.2026',items:['Verbindungs-Karte: Der gewählte Weg liegt jetzt auf einer eigenen Ebene und ist kräftig – bisher wurde er zusammen mit den übrigen Transfers der Reise blass gezeichnet.','Unplausible Straßenrouten werden verworfen: Ist die berechnete Strecke viel länger als die Luftlinie (z. B. eine kurze Fahrt auf Koh Mook, die der Kartendienst über Fähren aufs Festland und zurück legt), zeigt die Karte die direkte Linie und rechnet sie nicht in Kilometer und Fahrzeit ein. Gilt auch für den Reisefilm.']},
  {v:'0.93_35',d:'14.12.2026',items:['Verbindungs-Karte: Piers, Bahnhöfe und Flughäfen stehen jetzt an ihrer echten Position aus OpenStreetMap (bzw. der Ortssuche) – Claudes Koordinaten sind nur noch der letzte Ausweg. Beispiel: Ko Muk Pier liegt am Anleger im Dorf statt im Wasser.','Start und Ziel sind immer eure Unterkünfte aus der App: Fährt die erste oder letzte Teilstrecke mit Auto oder Bus bzw. heißt sie wie die Unterkunft, gilt sie als Tür-zu-Tür – keine falsche „Erste/Letzte Meile fehlt“ mehr. Die Lücke erscheint nur, wenn ein Boot oder Flug wirklich vor der Unterkunft endet.']},
  {v:'0.93_34',d:'14.12.2026',items:['Verbindungs-Karte: Nur der gewählte Weg ist zu sehen – kräftig in seiner Farbe, mit seinen Umstiegspunkten; die anderen wischt ihr unten durch. Beim Wechsel zeigt die Karte den ganzen Weg.','Erste und letzte Meile: Endet ein Vorschlag vor der Unterkunft (z. B. am Anleger auf Koh Mook), zeigt die Karte die Lücke gepunktet und die Option „Letzte Meile zur Unterkunft fehlt · ca. x km“. Übernommen bleibt der Anleger das Ziel, auf der Transfer-Seite steht der Hinweis mit „Teilstrecke ergänzen“. Claude bekommt die Regel, Tuk-Tuk, Motorradtaxi oder Abholung bis zur Unterkunft als eigene Teilstrecke mitzuliefern.','Kartenstil (Schlicht, Straßen, Satellit) jetzt auch in der Verbindungs-, Über- und Einlese-Karte – Knopf oben rechts.','Straßenverlauf mit Fähre: Führt die berechnete Strecke über eine Fähre, steht „inkl. Fähre“ dabei.']},
  {v:'0.93_33',d:'14.12.2026',items:['Echter Fahrweg: Auto, Bus und Zug folgen auf allen Karten dem Straßennetz – Routen-Karte, große Karte und Verbindungs-Karte; Boot und Flug bleiben Luftlinie. Es sind dieselben Strecken wie im Reisefilm (OpenStreetMap, kostenlos, nur auf diesem Gerät gespeichert). Fehlende lädt die App still im Hintergrund, auf der Karte steht solange „Straßenverlauf: x von y Strecken geladen“.','Kilometer und reine Fahrzeit laut Karte: im Strecken-Ticket des Transfers, als Zeile „Strecke laut Karte“ unter der Dauer und in der Verbindungs-Karte („laut Karte 292 km · 4:10 Std. reine Fahrzeit“) – zum Abgleich mit Claudes Schätzung.']},
@@ -8640,7 +8641,7 @@ async function rgLoadUi(){if(UI.rgBusy||(UI.film&&UI.film.run))return;const P=fi
 Object.assign(window.KIA=window.KIA||{},{rgLoad:()=>rgLoadUi()});
 {const o=KIA.filmOpt;KIA.filmOpt=(el)=>{o(el);if(el.dataset.k==='rr'&&filmCfg().rr)rgLoadUi()}}
 // für den laufenden Film: Polylinien je Routen-Index (Start und Ziel exakt an den Etappen)
-function rgPrep(P,F){if(!F.rr)return null;const G={};const sv=F.rrs||'soft';rgLegs(P).forEach(l=>{const r=rgAll()[l.key];if(r&&r.p&&r.p.length>1){const g=[l.a].concat(r.p,[l.b]);G[l.k]=l.m==='train'?rgTrain(g):sv!=='exact'?rgSoft(g,sv):g}});return Object.keys(G).length?G:null}
+function rgPrep(P,F){if(!F.rr)return null;const G={};const sv=F.rrs||'soft';rgLegs(P).forEach(l=>{const r=rgAll()[l.key];if(r&&r.p&&r.p.length>1&&!(typeof rdBad==='function'&&rdBad(l.a,l.b,r))){const g=[l.a].concat(r.p,[l.b]);G[l.k]=l.m==='train'?rgTrain(g):sv!=='exact'?rgSoft(g,sv):g}});return Object.keys(G).length?G:null}
 // Gleis aus dem Straßenverlauf: gleichmäßig abtasten, dann mehrfach gleitend mitteln – weite Bögen statt Serpentinen, Start und Ziel bleiben exakt
 function rgTrain(G){if(G.length<3)return G;const cs=Math.cos(G[0][0]*F3PI/180);const pl=plMk(G.map(p=>[p[1]*cs,p[0]]));const N=320;let A=[];for(let i=0;i<=N;i++)A.push(plAt(pl,i/N));const w=Math.max(2,Math.round(N*.035));
  for(let it=0;it<4;it++){const B=A.map(p=>p.slice());for(let i=1;i<N;i++){const k=Math.min(w,i,N-i);let x=0,y=0;for(let j=i-k;j<=i+k;j++){x+=A[j][0];y+=A[j][1]}B[i]=[x/(2*k+1),y/(2*k+1)]}A=B}
@@ -12569,11 +12570,13 @@ function cnStyle(k,mode){const c=k==='p'?cnInk():CN_COL[k%8];if(mode==='gap')ret
  return {color:c,weight:k==='p'?6:5.5,opacity:1,dashArray:mode==='boat'?'9 8':mode==='flight'?'2 8':null,lineCap:'round'}}
 const cnInk=()=>{try{return getComputedStyle(document.documentElement).getPropertyValue('--ink').trim()||'#222'}catch(e){return '#222'}};
 let CN_BB=[];
+// eigene Ebene über den blassen Linien der übrigen Reise – sonst wird der gewählte Weg mit ausgeblasst
+function cnPaneO(){try{if(MAP&&MAP.createPane){let p=MAP.getPane&&MAP.getPane('cnPane');if(!p){p=MAP.createPane('cnPane');if(p&&p.style){p.style.zIndex=450;p.style.pointerEvents='none'}}return {pane:'cnPane'}}}catch(e){}return {}}
 function cnDrawLines(f){const i=cnIdx(f.cn);const st=S.stages[i];if(!st)return;const O=cnOpts(st);CN_PL.length=0;CN_LY.length=0;CN_BB=[];const E=cnEnds(i);const no=stageNo();
  const add=x=>{CN_LY.push(x);return x};const k=f.sel==null?'p':f.sel;const Q=k==='p'?cnPlanPts(i):O[k]?cnOptPts(i,O[k]):cnPlanPts(i);const kk=k==='p'||!O[k]?'p':k;
  const hubs={};let first=null;
  for(let n=1;n<Q.length;n++){const a=Q[n-1].ll,b=Q[n].ll;if(!a||!b)continue;const mode=Q[n].mode;const P=(mode!=='gap'&&typeof rdPath==='function'&&rdPath(a,b,mode))||[a,b];if(!first&&mode!=='gap')first=P;
-  const pl=add(L.polyline(P,Object.assign({interactive:false},cnStyle(kk,mode))).addTo(MAP));CN_PL.push({pl,k:kk,mode});P.forEach(p=>CN_BB.push(p));
+  const pl=add(L.polyline(P,Object.assign({interactive:false},cnPaneO(),cnStyle(kk,mode))).addTo(MAP));CN_PL.push({pl,k:kk,mode});P.forEach(p=>CN_BB.push(p));
   if(n<Q.length-1&&Q[n].name){const key=b.map(v=>v.toFixed(3)).join(',');if(!hubs[key])hubs[key]={ll:b,name:Q[n].name}}}
  if(kk!=='p'&&first){const ll=first.length>2?rdAt(first,.45):[(first[0][0]+first[1][0])/2,(first[0][1]+first[1][1])/2];add(L.marker(ll,{icon:L.divIcon({className:'imk cnk on cnk-'+kk,html:`<span class="ltb" style="background:${CN_COL[kk%8]}">${CN_LET[kk]}</span>`,iconSize:[0,0],iconAnchor:[10,10]}),zIndexOffset:3200}).addTo(MAP))}
  Object.values(hubs).forEach(p=>add(L.marker(p.ll,{icon:L.divIcon({className:'imk cnh',html:`<span class="cnpt"><span class="pierd"></span><span class="pierl">${esc(p.name)}</span></span>`,iconSize:[0,0],iconAnchor:[7,9]}),zIndexOffset:3000}).addTo(MAP)));
@@ -12590,7 +12593,9 @@ function cnStripInfo(){const f=cnTop();if(!f)return;const i=cnIdx(f.cn);const st
  document.querySelectorAll('.cnstrip .cnc[data-o]').forEach(c=>{const k=c.dataset.o;const Q=k==='p'?cnPlanPts(i):O[+k]?cnOptPts(i,O[+k]):null;if(!Q)return;const h=cnRoadH(cnRoadI(Q))+cnGapH(Q);
   c.querySelectorAll(':scope > .rdk2, :scope > .cngap').forEach(e=>e.remove());const g=c.querySelector(':scope > .g');if(g&&h)g.insertAdjacentHTML('beforebegin',h)})}
 function cnRedraw(){const f=cnTop();if(!f||!window.L||!MAP)return;CN_LY.forEach(l=>{try{l.remove()}catch(e){}});CN_LY.length=0;try{cnDrawLines(f);cnStripInfo()}catch(e){console.warn(e)}}
-function cnRoadI(Q){if(typeof rdInfo!=='function')return null;const g=[];for(let n=1;n<Q.length;n++){if(Q[n].mode==='gap'||!RD_GROUND(Q[n].mode))continue;if(!Q[n-1].ll||!Q[n].ll)return null;g.push(rdInfo(Q[n-1].ll,Q[n].ll,Q[n].mode))}return g.length?rdSum(g):null}
+function cnRoadI(Q){if(typeof rdInfo!=='function')return null;const g=[];for(let n=1;n<Q.length;n++){if(Q[n].mode==='gap'||!RD_GROUND(Q[n].mode))continue;const a=Q[n-1].ll,b=Q[n].ll;if(!a||!b)return null;const I=rdInfo(a,b,Q[n].mode);
+  // kurze Stücke ohne Straßenverlauf (z. B. Tuk-Tuk auf der Insel) zählen nicht – lange fehlende schon
+  if(!I&&hav({lat:a[0],lon:a[1]},{lat:b[0],lon:b[1]})<10)continue;g.push(I)}return g.length?rdSum(g):null}
 const cnRoadH=I=>I?`<div class="s rdk2">${ic('route',11,2.4)}laut Karte ${rdTxt(I)}${I.t?' reine Fahrzeit':''}</div>`:'';
 function cnStrip(i,f){const st=S.stages[i];const O=cnOpts(st);const l=legsOf(st)[0];const L0=legsOf(st);
  const segTxt=G=>G.map(s=>`${modeLabel(s.mode)}${s.dur?' '+esc(s.dur):''}`).join(' → ');
@@ -12693,6 +12698,8 @@ const RD_GROUND=m=>!m||m==='car'||m==='bus'||m==='train';
 const rdLL=x=>!x?null:Array.isArray(x)?[+x[0],+x[1]]:[+x.lat,+(x.lng!=null?x.lng:x.lon)];
 function rdOk(a,b){if(!okLL(a)||!okLL(b))return false;const d=hav({lat:a[0],lon:a[1]},{lat:b[0],lon:b[1]});return d>=1.5&&d<=1500}
 const rdRec=(a,b)=>rgAll()[rgKey(a,b)]||null;
+// unplausible Routen verwerfen: viel länger als die Luftlinie (z. B. Umweg über Fähren statt kurzer Fahrt auf der Insel)
+function rdBad(a,b,r){if(!r||!r.p||r.km==null)return false;const d=hav({lat:a[0],lon:a[1]},{lat:b[0],lon:b[1]});return +r.km>d*3+20}
 // Teilstrecken eines Transfers mit Start- und Endpunkt (wie die große Karte); geschätzte Zwischenpunkte werden nicht geroutet
 function trSegs(i){const st=S.stages[i];if(!st)return [];const LG=legsOf(st);if(!LG.length||i<1)return [];const pv=S.stages[i-1];const pp=pv?byId(pv.placeId):null;const p=byId(st.placeId);if(!p)return [];
  const A=stageLL(i-1),B=stageLL(i);if(!okLL(A)||!okLL(B))return [];const out=[];let cur=A,cg=false;
@@ -12703,8 +12710,8 @@ function trSegs(i){const st=S.stages[i];if(!st)return [];const LG=legsOf(st);if(
 // Pfad entlang der Straße (oder null); fehlt die Strecke, kommt sie in die Warteschlange
 function rdPath(a,b,mode,guess){a=rdLL(a);b=rdLL(b);if(guess||!RD_GROUND(mode)||!rdOk(a,b))return null;const r=rdRec(a,b);
  if(!r||(r.p&&(r.t==null||r.v!==2)&&!r.tq)||(r.x&&Date.now()-r.ts>14*864e5))rdWant(a,b,mode);
- if(r&&r.p&&r.p.length>1){const g=[a].concat(r.p,[b]);return mode==='train'?rgTrain(g):g}return null}
-function rdInfo(a,b,mode,guess){a=rdLL(a);b=rdLL(b);if(guess||!RD_GROUND(mode)||!rdOk(a,b))return null;const r=rdRec(a,b);if(!r||!r.p)return null;return {km:r.km!=null?+r.km:null,t:r.t!=null&&r.t>0?+r.t:null,ferry:!!r.f}}
+ if(r&&r.p&&r.p.length>1&&!rdBad(a,b,r)){const g=[a].concat(r.p,[b]);return mode==='train'?rgTrain(g):g}return null}
+function rdInfo(a,b,mode,guess){a=rdLL(a);b=rdLL(b);if(guess||!RD_GROUND(mode)||!rdOk(a,b))return null;const r=rdRec(a,b);if(!r||!r.p||rdBad(a,b,r))return null;return {km:r.km!=null?+r.km:null,t:r.t!=null&&r.t>0?+r.t:null,ferry:!!r.f}}
 // Punkt auf halber Länge eines Pfads (für Beschriftungen) bzw. bei Anteil f
 function rdAt(P,f){if(!P||P.length<2)return P&&P[0];const cs=Math.cos(P[0][0]*Math.PI/180);let L=0;const d=[];for(let i=1;i<P.length;i++){const x=Math.hypot(P[i][0]-P[i-1][0],(P[i][1]-P[i-1][1])*cs);d.push(x);L+=x}
  let goal=L*f;for(let i=1;i<P.length;i++){if(goal<=d[i-1]){const t=d[i-1]?goal/d[i-1]:0;return [P[i-1][0]+(P[i][0]-P[i-1][0])*t,P[i-1][1]+(P[i][1]-P[i-1][1])*t]}goal-=d[i-1]}return P[P.length-1]}
