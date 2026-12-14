@@ -2214,6 +2214,14 @@ body.cnmap .mapfull .mtools.bot{bottom:calc(152px + env(safe-area-inset-bottom,0
 body.cnmap .rdst{top:calc(110px + env(safe-area-inset-top,0px))}
 .sggr.rdrow{cursor:default}.sggr.rdrow .v{color:var(--ink2)}
 .cnc .lt.ltp svg{color:var(--card)}
+/* 0.93_34 Verbindungs-Karte: nur der gewählte Weg, fehlende erste/letzte Meile, Kartenstil */
+.cnlg i.g{border-top:3px dotted var(--ink2)}
+.cngap{display:flex;align-items:center;gap:5px;color:var(--warn)!important;margin-top:3px}
+.small.cngap2{display:flex;align-items:center;gap:6px;color:var(--warn);margin:8px 0 0}
+.tkgap{display:flex;align-items:center;flex-wrap:wrap;gap:6px;margin:10px 2px 2px;font-size:max(8px,calc(12.5px - var(--fsd,0px)));color:var(--warn)}
+.tkgap .lnk{margin-left:auto;font-size:max(8px,calc(12.5px - var(--fsd,0px)))}
+.pierd.bed{width:16px;height:16px;display:inline-flex;align-items:center;justify-content:center;border-width:2px;color:var(--ink)}
+.mapbar .imbar+.mtb{margin-left:8px;flex:none}
 </style></head><body>
 <main id="main"></main>
 <button class="fab" id="fab" data-a="plus" hidden aria-label="Hinzufügen"></button>
@@ -3097,8 +3105,9 @@ function prCands(c){const out=[];S.stages.forEach((st,i)=>{if(st.gap||st.country
    Etappen-Assistent, KI-Zentrale. Arbeitet mit denselben Reisedaten wie 0.81.
    Vor der ersten Änderung eines Tages wird eine Tagessicherung angelegt.
    ====================================================== */
-const APP_VERSION='0.93_33';
+const APP_VERSION='0.93_34';
 const CHANGELOG=[
+ {v:'0.93_34',d:'14.12.2026',items:['Verbindungs-Karte: Nur der gewählte Weg ist zu sehen – kräftig in seiner Farbe, mit seinen Umstiegspunkten; die anderen wischt ihr unten durch. Beim Wechsel zeigt die Karte den ganzen Weg.','Erste und letzte Meile: Endet ein Vorschlag vor der Unterkunft (z. B. am Anleger auf Koh Mook), zeigt die Karte die Lücke gepunktet und die Option „Letzte Meile zur Unterkunft fehlt · ca. x km“. Übernommen bleibt der Anleger das Ziel, auf der Transfer-Seite steht der Hinweis mit „Teilstrecke ergänzen“. Claude bekommt die Regel, Tuk-Tuk, Motorradtaxi oder Abholung bis zur Unterkunft als eigene Teilstrecke mitzuliefern.','Kartenstil (Schlicht, Straßen, Satellit) jetzt auch in der Verbindungs-, Über- und Einlese-Karte – Knopf oben rechts.','Straßenverlauf mit Fähre: Führt die berechnete Strecke über eine Fähre, steht „inkl. Fähre“ dabei.']},
  {v:'0.93_33',d:'14.12.2026',items:['Echter Fahrweg: Auto, Bus und Zug folgen auf allen Karten dem Straßennetz – Routen-Karte, große Karte und Verbindungs-Karte; Boot und Flug bleiben Luftlinie. Es sind dieselben Strecken wie im Reisefilm (OpenStreetMap, kostenlos, nur auf diesem Gerät gespeichert). Fehlende lädt die App still im Hintergrund, auf der Karte steht solange „Straßenverlauf: x von y Strecken geladen“.','Kilometer und reine Fahrzeit laut Karte: im Strecken-Ticket des Transfers, als Zeile „Strecke laut Karte“ unter der Dauer und in der Verbindungs-Karte („laut Karte 292 km · 4:10 Std. reine Fahrzeit“) – zum Abgleich mit Claudes Schätzung.']},
  {v:'0.93_32',d:'14.12.2026',items:['Über: Findet der OpenStreetMap-Server (Overpass) gerade nichts, sucht die App Piers, Fähranleger, Bahnhöfe und Busbahnhöfe über einen zweiten Weg (Nominatim). Zusätzlich erscheinen die Umstiegsorte aus Claudes Vorschlägen, z. B. Kuan Tung Ku Pier oder Pak Meng Pier.','Verbindungen: Der Karten-Knopf in jeder Option ist jetzt ein Symbol – nichts ragt mehr aus der Karte. Auf der Karte steht die Etappen-Nummer nicht mehr doppelt, Start und Ziel passen beim Öffnen zwischen Kopf und Leiste.']},
  {v:'0.93_31',d:'14.12.2026',items:['Verbindungen anpassen: Verkehrsmittel stehen in einer Reihe mit Symbol (Alle · Bus · Zug · Auto · Boot · Flug) – „Fahrer“ heißt jetzt „Auto“.','„Über“: Vorschläge passen zu den gewählten Verkehrsmitteln – Boot zeigt Piers und Fähranleger, Flug die Flughäfen im selben Land, Zug Bahnhöfe, Bus Busbahnhöfe. Neu: „Karte“ neben dem Feld zeigt alle passenden Umstiegsorte um Start und Ziel – antippen und „Als „über“ wählen“.','Piers und Bahnhöfe werden robuster geladen (Ausweich-Server). Klappt es gerade nicht, steht dort „Erneut versuchen“ statt „Keine gefunden“.']},
@@ -4317,7 +4326,7 @@ Preisregeln (wichtig, damit Preise bei jeder Suche gleich bleiben):
 - Linien-, Limousinen- und Schlafbusse, Sammeltaxis und Shared Vans sind mode "bus" mit per "person". Bus und Zug in der Klasse, die Reisende üblich buchen (z. B. Schlafbus, Soft Sleeper); andere Klassen als eigene Option. Flug: Economy mit Freigepäck.
 - Jedes Segment bekommt einen Preis; kurze Taxi-Zubringer notfalls geschätzt (psrc "Schätzung").
 - Nennt der Auftrag eine frühere Recherche, ist sie der Ausgangswert: Behalte ihre Preise, wenn deine Quellen sie bestätigen oder nichts Belastbares zeigen. Weiche nur mit konkreter Quelle um mehr als 25 % ab und nenne den Grund in "chg". Angebote (offers) aber immer genau so abschreiben, wie sie in der Quelle stehen.
-Weitere Regeln: 3–6 Optionen, die es auf dieser Strecke wirklich gibt (verlangt der Auftrag mehr, bis 8). Inseln: Liegt Start oder Ziel auf einer Insel, prüfe alle Piers auf dem Festland bzw. der Nachbarinsel gegenüber – auch kleine Dorfpiers – und biete jede sinnvolle Kombination aus Zubringer (Privatfahrer, Taxi, Songthaew, Bus) und Boot (Fähre, Speedboot, Longtail, auch privat gechartert) als eigene Option an; nennt der Auftrag Piers in der Nähe, prüfe diese. Vorgaben der Reisenden (Verkehrsmittel, „über“ einen Ort, Hinweis) haben Vorrang. Prüfe immer alle Verkehrsmittel – Bus (auch Schlaf- und Limousinenbus), Zug, Privatfahrer, Flug und Boot – auch als Kombination mit Umstieg über einen größeren Ort (z. B. Zug bis zur nächsten Großstadt, dann Bus). Die günstigste Landverbindung mit Bus und/oder Zug ist immer dabei, wenn es eine gibt, ebenso die schnellste Verbindung. Ziel: Schnellste, günstigste und ausgewogene Option sind möglichst verschiedene Optionen. dur_h = Gesamtdauer in Stunden (Zahl) inklusive Umstiegen. segments in Reihenfolge, ein Segment je Verkehrsmittelwechsel (z. B. Taxi zum Bahnhof, Zug, Taxi zur Unterkunft); eine direkte Verbindung hat genau ein Segment. src = "Schätzung", wenn keine aktuellen Angebote gefunden wurden. Nichts erfinden.`;
+Weitere Regeln: 3–6 Optionen, die es auf dieser Strecke wirklich gibt (verlangt der Auftrag mehr, bis 8). Inseln: Liegt Start oder Ziel auf einer Insel, prüfe alle Piers auf dem Festland bzw. der Nachbarinsel gegenüber – auch kleine Dorfpiers – und biete jede sinnvolle Kombination aus Zubringer (Privatfahrer, Taxi, Songthaew, Bus) und Boot (Fähre, Speedboot, Longtail, auch privat gechartert) als eigene Option an; nennt der Auftrag Piers in der Nähe, prüfe diese. Vorgaben der Reisenden (Verkehrsmittel, „über“ einen Ort, Hinweis) haben Vorrang. Start und Ziel sind die Unterkünfte: Endet die letzte Teilstrecke an einem Pier, Strand, Bahnhof, Busbahnhof oder Flughafen und nicht an der Unterkunft (z. B. Bootsanleger auf einer Insel), füge die letzte Meile als eigene Teilstrecke an (Tuk-Tuk, Motorradtaxi, Songthaew, Taxi, Abholung durch die Unterkunft oder Fußweg – mit Dauer und Preis); ebenso die erste Meile von der Unterkunft. Landet das Boot direkt am Strand der Unterkunft, sag das in note. Prüfe immer alle Verkehrsmittel – Bus (auch Schlaf- und Limousinenbus), Zug, Privatfahrer, Flug und Boot – auch als Kombination mit Umstieg über einen größeren Ort (z. B. Zug bis zur nächsten Großstadt, dann Bus). Die günstigste Landverbindung mit Bus und/oder Zug ist immer dabei, wenn es eine gibt, ebenso die schnellste Verbindung. Ziel: Schnellste, günstigste und ausgewogene Option sind möglichst verschiedene Optionen. dur_h = Gesamtdauer in Stunden (Zahl) inklusive Umstiegen. segments in Reihenfolge, ein Segment je Verkehrsmittelwechsel (z. B. Taxi zum Bahnhof, Zug, Taxi zur Unterkunft); eine direkte Verbindung hat genau ein Segment. src = "Schätzung", wenn keine aktuellen Angebote gefunden wurden. Nichts erfinden.`;
 function connSys(){const n=paxN();if(n===2)return AI_CONN_SYS;const veh=n<=3?'(Limousine oder SUV, 4–5 Sitze)':n<=6?'(Van oder Minibus, 7–9 Sitze)':'(Minibus)';
  return AI_CONN_SYS.replace('(zwei Reisende mit Gepäck)',`(${n===1?'eine Person':n+' Reisende'} mit Gepäck)`).replace('die App rechnet selbst für zwei Personen','die App rechnet selbst für '+paxP(n)).replace('für zwei Personen mit Gepäck (Limousine oder SUV, 4–5 Sitze)',`für ${paxP(n)} mit Gepäck ${veh}`).replace('nur Fahrzeuge mit mindestens 3 Plätzen',`nur Fahrzeuge mit mindestens ${Math.max(3,n+1)} Plätzen`)}
 const CRIT={bal:'Ausgewogen',fast:'Schnellste',cheap:'Günstigste'};
@@ -8617,7 +8626,7 @@ async function rgFetch(L){const body={locations:[{lat:+(+L.a[0]).toFixed(5),lon:
  try{j=await getJSON(u,{},30000)}catch(e){if(/HTTP 400/.test(e.message)){rgAll()[L.key]={x:1,ts:Date.now()};rgSave();return false}throw e}
  const sh=j&&j.trip&&j.trip.legs&&j.trip.legs[0]&&j.trip.legs[0].shape;if(!sh){rgAll()[L.key]={x:1,ts:Date.now()};rgSave();return false}
  let P=plDecode6(sh);const deg=Math.hypot(L.b[0]-L.a[0],(L.b[1]-L.a[1])*Math.cos(L.a[0]*F3PI/180));let tol=Math.max(.00015,deg*.0012);let Q=plSimp(P,tol);while(Q.length>320){tol*=1.5;Q=plSimp(P,tol)}
- rgAll()[L.key]={p:Q.map(p=>[+p[0].toFixed(5),+p[1].toFixed(5)]),km:j.trip.summary&&j.trip.summary.length||null,t:j.trip.summary&&j.trip.summary.time||null,ts:Date.now()};rgSave();return true}
+ rgAll()[L.key]={p:Q.map(p=>[+p[0].toFixed(5),+p[1].toFixed(5)]),km:j.trip.summary&&j.trip.summary.length||null,t:j.trip.summary&&j.trip.summary.time||null,f:j.trip.summary&&j.trip.summary.has_ferry?1:0,v:2,ts:Date.now()};rgSave();return true}
 // lädt fehlende Strecken nacheinander (der öffentliche Dienst möchte höchstens etwa eine Anfrage pro Sekunde)
 async function rgLoad(P,onStep){const L=rgLegs(P).filter(l=>!rgHas(l));let n=0,err=0;for(const l of L){if(onStep)onStep(n,L.length);try{await rgFetch(l)}catch(e){err++;if(navigator.onLine===false||err>=3)break}n++;await new Promise(r=>setTimeout(r,1100))}if(onStep)onStep(n,L.length);return {n,all:L.length,err}}
 function rgStat(P){const L=rgLegs(P);const ok=L.filter(l=>{const r=rgAll()[l.key];return r&&r.p}).length,none=L.filter(l=>{const r=rgAll()[l.key];return r&&r.x}).length;return {all:L.length,ok,none,miss:L.length-ok-none}}
@@ -12325,7 +12334,7 @@ function imMapOpen(k){const U=UI.im;if(!U)return;const P=U.L.filter(x=>x.lat!=nu
 const imTop=()=>{const t=UI.stack[UI.stack.length-1];return t&&t.k==='map'&&t.f&&t.f.im?t.f:null};
 vMapFull=(v0=>function(){let h=v0.apply(this,arguments);const f=imTop();const U=UI.im;if(!f||!U||typeof h!=='string')return h;
  const n=U.L.filter(x=>x.lat!=null).length;const t=esc(U.meta.title||U.meta.name||'');
- return h.replace(/<div class="chips"[\s\S]*?<\/div><button class="mtb" data-a="mapFilter"[^>]*>[\s\S]*?<\/button>/,`<div class="imbar"><b>${n} erkannte ${n===1?'Ort':'Orte'}</b><span>${t?t+' · ':''}eure Route blass</span></div>`)})(vMapFull);
+ return h.replace(/<div class="chips"[\s\S]*?<\/div><button class="mtb" data-a="mapFilter"[^>]*>[\s\S]*?<\/button>/,`<div class="imbar"><b>${n} erkannte ${n===1?'Ort':'Orte'}</b><span>${t?t+' · ':''}eure Route blass</span></div><button class="mtb" data-a="mapStyleS" aria-label="Kartenstil">${ic('layers',18)}</button>`)})(vMapFull);
 drawMap=(d0=>function(){const r=d0.apply(this,arguments);const f=imTop();const U=UI.im;const el=$('#map');if(el)el.classList.toggle('imfade',!!(f&&U));if(!f||!U||!window.L||!MAP)return r;
  try{U.L.forEach((x,k)=>{if(x.lat==null)return;const cls=x.dup?'idea imdup':x.t==='a'?'exc':x.t==='e'?'stg imnew':'idea';const inner=x.t==='e'&&!x.dup?ic('plus',13,2.8):x.t==='a'&&!x.dup?BB_IC.exc():BB_IC.idea();
    const m=L.marker([x.lat,x.lon],{icon:L.divIcon({className:'imk'+(x.on?'':' imoff')+(f.ll&&!f.leg&&f.ll[0]===x.lat&&f.ll[1]===x.lon?' imsel':''),html:bbH(cls,inner,esc(x.name)),iconSize:[0,0],iconAnchor:[12,12]}),zIndexOffset:2500}).addTo(MAP);
@@ -12482,7 +12491,10 @@ cnSearch=(s0=>async function(i){const st=S.stages[i];if(st&&aiKey()&&!cnHubsGet(
 const llOf=v=>{if(Array.isArray(v)&&v.length===2&&isFinite(+v[0])&&isFinite(+v[1])){const a=[+v[0],+v[1]];return okLL(a)&&!(a[0]===0&&a[1]===0)?a:null}if(typeof v==='string'){const m=v.match(/(-?\d+(?:\.\d+)?)\s*,\s*(-?\d+(?:\.\d+)?)/);return m?llOf([m[1],m[2]]):null}return null};
 connSeg=(c0=>function(s){const r=c0.apply(this,arguments);try{const a=llOf(s&&(s.from_ll||(s.from_lat!=null?[s.from_lat,s.from_lon]:null))),b=llOf(s&&(s.to_ll||(s.to_lat!=null?[s.to_lat,s.to_lon]:null)));if(a)r.fll=a;if(b)r.tll=b}catch(e){}return r})(connSeg);
 // Beim Übernehmen: Umstiegspunkte (Pier, Bahnhof) mit Position in die Teilstrecken
-connBuild=(b0=>function(){const B=b0.apply(this,arguments);try{if(B&&B.legs&&B.o){const G=B.o.segs||[];B.legs.forEach((x,n)=>{const s=G[n];if(!s||s.gf)return;if(x.from&&!x.fromLL&&s.fll)x.fromLL={lat:s.fll[0],lon:s.fll[1]};if(x.to&&!x.toLL&&s.tll)x.toLL={lat:s.tll[0],lon:s.tll[1]}})}}catch(e){}return B})(connBuild);
+connBuild=(b0=>function(i){const B=b0.apply(this,arguments);try{if(B&&B.legs&&B.o){const G=B.o.segs||[];const E=cnEnds(+i);B.legs.forEach((x,n)=>{const s=G[n];if(!s||s.gf)return;if(x.from&&!x.fromLL&&s.fll)x.fromLL={lat:s.fll[0],lon:s.fll[1]};if(x.to&&!x.toLL&&s.tll)x.toLL={lat:s.tll[0],lon:s.tll[1]};
+   // endet der Vorschlag vor der Unterkunft (z. B. am Pier auf der Insel), bleibt der Anleger das Ziel – die letzte Meile fehlt dann sichtbar
+   if(n===B.legs.length-1&&!x.to&&s.tll&&E.B&&cnFar(s.tll,E.B)){x.to=String(s.to||'Anleger').slice(0,80);x.toLL={lat:s.tll[0],lon:s.tll[1]}}
+   if(n===0&&!x.from&&s.fll&&E.A&&cnFar(s.fll,E.A)){x.from=String(s.from||'Abfahrt').slice(0,80);x.fromLL={lat:s.fll[0],lon:s.fll[1]}}})}}catch(e){}return B})(connBuild);
 // Fehlende Positionen kostenlos suchen (Photon), auf diesem Gerät gemerkt
 const CNG_KEY='auszeit27_cngeo';let CNG={};try{CNG=JSON.parse(localStorage.getItem(CNG_KEY)||'{}')||{}}catch(e){CNG={}}
 const cngK=(n,cc)=>norm(n)+'|'+(cc||'');
@@ -12497,16 +12509,26 @@ async function cngRun(){const J=Object.entries(cngWant.refs||{}).filter(([k])=>C
  try{const ks=Object.keys(CNG);if(ks.length>500)ks.slice(0,ks.length-500).forEach(x=>delete CNG[x]);localStorage.setItem(CNG_KEY,JSON.stringify(CNG))}catch(e){}
  if(hit&&cnTop())cnRedraw();else if(hit&&UI.cnAdj&&!cnvTop())cnReRender()}
 // Punkte einer Kette von Teilstrecken: [{ll,name}] – Start und Ziel aus den Etappen
-function cnChain(i,G,get){const E=cnEnds(i);const st=S.stages[i];const cc=st.country;const mid=E.A&&E.B?[(E.A[0]+E.B[0])/2,(E.A[1]+E.B[1])/2]:E.B;const P=[];
- G.forEach((s,n)=>{const f=n===0?{ll:E.A,name:''}:{ll:get.from(s)||(P.length?P[P.length-1].ll:null),name:s.from||''};const t=n===G.length-1?{ll:E.B,name:''}:{ll:get.to(s),name:s.to||''};
-  if(n>0&&!f.ll&&s.from)cngWant(s.from,cc,mid);if(n<G.length-1&&!t.ll&&s.to)cngWant(s.to,cc,mid);
-  if(n===0)P.push(f);else if(f.ll&&!(P.length&&P[P.length-1].ll&&P[P.length-1].ll[0]===f.ll[0]&&P[P.length-1].ll[1]===f.ll[1]))P.push(f);P.push(Object.assign(t,{mode:s.mode}))});
- return P}
+// Punkte einer Kette von Teilstrecken: [{ll,name,mode}] – Start und Ziel sind die Unterkünfte. Endet die erste/letzte Teilstrecke
+// mit bekannter Position deutlich vor der Unterkunft (z. B. am Pier auf der Insel), bleibt die Lücke als „gap“ sichtbar (erste/letzte Meile fehlt).
+const CN_GAP=0.8;const cnFar=(a,b)=>!!(a&&b&&hav({lat:a[0],lon:a[1]},{lat:b[0],lon:b[1]})>CN_GAP);
+function cnChain(i,G,get){const E=cnEnds(i);const st=S.stages[i];const cc=st.country;const mid=E.A&&E.B?[(E.A[0]+E.B[0])/2,(E.A[1]+E.B[1])/2]:E.B;const P=[];const last=()=>P.length?P[P.length-1].ll:null;
+ const same=(a,b)=>a&&b&&Math.abs(a[0]-b[0])<1e-6&&Math.abs(a[1]-b[1])<1e-6;
+ G.forEach((s,n)=>{
+  if(n===0){P.push({ll:E.A,name:''});const fx=get.first&&get.first(s);if(fx&&cnFar(fx,E.A))P.push({ll:fx,name:s.from||'',mode:'gap',gap:'start'})}
+  else{const fx=get.from(s);if(!fx&&s.from)cngWant(s.from,cc,mid);if(fx&&!same(fx,last()))P.push({ll:fx,name:s.from||'',mode:'gap'})}
+  if(n===G.length-1){const tx=get.last&&get.last(s);if(tx&&cnFar(tx,E.B)){P.push({ll:tx,name:s.to||'',mode:s.mode});P.push({ll:E.B,name:'',mode:'gap',gap:'end'})}else P.push({ll:E.B,name:'',mode:s.mode})}
+  else{const t=get.to(s);if(!t&&s.to)cngWant(s.to,cc,mid);P.push({ll:t,name:s.to||'',mode:s.mode})}});
+ // Punkte ohne Position überspringen (Linie zum nächsten bekannten Punkt)
+ return P.filter((p,k)=>p.ll||k===0||k===P.length-1)}
+// Lücke am Anfang/Ende (km Luftlinie) – für den Hinweis „Letzte Meile zur Unterkunft fehlt“
+function cnGapOf(P){const r={};for(let n=1;n<P.length;n++){const q=P[n];if(q.gap&&P[n-1].ll&&q.ll)r[q.gap]=hav({lat:P[n-1].ll[0],lon:P[n-1].ll[1]},{lat:q.ll[0],lon:q.ll[1]})}return r}
+const cnGapH=(P,cls)=>{const g=cnGapOf(P);const t=[];const km=v=>v<10?String(Math.round(v*10)/10).replace('.',','):Math.round(v);if(g.start)t.push(`Erste Meile ab Unterkunft fehlt · ca. ${km(g.start)} km`);if(g.end)t.push(`Letzte Meile zur Unterkunft fehlt · ca. ${km(g.end)} km`);return t.length?`<div class="${cls||'s'} cngap">${ic('pin',11,2.4)}${t.join(' · ')}</div>`:''};
 function cnOptPts(i,o){const st=S.stages[i];const cc=st.country;const G=o.segs&&o.segs.length?o.segs:[{mode:o.mode}];
  const ap=x=>{const A=x&&AIRPORTS.find(a=>a[0]===x);return A?[A[3],A[4]]:null};
- return cnChain(i,G,{from:s=>s.fll||(s.mode==='flight'&&ap(s.fi))||(s.from?cngGet(s.from,cc):null),to:s=>s.tll||(s.mode==='flight'&&ap(s.ti))||(s.to?cngGet(s.to,cc):null)})}
+ return cnChain(i,G,{from:s=>s.fll||(s.mode==='flight'&&ap(s.fi))||(s.from?cngGet(s.from,cc):null),to:s=>s.tll||(s.mode==='flight'&&ap(s.ti))||(s.to?cngGet(s.to,cc):null),first:s=>s.fll||(s.mode==='flight'&&ap(s.fi))||null,last:s=>s.tll||(s.mode==='flight'&&ap(s.ti))||null})}
 function cnPlanPts(i){const st=S.stages[i];const L=legsOf(st);const cc=st.country;const ll=v=>v&&v.lat!=null?[+v.lat,+v.lon]:null;
- return cnChain(i,L.map(l=>({mode:l.mode||'car',from:l.from||'',to:l.to||'',_f:ll(l.fromLL),_t:ll(l.toLL)})),{from:s=>s._f||(s.from?cngGet(s.from,cc):null),to:s=>s._t||(s.to?cngGet(s.to,cc):null)})}
+ return cnChain(i,L.map(l=>({mode:l.mode||'car',from:l.from||'',to:l.to||'',_f:ll(l.fromLL),_t:ll(l.toLL)})),{from:s=>s._f||(s.from?cngGet(s.from,cc):null),to:s=>s._t||(s.to?cngGet(s.to,cc):null),first:s=>s._f,last:s=>s._t})}
 // ---------- Karte öffnen ----------
 const cnTop=()=>{const t=UI.stack[UI.stack.length-1];return t&&t.k==='map'&&t.f&&t.f.cn?t.f:null};
 function cnDefSel(i){const st=S.stages[i];const l=legsOf(st)[0];const O=cnOpts(st);if(!O.length)return 'p';if(l&&l.connSel!=null&&O[l.connSel])return 'p';try{const m=connMarks(O);const r=cnRec(l.conn,O,m);if(r!=null&&O[r])return r}catch(e){}return 0}
@@ -12517,50 +12539,56 @@ function cnMapOpen(i,sel){const st=S.stages[i];if(!st)return;const E=cnEnds(i);i
  if(sheetOpen())closeSheet();if(UI.rc&&UI.rc!=='all'&&UI.rc!==st.country){UI.cnRc=UI.rc;UI.rc='all'}go(UI.tab,[...UI.stack.filter(x=>x.k!=='map'),{k:'map',f}])}
 // Kopf der Karte
 vMapFull=(v0=>function(){let h=v0.apply(this,arguments);const fv=cnvTop();if(fv&&typeof h==='string'){const i=cnIdx(fv.cnv);const st=S.stages[i];if(st){const E=connEnds(i);const n=cnHubsFor(i).filter(h=>h.lat!=null).length;
-  return h.replace(/<div class="chips"[\s\S]*?<\/div><button class="mtb" data-a="mapFilter"[^>]*>[\s\S]*?<\/button>/,`<div class="imbar"><b>Über wählen · ${esc(trBase(st))} ${esc(E.fromT)} → ${esc(E.toT)}</b><span>${n} ${esc(cnWhat(cnPref(i)))} in der Nähe · antippen und wählen</span></div>`)}}const f=cnTop();if(!f||typeof h!=='string')return h;const i=cnIdx(f.cn);const st=S.stages[i];if(!st)return h;
+  return h.replace(/<div class="chips"[\s\S]*?<\/div><button class="mtb" data-a="mapFilter"[^>]*>[\s\S]*?<\/button>/,`<div class="imbar"><b>Über wählen · ${esc(trBase(st))} ${esc(E.fromT)} → ${esc(E.toT)}</b><span>${n} ${esc(cnWhat(cnPref(i)))} in der Nähe · antippen und wählen</span></div><button class="mtb" data-a="mapStyleS" aria-label="Kartenstil">${ic('layers',18)}</button>`)}}const f=cnTop();if(!f||typeof h!=='string')return h;const i=cnIdx(f.cn);const st=S.stages[i];if(!st)return h;
  const E=connEnds(i);const n=cnOpts(st).length;
- return h.replace(/<div class="chips"[\s\S]*?<\/div><button class="mtb" data-a="mapFilter"[^>]*>[\s\S]*?<\/button>/,`<div class="imbar"><b>${esc(trBase(st))} · ${esc(E.fromT)} → ${esc(E.toT)}</b><span>${n?`${n} ${n===1?'Vorschlag':'Vorschläge'} von Claude · euer Transfer durchgezogen`:'Euer Transfer · noch keine Vorschläge von Claude'}</span></div>`)})(vMapFull);
+ return h.replace(/<div class="chips"[\s\S]*?<\/div><button class="mtb" data-a="mapFilter"[^>]*>[\s\S]*?<\/button>/,`<div class="imbar"><b>${esc(trBase(st))} · ${esc(E.fromT)} → ${esc(E.toT)}</b><span>${n?`${n} ${n===1?'Vorschlag':'Vorschläge'} von Claude · unten wischen`:'Euer Transfer · noch keine Vorschläge von Claude'}</span></div><button class="mtb" data-a="mapStyleS" aria-label="Kartenstil">${ic('layers',18)}</button>`)})(vMapFull);
 // Zeichnen: euer Transfer (dick, durchgezogen) und die Vorschläge (farbig, Boot gestrichelt), Umstiegspunkte, Buchstaben, Leiste unten
 const CN_PL=[],CN_LY=[];let CN_SCR=0;
-function cnRedraw(){const f=cnTop();if(!f||!window.L||!MAP)return;CN_LY.forEach(l=>{try{l.remove()}catch(e){}});CN_LY.length=0;try{cnDraw(f)}catch(e){console.warn(e)}}
 const cnDash=m=>m==='boat'?'8 7':m==='flight'?'2 7':null;
-function cnStyle(k,sel,mode,plan){const on=String(sel)===String(k);if(plan)return {color:cnInk(),weight:on?6:4.5,opacity:on||sel==null?.95:.55,dashArray:mode==='boat'?'2 9':mode==='flight'?'2 9':null,lineCap:'round'};
- return {color:CN_COL[k%8],weight:on?5:3,opacity:on?1:.42,dashArray:cnDash(mode)}}
+// Nur der gewählte Weg wird gezeichnet (kräftig, in seiner Farbe) – durch die anderen wischt man unten
+function cnStyle(k,mode){const c=k==='p'?cnInk():CN_COL[k%8];if(mode==='gap')return {color:c,weight:3.5,opacity:.95,dashArray:'1 8',lineCap:'round'};
+ return {color:c,weight:k==='p'?6:5.5,opacity:1,dashArray:mode==='boat'?'9 8':mode==='flight'?'2 8':null,lineCap:'round'}}
 const cnInk=()=>{try{return getComputedStyle(document.documentElement).getPropertyValue('--ink').trim()||'#222'}catch(e){return '#222'}};
-function cnDraw(f){const i=cnIdx(f.cn);const st=S.stages[i];if(!st)return;const O=cnOpts(st);CN_PL.length=0;CN_LY.length=0;const E=cnEnds(i);const no=stageNo();
- const add=x=>{CN_LY.push(x);return x};const PTH={};const line=(a,b,st0,k,mode,plan)=>{if(!a||!b)return;const P=(typeof rdPath==='function'&&rdPath(a,b,mode))||[a,b];if(!PTH[k])PTH[k]=P;const pl=add(L.polyline(P,Object.assign({interactive:true},st0)).addTo(MAP));CN_PL.push({pl,k,mode,plan});if(pl.on)pl.on('click',()=>cnSel(k))};
- const hubs={};const hub=(p)=>{if(!p.ll||!p.name)return;const key=p.ll.map(v=>v.toFixed(3)).join(',');if(!hubs[key])hubs[key]=p};
- const P=cnPlanPts(i);for(let n=1;n<P.length;n++){line(P[n-1].ll,P[n].ll,cnStyle('p',f.sel,P[n].mode,true),'p',P[n].mode,true);if(n<P.length-1)hub(P[n])}
- O.forEach((o,k)=>{const Q=cnOptPts(i,o);for(let n=1;n<Q.length;n++){line(Q[n-1].ll,Q[n].ll,cnStyle(k,f.sel,Q[n].mode),k,Q[n].mode);if(n<Q.length-1)hub(Q[n])}
-  const a=Q[0]&&Q[0].ll,b=Q[1]&&Q[1].ll;if(a&&b){const t=0.32+0.11*(k%5);const ll=PTH[k]&&PTH[k].length>2?rdAt(PTH[k],t):[a[0]+(b[0]-a[0])*t,a[1]+(b[1]-a[1])*t];
-   const m=add(L.marker(ll,{icon:L.divIcon({className:'imk cnk cnk-'+k+(String(f.sel)===String(k)?' on':''),html:`<span class="ltb" style="background:${CN_COL[k%8]}">${CN_LET[k]}</span>`,iconSize:[0,0],iconAnchor:[10,10]}),zIndexOffset:3200}).addTo(MAP));if(m.on)m.on('click',()=>cnSel(k))}});
+let CN_BB=[];
+function cnDrawLines(f){const i=cnIdx(f.cn);const st=S.stages[i];if(!st)return;const O=cnOpts(st);CN_PL.length=0;CN_LY.length=0;CN_BB=[];const E=cnEnds(i);const no=stageNo();
+ const add=x=>{CN_LY.push(x);return x};const k=f.sel==null?'p':f.sel;const Q=k==='p'?cnPlanPts(i):O[k]?cnOptPts(i,O[k]):cnPlanPts(i);const kk=k==='p'||!O[k]?'p':k;
+ const hubs={};let first=null;
+ for(let n=1;n<Q.length;n++){const a=Q[n-1].ll,b=Q[n].ll;if(!a||!b)continue;const mode=Q[n].mode;const P=(mode!=='gap'&&typeof rdPath==='function'&&rdPath(a,b,mode))||[a,b];if(!first&&mode!=='gap')first=P;
+  const pl=add(L.polyline(P,Object.assign({interactive:false},cnStyle(kk,mode))).addTo(MAP));CN_PL.push({pl,k:kk,mode});P.forEach(p=>CN_BB.push(p));
+  if(n<Q.length-1&&Q[n].name){const key=b.map(v=>v.toFixed(3)).join(',');if(!hubs[key])hubs[key]={ll:b,name:Q[n].name}}}
+ if(kk!=='p'&&first){const ll=first.length>2?rdAt(first,.45):[(first[0][0]+first[1][0])/2,(first[0][1]+first[1][1])/2];add(L.marker(ll,{icon:L.divIcon({className:'imk cnk on cnk-'+kk,html:`<span class="ltb" style="background:${CN_COL[kk%8]}">${CN_LET[kk]}</span>`,iconSize:[0,0],iconAnchor:[10,10]}),zIndexOffset:3200}).addTo(MAP))}
  Object.values(hubs).forEach(p=>add(L.marker(p.ll,{icon:L.divIcon({className:'imk cnh',html:`<span class="cnpt"><span class="pierd"></span><span class="pierl">${esc(p.name)}</span></span>`,iconSize:[0,0],iconAnchor:[7,9]}),zIndexOffset:3000}).addTo(MAP)));
- const pv=sgPrev(i);const pin=k=>typeof stagePinLL==='function'?stagePinLL(k):stageLL(k);[[pv,E.A],[i,E.B]].forEach(([k,ll])=>{if(k<0||!ll)return;ll=okLL(pin(k))?pin(k):ll;const s=S.stages[k];add(L.marker(ll,{icon:L.divIcon({className:'imk',html:bbH('stg',no[s.id]||'',esc(pname(s))),iconSize:[0,0],iconAnchor:[14,14]}),zIndexOffset:3100}).addTo(MAP))});
- // Legende und Leiste
+ const pv=sgPrev(i);const pin=k=>typeof stagePinLL==='function'?stagePinLL(k):stageLL(k);[[pv,E.A],[i,E.B]].forEach(([k,ll])=>{if(k<0||!ll)return;CN_BB.push(ll);ll=okLL(pin(k))?pin(k):ll;const s=S.stages[k];add(L.marker(ll,{icon:L.divIcon({className:'imk',html:bbH('stg',no[s.id]||'',esc(pname(s))),iconSize:[0,0],iconAnchor:[14,14]}),zIndexOffset:3100}).addTo(MAP))});
+ // Unterkünfte an Start und Ziel (kleiner Punkt mit Bett), wenn sie nicht am Ortspunkt liegen
+ [[pv,E.A],[i,E.B]].forEach(([k,ll])=>{if(k<0||!ll)return;const s=S.stages[k];const pp=pin(k);if(!s.stay||!s.stay.name||!cnFar(ll,pp)&&!(okLL(pp)&&hav({lat:ll[0],lon:ll[1]},{lat:pp[0],lon:pp[1]})>0.3))return;add(L.marker(ll,{icon:L.divIcon({className:'imk cnh',html:`<span class="cnpt"><span class="pierd bed">${ic('bed',9,2.6)}</span><span class="pierl">${esc(s.stay.name)}</span></span>`,iconSize:[0,0],iconAnchor:[9,9]}),zIndexOffset:3050}).addTo(MAP))})}
+function cnDraw(f){const i=cnIdx(f.cn);const st=S.stages[i];if(!st)return;cnDrawLines(f);
  const box=$('#map')&&$('#map').parentElement;if(!box)return;box.querySelectorAll(':scope > .mleg, :scope > .cnlg, :scope > .cnstrip').forEach(e=>e.remove());
- box.insertAdjacentHTML('beforeend',`<div class="cnlg"><span><i></i>Fahrt</span><span><i class="d"></i>Boot</span><span><i class="p"></i>Euer Transfer</span></div>${cnStrip(i,f)}`);
+ box.insertAdjacentHTML('beforeend',`<div class="cnlg"><span><i></i>Fahrt</span><span><i class="d"></i>Boot</span><span><i class="g"></i>fehlt</span></div>${cnStrip(i,f)}`);
  const sp=box.querySelector('.cnstrip');if(sp){const c=sp.querySelector('.cnc.on');if(c)sp.scrollLeft=Math.max(0,c.offsetLeft-12);let T=null;sp.addEventListener('scroll',()=>{clearTimeout(T);T=setTimeout(()=>{if(Date.now()<CN_SCR)return;const r=sp.getBoundingClientRect();const cs=[...sp.querySelectorAll('.cnc')];if(!cs.length)return;
    const best=cs.reduce((b,e)=>Math.abs(e.getBoundingClientRect().left-r.left-12)<Math.abs(b.getBoundingClientRect().left-r.left-12)?e:b,cs[0]);const k=best.dataset.o;const f2=cnTop();if(f2&&String(f2.sel)!==String(k))cnSel(k==='p'?'p':+k,true)},180)},{passive:true})}}
-function cnRoadI(Q){if(typeof rdInfo!=='function')return null;const g=[];for(let n=1;n<Q.length;n++){if(!RD_GROUND(Q[n].mode))continue;if(!Q[n-1].ll||!Q[n].ll)return null;g.push(rdInfo(Q[n-1].ll,Q[n].ll,Q[n].mode))}return g.length?rdSum(g):null}
+// Kilometer/Fahrzeit und Lücken in den Karten unten aktualisieren, ohne die Leiste neu aufzubauen
+function cnStripInfo(){const f=cnTop();if(!f)return;const i=cnIdx(f.cn);const st=S.stages[i];if(!st)return;const O=cnOpts(st);
+ document.querySelectorAll('.cnstrip .cnc[data-o]').forEach(c=>{const k=c.dataset.o;const Q=k==='p'?cnPlanPts(i):O[+k]?cnOptPts(i,O[+k]):null;if(!Q)return;const h=cnRoadH(cnRoadI(Q))+cnGapH(Q);
+  c.querySelectorAll(':scope > .rdk2, :scope > .cngap').forEach(e=>e.remove());const g=c.querySelector(':scope > .g');if(g&&h)g.insertAdjacentHTML('beforebegin',h)})}
+function cnRedraw(){const f=cnTop();if(!f||!window.L||!MAP)return;CN_LY.forEach(l=>{try{l.remove()}catch(e){}});CN_LY.length=0;try{cnDrawLines(f);cnStripInfo()}catch(e){console.warn(e)}}
+function cnRoadI(Q){if(typeof rdInfo!=='function')return null;const g=[];for(let n=1;n<Q.length;n++){if(Q[n].mode==='gap'||!RD_GROUND(Q[n].mode))continue;if(!Q[n-1].ll||!Q[n].ll)return null;g.push(rdInfo(Q[n-1].ll,Q[n].ll,Q[n].mode))}return g.length?rdSum(g):null}
 const cnRoadH=I=>I?`<div class="s rdk2">${ic('route',11,2.4)}laut Karte ${rdTxt(I)}${I.t?' reine Fahrzeit':''}</div>`:'';
 function cnStrip(i,f){const st=S.stages[i];const O=cnOpts(st);const l=legsOf(st)[0];const L0=legsOf(st);
  const segTxt=G=>G.map(s=>`${modeLabel(s.mode)}${s.dur?' '+esc(s.dur):''}`).join(' → ');
- const pc=L0.reduce((a,x)=>a+(+x.cost||0),0);const pl=`<div class="cnc${String(f.sel)==='p'?' on':''}" data-a="cnSelC" data-o="p"><div class="h"><span class="lt ltp" style="background:var(--ink);color:var(--card)">${ic('check',12,3)}</span><span class="t">Euer Transfer</span>${pc?`<span class="p">${eur(pc)}</span>`:''}</div><div class="s">${L0.map(x=>modeLabel(x.mode||'car')).join(' → ')}${L0.length>1?` · ${L0.length} Teilstrecken`:''}</div>${cnRoadH(cnRoadI(cnPlanPts(i)))}<div class="g">${l&&l.connSel!=null&&O[l.connSel]?`<span>aus Vorschlag ${CN_LET[l.connSel]}</span>`:''}<span>${L0.every(x=>x.status==='gebucht'||x.paid)?'gebucht':'offen'}</span></div></div>`;
+ const pc=L0.reduce((a,x)=>a+(+x.cost||0),0);const PQ=cnPlanPts(i);const pl=`<div class="cnc${String(f.sel)==='p'?' on':''}" data-a="cnSelC" data-o="p"><div class="h"><span class="lt ltp" style="background:var(--ink);color:var(--card)">${ic('check',12,3)}</span><span class="t">Euer Transfer</span>${pc?`<span class="p">${eur(pc)}</span>`:''}</div><div class="s">${L0.map(x=>modeLabel(x.mode||'car')).join(' → ')}${L0.length>1?` · ${L0.length} Teilstrecken`:''}</div>${cnRoadH(cnRoadI(PQ))}${cnGapH(PQ)}<div class="g">${l&&l.connSel!=null&&O[l.connSel]?`<span>aus Vorschlag ${CN_LET[l.connSel]}</span>`:''}<span>${L0.every(x=>x.status==='gebucht'||x.paid)?'gebucht':'offen'}</span></div></div>`;
  if(!O.length)return `<div class="cnstrip">${pl}</div>`;
  let m={},rec=null;try{m=connMarks(O);rec=cnRec(l.conn,O,m)}catch(e){}
  const tg=k=>[rec===k?'<span class="k">Empfehlung</span>':'',m.fast===k?'<span>Schnellste</span>':'',m.cheap===k?'<span>Günstigste</span>':''].join('');
- return `<div class="cnstrip">${pl}${O.map((o,k)=>{const G=o.segs&&o.segs.length?o.segs:[{mode:o.mode,dur:o.dur}];const ap=l&&l.connSel===k;
-   return `<div class="cnc${String(f.sel)===String(k)?' on':''}" data-a="cnSelC" data-o="${k}"><div class="h"><span class="lt" style="background:${CN_COL[k%8]}">${CN_LET[k]}</span><span class="t">${esc(o.title||modeLabel(o.mode))}</span><span class="p">≈ ${eur(connEur(o))}</span></div><div class="s">${esc(o.dur||'')}${G.length>1?' · '+segTxt(G):''}</div>${cnRoadH(cnRoadI(cnOptPts(i,o)))}<div class="g">${tg(k)}${ap?'<span class="ok">übernommen</span>':`<button class="cnap" data-a="cnApply" data-k="${i}" data-j="0" data-o="${k}">Übernehmen ›</button>`}</div></div>`}).join('')}</div>`}
-function cnSel(k,fromScroll){const f=cnTop();if(!f)return;f.sel=k;
- if(CN_PL.length&&CN_PL.every(x=>x.pl.setStyle)){CN_PL.forEach(x=>{x.pl.setStyle(cnStyle(x.k,k,x.mode,x.plan));if(String(x.k)===String(k)&&x.pl.bringToFront)x.pl.bringToFront()});
-  document.querySelectorAll('#map .cnk').forEach(e=>e.classList.toggle('on',e.classList.contains('cnk-'+k)))}
- else cnRedraw();
+ return `<div class="cnstrip">${pl}${O.map((o,k)=>{const G=o.segs&&o.segs.length?o.segs:[{mode:o.mode,dur:o.dur}];const ap=l&&l.connSel===k;const Q=cnOptPts(i,o);
+   return `<div class="cnc${String(f.sel)===String(k)?' on':''}" data-a="cnSelC" data-o="${k}"><div class="h"><span class="lt" style="background:${CN_COL[k%8]}">${CN_LET[k]}</span><span class="t">${esc(o.title||modeLabel(o.mode))}</span><span class="p">≈ ${eur(connEur(o))}</span></div><div class="s">${esc(o.dur||'')}${G.length>1?' · '+segTxt(G):''}</div>${cnRoadH(cnRoadI(Q))}${cnGapH(Q)}<div class="g">${tg(k)}${ap?'<span class="ok">übernommen</span>':`<button class="cnap" data-a="cnApply" data-k="${i}" data-j="0" data-o="${k}">Übernehmen ›</button>`}</div></div>`}).join('')}</div>`}
+function cnSel(k,fromScroll){const f=cnTop();if(!f)return;f.sel=k;cnRedraw();cnFitSel(true);
  document.querySelectorAll('.cnstrip .cnc').forEach(c=>c.classList.toggle('on',c.dataset.o===String(k)));
  if(!fromScroll){CN_SCR=Date.now()+900;const c=document.querySelector(`.cnstrip .cnc[data-o="${k}"]`);if(c&&c.parentElement)c.parentElement.scrollTo({left:Math.max(0,c.offsetLeft-12),behavior:'smooth'})}}
+function cnFitSel(anim){if(!window.L||!MAP||CN_BB.length<2)return;try{MAP.fitBounds(L.latLngBounds(CN_BB),{paddingTopLeft:[36,150],paddingBottomRight:[36,250],maxZoom:12,animate:!!anim})}catch(e){}}
 drawMap=(d0=>function(){const f=cnTop(),fv=cnvTop();const r=d0.apply(this,arguments);const el=$('#map');document.body.classList.toggle('cnmap',!!(f||fv));if(el)el.classList.toggle('cnfade',!!(f||fv));
  if(fv){if(window.L&&MAP)try{cnvDraw(fv);cnFit(fv)}catch(e){console.warn(e)}return r}
  if(!f){const b=el&&el.parentElement;if(b)b.querySelectorAll(':scope > .cnlg, :scope > .cnstrip').forEach(e=>e.remove());return r}
- if(window.L&&MAP)try{cnDraw(f);cnFit(f)}catch(e){console.warn(e)}return r})(drawMap);
+ if(window.L&&MAP)try{cnDraw(f);if(!f._fit){f._fit=1;setTimeout(()=>cnFitSel(false),170)}}catch(e){console.warn(e)}return r})(drawMap);
 function cnFit(f){if(f._fit||!f.b||!window.L||!MAP)return;f._fit=1;setTimeout(()=>{try{MAP.fitBounds(L.latLngBounds(f.b),{paddingTopLeft:[36,150],paddingBottomRight:[36,250],maxZoom:12})}catch(e){}},170)}
 render=(r0=>function(){const r=r0.apply(this,arguments);try{if(!cnTop()&&!cnvTop()){document.body.classList.remove('cnmap');if(UI.cnRc){UI.rc=UI.cnRc;UI.cnRc=null}}}catch(e){}return r})(render);
 // „Karte“ auf Transfer-Seiten öffnet dieselbe Karte
@@ -12611,6 +12639,7 @@ vConn=(v0=>function(top){const h=v0.apply(this,arguments);try{const i=cnIdx(top.
   else if(!R){kc.querySelectorAll(':scope > .act, :scope > .kmod').forEach(e=>e.remove());if(!kc.textContent.trim())kc.remove();else kc.classList.add('cnhint')}
   else kc.remove();
   const ln=cnPrefLine(i,R);if(ln){const m=T.content.querySelector('.kmeta');if(m)m.insertAdjacentHTML('afterend',ln)}
+  {const O=cnOpts(st);T.content.querySelectorAll('.card.cn').forEach(c=>{const b=c.querySelector('[data-a=cnApply][data-o]');const o=b&&O[+b.dataset.o];const act=c.querySelector('.act');if(!o||!act||c.querySelector('.cngap'))return;const h=cnGapH(cnOptPts(i,o),'small cngap2');if(h)act.insertAdjacentHTML('beforebegin',h)})}
   T.content.querySelectorAll('.card.cn [data-a=cnApply]').forEach(b=>{if(b.nextElementSibling&&b.nextElementSibling.dataset.a==='cnMap')return;const act=b.closest('.act');const tgt=act&&act.lastElementChild&&act.lastElementChild.tagName==='BUTTON'?act.lastElementChild:b;if(act&&act.querySelector('[data-a=cnMap]'))return;tgt.insertAdjacentHTML('afterend',`<button class="btn sm cnmapb" data-a="cnMap" data-k="${i}" data-o="${esc(b.dataset.o||'')}" aria-label="Auf der Karte" title="Auf der Karte">${ic('map',16)}</button>`)});
   if(!cnHubsGet(i)&&!CNH_P[st.id]&&(open||R||aiKey()))setTimeout(()=>{cnHubs(i).then(()=>{if(UI.cnAdj===st.id)cnReRender()})},open?0:400);
   return T.innerHTML}catch(e){console.warn(e);return h}})(vConn);
@@ -12630,6 +12659,13 @@ Object.assign(window.KIA,{
  cnViaPick:(el)=>{const i=+el.dataset.k;const st=S.stages[i];if(!st)return;cnPrefSet(i,P=>{P.via=el.dataset.v||''});UI.cnAdj=st.id;toast(`Über: ${esc(el.dataset.v||'')}`,2200);goBack()},
  cnHubRe:(el)=>{const i=+el.dataset.k;cnHubs(i,true).then(()=>cnReRender());cnReRender()},
  cnSelC:(el)=>{if(el.closest&&el.closest('[data-a=cnApply]'))return;const k=el.dataset.o;cnSel(k==='p'?'p':+k)}});
+
+// Kartenstil (Schlicht, Straßen, Satellit) auch in Verbindungs-, Über- und Einlese-Karte
+function mapStyleSheet(){const P=mapPref();sheet(`<div class="sht">Kartenstil</div><div class="mut" style="margin:4px 0 14px">Gilt für alle Karten der App</div><div class="seg">${Object.entries(TILES2).map(([k,v])=>`<button class="${P.tiles===k?'on':''}" data-a="mapStyle2" data-k="${k}">${v.name}</button>`).join('')}</div>`)}
+Object.assign(window.KIA,{mapStyleS:()=>mapStyleSheet(),mapStyle2:(el)=>{mapPrefSet('tiles',el.dataset.k);mapStyleSheet();drawMap()}});
+// Transfer-Seite: endet euer Transfer vor der Unterkunft (z. B. am Pier), fehlt die letzte Meile
+trTicket=(t0=>function(d,st,L,first){const h=t0.apply(this,arguments);try{const i=S.stages.findIndex(x=>x.id===st.id);if(i<1)return h;const g=cnGapH(cnPlanPts(i),'tkgap');
+  return g?h+g.replace('</div>',`<button class="lnk" data-a="legAdd" data-k="${i}">Teilstrecke ergänzen</button></div>`):h}catch(e){return h}})(trTicket);
 // ===================== 0.93_33 · Echter Fahrweg in der Routenplanung =====================
 // Auto, Bus und Zug folgen auf allen Karten dem Straßennetz (OpenStreetMap, Routing-Dienst Valhalla – dieselben gespeicherten Strecken
 // wie im Reisefilm). Boot und Flug bleiben Luftlinie. Fehlende Strecken lädt die App still im Hintergrund (etwa eine pro Sekunde, nur auf
@@ -12647,16 +12683,16 @@ function trSegs(i){const st=S.stages[i];if(!st)return [];const LG=legsOf(st);if(
   if(!okLL(t)){t=B;tg=false}out.push({j,l,a:f,b:t,mode:l.mode||'car',guess:fg||tg});cur=t;cg=tg});return out}
 // Pfad entlang der Straße (oder null); fehlt die Strecke, kommt sie in die Warteschlange
 function rdPath(a,b,mode,guess){a=rdLL(a);b=rdLL(b);if(guess||!RD_GROUND(mode)||!rdOk(a,b))return null;const r=rdRec(a,b);
- if(!r||(r.p&&r.t==null&&!r.tq)||(r.x&&Date.now()-r.ts>14*864e5))rdWant(a,b,mode);
+ if(!r||(r.p&&(r.t==null||r.v!==2)&&!r.tq)||(r.x&&Date.now()-r.ts>14*864e5))rdWant(a,b,mode);
  if(r&&r.p&&r.p.length>1){const g=[a].concat(r.p,[b]);return mode==='train'?rgTrain(g):g}return null}
-function rdInfo(a,b,mode,guess){a=rdLL(a);b=rdLL(b);if(guess||!RD_GROUND(mode)||!rdOk(a,b))return null;const r=rdRec(a,b);if(!r||!r.p)return null;return {km:r.km!=null?+r.km:null,t:r.t!=null&&r.t>0?+r.t:null}}
+function rdInfo(a,b,mode,guess){a=rdLL(a);b=rdLL(b);if(guess||!RD_GROUND(mode)||!rdOk(a,b))return null;const r=rdRec(a,b);if(!r||!r.p)return null;return {km:r.km!=null?+r.km:null,t:r.t!=null&&r.t>0?+r.t:null,ferry:!!r.f}}
 // Punkt auf halber Länge eines Pfads (für Beschriftungen) bzw. bei Anteil f
 function rdAt(P,f){if(!P||P.length<2)return P&&P[0];const cs=Math.cos(P[0][0]*Math.PI/180);let L=0;const d=[];for(let i=1;i<P.length;i++){const x=Math.hypot(P[i][0]-P[i-1][0],(P[i][1]-P[i-1][1])*cs);d.push(x);L+=x}
  let goal=L*f;for(let i=1;i<P.length;i++){if(goal<=d[i-1]){const t=d[i-1]?goal/d[i-1]:0;return [P[i-1][0]+(P[i][0]-P[i-1][0])*t,P[i-1][1]+(P[i][1]-P[i-1][1])*t]}goal-=d[i-1]}return P[P.length-1]}
 const rdKmT=km=>km==null?'':`${Math.round(km).toLocaleString('de-DE')} km`;
 function rdTime(s){if(!s)return '';const m=Math.round(s/60);if(m<60)return `${m} Min.`;const h=Math.floor(m/60),mm=m%60;return `${h}:${String(mm).padStart(2,'0')} Std.`}
-function rdTxt(I){if(!I)return '';return [rdKmT(I.km),I.t?rdTime(I.t):''].filter(Boolean).join(' · ')}
-function rdSum(list){let km=0,t=0,ok=true;list.forEach(x=>{if(!x){ok=false;return}if(x.km!=null)km+=x.km;else ok=false;if(x.t)t+=x.t;else ok=false});return ok&&list.length?{km,t}:null}
+function rdTxt(I){if(!I)return '';return [rdKmT(I.km),I.t?rdTime(I.t):''].filter(Boolean).join(' · ')+(I.ferry?' inkl. Fähre':'')}
+function rdSum(list){let km=0,t=0,ok=true,ferry=false;list.forEach(x=>{if(!x){ok=false;return}if(x.km!=null)km+=x.km;else ok=false;if(x.t)t+=x.t;else ok=false;if(x.ferry)ferry=true});return ok&&list.length?{km,t,ferry}:null}
 // ---------- Warteschlange: still im Hintergrund, etwa eine Anfrage pro Sekunde ----------
 let RD_GAP=1100;const RDQ=new Map();let RD_RUN=false,RD_BACK=0,RD_N=0,RD_ALL=0,RD_T=null;
 function rdWant(a,b,mode){const key=rgKey(a,b);if(RDQ.has(key))return;RDQ.set(key,{a,b,m:mode==='bus'?'bus':'car',key});RD_ALL++;clearTimeout(RD_T);RD_T=setTimeout(rdPump,400)}
@@ -12664,7 +12700,7 @@ async function rdPump(){if(RD_RUN||!RDQ.size)return;if(Date.now()<RD_BACK||navig
  if(UI.rgBusy||(UI.film&&UI.film.run)||document.hidden){clearTimeout(RD_T);RD_T=setTimeout(rdPump,4000);return}
  RD_RUN=true;let err=0,since=0;rdChip();
  try{while(RDQ.size){if(UI.rgBusy||(UI.film&&UI.film.run))break;const [key,L]=RDQ.entries().next().value;
-   try{await rgFetch(L);const r=rgAll()[key];if(r&&r.p&&r.t==null){r.tq=1;rgSave()}RDQ.delete(key);RD_N++;since++;err=0}
+   try{await rgFetch(L);const r=rgAll()[key];if(r&&r.p&&(r.t==null||r.v!==2)){r.tq=1;rgSave()}RDQ.delete(key);RD_N++;since++;err=0}
    catch(e){err++;if(err>=3||navigator.onLine===false){RD_BACK=Date.now()+120000;break}}
    rdChip();if(since>=8){since=0;rdRedraw(false)}await new Promise(r=>setTimeout(r,RD_GAP))}}
  finally{RD_RUN=false;if(!RDQ.size){RD_N=0;RD_ALL=0}rdChip();rdRedraw(true);if(RDQ.size){clearTimeout(RD_T);RD_T=setTimeout(rdPump,Math.max(4000,RD_BACK-Date.now()))}}}
