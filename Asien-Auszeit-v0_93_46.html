@@ -2338,6 +2338,33 @@ html.dark{--fbg:#27292C;--fon:#3B3F44;--bp:#23786F;--bk:#5E50C8}
 .fbtn .btn:not(.p):not(.ki):not(.kio):not(.gh):not(.sm),.shbar .btn:not(.p):not(.ki):not(.kio):not(.gh):not(.sm){background:var(--fbg);border-color:transparent;color:var(--ink)}
 #sheet>.shfoot .btn:not(.sm){height:48px;border-radius:14px;font-size:max(8px,calc(15px - var(--fsd,0px)))!important}
 #sheet>.shfoot .btn.kio{background:color-mix(in srgb,var(--ki) 12%,var(--fbg));border-color:transparent}
+/* ===== 0.93_46 H2: Kopf-Knöpfe getönt, ‹ › als Pille ===== */
+.pgx,.shbar2 .pgx,.pgbar .pgx,body.pgpop .pgx,body.pgpop .pgbar .pgx{background:var(--fbg)!important;border-color:transparent!important;color:var(--ink)!important}
+.pgbar .ib,body.pgpop .pgbar .ib{background:var(--fbg)!important;border-color:transparent!important}
+.pgbar .back,.shbar2 .back,.bk2,body.pgpop .pgbar .back{background:color-mix(in srgb,var(--acc) 16%,var(--fbg))!important;border-color:transparent!important}
+.pgnav{gap:0!important;background:var(--fbg);border-radius:19px;padding:0 2px;margin-right:4px!important}
+.pgnav .pgx{background:transparent!important;width:40px!important}
+.pgnav .pgx+.pgx{border-left:1px solid color-mix(in srgb,var(--ink) 12%,transparent)!important;border-radius:0 19px 19px 0!important}
+.pgnav .pgx:first-child{border-radius:19px 0 0 19px!important}
+.mapnav .pgx{background:none!important}
+/* ===== 0.93_46 P1: kleine Eingabe-Pop-ups wie eine Seite ===== */
+.shhead .fphd .pgic{background:var(--fbg)!important;border-color:transparent!important;color:var(--ink2)!important}
+.shhead .fphd{align-items:center!important}
+#sheet .fpb .fpc{margin:2px 0 0;padding:2px 0}
+#sheet .fpc .ftr{display:grid;grid-template-columns:fit-content(58%) minmax(0,1fr);column-gap:10px;align-items:center;padding:4px 14px;border-top:1px solid var(--line2)}
+#sheet .fpc .ftr:first-child{border-top:0}
+#sheet .fpc .ftr>.fl0{display:contents}
+#sheet .fpc .ftr>.fl0>span{grid-column:1;margin:0!important;min-height:40px;display:flex;align-items:center;font-size:max(8px,calc(13px - var(--fsd,0px)));font-weight:400;color:var(--ink2)}
+#sheet .fpc .ftr>.fl0>:not(span){grid-column:2;min-width:0;margin:0!important}
+#sheet .fpc .ftr.full{display:block;padding:8px 14px}
+#sheet .fpc .ftr.full>.fl0{display:block}
+#sheet .fpc .ftr.full>.fl0>span{display:none}
+#sheet .fpc .ftr.full textarea.fld{width:100%;min-height:120px}
+#sheet .fpc .ftr.full>.seg,#sheet .fpc .ftr.full>.chips{margin:2px 0}
+#sheet .fph{font-size:max(8px,calc(12.5px - var(--fsd,0px)));color:var(--ink3);margin:8px 4px 2px;line-height:1.45}
+#sheet .fphl{margin:0 2px 12px}
+#sheet .fpb>.btn{margin-top:10px}
+#sheet .fpb .exam.fpc{margin-top:10px}
 </style></head><body>
 <main id="main"></main>
 <button class="fab" id="fab" data-a="plus" hidden aria-label="Hinzufügen"></button>
@@ -3221,8 +3248,9 @@ function prCands(c){const out=[];S.stages.forEach((st,i)=>{if(st.gap||st.country
    Etappen-Assistent, KI-Zentrale. Arbeitet mit denselben Reisedaten wie 0.81.
    Vor der ersten Änderung eines Tages wird eine Tagessicherung angelegt.
    ====================================================== */
-const APP_VERSION='0.93_45';
+const APP_VERSION='0.93_46';
 const CHANGELOG=[
+ {v:'0.93_46',d:'15.12.2026',items:['Knöpfe oben (H2): ‹ › als eine getönte Pille mit feiner Trennlinie, ✕ als getönter Kreis, ← getönt in Petrol – ohne schwarze Kreise mit Rand. Überall gleich: Pop-ups, Unterseiten, Pop-up im Pop-up.','Kleine Eingabe-Pop-ups (P1) wie eine Seite: Kopf mit Kachel, Titel und Unterzeile; die Felder stehen als Zeilen in einer Karte – Bezeichnung links, Eingabe rechts; Hinweise darunter. Gilt für Dauer, Abfahrt, Ankunft, Anbieter, Preis, Buchungscode, Link, Notiz, Check-in/-out, Name, Eintritt und eigene Checklisten-Punkte.','Dauer: Das Pop-up nennt die Schätzung, die ohne eigene Angabe gilt.']},
  {v:'0.93_45',d:'15.12.2026',items:['Reisefilm – Teilstrecken jetzt allgemein: Auch Transfers mit Flug zeigen jede Teilstrecke – z. B. Auto zum Flughafen, Flug als Bogen (im 3D-Film steigt und sinkt das Flugzeug), Mietwagen zum Hotel. Bisher war dann nur der Flugbogen von Ort zu Ort zu sehen.','Kurze Transfers allgemein sichtbar: Ist ein Transfer oder eine seiner Teilstrecken auf der Länderkarte zu klein (kürzer als etwa 4,5 % der Strecke, die ihr im Land zurücklegt – z. B. 10 km Boot oder 30 km Taxi zum Flughafen), bekommt er automatisch die eigene Transfer-Szene; kurze Stücke darin zoomen heran und laufen etwa 1,4 s. Das gilt für Boot, Auto, Bus und Zug, mit und ohne Teilstrecken. Wer die Szene für einen Transfer ausschaltet, behält das.']},
  {v:'0.93_44',d:'15.12.2026',items:['Eingabefelder und Knöpfe neu (überall, hell und dunkel): In Formularen steht links die Bezeichnung, rechts tippt ihr direkt in die Zeile – ohne schwarze Kästen, leere Felder zeigen „–“. Einzelne Felder in kleinen Pop-ups sind eine leicht getönte Fläche ohne Rand.','Auswahl: Segmente und Reiter auf getönter Fläche, der gewählte Chip ist Petrol getönt statt grell weiß bzw. schwarz; „offen“ bernsteinfarben ohne Rahmen.','Knöpfe: Speichern kräftig in Petrol, Weiter mit KI kräftig in Lila – jeweils mit weißer Schrift; Zurück und Abbrechen als ruhige graue Fläche ohne Rand. Unten im Pop-up alle gleich hoch.','Transfer mit mehreren Teilstrecken – Zeitleiste „Strecke“ aufgeräumt: Zeiten stehen am Ort (Abflug 10:10 · 11:40 ab 14:00 · 15:50 an), jede Teilstrecke ist eine Zeile mit T-Nummer, Verkehrsmittel, Stand und ›; Anbieter, Kilometer und Dauer darunter; Umstieg als kleine Marke.','Reisefilm: Ein Transfer mit kurzem Stück (z. B. Boot von Ko Muk zum Pier, dann Mietwagen nach Hat Yai) bekommt automatisch die eigene Transfer-Szene. Während des kurzen Stücks zoomt die Karte an das Boot heran (3D: die Kamera rückt näher) und danach wieder heraus – auf der Länderkarte waren 10 km Boot nur ein paar Pixel. Wer die Szene für diesen Transfer ausschaltet, behält das.']},
  {v:'0.93_43',d:'15.12.2026',items:['Fehler behoben: Gebucht oder bezahlt umschalten (und andere Änderungen) ließ das Pop-up nach oben springen – jetzt bleibt es an der Stelle, an der ihr gerade seid.','Transfer mit mehreren Teilstrecken: In der Zeitleiste „Strecke“ lässt sich jede Teilstrecke antippen – das Pop-up scrollt zur passenden Karte (T10.2 …) und hebt sie kurz hervor.']},
@@ -13358,6 +13386,31 @@ trBoxes=(t0=>function(i){let h=t0.apply(this,arguments);try{h=h.replace('<div cl
 function v2Ph(root){try{(root||document).querySelectorAll('.ftr input.fld').forEach(e=>{if(!e.placeholder&&/^(text|search|number|tel|url|email|)$/.test(e.getAttribute('type')||''))e.placeholder='–'});
  (root||document).querySelectorAll('.ftr textarea.fld').forEach(e=>{if(!e.placeholder)e.placeholder='Notiz schreiben …'})}catch(e){}}
 sheet=(s0=>function(){const r=s0.apply(this,arguments);try{const s=$('#sheet');v2Ph(s);setTimeout(()=>v2Ph($('#sheet')),60)}catch(e){}return r})(sheet);
+// ===================== 0.93_46: H2 – Kopf-Knöpfe getönt · P1 – kleine Eingabe-Pop-ups wie eine Seite =====================
+// P1: Kopf mit Kachel, Titel und Unterzeile (wie die Seiten); die Felder stehen als Zeilen in einer Karte (Bezeichnung links,
+// Eingabe rechts – wie im Formular), Hinweise darunter. Gilt für alle kleinen Pop-ups (Dauer, Anbieter, Preis, Name, Notiz …).
+const FP_ICF={dur:'clock',dep:'clock',arr:'clock',cin:'clock',cout:'clock',bk:'cal',nm:'bed',from:'pin',to:'pin',op:'users',no:'doc',cost:'wallet',portal:'globe',code:'key',link:'link',note:'pen',mode:'trf'};
+const FP_IC=[[/Dauer|Abfahrt|Ankunft|Check-in|Check-out|Uhrzeit/,'clock'],[/Zeitraum|Datum|Gebucht für|Tag/,'cal'],[/Kosten|Preis|Eintritt|Ticket|Betrag/,'wallet'],[/Anbieter|Portal|Fluggesellschaft/,'users'],[/Buchungscode|Code/,'key'],[/Link/,'link'],[/Notiz/,'pen'],[/Verkehrsmittel/,'trf'],[/Nummer/,'doc'],[/Punkt/,'check'],[/Ausflug|suchen/,'search'],[/Von|Nach|Ort|Adresse/,'pin'],[/Dokument|Umbenennen/,'clip'],[/Name/,'pen']];
+function fpIc(t){for(const [r,i] of FP_IC)if(r.test(t))return i;return 'pen'}
+function fpP1(){const s=$('#sheet');if(!s||!sheetOpen()||s.querySelector('.fphd'))return;if(!s.classList.contains('fpsh')&&!s.querySelector(':scope > .fpb'))return;
+ const h=s.querySelector(':scope > .shhead');const t0=h&&h.querySelector(':scope > .sht');if(!t0)return;
+ const T=t0.textContent.trim();const m=h.querySelector(':scope > .mut');const sub=m?m.textContent.trim():'';const long=sub.length>64;
+ const fk=UI.fp&&UI.fp.f&&s.querySelector('[data-a=fpSave]')?UI.fp.f:null;const icn=(fk&&FP_ICF[fk])||fpIc(T);
+ const w=document.createElement('div');w.innerHTML=apPgh(icn,esc(T),sub&&!long?[esc(sub)]:[]);const ph=w.firstElementChild;ph.classList.add('shpg','fphd');ph.dataset.shh='1';ph.querySelector('.t').classList.add('sht');
+ t0.replaceWith(ph);if(m){if(long){m.removeAttribute('data-shh');m.className='fph fphl';m.removeAttribute('style');h.after(m)}else m.remove()}
+ const b=s.querySelector(':scope > .fpb');if(b)fpBody(b);try{v2Ph(s)}catch(e){}}
+function fpBody(b){const ok=e=>e.matches('label.fl0,.frow,.seg,.chips,.small,.mut,.btn,.fph,.hint2,.exam');const sp=x=>x.tagName==='DIV'&&!x.className&&!x.children.length;const K=[...b.children];if(!K.length||!K.every(e=>ok(e)&&(!e.matches('.exam')||[...e.children].every(x=>sp(x)||x.matches('label.fl0,.seg')))))return;
+ let card=null;const row=(el,ref,full)=>{if(!card){card=document.createElement('div');card.className='card apc fpc';b.insertBefore(card,ref)}const r=document.createElement('div');r.className='ftr'+(full?' full':'');card.appendChild(r);r.appendChild(el)};
+ const one=(e,ref)=>{if(e.matches('label.fl0')){row(e,ref,!!e.querySelector('textarea'));return}
+  if(e.matches('.frow')){[...e.querySelectorAll(':scope > .fl0')].forEach(x=>{x.classList.remove('half');row(x,ref,false)});return}
+  if(e.matches('.seg,.chips')){row(e,ref,true);return}
+  if(e.matches('.exam')){card=null;e.classList.add('card','apc','fpc');[...e.children].forEach(x=>{if(sp(x)){x.remove();return}const r=document.createElement('div');r.className='ftr'+(x.matches('.seg')?' full':'');e.insertBefore(r,x);r.appendChild(x)});return}
+  card=null;if(e.matches('.small,.mut,.hint2')){e.classList.add('fph');e.removeAttribute('style')}b.insertBefore(e,ref)};
+ K.forEach(e=>{one(e,e);if(e.matches('.frow')&&!e.children.length)e.remove()})}
+// Dauer: Hinweis auf die Schätzung, die ohne Angabe gilt
+fpOpen=(f0=>function(key){const r=f0.apply(this,arguments);try{const F=UI.fp;if(F&&F.kind==='l'&&F.f==='dur'){const st=S.stages[F.i];const l=legsOf(st)[F.j];const I=trInfo(stagesDated()[F.i],null,F.j);
+ if(I&&rqEstOk(l,I.est)){const b=$('#sheet .fpb');if(b&&!b.querySelector('.fpest'))b.insertAdjacentHTML('beforeend',`<div class="small mut fph fpest">Ohne Angabe gilt die Schätzung ≈ ${esc(rqMin(I.est))}.</div>`)}}fpP1()}catch(e){console.warn(e)}return r})(fpOpen);
+shSize=(f0=>function(){const r=f0.apply(this,arguments);try{fpP1()}catch(e){}return r})(shSize);
 // ---------- Start ----------
 applyTheme();
 (function start(){let raw=null;try{raw=localStorage.getItem(STORE)}catch(e){}
