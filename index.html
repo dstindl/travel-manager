@@ -2365,6 +2365,10 @@ html.dark{--fbg:#27292C;--fon:#3B3F44;--bp:#23786F;--bk:#5E50C8}
 #sheet .fphl{margin:0 2px 12px}
 #sheet .fpb>.btn{margin-top:10px}
 #sheet .fpb .exam.fpc{margin-top:10px}
+/* 0.93_47: Datum und Uhrzeit in Formular-Zeilen rechtsbündig – auch auf Android (dort steht der Wert sonst links) */
+.ftr input[type=date].fld,.ftr input[type=time].fld,.ftr input[type=datetime-local].fld{text-align:right}
+.ftr input[type=date].fld::-webkit-date-and-time-value,.ftr input[type=time].fld::-webkit-date-and-time-value,.ftr input[type=datetime-local].fld::-webkit-date-and-time-value{text-align:right;margin-left:auto}
+.ftr input[type=date].fld::-webkit-datetime-edit,.ftr input[type=time].fld::-webkit-datetime-edit{text-align:right}
 </style></head><body>
 <main id="main"></main>
 <button class="fab" id="fab" data-a="plus" hidden aria-label="Hinzufügen"></button>
@@ -3248,8 +3252,9 @@ function prCands(c){const out=[];S.stages.forEach((st,i)=>{if(st.gap||st.country
    Etappen-Assistent, KI-Zentrale. Arbeitet mit denselben Reisedaten wie 0.81.
    Vor der ersten Änderung eines Tages wird eine Tagessicherung angelegt.
    ====================================================== */
-const APP_VERSION='0.93_46';
+const APP_VERSION='0.93_47';
 const CHANGELOG=[
+ {v:'0.93_47',d:'15.12.2026',items:['Fehler behoben: Datum und Uhrzeit standen in den neuen Zeilen (z. B. „Gebucht für“) auf Android links und je Zeile versetzt – jetzt rechtsbündig wie alle anderen Werte.']},
  {v:'0.93_46',d:'15.12.2026',items:['Knöpfe oben (H2): ‹ › als eine getönte Pille mit feiner Trennlinie, ✕ als getönter Kreis, ← getönt in Petrol – ohne schwarze Kreise mit Rand. Überall gleich: Pop-ups, Unterseiten, Pop-up im Pop-up.','Kleine Eingabe-Pop-ups (P1) wie eine Seite: Kopf mit Kachel, Titel und Unterzeile; die Felder stehen als Zeilen in einer Karte – Bezeichnung links, Eingabe rechts; Hinweise darunter. Gilt für Dauer, Abfahrt, Ankunft, Anbieter, Preis, Buchungscode, Link, Notiz, Check-in/-out, Name, Eintritt und eigene Checklisten-Punkte.','Dauer: Das Pop-up nennt die Schätzung, die ohne eigene Angabe gilt.']},
  {v:'0.93_45',d:'15.12.2026',items:['Reisefilm – Teilstrecken jetzt allgemein: Auch Transfers mit Flug zeigen jede Teilstrecke – z. B. Auto zum Flughafen, Flug als Bogen (im 3D-Film steigt und sinkt das Flugzeug), Mietwagen zum Hotel. Bisher war dann nur der Flugbogen von Ort zu Ort zu sehen.','Kurze Transfers allgemein sichtbar: Ist ein Transfer oder eine seiner Teilstrecken auf der Länderkarte zu klein (kürzer als etwa 4,5 % der Strecke, die ihr im Land zurücklegt – z. B. 10 km Boot oder 30 km Taxi zum Flughafen), bekommt er automatisch die eigene Transfer-Szene; kurze Stücke darin zoomen heran und laufen etwa 1,4 s. Das gilt für Boot, Auto, Bus und Zug, mit und ohne Teilstrecken. Wer die Szene für einen Transfer ausschaltet, behält das.']},
  {v:'0.93_44',d:'15.12.2026',items:['Eingabefelder und Knöpfe neu (überall, hell und dunkel): In Formularen steht links die Bezeichnung, rechts tippt ihr direkt in die Zeile – ohne schwarze Kästen, leere Felder zeigen „–“. Einzelne Felder in kleinen Pop-ups sind eine leicht getönte Fläche ohne Rand.','Auswahl: Segmente und Reiter auf getönter Fläche, der gewählte Chip ist Petrol getönt statt grell weiß bzw. schwarz; „offen“ bernsteinfarben ohne Rahmen.','Knöpfe: Speichern kräftig in Petrol, Weiter mit KI kräftig in Lila – jeweils mit weißer Schrift; Zurück und Abbrechen als ruhige graue Fläche ohne Rand. Unten im Pop-up alle gleich hoch.','Transfer mit mehreren Teilstrecken – Zeitleiste „Strecke“ aufgeräumt: Zeiten stehen am Ort (Abflug 10:10 · 11:40 ab 14:00 · 15:50 an), jede Teilstrecke ist eine Zeile mit T-Nummer, Verkehrsmittel, Stand und ›; Anbieter, Kilometer und Dauer darunter; Umstieg als kleine Marke.','Reisefilm: Ein Transfer mit kurzem Stück (z. B. Boot von Ko Muk zum Pier, dann Mietwagen nach Hat Yai) bekommt automatisch die eigene Transfer-Szene. Während des kurzen Stücks zoomt die Karte an das Boot heran (3D: die Kamera rückt näher) und danach wieder heraus – auf der Länderkarte waren 10 km Boot nur ein paar Pixel. Wer die Szene für diesen Transfer ausschaltet, behält das.']},
