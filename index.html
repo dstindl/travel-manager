@@ -3159,8 +3159,9 @@ function prCands(c){const out=[];S.stages.forEach((st,i)=>{if(st.gap||st.country
    Etappen-Assistent, KI-Zentrale. Arbeitet mit denselben Reisedaten wie 0.81.
    Vor der ersten Änderung eines Tages wird eine Tagessicherung angelegt.
    ====================================================== */
-const APP_VERSION='0.93_41';
+const APP_VERSION='0.93_42';
 const CHANGELOG=[
+ {v:'0.93_42',d:'15.12.2026',items:['Reisefilm: Transfers aus mehreren Teilstrecken zeigen jede Teilstrecke mit ihrem Verkehrsmittel – z. B. Natai → Koh Mook: Auto auf der Straße bis Kuan Tung Ku Pier, Boot übers Wasser zum Koh Mook Pier, kurze Fahrt auf der Insel. Bisher fuhr das Auto als eine Straße von Ort zu Ort, das Boot fehlte.','Tempo: Kurze Teilstrecken (Boot, Fahrt auf der Insel) bekommen eine feste Zeit von etwa 1,4 s statt in einem Augenblick vorbeizuziehen; die lange Strecke behält ihre bisherige Zeit. Die Film-Geschwindigkeit (Einstellungen) skaliert das mit.','Der Film lädt Straßen jetzt je Teilstrecke (bis zum Pier) statt von Ort zu Ort.']},
  {v:'0.93_41',d:'15.12.2026',items:['Route: Das Karussell ist nur noch Überblick. Ein Tipp auf Unterkunft, Ausflüge, Transfer oder Einreise dreht die Karte nicht mehr um, sondern öffnet ein hohes Pop-up mit demselben Kopf wie alle Seiten. Oben ‹ › für die Etappe davor/danach, ✕ zurück zum Karussell. Pop-ups darin (Ausflug, Preis, Felder) kehren beim Schließen hierher zurück.','Ausflüge als Tagesplan: nach Tagen gruppiert, mit freien Tagen und „Noch ohne Tag“. Jede Zeile zeigt Eintritt oder Tour und die Anfahrt – „Preis fehlt“ fällt auf. Oben die Summe; „Tage planen“ ist durch „Karte“ ersetzt.','Ausflug: eigener Name per Stift (der Google-Name bleibt klein darunter sichtbar). Neue Karte „Kosten & Buchung“: Eintritt, Ticket, Tour inkl. Abholung oder kein Eintritt, Betrag in Landeswährung pro Person oder gesamt, gebucht, bezahlt, Anbieter, Buchungscode. Darunter „Anfahrt“ und die Summe für alle.','Eine bisher als Verkehrsmittel „Tour“ eingetragene Tour steht jetzt unter „Kosten & Buchung“ als Tour inkl. Abholung – mit Preis, Status und Anbieter.','In „Geld“ zählt Eintritt/Ticket/Tour zum Ausflug, die Anfahrt bleibt ein eigener Posten. Übernommene KI-Vorschläge bringen Claudes Eintritt gleich als Preis mit (markiert „KI“).']},
  {v:'0.93_40',d:'14.12.2026',items:['Preis zeigte „–“: Beträge mit Komma oder Tausenderpunkt (z. B. nach „Umrechnen“ 181,21 € oder 5.099.886 ₫) wurden in der Anzeige nicht gelesen – gespeichert und in „Geld“ gezählt waren sie. Jetzt stehen sie überall richtig da, auch bei Unterkunft und in „Euer Transfer“ der Verbindungs-Karte (dort zusätzlich in Euro umgerechnet statt VND als Euro).','Bezahlt einheitlich: Bezahlt ist nur, was ihr ausdrücklich als bezahlt markiert – so wie es „Geld“ schon immer zählt. Bisher zeigte der Schalter bei gebuchten Einträgen ohne Angabe „bezahlt“, während „Geld“ sie unter „Noch zu bezahlen“ führte.','Währung wechseln: Solange die Frage „Betrag umrechnen?“ offen ist, wird nicht gespeichert – erst „Umrechnen“ oder „Nur Währung ändern“ wählen.']},
  {v:'0.93_39',d:'14.12.2026',items:['Dokumente: Die Karte „Dokumente“ steht jetzt auch in der Routen-Ansicht auf der Rückseite der Etappenkarte (Weiterreise und Unterkunft) – bisher nur auf der einzelnen Etappen-Seite, daher war ein angehängtes Dokument dort nicht zu sehen. Gespeichert war es.','„Dokument anhängen“ zusätzlich im Menü „Mehr“ von Transfer, Unterkunft und Ausflug.','Vorschaubilder in der Liste ohne darübergelegtes Symbol.']},
@@ -13154,6 +13155,58 @@ Object.assign(window.KIA=window.KIA||{},{
  plRenReset:(el)=>{const p=byId(el.dataset.k);if(!p)return;if(p.nameG){p.name=p.nameG;delete p.nameG;save()}plBack(p.id);toast('Google-Name wiederhergestellt.')}});
 // Etappen-Pop-ups immer in voller Höhe (Kopf und Knöpfe stehen an derselben Stelle wie auf allen Seiten)
 shSize=(f0=>function(){const r=f0.apply(this,arguments);try{const s=$('#sheet');if(s&&s.querySelector('.rqpgm'))s.classList.remove('shcmp')}catch(e){}return r})(shSize);
+// ===================== 0.93_42 · Reisefilm: jede Teilstrecke mit ihrem Verkehrsmittel, kurze Stücke langsamer =====================
+// Bisher war ein Transfer im Film ein einziger Zug mit dem Hauptverkehrsmittel, als Straße von Ort zu Ort berechnet – bei
+// Natai → Koh Mook fuhr das Auto bis auf die Insel, das Boot fehlte. Jetzt setzt sich der Weg aus den Teilstrecken zusammen
+// (Straße bis zum Pier, Boot übers Wasser, kurze Fahrt auf der Insel), das Fahrzeug wechselt unterwegs, und jede Teilstrecke
+// bekommt eine Mindestzeit: kurze Stücke laufen langsamer statt in einem Augenblick vorbei. Flüge bleiben ein Bogen.
+let FSEG=null,FW=null;
+const fsMode=m=>MODES[m]?m:'car';
+// Teilstrecken eines Transfers im Film (nur wenn es mehrere gibt und kein Flug dabei die Hauptrolle hat)
+function fsSegs(i,pi){const st=S.stages[i];if(!st||pi!==i-1)return null;const L=legsOf(st);if(L.length<2)return null;const lg=filmLeg(st);if(!lg||lg.main==='flight')return null;
+ let G=[];try{G=trSegs(i)}catch(e){}if(G.length<2)return null;return G.map(g=>({a:g.a,b:g.b,m:fsMode(g.mode),guess:g.guess}))}
+// Straßen für die Teilstrecken laden statt einer Straße von Ort zu Ort (die über Fähren und Inseln führen würde)
+rgLegs=(f0=>function(P){const out=f0.apply(this,arguments);try{const route=P.ds.map(d=>d.i);const F=filmCfg();route.forEach((i,k)=>{if(!k)return;const G=fsSegs(i,route[k-1]);if(!G)return;
+ const st=S.stages[i],pv=S.stages[route[k-1]];if(F.off[st.country]&&F.off[pv.country])return;for(let n=out.length-1;n>=0;n--)if(out[n].k===k)out.splice(n,1);
+ G.forEach(g=>{if(!rgGround(g.m)||g.guess||!okLL(g.a)||!okLL(g.b))return;if(hav({lat:g.a[0],lon:g.a[1]},{lat:g.b[0],lon:g.b[1]})<1.5)return;out.push({k,a:g.a,b:g.b,m:g.m,key:rgKey(g.a,g.b),seg:1})})})}catch(e){console.warn('Film-Teilstrecken',e)}return out})(rgLegs);
+const fsLen=P=>{let L=0;for(let n=1;n<P.length;n++){const cs=Math.cos(P[n][0]*F3PI/180);L+=Math.hypot(P[n][0]-P[n-1][0],(P[n][1]-P[n-1][1])*cs)}return L};
+// zusammengesetzter Weg je Transfer: FGEO[k] (Polylinie) und FSEG[k] (Abschnitte mit Verkehrsmittel und Anteil am Weg)
+rgPrep=(f0=>function(P,F){let G=f0.apply(this,arguments);FSEG=null;try{const route=P.ds.map(d=>d.i);const sv=F.rrs||'soft';
+ route.forEach((i,k)=>{if(!k)return;const Gs=fsSegs(i,route[k-1]);if(!Gs)return;const A=stageLL(route[k-1]),B=stageLL(i);if(!okLL(A)||!okLL(B))return;
+  const parts=Gs.map(g=>{let p=[g.a,g.b];if(F.rr&&rgGround(g.m)&&!g.guess){const r=rgAll()[rgKey(g.a,g.b)];if(r&&r.p&&r.p.length>1&&!(typeof rdBad==='function'&&rdBad(g.a,g.b,r))){const q=[g.a].concat(r.p,[g.b]);p=g.m==='train'?rgTrain(q):sv!=='exact'?rgSoft(q,sv):q}}return {m:g.m,p}});
+  const same=(x,y)=>Math.abs(x[0]-y[0])<1e-7&&Math.abs(x[1]-y[1])<1e-7;if(!same(parts[0].p[0],A))parts[0].p.unshift(A);const lp=parts[parts.length-1].p;if(!same(lp[lp.length-1],B))lp.push(B);
+  let path=[],S0=[],acc=0;const lens=parts.map(x=>fsLen(x.p));const tot=lens.reduce((a,b)=>a+b,0)||1;
+  parts.forEach((x,n)=>{const pts=path.length&&same(path[path.length-1],x.p[0])?x.p.slice(1):x.p;path=path.concat(pts);S0.push({m:x.m,s0:acc/tot,s1:(acc+lens[n])/tot});acc+=lens[n]});
+  if(path.length>1){G=G||{};G[k]=path;S0.i=i;(FSEG=FSEG||{})[k]=S0}})}catch(e){console.warn('Film-Teilstrecken',e)}return G})(rgPrep);
+// Zeitplan: kurze Teilstrecken (unter 30 % des Weges, z. B. Boot zur Insel, Fahrt auf der Insel) bekommen eine feste Zeit
+// von ca. 1,4 s (mit der Film-Geschwindigkeit skaliert), die langen teilen sich die bisherige Fahrzeit. FTIME je Etappe.
+let FTIME={};
+function fsPlanT(i,mv0,f){const G=fsSegs(i,i-1);if(!G)return mv0;const d=G.map(g=>okLL(g.a)&&okLL(g.b)?hav({lat:g.a[0],lon:g.a[1]},{lat:g.b[0],lon:g.b[1]})*(rgGround(g.m)?1.3:1):0);const tot=d.reduce((a,b)=>a+b,0)||1;
+ const ns=d.filter(x=>x/tot<.3).length;const ts=1.4*f;FTIME[i]={mv:mv0+ns*ts,ts};return FTIME[i].mv}
+function fsShares(S0){const T=FTIME&&S0.i!=null?FTIME[S0.i]:null;const n=S0.length;const L=S0.map(s=>s.s1-s.s0);
+ if(!T){const mn=Math.min(.16,.8/n);const w=L.map(x=>Math.max(x,mn));const tw=w.reduce((a,b)=>a+b,0);return w.map(x=>x/tw)}
+ const sh=L.map(x=>x<.3);const ns=sh.filter(Boolean).length;const lt=Math.max(T.mv-ns*T.ts,T.mv*.3);const ll=L.reduce((a,x,j)=>a+(sh[j]?0:x),0)||1;
+ const t=L.map((x,j)=>sh[j]?T.ts:lt*x/ll);const tt=t.reduce((a,b)=>a+b,0)||1;return t.map(x=>x/tt)}
+function fsWarp(S0,q){q=f01(q);const n=S0.length;const sh=S0._sh||(S0._sh=fsShares(S0));let t0=0;
+ for(let j=0;j<n;j++){const t1=t0+sh[j];if(q<=t1||j===n-1){const u=f01((q-t0)/Math.max(1e-6,t1-t0));return S0[j].s0+u*(S0[j].s1-S0[j].s0)}t0=t1}return q}
+function fsModeAt(S0,s){for(const x of S0){if(s<=x.s1+1e-9)return x.m}return S0[S0.length-1].m}
+fTrQ=(f0=>function(K,t){const q=f0.apply(this,arguments);return FW?FW(q):q})(fTrQ);
+// beim Zeichnen: Weg verzerren und das Fahrzeug der aktuellen Teilstrecke nehmen
+function fsWrap(f0){return function(g,W,H,x,p,C){const ci=C&&C.route?C.route.indexOf(x.i):-1;const S0=FSEG&&ci>0?FSEG[ci]:null;if(!S0||x.hm||x.ex)return f0.apply(this,arguments);
+ const rm0=C.rm[ci];FW=q=>fsWarp(S0,q);try{const K=filmTrQ(x);const Tm=K[K.length-1][0];const s=fTrQ(K,Math.min(Math.max(p*x.dur-(x.lead||.7),0),Tm));C.rm[ci]=fsModeAt(S0,Math.max(s,.0001));return f0.apply(this,arguments)}finally{FW=null;C.rm[ci]=rm0}}}
+f2Tr=fsWrap(f2Tr);f3Tr=fsWrap(f3Tr);
+fMiniPos=(f0=>function(x,p,C){const ci=C&&C.route&&x&&x.t==='tr'?C.route.indexOf(x.i):-1;const S0=FSEG&&ci>0?FSEG[ci]:null;if(!S0||x.hm||x.ex)return f0.apply(this,arguments);FW=q=>fsWarp(S0,q);try{return f0.apply(this,arguments)}finally{FW=null}})(fMiniPos);
+// mehr Zeit für Transfers mit Teilstrecken: je Teilstrecke mindestens ~1,4 s Fahrt
+filmTrFin=(f0=>function(o){try{if(o&&o.t==='tr'&&!o.hm&&!o.ex&&o.prev!=null){const st=S.stages[o.i];const L=st?legsOf(st):[];const lg=filmLeg(st);if(L.length>1&&lg&&lg.main!=='flight'&&o.prev===o.i-1){const sp=FILM_TSP[+filmCfg().tsp||3]||1;o.mv=fsPlanT(o.i,o.mv,sp);o.qk=null}}}catch(e){}return f0.apply(this,arguments)})(filmTrFin);
+// Fahrt auf der Länderkarte (2D und 3D): Weg verzerren und das Fahrzeug der aktuellen Teilstrecke nehmen
+// (in der eigenen Transfer-Szene ist der Weg schon verzerrt – dann nur das Fahrzeug)
+fRoute=(f0=>function(g,V,R,upto,frac,cur,rm,va){const k=upto+1;const S0=FSEG&&FSEG[k];if(!S0||!(frac>0)||!rm)return f0.apply(this,arguments);
+ const s=FW?frac:fsWarp(S0,frac);const r2=rm.slice();r2[k]=fsModeAt(S0,Math.max(s,.0001));return f0.call(this,g,V,R,upto,s,cur,r2,va)})(fRoute);
+f3Route=(f0=>function(g,cam,Pw,rm,ci,pi,q,o){const S0=FSEG&&FSEG[ci];if(!S0||!(ci===pi+1&&q>0)||!rm)return f0.apply(this,arguments);
+ const s=FW?q:fsWarp(S0,q);const r2=rm.slice();r2[ci]=fsModeAt(S0,Math.max(s,.0001));return f0.call(this,g,cam,Pw,r2,ci,pi,s,o)})(f3Route);
+// auch auf der Länderkarte: mehr Zeit, wenn ein Transfer aus mehreren Teilstrecken besteht
+filmFx=(f0=>function(T,F){try{const sp=FILM_TSP[+F.tsp||3]||1;T.forEach(x=>{if(x.t!=='map'||!(x.mv>0)||x.prev==null||x.prev!==x.i-1)return;const st=S.stages[x.i];const L=st?legsOf(st):[];const lg=filmLeg(st);
+ if(L.length<2||!lg||lg.main==='flight')return;const nmv=fsPlanT(x.i,x.mv,x.mv/3);x.dur=(x.dur||0)+(nmv-x.mv);x.mv=nmv})}catch(e){}return f0.apply(this,arguments)})(filmFx);
 // ---------- Start ----------
 applyTheme();
 (function start(){let raw=null;try{raw=localStorage.getItem(STORE)}catch(e){}
