@@ -2422,6 +2422,43 @@ body.pgpop.pgk2 .pgbar{position:relative!important;top:auto!important;background
 body.pgpop.pgk2 .pgtitle.k2h>.hdt{min-height:38px;display:flex;align-items:center;box-sizing:border-box}
 body.pgpop.pgk2 .pgtitle.k2h>.meta{grid-column:2/-1}
 body.pgpop.pgk2 .pgtitle.k2h>.meta .rqlk{display:inline-flex!important;vertical-align:-1px;margin-left:4px}
+/* ==== CSS x99.css · Restaurants ==== */
+/* 0.93_50 · Restaurants */
+.rdr{display:flex;gap:6px;flex-wrap:wrap;margin-top:6px}
+.rdc{display:inline-flex;align-items:center;gap:5px;height:22px;padding:0 8px 0 3px;border-radius:7px;background:var(--fbg);font-size:max(8px,calc(12px - var(--fsd,0px)));color:var(--ink2);line-height:1;white-space:nowrap}
+.rdc em{font-style:normal;font-size:9.5px;font-weight:700;letter-spacing:.2px;color:var(--ink2);background:var(--fon);border-radius:5px;height:16px;min-width:16px;padding:0 3px;display:inline-flex;align-items:center;justify-content:center;box-sizing:border-box}
+.rdc b{font-weight:600;color:var(--ink)}
+.rdc i{font-style:normal;color:var(--ink3)}
+.rdc.mt i{color:var(--ink3)}
+.rdc .spin{width:10px;height:10px;margin:0 2px 0 0}
+.rdw{color:var(--warn)}
+.rdok{color:var(--ok)}
+.rqr.rd3{padding:10px 0;min-height:0}
+.rqr.rd3 .rqt{align-self:center}
+.rdmy{display:inline-block;font-size:10.5px;font-weight:600;color:var(--ink2);background:var(--fbg);border-radius:5px;padding:1px 6px;margin-left:6px;vertical-align:1px}
+.rqr .rdd{flex:none;text-align:right;margin-left:6px;align-self:center;line-height:1.25}
+.rqr .rdd b{display:block;font-weight:600;font-size:max(8px,calc(14px - var(--fsd,0px)));color:var(--ink)}
+.rqr .rdd span{display:block;font-size:max(8px,calc(12px - var(--fsd,0px)));color:var(--ink3)}
+.rdfl{display:flex;gap:6px;flex-wrap:nowrap;overflow-x:auto;margin:0 0 12px;scrollbar-width:none;-webkit-overflow-scrolling:touch}
+.rdfl::-webkit-scrollbar{display:none}
+.rdfl .chip{flex:none}
+.rdhint{font-size:max(8px,calc(12px - var(--fsd,0px)));color:var(--ink3);margin:-2px 4px 14px;line-height:1.45}
+.rdhint .lkb{background:none;border:0;padding:0;font:inherit;color:var(--acc);font-weight:600;cursor:pointer}
+.rdsum{display:flex;align-items:center;gap:10px}
+.rdsum .sp{min-width:0}
+.rdsum .chev{color:var(--ink3);flex:none}
+.apti.del,.aprw .apti.del+.sp .k2{color:var(--err)}
+.qa.rq4>button{min-width:0;padding:0 4px}
+.qa.rq4>button span{white-space:nowrap;overflow:hidden;text-overflow:ellipsis;max-width:100%}
+.rsmapc{padding:0!important;overflow:hidden}
+.rsmap{height:300px;width:100%;background:var(--fbg)}
+.rsmap .empty{padding:40px 16px}
+.rspin{background:transparent;border:0}
+.rspin span{display:flex;align-items:center;justify-content:center;width:26px;height:26px;border-radius:50%;background:var(--acc);color:#fff;font-weight:700;font-size:12px;box-shadow:0 0 0 2px #fff,0 1px 4px rgba(0,0,0,.35)}
+.rspin.rsh span{width:28px;height:28px;background:var(--ink);color:var(--bg)}
+.rsres{margin-top:12px}
+.rqp.rs b{margin-left:1px}
+/* ==== /CSS x99.css ==== */
 </style></head><body>
 <main id="main"></main>
 <button class="fab" id="fab" data-a="plus" hidden aria-label="Hinzufügen"></button>
@@ -2967,7 +3004,7 @@ async function gplFind(q,c,opt={}){const key=gplKey();q=(q||'').trim();if(!key||
  const ac=new AbortController();const tm=setTimeout(()=>ac.abort(),12000);let j;
  try{const r=await fetch('https://places.googleapis.com/v1/places:searchText',{method:'POST',signal:ac.signal,headers:{'Content-Type':'application/json','X-Goog-Api-Key':key,'X-Goog-FieldMask':fm},body:JSON.stringify(body)});gplCount();{const u=gplUse(),m=gplMax();if(u.day===Math.ceil(m*0.8))toast(`Google-Suche: ${u.day} von ${m} Abfragen heute verbraucht.`,5000)}j=await r.json();if(!r.ok)throw new Error(j?.error?.message||('HTTP '+r.status))}finally{clearTimeout(tm)}
  const out=(j.places||[]).map(p=>{const cc=(p.addressComponents||[]).find(a=>(a.types||[]).includes('country'))?.shortText||'';const reg=(p.addressComponents||[]).find(a=>(a.types||[]).includes('administrative_area_level_1'))?.longText||'';
-  return {name:p.displayName?.text||'',type:[p.primaryTypeDisplayName?.text,p.shortFormattedAddress||p.formattedAddress].filter(Boolean).join(', '),addr:p.formattedAddress||'',lat:p.location?.latitude,lon:p.location?.longitude,cats:gplCats(p.types),osm:'gpl:'+p.id,region:reg,cc:cc.toUpperCase(),gRating:p.rating??null,gCount:p.userRatingCount??null,gUri:p.googleMapsUri,google:true,lodging:(p.types||[]).includes('lodging'),_ls:72}}).filter(x=>x.name&&x.lat!=null);
+  return {name:p.displayName?.text||'',type:[p.primaryTypeDisplayName?.text,p.shortFormattedAddress||p.formattedAddress].filter(Boolean).join(', '),addr:p.formattedAddress||'',lat:p.location?.latitude,lon:p.location?.longitude,cats:gplCats(p.types),gtypes:(p.types||[]).slice(0,10),osm:'gpl:'+p.id,region:reg,cc:cc.toUpperCase(),gRating:p.rating??null,gCount:p.userRatingCount??null,gUri:p.googleMapsUri,google:true,lodging:(p.types||[]).includes('lodging'),_ls:72}}).filter(x=>x.name&&x.lat!=null);
  GPL_CACHE.set(ck,out);return out}
 function shNearest(x){const ds=stagesDated();let best=-1,bd=1e9;S.stages.forEach((st,i)=>{if(st.gap)return;const p=byId(st.placeId);if(!p)return;const d=hav(p,x);if(d<bd){bd=d;best=i}});return {i:best,km:bd,ds}}
 const GPL_MAX='auszeit27_gmax';
@@ -3305,8 +3342,9 @@ function prCands(c){const out=[];S.stages.forEach((st,i)=>{if(st.gap||st.country
    Etappen-Assistent, KI-Zentrale. Arbeitet mit denselben Reisedaten wie 0.81.
    Vor der ersten Änderung eines Tages wird eine Tagessicherung angelegt.
    ====================================================== */
-const APP_VERSION='0.93_49';
+const APP_VERSION='0.93_50';
 const CHANGELOG=[
+ {v:'0.93_50',d:'15.12.2026',items:['Restaurants je Etappe: In der Hauptkarte und im Etappen-Pop-up gibt es die Kachel 🍴 mit der Anzahl – ohne Status, Restaurants machen nichts „offen“. Das Pop-up „Restaurants“ ordnet sie nach dem Weg ab Unterkunft (in Laufweite, mit Tuk-Tuk bzw. Grab) – je mit Küche, Preis, Öffnungszeiten und Google- und Tripadvisor-Bewertung samt Anzahl. Ruhetage an euren Tagen stehen gelb dabei.','Hinzufügen: „Restaurant suchen“ (Google Maps), „Link einfügen“ oder in Google Maps bzw. Tripadvisor „Teilen“ und die App wählen – Restaurants werden erkannt und der Etappe nach Lage zugeordnet. Im Detail: Navigieren, Karte, Google Maps, Tripadvisor, Notiz, Etappe ändern, Bewertungen aktualisieren, Entfernen.','„Restaurants finden“ mit KI wie bei der Unterkunft: Küche, Kategorie, Preis, Bewertung, Anzahl Bewertungen, Entfernung zur Unterkunft und Öffnungszeiten. Google Maps liefert die Lokale mit echten Werten, Claude wählt aus und begründet, Tripadvisor kommt dazu. Mehrere antippen und merken.','Heute: neue Kachel „Essen“ – „Essen in der Nähe“ zeigt die Top 5 ab eurem Standort (sonst ab Unterkunft): jetzt geöffnet, Weg zu Fuß, beide Bewertungen; eure gemerkten stehen mit drin. Ein Google-Abruf beim Öffnen, danach 30 Minuten keiner (außer „Neu suchen“).','Tripadvisor: Bewertung und Anzahl holt Claude per Websuche. Optional lässt sich in den Einstellungen ein Tripadvisor-Schlüssel eintragen – dann fragt die App Tripadvisor direkt, und Claude springt nur ein, wenn das nicht klappt.','Fehler behoben: Im Etappen-Pop-up zeigte die 📎-Kachel einen Status statt der Anzahl.']},
  {v:'0.93_49',d:'15.12.2026',items:['Dokumente je Etappe: In der Hauptkarte jeder Etappe gibt es die Kachel 📎 mit der Anzahl. Sie öffnet „Dokumente“ mit allem, was an der Etappe hängt – nach Zuordnung: Unterkunft, jeder Ausflug und die Weiterreise ab dieser Etappe (an Etappe 1 hängt T1.x), bei der ersten Etappe auch die Anreise. Eingelesene Buchungsbestätigungen sind dabei; „auch an …“ zeigt weitere Zuordnungen.','Tippen öffnet das Dokument im Betrachter. Unten „Dokument anhängen“ – die Auswahl beginnt bei dieser Etappe – und Blättern zur Etappe davor/danach. Ohne Dokumente ist die Kachel blass und öffnet direkt „Dokument anhängen“.','Fehler behoben: Im Etappen-Pop-up war der Kopf abgeschnitten (Nächte und Land fehlten) und beim Scrollen blieb eine leere Leiste mit ✕ stehen. Jetzt steht die Unterzeile vollständig über die ganze Breite, und der Kopf scrollt wie bei den anderen Pop-ups mit.']},
  {v:'0.93_48',d:'15.12.2026',items:['Kopf aller Pop-ups und Seiten neu (K2): Der Titel beginnt ganz oben, ✕ (und ggf. •••) stehen rechts in der Titelzeile – keine eigene Knopf-Zeile mehr. Die Kachel im Kopf ist kleiner.','Unterzeile im Kopf fest zwei Zeilen statt abgeschnitten – Ort, Datum und Kilometer bleiben sichtbar.','Kein ← mehr: ✕ schließt nur die aktuelle Ebene – im Pop-up über einer Seite geht es zurück zur Seite, auf Seiten eine Ebene zurück. Die Zurück-Taste des Handys wie bisher.','Etappen-Pop-ups (Unterkunft, Ausflüge, Weiterreise …): ‹ › stehen als Leiste unten – mit Etappe und Ort davor und danach.']},
  {v:'0.93_47',d:'15.12.2026',items:['Fehler behoben: Datum und Uhrzeit standen in den neuen Zeilen (z. B. „Gebucht für“) auf Android links und je Zeile versetzt – jetzt rechtsbündig wie alle anderen Werte.']},
@@ -3611,7 +3649,7 @@ function dayItems(t){const out=[];const ds=stagesDated();ds.forEach(d=>{if(d.gap
  return out.sort((a,b)=>(a.time||'99').localeCompare(b.time||'99'))}
 function vHeute(){const T=today();const t=iso(T);const cur=stageAt(t);const p=cur?byId(cur.placeId):null;const dayN=Math.round((T-D0())/864e5)+1;const items=dayItems(t);const nx=items[0];const b=budget();
  let h=head(UI.preview?'Heute <span class="ki" style="vertical-align:middle;font-size:max(8px,calc(11px - var(--fsd,0px)))">Vorschau</span>':'Heute',`Tag ${dayN} von ${totalN()+1} · ${dl(T)} · ${esc(p?.name||'')}`,(UI.preview?`<button class="chip" data-a="preview">Ende</button>`:'')+`<button class="ib" data-a="page" data-k="settings" aria-label="Einstellungen">${ic('gear',21)}</button>`);
- h+=`<div class="qa"><button class="p" data-a="expense">${ic('plus',20,2.2)}<span>Ausgabe${b?` <span style="font-weight:500;opacity:.8">· ${eur(b.tod)}</span>`:''}</span></button><button class="k" data-a="receipt">${ic('cam',20,2)}Beleg lesen</button><button data-a="conv">${ic('wallet',20,2)}Umrechnen</button></div>`;h+=heuteExtras(cur);
+ h+=`<div class="qa rq4"><button class="p" data-a="expense">${ic('plus',20,2.2)}<span>Ausgabe${b?` <span style="font-weight:500;opacity:.8">· ${eur(b.tod)}</span>`:''}</span></button><button class="k" data-a="receipt">${ic('cam',20,2)}Beleg lesen</button><button data-a="conv">${ic('wallet',20,2)}<span>Umrechnen</span></button><button data-a="rsNear">${ic('food',20,2)}<span>Essen</span></button></div>`;h+=heuteExtras(cur);
  const mapsTo=x=>x.ll?`https://www.google.com/maps/dir/?api=1&destination=${x.ll.lat},${x.ll.lon}`:`https://www.google.com/maps/dir/?api=1&destination=${encodeURIComponent(x.nav||x.t)}`;
  if(nx)h+=`<div class="pri" style="padding:14px 16px 16px"><div class="lab">Als Nächstes${nx.time?' · '+esc(nx.time):''}</div><div style="font-size:max(8px,calc(15px - var(--fsd,0px)));font-weight:600;margin-top:4px;letter-spacing:-.2px">${esc(nx.t)}</div><div class="mut" style="margin-top:3px">${esc(nx.s)}</div><div class="act"><a class="btn p" style="flex:1" href="${mapsTo(nx)}" target="_blank" rel="noopener">${ic('nav',17,2)}Navigieren</a>${nx.ll?mapBtn('X','btn',null,` data-ll="${nx.ll.lat},${nx.ll.lon}" data-n="${esc(nx.t)}"`):''}<button class="btn" ${nx.a}>Details</button></div></div>`;
  else h+=`<div class="pri" style="padding:14px 16px 16px"><div class="lab">Heute</div><div style="font-size:max(8px,calc(15px - var(--fsd,0px)));font-weight:600;margin-top:4px">Freier Tag in ${esc(p?.name||'')}</div><div class="mut" style="margin-top:3px">Nichts geplant</div><div class="act"><button class="btn p" style="flex:1" data-a="tab" data-k="orte">Ideen ansehen</button><button class="btn kio" data-a="kiTask" data-k="plan" data-i="${cur?cur.i:''}">${ic('spark',16,2.2)}Tagesplan</button></div></div>`;
@@ -3631,7 +3669,7 @@ function vSettings(){const st=S.settings;const ds=stagesDated();const end=ds[ds.
  h+=`<div class="sec" style="margin-top:0">Darstellung</div><div class="card" style="padding:14px"><div class="lab" style="margin-bottom:8px">Erscheinungsbild</div><div class="seg">${[['auto','Automatisch'],['light','Hell'],['dark','Dunkel']].map(([x,l])=>`<button class="${t===x?'on':''}" data-a="theme" data-k="${x}">${l}</button>`).join('')}</div><div class="small mut" style="margin-top:8px">Automatisch folgt der Einstellung des Handys.</div></div>`;
  h+=`<div class="sec">Reise</div><div class="card">${r('flag','Checklisten',chkStat().d+' von '+chkStat().n,'Einreise und Vorbereitung je Land','data-a="page" data-k="chk"')}${r('cal','Reisebeginn',dl(D0())+' '+D0().getFullYear(),`bis ${fmtDY(end)} · ${totalN()} Nächte, ergibt sich aus den Etappen`,'data-a="startEdit"')}${r('globe','Länder',String([...new Set(S.stages.map(x=>x.country))].length),[...new Set(S.stages.map(x=>country(x.country).name))].join(', '))}${r('wallet','Budget',b?eur(b.B):'nicht festgelegt',b?`${st.budgetMode==='total'?'Gesamtbetrag':'Tagessatz '+eur(st.dailyBudget)} · ${paxTxt()}`:'Tagessatz oder Gesamtbetrag','data-a="budgetEdit"')}${r('layers','Währungen',curs.length+'',`${curs.join(', ')} · Kurse ${S.fx?.ts?'vom '+new Date(S.fx.ts).toLocaleDateString('de-DE'):'Startwerte'}`,'data-a="fxLoad"')}</div>`;
  h+=remSettings()+disSettings();
- h+=`<div class="sec">KI und Dienste</div><div class="card">${r('spark','Claude',k?'aktiv':'aus',k?`${mdl}${bal?' · Guthaben ca. '+bal.usd.toLocaleString('de-DE',{minimumFractionDigits:2,maximumFractionDigits:2})+' $':''}${aiUse().n?' · Monat '+aiUsd(aiUse().usd):''}`:'Schlüssel eintragen','data-a="keyEdit" data-k="ai"')}${r('spark','Alle Bewertungen aktualisieren',UI.ra&&UI.ra.run?UI.ra.done+'/'+UI.ra.n:(raState()&&raState().done?fmtD(new Date(raState().ts)):''),UI.ra&&UI.ra.run?'läuft · '+esc(raLine()):(typeof gpOn==='function'&&gpOn()?'alle Orte und Unterkünfte einmal über Google Maps (ohne Claude)':'alle Orte und Unterkünfte einmal über Claude (ca. 1 ct je Ort)'),'data-a="rateAll"')}${typeof tipsRow==='function'?tipsRow():''}${r('star','Bewertungen automatisch',autoRate()?'an':'aus',(typeof gpOn==='function'&&gpOn()?'Google Maps liefert Bewertung und Öffnungszeiten bei Suche und beim Hinzufügen – ohne Claude':'Claude holt die Google-Bewertung bei Suche und beim Hinzufügen (je Anfrage ca. 1–3 ct)'),'data-a="autoRate"')}${r('search','Google-Suche',g?'aktiv':'aus','Orte und Adressen','data-a="keyEdit" data-k="gpl"')}</div><div class="small mut" style="margin:8px 4px 0">Schlüssel bleiben nur auf diesem Gerät und gelten für beide Apps.</div>`;
+ h+=`<div class="sec">KI und Dienste</div><div class="card">${r('spark','Claude',k?'aktiv':'aus',k?`${mdl}${bal?' · Guthaben ca. '+bal.usd.toLocaleString('de-DE',{minimumFractionDigits:2,maximumFractionDigits:2})+' $':''}${aiUse().n?' · Monat '+aiUsd(aiUse().usd):''}`:'Schlüssel eintragen','data-a="keyEdit" data-k="ai"')}${r('spark','Alle Bewertungen aktualisieren',UI.ra&&UI.ra.run?UI.ra.done+'/'+UI.ra.n:(raState()&&raState().done?fmtD(new Date(raState().ts)):''),UI.ra&&UI.ra.run?'läuft · '+esc(raLine()):(typeof gpOn==='function'&&gpOn()?'alle Orte und Unterkünfte einmal über Google Maps (ohne Claude)':'alle Orte und Unterkünfte einmal über Claude (ca. 1 ct je Ort)'),'data-a="rateAll"')}${typeof tipsRow==='function'?tipsRow():''}${r('star','Bewertungen automatisch',autoRate()?'an':'aus',(typeof gpOn==='function'&&gpOn()?'Google Maps liefert Bewertung und Öffnungszeiten bei Suche und beim Hinzufügen – ohne Claude':'Claude holt die Google-Bewertung bei Suche und beim Hinzufügen (je Anfrage ca. 1–3 ct)'),'data-a="autoRate"')}${r('search','Google-Suche',g?'aktiv':'aus','Orte und Adressen','data-a="keyEdit" data-k="gpl"')}${typeof taRow==='function'?taRow(r):''}</div><div class="small mut" style="margin:8px 4px 0">Schlüssel bleiben nur auf diesem Gerät und gelten für beide Apps.</div>`;
  h+=gsSettings();
  h+=`<div class="sec">Daten</div><div class="card">${r('cal','In den Kalender','','Unterkünfte, Transfers, Ausflüge und Fristen mit Erinnerungen (.ics)','data-a="icsExport"')}${r('dl','Sichern (Export)','','alle Reisedaten als Datei','data-a="export"')}${r('ul','Wiederherstellen (Import)','','aus einer Sicherungsdatei','data-a="importAsk"')}${r('undo','Tagessicherung',bk?new Date(bk.ts).toLocaleString('de-DE',{day:'2-digit',month:'2-digit',hour:'2-digit',minute:'2-digit'}):'noch keine',bk?'Stand vor der ersten Änderung des Tages · zurückholen':'entsteht automatisch vor der ersten Änderung eines Tages',bk?'data-a="bakAsk"':'')}</div>`;
  h+=dbgSettings();
@@ -3956,7 +3994,7 @@ function navKeepSheet(){const t=(($('#sheet .sht')||{}).textContent||'').trim();
 function navReopen(re){const f=window[re.f];if(typeof f!=='function')return;NAV.noPush=true;try{f.apply(null,re.a||[])}catch(e){console.warn('Popup',e)}NAV.noPush=false}
 function go(tab,stack,o={}){const so=sheetOpen();if(so&&UI.shRe&&history.state&&history.state.sheet)navKeepSheet();else if(so)NAV.repl=true;else if(!NAV.pend)navSaveY();UI.tab=tab;UI.stack=stack;if('preview' in o)UI.preview=o.preview;closeSheet(true);navCommit();render();window.scrollTo(0,o.y||0)}
 function goBack(){if(curN()>0)history.back();else if(UI.stack.length){UI.stack.pop();render();navFix()}}
-function locLabel(l){const t=l&&l.stack&&l.stack[l.stack.length-1];if(t){if(t.k==='stage'){const s=S.stages.find(x=>x.id===t.id);return s?pname(s):'Etappe'}return {offen:'Offen',settings:'Einstellungen',kosten:'Kosten je Etappe',chk:'Checklisten',map:'Karte',conn:'Verbindungen',hotels:'Unterkunft finden',exfind:'Ausflüge finden',cost:'Kostenanalyse'}[t.k]||'Zurück'}return l?(l.preview?'Heute':({home:'Übersicht',route:'Route',ki:'KI',orte:'Orte',geld:'Geld'})[l.tab]||'Zurück'):'Zurück'}
+function locLabel(l){const t=l&&l.stack&&l.stack[l.stack.length-1];if(t){if(t.k==='stage'){const s=S.stages.find(x=>x.id===t.id);return s?pname(s):'Etappe'}return {offen:'Offen',settings:'Einstellungen',kosten:'Kosten je Etappe',chk:'Checklisten',map:'Karte',conn:'Verbindungen',hotels:'Unterkunft finden',exfind:'Ausflüge finden',rsfind:'Restaurants finden',cost:'Kostenanalyse'}[t.k]||'Zurück'}return l?(l.preview?'Heute':({home:'Übersicht',route:'Route',ki:'KI',orte:'Orte',geld:'Geld'})[l.tab]||'Zurück'):'Zurück'}
 function prevLabel(){const n=curN();for(let k=n-1;k>=0;k--){const l=NAV.locs[k];if(l&&l.sheet&&l.re)return l.re.t||'Zurück';if(l&&!l.sheet)return locLabel(l)}const t=UI.stack.length>1?{tab:UI.tab,stack:UI.stack.slice(0,-1)}:{tab:UI.tab,stack:[]};return locLabel(t)}
 const backBtn=()=>`<button class="back" data-a="back">${ic('back',18)}${esc(prevLabel())}</button>`;
 window.addEventListener('popstate',e=>{const st=e.state;
@@ -3975,7 +4013,7 @@ function rerenderPage(){render()}
 function emptyState(){$('#main').innerHTML=head('Asien-Auszeit 2027','Keine Reisedaten auf diesem Gerät')+`<div class="card" style="padding:16px;line-height:1.55">Die neue App arbeitet mit denselben Daten wie die heutige App. Öffne sie auf dem Gerät, auf dem eure Reise gespeichert ist, oder hole eine Sicherungsdatei zurück.</div><div class="fbtn" style="margin-top:14px"><a class="btn p" style="flex:1" href="../">Heutige App öffnen</a><button class="btn" data-a="importAsk">Sicherung laden</button></div>`;$('#nav').innerHTML='';$('#fab').hidden=true}
 function render(){if(!ready())return emptyState();const m=$('#main');
  const top=UI.stack[UI.stack.length-1];let h;
- if(top&&top.k==='stage'){const i=top.id!=null?S.stages.findIndex(s=>s.id===top.id):top.i;if(i==null||i<0||!S.stages[i]){UI.stack.pop();navFix();return render()}h=vStage(i)}else if(top&&top.k==='offen')h=vOffen();else if(top&&top.k==='kosten')h=vKosten();else if(top&&top.k==='settings')h=vSettings();else if(top&&top.k==='chk')h=vChk();else if(top&&top.k==='map')h=vMapFull();else if(top&&top.k==='conn')h=vConn(top);else if(top&&top.k==='hotels')h=vHotels(top);else if(top&&top.k==='exfind')h=vExFind(top);else if(top&&top.k==='cost')h=vCost();else if(top&&top.k==='film')h=vFilm();
+ if(top&&top.k==='stage'){const i=top.id!=null?S.stages.findIndex(s=>s.id===top.id):top.i;if(i==null||i<0||!S.stages[i]){UI.stack.pop();navFix();return render()}h=vStage(i)}else if(top&&top.k==='offen')h=vOffen();else if(top&&top.k==='kosten')h=vKosten();else if(top&&top.k==='settings')h=vSettings();else if(top&&top.k==='chk')h=vChk();else if(top&&top.k==='map')h=vMapFull();else if(top&&top.k==='conn')h=vConn(top);else if(top&&top.k==='hotels')h=vHotels(top);else if(top&&top.k==='exfind')h=vExFind(top);else if(top&&top.k==='rsfind')h=vRsFind(top);else if(top&&top.k==='cost')h=vCost();else if(top&&top.k==='film')h=vFilm();
  else h=UI.tab==='home'?vHome():UI.tab==='route'?vRoute():UI.tab==='orte'?vOrte():UI.tab==='geld'?vGeld():vKI();
  const y=window.scrollY;m.innerHTML=h;if(UI.keepY){window.scrollTo(0,y);UI.keepY=false}
  const fab=$('#fab');fab.innerHTML=ic('plus',26,2.2);fab.hidden=!!top||!['route','orte'].includes(UI.tab);
@@ -4936,7 +4974,7 @@ Object.assign(window.KIA=window.KIA||{},{
  hoBack:()=>{UI.hoAsk=null;closeSheet()}});
 // ===================== Auswahl mit grünem Rahmen, KI-Kennzeichnung, Bewertungen vor dem Übernehmen =====================
 UI.picks=UI.picks||{};
-const pickMulti=g=>/^(kc|chk|ex):/.test(g);
+const pickMulti=g=>/^(kc|chk|ex|rs):/.test(g);
 function pickHas(g,k){const v=UI.picks[g];return pickMulti(g)?!!(v&&v.has(String(k))):v!=null&&String(v)===String(k)}
 const pickGet=g=>UI.picks[g];
 const pickN=(g,ok)=>{const v=UI.picks[g];return v&&v.size!=null?[...v].filter(k=>!ok||ok(k)).length:0};
@@ -13279,7 +13317,7 @@ function rqNb(i,k,d){const L=rqSeq(k);const n=L.findIndex(x=>x[0]===i&&x[1]===k)
 function rqPage(i,k){i=+i;const st=S.stages[i];if(!st||!rqHas(i,k))return;const w=document.createElement('div');w.innerHTML=rqBack(i,k);const f=w.querySelector('.rqback');if(!f)return;
  const hc=f.querySelector('.rqhc');const T=(hc&&hc.querySelector('.aphT')||{}).innerHTML||'';const sub=(hc&&hc.querySelector('.aphS')||{}).textContent||'';const wc=k==='t'||k==='ta';
  const fn=hc&&hc.querySelector('.apf');const mb=hc&&typeof APM_SEL!=='undefined'?hc.querySelector(APM_SEL):null;const mbH=mb?`<span class="rqmb" hidden>${mb.outerHTML}</span>`:'';const hd0=f.querySelector(':scope > .rqhd');if(hd0)hd0.remove();if(hc){if(fn)hc.replaceWith(fn);else hc.remove()}const bd=f.querySelector(':scope > .rqbody');if(bd)bd.replaceWith(...bd.childNodes);
- let meta=sub.split(' · ').map(x=>x.trim()).filter(Boolean).map(esc);if(k==='u'||k==='a'||k==='e'||k==='d')meta=[`${stageNo()[st.id]} ${esc(pname(st))}`].concat(meta);
+ let meta=sub.split(' · ').map(x=>x.trim()).filter(Boolean).map(esc);if(k==='u'||k==='a'||k==='e'||k==='d'||k==='r')meta=[`${stageNo()[st.id]} ${esc(pname(st))}`].concat(meta);
  sheet(`<div class="sht">${T.replace(/<[^>]+>/g,'')}</div><span class="rqpgm" data-i="${i}" data-k="${k}" hidden></span>${mbH}${f.innerHTML}`);
  try{const sh=$('#sheet');const hd=sh.querySelector('.shhead');const t0=hd&&hd.querySelector('.sht');if(t0){const H=document.createElement('div');H.innerHTML=apPgh(RQ_IC[k]||'pin',T,meta,wc?'w':k==='a'?'ex':'');const ph=H.firstElementChild;ph.classList.add('shpg');ph.setAttribute('data-shh','1');ph.querySelector('.t').classList.add('sht');t0.replaceWith(ph)}
   const bar=hd&&hd.querySelector('.shbar2');if(bar&&!bar.querySelector('.pgnav')){const x=bar.querySelector('.pgx');const pv=rqNb(i,k,-1),nx=rqNb(i,k,1);
@@ -13532,6 +13570,410 @@ atDone=(f0=>function(P){const i=UI.ddI;delete UI.ddI;const r=f0.apply(this,argum
 closeSheet=(f0=>function(){const r=f0.apply(this,arguments);try{if(!sheetOpen())setTimeout(()=>{if(!sheetOpen())delete UI.ddI},0)}catch(e){}return r})(closeSheet);
 {const f0=KIA.rqFlip;KIA.rqFlip=function(el){if(el&&el.dataset.k==='d'&&!RBQ.flip){const i=rqIdx();if(i>=0&&!ddN(i)){ddAdd(i);return}}return f0.apply(this,arguments)}}
 Object.assign(KIA,{ddAdd:el=>ddAdd(el.dataset.k)});
+// ==== MODUL ui99.js · Restaurants ====
+// ======================================================================
+// 0.93_50 · Restaurants
+// Eigene Einträge (S.food) mit Etappe – ohne Status, nur Anzahl (Kachel 🍴 in der Hauptkarte und im Etappen-Pop-up).
+// Google liefert Bewertung, Anzahl, Öffnungszeiten, Preisniveau und Lage (Places, nur auf Tippen),
+// Tripadvisor über Claude (Websuche) – oder mit eigenem Schlüssel (Einstellungen) über die Tripadvisor-Schnittstelle.
+// ======================================================================
+const RS_TA_LS='auszeit27_takey',RS_TA_ERR='auszeit27_taerr',RS_PREF='auszeit27_v2rpref';
+if(typeof GS_PREFS!=='undefined'&&!GS_PREFS.includes(RS_PREF))GS_PREFS.push(RS_PREF);
+KC_DEF.rs={haiku:'1–4 ct',sonnet:'5–15 ct'};
+RQ_IC.r='food';
+UI.rsTaBusy=UI.rsTaBusy||new Set();
+const rsL=()=>{if(!S)return [];if(!Array.isArray(S.food))S.food=[];return S.food};
+const rsById=id=>rsL().find(f=>f.id===id);
+const rsStI=f=>f&&f.sid?S.stages.findIndex(s=>s.id===f.sid):-1;
+function rsOf(i){const st=S.stages[i];if(!st)return [];return rsL().filter(f=>f.sid===st.id)}
+const rsN=i=>rsOf(i).length;
+const rsNum=v=>Number(v).toLocaleString('de-DE');
+const rsPlace=i=>{const st=S.stages[i];return st?((byId(st.placeId)||{}).name||pname(st)):''};
+function rsBase(i){const st=S.stages[i];if(!st)return null;const h=st.stay||{};const p=byId(st.placeId);
+ if(h.ll&&isFinite(+h.ll.lat)&&isFinite(+h.ll.lon)&&(!p||p.lat==null||hav(p,h.ll)<120))return {lat:+h.ll.lat,lon:+h.ll.lon,stay:h.name||'Unterkunft'};
+ return p&&p.lat!=null?{lat:+p.lat,lon:+p.lon,stay:''}:null}
+const rsKm=(f,c)=>c&&f&&f.lat!=null&&isFinite(+f.lat)?hav(c,{lat:+f.lat,lon:+f.lon}):null;
+const rsDistTxt=km=>km==null?'':km<0.95?`${Math.max(50,Math.round(km*1000/50)*50)} m`:`${(Math.round(km*10)/10).toLocaleString('de-DE')} km`;
+const rsRide=cc=>['KH','TH','LK','LA','IN','NP'].includes(cc)?'Tuk-Tuk':'Grab';
+function rsWay(km,cc){if(km==null)return null;const w=Math.round(km*1.25*12);if(w<=15)return {walk:1,min:Math.max(1,w),t:`${Math.max(1,w)} Min zu Fuß`};const m=Math.round(km*1.3/18*60+4);return {walk:0,min:m,t:`ca. ${m} Min ${rsRide(cc)}`}}
+// Küche und Art aus Google-Typen
+const RS_FOOD=/restaurant|cafe|coffee|food|bar$|^bar|pub|bakery|meal_|bistro|diner|steak|pizza|noodle|ramen|sushi|tea_house|dessert|ice_cream|brunch|breakfast|buffet/;
+const rsIsFood=x=>!!x&&((x.types||x.gtypes||[]).some(t=>RS_FOOD.test(t))||(x.cats||[]).includes('Food')||/restaurant|café|cafe|bar\b|imbiss|bäckerei|garküche|bistro|street ?food|food court/i.test(String(x.type||x.ty||'')));
+function rsCat(types){const t=types||[];if(t.some(x=>/cafe|coffee|tea_house/.test(x)))return 'Café';if(t.some(x=>/^bar$|_bar$|pub|night_club/.test(x)))return 'Bar';if(t.some(x=>/bakery/.test(x)))return 'Bäckerei';if(t.some(x=>/meal_takeaway|fast_food|food_court/.test(x)))return 'Imbiss';return 'Restaurant'}
+function rsCuOf(f){if(f.cu)return f.cu;const t=String(f.ty||'');const m=/^(\S+?)(?:es|e)?\s+Restaurant$/.exec(t);if(m&&/isch$|ländisch$/.test(m[1]))return m[1];return t||f.cat||'Restaurant'}
+const rsPl=f=>f&&f.pl?'€'.repeat(Math.min(4,f.pl)):'';
+// Google: Felder für Restaurants (Places API; Bewertung, Öffnungszeiten, Preis = Enterprise-Abfrage)
+const RS_GF='id,displayName,location,rating,userRatingCount,regularOpeningHours,googleMapsUri,websiteUri,businessStatus,priceLevel,priceRange,primaryType,primaryTypeDisplayName,types,shortFormattedAddress,addressComponents';
+const RS_PL={PRICE_LEVEL_INEXPENSIVE:1,PRICE_LEVEL_MODERATE:2,PRICE_LEVEL_EXPENSIVE:3,PRICE_LEVEL_VERY_EXPENSIVE:4};
+function rsFromG(g){let prt='';try{const pr=g.priceRange;if(pr&&pr.startPrice){const c=pr.startPrice.currencyCode||'USD';const a=+pr.startPrice.units||0;const b=pr.endPrice?+pr.endPrice.units||0:null;const ea=toEUR(a,c),eb=b!=null?toEUR(b,c):null;if(ea!=null)prt=eb!=null?`ca. ${Math.max(1,Math.round(ea))}–${Math.max(1,Math.round(eb))} € p. P.`:`ab ca. ${Math.max(1,Math.round(ea))} € p. P.`}}catch(e){}
+ const cc=((g.addressComponents||[]).find(a=>(a.types||[]).includes('country'))||{}).shortText||'';
+ return {gid:String(g.id||''),name:(g.displayName&&g.displayName.text)||'',lat:g.location?g.location.latitude:null,lon:g.location?g.location.longitude:null,gR:g.rating!=null?Math.round(g.rating*10)/10:null,gN:g.userRatingCount??null,gUri:g.googleMapsUri||'',web:g.websiteUri||'',
+  oh:gpOh(g.regularOpeningHours,g.businessStatus),pl:RS_PL[g.priceLevel]||null,prt,ty:(g.primaryTypeDisplayName&&g.primaryTypeDisplayName.text)||'',types:(g.types||[]).slice(0,10),addr:g.shortFormattedAddress||'',cc:String(cc).toUpperCase(),now:g.currentOpeningHours?g.currentOpeningHours.openNow:undefined,gAt:Date.now()}}
+const rsFM=(x)=>RS_GF.split(',').concat(x||[]).map(f=>'places.'+f).join(',');
+async function rsGText(q,c,max,rad){const body={textQuery:q,languageCode:'de',maxResultCount:max||10};if(c)body.locationBias={circle:{center:{latitude:c.lat,longitude:c.lon},radius:rad||15000}};else{const tb=tripBox();if(tb)body.locationBias={rectangle:tb}}
+ const j=await gpFetch('https://places.googleapis.com/v1/places:searchText',{method:'POST',headers:{'Content-Type':'application/json','X-Goog-FieldMask':rsFM()},body:JSON.stringify(body)});return (j.places||[]).map(rsFromG).filter(x=>x.name&&x.lat!=null)}
+async function rsGNear(c,rad,types){const body={includedTypes:types||['restaurant','cafe','meal_takeaway'],maxResultCount:20,rankPreference:'POPULARITY',languageCode:'de',locationRestriction:{circle:{center:{latitude:c.lat,longitude:c.lon},radius:Math.min(50000,Math.max(100,Math.round(rad)))}}};
+ const j=await gpFetch('https://places.googleapis.com/v1/places:searchNearby',{method:'POST',headers:{'Content-Type':'application/json','X-Goog-FieldMask':rsFM(['currentOpeningHours'])},body:JSON.stringify(body)});return (j.places||[]).map(rsFromG).filter(x=>x.name&&x.lat!=null)}
+async function rsGOne(f){if(f.gid){try{const g=await gpFetch(`https://places.googleapis.com/v1/places/${encodeURIComponent(f.gid)}?languageCode=de`,{method:'GET',headers:{'X-Goog-FieldMask':RS_GF}});return rsFromG(g)}catch(e){if(!/not found|NOT_FOUND|404/i.test(e.message||''))throw e}}
+ const L=await rsGText(f.name,f.lat!=null?{lat:+f.lat,lon:+f.lon}:null,5,3000);const b=L.map(x=>({x,s:piSim(f.name,x.name),km:f.lat!=null?hav(f,x):0})).filter(y=>y.s>=0.5&&y.km<3).sort((a,b)=>b.s-a.s||a.km-b.km)[0];return b?b.x:null}
+// Öffnungszeiten (Google-Texte Mo–So) lesen
+function rsDayTxt(f,d){const w=f&&f.oh&&f.oh.w;if(!w||w.length!==7)return null;return w[(d.getDay()+6)%7]}
+const rsShut=t=>/geschlossen|closed/i.test(t||'');
+function rsSpans(t){if(t==null)return null;if(/24\s*Stunden|rund um die Uhr|open 24/i.test(t))return [[0,1440]];if(rsShut(t))return [];
+ const out=[];const re=/(\d{1,2})[:.](\d{2})\s*(?:Uhr)?\s*[–—-]\s*(\d{1,2})[:.](\d{2})/g;let m;while((m=re.exec(t))){const a=+m[1]*60+ +m[2];let b=+m[3]*60+ +m[4];if(b<=a)b+=1440;out.push([a,b])}return out.length?out:null}
+const rsHM=m=>`${Math.floor(m/60)%24}:${String(m%60).padStart(2,'0')}`;
+function rsOpen(f,now){now=now||new Date();const mm=now.getHours()*60+now.getMinutes();const T=rsSpans(rsDayTxt(f,now));const y=new Date(now);y.setDate(y.getDate()-1);const Y=rsSpans(rsDayTxt(f,y));
+ if(T==null&&Y==null)return null;
+ for(const [a,b] of (Y||[]))if(b>1440&&mm<b-1440)return {on:1,t:`offen bis ${rsHM(b-1440)}`};
+ for(const [a,b] of (T||[]))if(mm>=a&&mm<b)return {on:1,t:a===0&&b>=1440?'24 Stunden offen':`offen bis ${rsHM(b)}`};
+ const nx=(T||[]).find(([a])=>a>mm);if(nx)return {on:0,t:`öffnet ${rsHM(nx[0])}`};return {on:0,t:T&&!T.length?'heute geschlossen':'jetzt geschlossen'}}
+const rsHrs=t=>String(t||'').replace(/(\d{1,2}):00/g,'$1').replace(/\b0(\d)/g,'$1').replace(/\s*[–—-]\s*/g,'–');
+function rsHrsShort(f){const w=f&&f.oh&&f.oh.w;if(!w||w.length!==7)return '';const op=w.filter(x=>!rsShut(x));if(!op.length)return 'geschlossen';
+ if(op.every(x=>x===op[0])){const cl=w.map((x,k)=>rsShut(x)?GP_DN[k]:null).filter(Boolean);return /24\s*Stunden/i.test(op[0])?'24 h offen':rsHrs(op[0])+' Uhr'+(cl.length===1?` · ${cl[0]} zu`:'')}return 'wechselnde Zeiten'}
+// Tage der Etappe, an denen das Lokal laut Google zu hat
+function rsStageDays(i){const d=stagesDated()[i];if(!d)return [];const L=[];const n=Math.max(1,d.nights);for(let q=0;q<n;q++)L.push(addDays(d.from,q));return L}
+function rsClosedOn(f,i){const w=f&&f.oh&&f.oh.w;if(!w||w.length!==7)return [];return rsStageDays(i).filter(x=>rsShut(w[(x.getDay()+6)%7])).map(x=>({d:x,dn:GP_DN[(x.getDay()+6)%7]}))}
+function rsDaysTxt(f,i){const w=f&&f.oh&&f.oh.w;if(!w||w.length!==7)return '';const cl=rsClosedOn(f,i);const D=rsStageDays(i);if(!D.length)return '';
+ if(cl.length)return `<span class="rdw">${cl.map(x=>dl(x.d)).join(', ')} geschlossen</span>`;
+ return `<span class="rdok">${D.length>1?`${dl(D[0])} – ${dl(D[D.length-1])}`:dl(D[0])} alle geöffnet</span>`}
+// Mahlzeiten: Frühstück, Mittag, Abends, Spät – an irgendeinem Tag der Etappe geöffnet
+function rsMeal(f,meal,i){const w=f&&f.oh&&f.oh.w;if(!w||w.length!==7)return true;const D=i!=null?rsStageDays(i):[...Array(7)].map((_,k)=>{const x=new Date(2027,1,1+k);return x});
+ return D.some(x=>{const S2=rsSpans(w[(x.getDay()+6)%7])||[];return S2.some(([a,b])=>meal==='Frühstück'?a<=8*60+30:meal==='Mittag'?a<=12*60+30&&b>=13*60+30:meal==='Abends'?a<=19*60+30&&b>=20*60+30:b>=22*60+30)})}
+// Kombi-Wert: viele Bewertungen zählen mehr; Google und Tripadvisor nach Anzahl gewichtet
+function rsScore(f){const b=(r,n)=>r==null?null:((n||0)*r+150*4.2)/((n||0)+150);const g=b(f.gR,f.gN);const T=f.ta||{};const t=T.r!=null?b(T.r,T.n):null;
+ if(g!=null&&t!=null){const a=Math.max(1,f.gN||1),c=Math.max(1,T.n||1);return (g*a+t*c)/(a+c)}return g!=null?g:t!=null?t:0}
+// Bewertungs-Chips: G und TA immer mit Anzahl
+function rsRt(f){const T=f.ta||{};const busy=UI.rsTaBusy.has(f.id||f.gid||f.name);
+ const g=f.gR!=null?`<span class="rdc"><em>G</em><b>★ ${r1(f.gR)}</b>${f.gN?`<i>${rsNum(f.gN)}</i>`:''}</span>`:`<span class="rdc mt"><em>G</em><i>–</i></span>`;
+ const t=T.r!=null?`<span class="rdc"><em>TA</em><b>${r1(T.r)}</b>${T.n?`<i>${rsNum(T.n)}</i>`:''}</span>`:busy?`<span class="rdc mt"><em>TA</em><span class="spin"></span></span>`:`<span class="rdc mt"><em>TA</em><i>–</i></span>`;
+ return `<span class="rdr">${g}${t}</span>`}
+// Zeile (Pop-up, Heute): Name, Küche · Preis · Weg · Zeiten, Bewertungen
+function rsRow(f,o={}){const sub=o.sub!=null?o.sub:[esc(rsCuOf(f)),rsPl(f),o.dist||'',o.hrs!=null?o.hrs:''].filter(Boolean).join(' · ');
+ return `<div class="rqr rd3" role="button" ${o.a||`data-a="rsDet" data-k="${esc(f.id)}"`}><span class="rqt">${ic('food',17)}</span><span class="sp"><span class="rqk">${esc(f.name)}${o.my?'<span class="rdmy">gemerkt</span>':''}</span><span class="rqs">${sub}</span>${rsRt(f)}</span>${o.right||''}<span class="rqchv">${ic('chev',16)}</span></div>`}
+function rsStageRow(f,i){const c=rsBase(i);const km=rsKm(f,c);const cl=rsClosedOn(f,i);const days=[...new Set(cl.map(x=>x.dn))];
+ return rsRow(f,{dist:km!=null?rsDistTxt(km):'',hrs:days.length?`<span class="rdw">${days.length===1?days[0]+' Ruhetag':'Ruhetage '+days.join(', ')}</span>`:rsHrsShort(f)})}
+function rsGroups(i){const st=S.stages[i];const c=rsBase(i);const L=rsOf(i).map(f=>({f,km:rsKm(f,c)}));L.forEach(x=>{x.w=rsWay(x.km,st&&st.country);x.s=rsScore(x.f)});L.sort((a,b)=>b.s-a.s||(a.km??99)-(b.km??99));
+ const ride=rsRide(st&&st.country);return [{lab:'In Laufweite · bis 15 Min',L:L.filter(x=>x.w&&x.w.walk)},{lab:'Mit '+ride,L:L.filter(x=>x.w&&!x.w.walk)},{lab:'Ohne Lage',L:L.filter(x=>!x.w)}].filter(g=>g.L.length)}
+// ---------- Kachel 🍴 in der Hauptkarte (ohne Status, nur Anzahl) ----------
+rqCats=(f0=>function(i){const C=f0.apply(this,arguments);try{const st=S.stages[i];if(st&&!st.gap){const n=rsN(i);const k=C.findIndex(c=>c.k==='a');C.splice(k>=0?k+1:C.length,0,{k:'r',icn:'food',lab:'Restaurants',n:n?String(n):'',st:'ohne',rs:1})}}catch(e){}return C})(rqCats);
+rqPills=(f0=>function(i,on){let h=f0.apply(this,arguments);try{h=h.replace(/<button class="rqp[^"]*" data-a="rqFlip" data-k="r"[^>]*>[\s\S]*?<\/button>/,()=>{const n=rsN(i);return `<button class="rqp dd rs${n?'':' dd0'}${on==='r'?' on':''}" data-a="rqFlip" data-k="r" aria-label="Restaurants: ${n||'keine'}">${ic('food',14,2)}${n?`<b>${n}</b>`:''}</button>`})}catch(e){}return h})(rqPills);
+{const f0=KIA.rqFlip;KIA.rqFlip=function(el){if(el&&el.dataset.k==='r'&&!RBQ.flip){const i=rqIdx();if(i>=0&&!rsN(i)){rsAdd(i);return}}return f0.apply(this,arguments)}}
+// Pop-up „Restaurants“ (über rqPage: Kopf, Funktionskarte, Blättern unten)
+rqBack=(f0=>function(i,k){if(k!=='r')return f0.apply(this,arguments);const st=S.stages[i];const n=rsN(i);const G=rsGroups(i);const c=rsBase(i);const w=G.length&&G[0].lab.startsWith('In Laufweite')?G[0].L.length:0;
+ const F=[{a:`data-a="rsAdd" data-k="${i}"`,icn:'search',t:'Restaurant suchen'},{a:`data-a="rsKi" data-k="${i}"`,icn:'spark',t:'Vorschläge',ki:1},{a:`data-a="rsLink" data-k="${i}"`,icn:'link',t:'Link einfügen'},{a:`data-a="rsMap" data-k="${i}"`,icn:'map',t:'Karte'}];
+ const cards=G.map(g=>`<div class="card apc rsg"><div class="apl"><span class="apt">${esc(g.lab)}</span><span class="apn">${g.L.length}</span></div><div class="rqsec0">${g.L.map(x=>rsStageRow(x.f,i)).join('')}</div></div>`).join('');
+ const empty=n?'':`<div class="card apc"><div class="ddmt">Noch keine Restaurants für diese Etappe. Suchen, Vorschläge holen oder einen Link aus Google Maps bzw. Tripadvisor einfügen – oder in Google Maps teilen und die App wählen.</div></div>`;
+ const tb=rsOf(i).filter(f=>taNeed(f)&&!UI.rsTaBusy.has(f.id)).length;
+ const hint=n?`<div class="rdhint">G = Google, TA = Tripadvisor · Bewertung und Anzahl${c&&c.stay?` · Weg ab ${esc(c.stay)}`:c?' · Weg ab Ortsmitte':''}${tb&&(aiKey()||taKey())?` · <button class="lkb" data-a="rsTaStage" data-k="${i}">Tripadvisor ergänzen (${tb})</button>`:''}</div>`:'';
+ return `<div class="rqback" data-k="r"><div class="rqhd">${rqHd(i,'r')}</div><div class="rqbody"><div class="card rqhc rqhc1">${apFn(F)}<span class="rqbtx"><span class="aphT">Restaurants</span><span class="aphS">${n===1?'1 Restaurant':n?n+' Restaurants':'noch keine'}${w?' · '+w+' in Laufweite':''}</span></span></div>${empty}${cards}${hint}</div></div>`})(rqBack);
+// ---------- Etappen-Pop-up: Kacheln 📎 und 🍴 mit Anzahl ohne Status, Zeile „Restaurants“ in der Planung ----------
+sgQv=(f0=>function(i){let h=f0.apply(this,arguments);try{
+ h=h.replace(/<button class="rqp[^"]*"[^>]*aria-label="Dokumente:[^"]*"[^>]*>[\s\S]*?<\/button>/,()=>{const n=typeof ddN==='function'?ddN(i):0;return `<button class="rqp dd${n?'':' dd0'}" data-a="${n?'rsPg':'ddAdd'}" data-k="${i}" data-p="d" aria-label="Dokumente: ${n||'keine'}">${ic('clip',14,2)}${n?`<b>${n}</b>`:''}</button>`});
+ h=h.replace(/<button class="rqp[^"]*"[^>]*aria-label="Restaurants:[^"]*"[^>]*>[\s\S]*?<\/button>/,()=>{const n=rsN(i);return `<button class="rqp dd rs${n?'':' dd0'}" data-a="${n?'rsPg':'rsAdd'}" data-k="${i}" data-p="r" aria-label="Restaurants: ${n||'keine'}">${ic('food',14,2)}${n?`<b>${n}</b>`:''}</button>`})}catch(e){}return h})(sgQv);
+sgPlanCards=(f0=>function(i){let h=f0.apply(this,arguments);try{const n=rsN(i);const G=n?rsGroups(i):[];const w=G.length&&G[0].lab.startsWith('In Laufweite')?G[0].L.length:0;const cu=[...new Set(rsOf(i).map(f=>rsCuOf(f)))].slice(0,3);
+ const row=rqRow({icn:'food',e:!n,t:n?`${n} ${n===1?'Restaurant':'Restaurants'}`:'Noch keine Restaurants',s:n?[w?w+' in Laufweite':'',cu.join(', ')].filter(Boolean).join(' · '):'suchen, Vorschläge oder Link aus Google Maps',a:`data-a="${n?'rsPg':'rsAdd'}" data-k="${i}" data-p="r"`});
+ const T=document.createElement('div');T.innerHTML=h;const sec=T.querySelector('.sgpl2 .rqsec0');if(sec){const R=[...sec.querySelectorAll(':scope > .rqr')];const last=R[R.length-1];const W=document.createElement('div');W.innerHTML=row;if(last&&/Kosten|€/.test(last.textContent))last.before(W.firstElementChild);else sec.appendChild(W.firstElementChild);h=T.innerHTML}}catch(e){console.warn(e)}return h})(sgPlanCards);
+// ---------- Blatt-Hilfen ----------
+function rsHdr(icn,t,meta,cls,re){try{const sh=$('#sheet');const hd=sh.querySelector('.shhead');const t0=hd&&hd.querySelector('.sht');if(t0){const H=document.createElement('div');H.innerHTML=apPgh(icn,t,meta,cls||'');const ph=H.firstElementChild;ph.classList.add('shpg');ph.setAttribute('data-shh','1');ph.querySelector('.t').classList.add('sht');t0.replaceWith(ph)}
+ sh.classList.add('rssh');shSize();if(typeof shStack==='function')shStack()}catch(e){console.warn(e)}if(re)UI.shRe=re}
+function rsReopen(f,a){const s=$('#sheet');const ys=s?s.scrollTop:0;const b0=UI.shBacking;UI.shBacking=true;try{window[f].apply(null,a||[])}finally{UI.shBacking=b0}const s2=$('#sheet');if(s2&&ys)s2.scrollTop=ys}
+function rsRefresh(){try{if(sheetOpen()){const m=$('#sheet .rqpgm');if(m){rqRefresh();return}const r=$('#sheet .rsre');if(r){rsReopen(r.dataset.f,JSON.parse(r.dataset.a||'[]'));return}}
+ const t=UI.stack[UI.stack.length-1];if(!sheetOpen()&&(!t||t.k==='rsfind'||t.k==='stage')){UI.keepY=true;render()}}catch(e){console.warn(e)}}
+const rsRe=(f,a)=>`<span class="rsre" data-f="${f}" data-a="${esc(JSON.stringify(a||[]))}" hidden></span>`;
+// ---------- Restaurant im Detail ----------
+function rsDet(id){const f=rsById(id);if(!f)return;const i=rsStI(f);const st=S.stages[i];const no=st?stageNo()[st.id]:'';const c=rsBase(i);const km=rsKm(f,c);const W=rsWay(km,st&&st.country);const T=f.ta||{};const busy=UI.rsTaBusy.has(f.id);const place=rsPlace(i);
+ const F=[f.lat!=null?{href:`https://www.google.com/maps/dir/?api=1&destination=${f.lat},${f.lon}`,icn:'nav',t:'Navigieren'}:null,
+  f.lat!=null?{a:`data-a="mapAt" data-k="X" data-ll="${f.lat},${f.lon}" data-n="${esc(f.name)}" data-c="${esc(st?st.country:'')}"`,icn:'map',t:'Karte'}:null,
+  {href:f.gUri||hMaps(f.name+' '+place),icn:'ext',t:'Google Maps'},{href:T.url||tadv(f.name+' '+place),icn:'ext',t:'Tripadvisor'},{a:`data-a="rsNote" data-k="${esc(f.id)}"`,icn:'pen',t:'Notiz'}];
+ const kv=(k,v)=>`<div class="sggr apkv"><span class="k">${k}</span><span class="v">${v}</span></div>`;
+ const ts=Math.max(f.gAt||0,T.ts||T.none||0);
+ const tv=T.r!=null?`${r1(T.r)} von 5${T.n?' · '+rsNum(T.n)+' Bewertungen':''}`:busy?'<span style="color:var(--ki)"><span class="spin"></span>wird geholt …</span>':`<span class="mut">${T.none?'nicht gefunden':'noch nicht geholt'}</span>`;
+ const rt=apBox('Bewertungen',[kv('Google',f.gR!=null?`★ ${r1(f.gR)}${f.gN?' · '+rsNum(f.gN)+' Bewertungen':''}`:'<span class="mut">–</span>'),kv('Tripadvisor',tv),T.rank?kv('Rang Tripadvisor',esc(T.rank)):'',
+  kv('Stand',`${ts?fmtD(new Date(ts)):'–'}${T.src==='ki'?' · TA über Claude':T.src==='api'?' · TA direkt':''}`),apRow('refresh','Bewertungen aktualisieren',gplKey()?'Google und Tripadvisor neu holen':'Tripadvisor neu holen',`data-a="rsUpd" data-k="${esc(f.id)}"`)]);
+ const lage=apBox('Lage',[km!=null?kv(c&&c.stay?'Zur Unterkunft':'Zur Ortsmitte',`${rsDistTxt(km)}${W?' · '+W.t:''}`):'',f.addr?kv('Adresse',esc(f.addr)):'',sgGr('Etappe',st?`${no} ${esc(pname(st))}`:'<span class="mut">keine</span>',`data-a="rsStage" data-k="${esc(f.id)}"`)]);
+ const w=f.oh&&f.oh.w&&f.oh.w.length===7?f.oh.w:null;const sum=w?ohSum(w):'';
+ const oh=apBox('Öffnungszeiten',w?[...(sum.startsWith('täglich ')?[kv('Täglich',esc(sum.slice(8)))]:sum.split(' · ').map(x=>{const m=/^(\S+)\s+(.*)$/.exec(x);return m?kv(esc(m[1]),esc(m[2])):kv('',esc(x))})),st?kv('Eure Tage',rsDaysTxt(f,i)):'',f.oh.st?kv('Hinweis',`<span class="rdw">${f.oh.st==='CLOSED_PERMANENTLY'?'laut Google dauerhaft geschlossen':'laut Google vorübergehend geschlossen'}</span>`):'']:[apInfo('Keine Öffnungszeiten bekannt.')]);
+ const inf=apBox('Infos',[kv('Küche',esc(rsCuOf(f))),f.cat&&f.cat!==rsCuOf(f)?kv('Art',esc(f.cat)):'',rsPl(f)||f.prt?kv('Preis',[rsPl(f),esc(f.prt||'')].filter(Boolean).join(' · ')):'',f.tip?kv('Tipp',esc(f.tip)):'']);
+ const nt=apBox('Notiz',[sgGr(f.note?`<span style="color:var(--ink);white-space:normal;text-align:left">${esc(f.note)}</span>`:'<span class="mut">Notiz schreiben …</span>','',`data-a="rsNote" data-k="${esc(f.id)}"`)]);
+ const del=`<div class="card apc"><div class="apr">${apRow('trash','Entfernen','aus den Restaurants dieser Etappe',`data-a="rsDel" data-k="${esc(f.id)}"`,'del')}</div></div>`;
+ sheet(`<div class="sht">${esc(f.name)}</div>${rsRe('rsDet',[id])}${f.ki?kiNote(f,'Von KI vorgeschlagen – Angaben aus Google Maps und Tripadvisor'):''}${apFn(F)}${rt}${lage}${oh}${inf}${nt}${del}`);
+ const cu=rsCuOf(f);rsHdr('food',esc(f.name),[cu.startsWith(f.cat||'Restaurant')?'':esc(f.cat||'Restaurant'),st?`${no} ${esc(pname(st))}`:'',[esc(cu),rsPl(f)].filter(Boolean).join(' · ')],'',{f:'rsDet',a:[id]})}
+// Notiz, Etappe, Entfernen, Aktualisieren
+function rsNote(id){const f=rsById(id);if(!f)return;sheet(`<div class="sht">Notiz</div><div class="mut" style="margin:4px 0 10px">${esc(f.name)}</div><textarea class="fld" id="rsNt" rows="5" placeholder="z. B. Lieblingsgericht, reservieren, Tipp von …">${esc(f.note||'')}</textarea>${btns(`<button class="btn p" style="flex:1" data-a="rsNoteSave" data-k="${esc(id)}">Speichern</button>`,`<button class="btn" data-a="shBack">Abbrechen</button>`)}`);rsHdr('pen','Notiz',[esc(f.name)],'',{f:'rsNote',a:[id]})}
+function rsNoteSave(id){const f=rsById(id);if(!f)return;f.note=String(($('#rsNt')||{}).value||'').trim().slice(0,600);save();if(!shBackDo())closeSheet();toast('Notiz gespeichert.')}
+function rsStage(id){const f=rsById(id);if(!f)return;const ds=stagesDated();const L=S.stages.map((st,i)=>({st,i,c:rsBase(i)})).filter(x=>!x.st.gap&&x.c).map(x=>Object.assign(x,{km:f.lat!=null?hav(x.c,f):null})).sort((a,b)=>(a.km??1e9)-(b.km??1e9)).slice(0,8);
+ sheet(`<div class="sht">Etappe</div><div class="card apc"><div class="rqsec0">${L.map(x=>rqRow({icn:'route',t:`${stageNo()[x.st.id]} ${esc(pname(x.st))}${x.st.id===f.sid?' · jetzt':''}`,s:`${dl(ds[x.i].from)} – ${dl(ds[x.i].to)}${x.km!=null?' · '+rsDistTxt(x.km)+' entfernt':''}`,a:`data-a="rsStageSet" data-k="${esc(id)}" data-i="${x.i}"`})).join('')}</div></div>`);rsHdr('route','Etappe wählen',[esc(f.name)],'',{f:'rsStage',a:[id]})}
+function rsStageSet(id,i){const f=rsById(id);const st=S.stages[i];if(!f||!st)return;f.sid=st.id;save();if(!shBackDo())closeSheet();render();toast(`Jetzt bei Etappe ${stageNo()[st.id]} ${esc(pname(st))}.`)}
+function rsDel(id){const L=rsL();const k=L.findIndex(f=>f.id===id);if(k<0)return;const snap=JSON.stringify(L[k]);const nm=L[k].name;L.splice(k,1);save();if(!shBackDo())closeSheet();render();
+ UI.undo=()=>{rsL().splice(Math.min(k,rsL().length),0,JSON.parse(snap));save();render()};toast(`${esc(nm)} entfernt. <button class="tb" data-a="undo">Rückgängig</button>`,6000)}
+async function rsUpd(id){const f=rsById(id);if(!f)return;if(!gplKey()&&!aiKey()&&!taKey())return toast('Dafür Google-, Claude- oder Tripadvisor-Schlüssel unter Einstellungen eintragen.');
+ UI.rsTaBusy.add(f.id);rsRefresh();let msg=[];
+ try{if(gplKey()){const g=await rsGOne(f);if(g){['gid','gR','gN','gUri','web','oh','pl','prt','ty','types','addr','gAt'].forEach(k=>{if(g[k]!=null&&g[k]!=='')f[k]=g[k]});if(g.lat!=null&&f.lat==null){f.lat=g.lat;f.lon=g.lon}msg.push('Google')}}
+  else if(aiKey()){const r=await kiRate([{name:f.name,where:rsWhere(f),lat:f.lat,lon:f.lon}]);const v=r.out[0];if(v&&rIsG(v.gSrc)){f.gR=v.gRating;f.gN=v.gCount;f.gAt=Date.now();msg.push('Google über Claude')}}
+ }catch(e){toast('Google: '+esc(e.message||e))}
+ UI.rsTaBusy.delete(f.id);save();await rsTaRun([f.id],true);if(msg.length)toast(`Aktualisiert: ${msg.join(', ')}.`)}
+const rsWhere=f=>{const i=rsStI(f);const st=S.stages[i];return [rsPlace(i),st?country(st.country).name:''].filter(Boolean).join(', ')};
+// ---------- Tripadvisor: Claude (Websuche) oder Schlüssel (Tripadvisor-Schnittstelle) ----------
+function taKey(){try{return localStorage.getItem(RS_TA_LS)||''}catch(e){return ''}}
+function taErr(){try{return JSON.parse(localStorage.getItem(RS_TA_ERR)||'null')}catch(e){return null}}
+const taErrRecent=()=>{const e=taErr();return !!(e&&Date.now()-e.ts<6*3600e3)};
+function taErrSet(m){try{localStorage.setItem(RS_TA_ERR,JSON.stringify({m:String(m||'Fehler').slice(0,120),ts:Date.now()}))}catch(e){}}
+const AI_TA_SYS=`Du ermittelst Tripadvisor-Bewertungen von Restaurants, Cafés und Bars in Asien. Nutze die Websuche, z. B. „<Name> <Ort> Tripadvisor“.
+Antworte NUR mit JSON ohne Kommentare: {"items":[{"i":0,"rating":4.5,"count":1312,"rank":"Nr. 12 von 830 Restaurants in Siem Reap","url":"https://www.tripadvisor.com/Restaurant_Review-…"}]}
+Regeln: Nur Werte, die auf Tripadvisor bzw. in Suchergebnissen von Tripadvisor stehen – nichts schätzen oder erfinden. rating = Tripadvisor-Bewertung 1–5, count = Anzahl der Bewertungen als ganze Zahl, rank wie angezeigt auf Deutsch („Nr. X von Y Restaurants in <Ort>“) oder null, url = Adresse der Tripadvisor-Seite oder null. Nicht gefunden oder unsicher, ob es dasselbe Lokal ist: rating null.`;
+async function taKi(list){const msg=list.map((x,i)=>`${i}: ${x.name} – ${x.where||''}${x.lat!=null?` (${(+x.lat).toFixed(4)}, ${(+x.lon).toFixed(4)})`:''}`).join('\n');
+ const r=await aiCallWeb({system:AI_TA_SYS,max:1500,timeout:100000,toolChoice:{type:'any'},messages:[{role:'user',content:`Tripadvisor-Werte für:\n${msg}`}]},Math.min(6,list.length+1));
+ if(r.webOff)throw new Error('Websuche nicht verfügbar');let j;try{j=aiJson(r.text)}catch(e){throw new Error('Antwort nicht lesbar')}
+ const out=list.map(()=>null);(Array.isArray(j.items)?j.items:[]).forEach(x=>{const i=+x.i;const v=+x.rating;if(!(i>=0&&i<list.length)||!(v>=1&&v<=5))return;
+  out[i]={r:Math.round(v*10)/10,n:x.count!=null&&isFinite(+x.count)?Math.round(+x.count):null,rank:x.rank&&x.rank!=='null'?String(x.rank).slice(0,80):'',url:typeof x.url==='string'&&/^https?:\/\/[^\s]*tripadvisor\.[^\s]+$/i.test(x.url)?x.url.slice(0,300):'',src:'ki',ts:Date.now()}});
+ return {out,usd:r.usd||0,src:'Claude'}}
+const TA_API='https://terra.tripadvisor.com/api';
+async function taFetch(path){const k=taKey();const ac=new AbortController();const tm=setTimeout(()=>ac.abort(),12000);
+ try{const r=await fetch(TA_API+path+(path.includes('?')?'&':'?')+'version=1',{headers:{'X-API-Key':k,'Accept':'application/json'},signal:ac.signal});const j=await r.json().catch(()=>({}));
+  if(!r.ok){const e=new Error(r.status===401||r.status===403?'Schlüssel abgelehnt (HTTP '+r.status+')':r.status===429?'Tageslimit erreicht':'HTTP '+r.status);e.http=r.status;throw e}return j}
+ catch(e){if(e.http)throw e;const x=new Error(e.name==='AbortError'?'Tripadvisor antwortet nicht':'Tripadvisor vom Browser aus nicht erreichbar');x.net=1;throw x}finally{clearTimeout(tm)}}
+const taNm=o=>{const N=o&&(o.names||o.name);if(Array.isArray(N)){const p=N.find(x=>x&&x.primary)||N[0];return p?String(p.value||p.name||''):''}return typeof N==='string'?N:''};
+function taVals(o){const L=o&&o.location?o.location:o||{};const tr=(L.traveler_ratings&&L.traveler_ratings.overall)||{};const u=L.urls&&L.urls.tripadvisor;
+ return {id:L.id!=null?String(L.id):'',name:taNm(L),r:tr.rating!=null&&isFinite(+tr.rating)?+tr.rating:null,n:tr.count!=null&&isFinite(+tr.count)?Math.round(+tr.count):null,url:u&&typeof u.main==='string'?u.main:''}}
+async function taApi(list){const out=list.map(()=>null);
+ for(let n=0;n<list.length;n++){const x=list[n];let v=null;
+  try{if(x.taId)v=taVals(await taFetch(`/locations/${encodeURIComponent(x.taId)}`));
+   else if(x.lat!=null){const j=await taFetch(`/locations/nearby?lat=${(+x.lat).toFixed(5)}&lon=${(+x.lon).toFixed(5)}&radius=0.3&unit=KM&category=RESTAURANT&size=10`);
+    const A=(Array.isArray(j)?j:j.data||j.results||j.locations||j.items||[]).map(taVals).filter(y=>y.name);const b=A.map(y=>({y,s:piSim(x.name,y.name)})).filter(z=>z.s>=0.5).sort((p,q)=>q.s-p.s)[0];v=b?b.y:null;
+    if(v&&v.r==null&&v.id)v=Object.assign({},v,taVals(await taFetch(`/locations/${encodeURIComponent(v.id)}`)))}}
+  catch(e){if(e.net||e.http===401||e.http===403||e.http===429){taErrSet(e.message);throw e}v=null}
+  out[n]=v&&v.r!=null?{r:Math.round(v.r*10)/10,n:v.n,url:v.url,id:v.id,rank:'',src:'api',ts:Date.now()}:null}
+ try{localStorage.removeItem(RS_TA_ERR)}catch(e){}return {out,usd:0,src:'Tripadvisor'}}
+// Mit Schlüssel zuerst die Schnittstelle; klappt das nicht (z. B. vom Browser aus gesperrt), springt Claude ein
+async function taFill(list){if(!list.length)return {out:[],usd:0,src:''};
+ if(taKey()&&!taErrRecent()){try{return await taApi(list)}catch(e){console.warn('Tripadvisor',e)}}
+ if(!aiKey())return {out:list.map(()=>null),usd:0,src:''};return await taKi(list)}
+const taNeed=f=>!f.ta||(f.ta.r==null&&(!f.ta.none||Date.now()-f.ta.none>30*864e5));
+async function rsTaRun(ids,force){const L=ids.map(rsById).filter(f=>f&&!UI.rsTaBusy.has(f.id)&&(force||taNeed(f)));if(!L.length)return;if(!taKey()&&!aiKey())return;
+ L.forEach(f=>UI.rsTaBusy.add(f.id));rsRefresh();
+ try{const r=await taFill(L.map(f=>({name:f.name,where:rsWhere(f),lat:f.lat,lon:f.lon,taId:f.ta&&f.ta.id})));let k=0;L.forEach((f,n)=>{const v=r.out[n];if(v){f.ta=v;k++}else if(r.src)f.ta=f.ta&&f.ta.r!=null&&!force?f.ta:{id:(f.ta&&f.ta.id)||'',url:(f.ta&&f.ta.url)||'',none:Date.now(),src:r.src==='Claude'?'ki':'api'}});save();
+  if(L.length>1||!k)toast(`Tripadvisor: ${k} von ${L.length} gefunden${r.usd?' · Claude '+cents(r.usd):''}`,4000)}
+ catch(e){toast('Tripadvisor: '+esc(e.message||e),5000)}finally{L.forEach(f=>UI.rsTaBusy.delete(f.id));rsRefresh()}}
+// ---------- Speichern ----------
+function rsGuess(x){const ds=stagesDated();const t=iso(today());let best=-1,bd=1e9;
+ S.stages.forEach((st,i)=>{if(st.gap)return;const c=rsBase(i);if(!c||x.lat==null)return;const km=hav(c,x);const d=ds[i];const cur=d&&iso(d.from)<=t&&t<iso(d.to);const past=d&&iso(d.to)<=t;const sc=km-(cur?40:0)+(past?25:0);if(sc<bd){bd=sc;best=i}});return best}
+function rsSave(x,i,src){const st=S.stages[i];if(!st)return null;
+ const dup=rsL().find(o=>(x.gid&&o.gid===x.gid)||(norm(o.name)===norm(x.name)&&o.lat!=null&&x.lat!=null&&hav(o,x)<0.3));
+ if(dup){if(dup.sid!==st.id){dup.sid=st.id;save()}return {f:dup,dup:1}}
+ const f={id:'f'+uid().slice(1),name:String(x.name||'').slice(0,90),lat:x.lat!=null?+x.lat:null,lon:x.lon!=null?+x.lon:null,sid:st.id,gid:x.gid||'',gUri:x.gUri||'',web:x.web||'',gR:x.gR??null,gN:x.gN??null,gAt:x.gAt||null,oh:x.oh||null,pl:x.pl||null,prt:x.prt||'',ty:x.ty||'',types:x.types||[],cu:x.cu||'',cat:x.cat||rsCat(x.types),addr:x.addr||'',tip:x.tip||'',note:'',src:src||'',at:Date.now()};
+ if(x.ta)f.ta=x.ta.r!=null?x.ta:{id:x.ta.id||'',url:x.ta.url||''};if(x.ki){f.ki=1;f.kts=Date.now()}
+ rsL().push(f);save();
+ if(f.gR==null&&aiKey()&&autoRate()&&!gplKey()){kiRate([{name:f.name,where:rsWhere(f),lat:f.lat,lon:f.lon}]).then(r=>{const v=r.out[0];if(v&&rIsG(v.gSrc)){f.gR=v.gRating;f.gN=v.gCount;f.gAt=Date.now();save();rsRefresh()}}).catch(()=>{})}
+ if(taNeed(f)&&autoRate()&&(taKey()||aiKey()))setTimeout(()=>rsTaRun([f.id]),400);
+ return {f}}
+// ---------- Restaurant suchen (Google; ohne Schlüssel OpenStreetMap) ----------
+function rsAdd(i,q){i=+i;const st=S.stages[i];if(!st)return;const A=UI.rsA&&UI.rsA.i===i?UI.rsA:(UI.rsA={i,q:'',res:null});if(q!=null)A.q=q;
+ let b=`<form id="rsAf" style="display:flex;gap:8px;margin-bottom:12px"><input class="fld" id="rsAq" value="${esc(A.q)}" placeholder="Name des Restaurants …" enterkeyhint="search" style="flex:1"><button class="btn p" type="submit">${ic('search',17)}Suchen</button></form>`;
+ if(A.res==='load')b+=`<div class="card kb"><div class="small mut"><span class="spin"></span>Suche …</div></div>`;
+ else if(A.res&&A.res.err)b+=`<div class="card"><div class="empty small">${esc(A.res.err)}</div></div>`;
+ else if(A.res){const c=rsBase(i);b+=A.res.length?`<div class="card apc"><div class="apl"><span class="apt">Treffer</span><span class="apn">${A.res.length}</span></div><div class="rqsec0">${A.res.map((x,k)=>{const km=rsKm(x,c);const sv=rsL().some(o=>(x.gid&&o.gid===x.gid)||(norm(o.name)===norm(x.name)&&o.lat!=null&&hav(o,x)<0.3));return rsRow(x,{a:`data-a="rsPick" data-k="${k}"`,my:sv,sub:[esc(x.ty||x.type||''),rsPl(x),km!=null?rsDistTxt(km):''].filter(Boolean).join(' · ')})}).join('')}</div></div>`:`<div class="card"><div class="empty small">Keine Treffer.</div></div>`}
+ else b+=`<div class="small mut" style="margin:2px 4px 0;line-height:1.45">${gplKey()?'Sucht bei Google Maps rund um '+esc(rsPlace(i))+' – mit Bewertung, Öffnungszeiten und Preisniveau (1 Google-Abfrage je Suche).':'Ohne Google-Schlüssel sucht die App über OpenStreetMap; Bewertungen holt Claude.'}</div>`;
+ sheet(`<div class="sht">Restaurant suchen</div>${rsRe('rsAdd',[i])}${b}`);rsHdr('search','Restaurant suchen',[`${stageNo()[st.id]} ${esc(pname(st))}`],'',{f:'rsAdd',a:[i]});
+ const fm=$('#rsAf');if(fm)fm.onsubmit=e=>{e.preventDefault();const v=($('#rsAq')||{}).value||'';A.q=v.trim();if(A.q.length<2)return;rsFind(A)}}
+async function rsFind(A){A.res='load';rsReopen('rsAdd',[A.i]);const c=rsBase(A.i);
+ try{if(gplKey())A.res=await rsGText(A.q,c,10);else{const r=await liveFind(A.q+' '+rsPlace(A.i),c,30);A.res=(Array.isArray(r)?r:[]).filter(x=>x.lat!=null).slice(0,10).map(x=>({name:x.name,lat:x.lat,lon:x.lon,ty:x.type||'',types:[]}))}}
+ catch(e){A.res={err:'Suche nicht möglich ('+(e.message||e)+')'}}if(UI.rsA===A&&sheetOpen()&&$('#sheet .rsre[data-f=rsAdd]'))rsReopen('rsAdd',[A.i])}
+function rsPick(k){const A=UI.rsA;const x=A&&Array.isArray(A.res)&&A.res[+k];if(!x)return;const r=rsSave(x,A.i,'suche');if(!r)return;UI.keepY=true;render();toast(r.dup?`${esc(r.f.name)} ist schon gemerkt.`:`${esc(r.f.name)} gemerkt.`);rsDet(r.f.id)}
+// ---------- Link einfügen bzw. teilen (Google Maps, Tripadvisor) ----------
+function rsLink(i){i=+i;const st=S.stages[i];if(!st)return;sheet(`<div class="sht">Link einfügen</div>${rsRe('rsLink',[i])}<textarea class="fld" id="rsLk" rows="4" placeholder="Link aus Google Maps oder Tripadvisor einfügen – auch der ganze geteilte Text"></textarea>${btns(`<button class="btn p" style="flex:1" data-a="rsLinkGo" data-k="${i}">${ic('search',16)}Erkennen</button>`)}<div class="small mut" style="margin:10px 4px 0;line-height:1.45">Einfacher geht es direkt in Google Maps oder Tripadvisor: „Teilen“ antippen und die App wählen.</div>`);rsHdr('link','Link einfügen',[`${stageNo()[st.id]} ${esc(pname(st))}`],'',{f:'rsLink',a:[i]})}
+// Tripadvisor-Link: Name und Ort aus der Adresse (…Restaurant_Review-g…-d<ID>-Reviews-<Name>-<Ort>.html)
+function taParse(raw){const m=/https?:\/\/[^\s]*tripadvisor\.[a-z.]+\/(Restaurant_Review|Attraction_Review|Hotel_Review)-g\d+-d(\d+)-Reviews-([^-\s]+)-([^.\s]+)\.html/i.exec(String(raw||''));if(!m)return null;
+ const un=s=>decodeURIComponent(s).replace(/_/g,' ').replace(/\s+/g,' ').trim();return {kind:m[1],id:m[2],name:un(m[3]),where:un(m[4]).replace(/ Province$/,''),url:m[0],food:/^Restaurant/i.test(m[1])}}
+function rsLinkGo(i){const v=String(($('#rsLk')||{}).value||'').trim();if(!v)return;UI.rsShareI=+i;UI.rsLinkNow=1;closeSheet(true);shareText(v)}
+sharePlace=(f0=>async function(raw){const t=taParse(raw);UI.rsTaLink=t||null;if(!UI.rsLinkNow)UI.rsShareI=null;UI.rsLinkNow=0;
+ if(t){UI.rsFoodHint=t.food;return f0.call(this,`${t.name}\n${t.where}`)}UI.rsFoodHint=null;return f0.apply(this,arguments)})(sharePlace);
+// Treffer aus „Geteilter Ort“: Restaurants zuerst „Als Restaurant merken“ – mit Etappe nach Lage
+resSheet=(f0=>function(n){const r=f0.apply(this,arguments);try{const x=UI.res&&UI.res.list&&UI.res.list[n];if(!x||x.saved||x.lat==null||!sheetOpen())return r;const food=UI.rsFoodHint||rsIsFood(x);
+  const gi=UI.rsShareI!=null&&S.stages[UI.rsShareI]?UI.rsShareI:rsGuess(x);const st=S.stages[gi];if(!st)return r;const b0=rsBase(gi);const km=b0?hav(b0,x):0;
+  const box=`<div class="card apc rsres"><div class="apl"><span class="apt">${food?'Restaurant erkannt':'Als Restaurant'}</span></div><div class="apr"><div class="sggr apkv"><span class="k">Etappe</span><span class="v">${stageNo()[st.id]} ${esc(pname(st))}</span></div><div class="sggr apkv"><span class="k">Weg</span><span class="v">${rsDistTxt(km)} ${b0&&b0.stay&&km<30?'zur Unterkunft':'entfernt'}</span></div></div></div>
+   <div class="fbtn"><button class="btn ${food?'p':''}" style="flex:1" data-a="rsResAdd" data-k="${n}" data-i="${gi}">${ic('food',15)}Als Restaurant merken</button></div>`;
+  const s=$('#sheet');const fb=s.querySelector('.fbtn.pl2');if(fb){fb.insertAdjacentHTML('beforebegin',box);if(food)fb.querySelectorAll('.btn.p').forEach(b=>b.classList.remove('p'))}}catch(e){console.warn(e)}return r})(resSheet);
+function rsResAdd(n,i){const x=UI.res&&UI.res.list&&UI.res.list[+n];if(!x)return;const t=UI.rsTaLink;const y={name:x.name,lat:x.lat,lon:x.lon,gR:x.gRating??null,gN:x.gCount??null,gUri:x.gUri||'',ty:(x.type||'').split(',')[0],types:x.gtypes||[],gid:/^gpl:/.test(x.osm||'')?x.osm.slice(4):'',addr:x.addr||''};
+ if(t&&t.food&&piSim(t.name,x.name)>=0.5)y.ta={id:t.id,url:t.url};
+ const r=rsSave(y,+i,'link');if(!r)return;UI.res.list.splice(+n,1);UI.rsShareI=null;
+ // Google-Details (Öffnungszeiten, Preis) gleich nachladen – eine Abfrage, nur wenn Google-Schlüssel da ist
+ if(gplKey()&&!r.dup)rsGOne(r.f).then(g=>{if(!g)return;['gid','gR','gN','gUri','web','oh','pl','prt','ty','types','addr','gAt'].forEach(k=>{if(g[k]!=null&&g[k]!=='')r.f[k]=g[k]});if(!r.f.cat||r.f.cat==='Restaurant')r.f.cat=rsCat(g.types);save();rsRefresh()}).catch(()=>{});
+ UI.keepY=true;render();toast(r.dup?`${esc(r.f.name)} ist schon gemerkt.`:`${esc(r.f.name)} ist gemerkt – Etappe ${stageNo()[S.stages[+i].id]} ${esc(pname(S.stages[+i]))}.`);closeSheet(true);rsDet(r.f.id)}
+// ---------- Karte mit den Restaurants einer Etappe bzw. der Treffer in der Nähe ----------
+let RS_MAP=null;
+function rsMap(i,list,title,meta){i=+i;const st=S.stages[i];const c=i>=0?rsBase(i):null;const Ls=(list||rsOf(i)).filter(f=>f.lat!=null);
+ sheet(`<div class="sht">${esc(title||'Karte')}</div>${rsRe('rsMap',[i])}<div class="card rsmapc"><div id="rsmap" class="rsmap">${window.L?'':'<div class="empty small">Karte braucht Internet.</div>'}</div></div><div class="card apc"><div class="rqsec0">${Ls.map((f,k)=>rsRow(f,{a:f.id?`data-a="rsDet" data-k="${esc(f.id)}"`:`data-a="rsPrev" data-k="${k}"`,sub:`${k+1} · ${esc(rsCuOf(f))}${rsPl(f)?' · '+rsPl(f):''}`})).join('')}</div></div>`);
+ rsHdr('map',esc(title||'Karte'),meta||(st?[`${stageNo()[st.id]} ${esc(pname(st))}`,`${Ls.length} Restaurants`]:[]),'',{f:'rsMap',a:[i]});
+ if(!window.L)return;setTimeout(()=>{try{if(RS_MAP){RS_MAP.remove();RS_MAP=null}const el=$('#rsmap');if(!el)return;const dark=isDark();const P=mapPref();const T=TILES2[P.tiles]||TILES2.plain;
+  RS_MAP=L.map(el,{zoomControl:false,attributionControl:true});if(RS_MAP.attributionControl)RS_MAP.attributionControl.setPrefix('');L.tileLayer(T.url(dark),{maxZoom:19,maxNativeZoom:T.max,attribution:T.attr}).addTo(RS_MAP);if(T.lab)L.tileLayer(T.lab(dark),{maxZoom:19,maxNativeZoom:T.max,pane:'overlayPane'}).addTo(RS_MAP);
+  const pts=[];const me=UI.rsN&&UI.rsN.c&&title==='Essen in der Nähe'?UI.rsN.c:null;
+  if(c&&!me){pts.push([c.lat,c.lon]);L.marker([c.lat,c.lon],{icon:L.divIcon({className:'rspin rsh',html:`<span>${ic('bed',13,2.2)}</span>`,iconSize:[28,28],iconAnchor:[14,14]})}).addTo(RS_MAP)}
+  if(me){pts.push([me.lat,me.lon]);L.circleMarker([me.lat,me.lon],{radius:7,color:'#fff',weight:2.5,fillColor:'#2F80ED',fillOpacity:1}).addTo(RS_MAP)}
+  Ls.forEach((f,k)=>{pts.push([+f.lat,+f.lon]);const m=L.marker([+f.lat,+f.lon],{icon:L.divIcon({className:'rspin',html:`<span>${k+1}</span>`,iconSize:[26,26],iconAnchor:[13,13]})}).addTo(RS_MAP);m.on('click',()=>{if(f.id)rsDet(f.id);else rsPrev(k)})});
+  if(pts.length>1)RS_MAP.fitBounds(pts,{padding:[28,28],maxZoom:16});else if(pts.length)RS_MAP.setView(pts[0],15);else RS_MAP.setView([13,105],5)}catch(e){console.warn('Karte',e)}},60)}
+// ---------- KI-Suche „Restaurants finden“ (wie „Unterkunft finden“) ----------
+const RC_LOCAL={VN:'Vietnamesisch',KH:'Khmer',TH:'Thai',LK:'Sri-Lankisch',MY:'Malaysisch',PH:'Philippinisch',ID:'Indonesisch',LA:'Laotisch',SG:'Singapurisch',IN:'Indisch',NP:'Nepalesisch',JP:'Japanisch',KR:'Koreanisch',CN:'Chinesisch',MM:'Burmesisch'};
+const RC_CU=['Streetfood','Vegetarisch','Vegan','Seafood','Asiatisch','International','Café & Frühstück','Bar & Rooftop'];
+const RC_CAT=['Garküche','Lokal','Restaurant','Gehoben','Café','Bar'];
+const RC_PR=[['','egal'],['1','€'],['2','bis €€'],['3','bis €€€']];
+const RC_RT=[['','egal'],['4.0','ab 4,0'],['4.3','ab 4,3'],['4.5','ab 4,5']];
+const RC_RN=[['','egal'],['100','ab 100'],['300','ab 300'],['1000','ab 1.000']];
+const RC_DI=[['1','zu Fuß · 1 km'],['2','2 km'],['5','5 km']];
+const RC_OP=['Frühstück','Mittag','Abends','Spät (nach 22 Uhr)'];
+const rpref=()=>{try{return JSON.parse(localStorage.getItem(RS_PREF)||'{}')}catch(e){return {}}};
+function rcOf(st){if(!UI.rc||UI.rc.sid!==st.id){const p=rpref();const s=(st.rsug&&st.rsug.crit)||{};UI.rc={sid:st.id,cu:[...(p.cu||[])],cat:[...(p.cat||[])],pr:p.pr||'',rt:p.rt??'4.3',rn:p.rn??'100',di:p.di||'2',op:[...(p.op||[])],free:s.free||''}}return UI.rc}
+function rcSave(){const c=UI.rc;if(!c)return;try{localStorage.setItem(RS_PREF,JSON.stringify({cu:c.cu,cat:c.cat,pr:c.pr,rt:c.rt,rn:c.rn,di:c.di,op:c.op}))}catch(e){}}
+function rcSync(){const c=UI.rc;if(!c)return;const e=$('#rcFree');if(e)c.free=e.value.trim()}
+const rcLab=(L,v)=>(L.find(x=>x[0]===String(v))||L[0])[1];
+function rcVals(c){const j=a=>a.length?a.join(', '):'egal';return {cu:j(c.cu),cat:j(c.cat),pr:rcLab(RC_PR,c.pr),rt:c.rt?'Google '+rcLab(RC_RT,c.rt):'egal',rn:rcLab(RC_RN,c.rn),di:'bis '+rcLab(RC_DI,c.di).replace('zu Fuß · ','')+' zur Unterkunft',op:c.op.length?c.op.join(', '):'egal',free:c.free||'–'}}
+function rcSumUpd(){const c=UI.rc;if(c)critSet('rc',rcVals(c))}
+function rcSum(c){const V=rcVals(c);return [c.cu.length?V.cu:'',c.cat.length?V.cat:'',c.pr?V.pr:'',c.rt?V.rt:'',c.rn?rcLab(RC_RN,c.rn)+' Bewertungen':'',V.di.replace(' zur Unterkunft',''),c.op.length?V.op:'',c.free].filter(Boolean).join(' · ')}
+const rtg=(g,v,on)=>`<button class="chip ${on?'on':''}" data-a="rcTog" data-g="${g}" data-k="${esc(v)}">${esc(v)}</button>`;
+const rsg=(g,L,v)=>`<div class="seg">${L.map(([k,l])=>`<button class="${String(v)===k?'on':''}" data-a="rcSeg" data-g="${g}" data-k="${k}">${l}</button>`).join('')}</div>`;
+function vRsFind(top){const i=S.stages.findIndex(s=>s.id===top.sid);const st=S.stages[i];if(!st)return backBtn()+'<div class="empty">Etappe nicht gefunden.</div>';const d=stagesDated()[i];const c=rcOf(st);const R=st.rsug;const place=rsPlace(i);const loc=RC_LOCAL[st.country];
+ let h=backBtn()+head('Restaurants finden',[`${stageNo()[st.id]} ${esc(place)}`,`${dl(d.from)} – ${dl(d.to)}`]);
+ const busy=UI.rsBusy===st.id;const kbtn=busy?kiBusyH(UI.rsStep||'Claude wählt Restaurants …',UI.rsT0,gplKey()?25:60):kiBtnH(R?'Neu suchen':'Vorschläge suchen',`data-a="rcRun" data-k="${i}"`);const op=k=>UI.critOpen==='rc:'+k;const V=rcVals(c);
+ const CU=[loc,...RC_CU].filter(Boolean);
+ if(!R||!R.opts||UI.rcOpen===st.id)h+=critCard('Eure Kriterien','Vorausgewählt: eure letzten Einstellungen · antippen zum Ändern',
+  critRow('rc','cu','Küche',V.cu,`<div class="chips wrapc">${CU.map(a=>rtg('cu',a,c.cu.includes(a))).join('')}</div>`,op('cu'))+
+  critRow('rc','cat','Kategorie',V.cat,`<div class="chips wrapc">${RC_CAT.map(a=>rtg('cat',a,c.cat.includes(a))).join('')}</div>`,op('cat'))+
+  critRow('rc','pr','Preis',V.pr,rsg('pr',RC_PR,c.pr),op('pr'))+
+  critRow('rc','rt','Bewertung',V.rt,rsg('rt',RC_RT,c.rt),op('rt'))+
+  critRow('rc','rn','Anzahl Bewertungen',V.rn,rsg('rn',RC_RN,c.rn),op('rn'))+
+  critRow('rc','di','Entfernung',V.di,rsg('di',RC_DI,c.di),op('di'))+
+  critRow('rc','op','Geöffnet',V.op,`<div class="chips wrapc">${RC_OP.map(a=>rtg('op',a,c.op.includes(a))).join('')}</div>`,op('op'))+
+  critRow('rc','free','Sonstiges',V.free,fld('rcFree','Nur diese Etappe',c.free,{ph:'z. B. ruhig, Terrasse, Kochkurs, Flussblick',attr:'onchange="rcSync();rcSumUpd()"'}),op('free')),kbtn,busy?'':kmodSeg('rs'));
+ else h+=`<div class="card kcard" style="padding:12px 16px" role="button" data-a="rcEdit" data-k="${esc(st.id)}"><div class="rdsum"><div class="sp"><div style="font-weight:600">Eure Kriterien</div><div class="small mut" style="margin-top:2px;line-height:1.45">${esc(rcSum(R.crit||c)||'keine Vorgaben')}</div></div><span class="chev">${ic('chev',16)}</span></div><div class="act" style="margin-top:10px">${kbtn}</div></div>`;
+ if(!R||!R.opts)h+=`<div class="small mut" style="margin:8px 4px 14px;line-height:1.45">${gplKey()?'Google Maps liefert die Lokale mit Bewertung, Anzahl, Öffnungszeiten, Preisniveau und Lage – genau, nicht geschätzt (1–2 Google-Abfragen je Suche). Claude wählt daraus aus, sortiert und begründet. ':'Claude sucht passende Lokale per Websuche – mit Google-Bewertung und Anzahl, Öffnungszeiten und Lage. Mit Google-Schlüssel kämen die Daten direkt aus Google Maps. '}${taKey()?'Tripadvisor-Werte kommen über euren Tripadvisor-Schlüssel.':'Tripadvisor-Bewertung und Anzahl holt Claude per Websuche.'}</div>`;
+ if(UI.rsErr&&UI.rsErr.k===st.id)h+=`<div class="card kb" style="border-color:var(--err)"><div class="small" style="color:var(--err)">${esc(UI.rsErr.m)}</div></div>`;
+ if(R&&R.opts){const M=rsMarks(R.opts);const g='rs:'+st.id;const chg2=R.from!==iso(d.from)||R.to!==iso(d.to);
+  h+=kiMeta(R.src,R.ts,R.usd,R.model,R.eff)+kiCutNote(R);
+  if(R.note||chg2)h+=`<div class="small ${chg2?'':'mut'}" style="margin:-2px 2px 10px;line-height:1.45;${chg2?'color:var(--warn)':''}">${chg2?'Die Reisedaten haben sich seit der Suche geändert. ':''}${esc(R.note||'')}</div>`;
+  h+=R.opts.map((o,k)=>rsCard(o,k,M,i,st,R)).join('');
+  h+=`<div class="chips wrapc" style="margin-top:12px">${lnk(hMaps('Restaurants '+place),'Google Maps')}${lnk(tadv('Restaurants '+place),'Tripadvisor')}</div>`;
+  const n=pickN(g,k=>R.opts[+k]&&!rsIn(i,R.opts[+k]));if(n)h+=pickBar(`${n} ${n===1?'Restaurant':'Restaurants'} ausgewählt`,`für Etappe ${stageNo()[st.id]} ${esc(pname(st))}`,`<button class="btn gh sm" data-a="pickClear" data-k="${g}">Leeren</button><button class="btn p sm" data-a="rcSave" data-k="${i}">${ic('food',14,2.2)}Merken</button>`)}
+ return h}
+const rsIn=(i,o)=>rsOf(i).some(f=>(o.gid&&f.gid===o.gid)||norm(f.name)===norm(o.name));
+function rsMarks(opts){const R=opts.map((o,k)=>({k,s:rsScore(o)}));const N=opts.map((o,k)=>({k,n:(o.gN||0)+((o.ta&&o.ta.n)||0)}));return {best:0,top:R.length?R.reduce((a,b)=>b.s>a.s?b:a).k:-1,most:N.length?N.reduce((a,b)=>b.n>a.n?b:a).k:-1}}
+function rsCard(o,k,M,i,st,R){const g='rs:'+st.id;const done=rsIn(i,o);const on=!done&&pickHas(g,k);const any=pickN(g)>0;const place=rsPlace(i);const c=rsBase(i);const km=rsKm(o,c);const W=rsWay(km,st.country);const T=o.ta||{};const busy=UI.rsTaBusy.has(o.gid||o.name);
+ const b=[k===M.best?['Empfehlung','k']:null,k===M.top&&k!==M.best?['Beste Bewertung','']:null,k===M.most&&k!==M.best&&k!==M.top?['Meiste Bewertungen','']:null].filter(Boolean);
+ const tv=T.r!=null?`<span class="rtg">${r1(T.r)}</span>${T.n?` <span class="mut">(${rsNum(T.n)})</span>`:''}${T.rank?` <span class="mut">· ${esc(T.rank)}</span>`:''}`:busy?'<span style="color:var(--ki)"><span class="spin"></span>wird geholt …</span>':'<span class="mut">nicht gefunden</span>';
+ const hrs=o.oh&&o.oh.w&&o.oh.w.length===7?`${esc(rsHrsShort(o))}${rsClosedOn(o,i).length?`<br>${rsDaysTxt(o,i)}`:''}`:o.hrs?esc(o.hrs):'<span class="mut">–</span>';
+ return `<div class="card cn ${done?'sel':k===M.best?'top':''} ${on?'pk':''} ${!on&&any?'dim':''}" ${done?'':pickA(g,k)}><div style="display:flex;gap:6px;flex-wrap:wrap;align-items:center">${on?pkBadge:''}${done?`<span class="bdg2 ok">${ic('check',11,2.8)} gemerkt</span>`:''}${b.map(x=>`<span class="bdg2 ${x[1]}">${x[0]}</span>`).join('')}</div>
+ <div style="display:flex;gap:10px;align-items:baseline;margin-top:8px"><div class="sp" style="font-size:max(8px,calc(15px - var(--fsd,0px)));font-weight:600;line-height:1.3">${ic('food',15)} ${esc(o.name)}</div><div class="num" style="font-weight:700;white-space:nowrap">${rsPl(o)||''}</div></div>
+ <div class="small mut" style="margin-top:2px">${esc([o.cu||rsCuOf(o),o.cat].filter((x,n,a)=>x&&a.indexOf(x)===n).join(' · '))}</div>
+ ${rws([['Google',o.gR!=null?`<span class="rtg">★ ${r1(o.gR)}</span>${o.gN?` <span class="mut">(${rsNum(o.gN)})</span>`:''}`:'<span class="mut">–</span>'],['Tripadvisor',tv],['Entfernung',km!=null?`${rsDistTxt(km)}${W?' · '+W.t:''}`:esc(o.dist||'–')],['Geöffnet',hrs],['Preis',[rsPl(o),esc(o.prt||'')].filter(Boolean).join(' · ')||'<span class="mut">–</span>']])}
+ ${o.why?`<div class="small" style="margin-top:8px;color:var(--ki);line-height:1.45">${esc(o.why)}</div>`:''}${o.tip?`<div class="small mut" style="margin-top:4px;line-height:1.45">Tipp: ${esc(o.tip)}</div>`:''}
+ <div class="chips wrapc" style="margin-top:10px">${lnk(o.gUri||hMaps(o.name+' '+place),'Google Maps')}${lnk(T.url||tadv(o.name+' '+place),'Tripadvisor')}</div></div>`}
+const AI_RS_SYS=`Du wählst Restaurants für eine Etappe einer Reise-App aus (zwei Reisende). Du bekommst eine Liste echter Lokale aus Google Maps mit Bewertung, Anzahl der Bewertungen, Preisniveau, Öffnungszeiten und Weg ab der Unterkunft.
+Wähle die bis zu 6 passendsten zu den Wünschen aus und sortiere nach Eignung (der erste ist die Empfehlung). Nur Lokale aus der Liste – nichts erfinden, Zahlen nicht verändern. Viele Bewertungen sind verlässlicher als wenige.
+Antworte NUR mit JSON ohne Kommentare: {"items":[{"i":Index aus der Liste,"cu":"Küche kurz auf Deutsch, z. B. Khmer, Vietnamesisch, Streetfood, Seafood, Café","cat":"Garküche|Lokal|Restaurant|Gehoben|Café|Bar","why":"1 Satz, warum es passt","tip":"1 kurzer praktischer Hinweis oder null"}],"note":"1 Satz zur Auswahl"}`;
+const AI_RS_WEB=`Du schlägst Restaurants für eine Etappe einer Reise-App vor (zwei Reisende). Nutze die Websuche (Google Maps, Tripadvisor, Reiseführer). Schlage nur Lokale vor, die es wirklich gibt und die geöffnet sind.
+Antworte am Ende NUR mit JSON ohne Kommentare: {"items":[{"name":"exakter Name wie bei Google Maps","cu":"Küche kurz auf Deutsch","cat":"Garküche|Lokal|Restaurant|Gehoben|Café|Bar","lat":ZAHL oder null,"lon":ZAHL oder null,"g_rating":ZAHL oder null,"g_count":ZAHL oder null,"ta_rating":ZAHL oder null,"ta_count":ZAHL oder null,"ta_rank":"Nr. X von Y Restaurants in Ort" oder null,"ta_url":"Adresse der Tripadvisor-Seite oder null","price":1–4 oder null,"hours":"Öffnungszeiten kurz, z. B. tgl. 11–22 Uhr, oder null","why":"1 Satz","tip":"1 Satz oder null"}],"note":"1 Satz","src":"Quellen kurz"}
+Regeln: 4–6 Vorschläge, nach Eignung sortiert (der erste ist die Empfehlung). Bewertungen nur, wenn gesehen (Google Maps bzw. Tripadvisor, je mit Anzahl) – nichts schätzen oder erfinden. Schreibe zwischen den Suchen keinen Text.`;
+function rcPre(c){const L=[];L.push(`Küche: ${c.cu.length?c.cu.join(', '):'egal'}`);L.push(`Kategorie: ${c.cat.length?c.cat.join(', '):'egal'}`);L.push(`Preis: ${rcLab(RC_PR,c.pr)}`);L.push(`Geöffnet: ${c.op.length?c.op.join(', '):'egal'}`);if(c.free)L.push(`Sonstiges: ${c.free}`);return L.join('. ')}
+async function rcCands(i,c){const st=S.stages[i];const base=rsBase(i);if(!base)throw new Error('Etappe ohne Lage');const rad=(+c.di||2)*1000;
+ const types=c.cat.length&&c.cat.every(x=>x==='Café')?['cafe','coffee_shop','bakery']:c.cat.includes('Bar')?['restaurant','cafe','meal_takeaway','bar']:['restaurant','cafe','meal_takeaway'];
+ const jobs=[rsGNear(base,rad,types)];const spec=c.cu.filter(x=>x!==RC_LOCAL[st.country]||c.cu.length===1);if(c.cu.length)jobs.push(rsGText(`${c.cu.join(' ')} Restaurant`,base,20,rad).catch(()=>[]));
+ const A=(await Promise.all(jobs)).flat();const M=new Map();A.forEach(x=>{if(x.gid&&!M.has(x.gid))M.set(x.gid,x)});let L=[...M.values()];
+ L=L.filter(x=>!(x.oh&&/CLOSED_PERMANENTLY/.test(x.oh.st||''))&&rsKm(x,base)<=rad/1000*1.15);
+ const pre=L.length;
+ if(c.rt)L=L.filter(x=>x.gR!=null&&x.gR>=+c.rt);if(c.rn)L=L.filter(x=>(x.gN||0)>=+c.rn);if(c.pr)L=L.filter(x=>!x.pl||x.pl<=+c.pr);
+ if(c.op.length)L=L.filter(x=>c.op.every(m=>rsMeal(x,m.startsWith('Spät')?'Spät':m,i)));
+ L.sort((a,b)=>rsScore(b)-rsScore(a));return {L:L.slice(0,20),pre,n:spec.length}}
+async function rcRun(i){if(!aiKey())return kiNoKey();const st=S.stages[i];rcSync();const c=rcOf(st);rcSave();UI.rsBusy=st.id;UI.rsT0=Date.now();UI.rsErr=null;UI.critOpen=null;UI.rcOpen=null;UI.picks['rs:'+st.id]=null;UI.rsStep=gplKey()?'Google sucht Lokale …':'Claude sucht Restaurants …';rsPgRefresh();busyTick();
+ try{const R=await rcAi(i,c);st.rsug=R;save();UI.rsBusy=null;rsPgRefresh();rcTa(i)}catch(e){UI.rsErr={k:st.id,m:(e.claude?'Claude: ':'')+(e.message||e)};UI.rsBusy=null;rsPgRefresh()}}
+async function rcAi(i,c){const st=S.stages[i];const d=stagesDated()[i];const place=rsPlace(i);const base=rsBase(i);const mdl=kmodel('rs');const have=rsOf(i).map(f=>f.name);
+ if(gplKey()){const K=await rcCands(i,c);if(!K.L.length)throw new Error(K.pre?`Google findet ${K.pre} Lokale im Umkreis, aber keines erfüllt alle Kriterien – z. B. Bewertung oder Anzahl lockern.`:'Google findet im Umkreis keine Lokale.');
+  UI.rsStep='Claude wählt aus …';rsPgRefresh();
+  const lines=K.L.map((x,k)=>`${k}: ${x.name} · ${x.ty||rsCat(x.types)} · Google ${x.gR!=null?r1(x.gR):'–'} (${x.gN||0}) · ${rsPl(x)||'Preis ?'} · ${rsDistTxt(rsKm(x,base))} · ${rsHrsShort(x)||'Zeiten ?'}`).join('\n');
+  const msg=`Etappe: ${place} (${country(st.country).name}), ${iso(d.from)} bis ${iso(d.to)}${st.stay&&st.stay.name?`, Unterkunft: ${st.stay.name}`:''}.\nWünsche: ${rcPre(c)}.\nSchon gemerkt (nicht wiederholen): ${have.length?have.join('; '):'nichts'}.\nLokale aus Google Maps:\n${lines}`;
+  let r;try{r=await aiCall({system:AI_RS_SYS,max:2500,timeout:90000,model:mdl,messages:[{role:'user',content:msg}]})}catch(e){e.claude=1;throw e}
+  let J;try{J=aiJson(r.text)}catch(e){J={items:[],_cut:1}}const seen=new Set();
+  const opts=(Array.isArray(J.items)?J.items:[]).map(x=>{const k=+x.i;if(!(k>=0&&k<K.L.length)||seen.has(k))return null;seen.add(k);const o=Object.assign({},K.L[k]);o.cu=String(x.cu||'').slice(0,30);o.cat=RC_CAT.includes(x.cat)?x.cat:rsCat(o.types);o.why=String(x.why||'').slice(0,240);o.tip=x.tip&&x.tip!=='null'?String(x.tip).slice(0,200):'';o.ki=1;return o}).filter(Boolean).slice(0,6);
+  if(!opts.length)throw new Error('Claude hat keine passenden Lokale gewählt.');kcostAdd('rs',mdl,r.usd||0);
+  return {opts,note:String(J.note||'').slice(0,200),src:`Google Maps ${K.L.length} Lokale · Auswahl Claude`,ts:Date.now(),usd:r.usd||0,model:mdl,eff:r.eff||null,cut:!!J._cut,crit:JSON.parse(JSON.stringify(c)),from:iso(d.from),to:iso(d.to),g:1}}
+ // ohne Google-Schlüssel: Claude mit Websuche
+ const msg=`Etappe: ${place} (${country(st.country).name}), ${iso(d.from)} bis ${iso(d.to)}${st.stay&&st.stay.name?`, Unterkunft: ${st.stay.name}`:''}${base?` (Lage ${base.lat.toFixed(4)}, ${base.lon.toFixed(4)})`:''}.\nWünsche: ${rcPre(c)}. Bewertung Google mindestens: ${c.rt?String(c.rt).replace('.',','):'egal'}. Mindestens ${c.rn||0} Bewertungen. Entfernung zur Unterkunft höchstens ${c.di||2} km.\nSchon gemerkt (nicht wiederholen): ${have.length?have.join('; '):'nichts'}.`;
+ let r;try{r=await aiCallWeb({system:AI_RS_WEB,max:6000,timeout:170000,model:mdl,messages:[{role:'user',content:msg}]},6)}catch(e){e.claude=1;throw e}
+ let J;try{J=aiJson(r.text)}catch(e){J={items:[],_cut:1}}const num=v=>v!=null&&isFinite(+v)?+v:null;
+ const opts=(Array.isArray(J.items)?J.items:[]).map(x=>({name:String(x.name||'').slice(0,90),cu:String(x.cu||'').slice(0,30),cat:RC_CAT.includes(x.cat)?x.cat:'Restaurant',lat:num(x.lat),lon:num(x.lon),gR:num(x.g_rating)!=null&&+x.g_rating<=5?Math.round(+x.g_rating*10)/10:null,gN:num(x.g_count),pl:num(x.price)&&+x.price>=1&&+x.price<=4?Math.round(+x.price):null,hrs:x.hours&&x.hours!=='null'?String(x.hours).slice(0,60):'',why:String(x.why||'').slice(0,240),tip:x.tip&&x.tip!=='null'?String(x.tip).slice(0,200):'',ki:1,
+  ta:num(x.ta_rating)!=null&&+x.ta_rating>=1&&+x.ta_rating<=5?{r:Math.round(+x.ta_rating*10)/10,n:num(x.ta_count),rank:x.ta_rank&&x.ta_rank!=='null'?String(x.ta_rank).slice(0,80):'',url:typeof x.ta_url==='string'&&/tripadvisor\./i.test(x.ta_url)?x.ta_url.slice(0,300):'',src:'ki',ts:Date.now()}:null})).filter(o=>o.name).slice(0,6);
+ if(!opts.length)throw new Error('Claude hat keine passenden Lokale gefunden.');kcostAdd('rs',mdl,r.usd||0);
+ return {opts,note:String(J.note||'').slice(0,200),src:String(J.src||'Websuche').slice(0,60),ts:Date.now(),usd:r.usd||0,model:mdl,eff:r.eff||null,cut:!!J._cut,crit:JSON.parse(JSON.stringify(c)),from:iso(d.from),to:iso(d.to)}}
+// Tripadvisor für die Vorschläge nachholen (Schlüssel bzw. Claude)
+async function rcTa(i){const st=S.stages[i];const R=st&&st.rsug;if(!R||!R.opts)return;const L=R.opts.filter(o=>o.ta==null);if(!L.length||(!taKey()&&!aiKey()))return;const place=rsPlace(i);
+ L.forEach(o=>UI.rsTaBusy.add(o.gid||o.name));rsPgRefresh();
+ try{const r=await taFill(L.map(o=>({name:o.name,where:place+', '+country(st.country).name,lat:o.lat,lon:o.lon})));L.forEach((o,n)=>{o.ta=r.out[n]||{none:Date.now(),src:r.src==='Claude'?'ki':'api'}});R.usd=(R.usd||0)+(r.usd||0);if(r.src)R.src+=` · Tripadvisor ${r.src==='Claude'?'über Claude':'direkt'}`;save()}
+ catch(e){UI.rsErr={k:st.id,m:'Tripadvisor: '+(e.message||e)}}finally{L.forEach(o=>UI.rsTaBusy.delete(o.gid||o.name));rsPgRefresh()}}
+function rsPgRefresh(){const t=UI.stack[UI.stack.length-1];if(t&&t.k==='rsfind'&&!sheetOpen()){UI.keepY=true;render()}}
+function rcSaveSel(i){const st=S.stages[i];const R=st&&st.rsug;const g='rs:'+st.id;if(!R)return;const ks=[...(pickGet(g)||[])].map(Number).filter(k=>R.opts[k]&&!rsIn(i,R.opts[k]));if(!ks.length)return;
+ ks.forEach(k=>{const o=R.opts[k];rsSave(Object.assign({},o,{ta:o.ta&&o.ta.r!=null?o.ta:null}),i,'ki')});UI.picks[g]=null;UI.keepY=true;render();toast(`${ks.length} ${ks.length===1?'Restaurant':'Restaurants'} gemerkt – Etappe ${stageNo()[st.id]} ${esc(pname(st))}.`)}
+// ---------- Heute: „Essen in der Nähe“ ----------
+function rsNowStage(){const t=iso(today());const d=stageAt(t);if(d)return d.i;const fi=typeof focusStage==='function'?focusStage():-1;return fi}
+function rsPos(){return new Promise(res=>{if(!navigator.geolocation||UI.preview)return res(null);navigator.geolocation.getCurrentPosition(p=>res({lat:p.coords.latitude,lon:p.coords.longitude}),()=>res(null),{enableHighAccuracy:true,timeout:9000,maximumAge:300000})})}
+function rsNear(){const i=rsNowStage();const N=UI.rsN||(UI.rsN={f:{open:1,km1:1,rt:1,rn:1}});N.i=i;
+ const fresh=N.list&&Date.now()-N.ts<30*60e3;if(!fresh&&!N.load&&gplKey()){rsNearLoad(false)}rsNearSheet()}
+async function rsNearLoad(force){const N=UI.rsN;if(!N||N.load)return;N.load=1;N.err=null;if(sheetOpen())rsNearSheetRe();
+ try{const p=await rsPos();const i=N.i;const base=rsBase(i);const c=p||base;N.src=p?'gps':'stay';if(!c)throw new Error('Kein Standort und keine Unterkunft bekannt.');
+  const same=N.c&&hav(N.c,c)<0.3&&N.list&&Date.now()-N.ts<30*60e3;if(!same||force){N.list=await rsGNear(c,2000,['restaurant','cafe','meal_takeaway']);N.ts=Date.now()}N.c=c;N.at=new Date()}
+ catch(e){N.err=e.message||String(e)}N.load=0;if(sheetOpen()&&$('#sheet .rsre[data-f=rsNearSheet]'))rsNearSheetRe()}
+const rsNearSheetRe=()=>rsReopen('rsNearSheet',[]);
+function rsNearList(){const N=UI.rsN||{};const i=N.i;const st=S.stages[i];const F=N.f||{};const c=N.c||rsBase(i);const now=UI.preview?(()=>{const x=today();x.setHours(19,30,0,0);return x})():new Date();
+ const mine=st?rsOf(i):[];const L=(N.list||[]).map(x=>{const m=mine.find(f=>(x.gid&&f.gid===x.gid)||norm(f.name)===norm(x.name));return m?Object.assign({},x,{id:m.id,ta:m.ta,my:1}):x});
+ mine.forEach(f=>{if(!L.some(x=>x.id===f.id))L.push(Object.assign({},f,{my:1}))});
+ return L.map(x=>{const km=rsKm(x,c);const o=x.now!=null&&!UI.preview?{on:x.now?1:0,t:x.now?(rsOpen(x,now)||{}).t||'jetzt offen':'jetzt geschlossen'}:rsOpen(x,now);return Object.assign(x,{km,op:o})})
+  .filter(x=>x.km!=null&&(!F.km1||x.km<=1.05)&&x.km<=2.2&&(!F.open||!x.op||x.op.on)&&(!F.rt||x.gR==null||x.gR>=4.3||x.my)&&(!F.rn||(x.gN||0)>=200||x.my))
+  .sort((a,b)=>(rsScore(b)-0.25*b.km)-(rsScore(a)-0.25*a.km))}
+function rsNearSheet(){const N=UI.rsN||{};const i=N.i;const st=S.stages[i];const F=N.f||{};const L=rsNearList();UI.rsNL=L;const top=L.slice(0,N.all?12:5);const t=N.at||new Date();
+ const fns=[{a:'data-a="rsNearNew"',icn:'refresh',t:'Neu suchen'},{a:'data-a="rsNearMap"',icn:'map',t:'Karte'},!taKey()&&aiKey()?{a:'data-a="rsNearTa"',icn:'spark',t:'Tripadvisor',ki:1}:null,st?{a:`data-a="rsPg" data-k="${i}" data-p="r"`,icn:'food',t:`Eure ${rsN(i)}`}:null];
+ const chip=(k,l)=>`<button class="chip ${F[k]?'on':''}" data-a="rsNearF" data-k="${k}">${F[k]?ic('check',12,2.6)+' ':''}${l}</button>`;
+ let b=apFn(fns)+`<div class="rdfl">${chip('open','jetzt geöffnet')}${chip('km1','bis 1 km')}${chip('rt','ab ★ 4,3')}${chip('rn','ab 200 Bewertungen')}</div>`;
+ if(!gplKey())b+=`<div class="card apc"><div class="ddmt">Für „Top in der Nähe“ braucht die App den Google-Schlüssel (Einstellungen → Google-Suche). Eure gemerkten Restaurants dieser Etappe stehen unten.</div></div>`;
+ if(N.load)b+=`<div class="card kb"><div class="small mut"><span class="spin"></span>${N.src==='gps'||!N.list?'Standort und Lokale in der Nähe …':'Lokale in der Nähe …'}</div></div>`;
+ else if(N.err)b+=`<div class="card"><div class="empty small">${esc(N.err)}</div></div>`;
+ if(top.length)b+=`<div class="card apc"><div class="apl"><span class="apt">Top ${top.length} · nach Bewertung und Weg</span></div><div class="rqsec0">${top.map((x,k)=>{const n=L.indexOf(x);return rsRow(x,{a:x.id?`data-a="rsDet" data-k="${esc(x.id)}"`:`data-a="rsPrev" data-k="${n}"`,my:x.my,sub:[x.op?`<span class="${x.op.on?'rdok':'mut'}">${x.op.t}</span>`:'',esc(rsCuOf(x)),rsPl(x)].filter(Boolean).join(' · '),right:`<span class="rdd"><b>${rsDistTxt(x.km)}</b><span>${Math.max(1,Math.round(x.km*1.25*12))} Min</span></span>`})}).join('')}</div></div>`+(L.length>5&&!N.all?`<div class="fbtn" style="margin:-4px 0 12px"><button class="btn gh sm" data-a="rsNearAll">Alle ${Math.min(12,L.length)} zeigen</button></div>`:'');
+ else if(!N.load&&(N.list||!gplKey()))b+=`<div class="card"><div class="empty small">Nichts gefunden – Filter oben lockern.</div></div>`;
+ b+=`<div class="rdhint">${N.list?`Google: ${N.src==='gps'?'ab eurem Standort':'ab der Unterkunft (Standort nicht verfügbar)'} · Stand ${String(t.getHours()).padStart(2,'0')}:${String(t.getMinutes()).padStart(2,'0')} · neue Abfrage erst nach 30 Min oder mit „Neu suchen“.`:''}${st&&rsN(i)?' Eure gemerkten Restaurants stehen mit drin.':''}</div>`;
+ sheet(`<div class="sht">Essen in der Nähe</div>${rsRe('rsNearSheet',[])}${b}`);const tt=UI.preview?today():new Date();
+ rsHdr('food','Essen in der Nähe',[`${dl(tt)} · ${String(t.getHours()).padStart(2,'0')}:${String(t.getMinutes()).padStart(2,'0')}`,N.src==='gps'?'ab eurem Standort':st?'ab '+esc((rsBase(i)||{}).stay||rsPlace(i)):''],'',{f:'rsNearSheet',a:[]})}
+async function rsNearTa(){const L=(UI.rsNL||[]).slice(0,5).filter(x=>!x.ta||x.ta.r==null);if(!L.length)return toast('Tripadvisor ist für die Top 5 schon da.');const st=S.stages[UI.rsN.i];
+ L.forEach(x=>UI.rsTaBusy.add(x.id||x.gid||x.name));rsNearSheetRe();
+ try{const r=await taFill(L.map(x=>({name:x.name,where:rsPlace(UI.rsN.i)+', '+(st?country(st.country).name:''),lat:x.lat,lon:x.lon})));L.forEach((x,n)=>{const v=r.out[n];const src=(UI.rsN.list||[]).find(y=>(x.gid&&y.gid===x.gid)||y.name===x.name);const tgt=x.id?rsById(x.id):src;if(tgt)tgt.ta=v||{none:Date.now(),src:'ki'}});save();toast(`Tripadvisor ergänzt${r.usd?' · Claude '+cents(r.usd):''}.`,3500)}
+ catch(e){toast('Tripadvisor: '+esc(e.message||e))}finally{L.forEach(x=>UI.rsTaBusy.delete(x.id||x.gid||x.name));if(sheetOpen())rsNearSheetRe()}}
+// Vorschau eines Lokals aus „In der Nähe“ bzw. der Karte – mit „Merken“
+function rsPrev(k){const x=(UI.rsNL||[])[+k];if(!x)return;if(x.id)return rsDet(x.id);const i=UI.rsN?UI.rsN.i:rsGuess(x);const st=S.stages[i];const kv=(a,v)=>`<div class="sggr apkv"><span class="k">${a}</span><span class="v">${v}</span></div>`;const T=x.ta||{};
+ const F=[{href:`https://www.google.com/maps/dir/?api=1&destination=${x.lat},${x.lon}`,icn:'nav',t:'Navigieren'},{href:x.gUri||hMaps(x.name),icn:'ext',t:'Google Maps'},{href:T.url||tadv(x.name+' '+rsPlace(i)),icn:'ext',t:'Tripadvisor'}];
+ sheet(`<div class="sht">${esc(x.name)}</div>${apFn(F)}${apBox('Bewertungen',[kv('Google',x.gR!=null?`★ ${r1(x.gR)}${x.gN?' · '+rsNum(x.gN)+' Bewertungen':''}`:'–'),kv('Tripadvisor',T.r!=null?`${r1(T.r)} von 5${T.n?' · '+rsNum(T.n)+' Bewertungen':''}`:'<span class="mut">–</span>')])}${apBox('Jetzt',[kv('Weg',`${rsDistTxt(x.km)} · ${Math.max(1,Math.round(x.km*1.25*12))} Min zu Fuß`),x.op?kv('Geöffnet',`<span class="${x.op.on?'rdok':'mut'}">${x.op.t}</span>`):'',x.oh&&x.oh.w&&x.oh.w.length===7?kv('Zeiten',esc(rsHrsShort(x))):'',rsPl(x)||x.prt?kv('Preis',[rsPl(x),esc(x.prt||'')].filter(Boolean).join(' · ')):''])}
+  ${st?`<div class="fbtn"><button class="btn p" style="flex:1" data-a="rsPrevSave" data-k="${k}">${ic('food',15)}Merken · Etappe ${stageNo()[st.id]} ${esc(pname(st))}</button></div>`:''}`);
+ rsHdr('food',esc(x.name),[[esc(rsCuOf(x)),rsPl(x)].filter(Boolean).join(' · '),'noch nicht gemerkt'],'',{f:'rsPrev',a:[k]})}
+function rsPrevSave(k){const x=(UI.rsNL||[])[+k];if(!x)return;const i=UI.rsN&&S.stages[UI.rsN.i]?UI.rsN.i:rsGuess(x);const r=rsSave(Object.assign({},x,{ta:x.ta&&x.ta.r!=null?x.ta:null}),i,'nah');if(!r)return;UI.keepY=true;render();toast(r.dup?`${esc(r.f.name)} ist schon gemerkt.`:`${esc(r.f.name)} gemerkt.`);if(!shBackDo())closeSheet()}
+// ---------- Einstellungen: Tripadvisor-Schlüssel (optional) ----------
+function taRow(r){const e=taErr();const on=!!taKey();return r('star','Tripadvisor',on?(e&&taErrRecent()?'Fehler':'aktiv'):'über Claude',on?(e&&taErrRecent()?esc(e.m)+' – Claude springt ein':'Bewertung und Anzahl direkt von Tripadvisor; klappt das nicht, springt Claude ein'):'ohne Schlüssel holt Claude Tripadvisor-Bewertung und Anzahl per Websuche','data-a="keyEdit" data-k="ta"')}
+keySheet=(f0=>function(k){if(k!=='ta')return f0.apply(this,arguments);const has=!!taKey();const e=taErr();
+ sheet(`<div class="sht">Tripadvisor</div><div class="mut" style="margin:4px 0 10px;line-height:1.45">Optional. Ohne Schlüssel holt Claude Tripadvisor-Bewertung, Anzahl und Rang per Websuche (je Lokal etwa 1–2 ct). Mit Schlüssel fragt die App die Tripadvisor-Schnittstelle (Terra) direkt – kein Claude nötig. Der Schlüssel bleibt nur auf diesem Gerät.</div>
+ ${fld('kKey','Tripadvisor-Schlüssel','',{type:'password',ph:has?'gespeichert – zum Ändern neu eingeben':'einfügen',attr:'autocomplete="off"'})}
+ <div class="small mut" style="margin:8px 2px 0;line-height:1.45">Anlegen unter tripadvisor.com/developers. Die ersten 1.000 abgerufenen Orte sind einmalig frei, danach kostet jeder Ort. Tripadvisor muss als Quelle genannt werden – die App zeigt „Tripadvisor“ bei jeder Bewertung. Verlangt Tripadvisor eine erlaubte Domain: dstindl.github.io.${e?`<br><span style="color:var(--warn)">Letzter Fehler: ${esc(e.m)} (${fmtDT(e.ts)})</span>`:''}</div>
+ ${btns(`<button class="btn p" style="flex:1" data-a="taKeySave">Speichern</button>`,has?`<button class="btn gh" style="color:var(--err)" data-a="taKeyDel">Entfernen</button>`:`<button class="btn" data-a="close">Abbrechen</button>`)}`)})(keySheet);
+Object.assign(window.KIA,{taKeySave:()=>{const v=String(($('#kKey')||{}).value||'').trim();try{if(v){localStorage.setItem(RS_TA_LS,v);localStorage.removeItem(RS_TA_ERR)}}catch(x){}closeSheet();render();toast(v?'Gespeichert.':'Nichts eingetragen.')},
+ taKeyDel:()=>{try{localStorage.removeItem(RS_TA_LS);localStorage.removeItem(RS_TA_ERR)}catch(x){}closeSheet();render();toast('Schlüssel entfernt – Tripadvisor wieder über Claude.')}});
+// ---------- Aktionen ----------
+Object.assign(window.KIA,{
+ rsPg:(el)=>{const i=+el.dataset.k;const k=el.dataset.p||'r';if(k==='r'&&!rsN(i))return rsAdd(i);rqPage(i,k)},
+ rsAdd:(el)=>rsAdd(+el.dataset.k),rsPick:(el)=>rsPick(el.dataset.k),rsDet:(el)=>rsDet(el.dataset.k),
+ rsNote:(el)=>rsNote(el.dataset.k),rsNoteSave:(el)=>rsNoteSave(el.dataset.k),rsStage:(el)=>rsStage(el.dataset.k),rsStageSet:(el)=>rsStageSet(el.dataset.k,+el.dataset.i),
+ rsDel:(el)=>rsDel(el.dataset.k),rsUpd:(el)=>rsUpd(el.dataset.k),rsTaStage:(el)=>rsTaRun(rsOf(+el.dataset.k).map(f=>f.id)),
+ rsLink:(el)=>rsLink(+el.dataset.k),rsLinkGo:(el)=>rsLinkGo(+el.dataset.k),rsResAdd:(el)=>rsResAdd(el.dataset.k,el.dataset.i),
+ rsMap:(el)=>rsMap(+el.dataset.k),
+ rsKi:(el)=>{const i=+el.dataset.k;const st=S.stages[i];if(!st)return;UI.rc=null;go(UI.tab,[...UI.stack,{k:'rsfind',sid:st.id}])},
+ rcTog:(el)=>{rcSync();const c=UI.rc;if(!c)return;const L=c[el.dataset.g];const v=el.dataset.k;const n=L.indexOf(v);if(n>=0)L.splice(n,1);else L.push(v);el.classList.toggle('on',n<0);rcSave();rcSumUpd()},
+ rcSeg:(el)=>{rcSync();if(!UI.rc)return;UI.rc[el.dataset.g]=el.dataset.k;el.parentElement.querySelectorAll('button').forEach(b=>b.classList.toggle('on',b===el));rcSave();rcSumUpd()},
+ rcRun:(el)=>rcRun(+el.dataset.k),rcEdit:(el)=>{UI.rcOpen=el.dataset.k;UI.keepY=true;render()},rcSave:(el)=>rcSaveSel(+el.dataset.k),
+ rsNear:()=>rsNear(),rsNearNew:()=>{if(!gplKey())return toast('Dafür den Google-Schlüssel unter Einstellungen eintragen.');rsNearLoad(true)},
+ rsNearF:(el)=>{const N=UI.rsN;if(!N)return;N.f[el.dataset.k]=!N.f[el.dataset.k];N.all=0;rsNearSheetRe()},rsNearAll:()=>{if(UI.rsN){UI.rsN.all=1;rsNearSheetRe()}},
+ rsNearMap:()=>{const L=(UI.rsNL||[]).slice(0,UI.rsN&&UI.rsN.all?12:5);rsMap(UI.rsN?UI.rsN.i:-1,L,'Essen in der Nähe',['Top '+L.length])},rsNearTa:()=>rsNearTa(),
+ rsPrev:(el)=>rsPrev(el.dataset.k),rsPrevSave:(el)=>rsPrevSave(el.dataset.k)});
+// ==== /MODUL ui99.js ====
 // ---------- Start ----------
 applyTheme();
 (function start(){let raw=null;try{raw=localStorage.getItem(STORE)}catch(e){}
