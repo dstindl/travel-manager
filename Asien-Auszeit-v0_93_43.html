@@ -2276,6 +2276,11 @@ body.cnmap .rdst{top:calc(110px + env(safe-area-inset-top,0px))}
 .rqs b{font-weight:600;color:var(--ink2)}.rqs .mis{color:var(--warn)}
 .dfree{display:flex;align-items:center;gap:12px;padding:12px 16px;color:var(--ink3);background:none;border:0;width:100%;text-align:left;font:inherit;cursor:pointer}
 .pgnav{display:inline-flex;gap:8px;margin-right:2px}.pgnav .pgx[disabled]{opacity:.35;pointer-events:none}
+/* 0.93_43 Zeitleiste: Teilstrecke antippbar, Ziel-Karte kurz hervorgehoben */
+.tkt .r.mid.tgo{cursor:pointer;border-radius:10px;-webkit-tap-highlight-color:transparent}
+.tkt .r.mid.tgo:active .pl{opacity:.6}
+.card.apleg.apflash{animation:apfl 1.6s ease-out}
+@keyframes apfl{0%,35%{box-shadow:0 0 0 2px var(--acc)}100%{box-shadow:0 0 0 2px transparent}}
 </style></head><body>
 <main id="main"></main>
 <button class="fab" id="fab" data-a="plus" hidden aria-label="Hinzufügen"></button>
@@ -3159,8 +3164,9 @@ function prCands(c){const out=[];S.stages.forEach((st,i)=>{if(st.gap||st.country
    Etappen-Assistent, KI-Zentrale. Arbeitet mit denselben Reisedaten wie 0.81.
    Vor der ersten Änderung eines Tages wird eine Tagessicherung angelegt.
    ====================================================== */
-const APP_VERSION='0.93_42';
+const APP_VERSION='0.93_43';
 const CHANGELOG=[
+ {v:'0.93_43',d:'15.12.2026',items:['Fehler behoben: Gebucht oder bezahlt umschalten (und andere Änderungen) ließ das Pop-up nach oben springen – jetzt bleibt es an der Stelle, an der ihr gerade seid.','Transfer mit mehreren Teilstrecken: In der Zeitleiste „Strecke“ lässt sich jede Teilstrecke antippen – das Pop-up scrollt zur passenden Karte (T10.2 …) und hebt sie kurz hervor.']},
  {v:'0.93_42',d:'15.12.2026',items:['Reisefilm: Transfers aus mehreren Teilstrecken zeigen jede Teilstrecke mit ihrem Verkehrsmittel – z. B. Natai → Koh Mook: Auto auf der Straße bis Kuan Tung Ku Pier, Boot übers Wasser zum Koh Mook Pier, kurze Fahrt auf der Insel. Bisher fuhr das Auto als eine Straße von Ort zu Ort, das Boot fehlte.','Tempo: Kurze Teilstrecken (Boot, Fahrt auf der Insel) bekommen eine feste Zeit von etwa 1,4 s statt in einem Augenblick vorbeizuziehen; die lange Strecke behält ihre bisherige Zeit. Die Film-Geschwindigkeit (Einstellungen) skaliert das mit.','Der Film lädt Straßen jetzt je Teilstrecke (bis zum Pier) statt von Ort zu Ort.']},
  {v:'0.93_41',d:'15.12.2026',items:['Route: Das Karussell ist nur noch Überblick. Ein Tipp auf Unterkunft, Ausflüge, Transfer oder Einreise dreht die Karte nicht mehr um, sondern öffnet ein hohes Pop-up mit demselben Kopf wie alle Seiten. Oben ‹ › für die Etappe davor/danach, ✕ zurück zum Karussell. Pop-ups darin (Ausflug, Preis, Felder) kehren beim Schließen hierher zurück.','Ausflüge als Tagesplan: nach Tagen gruppiert, mit freien Tagen und „Noch ohne Tag“. Jede Zeile zeigt Eintritt oder Tour und die Anfahrt – „Preis fehlt“ fällt auf. Oben die Summe; „Tage planen“ ist durch „Karte“ ersetzt.','Ausflug: eigener Name per Stift (der Google-Name bleibt klein darunter sichtbar). Neue Karte „Kosten & Buchung“: Eintritt, Ticket, Tour inkl. Abholung oder kein Eintritt, Betrag in Landeswährung pro Person oder gesamt, gebucht, bezahlt, Anbieter, Buchungscode. Darunter „Anfahrt“ und die Summe für alle.','Eine bisher als Verkehrsmittel „Tour“ eingetragene Tour steht jetzt unter „Kosten & Buchung“ als Tour inkl. Abholung – mit Preis, Status und Anbieter.','In „Geld“ zählt Eintritt/Ticket/Tour zum Ausflug, die Anfahrt bleibt ein eigener Posten. Übernommene KI-Vorschläge bringen Claudes Eintritt gleich als Preis mit (markiert „KI“).']},
  {v:'0.93_40',d:'14.12.2026',items:['Preis zeigte „–“: Beträge mit Komma oder Tausenderpunkt (z. B. nach „Umrechnen“ 181,21 € oder 5.099.886 ₫) wurden in der Anzeige nicht gelesen – gespeichert und in „Geld“ gezählt waren sie. Jetzt stehen sie überall richtig da, auch bei Unterkunft und in „Euer Transfer“ der Verbindungs-Karte (dort zusätzlich in Euro umgerechnet statt VND als Euro).','Bezahlt einheitlich: Bezahlt ist nur, was ihr ausdrücklich als bezahlt markiert – so wie es „Geld“ schon immer zählt. Bisher zeigte der Schalter bei gebuchten Einträgen ohne Angabe „bezahlt“, während „Geld“ sie unter „Noch zu bezahlen“ führte.','Währung wechseln: Solange die Frage „Betrag umrechnen?“ offen ist, wird nicht gespeichert – erst „Umrechnen“ oder „Nur Währung ändern“ wählen.']},
@@ -13207,6 +13213,18 @@ f3Route=(f0=>function(g,cam,Pw,rm,ci,pi,q,o){const S0=FSEG&&FSEG[ci];if(!S0||!(c
 // auch auf der Länderkarte: mehr Zeit, wenn ein Transfer aus mehreren Teilstrecken besteht
 filmFx=(f0=>function(T,F){try{const sp=FILM_TSP[+F.tsp||3]||1;T.forEach(x=>{if(x.t!=='map'||!(x.mv>0)||x.prev==null||x.prev!==x.i-1)return;const st=S.stages[x.i];const L=st?legsOf(st):[];const lg=filmLeg(st);
  if(L.length<2||!lg||lg.main==='flight')return;const nmv=fsPlanT(x.i,x.mv,x.mv/3);x.dur=(x.dur||0)+(nmv-x.mv);x.mv=nmv})}catch(e){}return f0.apply(this,arguments)})(filmFx);
+// ===================== 0.93_43: Scrollposition beim Umschalten halten · Teilstrecke in der Zeitleiste antippen =====================
+// shSize misst die natürliche Höhe kurz mit top:auto – dabei verliert das Pop-up seine Scrollposition (Sprung nach oben nach gebucht/bezahlt).
+shSize=(f0=>function(){const s=$('#sheet');const y=s?s.scrollTop:0;const r=f0.apply(this,arguments);try{if(s&&y&&s.scrollTop!==y)s.scrollTop=y}catch(e){}return r})(shSize);
+// Zeitleiste „Strecke“: jede Teilstrecke antippbar → scrollt zur Karte T…  dieser Teilstrecke
+trBoxes=(t0=>function(i){let h=t0.apply(this,arguments);try{const st=S.stages[i];if(!st||legsOf(st).length<2)return h;let n=0;
+ h=h.replace(/<div class="r mid">/g,()=>`<div class="r mid tgo" data-a="trSegGo" data-j="${n++}" role="button" aria-label="Zur Teilstrecke ${n}">`)}catch(e){}return h})(trBoxes);
+function trSegGo(el){const j=+el.dataset.j;const sh=el.closest('#sheet');const box=sh||el.closest('#main')||document;const c=[...box.querySelectorAll('.card.apleg')][j];if(!c)return;
+ const red=matchMedia('(prefers-reduced-motion: reduce)').matches?'auto':'smooth';
+ if(sh){const hd=sh.querySelector('.shhead');const off=(hd&&/sticky|fixed/.test(getComputedStyle(hd).position)?hd.offsetHeight:0)+12;sh.scrollTo({top:sh.scrollTop+c.getBoundingClientRect().top-sh.getBoundingClientRect().top-off,behavior:red})}
+ else window.scrollTo({top:scrollY+c.getBoundingClientRect().top-76,behavior:red});
+ c.classList.remove('apflash');void c.offsetWidth;c.classList.add('apflash');clearTimeout(c._fl);c._fl=setTimeout(()=>c.classList.remove('apflash'),1700)}
+Object.assign(window.KIA=window.KIA||{},{trSegGo});
 // ---------- Start ----------
 applyTheme();
 (function start(){let raw=null;try{raw=localStorage.getItem(STORE)}catch(e){}
