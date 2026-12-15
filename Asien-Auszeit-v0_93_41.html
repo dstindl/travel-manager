@@ -2267,6 +2267,15 @@ body.cnmap .rdst{top:calc(110px + env(safe-area-inset-top,0px))}
 /* 0.93_40 Hinweis auf offene Umrechnungs-Frage */
 .fxq.fxqhi{animation:fxqhi .9s ease}
 @keyframes fxqhi{0%,100%{box-shadow:0 10px 30px rgba(0,0,0,.35)}30%{box-shadow:0 0 0 4px var(--acc),0 10px 30px rgba(0,0,0,.35)}60%{box-shadow:0 0 0 2px var(--acc),0 10px 30px rgba(0,0,0,.35)}}
+/* 0.93_41 Ausflüge (A1) und hohe Pop-ups */
+.nmpen{display:inline-flex;align-items:center;justify-content:center;vertical-align:1px;margin-left:8px;color:var(--ink3);background:none;border:0;padding:2px;cursor:pointer}
+.pgh .gnm{grid-column:1/-1;font-size:max(8px,calc(12px - var(--fsd,0px)));color:var(--ink3);margin-top:4px;line-height:1.35}
+.hint2{font-size:max(8px,calc(12.5px - var(--fsd,0px)));color:var(--ink3);margin:8px 2px 0;line-height:1.45}
+.exfree .exam{display:none}
+.exsum .sumr{display:flex;justify-content:space-between;padding:12px 16px;font-weight:600}
+.rqs b{font-weight:600;color:var(--ink2)}.rqs .mis{color:var(--warn)}
+.dfree{display:flex;align-items:center;gap:12px;padding:12px 16px;color:var(--ink3);background:none;border:0;width:100%;text-align:left;font:inherit;cursor:pointer}
+.pgnav{display:inline-flex;gap:8px;margin-right:2px}.pgnav .pgx[disabled]{opacity:.35;pointer-events:none}
 </style></head><body>
 <main id="main"></main>
 <button class="fab" id="fab" data-a="plus" hidden aria-label="Hinzufügen"></button>
@@ -3150,8 +3159,9 @@ function prCands(c){const out=[];S.stages.forEach((st,i)=>{if(st.gap||st.country
    Etappen-Assistent, KI-Zentrale. Arbeitet mit denselben Reisedaten wie 0.81.
    Vor der ersten Änderung eines Tages wird eine Tagessicherung angelegt.
    ====================================================== */
-const APP_VERSION='0.93_40';
+const APP_VERSION='0.93_41';
 const CHANGELOG=[
+ {v:'0.93_41',d:'15.12.2026',items:['Route: Das Karussell ist nur noch Überblick. Ein Tipp auf Unterkunft, Ausflüge, Transfer oder Einreise dreht die Karte nicht mehr um, sondern öffnet ein hohes Pop-up mit demselben Kopf wie alle Seiten. Oben ‹ › für die Etappe davor/danach, ✕ zurück zum Karussell. Pop-ups darin (Ausflug, Preis, Felder) kehren beim Schließen hierher zurück.','Ausflüge als Tagesplan: nach Tagen gruppiert, mit freien Tagen und „Noch ohne Tag“. Jede Zeile zeigt Eintritt oder Tour und die Anfahrt – „Preis fehlt“ fällt auf. Oben die Summe; „Tage planen“ ist durch „Karte“ ersetzt.','Ausflug: eigener Name per Stift (der Google-Name bleibt klein darunter sichtbar). Neue Karte „Kosten & Buchung“: Eintritt, Ticket, Tour inkl. Abholung oder kein Eintritt, Betrag in Landeswährung pro Person oder gesamt, gebucht, bezahlt, Anbieter, Buchungscode. Darunter „Anfahrt“ und die Summe für alle.','Eine bisher als Verkehrsmittel „Tour“ eingetragene Tour steht jetzt unter „Kosten & Buchung“ als Tour inkl. Abholung – mit Preis, Status und Anbieter.','In „Geld“ zählt Eintritt/Ticket/Tour zum Ausflug, die Anfahrt bleibt ein eigener Posten. Übernommene KI-Vorschläge bringen Claudes Eintritt gleich als Preis mit (markiert „KI“).']},
  {v:'0.93_40',d:'14.12.2026',items:['Preis zeigte „–“: Beträge mit Komma oder Tausenderpunkt (z. B. nach „Umrechnen“ 181,21 € oder 5.099.886 ₫) wurden in der Anzeige nicht gelesen – gespeichert und in „Geld“ gezählt waren sie. Jetzt stehen sie überall richtig da, auch bei Unterkunft und in „Euer Transfer“ der Verbindungs-Karte (dort zusätzlich in Euro umgerechnet statt VND als Euro).','Bezahlt einheitlich: Bezahlt ist nur, was ihr ausdrücklich als bezahlt markiert – so wie es „Geld“ schon immer zählt. Bisher zeigte der Schalter bei gebuchten Einträgen ohne Angabe „bezahlt“, während „Geld“ sie unter „Noch zu bezahlen“ führte.','Währung wechseln: Solange die Frage „Betrag umrechnen?“ offen ist, wird nicht gespeichert – erst „Umrechnen“ oder „Nur Währung ändern“ wählen.']},
  {v:'0.93_39',d:'14.12.2026',items:['Dokumente: Die Karte „Dokumente“ steht jetzt auch in der Routen-Ansicht auf der Rückseite der Etappenkarte (Weiterreise und Unterkunft) – bisher nur auf der einzelnen Etappen-Seite, daher war ein angehängtes Dokument dort nicht zu sehen. Gespeichert war es.','„Dokument anhängen“ zusätzlich im Menü „Mehr“ von Transfer, Unterkunft und Ausflug.','Vorschaubilder in der Liste ohne darübergelegtes Symbol.']},
  {v:'0.93_38',d:'14.12.2026',items:['Dokumente ohne KI: Transfer, Unterkunft und Ausflug haben eine Karte „Dokumente“. Dort hängt ihr Fotos, Screenshots oder PDFs an – z. B. einen Chatverlauf mit der Agentur. Ein Dokument kann an mehreren Stellen hängen (Transfer und Ausflug), wird aber nur einmal gespeichert; jede Seite zeigt „auch an …“.','Beim Anhängen: Name ändern und Ziele ankreuzen – vorgeschlagen sind Unterkunft, Transfer und Ausflüge der Etappen drumherum, weitere über „Andere Etappe wählen“.','Ansicht im Vollbild: lange Screenshots scrollen, zweimal tippen vergrößert, Teilen/Öffnen, Umbenennen, an weitere anhängen, von hier lösen oder überall löschen (mit Rückgängig). Unten steht, woran es hängt – antippen springt hin.','Eingelesene Buchungsbestätigungen stehen mit in der Karte. Im Einlesen-Blatt gibt es „Nur anhängen – ohne KI“, und findet Claude nichts, bietet die App „Als Dokument anhängen“ an. Beim Teilen an die App gibt es das Ziel „Dokument“.','Dokumente gehen über den verschlüsselten Abgleich auf das zweite Handy.','Verbindungs-Karte: Bei „Euer Transfer“ stehen die Bubbles eurer Teilstrecken (T12.1 …) jetzt kräftig mit Namen über dem Weg statt blass.','Fehler behoben: „Einlesen“ auf der Transfer-Seite schrieb „Für Unterkunft“ und übernahm die Buchung in die Unterkunft statt in den Transfer.']},
@@ -13015,6 +13025,135 @@ Object.assign(window.KIA=window.KIA||{},{
 document.addEventListener('click',e=>{const q=document.getElementById('fxq');if(!q)return;const b=e.target.closest&&e.target.closest('[data-a]');if(!b||q.contains(b))return;
  if(!/save|Save|apply|Apply/.test(b.dataset.a||''))return;e.preventDefault();e.stopPropagation();e.stopImmediatePropagation();
  q.classList.remove('fxqhi');void q.offsetWidth;q.classList.add('fxqhi');toast('Erst wählen: „Umrechnen“ oder „Nur Währung ändern“.',3500)},true);
+// ===================== 0.93_41 · Ausflüge neu (A1) · Details im hohen Pop-up statt umgedrehter Karte =====================
+// 1) Das Karussell ist nur noch Überblick: Tipp auf Leiste oder Zeile öffnet ein hohes Pop-up (Unterkunft, Transfer, Ausflüge, Einreise)
+//    mit demselben Kopf wie alle Seiten und ‹ › zur Etappe davor/danach. Kinder-Pop-ups kehren beim Schließen hierher zurück.
+// 2) Ausflüge: eine Liste nach Tagen (freie Tage, „Noch ohne Tag“), je Zeile Preis und Anfahrt.
+// 3) Ausflug: eigener Name (Google-Name bleibt sichtbar), „Kosten & Buchung“ (Eintritt / Ticket / Tour inkl. Abholung / kein Eintritt,
+//    pro Person oder gesamt, gebucht, bezahlt), „Anfahrt“ (der bisherige Transfer zum Ausflug) und die Summe.
+//    Daten: p.ex = {kind,cost,cur,per:'p'|'g',status,paid,op,code,est}; eine alte „Tour“ als Transfer wird zu p.ex (kind 'tour').
+const EX_KIND={entry:'Eintritt',ticket:'Ticket',tour:'Tour inkl. Abholung',free:'kein Eintritt'};
+function exNormTour(p){const t=p&&p.tt;if(!t||t.mode!=='tour'||p.ex)return false;
+ p.ex={kind:'tour',cost:t.cost,cur:t.cur,per:'g',status:t.status||'offen',paid:t.paid===true?true:undefined,op:t.op,code:t.code,est:t.costEst?1:undefined,dep:t.dep,from:t.from,note:t.note};
+ Object.keys(p.ex).forEach(k=>{if(p.ex[k]==null||p.ex[k]==='')delete p.ex[k]});delete p.tt;return true}
+save=(s0=>function(){try{(S.places||[]).forEach(exNormTour)}catch(e){}return s0.apply(this,arguments)})(save);
+setTimeout(()=>{try{let ch=false;(S.places||[]).forEach(p=>{if(exNormTour(p))ch=true});if(ch)save()}catch(e){}},600);
+const exE=p=>p&&p.ex||null;
+function exTotal(p){const E=exE(p);if(!E)return null;if(E.kind==='free')return 0;const a=numOf(E.cost);if(a==null)return null;return toEUR(a*(E.per==='p'?paxN():1),E.cur||'EUR')}
+const exAmt=E=>{const a=numOf(E&&E.cost);return a==null?'':`${fmtCur(a,E.cur||'EUR')}${E.per==='p'?' p. P.':''}`};
+function exSt(p){const E=exE(p);if(E){if(E.status==='gebucht')return E.paid===true?'bezahlt':'gebucht';if(E.kind==='free')return 'ohne';if(numOf(E.cost)!=null)return 'offen'}
+ if(p.tt&&p.tt.status==='gebucht')return rqBk(p.tt);return p.planned?'ohne':'offen'}
+function exSub(p,i){const E=exE(p);const P=[];
+ if(E&&E.kind==='free')P.push('kein Eintritt');else if(E&&numOf(E.cost)!=null)P.push(`${EX_KIND[E.kind]||'Eintritt'} <b>${esc(exAmt(E))}</b>${E.est?' <span class="kif">KI</span>':''}`);else P.push('<span class="mis">Preis fehlt</span>');
+ if(!(E&&E.kind==='tour')){const t=p.tt;if(t){const v=eurOf(t);P.push(`${esc(ttModeL(t.mode))}${v!=null?' ≈ '+eur(v):''}`)}else{let lt='';try{lt=i>=0?lvTxt(p,i):''}catch(e){}if(lt)P.push(esc(lt.replace(/^ca\. /,'')))}}
+ return P.join(' · ')}
+const exSum=p=>{const a=exTotal(p),b=p.tt?eurOf(p.tt):null;return a==null&&b==null?null:(a||0)+(b||0)};
+// Status in Route und Karte: aus „Kosten & Buchung“ (ohne Preis bleibt es wie bisher: mit Tag grau, ohne Tag offen)
+rqInfo=(f0=>function(i){const I=f0.apply(this,arguments);try{I.E.forEach(e=>{e.s=exSt(e.x)});const P=[I.U,I.W].filter(v=>v!=null);
+ const done=P.every(v=>v!=='offen')&&!I.free.length&&I.E.every(e=>e.s!=='offen')&&(!I.EN||I.EN.dn===I.EN.n);const any=P.some(v=>v!=='offen')||I.E.some(e=>e.s==='gebucht'||e.s==='bezahlt')||!!(I.EN&&I.EN.dn>0);I.lv=done?2:any?1:0}catch(e){}return I})(rqInfo);
+rqExRow=function(x,s){const v=exSum(x);return rqRow({icn:'pin',t:esc(x.name),s:`${x.planned?dl(pd(x.planned)):'noch ohne Tag'}${v?' · '+eur(v):''}`,st:s,a:`data-a="place" data-k="${x.id}"`})};
+// ---------- Ausflüge nach Tagen ----------
+const exRow=(p,i)=>rqRow({icn:'pin',t:esc(p.name),s:exSub(p,i),st:exSt(p),a:`data-a="place" data-k="${p.id}"`});
+function exDays(i){const d=stagesDated()[i];const E=exOf(i);if(!d)return '';const days=[];for(let k=0;k<=d.nights;k++)days.push(iso(addDays(d.from,k)));
+ const by={};E.forEach(p=>{const k=p.planned&&days.includes(p.planned)?p.planned:'_';(by[k]=by[k]||[]).push(p)});let free=new Set();try{free=new Set(rqInfo(i).free||[])}catch(e){}
+ const G=(lab,body)=>`<div class="card apc exday"><div class="apl"><span class="apt">${lab}</span></div><div class="rqsec0">${body}</div></div>`;let h='';
+ days.forEach((dy,n)=>{const L=by[dy]||[];if(!L.length&&!free.has(dy))return;const lab=`${dl(pd(dy))}${n===0?' · Ankunft':n===d.nights?' · Abreise':''}${L.length?'':' · frei'}`;
+  h+=G(lab,L.length?L.map(p=>exRow(p,i)).join(''):`<button class="dfree" data-a="sgExFind" data-k="${i}">${ic('plus',16)}<span>Ausflug für diesen Tag</span></button>`)});
+ if(by._)h+=G('Noch ohne Tag',by._.map(p=>exRow(p,i)).join(''));
+ return h||G('Ausflüge','<div class="rqemp">Noch keine Ausflüge geplant.</div>')}
+function exHead(i){const E=exOf(i);let fr=0;try{fr=(rqInfo(i).free||[]).length}catch(e){}const sm=E.reduce((a,p)=>a+(exSum(p)||0),0);
+ return `${E.length} ${E.length===1?'Ausflug':'Ausflüge'}${sm>0.5?' · ≈ '+eur(sm):''}${fr?` · ${fr} ${fr===1?'Tag':'Tage'} frei`:''}`}
+rqBack=(r0=>function(i,k){const h=r0.apply(this,arguments);if(k!=='a')return h;try{const w=document.createElement('div');w.innerHTML=h;const f=w.querySelector('.rqback');if(!f)return h;
+ const st=S.stages[i];const s=f.querySelector('.aphS');if(s)s.textContent=exHead(i);
+ const t=[...f.querySelectorAll('.apf .apfb')].find(b=>b.dataset.a==='step');if(t){t.dataset.a='mapAt';t.dataset.k='E:'+st.id;delete t.dataset.s;t.innerHTML=`${ic('map',18,1.9)}<span>Karte</span>`}
+ const bd=f.querySelector(':scope > .rqbody')||f;[...bd.children].filter(c=>c.classList.contains('card')&&!c.classList.contains('rqhc')&&!c.classList.contains('apf')).forEach(c=>c.remove());bd.insertAdjacentHTML('beforeend',exDays(i));return w.innerHTML}catch(e){console.warn('Ausflüge',e);return h}})(rqBack);
+// Karte: alle Ausflüge der Etappe
+mapTarget=(m0=>function(el){const k=String(el.dataset.k||'');if(k.slice(0,2)!=='E:')return m0.apply(this,arguments);const i=S.stages.findIndex(s=>s.id===k.slice(2));if(i<0)return null;
+ const B=stageLL(i);const pts=[B].concat(exOf(i).filter(p=>p.lat!=null).map(p=>[+p.lat,+p.lon])).filter(okLL);if(!pts.length)return null;return {ll:pts[0],b:pts.length>1?pts:null,z:12,c:S.stages[i].country,force:{ex:true}}})(mapTarget);
+// ---------- Geld: Eintritt/Ticket/Tour zählt zum Ausflug, die Anfahrt bleibt eigener Posten ----------
+caItems=(c0=>function(){const L=c0.apply(this,arguments);try{L.forEach(x=>{if(x.k!=='a'||x.tt)return;const p=byId(x.id);const E=exE(p);if(!E)return;
+ if(E.kind==='free'){x.fix=null;x.plan=0;x.paid=false;x.est=[0,0,0];return}const v=exTotal(p);if(v==null)return;const bk=E.status==='gebucht';x.fix=bk?v:null;x.plan=bk?null:v;x.paid=bk&&E.paid===true})}catch(e){}return L})(caItems);
+g5Booked=(b0=>function(x){try{if(x&&x.k==='a'&&!x.tt){const p=byId(x.id);if(p&&p.ex)return p.ex.status==='gebucht'}}catch(e){}return b0.apply(this,arguments)})(g5Booked);
+// KI-Vorschläge: Claudes Eintritt landet als Preis (markiert „KI“) statt nur in der Notiz
+exDo=(f0=>async function(){const A=UI.exAsk;const st=A&&S.stages[A.i];const R=st&&st.esug;const before=new Set(S.places.map(p=>p.id));const r=await f0.apply(this,arguments);
+ try{if(R&&Array.isArray(R.opts)){let ch=false;S.places.filter(p=>!before.has(p.id)&&!p.ex).forEach(p=>{const o=R.opts.find(o=>o&&plNorm(o.name)===plNorm(p.name));if(!o)return;
+  if(o.per==='free'){p.ex={kind:'free',est:1};ch=true}else if(o.raw&&o.raw[0]){const [a,b,cur]=o.raw;p.ex={kind:/tour/i.test(o.kind||'')?'tour':'entry',cost:String(Math.round((+a+(+b||+a))/2)),cur:cur||'EUR',per:o.per==='group'?'g':'p',status:'offen',est:1};ch=true}});if(ch){save();render()}}}catch(e){}return r})(exDo);
+// ---------- Ausflug-Seite: Name, Kosten & Buchung, Anfahrt, Summe ----------
+function plBack(id){const B=UI.shBack[UI.shBack.length-1];if(B&&B.re&&B.re.f==='placeSheet')UI.shBack.pop();const b0=UI.shBacking;UI.shBacking=true;try{placeSheet(id)}finally{UI.shBacking=b0}}
+function plRefresh(id){const s=$('#sheet');const sc=s?[s,...s.querySelectorAll('.shs,.twa')]:[];const ys=sc.map(e=>e.scrollTop);const b0=UI.shBacking;UI.shBacking=true;try{placeSheet(id)}finally{UI.shBacking=b0}
+ const s2=$('#sheet');if(s2)[s2,...s2.querySelectorAll('.shs,.twa')].forEach((e,n)=>{if(ys[n])e.scrollTop=ys[n]})}
+placeSheet=(p0=>function(id){const r=p0.apply(this,arguments);try{exPage(id)}catch(e){console.warn('Ausflug',e)}return r})(placeSheet);
+function exPage(id){const p=byId(id);const sh=$('#sheet');if(!p||!sh||!sheetOpen())return;const ph=sh.querySelector('.shhead .pgh');if(!ph)return;
+ const t=ph.querySelector('.t');if(t&&!t.querySelector('.nmpen'))t.insertAdjacentHTML('beforeend',`<button class="nmpen" data-a="plRen" data-k="${esc(id)}" aria-label="Name ändern">${ic('pen',15)}</button>`);
+ if(p.nameG&&p.nameG!==p.name&&!ph.querySelector('.gnm'))ph.insertAdjacentHTML('beforeend',`<div class="gnm">laut Google: ${esc(p.nameG)}</div>`);
+ const k=exStageIdx(p);if(k<0||sh.querySelector('.exkb'))return;const E=exE(p)||{};const tt=p.tt;
+ const a=`data-a="exTg" data-k="${esc(id)}"`;const pv=E.kind==='free'?'kein Eintritt':numOf(E.cost)!=null?`${E.est?'≈ ':''}${esc(exAmt(E))}${(E.cur||'EUR')!=='EUR'||E.per==='p'?` <span class="mut">≈ ${eur(exTotal(p))}</span>`:''}${E.est?' <span class="kif">KI</span>':''}`:'–';
+ const kb=`<div class="exkb">${apBox('Kosten & Buchung',[sgGr(E.kind==='tour'?'Tour inkl. Abholung':E.kind==='ticket'?'Ticket':'Eintritt / Ticket',pv,`data-a="exPr" data-k="${esc(id)}"`,pv==='–'),
+  `<div class="sggr tg"><span class="k">Gebucht</span>${sgTg2(a,'status',E.status==='gebucht','gebucht')}</div>`,`<div class="sggr tg"><span class="k">Bezahlt</span>${sgTg2(a,'paid',E.paid===true,'bezahlt')}</div>`,
+  sgGr('Anbieter',E.op?esc(E.op):'–',`data-a="exFld" data-k="${esc(id)}" data-f="op"`,!E.op),sgGr('Buchungscode',E.code?esc(E.code):'–',`data-a="exFld" data-k="${esc(id)}" data-f="code"`,!E.code)])}</div>`;
+ let lt='';try{lt=lvTxt(p,k)}catch(e){}const tv=tt?eurOf(tt):null;const K=p.ttKi&&p.ttKi.opts&&!tt?p.ttKi.opts[p.ttKi.best]:null;const ta=`data-a="ttEdit" data-k="${esc(id)}"`;
+ const an=E.kind==='tour'?apBox('Anfahrt',[`<div class="sggr apinfo">In der Tour enthalten – Abholung durch den Anbieter.</div>`]):
+  apBox('Anfahrt',[sgGr('Verkehrsmittel',tt?esc(ttModeL(tt.mode)):'–',ta,!tt),sgGr('Preis',tt&&tv!=null?`${tt.costEst?'≈ ':''}${esc(cost$(tt))}${tt.status==='gebucht'?' · gebucht':''}${tt.costEst?' <span class="kif">KI</span>':''}`:K?`≈ ${eur(toEUR(ttMid(K),K.cur))} <span class="kif">KI</span>`:'–',ta,!(tt&&tv!=null)&&!K),
+   lt?apInfoKV(`ab ${esc(ttFrom(k)||'Unterkunft')}`,esc(lt.replace(/^ca\. /,''))):'',apRow('spark','Preise vergleichen','Grab, Taxi, Roller, Fahrer – die KI rechnet',ta,'ki')]);
+ const sm=exSum(p);const sum=sm!=null&&sm>0.5?`<div class="card apc exsum"><div class="sumr"><span>Gesamt ${esc(paxTxt())}</span><span class="num">≈ ${eur(sm)}</span></div></div>`:'';
+ const pl=[...sh.querySelectorAll(':scope > .card.apc')].find(c=>/^(Planung|Angaben)$/.test((c.querySelector('.apt')||{}).textContent||''));sh.querySelectorAll(':scope > .ttc').forEach(e=>e.remove());
+ const at=pl||sh.querySelector(':scope > .apf');if(at)at.insertAdjacentHTML('afterend',kb+an+sum);const gz=sh.querySelector('#gzw');const doc=sh.querySelector('.atbox');if(gz&&doc)doc.before(gz)}
+// Preis-Pop-up
+function exPr(id){const p=byId(id);if(!p)return;const E=exE(p)||{};const kind=E.kind||'entry';UI.exPr={id};
+ sheet(`<div class="sht">Eintritt / Ticket</div><div class="mut" style="margin:4px 0 12px">${esc(p.name)} · ${esc(paxTxt())}</div><div class="fpb${kind==='free'?' exfree':''}" id="exPb">${seg('exK',[['entry','Eintritt'],['ticket','Ticket'],['tour','Tour'],['free','kein Eintritt']],kind)}
+  <div class="exam"><div style="height:12px"></div>${money('exA',E.cost,E.cur||curDefault(p.country),'Betrag')}<div style="height:10px"></div>${seg('exP',[['p','pro Person'],['g','gesamt']],E.per||'p')}</div><div class="hint2" id="exH"></div></div>
+  ${btns(`<button class="btn p" style="flex:1" data-a="exPrOk" data-k="${esc(id)}">Übernehmen</button>`,`<button class="btn" data-a="exPrNo" data-k="${esc(id)}">Abbrechen</button>`)}`);
+ try{$('#sheet').classList.add('fpsh');shSize()}catch(e){}const sh=$('#sheet');const upd=()=>setTimeout(exPrHint,0);sh.addEventListener('input',upd);sh.addEventListener('click',upd);sh.addEventListener('change',upd);exPrHint()}
+function exPrHint(){const h=$('#exH');const b=$('#exPb');if(!h||!b)return;const k=gv('exK')||'entry';b.classList.toggle('exfree',k==='free');
+ if(k==='free'){h.textContent='Kein Eintritt – zählt mit 0 €.';return}const a=numOf(fv('exA'));const cur=fv('exA_cur')||'EUR';const per=gv('exP')||'p';
+ if(a==null){h.textContent=k==='tour'?'Bei einer Tour mit Abholung entfällt die Anfahrt.':'';return}const n=per==='p'?paxN():1;const tot=a*n;const e=toEUR(tot,cur);
+ h.textContent=`${per==='p'?`= ${fmtCur(tot,cur)} ${paxTxt()}`:fmtCur(tot,cur)}${cur!=='EUR'&&e!=null?` · ≈ ${eur(e)}`:''}${k==='tour'?' · die Anfahrt entfällt':''}`}
+function exPrOk(id){const p=byId(id);if(!p)return;const k=gv('exK')||'entry';const E=Object.assign({},p.ex||{});E.kind=k;
+ if(k==='free'){delete E.cost;delete E.cur;delete E.per}else{const v=fv('exA');if(v&&numOf(v)!=null){E.cost=v;E.cur=fv('exA_cur')||'EUR';E.per=gv('exP')||'p'}else{delete E.cost}}
+ delete E.est;if(!E.status)E.status='offen';Object.keys(E).forEach(x=>{if(E[x]==null||E[x]==='')delete E[x]});p.ex=E;if(k==='tour'&&p.tt&&p.tt.status!=='gebucht')delete p.tt;save();plBack(id);toast('Preis gespeichert.')}
+// Name ändern (Google-Name bleibt erhalten und sichtbar)
+function plRen(id){const p=byId(id);if(!p)return;sheet(`<div class="sht">Name</div><div class="fpb">${fld('fpA','Name',p.name,{})}${p.nameG&&p.nameG!==p.name?`<div class="hint2">Laut Google: <b>${esc(p.nameG)}</b></div>`:'<div class="hint2">Der bisherige Name bleibt als „laut Google“ sichtbar.</div>'}</div>
+  ${btns(`<button class="btn p" style="flex:1" data-a="plRenOk" data-k="${esc(id)}">Übernehmen</button>`,p.nameG&&p.nameG!==p.name?`<button class="btn" data-a="plRenReset" data-k="${esc(id)}">Zurücksetzen</button>`:`<button class="btn" data-a="plRenNo" data-k="${esc(id)}">Abbrechen</button>`)}`);try{$('#sheet').classList.add('fpsh');shSize()}catch(e){}}
+// Anbieter / Buchungscode
+function exFld(id,f){const p=byId(id);if(!p)return;const E=exE(p)||{};sheet(`<div class="sht">${f==='op'?'Anbieter':'Buchungscode'}</div><div class="fpb">${fld('fpA',f==='op'?'Anbieter':'Buchungscode',E[f],{ph:f==='op'?'z. B. Agentur, Guide':''})}</div>
+  ${btns(`<button class="btn p" style="flex:1" data-a="exFldOk" data-k="${esc(id)}" data-f="${f}">Übernehmen</button>`,`<button class="btn" data-a="exPrNo" data-k="${esc(id)}">Abbrechen</button>`)}`);try{$('#sheet').classList.add('fpsh');shSize()}catch(e){}}
+plMenu=(m0=>function(id){const r=m0.apply(this,arguments);try{const c=$('#sheet .card');if(c&&byId(id)&&!c.querySelector('[data-a=plRen]')){const d=[...c.querySelectorAll('.row')].find(x=>/--err/.test(x.innerHTML));const h=row({icn:'pen',t:'Umbenennen',s:'eigener Name, Google-Name bleibt',a:`data-a="plRen" data-k="${esc(id)}"`});if(d)d.insertAdjacentHTML('beforebegin',h);else c.insertAdjacentHTML('beforeend',h)}}catch(e){}return r})(plMenu);
+// ---------- Hohe Pop-ups statt umgedrehter Karte ----------
+const RQ_IC={u:'bed',t:'trf',ta:'trf',a:'pin',e:'flag'};
+function rqSeq(k){const O=stagesDated().filter(d=>!d.gap).map(d=>d.i);if(k==='t'||k==='ta'){const L=[];if(O.length&&rqHas(O[0],'ta'))L.push([O[0],'ta']);O.forEach(i=>{if(rqHas(i,'t'))L.push([i,'t'])});return L}return O.filter(i=>rqHas(i,k)).map(i=>[i,k])}
+function rqNb(i,k,d){const L=rqSeq(k);const n=L.findIndex(x=>x[0]===i&&x[1]===k);return n<0?null:L[n+d]||null}
+function rqPage(i,k){i=+i;const st=S.stages[i];if(!st||!rqHas(i,k))return;const w=document.createElement('div');w.innerHTML=rqBack(i,k);const f=w.querySelector('.rqback');if(!f)return;
+ const hc=f.querySelector('.rqhc');const T=(hc&&hc.querySelector('.aphT')||{}).innerHTML||'';const sub=(hc&&hc.querySelector('.aphS')||{}).textContent||'';const wc=k==='t'||k==='ta';
+ const fn=hc&&hc.querySelector('.apf');const mb=hc&&typeof APM_SEL!=='undefined'?hc.querySelector(APM_SEL):null;const mbH=mb?`<span class="rqmb" hidden>${mb.outerHTML}</span>`:'';const hd0=f.querySelector(':scope > .rqhd');if(hd0)hd0.remove();if(hc){if(fn)hc.replaceWith(fn);else hc.remove()}const bd=f.querySelector(':scope > .rqbody');if(bd)bd.replaceWith(...bd.childNodes);
+ let meta=sub.split(' · ').map(x=>x.trim()).filter(Boolean).map(esc);if(k==='u'||k==='a'||k==='e')meta=[`${stageNo()[st.id]} ${esc(pname(st))}`].concat(meta);
+ sheet(`<div class="sht">${T.replace(/<[^>]+>/g,'')}</div><span class="rqpgm" data-i="${i}" data-k="${k}" hidden></span>${mbH}${f.innerHTML}`);
+ try{const sh=$('#sheet');const hd=sh.querySelector('.shhead');const t0=hd&&hd.querySelector('.sht');if(t0){const H=document.createElement('div');H.innerHTML=apPgh(RQ_IC[k]||'pin',T,meta,wc?'w':k==='a'?'ex':'');const ph=H.firstElementChild;ph.classList.add('shpg');ph.setAttribute('data-shh','1');ph.querySelector('.t').classList.add('sht');t0.replaceWith(ph)}
+  const bar=hd&&hd.querySelector('.shbar2');if(bar&&!bar.querySelector('.pgnav')){const x=bar.querySelector('.pgx');const pv=rqNb(i,k,-1),nx=rqNb(i,k,1);
+   x.insertAdjacentHTML('beforebegin',`<span class="pgnav"><button class="pgx" data-a="rqPgNav" data-d="-1" aria-label="Etappe davor" ${pv?'':'disabled'}>${ic('chevl',18,2.2)}</button><button class="pgx" data-a="rqPgNav" data-d="1" aria-label="Etappe danach" ${nx?'':'disabled'}>${ic('chev',18,2.2)}</button></span>`)}
+  sh.classList.add('rqsh');shSize();if(typeof shStack==='function')shStack();atHydrate(sh)}catch(e){console.warn(e)}
+ UI.shRe={f:'rqPage',a:[i,k]}}
+function rqRefresh(){const m=$('#sheet .rqpgm');if(!m||!sheetOpen())return;const s=$('#sheet');const sc=[s,...s.querySelectorAll('.shs,.twa')];const ys=sc.map(e=>e.scrollTop);const b0=UI.shBacking;UI.shBacking=true;
+ try{rqPage(+m.dataset.i,m.dataset.k)}finally{UI.shBacking=b0}const s2=$('#sheet');[s2,...s2.querySelectorAll('.shs,.twa')].forEach((e,n)=>{if(ys[n])e.scrollTop=ys[n]})}
+// nach jeder Änderung (render) bleibt das Pop-up aktuell
+render=(r0=>function(){const r=r0.apply(this,arguments);try{if(!UI.rqRef&&sheetOpen()&&$('#sheet .rqpgm')){UI.rqRef=1;Promise.resolve().then(()=>{UI.rqRef=0;rqRefresh()})}}catch(e){}return r})(render);
+// Ein Kind-Pop-up (Ausflug, Preis, Formular …) schließt → zurück zur Ebene darunter, solange das Etappen-Pop-up die Basis ist.
+// ✕, Navigation auf eine andere Seite und das Etappen-Pop-up selbst schließen wie gewohnt.
+closeSheet=(c0=>function(how){const bk=UI.shBack||[];const base=bk.length&&bk[0].re&&bk[0].re.f==='rqPage';const self=sheetOpen()&&!!$('#sheet .rqpgm');const stop=UI.rqStop||UI.rqNav||how==='pop';UI.rqStop=false;
+ if(base&&!self&&!stop&&sheetOpen()&&typeof shBackDo==='function'&&shBackDo())return;return c0.apply(this,arguments)})(closeSheet);
+go=(g0=>function(){UI.rqNav=true;try{return g0.apply(this,arguments)}finally{UI.rqNav=false}})(go);
+{const c0=KIA.shCloseAll;KIA.shCloseAll=function(){UI.rqStop=true;try{return c0.apply(this,arguments)}finally{UI.rqStop=false}}}
+{const f0=KIA.rqFlip;KIA.rqFlip=function(el){const k=el.dataset.k||null;if(!k||RBQ.flip)return f0.apply(this,arguments);const i=rqIdx();if(i<0)return;rqPage(i,k)}}
+Object.assign(window.KIA=window.KIA||{},{
+ rqPgNav:(el)=>{const m=$('#sheet .rqpgm');if(!m)return;const N=rqNb(+m.dataset.i,m.dataset.k,+el.dataset.d);if(!N)return;RBQ.id=S.stages[N[0]].id;UI.keepY=true;render();const b0=UI.shBacking;UI.shBacking=true;try{rqPage(N[0],N[1])}finally{UI.shBacking=b0}},
+ exPr:(el)=>exPr(el.dataset.k),exPrOk:(el)=>exPrOk(el.dataset.k),exPrNo:(el)=>plBack(el.dataset.k),
+ exTg:(el)=>{const p=byId(el.dataset.k);if(!p)return;const E=p.ex=Object.assign({kind:'entry'},p.ex||{});const f=el.dataset.f,v=el.dataset.v;if(f==='status'){E.status=v;if(v!=='gebucht')delete E.paid}else{E.paid=v==='1';if(E.paid&&E.status!=='gebucht')E.status='gebucht'}save();plRefresh(p.id);
+  toast(f==='status'?(v==='gebucht'?'Als gebucht markiert.':'Wieder offen.'):(v==='1'?'Als bezahlt markiert.':'Als nicht bezahlt markiert.'))},
+ exFld:(el)=>exFld(el.dataset.k,el.dataset.f),exFldOk:(el)=>{const p=byId(el.dataset.k);if(!p)return;const v=(fv('fpA')||'').trim();const E=p.ex=Object.assign({kind:'entry'},p.ex||{});if(v)E[el.dataset.f]=v.slice(0,80);else delete E[el.dataset.f];save();plBack(p.id)},
+ plRen:(el)=>plRen(el.dataset.k),plRenNo:(el)=>plBack(el.dataset.k),
+ plRenOk:(el)=>{const p=byId(el.dataset.k);if(!p)return;const v=(fv('fpA')||'').trim();if(!v){toast('Bitte einen Namen eingeben.');return}if(v!==p.name){if(!p.nameG)p.nameG=p.name;p.name=v.slice(0,80);if(p.nameG===p.name)delete p.nameG;save()}plBack(p.id);toast('Name gespeichert.')},
+ plRenReset:(el)=>{const p=byId(el.dataset.k);if(!p)return;if(p.nameG){p.name=p.nameG;delete p.nameG;save()}plBack(p.id);toast('Google-Name wiederhergestellt.')}});
+// Etappen-Pop-ups immer in voller Höhe (Kopf und Knöpfe stehen an derselben Stelle wie auf allen Seiten)
+shSize=(f0=>function(){const r=f0.apply(this,arguments);try{const s=$('#sheet');if(s&&s.querySelector('.rqpgm'))s.classList.remove('shcmp')}catch(e){}return r})(shSize);
 // ---------- Start ----------
 applyTheme();
 (function start(){let raw=null;try{raw=localStorage.getItem(STORE)}catch(e){}
