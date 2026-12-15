@@ -2281,6 +2281,63 @@ body.cnmap .rdst{top:calc(110px + env(safe-area-inset-top,0px))}
 .tkt .r.mid.tgo:active .pl{opacity:.6}
 .card.apleg.apflash{animation:apfl 1.6s ease-out}
 @keyframes apfl{0%,35%{box-shadow:0 0 0 2px var(--acc)}100%{box-shadow:0 0 0 2px transparent}}
+/* 0.93_44 Z3 – schlanke Zeitleiste „Strecke“ */
+.tkt.zz{padding:2px 0 4px}
+.zz .zr{display:grid;grid-template-columns:48px 20px minmax(0,1fr);column-gap:8px}
+.zz .zt{text-align:right;font-variant-numeric:tabular-nums;line-height:1.2;padding-top:1px;min-width:0}
+.zz .zt b{display:block;font-size:max(8px,calc(15px - var(--fsd,0px)));font-weight:700;color:var(--ink)}
+.zz .zt small{display:block;font-size:max(8px,calc(11px - var(--fsd,0px)));color:var(--ink3);font-weight:600;white-space:nowrap;margin-top:2px}
+.zz .zx{display:flex;flex-direction:column;align-items:center}
+.zz .zd{display:block;width:12px;height:12px;border-radius:7px;border:2.5px solid var(--ink);background:var(--card);margin-top:3px;flex:none;box-sizing:border-box}
+.zz .zd.f{background:var(--ink)}
+.zz .zl{display:block;flex:1;width:2px;background:color-mix(in srgb,var(--ink) 22%,transparent);min-height:10px;margin:3px 0}
+.zz .zp{padding:0 0 4px;min-width:0}
+.zz .zs .zp>b{display:block;font-size:max(8px,calc(15px - var(--fsd,0px)));font-weight:600;line-height:1.3;color:var(--ink);overflow-wrap:anywhere}
+.zz .zs .zp>small{display:block;font-size:max(8px,calc(12.5px - var(--fsd,0px)));color:var(--ink3);margin-top:2px;line-height:1.35}
+.zz .zu{display:inline-flex;align-items:center;gap:5px;font-size:max(8px,calc(12px - var(--fsd,0px)));font-weight:600;color:var(--ink2);background:var(--chip);border-radius:8px;padding:3px 8px;margin-top:6px}
+.zz .zg .zp{padding:8px 0 16px}
+.zz .zc{display:flex;align-items:flex-start;gap:8px;width:100%;text-align:left;color:var(--ink);background:none;border:0;padding:0;font:inherit;cursor:default}
+.zz .zi{color:var(--ink2);margin-top:1px;flex:none;display:flex}
+.zz .zb{flex:1;min-width:0}
+.zz .zb b{display:block;font-size:max(8px,calc(14px - var(--fsd,0px)));font-weight:600;line-height:1.3}
+.zz .zb small{display:block;font-size:max(8px,calc(12.5px - var(--fsd,0px)));color:var(--ink3);margin-top:2px;line-height:1.35}
+.zz .sti{flex:none;margin-top:1px;display:flex}
+.zz .zcv{display:none;color:var(--ink3);flex:none;margin-top:1px}
+.zz.tgo .zcv{display:flex}
+.zz.tgo .zc{cursor:pointer;border-radius:10px}
+.zz.tgo .zc:active{opacity:.6}
+/* ===== 0.93_44 V2: Eingabefelder und Knöpfe – ruhiger, ohne schwarze Kästen ===== */
+:root{--fbg:#F1F0EB;--fon:#FFFFFF;--bp:#1F6F6B;--bk:#6B5BD6}
+html.dark{--fbg:#27292C;--fon:#3B3F44;--bp:#23786F;--bk:#5E50C8}
+/* Felder: getönte Fläche ohne Rand (gestapelte Felder, kleine Pop-ups) */
+.fld,select.fld,textarea.fld,.dcard .fld,.dcard input.fld,.dcard textarea.fld,.dcard select.fld{background:var(--fbg);border-color:transparent;color:var(--ink)}
+.fld::placeholder{color:var(--ink3);opacity:1}
+.fld:focus,.dcard .fld:focus{border-color:color-mix(in srgb,var(--acc) 70%,transparent);outline:none}
+/* Formular-Zeilen (Bezeichnung links): Eingabe direkt in der Zeile, rechtsbündig, ohne Kasten – wie auf den Detailseiten */
+.ftr>.fl0>input.fld,.ftr>.fl0>div>input.fld{background:transparent;border:1px solid transparent;border-radius:9px;text-align:right;padding:0 4px 0 10px;height:38px;font-size:max(8px,calc(15px - var(--fsd,0px)))}
+.ftr>.fl0>input.fld:focus,.ftr>.fl0>div>input.fld:focus{background:var(--fbg);border-color:transparent}
+.ftr>.fl0>div{display:flex!important;align-items:center;gap:8px;justify-content:flex-end}
+.ftr>.fl0>div>input.fld{flex:1;min-width:0}
+.ftr select.fld{flex:none;width:auto!important;min-width:0;height:30px;align-self:center;background:var(--fbg);border:0;border-radius:9px;padding:0 8px 0 10px;font-size:max(8px,calc(13px - var(--fsd,0px)));font-weight:600;color:var(--ink)}
+.ftr input[type=time].fld,.ftr input[type=date].fld{color:var(--ink)}
+.ftr input[type=time].fld::-webkit-calendar-picker-indicator,.ftr input[type=date].fld::-webkit-calendar-picker-indicator{opacity:.45}
+.ftr.full>.fl0>textarea.fld,.ftr.full textarea.fld{background:transparent;border:1px solid transparent;padding:6px 2px;min-height:64px}
+.ftr.full textarea.fld:focus{background:var(--fbg);padding:6px 10px}
+/* Auswahl: Segmente, Reiter, Chips auf leicht getönter Fläche */
+.seg,.dcard .seg,.ftab .seg{background:var(--fbg)}
+.seg button.on{background:var(--fon);color:var(--ink);box-shadow:0 1px 2px rgba(0,0,0,.16)}
+.seg.tg2 button.on:not(.pos),.tgs2>button.on.o{background:color-mix(in srgb,var(--warn) 18%,var(--fbg));color:var(--warn);box-shadow:none}
+.tgs2{background:var(--fbg)}
+.shtabs{background:var(--fbg);border-color:transparent}
+.shtabs button.on,html.dark .shtabs button.on{background:var(--fon);color:var(--ink);box-shadow:0 1px 2px rgba(0,0,0,.16)}
+.chip.on{background:color-mix(in srgb,var(--acc) 20%,var(--chip));color:var(--ink);box-shadow:inset 0 0 0 1.5px color-mix(in srgb,var(--acc) 70%,transparent)}
+/* Knöpfe: Hauptaktion kräftig mit weißer Schrift, Zurück/Abbrechen als ruhige graue Fläche ohne Rand */
+.btn.p{background:var(--bp);border-color:var(--bp);color:#fff}
+.btn.ki{background:var(--bk);border-color:var(--bk);color:#fff}
+.btn.p .spin,.btn.ki .spin{border-color:rgba(255,255,255,.3);border-top-color:#fff}
+.fbtn .btn:not(.p):not(.ki):not(.kio):not(.gh):not(.sm),.shbar .btn:not(.p):not(.ki):not(.kio):not(.gh):not(.sm){background:var(--fbg);border-color:transparent;color:var(--ink)}
+#sheet>.shfoot .btn:not(.sm){height:48px;border-radius:14px;font-size:max(8px,calc(15px - var(--fsd,0px)))!important}
+#sheet>.shfoot .btn.kio{background:color-mix(in srgb,var(--ki) 12%,var(--fbg));border-color:transparent}
 </style></head><body>
 <main id="main"></main>
 <button class="fab" id="fab" data-a="plus" hidden aria-label="Hinzufügen"></button>
@@ -3164,8 +3221,9 @@ function prCands(c){const out=[];S.stages.forEach((st,i)=>{if(st.gap||st.country
    Etappen-Assistent, KI-Zentrale. Arbeitet mit denselben Reisedaten wie 0.81.
    Vor der ersten Änderung eines Tages wird eine Tagessicherung angelegt.
    ====================================================== */
-const APP_VERSION='0.93_43';
+const APP_VERSION='0.93_44';
 const CHANGELOG=[
+ {v:'0.93_44',d:'15.12.2026',items:['Eingabefelder und Knöpfe neu (überall, hell und dunkel): In Formularen steht links die Bezeichnung, rechts tippt ihr direkt in die Zeile – ohne schwarze Kästen, leere Felder zeigen „–“. Einzelne Felder in kleinen Pop-ups sind eine leicht getönte Fläche ohne Rand.','Auswahl: Segmente und Reiter auf getönter Fläche, der gewählte Chip ist Petrol getönt statt grell weiß bzw. schwarz; „offen“ bernsteinfarben ohne Rahmen.','Knöpfe: Speichern kräftig in Petrol, Weiter mit KI kräftig in Lila – jeweils mit weißer Schrift; Zurück und Abbrechen als ruhige graue Fläche ohne Rand. Unten im Pop-up alle gleich hoch.','Transfer mit mehreren Teilstrecken – Zeitleiste „Strecke“ aufgeräumt: Zeiten stehen am Ort (Abflug 10:10 · 11:40 ab 14:00 · 15:50 an), jede Teilstrecke ist eine Zeile mit T-Nummer, Verkehrsmittel, Stand und ›; Anbieter, Kilometer und Dauer darunter; Umstieg als kleine Marke.','Reisefilm: Ein Transfer mit kurzem Stück (z. B. Boot von Ko Muk zum Pier, dann Mietwagen nach Hat Yai) bekommt automatisch die eigene Transfer-Szene. Während des kurzen Stücks zoomt die Karte an das Boot heran (3D: die Kamera rückt näher) und danach wieder heraus – auf der Länderkarte waren 10 km Boot nur ein paar Pixel. Wer die Szene für diesen Transfer ausschaltet, behält das.']},
  {v:'0.93_43',d:'15.12.2026',items:['Fehler behoben: Gebucht oder bezahlt umschalten (und andere Änderungen) ließ das Pop-up nach oben springen – jetzt bleibt es an der Stelle, an der ihr gerade seid.','Transfer mit mehreren Teilstrecken: In der Zeitleiste „Strecke“ lässt sich jede Teilstrecke antippen – das Pop-up scrollt zur passenden Karte (T10.2 …) und hebt sie kurz hervor.']},
  {v:'0.93_42',d:'15.12.2026',items:['Reisefilm: Transfers aus mehreren Teilstrecken zeigen jede Teilstrecke mit ihrem Verkehrsmittel – z. B. Natai → Koh Mook: Auto auf der Straße bis Kuan Tung Ku Pier, Boot übers Wasser zum Koh Mook Pier, kurze Fahrt auf der Insel. Bisher fuhr das Auto als eine Straße von Ort zu Ort, das Boot fehlte.','Tempo: Kurze Teilstrecken (Boot, Fahrt auf der Insel) bekommen eine feste Zeit von etwa 1,4 s statt in einem Augenblick vorbeizuziehen; die lange Strecke behält ihre bisherige Zeit. Die Film-Geschwindigkeit (Einstellungen) skaliert das mit.','Der Film lädt Straßen jetzt je Teilstrecke (bis zum Pier) statt von Ort zu Ort.']},
  {v:'0.93_41',d:'15.12.2026',items:['Route: Das Karussell ist nur noch Überblick. Ein Tipp auf Unterkunft, Ausflüge, Transfer oder Einreise dreht die Karte nicht mehr um, sondern öffnet ein hohes Pop-up mit demselben Kopf wie alle Seiten. Oben ‹ › für die Etappe davor/danach, ✕ zurück zum Karussell. Pop-ups darin (Ausflug, Preis, Felder) kehren beim Schließen hierher zurück.','Ausflüge als Tagesplan: nach Tagen gruppiert, mit freien Tagen und „Noch ohne Tag“. Jede Zeile zeigt Eintritt oder Tour und die Anfahrt – „Preis fehlt“ fällt auf. Oben die Summe; „Tage planen“ ist durch „Karte“ ersetzt.','Ausflug: eigener Name per Stift (der Google-Name bleibt klein darunter sichtbar). Neue Karte „Kosten & Buchung“: Eintritt, Ticket, Tour inkl. Abholung oder kein Eintritt, Betrag in Landeswährung pro Person oder gesamt, gebucht, bezahlt, Anbieter, Buchungscode. Darunter „Anfahrt“ und die Summe für alle.','Eine bisher als Verkehrsmittel „Tour“ eingetragene Tour steht jetzt unter „Kosten & Buchung“ als Tour inkl. Abholung – mit Preis, Status und Anbieter.','In „Geld“ zählt Eintritt/Ticket/Tour zum Ausflug, die Anfahrt bleibt ein eigener Posten. Übernommene KI-Vorschläge bringen Claudes Eintritt gleich als Preis mit (markiert „KI“).']},
@@ -13225,6 +13283,67 @@ function trSegGo(el){const j=+el.dataset.j;const sh=el.closest('#sheet');const b
  else window.scrollTo({top:scrollY+c.getBoundingClientRect().top-76,behavior:red});
  c.classList.remove('apflash');void c.offsetWidth;c.classList.add('apflash');clearTimeout(c._fl);c._fl=setTimeout(()=>c.classList.remove('apflash'),1700)}
 Object.assign(window.KIA=window.KIA||{},{trSegGo});
+// Reisefilm: Transfer aus mehreren Teilstrecken mit einem kurzen Stück (Boot zur Insel …) bekommt automatisch die eigene
+// Transfer-Szene. Auf der Länderkarte sind 10 km Boot nur ein paar Pixel – in der Transfer-Szene ist die Karte auf den
+// Transfer gezoomt (2D) bzw. die Kamera fährt mit (3D). Wer die Szene für diesen Transfer ausschaltet, behält das.
+function fsShort(st){try{const i=S.stages.indexOf(st);if(i<1)return false;const G=fsSegs(i,i-1);if(!G)return false;
+ const d=G.map(g=>okLL(g.a)&&okLL(g.b)?hav({lat:g.a[0],lon:g.a[1]},{lat:g.b[0],lon:g.b[1]}):0);const tot=d.reduce((a,b)=>a+b,0);return tot>0&&d.some(x=>x>0&&x/tot<.3)}catch(e){return false}}
+filmTrOn=(f0=>function(st){const r=f0.apply(this,arguments);if(r||!st)return r;const F=filmCfg();if(F.tr&&F.tr[st.id]===0)return r;return fsShort(st)})(filmTrOn);
+// In der Transfer-Szene zoomt die Karte während eines kurzen Stücks (Boot zur Insel) an das Fahrzeug heran und danach wieder heraus.
+let FZ=null;
+function fsZoom(x,p,S0,segPx,M){// Gewicht und Zoomfaktor für den Zeitpunkt p (Zeit, nicht Weg)
+ const K=filmTrQ(x);const Tm=K[K.length-1][0];const t=p*x.dur-(x.lead||.7);const fw=FW;FW=null;let q0;try{q0=f01(fTrQ(K,Math.min(Math.max(t,0),Tm)))}finally{FW=fw}
+ const sh=S0._sh||(S0._sh=fsShares(S0));let ta=0,w=0,zm=1;
+ S0.forEach((s,j)=>{const tb=ta+sh[j];const fr=s.s1-s.s0;if(fr<.3&&fr>0){const zj=Math.min(M,Math.max(1,segPx(fr)));if(zj>1.05){const r=.07;const wj=q0<ta?fEase(f01(1-(ta-q0)/r)):q0>tb?fEase(f01(1-(q0-tb)/r)):1;if(wj>w){w=wj;zm=zj}}}ta=tb});
+ return {w,Z:1+(zm-1)*w,s:fsWarp(S0,q0)}}
+f2Tr=(f0=>function(g,W,H,x,p,C){const V=C.v2t&&C.v2t[x.i];const R=C.route;const ci=R?R.indexOf(x.i):-1;const S0=FSEG&&ci>0?FSEG[ci]:null;if(!V||!S0||x.hm||x.ex)return f0.apply(this,arguments);
+ let z=null,Ps=null;try{const pl=f2Leg(V,ci);if(pl&&pl.L>0){z=fsZoom(x,p,S0,fr=>.3*Math.min(W,H)/(fr*pl.L),2.4);if(z.Z>1.01){const P=plAt(pl,z.s);const sc=1+.05*p;Ps=[W/2+(P[0]-W/2)*sc,H/2+(P[1]-H/2)*sc]}}}catch(e){z=null}
+ if(!z||!Ps)return f0.apply(this,arguments);
+ const Z=z.Z,Tp=[Ps[0]+(W/2-Ps[0])*.45*z.w,Ps[1]+(H*.46-Ps[1])*.45*z.w];g.save();const base=g.getTransform();g.translate(Tp[0],Tp[1]);g.scale(Z,Z);g.translate(-Ps[0],-Ps[1]);FZ={Z,Ps,Tp,base};fsLw(g,Z);
+ try{return f0.apply(this,arguments)}finally{FZ=null;fsLw(g,0);g.restore()}})(f2Tr);
+// Linien und Stecknadeln behalten beim Heranzoomen ihre Stärke
+const FS_LW=Object.getOwnPropertyDescriptor(CanvasRenderingContext2D.prototype,'lineWidth');
+function fsLw(g,Z){try{if(!Z){delete g.lineWidth;return}Object.defineProperty(g,'lineWidth',{configurable:true,get(){return FS_LW.get.call(g)*Z},set(v){FS_LW.set.call(g,v/Z)}})}catch(e){}}
+fPin=(f0=>function(g,x,y,r,h,a,col){if(FZ)return f0.call(this,g,x,y,r/FZ.Z,h,a,col);return f0.apply(this,arguments)})(fPin);
+// Fahrzeug und Fotos bleiben beim Heranzoomen gleich groß
+fMover=(f0=>function(g,mode,x,y,r,dir,a,M,Ms){if(FZ&&!M)return f0.call(this,g,mode,x,y,r/FZ.Z,dir,a,M,Ms);return f0.apply(this,arguments)})(fMover);
+fTrPhotos=(f0=>function(g,W,H,x,K,t,an,C,vb,vp){if(!FZ)return f0.apply(this,arguments);const T=FZ;const m=v=>[T.Tp[0]+(v[0]-T.Ps[0])*T.Z,T.Tp[1]+(v[1]-T.Ps[1])*T.Z];
+ const an2=s=>{const v=an(s);const q=m(v);return [q[0],q[1]].concat(v.slice(2))};const vb2=vb?m([vb[0],vb[1]]).concat(m([vb[2],vb[3]])):vb;
+ g.save();g.setTransform(T.base);FZ=null;fsLw(g,0);try{return f0.call(this,g,W,H,x,K,t,an2,C,vb2,vp)}finally{FZ=T;fsLw(g,T.Z);g.restore()}})(fTrPhotos);
+// 3D: die Kamera rückt während des kurzen Stücks näher an das Fahrzeug
+f3TrRaw=(f0=>function(x,p,C){const M=f0.apply(this,arguments);try{if(!M||x.hm||x.ex)return M;const S0=FSEG&&M.ci>0?FSEG[M.ci]:null;if(!S0)return M;const L=Math.max(1,Math.hypot(M.dx,M.dy));
+ const z=fsZoom(x,p,S0,fr=>.35*M.D/(fr*L),2.2);if(z.Z>1.01)M.D=M.D/z.Z}catch(e){}return M})(f3TrRaw);
+// ===================== 0.93_44: Zeitleiste „Strecke“ (Z3) · Eingabefelder und Knöpfe (V2) =====================
+// Z3 – schlanke Zeitleiste für Transfers mit mehreren Teilstrecken: Zeiten stehen am Ort (Abflug, an, ab), jede Teilstrecke
+// ist eine Zeile mit Symbol, T-Nummer, Verkehrsmittel, Stand und ›; Anbieter, Kilometer und Dauer in der zweiten Zeile;
+// Umstieg als kleine Marke unter dem Ort.
+trTicket=(t0=>function(d,st,L,first){const h0=t0.apply(this,arguments);if(!L||L.length<2)return h0;
+ try{const i=S.stages.findIndex(x=>x.id===st.id);let G=[];try{G=trSegs(i)}catch(e){}
+  const gp=h0.indexOf('<div class="tkgap');const gap=gp>=0?h0.slice(gp):'';
+  const dS=dt=>`${WD[dt.getDay()]} ${fmtD(dt)}`;const date=l=>l.date?pd(l.date):d.from;const d0=date(L[0]);const iso0=iso(d0);
+  const I=L.map((l,j)=>trInfo(d,null,j));const stops=[I[0].from].concat(I.map(x=>x.to));
+  const wait=k=>{const pv=L[k-1],nx=L[k];if(!pv||!nx||!pv.arr||!nx.dep)return '';const a=pv.arr.split(':').map(Number),b=nx.dep.split(':').map(Number);const m=(b[0]*60+b[1])-(a[0]*60+a[1]);return m>0?sgDur(m)+' Umstieg':''};
+  const tm=k=>{const pv=L[k-1],nx=L[k];const a=pv&&pv.arr,b=nx&&nx.dep;let t='';const s=[];
+   if(k===0){t=b||'–';s.push(dS(d0))}
+   else if(k===L.length){t=a||'';if(a)s.push('an');if(pv.arrDate&&pv.arrDate!==iso0)s.push(dS(pd(pv.arrDate)))}
+   else{if(a&&b){t=a;s.push('ab '+b)}else if(a){t=a;s.push('an')}else if(b){t=b;s.push(nx.mode==='flight'?'Abflug':'ab')}
+    const nd=pv.arrDate||nx.date;if(nd&&nd!==iso0)s.push(dS(pd(nd)))}
+   return [esc(t),s.map(esc).join(' · ')]};
+  const cin=st.stay&&st.stay.name&&st.stay.cin&&stops[stops.length-1]===st.stay.name?'Check-in ab '+esc(st.stay.cin):'';
+  let h='';stops.forEach((nm,k)=>{const last=k===stops.length-1;const [t,sm]=tm(k);const w=last?'':wait(k);
+   const sub=k===0&&L[0].from&&L[0].from!==nm?esc(L[0].from):last?cin:'';
+   h+=`<div class="zr zs"><div class="zt">${t?`<b>${t}</b>`:''}${sm?`<small>${sm}</small>`:''}</div><div class="zx"><i class="zd${last?' f':''}"></i>${last?'':'<i class="zl"></i>'}</div><div class="zp"><b>${esc(nm)}</b>${sub?`<small>${sub}</small>`:''}${w?`<span class="zu">${ic('clock',12,2.2)}${w}</span>`:''}</div></div>`;
+   if(last)return;const l=L[k];const M=MODES[l.mode]||MODES.car;const g=G[k];let R=null;
+   if(g){try{rdPath(g.a,g.b,g.mode,g.guess);R=rdInfo(g.a,g.b,g.mode,g.guess)}catch(e){}}
+   const meta=[l.airline||l.op?esc(l.airline||l.op):'',R&&R.km!=null?rdKmT(R.km):'',l.dur?esc(l.dur):R&&R.t?rdTime(R.t):'',R&&R.ferry?'inkl. Fähre':''].filter(Boolean).join(' · ');
+   h+=`<div class="zr zg"><div class="zt"></div><div class="zx"><i class="zl"></i></div><div class="zp"><button class="zc" data-j="${k}"><span class="zi">${ic(M[0],16)}</span><span class="zb"><b>${esc(trLabel(st,k))} · ${M[1]}${l.no?' '+esc(l.no):''}</b>${meta?`<small>${meta}</small>`:''}</span><span class="sti">${rqSt(rqBk(l),16)}</span><span class="zcv">${ic('chev',15,2.2)}</span></button></div></div>`});
+  return `<div class="tkt zz">${h}</div>`+gap}catch(e){console.warn('Zeitleiste',e);return h0}})(trTicket);
+// in der Transfer-Seite bzw. im Pop-up: Teilstrecke antippen → zur Karte der Teilstrecke
+trBoxes=(t0=>function(i){let h=t0.apply(this,arguments);try{h=h.replace('<div class="tkt zz">','<div class="tkt zz tgo">').replace(/<button class="zc" data-j="/g,'<button class="zc" data-a="trSegGo" aria-label="Zur Teilstrecke" data-j="')}catch(e){}return h})(trBoxes);
+// V2: leere Felder in Formular-Zeilen zeigen „–“ bzw. „Notiz schreiben …“ – wie die Detailseiten
+function v2Ph(root){try{(root||document).querySelectorAll('.ftr input.fld').forEach(e=>{if(!e.placeholder&&/^(text|search|number|tel|url|email|)$/.test(e.getAttribute('type')||''))e.placeholder='–'});
+ (root||document).querySelectorAll('.ftr textarea.fld').forEach(e=>{if(!e.placeholder)e.placeholder='Notiz schreiben …'})}catch(e){}}
+sheet=(s0=>function(){const r=s0.apply(this,arguments);try{const s=$('#sheet');v2Ph(s);setTimeout(()=>v2Ph($('#sheet')),60)}catch(e){}return r})(sheet);
 // ---------- Start ----------
 applyTheme();
 (function start(){let raw=null;try{raw=localStorage.getItem(STORE)}catch(e){}
