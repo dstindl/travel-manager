@@ -2369,6 +2369,49 @@ html.dark{--fbg:#27292C;--fon:#3B3F44;--bp:#23786F;--bk:#5E50C8}
 .ftr input[type=date].fld,.ftr input[type=time].fld,.ftr input[type=datetime-local].fld{text-align:right}
 .ftr input[type=date].fld::-webkit-date-and-time-value,.ftr input[type=time].fld::-webkit-date-and-time-value,.ftr input[type=datetime-local].fld::-webkit-date-and-time-value{text-align:right;margin-left:auto}
 .ftr input[type=date].fld::-webkit-datetime-edit,.ftr input[type=time].fld::-webkit-datetime-edit{text-align:right}
+/* ===== 0.93_48 K2: Titel ganz oben, ✕ in der Titelzeile, Blättern unten · kleinere Kachel · Unterzeile fest zwei Zeilen ===== */
+#sheet .shhead.kh>.shbar2{display:none!important}
+.shbar2 .back[hidden],.pgbar .back[hidden]{display:none!important}
+.kbt{display:flex;gap:8px;align-items:center;flex:none}
+.shhead .shpg.kg{display:grid!important;grid-template-columns:36px minmax(0,1fr) auto!important;grid-template-rows:auto auto!important;column-gap:12px!important;row-gap:0!important;align-items:start!important}
+.shhead .shpg.kg>.pgic{grid-column:1;grid-row:1/3!important}
+.shhead .shpg.kg>.hdt{grid-column:2;grid-row:1;align-self:center;min-height:38px;display:flex;align-items:center;min-width:0}
+.shhead .shpg.kg>.kbt{grid-column:3;grid-row:1;align-self:center}
+.shhead .shpg.kg>.meta{grid-column:2/4;grid-row:2}
+.shhead .shpg.kg>.hdt .t{white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.khr{display:flex;align-items:center;gap:12px;min-height:38px}
+.khr>.sht{flex:1;min-width:0;margin:0!important}
+/* kleinere Kachel im Kopf aller Pop-ups und Seiten */
+.shhead .shpg .pgic,body.pgpop .hd.pgh .pgic,body.pgpop .g5hd.pgtitle .ic{width:36px!important;height:36px!important;border-radius:11px!important}
+.shhead .shpg .pgic svg,body.pgpop .hd.pgh .pgic svg{width:18px!important;height:18px!important}
+body.pgpop .g5hd.pgtitle{grid-template-columns:36px 1fr!important}
+/* Unterzeile: fest zwei Zeilen statt abgeschnitten */
+.shhead .shpg .meta,body.pgpop .hd.pgh .meta{display:block!important;white-space:normal!important;overflow:hidden!important;line-height:18px;min-height:36px;max-height:36px;margin-top:1px!important}
+.shhead .shpg .meta span,body.pgpop .hd.pgh .meta span{display:inline!important;white-space:normal!important;overflow:visible!important}
+.shhead .shpg .meta span+span:before,body.pgpop .hd.pgh .meta span+span:before{content:' · '!important;width:auto!important;height:auto!important;background:none!important;margin:0!important;display:inline!important}
+/* Blättern unten */
+#sheet>.kpg{position:sticky;bottom:calc(-20px - env(safe-area-inset-bottom));z-index:3;margin:auto -20px calc(-20px - env(safe-area-inset-bottom));padding:10px 14px calc(12px + env(safe-area-inset-bottom));background:var(--card);border-top:1px solid var(--line);display:flex;gap:10px}
+#sheet:has(>.kpg)>.kpg{margin-top:16px}
+.kpg .kpb{flex:1;display:flex;align-items:center;gap:8px;min-width:0;height:52px;border-radius:14px;background:var(--fbg);padding:0 12px;color:var(--ink);text-align:left;border:0;font:inherit}
+.kpg .kpb.r{justify-content:flex-end;text-align:right}
+.kpg .kpb.kpe{background:none}
+.kpg .kpb span{min-width:0;display:flex;flex-direction:column}
+.kpg small{font-size:max(8px,calc(11px - var(--fsd,0px)));color:var(--ink3);font-weight:600}
+.kpg b{font-size:max(8px,calc(14px - var(--fsd,0px)));font-weight:600;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.kpg svg{flex:none;color:var(--ink2)}
+.kpg .kpb:active{opacity:.7}
+/* Seiten im Pop-up-Stil: Leiste ohne eigene Zeile – ✕ oben rechts, Titel daneben */
+body.pgpop.pgk2:not(.pgsc) .pgbar{background:transparent!important;box-shadow:none!important}
+body.pgpop.pgk2 .pgbar{pointer-events:none}
+body.pgpop.pgk2 .pgbar>*{pointer-events:auto}
+body.pgpop.pgk2 .pgbar::after{display:none}
+body.pgpop.pgk2 .pgtitle{position:relative;z-index:1}
+body.pgpop.pgk2 .pgtitle{border-radius:20px 20px 0 0}
+body.pgpop.pgk2 .pgtitle.hd.pgh,body.pgpop.pgk2 .pgtitle.g5hd{align-items:start}
+/* ✕ überall an derselben Stelle wie auf den Seiten */
+#sheet .shhead.kh>.khr,#sheet .shhead.kh>.shpg.kg{margin-top:8px!important}
+.kbt{position:relative}
+.kbt .shmenu{top:46px;right:0}
 </style></head><body>
 <main id="main"></main>
 <button class="fab" id="fab" data-a="plus" hidden aria-label="Hinzufügen"></button>
@@ -3252,8 +3295,9 @@ function prCands(c){const out=[];S.stages.forEach((st,i)=>{if(st.gap||st.country
    Etappen-Assistent, KI-Zentrale. Arbeitet mit denselben Reisedaten wie 0.81.
    Vor der ersten Änderung eines Tages wird eine Tagessicherung angelegt.
    ====================================================== */
-const APP_VERSION='0.93_47';
+const APP_VERSION='0.93_48';
 const CHANGELOG=[
+ {v:'0.93_48',d:'15.12.2026',items:['Kopf aller Pop-ups und Seiten neu (K2): Der Titel beginnt ganz oben, ✕ (und ggf. •••) stehen rechts in der Titelzeile – keine eigene Knopf-Zeile mehr. Die Kachel im Kopf ist kleiner.','Unterzeile im Kopf fest zwei Zeilen statt abgeschnitten – Ort, Datum und Kilometer bleiben sichtbar.','Kein ← mehr: ✕ schließt nur die aktuelle Ebene – im Pop-up über einer Seite geht es zurück zur Seite, auf Seiten eine Ebene zurück. Die Zurück-Taste des Handys wie bisher.','Etappen-Pop-ups (Unterkunft, Ausflüge, Weiterreise …): ‹ › stehen als Leiste unten – mit Etappe und Ort davor und danach.']},
  {v:'0.93_47',d:'15.12.2026',items:['Fehler behoben: Datum und Uhrzeit standen in den neuen Zeilen (z. B. „Gebucht für“) auf Android links und je Zeile versetzt – jetzt rechtsbündig wie alle anderen Werte.']},
  {v:'0.93_46',d:'15.12.2026',items:['Knöpfe oben (H2): ‹ › als eine getönte Pille mit feiner Trennlinie, ✕ als getönter Kreis, ← getönt in Petrol – ohne schwarze Kreise mit Rand. Überall gleich: Pop-ups, Unterseiten, Pop-up im Pop-up.','Kleine Eingabe-Pop-ups (P1) wie eine Seite: Kopf mit Kachel, Titel und Unterzeile; die Felder stehen als Zeilen in einer Karte – Bezeichnung links, Eingabe rechts; Hinweise darunter. Gilt für Dauer, Abfahrt, Ankunft, Anbieter, Preis, Buchungscode, Link, Notiz, Check-in/-out, Name, Eintritt und eigene Checklisten-Punkte.','Dauer: Das Pop-up nennt die Schätzung, die ohne eigene Angabe gilt.']},
  {v:'0.93_45',d:'15.12.2026',items:['Reisefilm – Teilstrecken jetzt allgemein: Auch Transfers mit Flug zeigen jede Teilstrecke – z. B. Auto zum Flughafen, Flug als Bogen (im 3D-Film steigt und sinkt das Flugzeug), Mietwagen zum Hotel. Bisher war dann nur der Flugbogen von Ort zu Ort zu sehen.','Kurze Transfers allgemein sichtbar: Ist ein Transfer oder eine seiner Teilstrecken auf der Länderkarte zu klein (kürzer als etwa 4,5 % der Strecke, die ihr im Land zurücklegt – z. B. 10 km Boot oder 30 km Taxi zum Flughafen), bekommt er automatisch die eigene Transfer-Szene; kurze Stücke darin zoomen heran und laufen etwa 1,4 s. Das gilt für Boot, Auto, Bus und Zug, mit und ohne Teilstrecken. Wer die Szene für einen Transfer ausschaltet, behält das.']},
@@ -10785,8 +10829,8 @@ function dcNote(root,id){const b=dcBox(root,id);if(!b)return null;const s=b.quer
 function dcPut(pa,cards){const first=pa.querySelector('.dcard');cards.filter(Boolean).forEach(c=>pa.appendChild(c))}
 
 // ••• oben in der Leiste: seltene Aktionen (Teilstrecke, Entfernen …) statt einer zweiten Knopfreihe unten
-function shMoreSet(btns){const bar=$('#sheet .shbar2');if(!bar||!btns.length)return;let m=bar.querySelector('.shmenu');
- if(!m){bar.querySelector('.pgx[data-a=shCloseAll]').insertAdjacentHTML('beforebegin',`<button class="pgx shmb" data-a="shMore" aria-label="Weitere Aktionen">${ic('more',18,2.2)}</button>`);bar.insertAdjacentHTML('beforeend','<div class="shmenu" hidden></div>');m=bar.querySelector('.shmenu')}
+function shMoreSet(btns){const bar=$('#sheet .shbar2');if(!bar||!btns.length)return;let m=$('#sheet .shmenu');
+ if(!m){(bar.querySelector(':scope > .pgx[data-a=shCloseAll]')||bar.querySelector(':scope > .pgx[data-a=shBack]')||bar.lastElementChild).insertAdjacentHTML('beforebegin',`<button class="pgx shmb" data-a="shMore" aria-label="Weitere Aktionen">${ic('more',18,2.2)}</button>`);bar.insertAdjacentHTML('beforeend','<div class="shmenu" hidden></div>');m=bar.querySelector('.shmenu')}
  const T={legAdd:'Teilstrecke hinzufügen',legDel:'Entfernen'};btns.forEach(b=>{b.className='shmi'+(/err/.test(b.getAttribute('style')||'')?' del':'');b.removeAttribute('style');if(b.dataset.a==='legMv')b.lastChild.textContent=b.dataset.d==='-1'?'Nach oben schieben':'Nach unten schieben';else if(T[b.dataset.a])b.lastChild.textContent=T[b.dataset.a];m.appendChild(b)})}
 function shMoreFromFoot(){const f=$('#sheet > .shfoot');if(!f)return;const rows=[...f.querySelectorAll(':scope > .fbtn')];if(rows.length<2)return;const r=rows[rows.length-1];const b=[...r.children].filter(x=>x.matches('a,button'));if(!b.length||!b.every(x=>x.classList.contains('gh')))return;shMoreSet(b);r.remove()}
 Object.assign(window.KIA,{shMore:()=>{const m=$('#sheet .shmenu');if(m)m.hidden=!m.hidden}});
@@ -13416,6 +13460,39 @@ function fpBody(b){const ok=e=>e.matches('label.fl0,.frow,.seg,.chips,.small,.mu
 fpOpen=(f0=>function(key){const r=f0.apply(this,arguments);try{const F=UI.fp;if(F&&F.kind==='l'&&F.f==='dur'){const st=S.stages[F.i];const l=legsOf(st)[F.j];const I=trInfo(stagesDated()[F.i],null,F.j);
  if(I&&rqEstOk(l,I.est)){const b=$('#sheet .fpb');if(b&&!b.querySelector('.fpest'))b.insertAdjacentHTML('beforeend',`<div class="small mut fph fpest">Ohne Angabe gilt die Schätzung ≈ ${esc(rqMin(I.est))}.</div>`)}}fpP1()}catch(e){console.warn(e)}return r})(fpOpen);
 shSize=(f0=>function(){const r=f0.apply(this,arguments);try{fpP1()}catch(e){}return r})(shSize);
+// ===================== 0.93_48: K2 – Titel ganz oben, ✕ in der Titelzeile, Blättern unten · kleinere Kachel =====================
+// Pop-ups (Blätter): keine eigene Knopf-Zeile mehr. ✕ (und ggf. •••) rücken in die Titelzeile, der Titel beginnt direkt unter
+// dem Griff. Kein ← mehr: ✕ schließt nur die aktuelle Ebene (Pop-up im Pop-up → zurück zur Seite darunter).
+// Im Etappen-Pop-up wandern ‹ › als Leiste ans untere Ende – mit Etappe und Ort davor und danach.
+function shKopf(){const s=$('#sheet');if(!s||!sheetOpen())return;const h=s.querySelector(':scope > .shhead');if(!h)return;const bar=h.querySelector(':scope > .shbar2');if(!bar)return;
+ const bk=bar.querySelector(':scope > .back');const x=bar.querySelector(':scope > .pgx[data-a=shCloseAll]');
+ if(x&&bk&&bk.dataset.a==='shBack'){x.dataset.a='shBack';x.setAttribute('aria-label','Schließen')}
+ if(bk)bk.hidden=true;
+ let kb=h.querySelector('.kbt');if(!kb){kb=document.createElement('div');kb.className='kbt'}
+ const nav=bar.querySelector(':scope > .pgnav');const mn=h.querySelector('.shmenu');if(mn)mn.remove();kb.innerHTML='';[...bar.children].forEach(c=>{if(c===bk||c===nav||c.classList.contains('sp')||c.classList.contains('kbt'))return;const cl=c.cloneNode(true);cl.removeAttribute('id');kb.appendChild(cl)});if(mn)kb.appendChild(mn);
+ const ph=h.querySelector('.shpg');let khr=h.querySelector(':scope > .khr');
+ if(ph){if(khr&&khr.contains(ph)){khr.before(ph);khr.remove();khr=null}ph.classList.add('kg');if(kb.parentElement!==ph)ph.appendChild(kb);h.classList.add('kh')}
+ else{const t=h.querySelector('.sht');if(t&&t.textContent.trim()){if(!khr){khr=document.createElement('div');khr.className='khr';khr.dataset.shh='1';t.before(khr);khr.appendChild(t)}if(kb.parentElement!==khr)khr.appendChild(kb);h.classList.add('kh')}
+  else{kb.remove();h.classList.remove('kh')}}
+ if(nav&&s.querySelector('.rqpgm'))kPager(s)}
+function kPager(s){const m=s.querySelector('.rqpgm');if(!m||s.querySelector(':scope > .kpg'))return;const i=+m.dataset.i,k=m.dataset.k;
+ const L=d=>{const N=rqNb(i,k,d);if(!N)return null;const st=S.stages[N[0]];return {no:stageNo()[st.id],nm:pname(st)}};const P=L(-1),N=L(1);if(!P&&!N)return;
+ const b=(d,o)=>o?`<button class="kpb${d>0?' r':''}" data-a="rqPgNav" data-d="${d}" aria-label="Etappe ${d<0?'davor':'danach'}: ${esc(o.nm)}">${d<0?ic('chevl',18,2.2):''}<span><small>Etappe ${o.no}</small><b>${esc(o.nm)}</b></span>${d>0?ic('chev',18,2.2):''}</button>`:'<span class="kpb kpe"></span>';
+ s.insertAdjacentHTML('beforeend',`<div class="kpg">${b(-1,P)}${b(1,N)}</div>`)}
+shSize=(f0=>function(){const r=f0.apply(this,arguments);try{shKopf()}catch(e){console.warn(e)}return r})(shSize);
+sheet=(s0=>function(){const r=s0.apply(this,arguments);try{shKopf()}catch(e){}return r})(sheet);
+// Seiten im Pop-up-Stil (Einstellungen, Checklisten, Reise-Film …): ✕ bleibt oben rechts stehen, der Titel rückt nach oben
+// daneben; ✕ geht eine Ebene zurück (auf der ersten Ebene = schließen).
+function pgKopf(){if(!document.body.classList.contains('pgpop'))return;const m=$('#main');const bar=m&&m.querySelector(':scope > .pgbar');if(!bar||bar.dataset.k2)return;bar.dataset.k2='1';
+ const bk=bar.querySelector(':scope > .back');const x=bar.querySelector('[data-a=pgClose]');if(x&&bk){x.dataset.a=bk.dataset.a||'back';if(bk.dataset.k)x.dataset.k=bk.dataset.k}if(bk)bk.hidden=true;
+ const t=bar.nextElementSibling;if(!t||!t.classList.contains('pgtitle'))return;document.body.classList.add('pgk2');
+ requestAnimationFrame(()=>{try{const bt=x||bar.querySelector('.pgx,.ib');if(!bt)return;const w=[...bar.children].filter(c=>!c.hidden&&!c.classList.contains('sp')).reduce((a,c)=>a+c.getBoundingClientRect().width+8,0);
+  t.style.setProperty('padding-right',`${Math.round(w+20)}px`,'important');t.style.setProperty('margin-top',`-${Math.round(bar.offsetHeight)}px`,'important');t.style.setProperty('padding-top',`${Math.round(bt.offsetTop)}px`,'important');
+  // Titelzeile mittig zum ✕ ausrichten
+  const tx=t.querySelector('.hdt .t,.t,.aphT,h1,h2');if(tx){const a=bt.getBoundingClientRect(),c=tx.getBoundingClientRect();const d=(a.top+a.height/2)-(c.top+c.height/2);if(Math.abs(d)>.5)t.style.setProperty('padding-top',`${Math.max(0,Math.round(bt.offsetTop+d))}px`,'important')}}catch(e){}})}
+render=(r0=>function(){const r=r0.apply(this,arguments);try{if(!document.body.classList.contains('pgpop'))document.body.classList.remove('pgk2');else pgKopf()}catch(e){}return r})(render);
+
+shMoreSet=(f0=>function(){const r=f0.apply(this,arguments);try{shKopf()}catch(e){}return r})(shMoreSet);
 // ---------- Start ----------
 applyTheme();
 (function start(){let raw=null;try{raw=localStorage.getItem(STORE)}catch(e){}
