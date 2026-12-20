@@ -2478,6 +2478,10 @@ body.pgpop.pgk2 .pgtitle.k2h>.meta .rqlk{display:inline-flex!important;vertical-
 .rsq input{font-size:max(8px,calc(15px - var(--fsd,0px)))!important}
 .rsq input::-webkit-search-cancel-button{display:none}
 .rsorl{margin:4px 4px 8px!important}
+/* 0.93_53 */
+:root{--rst:#D2652A}html.dark{--rst:#F08A4B}
+.bb.rst .c{background:var(--rst);color:#fff}.bb.rst{--hl:var(--rst)}html.dark .bb.rst .c{color:#1b1c1d}
+.rsres .rsbtn{display:flex;padding:6px 16px 14px}
 /* ==== /CSS x99.css ==== */
 </style></head><body>
 <main id="main"></main>
@@ -3362,8 +3366,9 @@ function prCands(c){const out=[];S.stages.forEach((st,i)=>{if(st.gap||st.country
    Etappen-Assistent, KI-Zentrale. Arbeitet mit denselben Reisedaten wie 0.81.
    Vor der ersten Änderung eines Tages wird eine Tagessicherung angelegt.
    ====================================================== */
-const APP_VERSION='0.93_52';
+const APP_VERSION='0.93_53';
 const CHANGELOG=[
+ {v:'0.93_53',d:'20.12.2026',items:['Geteiltes Restaurant, das schon als Ausflug oder Idee gespeichert ist: Beim Teilen öffnet sich der gespeicherte Ort – dort steht jetzt „Als Restaurant merken“ (oben, wenn es nach Restaurant aussieht, sonst unter „Mehr“). Es öffnet sich das Merken mit Etappe und Tag; der Ausflug wird zum Restaurant, Notiz und Bewertung bleiben, Rückgängig ist möglich.','Beim Teilen steht die Karte „Restaurant erkannt – merken“ jetzt im scrollbaren Bereich statt in der festen Leiste unten – auch bei langen Etappen mit vielen Tagen ist alles zu sehen. Restaurants werden zusätzlich am Namen erkannt (z. B. „… Restaurant“, „Café“, „Bistro“).','Treffer-Liste beim Teilen: nachkommende Bewertungen springen nicht mehr aus einem geöffneten Treffer zurück in die Liste.','Karte: neue Ebene „Restaurants“ (Besteck, orange; bei eingeplanten mit Tag). Antippen öffnet das Restaurant; in „Was angezeigt wird“ ein- und ausschaltbar.']},
  {v:'0.93_52',d:'15.12.2026',items:['Restaurants immer merken, Tag optional (R2): Egal ob geteilt, gesucht, aus „In der Nähe“ oder per KI – „Merken“ legt das Restaurant immer unter „Restaurants“ der Etappe ab. Einen Tag (und auf Wunsch Frühstück, Mittag oder Abend) könnt ihr dabei wählen – „ohne Tag“ ist vorgewählt. Beim Teilen stehen „Als Ausflug“ und „Als Idee“ nur noch klein unter „Doch kein Restaurant?“.','Eingeplante Restaurants stehen zusätzlich am Tag: Etappe → Tage und Heute → Tagesablauf (nach Mahlzeit einsortiert). In den Restaurants steht der Verweis „📅 Mo 22.02. abends“; im Restaurant oben „Eingeplant“ zum Ändern – „ohne Tag“ nimmt es wieder heraus. Kein Status, nichts wird „offen“.','Hauptkarte der Etappe: neuer Abschnitt „Restaurants“ mit einer Zeile – Anzahl eingeplant und gemerkt, antippen öffnet das Pop-up.','„Restaurant suchen“ feiner wie „Ausflug hinzufügen“: schlankes Suchfeld mit Lupe, gesucht wird mit „Suchen“ auf der Tastatur; darunter „Zuletzt gesucht“ und „Vorschläge mit KI“.']},
  {v:'0.93_51',d:'15.12.2026',items:['Restaurants: Die 🍴-Kachel öffnet jetzt immer das Pop-up „Restaurants“ – auch ohne Restaurants. Dort stehen oben „Vorschläge“ (KI), „Restaurant suchen“, „Link einfügen“ und „Karte“; bei einer leeren Etappe zusätzlich als Zeilen. Auch „Restaurant suchen“ hat jetzt „Vorschläge mit KI“.']},
  {v:'0.93_50',d:'15.12.2026',items:['Restaurants je Etappe: In der Hauptkarte und im Etappen-Pop-up gibt es die Kachel 🍴 mit der Anzahl – ohne Status, Restaurants machen nichts „offen“. Das Pop-up „Restaurants“ ordnet sie nach dem Weg ab Unterkunft (in Laufweite, mit Tuk-Tuk bzw. Grab) – je mit Küche, Preis, Öffnungszeiten und Google- und Tripadvisor-Bewertung samt Anzahl. Ruhetage an euren Tagen stehen gelb dabei.','Hinzufügen: „Restaurant suchen“ (Google Maps), „Link einfügen“ oder in Google Maps bzw. Tripadvisor „Teilen“ und die App wählen – Restaurants werden erkannt und der Etappe nach Lage zugeordnet. Im Detail: Navigieren, Karte, Google Maps, Tripadvisor, Notiz, Etappe ändern, Bewertungen aktualisieren, Entfernen.','„Restaurants finden“ mit KI wie bei der Unterkunft: Küche, Kategorie, Preis, Bewertung, Anzahl Bewertungen, Entfernung zur Unterkunft und Öffnungszeiten. Google Maps liefert die Lokale mit echten Werten, Claude wählt aus und begründet, Tripadvisor kommt dazu. Mehrere antippen und merken.','Heute: neue Kachel „Essen“ – „Essen in der Nähe“ zeigt die Top 5 ab eurem Standort (sonst ab Unterkunft): jetzt geöffnet, Weg zu Fuß, beide Bewertungen; eure gemerkten stehen mit drin. Ein Google-Abruf beim Öffnen, danach 30 Minuten keiner (außer „Neu suchen“).','Tripadvisor: Bewertung und Anzahl holt Claude per Websuche. Optional lässt sich in den Einstellungen ein Tripadvisor-Schlüssel eintragen – dann fragt die App Tripadvisor direkt, und Claude springt nur ein, wenn das nicht klappt.','Fehler behoben: Im Etappen-Pop-up zeigte die 📎-Kachel einen Status statt der Anzahl.']},
@@ -13620,7 +13625,11 @@ const rsRide=cc=>['KH','TH','LK','LA','IN','NP'].includes(cc)?'Tuk-Tuk':'Grab';
 function rsWay(km,cc){if(km==null)return null;const w=Math.round(km*1.25*12);if(w<=15)return {walk:1,min:Math.max(1,w),t:`${Math.max(1,w)} Min zu Fuß`};const m=Math.round(km*1.3/18*60+4);return {walk:0,min:m,t:`ca. ${m} Min ${rsRide(cc)}`}}
 // Küche und Art aus Google-Typen
 const RS_FOOD=/restaurant|cafe|coffee|food|bar$|^bar|pub|bakery|meal_|bistro|diner|steak|pizza|noodle|ramen|sushi|tea_house|dessert|ice_cream|brunch|breakfast|buffet/;
-const rsIsFood=x=>!!x&&((x.types||x.gtypes||[]).some(t=>RS_FOOD.test(t))||(x.cats||[]).includes('Food')||/restaurant|café|cafe|bar\b|imbiss|bäckerei|garküche|bistro|street ?food|food court/i.test(String(x.type||x.ty||'')));
+const RS_NAME=/(^|[\s,.·(\-–&])(restaurant|restaurante|ristorante|trattoria|osteria|pizzeria|brasserie|bistro|bistrot|café|cafe|coffee|eatery|kitchen|grill|steakhouse|diner|bakery|bäckerei|street ?food|food ?court|nhà hàng|quán|ร้านอาหาร)(?=$|[\s,.·)\-–&'’s])/i;
+const rsNameFood=x=>!!x&&RS_NAME.test(String(x.name||''))&&!/cooking|class|kochkurs|school|tour\b/i.test(String(x.name||''))&&!(x.types||x.gtypes||[]).includes('lodging');
+const rsIsFood=x=>!!x&&((x.types||x.gtypes||[]).some(t=>RS_FOOD.test(t))||(x.cats||[]).includes('Food')||/restaurant|café|cafe|bar\b|imbiss|bäckerei|garküche|bistro|street ?food|food court/i.test(String(x.type||x.ty||''))||rsNameFood(x));
+// gespeicherter Ort (Ausflug/Idee), der nach Restaurant aussieht
+const rsLooksP=p=>!!p&&((p.cats||[])[0]==='Food'||rsNameFood(p));
 function rsCat(types){const t=types||[];if(t.some(x=>/cafe|coffee|tea_house/.test(x)))return 'Café';if(t.some(x=>/^bar$|_bar$|pub|night_club/.test(x)))return 'Bar';if(t.some(x=>/bakery/.test(x)))return 'Bäckerei';if(t.some(x=>/meal_takeaway|fast_food|food_court/.test(x)))return 'Imbiss';return 'Restaurant'}
 function rsCuOf(f){if(f.cu)return f.cu;const t=String(f.ty||'');const m=/^(\S+?)(?:es|e)?\s+Restaurant$/.exec(t);if(m&&/isch$|ländisch$/.test(m[1]))return m[1];return t||f.cat||'Restaurant'}
 const rsPl=f=>f&&f.pl?'€'.repeat(Math.min(4,f.pl)):'';
@@ -13820,10 +13829,11 @@ resSheet=(f0=>function(n){const r=f0.apply(this,arguments);try{const x=UI.res&&U
    const y={name:x.name,lat:x.lat,lon:x.lon,gR:x.gRating??null,gN:x.gCount??null,gUri:x.gUri||'',ty:(x.type||'').split(',')[0],types:x.gtypes||[],gid:/^gpl:/.test(x.osm||'')?x.osm.slice(4):'',addr:x.addr||''};if(t&&t.food&&piSim(t.name,x.name)>=0.5)y.ta={id:t.id,url:t.url};
    sv=rsSvStart([y],gi,'link',{res:+n,ro:UI.res})}
   const s=$('#sheet');const fb=s.querySelector('.fbtn.pl2');if(!fb)return r;const st=S.stages[sv.i];const b0=rsBase(sv.i);const km=b0?hav(b0,x):0;const it=sv.L[0];
-  const box=`<div class="card apc rsres"><div class="apl"><span class="apt">${food?'Restaurant erkannt – merken':'Als Restaurant merken'}</span></div><div class="apr">${sgGr('Etappe',`${stageNo()[st.id]} ${esc(pname(st))}`,'data-a="rsSvStage"')}<div class="sggr apkv"><span class="k">Weg</span><span class="v">${rsDistTxt(km)} ${b0&&b0.stay&&km<30?'zur Unterkunft':'entfernt'}</span></div><div class="sggr rsdz"><div class="dlab">Tag <span class="mut">(optional)</span></div>${rsDayChips(sv.i,it.day,'data-a="rsSvDay" data-n="0"')}${it.day?rsMealSeg(it.meal,'data-a="rsSvMeal" data-n="0"'):''}</div></div></div>
-   <div class="fbtn"><button class="btn ${food?'p':''}" style="flex:1" data-a="rsSvGo">${ic('food',15)}${rsSvLab()}</button></div>`;
-  if(food){fb.insertAdjacentHTML('beforebegin',box+`<div class="rsmore"><span class="small mut">Doch kein Restaurant?</span><button class="btn gh sm" data-a="resAdd" data-k="${n}" data-m="plan">${ic('pin',14)}Als Ausflug</button><button class="btn gh sm" data-a="resAdd" data-k="${n}" data-m="idee">${ic('bulb',14)}Als Idee</button></div>`);fb.remove();const idb=s.querySelector('.fbtn [data-a=resAdd][data-m=idee]');if(idb&&idb.closest('.fbtn'))idb.closest('.fbtn').remove()}
-  else fb.insertAdjacentHTML('beforebegin',box)}catch(e){console.warn(e)}return r})(resSheet);
+  const box=`<div class="card apc rsres"><div class="apl"><span class="apt">${food?'Restaurant erkannt – merken':'Doch ein Restaurant? Hier merken'}</span></div><div class="apr">${sgGr('Etappe',`${stageNo()[st.id]} ${esc(pname(st))}`,'data-a="rsSvStage"')}<div class="sggr apkv"><span class="k">Weg</span><span class="v">${rsDistTxt(km)} ${b0&&b0.stay&&km<30?'zur Unterkunft':'entfernt'}</span></div><div class="sggr rsdz"><div class="dlab">Tag <span class="mut">(optional)</span></div>${rsDayChips(sv.i,it.day,'data-a="rsSvDay" data-n="0"')}${it.day?rsMealSeg(it.meal,'data-a="rsSvMeal" data-n="0"'):''}</div></div>${food?'':`<div class="rsbtn"><button class="btn" style="flex:1" data-a="rsSvGo">${ic('food',15)}${rsSvLab()}</button></div>`}</div>`;
+  const foot=s.querySelector(':scope > .shfoot');(foot||fb).insertAdjacentHTML('beforebegin',box);
+  if(food){fb.insertAdjacentHTML('beforebegin',`<div class="fbtn"><button class="btn p" style="flex:1" data-a="rsSvGo">${ic('food',15)}${rsSvLab()}</button></div><div class="rsmore"><span class="small mut">Doch kein Restaurant?</span><button class="btn gh sm" data-a="resAdd" data-k="${n}" data-m="plan">${ic('pin',14)}Als Ausflug</button><button class="btn gh sm" data-a="resAdd" data-k="${n}" data-m="idee">${ic('bulb',14)}Als Idee</button></div>`);fb.remove();const idb=s.querySelector('.fbtn [data-a=resAdd][data-m=idee]');if(idb&&idb.closest('.fbtn'))idb.closest('.fbtn').remove()}}catch(e){console.warn(e)}return r})(resSheet);
+// Bewertungen der Treffer kommen später an: die Liste nur neu zeichnen, wenn sie noch zu sehen ist (nicht über einem geöffneten Treffer)
+shareSheet=(f0=>function(){try{const R=UI.res;if(R&&!R.load&&!UI.shBacking&&sheetOpen()&&!$('#sheet [data-a=resPick]')&&!$('#sheet .kb .spin'))return}catch(e){}return f0.apply(this,arguments)})(shareSheet);
 function rsResAdd(n,i){const x=UI.res&&UI.res.list&&UI.res.list[+n];if(!x)return;const t=UI.rsTaLink;const y={name:x.name,lat:x.lat,lon:x.lon,gR:x.gRating??null,gN:x.gCount??null,gUri:x.gUri||'',ty:(x.type||'').split(',')[0],types:x.gtypes||[],gid:/^gpl:/.test(x.osm||'')?x.osm.slice(4):'',addr:x.addr||''};
  if(t&&t.food&&piSim(t.name,x.name)>=0.5)y.ta={id:t.id,url:t.url};
  const r=rsSave(y,+i,'link');if(!r)return;UI.res.list.splice(+n,1);UI.rsShareI=null;
@@ -14023,9 +14033,11 @@ function rsSvLab(){const sv=UI.rsSv;if(!sv)return 'Merken';if(sv.L.length>1)retu
 function rsSaveSheet(){const sv=UI.rsSv;if(!sv)return;const st=S.stages[sv.i];if(!st)return;const c=rsBase(sv.i);
  const items=sv.L.map((it,n)=>{const x=it.x;const km=rsKm(x,c);return `<div class="card apc rssv"><div class="rssvh"><span class="rqt">${ic('food',17)}</span><div class="sp"><div class="nm">${esc(x.name)}</div><div class="rqs">${[esc(x.cu||rsCuOf(x)),rsPl(x),km!=null?rsDistTxt(km):''].filter(Boolean).join(' · ')}</div>${rsRt(x)}</div></div><div class="rsdz"><div class="dlab">Tag <span class="mut">(optional)</span></div>${rsDayChips(sv.i,it.day,`data-a="rsSvDay" data-n="${n}"`)}${it.day?rsMealSeg(it.meal,`data-a="rsSvMeal" data-n="${n}"`):''}</div></div>`}).join('');
  sheet(`<div class="sht">${sv.L.length>1?sv.L.length+' Restaurants merken':'Merken'}</div>${rsRe('rsSaveSheet',[])}${sv.L.length===1?`<div class="card apc"><div class="apr">${sgGr('Etappe',`${stageNo()[st.id]} ${esc(pname(st))}`,'data-a="rsSvStage"')}</div></div>`:''}${items}
-  <div class="fbtn"><button class="btn p" style="flex:1" data-a="rsSvGo">${ic('food',15)}${rsSvLab()}</button></div><div class="small mut" style="margin:8px 4px 0;line-height:1.45">Ohne Tag sind sie nur gemerkt. Den Tag könnt ihr jederzeit im Restaurant ändern.</div>`);
- rsHdr('food',sv.L.length>1?sv.L.length+' Restaurants merken':'Merken',[`${stageNo()[st.id]} ${esc(pname(st))}`,sv.L.length===1?esc(sv.L[0].x.name):({ki:'aus „Restaurants finden“',nah:'aus „In der Nähe“'}[sv.src]||'')],'',{f:'rsSaveSheet',a:[]})}
-function rsSvRe(){const sv=UI.rsSv;if(!sv)return;if(sv.res!=null&&$('#sheet .fbtn [data-a=rsSvGo]')&&!$('#sheet .rsre[data-f=rsSaveSheet]'))rsReopen('resSheet',[sv.res]);else rsReopen('rsSaveSheet',[])}
+  <div class="fbtn"><button class="btn p" style="flex:1" data-a="rsSvGo">${ic('food',15)}${rsSvLab()}</button></div><div class="small mut" style="margin:8px 4px 0;line-height:1.45">${sv.pid?rsMvTxt(sv.pid):'Ohne Tag sind sie nur gemerkt. Den Tag könnt ihr jederzeit im Restaurant ändern.'}</div>`);
+ rsHdr('food',sv.L.length>1?sv.L.length+' Restaurants merken':sv.pid?'Als Restaurant merken':'Merken',[`${stageNo()[st.id]} ${esc(pname(st))}`,sv.L.length===1?esc(sv.L[0].x.name):({ki:'aus „Restaurants finden“',nah:'aus „In der Nähe“'}[sv.src]||'')],'',{f:'rsSaveSheet',a:[]})}
+function rsMvTxt(pid){const p=byId(pid);const ex=p&&pState(p)==='Eingeplant';const E=p&&p.ex||{};const had=ex&&(numOf(E.cost)!=null||E.status==='gebucht'||E.paid===true||p.tt);
+ return `${ex?'Der Ausflug':'Die Idee'} „${esc(p?p.name:'')}“ wird zum Restaurant. Notiz und Bewertung bleiben${had?', Kosten, Buchung und Anfahrt entfallen':''}. Ohne Tag ist es nur gemerkt.`}
+function rsSvRe(){const sv=UI.rsSv;if(!sv)return;if(sv.res!=null&&$('#sheet .rsres')&&!$('#sheet .rsre[data-f=rsSaveSheet]'))rsReopen('resSheet',[sv.res]);else rsReopen('rsSaveSheet',[])}
 function rsSvDay(n,d){const sv=UI.rsSv;const it=sv&&sv.L[+n];if(!it)return;it.day=d||null;if(!it.day)it.meal=null;rsSvRe()}
 function rsSvMeal(n,m){const sv=UI.rsSv;const it=sv&&sv.L[+n];if(!it)return;it.meal=it.meal===m?null:m;rsSvRe()}
 function rsSvStage(){const sv=UI.rsSv;if(!sv||sv.L.length!==1)return;const x=sv.L[0].x;const ds=stagesDated();const L=S.stages.map((st,i)=>({st,i,c:rsBase(i)})).filter(o=>!o.st.gap&&o.c).map(o=>Object.assign(o,{km:x.lat!=null?hav(o.c,x):null})).sort((a,b)=>(a.km??1e9)-(b.km??1e9)).slice(0,8);
@@ -14033,9 +14045,13 @@ function rsSvStage(){const sv=UI.rsSv;if(!sv||sv.L.length!==1)return;const x=sv.
 function rsSvStageSet(i){const sv=UI.rsSv;if(!sv||!S.stages[i])return;sv.i=+i;sv.L.forEach(it=>{it.day=null;it.meal=null});if(!shBackDo())closeSheet()}
 function rsSvGo(){const sv=UI.rsSv;if(!sv)return;const st=S.stages[sv.i];if(!st)return;const out=[];
  sv.L.forEach(it=>{const r=rsSave(it.x,sv.i,sv.src);if(!r)return;if(it.day){r.f.day=it.day;if(it.meal)r.f.meal=it.meal;else delete r.f.meal}out.push(r);
-  if(sv.src==='link'&&gplKey()&&!r.dup)rsGOne(r.f).then(g=>{if(!g)return;['gid','gR','gN','gUri','web','oh','pl','prt','ty','types','addr','gAt'].forEach(k=>{if(g[k]!=null&&g[k]!=='')r.f[k]=g[k]});if(!r.f.cat||r.f.cat==='Restaurant')r.f.cat=rsCat(g.types);save();rsRefresh()}).catch(()=>{})});
+  if((sv.src==='link'||sv.src==='move')&&gplKey()&&!r.dup&&(r.f.gid||sv.src==='link'))rsGOne(r.f).then(g=>{if(!g)return;['gid','gR','gN','gUri','web','oh','pl','prt','ty','types','addr','gAt'].forEach(k=>{if(g[k]!=null&&g[k]!=='')r.f[k]=g[k]});if(!r.f.cat||r.f.cat==='Restaurant')r.f.cat=rsCat(g.types);save();rsRefresh()}).catch(()=>{})});
+ let mv=null;if(sv.pid&&out[0]){const k=S.places.findIndex(q=>q.id===sv.pid);if(k>=0){const p=S.places[k];const f=out[0].f;if(p.note&&!f.note)f.note=p.note;if(f.gR==null&&p.gRating!=null){f.gR=p.gRating;f.gN=p.gCount??null}
+  mv={k,snap:JSON.stringify(p),fid:f.id,dup:out[0].dup,nm:p.name};S.places.splice(k,1);UI.shBack=(UI.shBack||[]).filter(b=>!(b&&b.re&&(b.re.a||[])[0]===sv.pid))}}
  save();if(sv.pick)UI.picks[sv.pick]=null;if(sv.res!=null&&UI.res&&UI.res.list)UI.res.list.splice(sv.res,1);UI.rsShareI=null;UI.rsSv=null;UI.keepY=true;render();
  const one=out.length===1?out[0]:null;const dTxt=one&&one.f.day?` · ${rsDayLab(one.f)} eingeplant`:'';
+ if(mv){UI.undo=()=>{S.places.splice(Math.min(mv.k,S.places.length),0,JSON.parse(mv.snap));if(!mv.dup){const L=rsL();const j=L.findIndex(f=>f.id===mv.fid);if(j>=0)L.splice(j,1)}save();closeSheet();render()};
+  toast(`${esc(mv.nm)} ist jetzt unter Restaurants${dTxt}. <button class="tb" data-a="undo">Rückgängig</button>`,6000);UI.shRe=null;if(one)rsDet(one.f.id);else closeSheet();return}
  toast(one?(one.dup&&!one.f.day?`${esc(one.f.name)} ist schon gemerkt.`:`${esc(one.f.name)} gemerkt${dTxt}.`):`${out.length} Restaurants gemerkt – Etappe ${stageNo()[st.id]} ${esc(pname(st))}.`,4000);
  if(sv.src==='ki'){closeSheet();return}
  if(sv.src==='nah'){UI.shRe=null;while(UI.shBack.length>1&&UI.shBack[UI.shBack.length-1].re.f!=='rsNearSheet')UI.shBack.pop();if(!shBackDo())closeSheet();return}
@@ -14062,6 +14078,34 @@ vHeute=(f0=>function(){let h=f0.apply(this,arguments);try{const t=iso(today());c
   if(before)before.before(el);else card.appendChild(el)});h=T.innerHTML}catch(e){console.warn(e)}return h})(vHeute);
 Object.assign(window.KIA,{rsSvDay:(el)=>rsSvDay(el.dataset.n,el.dataset.d),rsSvMeal:(el)=>rsSvMeal(el.dataset.n,el.dataset.m),rsSvGo:()=>rsSvGo(),rsSvStage:()=>rsSvStage(),rsSvStageSet:(el)=>rsSvStageSet(+el.dataset.i),
  rsDay:(el)=>rsDaySet(el.dataset.k,el.dataset.d),rsMeal:(el)=>rsMealSet(el.dataset.k,el.dataset.m)});
+// ==== 0.93_53: gespeicherte Ausflüge/Ideen als Restaurant merken ====
+function plRs(id){const p=byId(id);if(!p)return;const k=exStageIdx(p);const i=k>=0?k:rsGuess(p);if(!S.stages[i])return toast('Keine passende Etappe gefunden.');
+ const y={name:p.name,lat:p.lat,lon:p.lon,gR:p.gRating??null,gN:p.gCount??null,gUri:(p.links&&p.links['Google Maps'])||'',gid:/^gpl:/.test(p.osm||'')?p.osm.slice(4):'',addr:p.addr||'',ty:'',types:[]};
+ const sv=rsSvStart([y],i,'move',{pid:p.id});if(p.planned&&rsStageDays(i).some(d=>iso(d)===p.planned))sv.L[0].day=p.planned;rsSaveSheet()}
+// Ausflug/Idee, die nach Restaurant aussieht: eigene Zeile unter der Funktionskarte
+function rsPlHint(id){const p=byId(id);const sh=$('#sheet');if(!p||!sh||!sheetOpen()||sh.querySelector('.rsplh'))return;const s=pState(p);if(s==='Etappe'||!rsLooksP(p))return;
+ const at=sh.querySelector(':scope > .apf');if(!at)return;
+ at.insertAdjacentHTML('afterend',`<div class="card apc rsplh"><div class="apr">${apRow('food','Als Restaurant merken',`sieht nach einem Restaurant aus – dann unter Restaurants statt ${s==='Eingeplant'?'als Ausflug':'als Idee'}`,`data-a="plRs" data-k="${esc(id)}"`)}</div></div>`)}
+placeSheet=(f0=>function(id){const r=f0.apply(this,arguments);try{rsPlHint(id)}catch(e){console.warn('Restaurant-Hinweis',e)}return r})(placeSheet);
+// „Mehr“: immer anbieten (außer bei Etappen)
+plMenu=(f0=>function(id){const r=f0.apply(this,arguments);try{const p=byId(id);const c=$('#sheet .card');if(!p||!c||pState(p)==='Etappe'||c.querySelector('[data-a=plRs]'))return r;
+ const rw=row({icn:'food',t:'Als Restaurant merken',s:pState(p)==='Eingeplant'?'unter Restaurants der Etappe – der Ausflug entfällt':'unter Restaurants – die Idee entfällt',a:`data-a="plRs" data-k="${esc(id)}"`});
+ const del=[...c.querySelectorAll('.row')].find(x=>/^(detach|placeDel|plDel)$/.test(x.dataset.a||''));if(del)del.insertAdjacentHTML('beforebegin',rw);else c.insertAdjacentHTML('beforeend',rw)}catch(e){console.warn(e)}return r})(plMenu);
+Object.assign(window.KIA,{plRs:(el)=>plRs(el.dataset.k)});
+// ==== 0.93_53: Karte – Ebene „Restaurants“ ====
+mapPref=(f0=>function(){const o=f0.apply(this,arguments);if(o.rs==null)o.rs=true;return o})(mapPref);
+function rsMapLayer(M,P){const LL=window.L;if(!LL||!M)return;const inSel=c=>!UI.rc||UI.rc==='all'||c===UI.rc;
+ rsL().forEach(f=>{if(f.lat==null||f.lon==null||!isFinite(+f.lat))return;const st=S.stages[rsStI(f)];if(!st||!inSel(st.country))return;
+  const lab=`${esc(f.name)}${f.day?` <span class="n2">${esc(dl(pd(f.day)).replace(/\.$/,''))}</span>`:''}${P.rate&&f.gR!=null?` · ★ ${r1(f.gR)}`:''}`;
+  const m=LL.marker([+f.lat,+f.lon],{icon:LL.divIcon({className:'',html:bbH('rst',ic('food',12,2.4),lab),iconSize:[0,0],iconAnchor:[12,12]}),zIndexOffset:250}).addTo(M);
+  if(m.bindTooltip)m.bindTooltip(`${esc(f.name)} · Restaurant${f.day?' · '+esc(rsDayLab(f)):''}`,{direction:'top',offset:[0,-12]});if(m.on)m.on('click',()=>mapInfo('rs',f.id))})}
+mapDetail=(f0=>function(M,ds,P){const pts=f0.apply(this,arguments);try{const Q=P||mapPref();if(Q.rs)rsMapLayer(M,Q)}catch(e){console.warn('Restaurants auf der Karte',e)}return pts})(mapDetail);
+mapInfo=(m0=>function(kind,ref){if(kind!=='rs')return m0.apply(this,arguments);const keep=mapViewOn()&&sheetOpen();const b0=UI.shBacking;if(keep){UI.shBacking=true;UI.shBack=[]}
+ try{rsDet(ref)}finally{if(keep)UI.shBacking=b0}UI.mapCur=null;try{document.querySelectorAll('#map .bb.bbon').forEach(b=>b.classList.remove('bbon'))}catch(e){}})(mapInfo);
+drawMap=(d0=>function(){const r=d0.apply(this,arguments);try{const el=$('#map');const box=el&&el.parentElement;const lg=box&&box.querySelector(':scope > .mleg');const top=UI.stack[UI.stack.length-1];
+ const P=Object.assign({},mapPref(),top&&top.k==='map'&&top.f&&top.f.force||{});if(lg&&P.rs&&rsL().some(f=>f.lat!=null)&&!lg.querySelector('.bb.rst'))lg.insertAdjacentHTML('beforeend',bbH('rst',ic('food',9,3),'Restaurant'))}catch(e){}return r})(drawMap);
+mapFilterSheet=(f0=>function(){const r=f0.apply(this,arguments);try{const P=mapPref();const b=$('#sheet [data-a=mapT][data-k=idea]');if(b&&!$('#sheet [data-a=mapT][data-k=rs]'))b.insertAdjacentHTML('afterend',`<button class="chip ${P.rs?'on':''}" data-a="mapT" data-k="rs">${ic('food',14)}Restaurants</button>`);
+ const h=[...document.querySelectorAll('#sheet .small.mut')].pop();if(h&&!h.dataset.rs){h.dataset.rs=1;h.insertAdjacentHTML('beforeend',' Restaurants orange mit Besteck, mit Tag, wenn eingeplant.')}}catch(e){console.warn(e)}return r})(mapFilterSheet);
 // ==== /MODUL ui99.js ====
 // ---------- Start ----------
 applyTheme();
