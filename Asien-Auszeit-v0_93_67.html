@@ -2604,6 +2604,15 @@ html.dark #zk .zfoot .btn{background:var(--chip)!important;color:var(--ink)!impo
 html.dark #zk .zfoot .btn:first-child{background:var(--acc)!important;color:var(--acct)!important}
 html.dark #zk .zfoot .btn.on{box-shadow:0 0 0 3px color-mix(in srgb,var(--acc) 35%,transparent)}
 html.dark #zk .spin{border-color:rgba(255,255,255,.15);border-top-color:var(--acc)}
+
+/* 0.93_67 Hinweis Offline-Karten */
+.omh{margin:0 0 14px;position:relative}
+.omh .row{padding-right:40px}
+.omh .omhb{display:flex;gap:8px;flex-wrap:wrap;padding:0 14px 14px 58px;margin-top:-2px}
+.omh .omhb .btn{height:34px;padding:0 13px;font-size:max(8px,calc(12.5px - var(--fsd,0px)));border-radius:11px}
+.omh .omhb .btn.p{background:var(--acc);color:var(--acct);border-color:var(--acc)}
+.omh .omhx{position:absolute;right:8px;top:8px;width:32px;height:32px;border-radius:16px;display:flex;align-items:center;justify-content:center;color:var(--ink3);background:transparent;border:0}
+.card+.omh{margin-top:10px}
 /* ==== /CSS x99.css ==== */
 </style></head><body>
 <main id="main"></main>
@@ -3488,8 +3497,9 @@ function prCands(c){const out=[];S.stages.forEach((st,i)=>{if(st.gap||st.country
    Etappen-Assistent, KI-Zentrale. Arbeitet mit denselben Reisedaten wie 0.81.
    Vor der ersten Änderung eines Tages wird eine Tagessicherung angelegt.
    ====================================================== */
-const APP_VERSION='0.93_66';
+const APP_VERSION='0.93_67';
 const CHANGELOG=[
+ {v:'0.93_67',d:'20.12.2026',items:['Offline-Karten laden jetzt automatisch im WLAN und halten sich aktuell (abschaltbar unter Einstellungen → Offline-Karten der Etappen). Vorher wird geprüft, ob genug Speicher frei ist','Hinweis auf Heute und in der Übersicht, solange Etappen keine Offline-Karte haben – mit „Jetzt laden“ und „Einstellungen“; mit ✕ für 7 Tage ausblenden']},
  {v:'0.93_66',d:'20.12.2026',items:['Offline-Karten der Etappen: eigene Kartendateien für alle Etappen und eine Übersicht der ganzen Route (OpenStreetMap-Daten, aufbereitet von Protomaps). Einstellungen → Daten und Sicherung → Offline → „Offline-Karten der Etappen“ einmal im WLAN laden; ohne Netz liegt diese Karte automatisch unter jeder Karte der App','Ohne Netz schaltet die Karte nicht mehr auf „Straßen“ um und meldet keine fehlenden Kacheln']},
  {v:'0.93_65',d:'20.12.2026',items:['Zeige-Karte folgt jetzt dem Dunkelmodus (dunkler Hintergrund, helle Schrift) – wie die übrige App','„Zeigen“ jetzt auch im Pop-up „Unterkunft“ der Etappenkarte (Kachel vor „Mehr“; „Vorschläge“ liegt dort unter „Mehr“)','Offline-Check: Etappen mit gleichem Namen nur einmal genannt, kürzere Überschrift für die Adressen in Landesschrift']},
  {v:'0.93_64',d:'20.12.2026',items:['Einstellungen → Daten und Sicherung → Offline-Check: zeigt, was ohne Netz funktioniert und was fehlt (Sätze und Adressen für die Zeige-Karte, Dokumente vom anderen Handy, Fotos, Karten je Etappe, Stimmen zum Vorlesen) – Fehlendes direkt laden','Karten offline: Kartenausschnitte, die ihr einmal angesehen habt, bleiben gespeichert (bis ca. 200 MB); ohne Netz zeigt die Karte sie weiter','Sicherungen: jeder Abgleich ist ein Stand auf GitHub – frühere Stände ansehen, mit jetzt vergleichen und zurückholen. Dazu Sicherungen auf dem Handy, täglich für 7 Tage und wöchentlich für 4 Wochen']},
@@ -15037,15 +15047,15 @@ if(window.L&&L.Map&&L.Map.addInitHook)L.Map.addInitHook(function(){const m=this;
 window.addEventListener('offline',()=>{try{const el=$('#map');if(el&&!el.parentElement.querySelector('.mapoff'))el.insertAdjacentHTML('afterend',`<div class="mapoff">${ic('wifi',13,2.2)}${omReady()?'Offline · eigene Karte':'Offline · gespeicherte Ausschnitte'}</div>`)}catch(e){}});
 ['online','offline'].forEach(ev=>window.addEventListener(ev,()=>OM.maps.forEach(m=>{if(m._container&&document.body.contains(m._container))omAttach(m);else OM.maps.delete(m)})));
 // Laden
-async function omLoad(btn){if(OM.busy)return;OM.busy={n:0,b:0,t:'Lade …'};if(sheetOpen()&&UI.shRe&&UI.shRe.f==='omSheet')rsReopen('omSheet',[]);const prog=t=>{OM.busy.t=t;const e=document.querySelector('#sheet .omprog');if(e)e.textContent=t;else if(btn)btn.textContent=t};
+async function omLoad(btn,quiet){if(OM.busy)return;OM.busy={n:0,b:0,t:'Lade …',auto:!!quiet};OM.err='';if(sheetOpen()&&UI.shRe&&UI.shRe.f==='omSheet')rsReopen('omSheet',[]);omHomeRe();const prog=t=>{OM.busy.t=t;document.querySelectorAll('#sheet .omprog,.omhp').forEach(e=>e.textContent=t)};
  try{if(!navigator.onLine)throw new Error('Dafür braucht es Netz');const man=await omManNet();const c=await caches.open(OM_C);const L=[...OM_LIBS.map(p=>({u:OM_BASE+p,s:0,lib:1})),...man.files.map(f=>({u:omFileUrl(f),s:f.size||0}))];const tot=L.reduce((a,x)=>a+x.s,0);let done=0;const nb=String(man.build||man.ts||'');const fresh=omBuild()!==nb;
   for(const x of L){if(!fresh&&OM.have.has(x.u)){done+=x.s;continue}const r=await fetch(x.u+(x.lib?'':'?b='+encodeURIComponent(nb)),{cache:'no-store'});if(!r.ok)throw new Error('Laden ging nicht (HTTP '+r.status+')');
    const rd=r.body&&r.body.getReader?r.body.getReader():null;let blob;if(rd){const ch=[];let got=0;for(;;){const {done:dn,value}=await rd.read();if(dn)break;ch.push(value);got+=value.length;prog(`Lade … ${Math.round(((done+got)/Math.max(1,tot))*100)} % · ${ofMB((done+got)/1048576)} von ${ofMB(tot/1048576)}`)}blob=new Blob(ch)}else blob=await r.blob();
    await c.put(x.u,new Response(blob,{headers:{'Content-Type':x.lib?'text/javascript':'application/octet-stream'}}));done+=x.s}
   const keep=new Set([OM_BASE+'maps.json',...L.map(x=>x.u)]);for(const k of await c.keys())if(!keep.has(k.url))await c.delete(k);
   await c.put(OM_BASE+'maps.json',new Response(JSON.stringify(man),{headers:{'Content-Type':'application/json'}}));try{localStorage.setItem(OM_B,nb)}catch(e){}
-  Object.keys(OM_P).forEach(k=>delete OM_P[k]);toast('Offline-Karten geladen – ohne Netz zeigt die App jetzt eure eigene Karte.',5000)}
- catch(e){toast(esc(String(e.message||e)),5000)}finally{OM.busy=null;await omScan();if(sheetOpen()&&UI.shRe&&UI.shRe.f==='omSheet')rsReopen('omSheet',[]);ofStat()}}
+  Object.keys(OM_P).forEach(k=>delete OM_P[k]);toast(quiet?'Offline-Karten im WLAN geladen – ohne Netz zeigt die App jetzt eure eigene Karte.':'Offline-Karten geladen – ohne Netz zeigt die App jetzt eure eigene Karte.',5000)}
+ catch(e){OM.err=String(e.message||e);if(!quiet)toast(esc(OM.err),5000)}finally{OM.busy=null;await omScan();if(sheetOpen()&&UI.shRe&&UI.shRe.f==='omSheet')rsReopen('omSheet',[]);ofStat();omHomeRe()}}
 async function omDel(){try{await caches.delete(OM_C)}catch(e){}OM.have=new Set();try{localStorage.removeItem(OM_B)}catch(e){}OM.maps.forEach(m=>omDetach(m));rsReopen('omSheet',[]);toast('Offline-Karten gelöscht.')}
 function omStageNames(f){const ds=stagesDated().filter(d=>!d.gap);const n=[];ds.forEach(d=>{const ll=stageLL(d.i);if(okLL(ll)&&ll[1]>=f.bbox[0]&&ll[1]<=f.bbox[2]&&ll[0]>=f.bbox[1]&&ll[0]<=f.bbox[3]){const x=pname(S.stages[d.i]);if(x&&!n.includes(x))n.push(x)}});return n}
 function omSheet(){const M=OM.man;const ready=omReady();const B=OM.busy;const nb=M?String(M.build||M.ts||''):'';const upd=ready&&nb&&omBuild()&&omBuild()!==nb;
@@ -15054,6 +15064,9 @@ function omSheet(){const M=OM.man;const ready=omReady();const B=OM.busy;const nb
  if(!M)h+=`<div class="card" style="padding:16px"><div class="small mut" style="line-height:1.45">${navigator.onLine===false?'Die Kartenliste lädt, sobald Netz da ist.':'<span class="spin"></span> Kartenliste wird geladen …'}</div></div>`;
  else{const files=M.files.slice().sort((a,b)=>a.id==='overview'?-1:b.id==='overview'?1:0);
   h+=`<div class="card"><div class="row"><div class="ic0" style="background:color-mix(in srgb,var(--acc) 16%,var(--card));color:var(--acc)">${ic('map',17)}</div><div class="sp"><div class="tt">${ready?'Geladen':'Noch nicht geladen'}</div><div class="ss" style="margin-top:2px">${files.length-1} Gebiete und Übersicht · ${ofMB(omTot()/1048576)}${fmtB(nb)?' · Kartenstand '+fmtB(nb):''}</div></div>${ready?`<span class="ofst ok">${ic('check',14,2.8)}</span>`:''}</div></div>`;
+  const au=omAutoOn();h+=`<div class="card" style="margin-top:10px"><button class="row" data-a="omAutoTg" style="align-items:center"><div class="sp"><div class="tt">Automatisch im WLAN laden</div><div class="ss wrap" style="margin-top:2px">${au?'lädt und aktualisiert von selbst, sobald WLAN da ist':'nur, wenn ihr „Alle laden“ tippt'} · Netz gerade: ${esc(gsNetTxt())}</div></div><span class="tgl${au?' on':''}"><i></i></span></button></div>`;
+  if(OM.space)h+=`<div class="small" style="margin:8px 4px 0;color:var(--err);line-height:1.45">Auf dem Handy ist zu wenig Speicher frei (${ofMB(OM.space.free/1048576)} frei, ${ofMB(OM.space.need/1048576)} nötig).</div>`;
+  const C=omCover();if(ready&&C.out.length)h+=`<div class="small mut" style="margin:8px 4px 0;line-height:1.45">Außerhalb der Kartengebiete: ${esc(C.out.join(', '))} – ohne Netz nur die grobe Übersicht.</div>`;
   h+=`<div class="sec">Gebiete</div><div class="card">${files.map(f=>{const nm=f.id==='overview'?['Übersicht der ganzen Route']:omStageNames(f);const ok=OM.have.has(omFileUrl(f));return `<div class="row" style="align-items:center"><div class="ic0">${f.id==='overview'?ic('globe',17):(f.c&&flag(f.c)?`<span style="font-size:16px">${flag(f.c)}</span>`:ic('pin',17))}</div><div class="sp"><div class="tt">${esc(nm.length?nm.join(', '):'Gebiet '+f.id.slice(1))}</div><div class="ss" style="margin-top:2px">${f.id==='overview'?'grob, bis Zoomstufe '+f.maxzoom:'Straßen, Orte und Gebäude'}</div></div><span class="small mut" style="white-space:nowrap">${ofMB((f.size||0)/1048576)}</span>${ok?`<span class="ofst ok" style="width:20px;height:20px">${ic('check',11,3)}</span>`:''}</div>`}).join('')}</div>`;
   h+=`<div class="small mut" style="margin:10px 4px 0;line-height:1.45">${typeof gsNetTxt==='function'?esc(gsNetTxt())+' · ':''}Mit Netz bleibt die gewohnte Karte. Kartendaten © OpenStreetMap-Mitwirkende, aufbereitet von Protomaps.</div>`}
  const a=B?`<button class="btn p omprog" style="flex:1" disabled>${esc(B.t||'Lade …')}</button>`:!M?'':!ready||upd?`<button class="btn p" style="flex:1" data-a="omLoad">${upd?'Aktualisieren':'Alle laden'} · ${ofMB(omTot()/1048576)}</button>`:`<button class="btn" style="flex:1" data-a="ofOpen">Offline-Check</button>`;
@@ -15064,8 +15077,47 @@ ezExtra=(e0=>function(h){h=e0.apply(this,arguments);try{if(h.includes('data-a="o
   h=h.replace('<button class="row" style="align-items:flex-start" data-a="ofMaps">',row+'<button class="row" style="align-items:flex-start" data-a="ofMaps">').replace('<div class="tt sp">Karten offline</div>','<div class="tt sp">Angesehene Kartenausschnitte</div>')}}catch(e){}return h})(ezExtra);
 ofStageMaps=(f0=>async function(){const R=await f0.apply(this,arguments);try{if(omReady()&&R.miss.length){const keep=[];R.miss.forEach(i=>{const ll=stageLL(i);const hit=okLL(ll)&&OM.man.files.some(f=>f.id!=='overview'&&ll[1]>=f.bbox[0]&&ll[1]<=f.bbox[2]&&ll[0]>=f.bbox[1]&&ll[0]<=f.bbox[3]);if(hit)R.ok++;else keep.push(i)});R.miss=keep}}catch(e){}return R})(ofStageMaps);
 ofRun=(f0=>async function(){await omScan();const L=await f0.apply(this,arguments);try{const k=L.findIndex(x=>x.t==='Karten');if(k>=0&&!omReady()&&L[k].s==='w'){L[k].a='omOpen';L[k].al='Laden'}if(k>=0&&omReady())L[k].d+=' · eigene Offline-Karten geladen'}catch(e){}return L})(ofRun);
-Object.assign(window.KIA,{omOpen:()=>omOpen(),omLoad:(el)=>omLoad(el),omDel:()=>omDel()});
-setTimeout(()=>{omScan().then(()=>OM.maps.forEach(m=>omAttach(m)))},3000);
+Object.assign(window.KIA,{omOpen:()=>omOpen(),omLoad:()=>omLoad(),omDel:()=>omDel()});
+setTimeout(()=>{omScan().then(()=>OM.maps.forEach(m=>omAttach(m))).then(async()=>{if(!OM.man&&navigator.onLine!==false){try{await omManNet()}catch(e){}}if(typeof omHomeRe==='function')omHomeRe()})},3000);
+
+// ==== 0.93_67 · Offline-Karten automatisch im WLAN laden und Hinweis auf „Heute“/„Übersicht“, solange Etappen ohne Offline-Karte sind ====
+const OM_AU='auszeit27_omauto',OM_CK='auszeit27_omchk',OM_HX='auszeit27_omhx';
+const omAutoOn=()=>{try{return localStorage.getItem(OM_AU)!=='0'}catch(e){return true}};
+const omInBox=(ll,b)=>okLL(ll)&&ll[1]>=b[0]&&ll[1]<=b[2]&&ll[0]>=b[1]&&ll[0]<=b[3];
+// Etappen: mit geladener Offline-Karte, ohne (Gebiet nicht geladen) und außerhalb aller Gebiete
+function omCover(){const ds=stagesDated().filter(d=>!d.gap);const R={n:0,ok:0,miss:[],out:[],nm:0,no:0};const F=OM.man?OM.man.files.filter(f=>f.id!=='overview'):[];
+ ds.forEach(d=>{const ll=stageLL(d.i);if(!okLL(ll))return;R.n++;const nm=pname(S.stages[d.i])||'Etappe';const hit=F.filter(f=>omInBox(ll,f.bbox));
+  if(OM.man&&!hit.length){R.no++;if(!R.out.includes(nm))R.out.push(nm);return}
+  if(hit.some(f=>OM.have.has(omFileUrl(f)))&&omReady())R.ok++;else{R.nm++;if(!R.miss.includes(nm))R.miss.push(nm)}});return R}
+const omNetOk=()=>{if(navigator.onLine===false)return false;const c=navigator.connection;if(c&&c.saveData)return false;const n=gsNet();return n==='wifi'||n==='unknown'};
+async function omAuto(why){if(!omAutoOn()||OM.busy||!omNetOk())return;if(OM.lastTry&&Date.now()-OM.lastTry<10*60e3&&why!=='force')return;
+ let ck=0;try{ck=+localStorage.getItem(OM_CK)||0}catch(e){}
+ if(omReady()&&Date.now()-ck<6*3600e3&&why!=='force')return;OM.lastTry=Date.now();
+ try{await omScan();await omManNet();localStorage.setItem(OM_CK,String(Date.now()))}catch(e){return}
+ const nb=String(OM.man.build||OM.man.ts||'');if(omReady()&&omBuild()===nb)return;
+ // Platz prüfen: was noch fehlt plus 20 % Luft
+ const need=OM.man.files.filter(f=>!OM.have.has(omFileUrl(f))||omBuild()!==nb).reduce((a,f)=>a+(f.size||0),0)*1.2;OM.space=null;
+ try{const e=await navigator.storage.estimate();if(e&&e.quota&&e.quota-e.usage<need){OM.space={free:e.quota-e.usage,need};omHomeRe();return}}catch(e){}
+ if(!omNetOk())return;omLoad(null,true)}
+function omHomeRe(){try{if(UI.tab==='home'&&!(UI.stack||[]).length&&!sheetOpen()&&document.querySelector('#main')){UI.keepY=true;render()}}catch(e){}}
+function omHintState(){if(typeof stagesDated!=='function')return null;const C=omCover();if(!C.n)return null;
+ let st=null;if(OM.busy)st={k:'busy',t:'Offline-Karten werden geladen',d:OM.busy.t||'Lade …'};
+ else if(!omReady()){const tot=OM.man?ofMB(omTot()/1048576):'';const net=gsNet();
+  const how=OM.space?`zu wenig Speicher frei – ${ofMB(OM.space.need/1048576)} nötig`:omAutoOn()?(navigator.onLine===false||net==='none'?'lädt automatisch, sobald WLAN da ist':net==='mobile'?'lädt automatisch im nächsten WLAN':'wird gleich automatisch geladen'):'am besten im WLAN laden';
+  st={k:'miss:'+C.nm,t:'Offline-Karten fehlen',d:`${C.nm===C.n?'Alle '+C.n:C.nm+' von '+C.n} Etappen ohne Offline-Karte · ${how}`,load:navigator.onLine!==false?(tot?'Jetzt laden · '+tot:'Jetzt laden'):''}}
+ else if(C.out.length){st={k:'out:'+C.out.join('|'),t:C.no===1?'Etappe nur mit grober Karte':C.no+' Etappen nur mit grober Karte',d:`${C.out.slice(0,3).join(', ')}${C.out.length>3?' u. a.':''} – außerhalb der geladenen Kartengebiete, ohne Netz nur die Übersicht`}}
+ if(!st)return null;if(st.k!=='busy'){try{const x=JSON.parse(localStorage.getItem(OM_HX)||'null');if(x&&x.k===st.k&&Date.now()-x.ts<7*864e5)return null}catch(e){}}return st}
+function omHintH(){const st=omHintState();if(!st)return '';
+ return `<div class="card omh"><div class="row" style="align-items:flex-start"><div class="ic0" style="background:color-mix(in srgb,var(--warn) 18%,var(--card));color:var(--warn)">${ic('map',17)}</div><div class="sp"><div class="tt">${esc(st.t)}</div><div class="ss wrap omhp" style="margin-top:3px">${esc(st.d)}</div></div></div><div class="omhb">${st.load?`<button class="btn p" data-a="omLoad">${esc(st.load)}</button>`:''}<button class="btn" data-a="omHintSet">Einstellungen</button></div>${st.k!=='busy'?`<button class="omhx" data-a="omHintX" data-k="${esc(st.k)}" aria-label="Ausblenden">${ic('x',15,2.2)}</button>`:''}</div>`}
+vHome=(v0=>function(){const h=v0.apply(this,arguments);try{if(typeof h!=='string'||h.includes('class="card omh"'))return h;const x=omHintH();if(!x)return h;const t=document.createElement('template');t.innerHTML=h;
+ const K=[...t.content.children];const at=K.find(e=>e.classList.contains('qa'))||K.find(e=>e.classList.contains('card'))||K.find(e=>e.classList.contains('hd'));if(at)at.insertAdjacentHTML('afterend',x);else return x+h;return t.innerHTML}catch(e){console.warn(e)}return h})(vHome);
+Object.assign(window.KIA,{
+ omAutoTg:()=>{const on=!omAutoOn();try{localStorage.setItem(OM_AU,on?'1':'0')}catch(e){}rsReopen('omSheet',[]);if(on)setTimeout(()=>omAuto('force'),300)},
+ omHintX:(el)=>{const k=el&&el.dataset?el.dataset.k:(typeof el==='string'?el:'');try{localStorage.setItem(OM_HX,JSON.stringify({k,ts:Date.now()}))}catch(e){}UI.keepY=true;render();toast('Hinweis für 7 Tage ausgeblendet – Einstellungen → Offline-Karten der Etappen')},
+ omHintSet:()=>{closeSheet(true);go('home',[{k:'settings'},{k:'settings',g:'dat'}]);setTimeout(()=>omOpen(),350)}});
+setTimeout(()=>omAuto('start'),20000);
+window.addEventListener('online',()=>setTimeout(()=>omAuto('online'),4000));
+try{navigator.connection&&navigator.connection.addEventListener&&navigator.connection.addEventListener('change',()=>setTimeout(()=>omAuto('net'),4000))}catch(e){}
 // ==== /MODUL ui99.js ====
 // ---------- Start ----------
 applyTheme();
