@@ -2484,6 +2484,7 @@ body.pgpop.pgk2 .pgtitle.k2h>.meta .rqlk{display:inline-flex!important;vertical-
 .rsres .rsbtn{display:flex;padding:6px 16px 14px}
 .posh{display:flex;align-items:center;gap:12px}.posh .sp{flex:1;min-width:0}.posh .k2{font-weight:600}.posh .s2{display:block;color:var(--ink2);font-size:max(8px,calc(12.5px - var(--fsd,0px)));margin-top:2px;line-height:1.4}.posh .btn{flex:none}
 .posw{color:var(--warn)}.apti.warn{background:color-mix(in srgb,var(--warn) 16%,var(--card));color:var(--warn)}
+.bgrng{width:100%;accent-color:var(--acc);margin:4px 0 0}.bgmm{display:flex;justify-content:space-between;margin-top:2px}
 /* ==== /CSS x99.css ==== */
 </style></head><body>
 <main id="main"></main>
@@ -3368,8 +3369,9 @@ function prCands(c){const out=[];S.stages.forEach((st,i)=>{if(st.gap||st.country
    Etappen-Assistent, KI-Zentrale. Arbeitet mit denselben Reisedaten wie 0.81.
    Vor der ersten Änderung eines Tages wird eine Tagessicherung angelegt.
    ====================================================== */
-const APP_VERSION='0.93_57';
+const APP_VERSION='0.93_58';
 const CHANGELOG=[
+ {v:'0.93_58',d:'20.12.2026',items:['Einstellungen → Darstellung → „Hintergrund im hellen Modus“: Regler in fünf Stufen von „wie bisher“ bis „deutlich dunkler“, die Änderung ist sofort zu sehen. Neuer Standard ist „etwas dunkler“ – die weißen Karten setzen sich besser ab. Gilt nur im hellen Modus und nur auf diesem Gerät.']},
  {v:'0.93_57',d:'20.12.2026',items:['Reisefilm – Karte bei der Anreise-Fahrt: Die Fahrt ab Braunschweig nahm fälschlich die Straße eines anderen Transfers (Hanoi → Lan Ha Bay), fuhr damit aus dem Kartenausschnitt Deutschland heraus – die Karte blieb leer. Jetzt nutzen Anreise und Rückreise nur ihre eigenen Wege; bei „Echte Strecken“ wird die eigene Straße geladen.','Reisefilm – lange Namen: Titel werden nicht mehr nach zwei Zeilen abgeschnitten. Passt ein Transfer nicht in eine Zeile, bricht er am Pfeil um (Start → | Ziel); reicht das nicht, wird die Schrift etwas kleiner und erst dann dreizeilig – z. B. „Natai Beach Resort & Spa → Ko Muk“ vollständig.']},
  {v:'0.93_56',d:'20.12.2026',items:['Reisefilm – Umstiege: Besteht ein Transfer aus mehreren Teilstrecken, wartet das Fahrzeug am Umstiegspunkt 1 Sekunde (z. B. Auto am Flughafen), dann geht es mit dem nächsten Verkehrsmittel weiter.','Reisefilm – Fahrzeug immer im Bild: Der Film prüft in jedem Bild, wo das Fahrzeug liegt, und schwenkt nach, bevor es den Rand verlässt – auch beim Übergang aus der vorigen Szene (vorher war z. B. das Flugzeug zu Beginn kurz außerhalb und erschien beim Start riesig).','Reisefilm – Anreise genauer: Name aus der Buchung wird zu „Flughafen Frankfurt“, unplausible Zeiten (Mietwagen 9–19 Uhr) werden aus der Strecke geschätzt, Flüge mit Umstieg (Frankfurt → Dubai → Hanoi) sind bei „Nur 3D“ einzelne Szenen, jeweils mit eigenem Datum.','Reisefilm – Kartenkacheln: höchstens 8 gleichzeitig, bis zu 3 Versuche; fehlt eine Kachel trotzdem, springt die gröbere Kachel darüber ein. Vorher blieben solche Stellen hellblau – z. B. Deutschland bei der Fahrt ab Braunschweig.','Film-Vorlagen: Alle Einstellungen gehören jetzt zur Vorlage. Vorlagen, die vor einer neuen Einstellung gespeichert wurden (z. B. „Anreise im Film“, „Auflösung“, „Teilstrecken“), werden einmalig mit dem aktuellen Wert ergänzt – danach wechselt alles mit der Vorlage.','Sichern (Export): Die Datei enthält jetzt auch Buchungsbestätigungen, PDFs und Anhänge; beim Wiederherstellen kommen sie zurück. Fotos/Videos des Films und eigene Musik bleiben wegen der Größe draußen (die Fotos nimmt der Abgleich mit).']},
  {v:'0.93_55',d:'20.12.2026',items:['Positionen automatisch prüfen: Beim Start gleicht die App Ausflüge und Ideen einmal mit OpenStreetMap ab (kostenlos) – danach nur noch neue. Ist der Treffer eindeutig (gleicher Name, gleiches Land, höchstens 60 km entfernt), wird die Position korrigiert; sonst steht der Ort unter „unsicher“. Orte aus Google Maps oder der Ortssuche gelten als richtig und werden nicht geprüft.','Übersicht „Positionen“ (Hinweis nach der Prüfung oder Einstellungen → KI und Dienste → Positionen prüfen): korrigierte Orte mit „Zurück“, unsichere und nicht gefundene mit „Prüfen“ (Google Maps, eine Abfrage je Ort).','Reisefilm, Transfers und Verkehrsmittel → neue Option „Teilstrecken“: „Alle“ zeigt jede Teilstrecke mit ihrem Verkehrsmittel, „Nur Hauptstrecke“ nur den wichtigsten Teil – den Flug, sonst die längste Fahrt. Gilt auch für die Anreise (dann nur der Flug ab dem Flughafen).']},
@@ -14329,6 +14331,19 @@ const hmIso=(x,f)=>{if(!x||!x.hm)return f();const a=FGEO,b=FSEG;FGEO=hmGeo(x);FS
 f3TrRaw=(f0=>function(x){const a=arguments,t=this;return hmIso(x,()=>f0.apply(t,a))})(f3TrRaw);
 f3Tr=(f0=>function(g,W,H,x){const a=arguments,t=this;return hmIso(x,()=>f0.apply(t,a))})(f3Tr);
 rgLegs=(f0=>function(P){const out=f0.apply(this,arguments);try{const Hl=hmLegs();if(Hl&&!fmMain())Hl.G.forEach((g,n)=>{if(!g.a||!g.b||!rgGround(g.m))return;if(hav({lat:g.a[0],lon:g.a[1]},{lat:g.b[0],lon:g.b[1]})<2)return;const key=rgKey(g.a,g.b);if(!out.some(o=>o.key===key))out.push({k:'hm'+n,a:g.a,b:g.b,m:g.m,key})})}catch(e){}return out})(rgLegs);
+// ==== 0.93_58 · Hintergrund im hellen Modus: Regler (Einstellungen → Darstellung) ====
+// Fünf Stufen; Standard jetzt „etwas dunkler“, damit sich die weißen Karten besser absetzen. Gilt nur hell und nur auf diesem Gerät (wie Schriftgröße).
+const BGL=[['wie bisher',null],['leicht',{bg:'#F1F0EB',chip:'#EAE8E2',line:'#E3E0D9',line2:'#EAE8E2'}],['etwas dunkler',{bg:'#ECEBE5',chip:'#E5E3DC',line:'#E0DDD5',line2:'#E5E3DC'}],
+ ['dunkler',{bg:'#E6E5DE',chip:'#E0DED6',line:'#DCD9D0',line2:'#E0DED6'}],['deutlich dunkler',{bg:'#E0DFD7',chip:'#DAD8CF',line:'#D7D4CA',line2:'#DAD8CF'}]];
+const BGL_K='auszeit27_bgl',BGL_DEF=2;
+function bglPref(){try{const v=localStorage.getItem(BGL_K);if(v==null)return BGL_DEF;const n=+v;return n>=0&&n<BGL.length?n:BGL_DEF}catch(e){return BGL_DEF}}
+function applyBgl(n){if(n==null)n=bglPref();let st=document.getElementById('bglSt');if(!st){st=document.createElement('style');st.id='bglSt';document.head.appendChild(st)}const c=BGL[n][1];
+ st.textContent=c?`html:not(.dark){--bg:${c.bg};--chip:${c.chip};--line:${c.line};--line2:${c.line2}}`:'';try{if(typeof themeSync==='function')themeSync()}catch(e){}}
+applyBgl();
+vSettings=(s0=>function(){const h=s0.apply(this,arguments);const k='Klein: alle Schriften 2 Punkte kleiner, sehr klein: 3 Punkte. Gilt nur auf diesem Gerät.</div>';if(typeof h!=='string'||!h.includes(k))return h;const n=bglPref();
+ return h.replace(k,k+`<div class="lab" style="margin:16px 0 6px;display:flex;align-items:baseline"><span class="sp">Hintergrund im hellen Modus</span><b id="bglL" style="color:var(--ink);font-weight:600">${BGL[n][0]}</b></div><input id="bglR" class="bgrng" type="range" min="0" max="${BGL.length-1}" step="1" value="${n}" aria-label="Hintergrund im hellen Modus"><div class="small mut bgmm"><span>heller</span><span>dunkler</span></div><div class="small mut" style="margin-top:8px">Ein dunklerer Hintergrund setzt die weißen Karten besser ab. Gilt nur im hellen Modus und nur auf diesem Gerät.</div>`)})(vSettings);
+document.addEventListener('input',e=>{const r=e.target;if(!r||r.id!=='bglR')return;const n=+r.value;applyBgl(n);const l=document.getElementById('bglL');if(l)l.textContent=BGL[n][0]});
+document.addEventListener('change',e=>{const r=e.target;if(!r||r.id!=='bglR')return;try{localStorage.setItem(BGL_K,String(+r.value))}catch(x){}applyBgl(+r.value)});
 // ==== /MODUL ui99.js ====
 // ---------- Start ----------
 applyTheme();
