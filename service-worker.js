@@ -1,8 +1,8 @@
 // Asien-Auszeit 2027 – Service Worker (Netz zuerst, bei Offline aus dem Speicher)
-const CACHE='auszeit-0.93_65';
+const CACHE='auszeit-0.93_66';
 const CORE=['./','index.html','manifest.json','icon-192.png','icon-512.png','lib/pdf.min.mjs','lib/pdf.worker.min.mjs','https://cdnjs.cloudflare.com/ajax/libs/leaflet/1.9.4/leaflet.min.js','https://cdnjs.cloudflare.com/ajax/libs/leaflet/1.9.4/leaflet.min.css','https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&display=swap'];
 self.addEventListener('install',e=>{self.skipWaiting();e.waitUntil(caches.open(CACHE).then(c=>Promise.all(CORE.map(u=>c.add(new Request(u,{cache:'reload'})).catch(()=>{})))))});
-self.addEventListener('activate',e=>{e.waitUntil(caches.keys().then(k=>Promise.all(k.filter(x=>x!==CACHE&&x!=='auszeit-share'&&x!==TILE_C).map(x=>caches.delete(x)))).then(()=>self.clients.claim()))});
+self.addEventListener('activate',e=>{e.waitUntil(caches.keys().then(k=>Promise.all(k.filter(x=>x!==CACHE&&x!=='auszeit-share'&&x!==TILE_C&&x!=='auszeit-maps').map(x=>caches.delete(x)))).then(()=>self.clients.claim()))});
 // ---------- Kartenkacheln: angesehene Ausschnitte behalten (kein Vorabladen) ----------
 // Mit Netz immer frisch vom Kartendienst; die Antwort wird nebenbei gespeichert. Ohne Netz kommt die gespeicherte Kachel.
 const TILE_C='auszeit-tiles',TILE_MAX=8000,TILE_HOSTS=['server.arcgisonline.com','services.arcgisonline.com','tile.openstreetmap.org'];let TILE_N=0;
@@ -34,6 +34,8 @@ self.addEventListener('fetch',e=>{const r=e.request;const u=new URL(r.url);
   return}
  if(r.method!=='GET')return;
  if(TILE_HOSTS.includes(u.hostname)&&/\/tile\/|\.png$/.test(u.pathname)){e.respondWith(tileFetch(r,u));return}
+ // Offline-Kartendateien (Repo travel-maps): die App legt sie selbst in „auszeit-maps“ ab – hier nichts zusätzlich speichern
+ if(u.pathname.startsWith('/travel-maps/'))return;
  const mine=u.origin===location.origin&&!u.pathname.endsWith('version.json');const lib=u.hostname==='cdnjs.cloudflare.com'||u.hostname==='fonts.googleapis.com'||u.hostname==='fonts.gstatic.com';
  if(!mine&&!lib)return;
  const nav=r.mode==='navigate';const key=nav?pageKey(u):r;

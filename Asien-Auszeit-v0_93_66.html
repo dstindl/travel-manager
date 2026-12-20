@@ -2583,7 +2583,7 @@ body.zkon{overflow:hidden}
 .ofact:disabled{opacity:.7}
 .d9b{font-weight:600;font-variant-numeric:tabular-nums;white-space:nowrap}
 .rvc{width:70px;text-align:right;font-variant-numeric:tabular-nums;flex:none}
-.mapoff{position:absolute;left:10px;top:10px;z-index:500;display:inline-flex;align-items:center;gap:6px;height:28px;padding:0 10px;border-radius:14px;background:var(--card);color:var(--ink2);font-size:max(8px,calc(12px - var(--fsd,0px)));font-weight:600;box-shadow:0 1px 4px rgba(0,0,0,.15);pointer-events:none}
+.mapoff{position:absolute;left:10px;top:58px;z-index:500;display:inline-flex;align-items:center;gap:6px;height:28px;padding:0 10px;border-radius:14px;background:var(--card);color:var(--ink2);font-size:max(8px,calc(12px - var(--fsd,0px)));font-weight:600;box-shadow:0 1px 4px rgba(0,0,0,.15);pointer-events:none}
 /* 0.93_65 · Zeige-Karte folgt dem Dunkelmodus */
 html.dark #zk{background:var(--bg);color:var(--ink);--zacc:var(--acc)}
 html.dark #zk .zt .l,html.dark #zk .zph.zmiss,html.dark #zk .zde,html.dark #zk .zpr .v small,html.dark #zk .zpr .h,html.dark #zk .zrep .d b{color:var(--ink2)}
@@ -3488,8 +3488,9 @@ function prCands(c){const out=[];S.stages.forEach((st,i)=>{if(st.gap||st.country
    Etappen-Assistent, KI-Zentrale. Arbeitet mit denselben Reisedaten wie 0.81.
    Vor der ersten Änderung eines Tages wird eine Tagessicherung angelegt.
    ====================================================== */
-const APP_VERSION='0.93_65';
+const APP_VERSION='0.93_66';
 const CHANGELOG=[
+ {v:'0.93_66',d:'20.12.2026',items:['Offline-Karten der Etappen: eigene Kartendateien für alle Etappen und eine Übersicht der ganzen Route (OpenStreetMap-Daten, aufbereitet von Protomaps). Einstellungen → Daten und Sicherung → Offline → „Offline-Karten der Etappen“ einmal im WLAN laden; ohne Netz liegt diese Karte automatisch unter jeder Karte der App','Ohne Netz schaltet die Karte nicht mehr auf „Straßen“ um und meldet keine fehlenden Kacheln']},
  {v:'0.93_65',d:'20.12.2026',items:['Zeige-Karte folgt jetzt dem Dunkelmodus (dunkler Hintergrund, helle Schrift) – wie die übrige App','„Zeigen“ jetzt auch im Pop-up „Unterkunft“ der Etappenkarte (Kachel vor „Mehr“; „Vorschläge“ liegt dort unter „Mehr“)','Offline-Check: Etappen mit gleichem Namen nur einmal genannt, kürzere Überschrift für die Adressen in Landesschrift']},
  {v:'0.93_64',d:'20.12.2026',items:['Einstellungen → Daten und Sicherung → Offline-Check: zeigt, was ohne Netz funktioniert und was fehlt (Sätze und Adressen für die Zeige-Karte, Dokumente vom anderen Handy, Fotos, Karten je Etappe, Stimmen zum Vorlesen) – Fehlendes direkt laden','Karten offline: Kartenausschnitte, die ihr einmal angesehen habt, bleiben gespeichert (bis ca. 200 MB); ohne Netz zeigt die Karte sie weiter','Sicherungen: jeder Abgleich ist ein Stand auf GitHub – frühere Stände ansehen, mit jetzt vergleichen und zurückholen. Dazu Sicherungen auf dem Handy, täglich für 7 Tage und wöchentlich für 4 Wochen']},
  {v:'0.93_63',d:'20.12.2026',items:['Zeige-Karte für Taxi und Grab: bei Ausflügen, Restaurants und Unterkünften „Zeigen“ – Satz, Name und Adresse groß in der Landessprache, Deutsch immer darunter. Weitere Sätze (was kostet das, Taxameter, anhalten, warten …), Betrag eintippen lassen mit Umrechnung in Euro, eigener Satz (tippen oder diktieren, „Merken“ für offline), Vorlesen und „Antwort“: der Fahrer spricht, die App übersetzt','Notfall-Karte über „SOS“ auf der Übersicht: Notrufnummern je Land zum Antippen, deutsche Botschaft mit Notfallnummer, Versicherung, Sperr-Notruf, eure Unterkunft und Hilfe-Sätze – offline gespeichert','Die Sätze für die Länder der Route lädt die App einmal im Hintergrund (Claude, je Sprache unter 1 ct)']},
@@ -3886,7 +3887,7 @@ function drawMap(){const el=$('#map');if(!el)return;if(!window.L){el.innerHTML='
  MAP=L.map(el,{zoomControl:false,attributionControl:big,dragging:big,scrollWheelZoom:big,touchZoom:big,doubleClickZoom:big,boxZoom:false,keyboard:false,tap:big});
  if(big&&MAP.attributionControl)MAP.attributionControl.setPrefix('');
  const T=TILES2[P.tiles]||TILES2.plain;let err=0;const tl=L.tileLayer(T.url(dark),{maxZoom:19,maxNativeZoom:T.max,attribution:T.attr}).addTo(MAP);
- if(tl.on)tl.on('tileerror',()=>{if(++err===8&&P.tiles!=='osm'){mapPrefSet('tiles','osm');toast('Kartenkacheln laden nicht, wechsle zu „Straßen“.');drawMap()}});
+ if(tl.on)tl.on('tileerror',()=>{if(++err===8&&P.tiles!=='osm'&&navigator.onLine!==false){mapPrefSet('tiles','osm');toast('Kartenkacheln laden nicht, wechsle zu „Straßen“.');drawMap()}});
  if(T.lab)L.tileLayer(T.lab(dark),{maxZoom:19,maxNativeZoom:T.max,pane:'overlayPane'}).addTo(MAP);
  const ds=stagesDated().filter(d=>!d.gap);const no=stageNo();const fi=focusStage();const pts=[];
  const SG={};ds.forEach(d=>{const ll=stagePinLL(d.i);if(!okLL(ll))return;pts.push(ll);const k=(+ll[0]).toFixed(4)+','+(+ll[1]).toFixed(4);(SG[k]=SG[k]||{ll,is:[]}).is.push(d.i)});
@@ -14933,7 +14934,7 @@ async function ofRun(){const R=[];const ds=stagesDated().filter(d=>!d.gap);
  const out=R.filter(Boolean);const w=out.filter(x=>x.s==='w').length;try{localStorage.setItem(OF_K,JSON.stringify({ts:Date.now(),w}))}catch(e){}UI.ofR={ts:Date.now(),L:out,M};return out}
 function ofRowH(x){return `<div class="row" style="align-items:flex-start"><span class="ofst ${x.s}">${x.s==='ok'?ic('check',14,2.8):x.s==='w'?'<b>!</b>':ic('wifi',13,2.2)}</span><div class="sp"><div class="tt">${esc(x.t)}</div><div class="ss wrap" style="margin-top:2px">${esc(x.d)}</div></div>${x.a?`<button class="ofact" data-a="${x.a}"${x.k!=null?` data-k="${x.k}"`:''}>${esc(x.al||'Laden')}</button>`:''}</div>`}
 function ofSheet(busy){const R=UI.ofR;const head=`<div class="sht">Offline-Check</div><div class="mut" style="margin:4px 0 10px;line-height:1.45">Was ohne Netz funktioniert${R&&!busy?' · geprüft '+ofHM(R.ts):''}. Am besten 2–3 Tage vor Abflug im WLAN prüfen.</div>`;
- const body=busy||!R?`<div class="card" style="padding:18px;display:flex;gap:10px;align-items:center"><span class="spin"></span><span class="mut">Prüfe …</span></div>`:`<div class="card">${R.L.map(ofRowH).join('')}</div><div class="small mut" style="margin:10px 4px 0;line-height:1.45">Ganze Länder vorab herunterladen erlauben die freien Kartendienste nicht. Kartenausschnitte, die ihr einmal angesehen habt, bleiben gespeichert. Zum Navigieren ohne Netz: Google Maps oder Organic Maps mit Offline-Karten.</div>`;
+ const body=busy||!R?`<div class="card" style="padding:18px;display:flex;gap:10px;align-items:center"><span class="spin"></span><span class="mut">Prüfe …</span></div>`:`<div class="card">${R.L.map(ofRowH).join('')}</div><div class="small mut" style="margin:10px 4px 0;line-height:1.45">Für alle Etappen auf einmal: Einstellungen → Offline-Karten der Etappen. Kartenausschnitte, die ihr einmal angesehen habt, bleiben zusätzlich gespeichert. Zum Navigieren ohne Netz: Google Maps oder Organic Maps mit Offline-Karten.</div>`;
  sheet(head+body+btns(`<button class="btn p" style="flex:1" data-a="ofOpen"${busy?' disabled':''}>Erneut prüfen</button>`));UI.shRe={f:'ofSheet',a:[]}}
 async function ofOpen(){if(sheetOpen()&&UI.shRe&&UI.shRe.f==='ofSheet')rsReopen('ofSheet',[1]);else ofSheet(1);try{await ofRun()}catch(e){console.warn(e)}if(sheetOpen()&&UI.shRe&&UI.shRe.f==='ofSheet')rsReopen('ofSheet',[]);ofStat()}
 function ofMapSheet(){const T=UI.ofT||{n:0,mb:0};const M=UI.ofR&&UI.ofR.M;
@@ -14986,7 +14987,7 @@ function ezExtra(h){if(!h.includes('<div class="sec">Daten</div>')||h.includes('
 function ofSum(){const L=ofLast();const T=UI.ofT;return [L&&L.w?L.w+' '+(L.w===1?'Hinweis':'Hinweise'):'',['Offline-Check'+(L?' '+ofHM(L.ts):''),T?'Karten '+ofMB(T.mb):'','Versionen','Sicherungen'].filter(Boolean).join(' · ')]}
 async function ofStat(){try{UI.ofT=await ofTiles()}catch(e){}const t=UI.stack&&UI.stack[UI.stack.length-1];if(t&&t.k==='settings'&&!sheetOpen()){UI.keepY=true;render()}}
 // Karte ohne Netz: Hinweis in der Karte
-drawMap=(d0=>function(){const r=d0.apply(this,arguments);try{const el=$('#map');if(el&&navigator.onLine===false&&!el.parentElement.querySelector('.mapoff'))el.insertAdjacentHTML('afterend',`<div class="mapoff">${ic('wifi',13,2.2)}Offline · gespeicherte Ausschnitte</div>`)}catch(e){}return r})(drawMap);
+drawMap=(d0=>function(){const r=d0.apply(this,arguments);try{const el=$('#map');if(el&&navigator.onLine===false&&!el.parentElement.querySelector('.mapoff'))el.insertAdjacentHTML('afterend',`<div class="mapoff">${ic('wifi',13,2.2)}${typeof omReady==='function'&&omReady()?'Offline · eigene Karte':'Offline · gespeicherte Ausschnitte'}</div>`)}catch(e){}return r})(drawMap);
 window.addEventListener('online',()=>document.querySelectorAll('.mapoff').forEach(e=>e.remove()));
 Object.assign(window.KIA,{
  ofOpen:()=>ofOpen(),ofMaps:async()=>{UI.ofT=await ofTiles();ofMapSheet()},
@@ -15006,6 +15007,65 @@ setTimeout(()=>{snTake().catch(e=>console.warn('Sicherung',e));try{navigator.sto
 // ==== 0.93_65 · „Zeigen“ auch im Unterkunft-Pop-up der Etappenkarte · Offline-Check: Etappennamen zusammengefasst ====
 // Kachel als letzte vor „Mehr“ – bei fünf Kacheln wandert so „Vorschläge“ unter „Mehr“, Bestätigung und Karte bleiben sichtbar
 if(typeof stFns==='function')stFns=(f0=>function(i){const F=f0.apply(this,arguments);try{const st=S.stages[i];if(st&&st.stay&&st.stay.name&&zkLangOf(st.country)&&!F.some(x=>x&&/zkStay/.test(x.a||'')))F.push({a:`data-a="zkStay" data-k="${i}"`,icn:'car',t:'Zeigen'})}catch(e){}return F})(stFns);
+// ==== 0.93_66 · Offline-Karten je Etappe: eigene Kartendateien (OpenStreetMap-Daten über Protomaps, Repo travel-maps) ====
+// Die Dateien liegen unter dstindl.github.io/travel-maps (gleiche Adresse wie die App). Einmal im WLAN laden → Cache „auszeit-maps“.
+// Ohne Netz legt die App unter jede Karte die eigene Vektorkarte: Übersicht der ganzen Route plus die Gebiete im Bildausschnitt.
+const OM_BASE=(location.hostname==='dstindl.github.io'?location.origin:'https://dstindl.github.io')+'/travel-maps/';
+const OM_C='auszeit-maps',OM_B='auszeit27_omb';
+const OM_LIBS=['lib/pmtiles/dist/pmtiles.js','lib/protomaps-leaflet/dist/protomaps-leaflet.js'];
+const OM={man:null,have:new Set(),busy:null,maps:new Set()};
+const omFileUrl=f=>OM_BASE+'maps/'+f.id+'.pmtiles';
+const omTot=()=>OM.man?OM.man.files.reduce((a,f)=>a+(f.size||0),0):0;
+async function omScan(){try{const c=await caches.open(OM_C);OM.have=new Set((await c.keys()).map(r=>r.url))}catch(e){OM.have=new Set()}if(!OM.man){try{const m=await (await caches.open(OM_C)).match(OM_BASE+'maps.json');if(m)OM.man=await m.json()}catch(e){}}return OM.have}
+const omReady=()=>!!(OM.man&&OM.man.files.length&&OM.man.files.every(f=>OM.have.has(omFileUrl(f)))&&OM_LIBS.every(p=>OM.have.has(OM_BASE+p)));
+const omBuild=()=>{try{return localStorage.getItem(OM_B)||''}catch(e){return ''}};
+async function omManNet(){const r=await fetch(OM_BASE+'maps.json?t='+Date.now(),{cache:'no-store'});if(!r.ok)throw new Error('Kartenliste nicht erreichbar (HTTP '+r.status+')');const j=await r.json();OM.man=j;return j}
+async function omLib(){if(window.protomapsL&&window.pmtiles)return true;try{const c=await caches.open(OM_C);for(const p of OM_LIBS){const m=await c.match(OM_BASE+p);if(!m)return false;const s=document.createElement('script');s.textContent=await m.text();document.head.appendChild(s)}}catch(e){console.warn('Kartenbausteine',e);return false}return !!(window.protomapsL&&window.pmtiles)}
+class OmSrc{constructor(u){this.u=u;this.b=null}getKey(){return this.u}async getBytes(o,l){if(!this.b){const m=await (await caches.open(OM_C)).match(this.u);if(!m)throw new Error('Kartendatei fehlt');this.b=await m.blob()}return {data:await this.b.slice(o,o+l).arrayBuffer()}}}
+const OM_P={};const omPm=f=>OM_P[f.id]||(OM_P[f.id]=new pmtiles.PMTiles(new OmSrc(omFileUrl(f))));
+const omUse=()=>navigator.onLine===false&&omReady();
+const omHit=(bb,b)=>!(bb[2]<b.getWest()||bb[0]>b.getEast()||bb[3]<b.getSouth()||bb[1]>b.getNorth());
+function omSync(m){if(!m._omL||!OM.man)return;let b;try{b=m.getBounds()}catch(e){return}const dark=isDark();
+ const z=m.getZoom();const want=OM.man.files.filter(f=>f.id==='overview'||(z>=(f.minzoom||10)&&omHit(f.bbox,b)));const ids=new Set(want.map(f=>f.id));
+ Object.keys(m._omL).forEach(k=>{if(!ids.has(k)&&k!=='overview'){try{m.removeLayer(m._omL[k])}catch(e){}delete m._omL[k]}});
+ want.forEach(f=>{if(m._omL[f.id])return;try{const o={url:omPm(f),flavor:dark?'dark':'light',lang:'de',maxDataZoom:f.maxzoom,pane:'omPane',attribution:'© OpenStreetMap-Mitwirkende, Protomaps'};if(f.id!=='overview'){o.bounds=[[f.bbox[1],f.bbox[0]],[f.bbox[3],f.bbox[2]]];o.minZoom=f.minzoom||10}
+  const l=protomapsL.leafletLayer(o);l.addTo(m);m._omL[f.id]=l}catch(e){console.warn('Offline-Karte',e)}})}
+function omDetach(m){if(!m._omL)return;Object.values(m._omL).forEach(l=>{try{m.removeLayer(l)}catch(e){}});m._omL=null}
+async function omAttach(m){if(!m||!m._loaded&&!m._container)return;if(!omUse()){omDetach(m);return}if(!await omLib())return;if(!m._omL){m._omL={};if(!m.getPane('omPane')){m.createPane('omPane');m.getPane('omPane').style.zIndex=150}if(!m._omOn){m._omOn=1;m.on('moveend',()=>{if(m._omL)omSync(m)})}}
+ try{m.whenReady(()=>omSync(m))}catch(e){omSync(m)}}
+if(window.L&&L.Map&&L.Map.addInitHook)L.Map.addInitHook(function(){const m=this;OM.maps.add(m);m.on('unload',()=>OM.maps.delete(m));setTimeout(()=>omAttach(m),0)});
+window.addEventListener('offline',()=>{try{const el=$('#map');if(el&&!el.parentElement.querySelector('.mapoff'))el.insertAdjacentHTML('afterend',`<div class="mapoff">${ic('wifi',13,2.2)}${omReady()?'Offline · eigene Karte':'Offline · gespeicherte Ausschnitte'}</div>`)}catch(e){}});
+['online','offline'].forEach(ev=>window.addEventListener(ev,()=>OM.maps.forEach(m=>{if(m._container&&document.body.contains(m._container))omAttach(m);else OM.maps.delete(m)})));
+// Laden
+async function omLoad(btn){if(OM.busy)return;OM.busy={n:0,b:0,t:'Lade …'};if(sheetOpen()&&UI.shRe&&UI.shRe.f==='omSheet')rsReopen('omSheet',[]);const prog=t=>{OM.busy.t=t;const e=document.querySelector('#sheet .omprog');if(e)e.textContent=t;else if(btn)btn.textContent=t};
+ try{if(!navigator.onLine)throw new Error('Dafür braucht es Netz');const man=await omManNet();const c=await caches.open(OM_C);const L=[...OM_LIBS.map(p=>({u:OM_BASE+p,s:0,lib:1})),...man.files.map(f=>({u:omFileUrl(f),s:f.size||0}))];const tot=L.reduce((a,x)=>a+x.s,0);let done=0;const nb=String(man.build||man.ts||'');const fresh=omBuild()!==nb;
+  for(const x of L){if(!fresh&&OM.have.has(x.u)){done+=x.s;continue}const r=await fetch(x.u+(x.lib?'':'?b='+encodeURIComponent(nb)),{cache:'no-store'});if(!r.ok)throw new Error('Laden ging nicht (HTTP '+r.status+')');
+   const rd=r.body&&r.body.getReader?r.body.getReader():null;let blob;if(rd){const ch=[];let got=0;for(;;){const {done:dn,value}=await rd.read();if(dn)break;ch.push(value);got+=value.length;prog(`Lade … ${Math.round(((done+got)/Math.max(1,tot))*100)} % · ${ofMB((done+got)/1048576)} von ${ofMB(tot/1048576)}`)}blob=new Blob(ch)}else blob=await r.blob();
+   await c.put(x.u,new Response(blob,{headers:{'Content-Type':x.lib?'text/javascript':'application/octet-stream'}}));done+=x.s}
+  const keep=new Set([OM_BASE+'maps.json',...L.map(x=>x.u)]);for(const k of await c.keys())if(!keep.has(k.url))await c.delete(k);
+  await c.put(OM_BASE+'maps.json',new Response(JSON.stringify(man),{headers:{'Content-Type':'application/json'}}));try{localStorage.setItem(OM_B,nb)}catch(e){}
+  Object.keys(OM_P).forEach(k=>delete OM_P[k]);toast('Offline-Karten geladen – ohne Netz zeigt die App jetzt eure eigene Karte.',5000)}
+ catch(e){toast(esc(String(e.message||e)),5000)}finally{OM.busy=null;await omScan();if(sheetOpen()&&UI.shRe&&UI.shRe.f==='omSheet')rsReopen('omSheet',[]);ofStat()}}
+async function omDel(){try{await caches.delete(OM_C)}catch(e){}OM.have=new Set();try{localStorage.removeItem(OM_B)}catch(e){}OM.maps.forEach(m=>omDetach(m));rsReopen('omSheet',[]);toast('Offline-Karten gelöscht.')}
+function omStageNames(f){const ds=stagesDated().filter(d=>!d.gap);const n=[];ds.forEach(d=>{const ll=stageLL(d.i);if(okLL(ll)&&ll[1]>=f.bbox[0]&&ll[1]<=f.bbox[2]&&ll[0]>=f.bbox[1]&&ll[0]<=f.bbox[3]){const x=pname(S.stages[d.i]);if(x&&!n.includes(x))n.push(x)}});return n}
+function omSheet(){const M=OM.man;const ready=omReady();const B=OM.busy;const nb=M?String(M.build||M.ts||''):'';const upd=ready&&nb&&omBuild()&&omBuild()!==nb;
+ const fmtB=b=>/^\d{8}$/.test(b)?b.slice(6,8)+'.'+b.slice(4,6)+'.'+b.slice(0,4):'';
+ let h=`<div class="sht">Offline-Karten</div><div class="mut" style="margin:4px 0 10px;line-height:1.45">Eigene Kartendateien für alle Etappen und eine Übersicht der ganzen Route (OpenStreetMap-Daten). Ohne Netz zeigt die App diese Karte – einmal im WLAN laden.</div>`;
+ if(!M)h+=`<div class="card" style="padding:16px"><div class="small mut" style="line-height:1.45">${navigator.onLine===false?'Die Kartenliste lädt, sobald Netz da ist.':'<span class="spin"></span> Kartenliste wird geladen …'}</div></div>`;
+ else{const files=M.files.slice().sort((a,b)=>a.id==='overview'?-1:b.id==='overview'?1:0);
+  h+=`<div class="card"><div class="row"><div class="ic0" style="background:color-mix(in srgb,var(--acc) 16%,var(--card));color:var(--acc)">${ic('map',17)}</div><div class="sp"><div class="tt">${ready?'Geladen':'Noch nicht geladen'}</div><div class="ss" style="margin-top:2px">${files.length-1} Gebiete und Übersicht · ${ofMB(omTot()/1048576)}${fmtB(nb)?' · Kartenstand '+fmtB(nb):''}</div></div>${ready?`<span class="ofst ok">${ic('check',14,2.8)}</span>`:''}</div></div>`;
+  h+=`<div class="sec">Gebiete</div><div class="card">${files.map(f=>{const nm=f.id==='overview'?['Übersicht der ganzen Route']:omStageNames(f);const ok=OM.have.has(omFileUrl(f));return `<div class="row" style="align-items:center"><div class="ic0">${f.id==='overview'?ic('globe',17):(f.c&&flag(f.c)?`<span style="font-size:16px">${flag(f.c)}</span>`:ic('pin',17))}</div><div class="sp"><div class="tt">${esc(nm.length?nm.join(', '):'Gebiet '+f.id.slice(1))}</div><div class="ss" style="margin-top:2px">${f.id==='overview'?'grob, bis Zoomstufe '+f.maxzoom:'Straßen, Orte und Gebäude'}</div></div><span class="small mut" style="white-space:nowrap">${ofMB((f.size||0)/1048576)}</span>${ok?`<span class="ofst ok" style="width:20px;height:20px">${ic('check',11,3)}</span>`:''}</div>`}).join('')}</div>`;
+  h+=`<div class="small mut" style="margin:10px 4px 0;line-height:1.45">${typeof gsNetTxt==='function'?esc(gsNetTxt())+' · ':''}Mit Netz bleibt die gewohnte Karte. Kartendaten © OpenStreetMap-Mitwirkende, aufbereitet von Protomaps.</div>`}
+ const a=B?`<button class="btn p omprog" style="flex:1" disabled>${esc(B.t||'Lade …')}</button>`:!M?'':!ready||upd?`<button class="btn p" style="flex:1" data-a="omLoad">${upd?'Aktualisieren':'Alle laden'} · ${ofMB(omTot()/1048576)}</button>`:`<button class="btn" style="flex:1" data-a="ofOpen">Offline-Check</button>`;
+ sheet(h+btns(a,ready&&!B?`<button class="btn gh" style="color:var(--err)" data-a="omDel">Löschen</button>`:''));UI.shRe={f:'omSheet',a:[]}}
+async function omOpen(){await omScan();omSheet();if(navigator.onLine!==false){try{await omManNet()}catch(e){}if(sheetOpen()&&UI.shRe&&UI.shRe.f==='omSheet'&&!OM.busy)rsReopen('omSheet',[])}}
+// Einstellungen → Offline: Zeile „Offline-Karten“, Offline-Check zählt Etappen in geladenen Gebieten
+ezExtra=(e0=>function(h){h=e0.apply(this,arguments);try{if(h.includes('data-a="ofMaps"')&&!h.includes('data-a="omOpen"')){const ready=omReady();const row=`<button class="row" style="align-items:flex-start" data-a="omOpen"><div class="ic0">${ic('globe',17)}</div><div class="sp"><div style="display:flex;align-items:baseline;gap:10px"><div class="tt sp">Offline-Karten der Etappen</div><span class="small" style="color:var(--ink);font-weight:500;white-space:nowrap">${ready?ofMB(omTot()/1048576):OM.man?'nicht geladen':''}</span></div><div class="ss wrap" style="margin-top:3px">${ready?'eigene Karte für alle Etappen – ohne Netz automatisch':'eigene Kartendateien für alle Etappen – einmal im WLAN laden'}</div></div><span class="chev" style="padding-top:2px">${ic('chev',16)}</span></button>`;
+  h=h.replace('<button class="row" style="align-items:flex-start" data-a="ofMaps">',row+'<button class="row" style="align-items:flex-start" data-a="ofMaps">').replace('<div class="tt sp">Karten offline</div>','<div class="tt sp">Angesehene Kartenausschnitte</div>')}}catch(e){}return h})(ezExtra);
+ofStageMaps=(f0=>async function(){const R=await f0.apply(this,arguments);try{if(omReady()&&R.miss.length){const keep=[];R.miss.forEach(i=>{const ll=stageLL(i);const hit=okLL(ll)&&OM.man.files.some(f=>f.id!=='overview'&&ll[1]>=f.bbox[0]&&ll[1]<=f.bbox[2]&&ll[0]>=f.bbox[1]&&ll[0]<=f.bbox[3]);if(hit)R.ok++;else keep.push(i)});R.miss=keep}}catch(e){}return R})(ofStageMaps);
+ofRun=(f0=>async function(){await omScan();const L=await f0.apply(this,arguments);try{const k=L.findIndex(x=>x.t==='Karten');if(k>=0&&!omReady()&&L[k].s==='w'){L[k].a='omOpen';L[k].al='Laden'}if(k>=0&&omReady())L[k].d+=' · eigene Offline-Karten geladen'}catch(e){}return L})(ofRun);
+Object.assign(window.KIA,{omOpen:()=>omOpen(),omLoad:(el)=>omLoad(el),omDel:()=>omDel()});
+setTimeout(()=>{omScan().then(()=>OM.maps.forEach(m=>omAttach(m)))},3000);
 // ==== /MODUL ui99.js ====
 // ---------- Start ----------
 applyTheme();
