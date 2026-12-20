@@ -1,8 +1,16 @@
 // Asien-Auszeit 2027 – Service Worker (Netz zuerst, bei Offline aus dem Speicher)
-const CACHE='auszeit-0.93_63';
+const CACHE='auszeit-0.93_64';
 const CORE=['./','index.html','manifest.json','icon-192.png','icon-512.png','lib/pdf.min.mjs','lib/pdf.worker.min.mjs','https://cdnjs.cloudflare.com/ajax/libs/leaflet/1.9.4/leaflet.min.js','https://cdnjs.cloudflare.com/ajax/libs/leaflet/1.9.4/leaflet.min.css','https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&display=swap'];
 self.addEventListener('install',e=>{self.skipWaiting();e.waitUntil(caches.open(CACHE).then(c=>Promise.all(CORE.map(u=>c.add(new Request(u,{cache:'reload'})).catch(()=>{})))))});
-self.addEventListener('activate',e=>{e.waitUntil(caches.keys().then(k=>Promise.all(k.filter(x=>x!==CACHE&&x!=='auszeit-share').map(x=>caches.delete(x)))).then(()=>self.clients.claim()))});
+self.addEventListener('activate',e=>{e.waitUntil(caches.keys().then(k=>Promise.all(k.filter(x=>x!==CACHE&&x!=='auszeit-share'&&x!==TILE_C).map(x=>caches.delete(x)))).then(()=>self.clients.claim()))});
+// ---------- Kartenkacheln: angesehene Ausschnitte behalten (kein Vorabladen) ----------
+// Mit Netz immer frisch vom Kartendienst; die Antwort wird nebenbei gespeichert. Ohne Netz kommt die gespeicherte Kachel.
+const TILE_C='auszeit-tiles',TILE_MAX=8000,TILE_HOSTS=['server.arcgisonline.com','services.arcgisonline.com','tile.openstreetmap.org'];let TILE_N=0;
+async function tileTrim(c){try{const k=await c.keys();if(k.length>TILE_MAX){for(const x of k.slice(0,k.length-TILE_MAX+400))await c.delete(x)}}catch(e){}}
+async function tileFetch(r,u){let c=null;try{c=await caches.open(TILE_C)}catch(e){}
+ try{const res=await fetch(u.href,{mode:'cors',credentials:'omit'});if(res&&res.ok){if(c){const cp=res.clone();c.put(u.href,cp).then(()=>{if(++TILE_N%100===0)tileTrim(c)}).catch(()=>{})}return res}
+  const m=c&&await c.match(u.href);return m||res}
+ catch(err){const m=c&&await c.match(u.href);if(m)return m;try{return await fetch(r)}catch(e2){return Response.error()}}}
 // Seiten unter ihrem eigenen Pfad speichern (Hauptordner = index.html), damit /alt/ die neue App nie überschreibt
 const pageKey=u=>{const base=self.registration.scope;let p=u.href.split('#')[0].split('?')[0];if(p.endsWith('/'))p+='index.html';return p.startsWith(base)?p:base+'index.html'};
 // ---------- Teilen an die App ----------
@@ -25,6 +33,7 @@ self.addEventListener('fetch',e=>{const r=e.request;const u=new URL(r.url);
    return Response.redirect('./?shared=2&sid='+id,303)})());
   return}
  if(r.method!=='GET')return;
+ if(TILE_HOSTS.includes(u.hostname)&&/\/tile\/|\.png$/.test(u.pathname)){e.respondWith(tileFetch(r,u));return}
  const mine=u.origin===location.origin&&!u.pathname.endsWith('version.json');const lib=u.hostname==='cdnjs.cloudflare.com'||u.hostname==='fonts.googleapis.com'||u.hostname==='fonts.gstatic.com';
  if(!mine&&!lib)return;
  const nav=r.mode==='navigate';const key=nav?pageKey(u):r;

@@ -2574,6 +2574,16 @@ body.zkon{overflow:hidden}
 .nfnum{font-size:max(8px,calc(17px - var(--fsd,0px)));font-weight:700;font-variant-numeric:tabular-nums;color:var(--ink);white-space:nowrap}
 .nfcall{width:36px;height:36px;border-radius:18px;display:flex;align-items:center;justify-content:center;background:color-mix(in srgb,var(--acc) 16%,var(--card));color:var(--acc);flex:none;text-decoration:none}
 .zkst{margin:10px 0 0}.zkst .ic0{background:color-mix(in srgb,var(--acc) 16%,var(--card));color:var(--acc)}
+/* 0.93_64 · Offline-Check, Karten offline, Sicherungen */
+.ofst{width:26px;height:26px;border-radius:50%;flex:none;display:flex;align-items:center;justify-content:center;color:#fff;font-size:14px}
+.ofst.ok{background:var(--ok)}html.dark .ofst.ok{color:#14201a}
+.ofst.w{background:color-mix(in srgb,var(--warn) 18%,transparent);color:var(--warn)}
+.ofst.n{background:var(--chip);color:var(--ink3)}
+.ofact{height:30px;padding:0 11px;border-radius:15px;background:color-mix(in srgb,var(--acc) 14%,var(--card));color:var(--acc);font-weight:600;font-size:max(8px,calc(12.5px - var(--fsd,0px)));border:0;white-space:nowrap;flex:none;display:inline-flex;align-items:center;gap:6px}
+.ofact:disabled{opacity:.7}
+.d9b{font-weight:600;font-variant-numeric:tabular-nums;white-space:nowrap}
+.rvc{width:70px;text-align:right;font-variant-numeric:tabular-nums;flex:none}
+.mapoff{position:absolute;left:10px;top:10px;z-index:500;display:inline-flex;align-items:center;gap:6px;height:28px;padding:0 10px;border-radius:14px;background:var(--card);color:var(--ink2);font-size:max(8px,calc(12px - var(--fsd,0px)));font-weight:600;box-shadow:0 1px 4px rgba(0,0,0,.15);pointer-events:none}
 /* ==== /CSS x99.css ==== */
 </style></head><body>
 <main id="main"></main>
@@ -3458,8 +3468,9 @@ function prCands(c){const out=[];S.stages.forEach((st,i)=>{if(st.gap||st.country
    Etappen-Assistent, KI-Zentrale. Arbeitet mit denselben Reisedaten wie 0.81.
    Vor der ersten Änderung eines Tages wird eine Tagessicherung angelegt.
    ====================================================== */
-const APP_VERSION='0.93_63';
+const APP_VERSION='0.93_64';
 const CHANGELOG=[
+ {v:'0.93_64',d:'20.12.2026',items:['Einstellungen → Daten und Sicherung → Offline-Check: zeigt, was ohne Netz funktioniert und was fehlt (Sätze und Adressen für die Zeige-Karte, Dokumente vom anderen Handy, Fotos, Karten je Etappe, Stimmen zum Vorlesen) – Fehlendes direkt laden','Karten offline: Kartenausschnitte, die ihr einmal angesehen habt, bleiben gespeichert (bis ca. 200 MB); ohne Netz zeigt die Karte sie weiter','Sicherungen: jeder Abgleich ist ein Stand auf GitHub – frühere Stände ansehen, mit jetzt vergleichen und zurückholen. Dazu Sicherungen auf dem Handy, täglich für 7 Tage und wöchentlich für 4 Wochen']},
  {v:'0.93_63',d:'20.12.2026',items:['Zeige-Karte für Taxi und Grab: bei Ausflügen, Restaurants und Unterkünften „Zeigen“ – Satz, Name und Adresse groß in der Landessprache, Deutsch immer darunter. Weitere Sätze (was kostet das, Taxameter, anhalten, warten …), Betrag eintippen lassen mit Umrechnung in Euro, eigener Satz (tippen oder diktieren, „Merken“ für offline), Vorlesen und „Antwort“: der Fahrer spricht, die App übersetzt','Notfall-Karte über „SOS“ auf der Übersicht: Notrufnummern je Land zum Antippen, deutsche Botschaft mit Notfallnummer, Versicherung, Sperr-Notruf, eure Unterkunft und Hilfe-Sätze – offline gespeichert','Die Sätze für die Länder der Route lädt die App einmal im Hintergrund (Claude, je Sprache unter 1 ct)']},
  {v:'0.93_62',d:'20.12.2026',items:['Route, Ansicht „Etappen“: Der Kopf jeder Etappe (Nummer, Name, Datum) ist farbig hinterlegt – in derselben Farbe wie die Markierung nach einem Treffer in der Einstellungssuche. Gilt vorne und auf den Rückseiten der Etappenkarte']},
  {v:'0.93_61',d:'20.12.2026',items:['Einstellungen in Gruppen: Die erste Ebene zeigt acht Bereiche in zwei Karten („Eure Reise“ und „App“) mit ihrem aktuellen Stand; Tippen öffnet den Bereich als eigene Ebene. Abgleich und Geräte sind zusammengelegt, der Testmodus steht unter „Über die App“','Suche in den Einstellungen: findet jede Einstellung über alle Bereiche, Tippen springt hin und markiert die Stelle','Einrichtungsassistent: führt Schritt für Schritt durch Abgleich, Schlüssel (Claude, Google, optional Tripadvisor und Preis-Dienst), Darstellung, Fotos/WLAN und Erinnerungen. Schlüssel lassen sich einfügen und werden gleich geprüft; sie bleiben nur auf dem Gerät. Auf einem neuen Handy startet er von selbst, sonst erinnert eine Karte auf der Übersicht an Fehlendes']},
@@ -14538,7 +14549,7 @@ const EZG=[
  {k:'dar',t:'Darstellung',ic:'sun',secs:['Darstellung'],c:1,d:'Hell oder dunkel, Schrift, Hintergrund · nur dieses Gerät'},
  {k:'ki',t:'KI und Dienste',ic:'spark',secs:['KI und Dienste'],c:1,d:'Claude, Google, Tripadvisor, Preise und Prüfungen · Schlüssel bleiben auf diesem Gerät'},
  {k:'abg',t:'Abgleich und Geräte',ic:'refresh',secs:['Abgleich','Geräte'],c:1,d:'Eure Handys, Fotos und Videos'},
- {k:'dat',t:'Daten und Sicherung',ic:'dl',secs:['Daten'],c:1,d:'Kalender, Sichern, Wiederherstellen, Tagessicherung'},
+ {k:'dat',t:'Daten und Sicherung',ic:'dl',secs:['Offline','Sicherung','Daten'],c:1,d:'Offline-Check, Karten offline, Sicherungen, Kalender'},
  {k:'ueb',t:'Über die App',ic:'info',secs:['Über','Testmodus'],c:1,d:'Version, Was ist neu, Testmodus, vorherige App'}];
 let EZ_IDX=[],EZ_G=EZG;
 const ezTop=()=>(UI.stack&&UI.stack[UI.stack.length-1])||{};
@@ -14570,7 +14581,7 @@ function ezSum(P,g){const L=ezNodes(P,g);const rv=t=>ezRowVal(L,t);const sg=ezSe
    return ['Claude '+(c||'aus'),[`Google-Suche ${gs||'aus'}`,ta?`Tripadvisor ${ta}`:''].filter(Boolean).join(' · '),run?ezPill(run,'run'):/offen/.test(pos)?ezPill(pos.replace(' offen','')+' Positionen offen'):'']}
   case 'abg':{if(!(typeof gsOn==='function'&&gsOn()))return ['aus','Reise, Belege und Fotos zwischen euren Handys teilen'];
    const j=rv('Jetzt abgleichen');const err=GS&&GS.err&&GS.err!=='offline';return [GS&&GS.busy?'gleicht ab …':'an',[j.s,'Fotos '+(typeof gsWifiOnly==='function'&&gsWifiOnly()?'nur im WLAN':'immer')].filter(Boolean).join(' · '),err?ezPill(GS.err==='locked'?'gesperrt':'Fehler','err'):'']}
-  case 'dat':{let t=rv('Tagessicherung').v;const td=new Date();const dd=x=>String(x.getDate()).padStart(2,'0')+'.'+String(x.getMonth()+1).padStart(2,'0')+'.';t=t.replace(dd(td)+', ','heute ').replace(dd(new Date(td.getTime()-864e5))+', ','gestern ');return ['','Kalender · Sichern · Wiederherstellen'+(t?' · Tagessicherung '+t:'')]}
+  case 'dat':{if(typeof ofSum==='function'){const o=ofSum();if(o)return o}let t=rv('Tagessicherung').v;const td=new Date();const dd=x=>String(x.getDate()).padStart(2,'0')+'.'+String(x.getMonth()+1).padStart(2,'0')+'.';t=t.replace(dd(td)+', ','heute ').replace(dd(new Date(td.getTime()-864e5))+', ','gestern ');return ['','Kalender · Sichern · Wiederherstellen'+(t?' · Tagessicherung '+t:'')]}
   case 'ueb':{const on=typeof dbgS==='function'&&dbgS().on;return [rv('Version').v||APP_VERSION,'Was ist neu · Testmodus '+(on?'an':'aus')+' · vorherige App',on?ezPill('Testmodus an'):'']}
  }}catch(e){console.warn(e)}
  const r=L.find(e=>e.querySelector&&e.querySelector('.row .tt'));return ['',r?ezTx(r.querySelector('.row .tt')):g.d]}
@@ -14686,7 +14697,7 @@ function wzHome(){const m=$('#main');if(!m||m.querySelector('.wzhome'))return;if
  const c=m.querySelector(':scope > .card, :scope > .pri, :scope > .gswl');const n=wzDoneN();
  const h=`<div class="card wzhome"><div class="hdl"><div class="ic0">${ic('spark',17)}</div><div class="sp"><div class="tt">Dieses Handy einrichten</div><div class="ss wrap">${n} von ${WZ.length} erledigt · noch offen: ${o.map(x=>x.k==='gs'?'Abgleich':x.t).join(', ')}</div></div></div><div class="prog">${WZ.map(x=>`<i class="${wzStat(x)==='ok'?'f':''}"></i>`).join('')}</div><div class="fbtn"><button class="btn p sm" style="flex:1" data-a="wzRun" data-k="open">Weiter einrichten</button><button class="btn sm" data-a="wzLater">Später</button></div></div>`;
  if(c)c.insertAdjacentHTML('beforebegin',h);else m.insertAdjacentHTML('beforeend',h)}
-vSettings=(s0=>function(){const h=s0.apply(this,arguments);if(typeof h!=='string')return h;try{const t=ezTop();const P=ezParse(h);
+vSettings=(s0=>function(){let h=s0.apply(this,arguments);if(typeof h!=='string')return h;try{if(typeof ezExtra==='function')h=ezExtra(h)}catch(e){console.warn(e)}try{const t=ezTop();const P=ezParse(h);
  if(t.wz)return wzPage(P,t);if(t.g)return ezGroup(P,t.g);return ezOverview(P)}catch(e){console.warn('Einstellungen',e);return h}})(vSettings);
 render=(r0=>function(){const r=r0.apply(this,arguments);try{ezAfter()}catch(e){}try{wzHome()}catch(e){}return r})(render);
 KIA.pgClose=(f0=>function(el){const t=ezTop();if(t.k==='settings'&&(t.g||t.wz))return ezUp();return f0.apply(this,arguments)})(KIA.pgClose);
@@ -14869,6 +14880,108 @@ Object.assign(window.KIA,{
 // Sätze für die Länder der Route einmal laden (Claude, je Sprache unter 1 ct) – danach offline
 setTimeout(()=>{try{if(!aiKey()||!zkOn())return;const d=iso(new Date());if(localStorage.getItem('auszeit27_zkpf')===d)return;const L=[...new Set(zkRouteC().map(c=>(zkLangOf(c)||[])[0]).filter(Boolean))].filter(l=>zkMissing(l).length);if(!L.length)return;localStorage.setItem('auszeit27_zkpf',d);
  (async()=>{for(const l of L){await zkEnsure(l,'bg')}})()}catch(e){}},15000);
+// ==== 0.93_64 · Offline-Check, Karten offline, Sicherungen ====
+const TILE_C='auszeit-tiles',TILE_MAX=8000;
+const OF_K='auszeit27_ofchk';
+const ofLast=()=>{try{return JSON.parse(localStorage.getItem(OF_K)||'null')}catch(e){return null}};
+const ofHM=ts=>{const d=new Date(ts);const t=d.toLocaleTimeString('de-DE',{hour:'2-digit',minute:'2-digit'});const dd=iso(d),td=iso(new Date());return dd===td?'heute '+t:dd===iso(new Date(Date.now()-864e5))?'gestern '+t:d.toLocaleDateString('de-DE',{day:'2-digit',month:'2-digit'})+' '+t};
+const ofMB=mb=>mb>=10?Math.round(mb)+' MB':mb>=.1?mb.toLocaleString('de-DE',{maximumFractionDigits:1})+' MB':'0 MB';
+UI.ofT=null;UI.snN=null;
+async function ofTiles(){try{if(!('caches' in window))return {n:0,mb:0};const c=await caches.open(TILE_C);const k=await c.keys();let tot=0,cnt=0;for(const r of k.slice(-24)){const m=await c.match(r);if(m){const b=await m.blob();tot+=b.size;cnt++}}return {n:k.length,mb:k.length*(cnt?tot/cnt:22000)/1048576}}catch(e){return {n:0,mb:0}}}
+const ofTileXY=(lat,lon,z)=>{const n=2**z;const x=Math.floor((lon+180)/360*n);const r=lat*Math.PI/180;const y=Math.floor((1-Math.log(Math.tan(r)+1/Math.cos(r))/Math.PI)/2*n);return [x,y]};
+function ofTileUrls(lat,lon){const P=mapPref();const T=TILES2[P.tiles]||TILES2.plain;const out=[];[false,true].forEach(d=>{[11,12,13,14].forEach(z=>{const [x,y]=ofTileXY(lat,lon,z);out.push(T.url(d).replace('{z}',z).replace('{x}',x).replace('{y}',y))})});return [...new Set(out)]}
+async function ofStageMaps(){const ds=stagesDated().filter(d=>!d.gap);const miss=[];let ok=0;let c=null;try{c=await caches.open(TILE_C)}catch(e){}
+ for(const d of ds){const ll=stageLL(d.i);if(!okLL(ll))continue;let hit=false;if(c)for(const u of ofTileUrls(ll[0],ll[1])){if(await c.match(u)){hit=true;break}}if(hit)ok++;else miss.push(d.i)}return {ok,n:ok+miss.length,miss}}
+async function ofDocs(){const ids=Object.keys(S.att||{});let have=0;const miss=[];for(const id of ids){let x=null;try{x=await bkGet('A:'+id)}catch(e){}if(x)have++;else miss.push(id)}return {n:ids.length,have,miss}}
+const ofLangs=()=>[...new Set(zkRouteC().map(c=>(zkLangOf(c)||[])[0]).filter(Boolean))];
+const ofLangName=l=>(Object.values(ZK_LANG).find(x=>x[0]===l)||[l,l])[1];
+function ofStays(){const L=stagesDated().filter(d=>!d.gap).map(d=>d.i).filter(i=>{const t=zkTgtStay(i);return t&&zkLangOf(t.cty)});const miss=L.filter(i=>{const x=S.zkLoc&&S.zkLoc['s:'+S.stages[i].id];return !(x&&x.nm)});return {n:L.length,have:L.length-miss.length,miss}}
+async function ofApp(){try{if(!navigator.serviceWorker||!navigator.serviceWorker.controller)return false;const k=await caches.keys();const c=k.find(x=>x==='auszeit-'+APP_VERSION);if(!c)return false;const m=await (await caches.open(c)).match(new URL('index.html',location.href).href);return !!m||!!(await caches.match('index.html'))}catch(e){return false}}
+async function ofRun(){const R=[];const ds=stagesDated().filter(d=>!d.gap);
+ const app=await ofApp();R.push(app?{s:'ok',t:'App',d:'startet ohne Netz – Version '+APP_VERSION+' gespeichert'}:{s:'w',t:'App',d:'noch nicht offline gespeichert – einmal neu öffnen, solange Netz da ist'});
+ R.push({s:'ok',t:'Reisedaten',d:`${ds.length} Etappen, ${(S.places||[]).length} Orte, ${(S.food||[]).length} Restaurants – liegen auf diesem Handy`});
+ const L=ofLangs();const lm=L.filter(l=>zkMissing(l).length);const nfm=zkRouteC().filter(c=>!NF[c]);
+ R.push(lm.length?{s:'w',t:'Zeige-Karte: Sätze',d:`${L.length-lm.length} von ${L.length} Sprachen gespeichert – es fehlen ${lm.map(ofLangName).join(', ')}`,a:aiKey()?'ofZkLoad':'',al:'Laden'}:{s:'ok',t:'Zeige-Karte: Sätze',d:`${L.length} Sprachen gespeichert (${L.map(ofLangName).join(', ')})`});
+ const st=ofStays();R.push(!st.n?null:st.miss.length?{s:'w',t:'Adressen der Unterkünfte in Landesschrift',d:`${st.have} von ${st.n} gespeichert`,a:gplKey()||aiKey()?'ofLocLoad':'',al:'Laden'}:{s:'ok',t:'Adressen der Unterkünfte in Landesschrift',d:`alle ${st.n} gespeichert`});
+ R.push(nfm.length?{s:'w',t:'Notfall-Karte',d:'ohne Nummern für '+nfm.map(c=>country(c).name).join(', ')}:{s:'ok',t:'Notfall-Karte',d:`Notrufnummern und Botschaften für ${zkRouteC().length} Länder`});
+ const D=await ofDocs();R.push(!D.n?{s:'ok',t:'Dokumente',d:'noch keine angehängt'}:D.miss.length?{s:'w',t:'Dokumente',d:`${D.have} von ${D.n} auf diesem Handy – ${D.miss.length} ${D.miss.length===1?'liegt':'liegen'} nur auf dem anderen Handy`,a:gsOn()?'ofDocDl':'',al:'Laden'}:{s:'ok',t:'Dokumente',d:`alle ${D.n} auf diesem Handy`});
+ const P=typeof gsPendAll==='function'?gsPendAll():[];const Pd=P.filter(x=>GS_PEND&&GS_PEND.down.includes(x));R.push(Pd.length?{s:'w',t:'Fotos in voller Größe',d:`${gsPendCnt(Pd)} warten auf WLAN – Vorschaubilder sind da`,a:'gsMobGo',al:'Laden · '+gsMB(Pd.reduce((a,x)=>a+(x.b||0),0))}:null);
+ const M=await ofStageMaps();R.push(!M.n?null:M.miss.length?{s:'w',t:'Karten',d:`${M.ok} von ${M.n} Etappen gespeichert – es fehlen ${M.miss.slice(0,3).map(i=>pname(S.stages[i])).join(', ')}${M.miss.length>3?' u. a.':''}`,a:'ofMapGo',al:'Ansehen',k:M.miss[0]}:{s:'ok',t:'Karten',d:`alle ${M.n} Etappen gespeichert`});
+ zkVoices();if(zkCanSpeak()&&ZK_VOICES.length){const vm=L.filter(l=>{const tag=(Object.values(ZK_LANG).find(x=>x[0]===l)||[])[2];return tag&&!zkVoiceOf(tag)});R.push(vm.length?{s:'w',t:'Vorlesen',d:`Keine Stimme für ${vm.map(ofLangName).join(', ')} – Android: Einstellungen → Sprachausgabe → Google → Sprachdaten installieren`}:{s:'ok',t:'Vorlesen',d:'Stimmen für alle Sprachen der Route da'})}
+ R.push({s:'n',t:'Braucht immer Netz',d:'KI-Suche und -Prüfungen, Bewertungen, Wetter, Preise, Abgleich, eigene Sätze übersetzen'});
+ const out=R.filter(Boolean);const w=out.filter(x=>x.s==='w').length;try{localStorage.setItem(OF_K,JSON.stringify({ts:Date.now(),w}))}catch(e){}UI.ofR={ts:Date.now(),L:out,M};return out}
+function ofRowH(x){return `<div class="row" style="align-items:flex-start"><span class="ofst ${x.s}">${x.s==='ok'?ic('check',14,2.8):x.s==='w'?'<b>!</b>':ic('wifi',13,2.2)}</span><div class="sp"><div class="tt">${esc(x.t)}</div><div class="ss wrap" style="margin-top:2px">${esc(x.d)}</div></div>${x.a?`<button class="ofact" data-a="${x.a}"${x.k!=null?` data-k="${x.k}"`:''}>${esc(x.al||'Laden')}</button>`:''}</div>`}
+function ofSheet(busy){const R=UI.ofR;const head=`<div class="sht">Offline-Check</div><div class="mut" style="margin:4px 0 10px;line-height:1.45">Was ohne Netz funktioniert${R&&!busy?' · geprüft '+ofHM(R.ts):''}. Am besten 2–3 Tage vor Abflug im WLAN prüfen.</div>`;
+ const body=busy||!R?`<div class="card" style="padding:18px;display:flex;gap:10px;align-items:center"><span class="spin"></span><span class="mut">Prüfe …</span></div>`:`<div class="card">${R.L.map(ofRowH).join('')}</div><div class="small mut" style="margin:10px 4px 0;line-height:1.45">Ganze Länder vorab herunterladen erlauben die freien Kartendienste nicht. Kartenausschnitte, die ihr einmal angesehen habt, bleiben gespeichert. Zum Navigieren ohne Netz: Google Maps oder Organic Maps mit Offline-Karten.</div>`;
+ sheet(head+body+btns(`<button class="btn p" style="flex:1" data-a="ofOpen"${busy?' disabled':''}>Erneut prüfen</button>`));UI.shRe={f:'ofSheet',a:[]}}
+async function ofOpen(){if(sheetOpen()&&UI.shRe&&UI.shRe.f==='ofSheet')rsReopen('ofSheet',[1]);else ofSheet(1);try{await ofRun()}catch(e){console.warn(e)}if(sheetOpen()&&UI.shRe&&UI.shRe.f==='ofSheet')rsReopen('ofSheet',[]);ofStat()}
+function ofMapSheet(){const T=UI.ofT||{n:0,mb:0};const M=UI.ofR&&UI.ofR.M;
+ sheet(`<div class="sht">Karten offline</div><div class="mut" style="margin:4px 0 10px;line-height:1.45">Kartenausschnitte, die ihr einmal angesehen habt, bleiben auf diesem Handy – ohne Netz zeigt die Karte sie weiter.</div>
+ <div class="card"><div class="row"><div class="ic0">${ic('map',17)}</div><div class="sp"><div class="tt">Gespeichert</div><div class="ss" style="margin-top:2px">${T.n.toLocaleString('de-DE')} Kartenkacheln${M?` · ${M.ok} von ${M.n} Etappen`:''}</div></div><span class="d9b">${ofMB(T.mb)}</span></div><div class="row"><div class="ic0">${ic('layers',17)}</div><div class="sp"><div class="tt">Höchstens</div><div class="ss" style="margin-top:2px">ca. 200 MB (${TILE_MAX.toLocaleString('de-DE')} Kacheln) – die ältesten fallen zuerst heraus</div></div></div></div>
+ <div class="small mut" style="margin:10px 4px 0;line-height:1.45">Tipp: Vor der Reise im WLAN jede Etappe einmal auf der Karte ansehen und etwas hineinzoomen. Der Offline-Check zeigt, welche noch fehlen.</div>
+ ${btns(`<button class="btn" style="flex:1" data-a="ofOpen">Offline-Check</button>`,`<button class="btn gh" style="color:var(--err)" data-a="ofTileDel">Leeren</button>`)}`);UI.shRe={f:'ofMapSheet',a:[]}}
+// ---------- Sicherungen auf diesem Handy (IndexedDB, nur lokal) ----------
+const SN_P='X:snap:';
+const snCnt=o=>({st:(o.stages||[]).filter(s=>!s.gap).length,pl:(o.places||[]).length,fd:(o.food||[]).length,bk:(o.stages||[]).filter(s=>s.stay&&s.stay.status==='gebucht').length,ex:(o.expenses||[]).length,at:Object.keys(o.att||{}).length});
+async function snKeys(){const db=await bkDb();return new Promise((res,rej)=>{const tx=db.transaction('docs','readonly');const rq=tx.objectStore('docs').getAllKeys(IDBKeyRange.bound(SN_P,SN_P+'\uffff'));rq.onsuccess=()=>res((rq.result||[]).map(String));rq.onerror=()=>rej(rq.error)})}
+function isoWk(d){const t=new Date(Date.UTC(d.getFullYear(),d.getMonth(),d.getDate()));const dn=t.getUTCDay()||7;t.setUTCDate(t.getUTCDate()+4-dn);const y=t.getUTCFullYear();const w=Math.ceil(((t-Date.UTC(y,0,1))/864e5+1)/7);return y+'-W'+String(w).padStart(2,'0')}
+async function snPut(k){const raw=localStorage.getItem(STORE)||JSON.stringify(S);let o;try{o=JSON.parse(raw)}catch(e){o=S}await bkPut(k,{ts:Date.now(),raw,cnt:snCnt(o),v:APP_VERSION})}
+async function snTake(){if(!S||!S.stages)return;const K=await snKeys();const kd=SN_P+'d:'+iso(new Date());const kw=SN_P+'w:'+isoWk(new Date());if(!K.includes(kd))await snPut(kd);if(!K.includes(kw))await snPut(kw);
+ const K2=await snKeys();const prune=async(p,keep)=>{const L=K2.filter(k=>k.startsWith(SN_P+p)).sort();for(const k of L.slice(0,Math.max(0,L.length-keep)))await bkDel(k)};await prune('d:',7);await prune('w:',4);await prune('r:',3);UI.snN=(await snKeys()).length}
+async function snList(){const K=(await snKeys()).sort().reverse();const out=[];for(const k of K){const v=await bkGet(k);if(v)out.push({k,ts:v.ts,cnt:v.cnt||{},kind:k.slice(SN_P.length,SN_P.length+1)})}return out}
+const snLab=x=>({d:'Täglich',w:'Wöchentlich',r:'Vor dem Zurückholen'})[x];
+async function snSheet(){sheet(`<div class="sht">Sicherungen auf diesem Handy</div><div class="mut" style="margin:4px 0 10px;line-height:1.45">Täglich für 7 Tage, wöchentlich für 4 Wochen – beim ersten Öffnen des Tages. Bleiben nur auf diesem Handy.</div><div class="card" style="padding:18px;display:flex;gap:10px;align-items:center"><span class="spin"></span><span class="mut">Lade …</span></div>`);UI.shRe={f:'snSheet',a:[]};
+ let L=[];try{L=await snList()}catch(e){console.warn(e)}if(!sheetOpen()||!UI.shRe||UI.shRe.f!=='snSheet')return;
+ const G=['d','w','r'].map(g=>[g,L.filter(x=>x.kind===g)]).filter(([g,l])=>l.length);
+ const b=G.length?G.map(([g,l],i)=>`<div class="sec"${i?'':' style="margin-top:0"'}>${snLab(g)}</div><div class="card">${l.map(x=>`<button class="row" style="align-items:center;width:100%;text-align:left" data-a="snPrev" data-k="${esc(x.k)}"><div class="ic0">${ic('undo',17)}</div><div class="sp"><div class="tt">${ofHM(x.ts)}</div><div class="ss" style="margin-top:2px">${x.cnt.st||0} Etappen · ${x.cnt.pl||0} Orte · ${x.cnt.fd||0} Restaurants</div></div><span class="chev">${ic('chev',16)}</span></button>`).join('')}</div>`).join(''):`<div class="card" style="padding:16px"><div class="small mut">Noch keine Sicherung – sie entsteht beim nächsten Öffnen der App.</div></div>`;
+ rsReopen('snSheetH',[b])}
+function snSheetH(b){sheet(`<div class="sht">Sicherungen auf diesem Handy</div><div class="mut" style="margin:4px 0 10px;line-height:1.45">Täglich für 7 Tage, wöchentlich für 4 Wochen – beim ersten Öffnen des Tages. Bleiben nur auf diesem Handy.</div>${b}`);UI.shRe={f:'snSheet',a:[]}}
+// ---------- Versionen im Abgleich (GitHub) ----------
+async function gvList(page){const j=await gsApi('GET','/commits?path=data.bin&per_page=30&page='+(page||1));return (Array.isArray(j)?j:[]).map(x=>{const m=String(x.commit&&x.commit.message||'');const dev=(/·\s*([^·]+?)\s*·/.exec(m)||[])[1]||'';return {sha:x.sha,ts:Date.parse((x.commit&&(x.commit.committer||x.commit.author)||{}).date||'')||0,dev}})}
+async function gvSheet(more){if(!gsOn()){sheet(`<div class="sht">Versionen im Abgleich</div><div class="mut" style="margin:4px 0 10px;line-height:1.45">Gibt es, sobald der Abgleich zwischen euren Handys eingerichtet ist – jeder Abgleich ist dann ein Stand, den ihr zurückholen könnt.</div>${btns(`<button class="btn p" style="flex:1" data-a="gsSetup">Abgleich einrichten</button>`)}`);return}
+ UI.gv=UI.gv||{L:[],page:0};sheet(`<div class="sht">Versionen im Abgleich</div><div class="mut" style="margin:4px 0 10px;line-height:1.45">Stände in eurem privaten GitHub-Repository, verschlüsselt. Tippen zeigt, was sich seitdem geändert hat.</div><div class="card" style="padding:18px;display:flex;gap:10px;align-items:center"><span class="spin"></span><span class="mut">Lade …</span></div>`);UI.shRe={f:'gvSheetH',a:[]};
+ try{const p=more?UI.gv.page+1:1;const L=await gvList(p);UI.gv={L:more?UI.gv.L.concat(L):L,page:p,end:L.length<30,err:null}}catch(e){UI.gv.err=String(e.message||e)}
+ if(sheetOpen()&&UI.shRe&&UI.shRe.f==='gvSheetH')rsReopen('gvSheetH',[])}
+function gvSheetH(){const V=UI.gv||{L:[]};const day=ts=>{const d=iso(new Date(ts));return d===iso(new Date())?'Heute':d===iso(new Date(Date.now()-864e5))?'Gestern':new Date(ts).toLocaleDateString('de-DE',{weekday:'short',day:'2-digit',month:'2-digit'})};
+ const G=[];V.L.forEach((x,i)=>{const d=day(x.ts);let g=G.find(y=>y[0]===d);if(!g){g=[d,[]];G.push(g)}g[1].push([x,i])});
+ let b=V.err?`<div class="card" style="padding:16px"><div class="small" style="color:var(--err)">${esc(V.err)}</div></div>`:G.map(([d,l],k)=>`<div class="sec"${k?'':' style="margin-top:0"'}>${d}</div><div class="card">${l.map(([x,i])=>`<button class="row" style="align-items:center;width:100%;text-align:left" data-a="gvPrev" data-k="${x.sha}"><div class="ic0">${ic('clock',17)}</div><div class="sp"><div style="display:flex;align-items:baseline;gap:10px"><div class="tt sp">${new Date(x.ts).toLocaleTimeString('de-DE',{hour:'2-digit',minute:'2-digit'})}${x.dev?' · '+esc(x.dev):''}</div>${i===0?'<span class="small" style="color:var(--ok);font-weight:600">aktuell</span>':''}</div></div><span class="chev">${ic('chev',16)}</span></button>`).join('')}</div>`).join('');
+ if(!V.err&&!V.end&&V.L.length)b+=`<div class="card" style="margin-top:10px"><button class="row" style="align-items:center;width:100%;text-align:left" data-a="gvMore"><div class="ic0">${ic('down',17)}</div><div class="sp"><div class="tt">Ältere Stände laden</div></div><span class="chev">${ic('chev',16)}</span></button></div>`;
+ sheet(`<div class="sht">Versionen im Abgleich</div><div class="mut" style="margin:4px 0 10px;line-height:1.45">${V.L.length} ${V.L.length===1?'Stand':'Stände'} in eurem privaten GitHub-Repository, verschlüsselt. Tippen zeigt, was sich seitdem geändert hat.</div>${b}`);UI.shRe={f:'gvSheetH',a:[]}}
+// ---------- Vergleich und Zurückholen ----------
+function rvSheet(){const R=UI.rv;if(!R)return;const a=R.cnt,b=snCnt(S);const D=[['Etappen','st'],['Orte und Ausflüge','pl'],['Restaurants','fd'],['Unterkünfte gebucht','bk'],['Ausgaben','ex'],['Dokumente','at']];
+ const df=(x,y)=>y-x;sheet(`<div class="sht">Stand vom ${esc(R.lab)}</div><div class="mut" style="margin:4px 0 10px;line-height:1.45">${esc(R.src)} · Vergleich mit jetzt</div>
+ <div class="sec" style="margin-top:0">Unterschiede</div><div class="card rvd"><div class="row" style="padding-top:10px;padding-bottom:10px"><div class="sp small mut">Bereich</div><span class="small mut rvc">damals</span><span class="small mut rvc">jetzt</span></div>${D.map(([t,k])=>{const d=df(a[k]||0,b[k]||0);return `<div class="row" style="align-items:center"><div class="sp"><div class="tt">${t}</div></div><span class="rvc" style="color:var(--ink2)">${a[k]||0}</span><span class="rvc" style="font-weight:600">${b[k]||0}${d?` <span class="small" style="color:${d>0?'var(--ok)':'var(--warn)'}">${d>0?'+':''}${d}</span>`:''}</span></div>`}).join('')}</div>
+ <div class="card" style="margin-top:10px"><div class="row" style="align-items:flex-start"><div class="ic0">${ic('info',17)}</div><div class="sp"><div class="ss wrap" style="line-height:1.45">Der jetzige Stand wird vorher als Sicherung auf diesem Handy abgelegt – ihr könnt jederzeit wieder zurück.${gsOn()?' Nach dem Zurückholen gilt der Stand über den Abgleich auf beiden Handys.':''} Fotos und Dokumente bleiben unberührt.</div></div></div></div>
+ ${btns(`<button class="btn p" style="flex:1" data-a="rvDo">Diesen Stand zurückholen</button>`,`<button class="btn" data-a="shBack">Abbrechen</button>`)}`)}
+async function rvDo(){const R=UI.rv;if(!R||!R.obj)return;try{await snPut(SN_P+'r:'+new Date().toISOString().replace(/[:.]/g,'-'))}catch(e){toast('Sicherung vorher ging nicht – abgebrochen.');return}
+ const o=R.obj;S=o;S.settings=Object.assign(seed().settings,S.settings||{});S.sugg=S.sugg||{};S.rejected=S.rejected||[];S.wiki=S.wiki||{};migrate();save();UI.rv=null;closeSheet();render();toast('Stand vom '+esc(R.lab)+' zurückgeholt. Der vorige Stand liegt unter „Sicherungen auf diesem Handy“.',6000);try{if(gsOn())gsRun('manual')}catch(e){}snTake().catch(()=>{})}
+// ---------- Einstellungen: Bereiche Offline und Sicherung ----------
+function ezExtra(h){if(!h.includes('<div class="sec">Daten</div>')||h.includes('data-a="ofOpen"'))return h;const L=ofLast();const T=UI.ofT;
+ const r=(icn,t,v,s,a,st)=>`<button class="row" style="align-items:flex-start" ${a}><div class="ic0"${st?` style="${st}"`:''}>${ic(icn,17)}</div><div class="sp"><div style="display:flex;align-items:baseline;gap:10px"><div class="tt sp">${t}</div>${v?`<span class="small" style="color:var(--ink);font-weight:500;white-space:nowrap">${v}</span>`:''}</div>${s?`<div class="ss wrap" style="margin-top:3px">${s}</div>`:''}</div><span class="chev" style="padding-top:2px">${ic('chev',16)}</span></button>`;
+ const add=`<div class="sec">Offline</div><div class="card">${r('wifi','Offline-Check',L?(L.w?L.w+' '+(L.w===1?'Hinweis':'Hinweise'):'alles da'):'',`Prüft, was ohne Netz funktioniert und was noch fehlt${L?' · zuletzt '+ofHM(L.ts):''}`,'data-a="ofOpen"','background:color-mix(in srgb,var(--acc) 16%,var(--card));color:var(--acc)')}${r('map','Karten offline',T?ofMB(T.mb):'','Ausschnitte, die ihr einmal angesehen habt, bleiben gespeichert · höchstens ca. 200 MB','data-a="ofMaps"')}</div>
+ <div class="sec">Sicherung</div><div class="card osec">${r('refresh','Versionen im Abgleich',gsOn()?'':'aus',gsOn()?'Jeder Abgleich ist ein Stand auf GitHub – ansehen und zurückholen':'gibt es, sobald der Abgleich eingerichtet ist','data-a="gvOpen"')}${r('undo','Sicherungen auf diesem Handy',UI.snN!=null?String(UI.snN):'','täglich für 7 Tage, wöchentlich für 4 Wochen – auch ohne Abgleich und Netz','data-a="snOpen"')}</div>`;
+ const d=document.createElement('div');d.innerHTML=h.replace('<div class="sec">Daten</div>',add+'<div class="sec">Daten</div>');
+ const tg=[...d.querySelectorAll('.row')].find(x=>(x.querySelector('.tt')||{}).textContent==='Tagessicherung');const os=d.querySelector('.osec');if(tg&&os)os.appendChild(tg);return d.innerHTML}
+function ofSum(){const L=ofLast();const T=UI.ofT;return [L&&L.w?L.w+' '+(L.w===1?'Hinweis':'Hinweise'):'',['Offline-Check'+(L?' '+ofHM(L.ts):''),T?'Karten '+ofMB(T.mb):'','Versionen','Sicherungen'].filter(Boolean).join(' · ')]}
+async function ofStat(){try{UI.ofT=await ofTiles()}catch(e){}const t=UI.stack&&UI.stack[UI.stack.length-1];if(t&&t.k==='settings'&&!sheetOpen()){UI.keepY=true;render()}}
+// Karte ohne Netz: Hinweis in der Karte
+drawMap=(d0=>function(){const r=d0.apply(this,arguments);try{const el=$('#map');if(el&&navigator.onLine===false&&!el.parentElement.querySelector('.mapoff'))el.insertAdjacentHTML('afterend',`<div class="mapoff">${ic('wifi',13,2.2)}Offline · gespeicherte Ausschnitte</div>`)}catch(e){}return r})(drawMap);
+window.addEventListener('online',()=>document.querySelectorAll('.mapoff').forEach(e=>e.remove()));
+Object.assign(window.KIA,{
+ ofOpen:()=>ofOpen(),ofMaps:async()=>{UI.ofT=await ofTiles();ofMapSheet()},
+ ofTileDel:async()=>{try{await caches.delete(TILE_C)}catch(e){}UI.ofT={n:0,mb:0};rsReopen('ofMapSheet',[]);toast('Gespeicherte Karten gelöscht.')},
+ ofZkLoad:async(el)=>{el.disabled=true;el.innerHTML='<span class="spin"></span>';for(const l of ofLangs())await zkEnsure(l,'open');ofOpen()},
+ ofLocLoad:async(el)=>{el.disabled=true;const st=ofStays();let n=0;for(const i of st.miss){el.textContent=`${++n}/${st.miss.length}`;await zkLocFetch(zkTgtStay(i))}ofOpen()},
+ ofDocDl:async(el)=>{el.disabled=true;const D=await ofDocs();let n=0,ok=0;for(const id of D.miss){el.textContent=`${++n}/${D.miss.length}`;try{if(await gsOneDl('A:'+id))ok++}catch(e){}}toast(`${ok} von ${D.miss.length} geladen.`);ofOpen()},
+ ofMapGo:(el)=>{const i=+el.dataset.k;const ll=stageLL(i);if(!okLL(ll))return;const st=S.stages[i];const b=document.createElement('button');b.dataset.k='X';b.dataset.ll=ll[0]+','+ll[1];b.dataset.n=pname(st);b.dataset.c=st.country;KIA.mapAt(b)},
+ snOpen:()=>snSheet(),
+ snPrev:async(el)=>{const v=await bkGet(el.dataset.k);if(!v)return;let o;try{o=JSON.parse(v.raw)}catch(e){toast('Sicherung nicht lesbar.');return}UI.rv={obj:o,cnt:snCnt(o),lab:ofHM(v.ts),src:'Sicherung auf diesem Handy'};rvSheet()},
+ gvOpen:()=>gvSheet(),gvMore:()=>gvSheet(true),
+ gvPrev:async(el)=>{const sha=el.dataset.k;const x=(UI.gv&&UI.gv.L||[]).find(y=>y.sha===sha);toast('Lade Stand …',2000);try{const key=await gsGetKey();if(!key){gsUnlockSheet();return}const g=await gsGet('data.bin?ref='+sha);if(!g)throw new Error('nicht gefunden');const R=await gsUnpack(await gsDec(key,g.bytes));const o=R.s||R;
+   UI.rv={obj:o,cnt:snCnt(o),lab:x?ofHM(x.ts):'',src:'Abgleich'+(x&&x.dev?' · '+x.dev:'')};if(typeof hideToast==='function')hideToast();rvSheet()}catch(e){toast('Laden ging nicht: '+esc(String(e.message||e)),5000)}},
+ rvDo:()=>rvDo()});
+// Start: Sicherung des Tages, Speicher behalten, Kartenstand
+setTimeout(()=>{snTake().catch(e=>console.warn('Sicherung',e));try{navigator.storage&&navigator.storage.persisted&&navigator.storage.persisted().then(p=>{if(!p&&navigator.storage.persist)navigator.storage.persist()})}catch(e){}ofStat()},5000);
 // ==== /MODUL ui99.js ====
 // ---------- Start ----------
 applyTheme();
