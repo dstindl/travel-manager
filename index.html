@@ -2482,6 +2482,8 @@ body.pgpop.pgk2 .pgtitle.k2h>.meta .rqlk{display:inline-flex!important;vertical-
 :root{--rst:#D2652A}html.dark{--rst:#F08A4B}
 .bb.rst .c{background:var(--rst);color:#fff}.bb.rst{--hl:var(--rst)}html.dark .bb.rst .c{color:#1b1c1d}
 .rsres .rsbtn{display:flex;padding:6px 16px 14px}
+.posh{display:flex;align-items:center;gap:12px}.posh .sp{flex:1;min-width:0}.posh .k2{font-weight:600}.posh .s2{display:block;color:var(--ink2);font-size:max(8px,calc(12.5px - var(--fsd,0px)));margin-top:2px;line-height:1.4}.posh .btn{flex:none}
+.posw{color:var(--warn)}.apti.warn{background:color-mix(in srgb,var(--warn) 16%,var(--card));color:var(--warn)}
 /* ==== /CSS x99.css ==== */
 </style></head><body>
 <main id="main"></main>
@@ -3366,8 +3368,9 @@ function prCands(c){const out=[];S.stages.forEach((st,i)=>{if(st.gap||st.country
    Etappen-Assistent, KI-Zentrale. Arbeitet mit denselben Reisedaten wie 0.81.
    Vor der ersten Änderung eines Tages wird eine Tagessicherung angelegt.
    ====================================================== */
-const APP_VERSION='0.93_53';
+const APP_VERSION='0.93_54';
 const CHANGELOG=[
+ {v:'0.93_54',d:'20.12.2026',items:['Reisefilm – Anreise mit Teilstrecken: Fährt ihr zuerst mit Zug oder Auto zum Flughafen, zeigt der Film diese Fahrt jetzt als eigene Szene (z. B. Braunschweig → Flughafen Frankfurt, mit Zug). Der Flug startet danach am Flughafen statt am Wohnort; Text und Symbol nennen die richtige Teilstrecke. Fehlt einer Teilstrecke die Position, sucht der Film sie einmal über die Ortssuche.','Ideen an falscher Stelle auf der Karte: Beim KI-Import (Text, Screenshot, Link) schätzt Claude die Koordinaten – oft einige Kilometer daneben. Jede Position aus dem Import wird jetzt mit OpenStreetMap abgeglichen und bei Bedarf korrigiert; ohne sicheren Treffer steht „Position geschätzt“ dabei.','Neu in jedem Ausflug und jeder Idee unter „Mehr“: „Position prüfen“ – sucht den Ort bei Google Maps (eine Abfrage, mit Schlüssel) bzw. in OpenStreetMap, zeigt den Abstand zur gespeicherten Position und übernimmt den Treffer auf Wunsch (mit Rückgängig). Bei geschätzten Positionen steht der Hinweis oben im Ort.']},
  {v:'0.93_53',d:'20.12.2026',items:['Geteiltes Restaurant, das schon als Ausflug oder Idee gespeichert ist: Beim Teilen öffnet sich der gespeicherte Ort – dort steht jetzt „Als Restaurant merken“ (oben, wenn es nach Restaurant aussieht, sonst unter „Mehr“). Es öffnet sich das Merken mit Etappe und Tag; der Ausflug wird zum Restaurant, Notiz und Bewertung bleiben, Rückgängig ist möglich.','Beim Teilen steht die Karte „Restaurant erkannt – merken“ jetzt im scrollbaren Bereich statt in der festen Leiste unten – auch bei langen Etappen mit vielen Tagen ist alles zu sehen. Restaurants werden zusätzlich am Namen erkannt (z. B. „… Restaurant“, „Café“, „Bistro“).','Treffer-Liste beim Teilen: nachkommende Bewertungen springen nicht mehr aus einem geöffneten Treffer zurück in die Liste.','Karte: neue Ebene „Restaurants“ (Besteck, orange; bei eingeplanten mit Tag). Antippen öffnet das Restaurant; in „Was angezeigt wird“ ein- und ausschaltbar.']},
  {v:'0.93_52',d:'15.12.2026',items:['Restaurants immer merken, Tag optional (R2): Egal ob geteilt, gesucht, aus „In der Nähe“ oder per KI – „Merken“ legt das Restaurant immer unter „Restaurants“ der Etappe ab. Einen Tag (und auf Wunsch Frühstück, Mittag oder Abend) könnt ihr dabei wählen – „ohne Tag“ ist vorgewählt. Beim Teilen stehen „Als Ausflug“ und „Als Idee“ nur noch klein unter „Doch kein Restaurant?“.','Eingeplante Restaurants stehen zusätzlich am Tag: Etappe → Tage und Heute → Tagesablauf (nach Mahlzeit einsortiert). In den Restaurants steht der Verweis „📅 Mo 22.02. abends“; im Restaurant oben „Eingeplant“ zum Ändern – „ohne Tag“ nimmt es wieder heraus. Kein Status, nichts wird „offen“.','Hauptkarte der Etappe: neuer Abschnitt „Restaurants“ mit einer Zeile – Anzahl eingeplant und gemerkt, antippen öffnet das Pop-up.','„Restaurant suchen“ feiner wie „Ausflug hinzufügen“: schlankes Suchfeld mit Lupe, gesucht wird mit „Suchen“ auf der Tastatur; darunter „Zuletzt gesucht“ und „Vorschläge mit KI“.']},
  {v:'0.93_51',d:'15.12.2026',items:['Restaurants: Die 🍴-Kachel öffnet jetzt immer das Pop-up „Restaurants“ – auch ohne Restaurants. Dort stehen oben „Vorschläge“ (KI), „Restaurant suchen“, „Link einfügen“ und „Karte“; bei einer leeren Etappe zusätzlich als Zeilen. Auch „Restaurant suchen“ hat jetzt „Vorschläge mit KI“.']},
@@ -7436,7 +7439,7 @@ function filmLegMaps(P,F){const m=F.mh||'auto';if(m==='high')return [];const out
  const r=m==='low'?.6:m==='mid'?.15:L.length>=7?.45:L.length>=5?.35:.25;P.T.forEach(x=>{if(x.t!=='map'||x.c!==c||x.prev==null||x.drop)return;const a=stageLL(x.prev),b=stageLL(x.i);if(!a||!b)return;const lm=Math.hypot(fmx(b[1])-fmx(a[1]),fmy(b[0])-fmy(a[0]));if(lm<sp*r)out.push(x)})});return out}
 const LLo=i=>{const l=stageLL(i);return l?{lat:l[0],lon:l[1]}:null};
 function filmPlan(){const F=filmCfg();const d3=!!F.d3;const ds=stagesDated().filter(d=>!d.gap&&stageLL(d.i));const all=[...new Set(ds.map(d=>S.stages[d.i].country))];const cs=all.filter(c=>!F.off[c]);const T=[];let prevI=null;
- if(d3&&cs.length)T.push({t:'intro',dur:4.6});const HM3=d3&&!!F.v3o;const HMI=filmHomeItems('in',F,d3,cs,HM3);const hmT=HMI.find(x=>x.hm);if(!hmT)T.push(...HMI);
+ if(d3&&cs.length)T.push({t:'intro',dur:4.6});const HM3=d3&&!!F.v3o;const HMI=filmHomeItems('in',F,d3,cs,HM3);const hmT=HMI.find(x=>x.hm&&!x.hg);if(!hmT)T.push(...HMI);
  all.forEach(c=>{const L=ds.filter(d=>S.stages[d.i].country===c);const on=!F.off[c];if(!on){prevI=L[L.length-1].i;return}const ci=cs.indexOf(c);const fi=ds.indexOf(L[0]);
   const st0=S.stages[L[0].i],leg0=prevI!=null?filmLeg(st0):null;const hm0=ci===0&&hmT&&c===hmT.c?hmT:null;const BN=d3&&F.v3o&&(F.cw||'banner')==='banner'&&(ci>0&&!!leg0&&F.tr[st0.id]!==0||!!hm0)?{c,ci,cn:cs.length,from:L[0].from,to:L[L.length-1].to,n:L.reduce((a,d)=>a+d.nights,0)}:null;
   if(!BN){T.push({t:'title',c,ci,cn:cs.length,pc:ci>0?cs[ci-1]:null,fi,pi:fi-1,leg:fi>0?filmLeg(S.stages[L[0].i]):null,from:L[0].from,to:L[L.length-1].to,n:L.reduce((a,d)=>a+d.nights,0),dur:d3?4.4:2.6,nxTr:!!(leg0&&filmTrOn(st0))||!!hm0});{const tx=T[T.length-1];const tb=filmTbOf(c);if(tb){tx.tb=tb;tx.tbT=1.7;tx.dur+=1.7}}}
@@ -9285,7 +9288,7 @@ function fHmTxt(g,W,H,x){const F=filmCfg();if(!F.cap)return fTxOnly(g,W,H);const
 // Regler „Anreise und Rückreise im Film“
 {const r0=render;render=function(){const r=r0.apply(this,arguments);try{const d=$('#fmHm');if(d){d.oninput=()=>{$('#fmHmL').textContent=FILM_HMN[+d.value]};d.onchange=()=>{filmCfg().hm=+d.value;save();UI.keepY=true;render()}}}catch(e){}return r}}
 // Kontext für den 3D-Transfer der Anreise/Rückreise: Route aus zwei Punkten (Anfang und Ende des sichtbaren Teilstücks)
-function fHmCtx(x,C){if(x._C&&x._C.__b===C)return x._C;const C2=Object.create(C);C2.__b=C;C2.route=[x.prev,x.i];C2.rm=[null,'flight'];C2.names=[x.na,x.nb];x._C=C2;return C2}
+function fHmCtx(x,C){if(x._C&&x._C.__b===C)return x._C;const C2=Object.create(C);C2.__b=C;C2.route=[x.prev,x.i];C2.rm=[null,(x.leg&&x.leg.main)||'flight'];C2.names=[x.na,x.nb];x._C=C2;return C2}
 // Beleg-Symbol (gebucht)
 IC.doc='<path d="M14 3H7a2 2 0 0 0-2 2v14a2 2 0 0 0 2 2h10a2 2 0 0 0 2-2V8z"/><path d="M14 3v5h5M9 13h6M9 17h4"/>';
 // ---------- Fotos sortieren: lange drücken = auswählen, ziehen = Reihenfolge ändern ----------
@@ -14106,6 +14109,88 @@ drawMap=(d0=>function(){const r=d0.apply(this,arguments);try{const el=$('#map');
  const P=Object.assign({},mapPref(),top&&top.k==='map'&&top.f&&top.f.force||{});if(lg&&P.rs&&rsL().some(f=>f.lat!=null)&&!lg.querySelector('.bb.rst'))lg.insertAdjacentHTML('beforeend',bbH('rst',ic('food',9,3),'Restaurant'))}catch(e){}return r})(drawMap);
 mapFilterSheet=(f0=>function(){const r=f0.apply(this,arguments);try{const P=mapPref();const b=$('#sheet [data-a=mapT][data-k=idea]');if(b&&!$('#sheet [data-a=mapT][data-k=rs]'))b.insertAdjacentHTML('afterend',`<button class="chip ${P.rs?'on':''}" data-a="mapT" data-k="rs">${ic('food',14)}Restaurants</button>`);
  const h=[...document.querySelectorAll('#sheet .small.mut')].pop();if(h&&!h.dataset.rs){h.dataset.rs=1;h.insertAdjacentHTML('beforeend',' Restaurants orange mit Besteck, mit Tag, wenn eingeplant.')}}catch(e){console.warn(e)}return r})(mapFilterSheet);
+// ==== 0.93_54 · Reisefilm: Anreise mit Teilstrecken (z. B. Zug zum Flughafen, dann Flug ab dem Flughafen) ====
+// Bisher flog der Film direkt ab Zuhause (Ort der ersten Teilstrecke) – der Weg zum Flughafen fehlte, der Text nannte nur „Zuhause → Ziel“.
+const HM_GEO_LS='auszeit27_hmgeo';
+function hmGeoC(){try{return JSON.parse(localStorage.getItem(HM_GEO_LS)||'{}')}catch(e){return {}}}
+const hmLLo=o=>o&&o.lat!=null&&isFinite(+o.lat)&&isFinite(+(o.lon??o.lng))?[+o.lat,+(o.lon??o.lng)]:null;
+const hmNm=s=>String(s||'').replace(/\s*\([A-Z]{3}\)\s*$/,'').trim();
+function hmAp(name){const s=String(name||'');const m=s.match(/\(([A-Z]{3})\)/)||s.match(/\b([A-Z]{3})\b/);let a=m?AIRPORTS.find(x=>x[0]===m[1]):null;
+ if(!a&&/flughafen|airport|international|intl\.?|\bapt\b/i.test(s)){const n=norm(s);a=AIRPORTS.find(x=>n.includes(norm(x[2]))||n.includes(norm(x[1])))}
+ return a?{ll:[a[3],a[4]],city:a[2],code:a[0]}:null}
+// Position eines Namens: gespeichert, Flughafen-Code/-Name, sonst aus dem Cache der Ortssuche
+function hmLL(name,llo){return hmLLo(llo)||(hmAp(name)||{}).ll||(hmGeoC()[norm(hmNm(name))]||null)}
+function hmLegs(){const ds=stagesDated().filter(d=>!d.gap&&stageLL(d.i));if(!ds.length)return null;const d0=ds[0];const st=S.stages[d0.i];const L=legsOf(st);if(L.length<2)return null;
+ const fi=L.findIndex(l=>(l.mode||'car')==='flight');if(fi<1)return null;const fl=L[fi];
+ const home=hmLL(L[0].from,L[0].fromLL);const dep=hmLLo(fl.fromLL)||hmLLo(L[fi-1].toLL)||(hmAp(fl.from)||hmAp(L[fi-1].to)||{}).ll||hmLL(fl.from)||hmLL(L[fi-1].to);if(!home||!dep)return null;
+ let TT=null;try{TT=trTimes(d0.i)}catch(e){}const mins=j=>{const m=durMin(L[j].dur);if(m)return m;const x=TT&&TT.legs&&TT.legs[j];return x&&x.min||null};
+ const ap=hmAp(fl.from)||hmAp(L[fi-1].to);const depN=hmNm(fl.from)||(ap?ap.city:'')||'Flughafen';
+ const G=[];let cur=home;for(let j=0;j<fi;j++){const l=L[j];const last=j===fi-1;const to=last?dep:(hmLL(l.to,l.toLL)||hmLL(L[j+1].from,L[j+1].fromLL)||dep);
+  const a=j?hmLL(l.from,l.fromLL)||cur:home;const toN=hmNm(l.to)||(last?(ap?`Flughafen ${ap.city}`:'Flughafen'):'');G.push({j,m:MODES[l.mode]?l.mode:'car',a,b:to,from:hmNm(l.from)||(j?'':'Zuhause'),to:toN,min:mins(j)});cur=to}
+ return {d0,st,G,fi,dep,depN,flMin:mins(fi),home}}
+// Namen ohne Position einmal über die Ortssuche suchen (vor dem Film), Ergebnis nur auf diesem Gerät merken
+async function hmGeoPrep(){try{const ds=stagesDated().filter(d=>!d.gap);if(!ds.length)return;const L=legsOf(S.stages[ds[0].i]);const fi=L.findIndex(l=>(l.mode||'car')==='flight');if(fi<1)return;
+ const C=hmGeoC();const want=[];const need=(nm,llo)=>{const n=hmNm(nm);if(!n||hmLLo(llo)||hmAp(nm)||C[norm(n)])return;want.push(n)};
+ need(L[0].from,L[0].fromLL);for(let j=0;j<fi;j++)need(L[j].to,L[j].toLL);need(L[fi].from,L[fi].fromLL);if(!want.length)return;
+ await Promise.all([...new Set(want)].map(async n=>{try{const r=await Promise.race([photon(n,null),new Promise((_,rj)=>setTimeout(()=>rj(new Error('t')),7000))]);const h=(r||[]).find(o=>o.lat!=null);if(h)C[norm(n)]=[+h.lat,+h.lon]}catch(e){}}));
+ try{localStorage.setItem(HM_GEO_LS,JSON.stringify(C))}catch(e){}}catch(e){console.warn('Anreise-Orte',e)}}
+filmRun=(f0=>async function(){try{await hmGeoPrep()}catch(e){}return f0.apply(this,arguments)})(filmRun);
+// Zuhause: auch ohne gespeicherte Position (Name der ersten Teilstrecke über den Cache)
+mlHome=(f0=>function(){const H=f0.apply(this,arguments);try{const ds=stagesDated().filter(d=>!d.gap);const st=ds.length?S.stages[ds[0].i]:null;const l=st?legsOf(st)[0]:null;
+ if(l&&!hmLLo(l.fromLL)&&l.from){const ll=hmLL(l.from,null);if(ll){H.ll=ll;H.cc=ll[0]>47.2&&ll[0]<55.1&&ll[1]>5.8&&ll[1]<15.1?'DE':null}}}catch(e){}return H})(mlHome);
+filmHomeItems=(f0=>function(dir,F,d3,cs,hm3){const out=f0.apply(this,arguments);try{if(dir!=='in'||!out.length)return out;const P=hmLegs();if(!P)return out;
+ const k=out.findIndex(x=>x.t==='hm'||x.hm==='in');if(k<0)return out;const o=out[k];const H=mlHome();const B=stageLL(P.d0.i);const pct=FILM_HM[+F.hm||0]||0;const sp=FILM_TSP[+F.tsp||3]||1;
+ const stN=pname(P.st);const when=trDatesTxt(P.d0.i)||dl(P.d0.from);const ap=P.dep;const kmF=hav({lat:ap[0],lon:ap[1]},{lat:B[0],lon:B[1]});
+ // Flug: ab dem Flughafen
+ o.cap=`${P.depN} → ${stN}`;o.sub=['Anreise','Flug'+(P.flMin?' '+fmtMin(P.flMin):''),when].join(' · ');delete o.qk;delete o.ps;
+ o.mv=FILM_TV[2][1]*filmKmF(kmF*pct)*sp;o.A=ap;o.icons=['plane'];
+ if(o.t!=='hm'){const vA=fSlerp(ap,B,1-pct);Object.assign(o,{vA,km:hav({lat:vA[0],lon:vA[1]},{lat:B[0],lon:B[1]}),na:pct>=1?P.depN:'',leg:{main:'flight',icons:['plane'],lab:'Flug',min:P.flMin}})}
+ // Teilstrecken davor (Zug, Auto, Bus …) als eigene Szenen
+ const G=P.G.filter(g=>g.a&&g.b&&hav({lat:g.a[0],lon:g.a[1]},{lat:g.b[0],lon:g.b[1]})>=2);
+ const items=G.map((g,n)=>{const km=hav({lat:g.a[0],lon:g.a[1]},{lat:g.b[0],lon:g.b[1]});const M=MODES[g.m]||MODES.car;
+  return {t:'tr',hm:'in',hg:1,i:'hm:in:g'+n,prev:'hm:in:g'+n+':0',c:o.c,leg:{main:g.m,icons:[M[0]],lab:M[1],min:g.min},ph:[],km,vA:g.a,vB:g.b,qr:[0,1],na:g.from||H.name,nb:g.to||'',hide:[false,false],
+   mv:FILM_TV[2][1]*filmKmF(km)*sp,hold:+F.tdur||2,lead:1.3,tail:.9,cap:`${g.from||H.name} → ${g.to||P.depN}`,sub:['Anreise',M[1]+(g.min?' '+fmtMin(g.min):''),when].join(' · '),ccA:H.cc,ccB:H.cc}});
+ if(items.length&&o.hb){items[0].hb=Object.assign({},o.hb,{l1:`Abreise ${H.name} · ${dl((trTimes(P.d0.i)||{}).a||P.d0.from)}`});delete o.hb}
+ items.forEach(filmTrFin);filmTrFin(o);out.splice(k,0,...items)}catch(e){console.warn('Film-Anreise',e)}return out})(filmHomeItems);
+// ==== 0.93_54 · Positionen von Ideen: Claude-Koordinaten prüfen, „Position prüfen“ ====
+// Ursache falscher Positionen: Beim KI-Import (Text, Screenshot, Link) liefert Claude die Koordinaten selbst – geschätzt, oft 10–30 km daneben.
+// Neu: Jede Position aus dem Import wird mit der Ortssuche (OpenStreetMap, kostenlos) abgeglichen; ohne sicheren Treffer gilt sie als geschätzt.
+const posParts=n=>[...new Set([n].concat(String(n||'').split(/\s+\/\s+|\s*\(\s*|\s*\)\s*/).map(s=>s.trim()).filter(s=>s.length>2)))].slice(0,3);
+async function posOsm(name,ort,c,cc){for(const q of posParts(name)){let r=[];try{r=await Promise.race([photon([q,ort].filter(Boolean).join(' '),c),new Promise((_,rj)=>setTimeout(()=>rj(new Error('t')),9000))])}catch(e){}
+  const H=(r||[]).filter(h=>h.lat!=null&&(!cc||!h.cc||h.cc===cc)&&piSim(q,h.name)>=0.5).map(h=>Object.assign(h,{km:c?hav(c,h):0})).filter(h=>!c||h.km<100).sort((a,b)=>a.km-b.km);if(H.length)return H[0]}return null}
+async function imPosVerify(L){const T=(L||[]).filter(x=>x&&x.lat!=null&&!x.pos);if(!T.length)return;try{bkWait('Prüfe die Positionen …')}catch(e){}
+ await Promise.all(T.map(async x=>{const c={lat:+x.lat,lon:+x.lon};const h=await posOsm(x.name,x.ort,c,x.cc);if(!h){x.pos='ki';return}if(h.km>1){x.lat=+h.lat;x.lon=+h.lon;x.pos='osm';x.posKm=h.km}else x.pos='ok'}))}
+imPrepL=(f0=>async function(L,meta){try{await imPosVerify(L)}catch(e){console.warn('Positionen',e)}return f0.apply(this,arguments)})(imPrepL);
+imRow=(f0=>function(x){let h=f0.apply(this,arguments);try{if(x&&x.lat!=null&&!x.dup&&(x.pos==='ki'||x.pos==='osm'&&x.posKm>1)){const t=x.pos==='ki'?' · <span class="posw">Position geschätzt</span>':` · Position korrigiert (${rsNum(Math.round(x.posKm))} km)`;h=h.replace(/(<div class="s">[\s\S]*?)(<\/div>)/,`$1${t}$2`)}}catch(e){}return h})(imRow);
+imApply=(f0=>function(){const L=(UI.im&&UI.im.L||[]).slice();const r=f0.apply(this,arguments);try{let n=0;L.forEach(x=>{if(x._pid&&x.pos==='ki'){const p=byId(x._pid);if(p){p.posEst=1;n++}}});if(n)save()}catch(e){}return r})(imApply);
+// „Position prüfen“: Google (mit Schlüssel, eine Abfrage) oder Ortssuche; Treffer mit Abstand zur gespeicherten Position
+function posRef(p){const k=exStageIdx(p);if(k>=0)return stageLL(k);const c=p.lat!=null?{lat:+p.lat,lon:+p.lon}:null;if(!c)return null;let best=null;stagesDated().filter(d=>!d.gap).forEach(d=>{const ll=stageLL(d.i);if(!okLL(ll))return;const km=hav(c,{lat:ll[0],lon:ll[1]});if(!best||km<best.km)best={ll,km}});return best&&best.km<150?best.ll:[c.lat,c.lon]}
+async function posChk(id){const p=byId(id);if(!p)return;const c=p.lat!=null?{lat:+p.lat,lon:+p.lon}:null;const R=posRef(p);const ref=R?{lat:R[0],lon:R[1]}:c;UI.posC={id,load:true,hits:[]};posSheet();
+ let hits=[],src='osm',err='';
+ try{if(gplKey()&&!gplBlocked()){src='google';const body={textQuery:[posParts(p.name)[0],p.region||''].filter(Boolean).join(', '),languageCode:'de',maxResultCount:5};if(ref)body.locationBias={circle:{center:{latitude:ref.lat,longitude:ref.lon},radius:50000}};
+   const j=await gpFetch('https://places.googleapis.com/v1/places:searchText',{method:'POST',headers:{'Content-Type':'application/json','X-Goog-FieldMask':GP_F.split(',').concat('formattedAddress').map(f=>'places.'+f).join(',')},body:JSON.stringify(body)});
+   hits=(j.places||[]).map(g=>{const m=gpMap(g);return m&&m.ll?{name:m.name,lat:m.ll.lat,lon:m.ll.lon,addr:g.formattedAddress||'',gid:m.gid,rating:m.rating,count:m.count,uri:m.uri}:null}).filter(Boolean)}
+  else{const L=[];for(const q of posParts(p.name)){try{(await photon([q,p.region].filter(Boolean).join(' '),ref)).forEach(h=>L.push(h))}catch(e){}if(L.length)break}hits=L.map(h=>({name:h.name,lat:h.lat,lon:h.lon,addr:h.type||''}))}}catch(e){err=e.message||String(e)}
+ hits.forEach(h=>{h.sim=Math.max(...posParts(p.name).map(q=>piSim(q,h.name)));h.km=c?hav(c,h):null;h.kr=ref?hav(ref,h):null});
+ hits=hits.filter((h,n)=>(h.sim>=0.34||n===0)&&(h.kr==null||h.kr<150)).sort((a,b)=>(b.sim>=.5)-(a.sim>=.5)||(a.kr??0)-(b.kr??0)).slice(0,3);
+ if(!UI.posC||UI.posC.id!==id)return;UI.posC={id,hits,src,err};if(sheetOpen()&&$('#sheet .posck'))rsReopen('posSheet',[])}
+function posSheet(){const P=UI.posC;const p=P&&byId(P.id);if(!p)return;const kmT=km=>km==null?'':km<1?`${Math.round(km*1000)} m`:`${rsNum(Math.round(km*10)/10)} km`;
+ let body='';if(P.load)body=`<div class="card apc"><div class="empty small"><span class="spin"></span> ${gplKey()?'Frage Google Maps …':'Suche in OpenStreetMap …'}</div></div>`;
+ else if(!P.hits.length)body=`<div class="card apc"><div class="apr"><div class="sggr apinfo">${P.err?esc(P.err):`Nichts Passendes gefunden für „${esc(p.name)}“.`} Ihr könnt die Position über „Google Maps“ prüfen und den Ort von dort neu teilen.</div></div></div>`;
+ else{const b=P.hits[0];const ok=b.km!=null&&b.km<0.6&&b.sim>=.5;
+  body=(ok?`<div class="card apc"><div class="apr"><div class="sggr apinfo">${ic('check',14,2.6)} Die Position passt – ${esc(b.name)} liegt ${kmT(b.km)} von der gespeicherten Stelle.</div></div></div>`:'')+
+  apBox(P.src==='google'?'Treffer bei Google Maps':'Treffer in OpenStreetMap',P.hits.map((h,n)=>`<div class="sggr posh"><div class="sp"><div class="k2">${esc(h.name)}${h.rating!=null?` <span class="mut">· ★ ${String(h.rating).replace('.',',')}</span>`:''}</div><div class="s2">${[h.addr?esc(h.addr):'',h.km!=null?`<b>${kmT(h.km)}</b> von der gespeicherten Position`:''].filter(Boolean).join(' · ')}</div></div>${h.km!=null&&h.km<0.6?`<span class="mut small">passt</span>`:`<button class="btn sm ${n===0&&h.sim>=.5?'p':''}" data-a="posSet" data-n="${n}">Übernehmen</button>`}</div>`))}
+ sheet(`<div class="sht">Position prüfen</div>${rsRe('posSheet',[])}<span class="posck" hidden></span>${body}<div class="small mut" style="margin:10px 4px 0;line-height:1.45">${p.posEst?'Diese Position hat Claude beim Import geschätzt. ':''}Gesucht wird nach dem Namen in der Nähe der Etappe${gplKey()?' – eine Google-Abfrage':''}. „Übernehmen“ setzt den Ort auf den Treffer.</div>`);
+ rsHdr('pin','Position prüfen',[esc(p.name),p.lat!=null?`${(+p.lat).toFixed(4)}, ${(+p.lon).toFixed(4)}`:'ohne Position'],'',{f:'posSheet',a:[]})}
+function posSet(n){const P=UI.posC;const p=P&&byId(P.id);const h=P&&P.hits[+n];if(!p||!h)return;const km=p.lat!=null?hav({lat:+p.lat,lon:+p.lon},h):null;const old={lat:p.lat,lon:p.lon,posEst:p.posEst,gid:p.gid};
+ p.lat=+h.lat;p.lon=+h.lon;delete p.posEst;if(h.gid){p.gid=h.gid;if(h.rating!=null)rateSet(p,{gRating:h.rating,gCount:h.count,gSrc:'Google Maps',gVia:'google'})}p.posSrc=P.src;save();UI.keepY=true;render();
+ UI.undo=()=>{Object.assign(p,old);if(old.posEst==null)delete p.posEst;save();render()};if(!shBackDo())closeSheet();toast(`Position übernommen${km!=null?` (${km<1?Math.round(km*1000)+' m':rsNum(Math.round(km))+' km'} verschoben)`:''}. <button class="tb" data-a="undo">Rückgängig</button>`,6000)}
+// Hinweis im Ort, wenn die Position nur geschätzt ist; „Mehr“: immer „Position prüfen“
+placeSheet=(f0=>function(id){const r=f0.apply(this,arguments);try{const p=byId(id);const sh=$('#sheet');if(p&&p.posEst&&sh&&sheetOpen()&&!sh.querySelector('.posest')){const at=sh.querySelector(':scope > .apf');
+ if(at)at.insertAdjacentHTML('afterend',`<div class="card apc posest"><div class="apr">${apRow('pin','Position prüfen','Position hat Claude beim Import nur geschätzt – kann einige Kilometer daneben liegen',`data-a="posChk" data-k="${esc(id)}"`,'warn')}</div></div>`)}}catch(e){console.warn(e)}return r})(placeSheet);
+plMenu=(f0=>function(id){const r=f0.apply(this,arguments);try{const p=byId(id);const c=$('#sheet .card');if(!p||!c||pState(p)==='Etappe'||c.querySelector('[data-a=posChk]'))return r;
+ const rw=row({icn:'pin',t:'Position prüfen',s:gplKey()?'mit Google Maps abgleichen – eine Abfrage':'mit OpenStreetMap abgleichen',a:`data-a="posChk" data-k="${esc(id)}"`});const del=[...c.querySelectorAll('.row')].find(x=>/^(detach|placeDel|plDel|plRs)$/.test(x.dataset.a||''));if(del)del.insertAdjacentHTML('beforebegin',rw);else c.insertAdjacentHTML('beforeend',rw)}catch(e){console.warn(e)}return r})(plMenu);
+Object.assign(window.KIA,{posChk:(el)=>posChk(el.dataset.k),posSet:(el)=>posSet(el.dataset.n)});
 // ==== /MODUL ui99.js ====
 // ---------- Start ----------
 applyTheme();
