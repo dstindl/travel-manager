@@ -2584,6 +2584,26 @@ body.zkon{overflow:hidden}
 .d9b{font-weight:600;font-variant-numeric:tabular-nums;white-space:nowrap}
 .rvc{width:70px;text-align:right;font-variant-numeric:tabular-nums;flex:none}
 .mapoff{position:absolute;left:10px;top:10px;z-index:500;display:inline-flex;align-items:center;gap:6px;height:28px;padding:0 10px;border-radius:14px;background:var(--card);color:var(--ink2);font-size:max(8px,calc(12px - var(--fsd,0px)));font-weight:600;box-shadow:0 1px 4px rgba(0,0,0,.15);pointer-events:none}
+/* 0.93_65 · Zeige-Karte folgt dem Dunkelmodus */
+html.dark #zk{background:var(--bg);color:var(--ink);--zacc:var(--acc)}
+html.dark #zk .zt .l,html.dark #zk .zph.zmiss,html.dark #zk .zde,html.dark #zk .zpr .v small,html.dark #zk .zpr .h,html.dark #zk .zrep .d b{color:var(--ink2)}
+html.dark #zk .zlab,html.dark #zk .zhint{color:var(--ink3)}
+html.dark #zk .zx{background:var(--chip);color:var(--ink)}
+html.dark #zk .zcard{background:var(--card);border:1px solid var(--line)}
+html.dark #zk .zspk{color:var(--acct)}html.dark #zk .zspk.on{box-shadow:0 0 0 6px color-mix(in srgb,var(--acc) 25%,transparent)}
+html.dark #zk .zchip{background:var(--card);border-color:var(--line);color:var(--ink)}
+html.dark #zk .zchip.on{background:var(--acc);border-color:var(--acc);color:var(--acct)}
+html.dark #zk .zpr,html.dark #zk .zrep{background:var(--card);border-color:var(--line)}
+html.dark #zk .zrep{border-color:var(--acc)}html.dark #zk .zrep .d{color:var(--ink)}
+html.dark #zk .zcur{background:var(--card);border-color:var(--line);color:var(--ink)}html.dark #zk .zcur.on{background:var(--acc);border-color:var(--acc);color:var(--acct)}
+html.dark #zk .zkp button{background:var(--chip);color:var(--ink)}html.dark #zk .zkp button:active{background:var(--line)}
+html.dark #zk .zin input{background:var(--card);border-color:var(--line);color:var(--ink)}html.dark #zk .zin input:focus{border-color:var(--acc)}
+html.dark #zk .zin .go{color:var(--acct)}html.dark #zk .zin .mic{background:var(--chip);color:var(--ink)}html.dark #zk .zin .mic.on{background:var(--acc);color:var(--acct)}
+html.dark #zk .zfoot{background:var(--card);border-color:var(--line)}
+html.dark #zk .zfoot .btn{background:var(--chip)!important;color:var(--ink)!important}
+html.dark #zk .zfoot .btn:first-child{background:var(--acc)!important;color:var(--acct)!important}
+html.dark #zk .zfoot .btn.on{box-shadow:0 0 0 3px color-mix(in srgb,var(--acc) 35%,transparent)}
+html.dark #zk .spin{border-color:rgba(255,255,255,.15);border-top-color:var(--acc)}
 /* ==== /CSS x99.css ==== */
 </style></head><body>
 <main id="main"></main>
@@ -3468,8 +3488,9 @@ function prCands(c){const out=[];S.stages.forEach((st,i)=>{if(st.gap||st.country
    Etappen-Assistent, KI-Zentrale. Arbeitet mit denselben Reisedaten wie 0.81.
    Vor der ersten Änderung eines Tages wird eine Tagessicherung angelegt.
    ====================================================== */
-const APP_VERSION='0.93_64';
+const APP_VERSION='0.93_65';
 const CHANGELOG=[
+ {v:'0.93_65',d:'20.12.2026',items:['Zeige-Karte folgt jetzt dem Dunkelmodus (dunkler Hintergrund, helle Schrift) – wie die übrige App','„Zeigen“ jetzt auch im Pop-up „Unterkunft“ der Etappenkarte (Kachel vor „Mehr“; „Vorschläge“ liegt dort unter „Mehr“)','Offline-Check: Etappen mit gleichem Namen nur einmal genannt, kürzere Überschrift für die Adressen in Landesschrift']},
  {v:'0.93_64',d:'20.12.2026',items:['Einstellungen → Daten und Sicherung → Offline-Check: zeigt, was ohne Netz funktioniert und was fehlt (Sätze und Adressen für die Zeige-Karte, Dokumente vom anderen Handy, Fotos, Karten je Etappe, Stimmen zum Vorlesen) – Fehlendes direkt laden','Karten offline: Kartenausschnitte, die ihr einmal angesehen habt, bleiben gespeichert (bis ca. 200 MB); ohne Netz zeigt die Karte sie weiter','Sicherungen: jeder Abgleich ist ein Stand auf GitHub – frühere Stände ansehen, mit jetzt vergleichen und zurückholen. Dazu Sicherungen auf dem Handy, täglich für 7 Tage und wöchentlich für 4 Wochen']},
  {v:'0.93_63',d:'20.12.2026',items:['Zeige-Karte für Taxi und Grab: bei Ausflügen, Restaurants und Unterkünften „Zeigen“ – Satz, Name und Adresse groß in der Landessprache, Deutsch immer darunter. Weitere Sätze (was kostet das, Taxameter, anhalten, warten …), Betrag eintippen lassen mit Umrechnung in Euro, eigener Satz (tippen oder diktieren, „Merken“ für offline), Vorlesen und „Antwort“: der Fahrer spricht, die App übersetzt','Notfall-Karte über „SOS“ auf der Übersicht: Notrufnummern je Land zum Antippen, deutsche Botschaft mit Notfallnummer, Versicherung, Sperr-Notruf, eure Unterkunft und Hilfe-Sätze – offline gespeichert','Die Sätze für die Länder der Route lädt die App einmal im Hintergrund (Claude, je Sprache unter 1 ct)']},
  {v:'0.93_62',d:'20.12.2026',items:['Route, Ansicht „Etappen“: Der Kopf jeder Etappe (Nummer, Name, Datum) ist farbig hinterlegt – in derselben Farbe wie die Markierung nach einem Treffer in der Einstellungssuche. Gilt vorne und auf den Rückseiten der Etappenkarte']},
@@ -14902,11 +14923,11 @@ async function ofRun(){const R=[];const ds=stagesDated().filter(d=>!d.gap);
  R.push({s:'ok',t:'Reisedaten',d:`${ds.length} Etappen, ${(S.places||[]).length} Orte, ${(S.food||[]).length} Restaurants – liegen auf diesem Handy`});
  const L=ofLangs();const lm=L.filter(l=>zkMissing(l).length);const nfm=zkRouteC().filter(c=>!NF[c]);
  R.push(lm.length?{s:'w',t:'Zeige-Karte: Sätze',d:`${L.length-lm.length} von ${L.length} Sprachen gespeichert – es fehlen ${lm.map(ofLangName).join(', ')}`,a:aiKey()?'ofZkLoad':'',al:'Laden'}:{s:'ok',t:'Zeige-Karte: Sätze',d:`${L.length} Sprachen gespeichert (${L.map(ofLangName).join(', ')})`});
- const st=ofStays();R.push(!st.n?null:st.miss.length?{s:'w',t:'Adressen der Unterkünfte in Landesschrift',d:`${st.have} von ${st.n} gespeichert`,a:gplKey()||aiKey()?'ofLocLoad':'',al:'Laden'}:{s:'ok',t:'Adressen der Unterkünfte in Landesschrift',d:`alle ${st.n} gespeichert`});
+ const st=ofStays();R.push(!st.n?null:st.miss.length?{s:'w',t:'Adressen in Landesschrift',d:`${st.have} von ${st.n} gespeichert`,a:gplKey()||aiKey()?'ofLocLoad':'',al:'Laden'}:{s:'ok',t:'Adressen in Landesschrift',d:`alle ${st.n} gespeichert`});
  R.push(nfm.length?{s:'w',t:'Notfall-Karte',d:'ohne Nummern für '+nfm.map(c=>country(c).name).join(', ')}:{s:'ok',t:'Notfall-Karte',d:`Notrufnummern und Botschaften für ${zkRouteC().length} Länder`});
  const D=await ofDocs();R.push(!D.n?{s:'ok',t:'Dokumente',d:'noch keine angehängt'}:D.miss.length?{s:'w',t:'Dokumente',d:`${D.have} von ${D.n} auf diesem Handy – ${D.miss.length} ${D.miss.length===1?'liegt':'liegen'} nur auf dem anderen Handy`,a:gsOn()?'ofDocDl':'',al:'Laden'}:{s:'ok',t:'Dokumente',d:`alle ${D.n} auf diesem Handy`});
  const P=typeof gsPendAll==='function'?gsPendAll():[];const Pd=P.filter(x=>GS_PEND&&GS_PEND.down.includes(x));R.push(Pd.length?{s:'w',t:'Fotos in voller Größe',d:`${gsPendCnt(Pd)} warten auf WLAN – Vorschaubilder sind da`,a:'gsMobGo',al:'Laden · '+gsMB(Pd.reduce((a,x)=>a+(x.b||0),0))}:null);
- const M=await ofStageMaps();R.push(!M.n?null:M.miss.length?{s:'w',t:'Karten',d:`${M.ok} von ${M.n} Etappen gespeichert – es fehlen ${M.miss.slice(0,3).map(i=>pname(S.stages[i])).join(', ')}${M.miss.length>3?' u. a.':''}`,a:'ofMapGo',al:'Ansehen',k:M.miss[0]}:{s:'ok',t:'Karten',d:`alle ${M.n} Etappen gespeichert`});
+ const M=await ofStageMaps();R.push(!M.n?null:M.miss.length?{s:'w',t:'Karten',d:(()=>{const nm=[...new Set(M.miss.map(i=>pname(S.stages[i])))];return `${M.ok} von ${M.n} Etappen gespeichert – es fehlen ${nm.slice(0,3).join(', ')}${nm.length>3?' u. a.':''}`})(),a:'ofMapGo',al:'Ansehen',k:M.miss[0]}:{s:'ok',t:'Karten',d:`alle ${M.n} Etappen gespeichert`});
  zkVoices();if(zkCanSpeak()&&ZK_VOICES.length){const vm=L.filter(l=>{const tag=(Object.values(ZK_LANG).find(x=>x[0]===l)||[])[2];return tag&&!zkVoiceOf(tag)});R.push(vm.length?{s:'w',t:'Vorlesen',d:`Keine Stimme für ${vm.map(ofLangName).join(', ')} – Android: Einstellungen → Sprachausgabe → Google → Sprachdaten installieren`}:{s:'ok',t:'Vorlesen',d:'Stimmen für alle Sprachen der Route da'})}
  R.push({s:'n',t:'Braucht immer Netz',d:'KI-Suche und -Prüfungen, Bewertungen, Wetter, Preise, Abgleich, eigene Sätze übersetzen'});
  const out=R.filter(Boolean);const w=out.filter(x=>x.s==='w').length;try{localStorage.setItem(OF_K,JSON.stringify({ts:Date.now(),w}))}catch(e){}UI.ofR={ts:Date.now(),L:out,M};return out}
@@ -14982,6 +15003,9 @@ Object.assign(window.KIA,{
  rvDo:()=>rvDo()});
 // Start: Sicherung des Tages, Speicher behalten, Kartenstand
 setTimeout(()=>{snTake().catch(e=>console.warn('Sicherung',e));try{navigator.storage&&navigator.storage.persisted&&navigator.storage.persisted().then(p=>{if(!p&&navigator.storage.persist)navigator.storage.persist()})}catch(e){}ofStat()},5000);
+// ==== 0.93_65 · „Zeigen“ auch im Unterkunft-Pop-up der Etappenkarte · Offline-Check: Etappennamen zusammengefasst ====
+// Kachel als letzte vor „Mehr“ – bei fünf Kacheln wandert so „Vorschläge“ unter „Mehr“, Bestätigung und Karte bleiben sichtbar
+if(typeof stFns==='function')stFns=(f0=>function(i){const F=f0.apply(this,arguments);try{const st=S.stages[i];if(st&&st.stay&&st.stay.name&&zkLangOf(st.country)&&!F.some(x=>x&&/zkStay/.test(x.a||'')))F.push({a:`data-a="zkStay" data-k="${i}"`,icn:'car',t:'Zeigen'})}catch(e){}return F})(stFns);
 // ==== /MODUL ui99.js ====
 // ---------- Start ----------
 applyTheme();
