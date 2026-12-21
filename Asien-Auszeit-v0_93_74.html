@@ -2931,6 +2931,7 @@ html:not(.dark) #ue .uesign{box-shadow:0 0 0 1.5px #111214}
 #ue .uelh:empty{display:none}
 #ue.live.lv-list .uelh{margin-top:8px}
 .hpn.lf i{left:auto;right:29px}
+#ue.live #ueLab{transition:opacity .25s,transform .35s ease-out}
 /* ==== /CSS x99.css ==== */
 </style></head><body>
 <main id="main"></main>
@@ -3815,8 +3816,9 @@ function prCands(c){const out=[];S.stages.forEach((st,i)=>{if(st.gap||st.country
    Etappen-Assistent, KI-Zentrale. Arbeitet mit denselben Reisedaten wie 0.81.
    Vor der ersten Änderung eines Tages wird eine Tagessicherung angelegt.
    ====================================================== */
-const APP_VERSION='0.93_73';
+const APP_VERSION='0.93_74';
 const CHANGELOG=[
+ {v:'0.93_74',d:'21.12.2026',items:['Live-Übersetzen: Wackeln blendet die Übersetzungen nicht mehr aus – die App erkennt das gleiche Bild auch leicht verschoben, und die Übersetzungen wandern mit dem Text mit','Live-Übersetzen: erst wenn wirklich etwas anderes im Bild ist, verschwinden die Infos; die Statuszeile sagt dann „Anderes Bild“','Live-Übersetzen: das gleiche Bild nur verschoben wird nicht noch einmal gelesen (spart Kosten)']},
  {v:'0.93_73',d:'21.12.2026',items:['Heute-Karte: Transfers des Tages als Linie von → nach (gebucht durchgezogen, offen gestrichelt, Flüge dünn, Start als Punkt, T-Nummer in der Mitte – antippen öffnet den Transfer)','Heute-Karte: „Ebenen“ wie auf der Routenkarte – Unterkunft, Transfers, Ausflüge, Restaurants, Ideen, Zeitraum (nur heute oder mit den nächsten 2 Tagen) und Kartenstil; auch im Vollbild; Restaurants des Tages erscheinen jetzt ebenfalls','Live-Übersetzen: zeigt die Kamera nicht mehr auf das gelesene Bild, verschwinden Nummern, Etiketten und Liste – hält man wieder hin, sind sie zurück','Live-Übersetzen: Start sauberer (Kamera erst nutzen, wenn das Bild da ist, kein doppelter Start, nach dem Hintergrund automatisch weiter); liest auch bei wenig Licht und leicht zitternder Hand','Live-Übersetzen: Hinweiszeile erklärt je Zustand Pause, Weiter und Auslöser; Auslöser zeigt beim Standbild ▶ zum Zurückkehren; Nummern-Marker überdecken sich nicht mehr']},
  {v:'0.93_72',d:'21.12.2026',items:['Live-Übersetzung: drei Ansichten per Knopf oben rechts – Liste (Kamera oben, Nummern im Bild, Übersetzungen darunter), Etiketten (kleine Schilder ohne Überlappung, antippen zeigt das Original) und Über dem Text (Übersetzung liegt auf dem Original); die Wahl bleibt gespeichert','Live erkennt die Sprache selbst und übersetzt knapp ohne Zusätze wie „Werbeslogan:“; Statuszeile einzeilig, der Hinweis erscheint nur beim ersten Mal']},
  {v:'0.93_71',d:'21.12.2026',items:['Tagesablauf und „Als Nächstes“: Teilstrecken eines Transfers stehen jetzt in ihrer Reihenfolge (T8.1 → T8.2 → T8.3) – auch wenn nur eine davon eine Uhrzeit hat']},
@@ -15947,6 +15949,36 @@ ueLiveUpd=(f0=>function(){f0.apply(this,arguments);const U=UI.ue;if(!U||U.mode!=
  const sh=document.querySelector('#ue .ueshut');if(sh){const fz=!!L.frozen;if(sh.classList.contains('on')!==fz||!sh.firstChild){sh.classList.toggle('on',fz);sh.innerHTML=fz?`<i>${LV_PLAY}</i>`:'<i></i>'}sh.setAttribute('aria-label',fz?'Zurück zur Kamera':'Bild festhalten und lesen')}
  // Hinweiszeile: was die Knöpfe gerade bewirken
  const h=document.getElementById('ueLh2');if(h)h.textContent=L.err&&!UE_CAM.stream?'':L.stopped?'„Weiter“ startet eine neue Runde (60 s, höchstens 20 Bilder)':L.frozen?'Standbild · Auslöser nochmal: zurück zur Kamera':L.paused?'Liest nichts Neues · „Weiter“ liest wieder von selbst':'Liest von selbst bei ruhigem Bild · Auslöser: Standbild'})(ueLiveUpd);
+
+// ==== 0.93_74 · Live: „Kamera weg“ verzeiht Wackeln. Vergleich mit Versatz (bis ca. 8 % des Bildes), die Infos wandern mit dem Text mit;
+// erst wenn wirklich etwas anderes im Bild ist, verschwinden sie. Gleiches Bild nur verschoben → nicht neu lesen (spart Kosten).
+function lvMatch(a,b){if(!a||!b)return {d:1,dx:0,dy:0};const W=48,H=36,R=4;const dm=(a.mean||0)-(b.mean||0);let best={d:1,dx:0,dy:0};
+ for(let dy=-R;dy<=R;dy++)for(let dx=-R;dx<=R;dx++){let s=0,n=0;for(let y=R;y<H-R;y++){const ya=y*W,yb=(y+dy)*W+dx;for(let x=R;x<W-R;x++){s+=Math.abs(a[ya+x]-b[yb+x]-dm);n++}}
+  const d=s/n/255+(dx||dy?0.002:0);if(d<best.d)best={d,dx,dy}}return best}
+// Infos mit dem Bild verschieben (Versatz aus dem Vergleich → Bildschirm-Pixel der aktuellen Ansicht)
+function lvShiftApply(){const lab=document.getElementById('ueLab');const v=document.getElementById('ueV');if(!lab||!v)return;const s=UE_CAM.shift||{dx:0,dy:0};const L=UI.ue&&UI.ue.live||{};
+ if(L.frozen||(!s.dx&&!s.dy)){lab.style.transform='';return}const cw=v.clientWidth,ch=v.clientHeight,vw=v.videoWidth||1,vh=v.videoHeight||1;const sc=lvView()==='list'?Math.min(cw/vw,ch/vh):Math.max(cw/vw,ch/vh);
+ lab.style.transform=`translate(${Math.round(-s.dx*vw/48*sc)}px,${Math.round(-s.dy*vh/36*sc)}px)`}
+ueLoop=function(){if(UE_CAM.tm)clearInterval(UE_CAM.tm);UE_CAM.calm=0;UE_CAM.away=0;UE_CAM.steady=0;
+ UE_CAM.tm=setInterval(()=>{const U=UI.ue;const v=document.getElementById('ueV');if(!U||!U.live||U.mode!=='live'||!v||!v.videoWidth||v.readyState<2)return;const L=U.live;
+  if(!L.stopped&&(Date.now()-L.t0>60000||L.n>=20)){L.stopped=1;L.why=L.n>=20?'20 Bilder gelesen – Runde beendet':'Nach 60 Sekunden gestoppt';ueLiveUpd()}
+  if(L.frozen)return;const smp=ueSample(v);const mv=lvDiff(smp,UE_CAM.prev);UE_CAM.prev=smp;
+  let M=null;
+  if(UE_CAM.done&&(L.labels||[]).length){M=lvMatch(smp,UE_CAM.done);
+   // weg erst nach zwei deutlich anderen Messungen (1,2 s), zurück sobald wieder ähnlich
+   if(M.d>0.1)UE_CAM.away++;else if(M.d<0.075)UE_CAM.away=0;const now=UE_CAM.away>=2?1:0;
+   if(!now&&M.d<0.075){const o=UE_CAM.shift||{};if(o.dx!==M.dx||o.dy!==M.dy){UE_CAM.shift={dx:M.dx,dy:M.dy};lvShiftApply()}}
+   if(now!==(L.away||0)){L.away=now;ueLiveUpd()}}
+  if(mv>0.05){UE_CAM.steady=0;UE_CAM.calm=mv<0.1?UE_CAM.calm+1:0}else{UE_CAM.steady++;UE_CAM.calm++}
+  if(L.paused||L.stopped||L.busy||Date.now()-UE_CAM.last<2500)return;
+  if(UE_CAM.steady<2&&UE_CAM.calm<5)return;
+  if(UE_CAM.done&&(M||lvMatch(smp,UE_CAM.done)).d<0.05)return;ueLiveAsk(v,smp)},600)};
+// neues Ergebnis: Versatz zurücksetzen
+ueLiveAsk=(f0=>async function(){const r=await f0.apply(this,arguments);const L=UI.ue&&UI.ue.live;if(L&&!L.err){UE_CAM.shift={dx:0,dy:0};lvShiftApply()}return r})(ueLiveAsk);
+ueCamStop=(f0=>function(){UE_CAM.shift={dx:0,dy:0};return f0.apply(this,arguments)})(ueCamStop);
+// nach jedem Neuzeichnen Versatz wieder anwenden; ausgeblendet → Statuszeile sagt warum
+ueLiveUpd=(f0=>function(){f0.apply(this,arguments);const U=UI.ue;if(!U||U.mode!=='live')return;const L=U.live||{};lvShiftApply();
+ if(L.away&&!L.frozen&&!L.busy&&!L.err){const t=document.querySelector('#ueSt .tx');if(t)t.textContent=L.paused||L.stopped?'Anderes Bild – Infos ausgeblendet':'Anderes Bild – liest gleich neu'}})(ueLiveUpd);
 // ==== /MODUL ui99.js ====
 // ---------- Start ----------
 applyTheme();
