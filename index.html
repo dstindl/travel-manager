@@ -2984,6 +2984,9 @@ html:not(.dark) #ue .uesign{box-shadow:0 0 0 1.5px #111214}
 /* 0.93_80 · Status-Symbole wie in der Route */
 .row .rqsti{display:flex;flex:none;align-self:center}
 .hnst svg{display:block;flex:none}
+/* 0.93_82 · Heute Nacht: nur das Status-Symbol wie in der Route */
+.hnsi{display:flex;flex:none;align-items:center}
+.hnsi svg{display:block}
 /* ==== /CSS x99.css ==== */
 </style></head><body>
 <main id="main"></main>
@@ -3868,8 +3871,9 @@ function prCands(c){const out=[];S.stages.forEach((st,i)=>{if(st.gap||st.country
    Etappen-Assistent, KI-Zentrale. Arbeitet mit denselben Reisedaten wie 0.81.
    Vor der ersten Änderung eines Tages wird eine Tagessicherung angelegt.
    ====================================================== */
-const APP_VERSION='0.93_81';
+const APP_VERSION='0.93_82';
 const CHANGELOG=[
+ {v:'0.93_82',d:'21.12.2026',items:['Heute Nacht: Status nur als Symbol wie in der Route (ohne Wort „bezahlt“/„gebucht“/„noch offen“)']},
  {v:'0.93_81',d:'21.12.2026',items:['Heute Nacht: Status wird von Vorlese-Hilfen nicht mehr doppelt angesagt']},
  {v:'0.93_80',d:'21.12.2026',items:['Heute: Status-Symbole wie in der Route – im Tagesablauf, bei „Morgen“ und bei „Heute Nacht“ (offen gestrichelt, gebucht mit Haken, bezahlt gefüllt, ohne Buchung mit Strich) statt farbiger Punkte']},
  {v:'0.93_79',d:'21.12.2026',items:['Zeige-Karte: Infotexte nur für euch stehen kursiv in Klammern – z. B. „(Eure Unterkunft · Siem Reap)“, „(Landesschrift von Claude übertragen)“, beim Preis „(Das Gegenüber tippt den Preis unten ein …)“; Satz, Name und Adresse bleiben normal']},
@@ -15739,7 +15743,7 @@ const NX_K='auszeit27_nxhide';
 function hnCard(){try{const T=today();const cur=stageAt(iso(T));if(!cur||!cur.nights)return '';const i=cur.i;const st=S.stages[i];const h=st.stay||{};const p=byId(st.placeId);const k=Math.round((T-cur.from)/864e5)+1;
  const ok=h.status==='gebucht';const v=eurOf(h);const ll=typeof stageLL==='function'?stageLL(i):null;
  const sub=[cur.nights>1?`Nacht ${k} von ${cur.nights}`:'1 Nacht',h.name&&v?eur(v):'',k===1&&h.cin?'Check-in ab '+esc(h.cin):'',k===cur.nights&&h.cout?'Check-out morgen bis '+esc(h.cout):''].filter(Boolean).map(x=>`<span style="white-space:nowrap">${x}</span>`).join(' · ');
- const sv=k=>rqSt(k,15).replace(/<title>[^<]*<\/title>/,'').replace(/role="img" aria-label="[^"]*"/,'aria-hidden="true"');const pill=ok?`<span class="hnst ok">${sv(rqBk(h))}${rqBk(h)==='bezahlt'?'bezahlt':'gebucht'}</span>`:`<span class="hnst open">${sv('offen')}noch offen</span>`;
+ const sk=ok?rqBk(h):'offen';const pill=`<span class="hnsi" data-st="${sk}">${rqSt(sk,20)}</span>`;
  let acts='';if(h.name){const nav=ll&&okLL(ll)?`https://www.google.com/maps/dir/?api=1&destination=${ll[0]},${ll[1]}`:`https://www.google.com/maps/dir/?api=1&destination=${encodeURIComponent(h.name+' '+(h.addr||p?.name||''))}`;
   acts=`<a class="btn" href="${nav}" target="_blank" rel="noopener">${ic('nav',16)}Route</a><button class="btn" data-a="zkStay" data-k="${i}">${U70.ex}Zeigen</button>${h.doc?`<button class="btn" data-a="docOpen" data-k="${esc(st.id)}">${ic('book',16)}Buchung</button>`:h.link&&/^https?:\/\//.test(h.link)?`<a class="btn" href="${esc(h.link)}" target="_blank" rel="noopener">${ic('link',16)}Buchung</a>`:''}`}
  else acts=`<button class="btn p" data-a="hoOpen" data-k="${i}">${ic('spark',16,2.1)}Unterkunft suchen</button><button class="btn" data-a="stay" data-k="${i}">Eintragen</button>`;
