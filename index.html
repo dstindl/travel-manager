@@ -2932,6 +2932,10 @@ html:not(.dark) #ue .uesign{box-shadow:0 0 0 1.5px #111214}
 #ue.live.lv-list .uelh{margin-top:8px}
 .hpn.lf i{left:auto;right:29px}
 #ue.live #ueLab{transition:opacity .25s,transform .35s ease-out}
+/* 0.93_75 · Linien Live */
+#ue svg.lvln{position:absolute;left:0;top:0;pointer-events:none;overflow:visible}
+#ue .lvmk.lv2{width:24px;height:24px;font-size:12.5px;box-shadow:0 0 0 2px rgba(255,255,255,.9),0 3px 8px rgba(0,0,0,.45)}
+#ue .lvmk.lv2.on{background:#fff;box-shadow:0 0 0 2.5px var(--acc),0 3px 8px rgba(0,0,0,.45)}
 /* ==== /CSS x99.css ==== */
 </style></head><body>
 <main id="main"></main>
@@ -3816,8 +3820,9 @@ function prCands(c){const out=[];S.stages.forEach((st,i)=>{if(st.gap||st.country
    Etappen-Assistent, KI-Zentrale. Arbeitet mit denselben Reisedaten wie 0.81.
    Vor der ersten Änderung eines Tages wird eine Tagessicherung angelegt.
    ====================================================== */
-const APP_VERSION='0.93_74';
+const APP_VERSION='0.93_75';
 const CHANGELOG=[
+ {v:'0.93_75',d:'21.12.2026',items:['Live-Übersetzen, Liste: Nummern stehen in der Randspalte – links oder rechts, je nachdem wo die Linie kürzer ist – und zeigen mit feiner Linie auf den Text','Live-Übersetzen, Etiketten: jedes Etikett sucht sich freien Platz um den Text, verdeckt möglichst keinen anderen Text und zeigt mit feiner Linie darauf','Ausgewählte Nummer: Linie leuchtet türkis']},
  {v:'0.93_74',d:'21.12.2026',items:['Live-Übersetzen: Wackeln blendet die Übersetzungen nicht mehr aus – die App erkennt das gleiche Bild auch leicht verschoben, und die Übersetzungen wandern mit dem Text mit','Live-Übersetzen: erst wenn wirklich etwas anderes im Bild ist, verschwinden die Infos; die Statuszeile sagt dann „Anderes Bild“','Live-Übersetzen: das gleiche Bild nur verschoben wird nicht noch einmal gelesen (spart Kosten)']},
  {v:'0.93_73',d:'21.12.2026',items:['Heute-Karte: Transfers des Tages als Linie von → nach (gebucht durchgezogen, offen gestrichelt, Flüge dünn, Start als Punkt, T-Nummer in der Mitte – antippen öffnet den Transfer)','Heute-Karte: „Ebenen“ wie auf der Routenkarte – Unterkunft, Transfers, Ausflüge, Restaurants, Ideen, Zeitraum (nur heute oder mit den nächsten 2 Tagen) und Kartenstil; auch im Vollbild; Restaurants des Tages erscheinen jetzt ebenfalls','Live-Übersetzen: zeigt die Kamera nicht mehr auf das gelesene Bild, verschwinden Nummern, Etiketten und Liste – hält man wieder hin, sind sie zurück','Live-Übersetzen: Start sauberer (Kamera erst nutzen, wenn das Bild da ist, kein doppelter Start, nach dem Hintergrund automatisch weiter); liest auch bei wenig Licht und leicht zitternder Hand','Live-Übersetzen: Hinweiszeile erklärt je Zustand Pause, Weiter und Auslöser; Auslöser zeigt beim Standbild ▶ zum Zurückkehren; Nummern-Marker überdecken sich nicht mehr']},
  {v:'0.93_72',d:'21.12.2026',items:['Live-Übersetzung: drei Ansichten per Knopf oben rechts – Liste (Kamera oben, Nummern im Bild, Übersetzungen darunter), Etiketten (kleine Schilder ohne Überlappung, antippen zeigt das Original) und Über dem Text (Übersetzung liegt auf dem Original); die Wahl bleibt gespeichert','Live erkennt die Sprache selbst und übersetzt knapp ohne Zusätze wie „Werbeslogan:“; Statuszeile einzeilig, der Hinweis erscheint nur beim ersten Mal']},
@@ -15979,6 +15984,43 @@ ueCamStop=(f0=>function(){UE_CAM.shift={dx:0,dy:0};return f0.apply(this,argument
 // nach jedem Neuzeichnen Versatz wieder anwenden; ausgeblendet → Statuszeile sagt warum
 ueLiveUpd=(f0=>function(){f0.apply(this,arguments);const U=UI.ue;if(!U||U.mode!=='live')return;const L=U.live||{};lvShiftApply();
  if(L.away&&!L.frozen&&!L.busy&&!L.err){const t=document.querySelector('#ueSt .tx');if(t)t.textContent=L.paused||L.stopped?'Anderes Bild – Infos ausgeblendet':'Anderes Bild – liest gleich neu'}})(ueLiveUpd);
+
+// ==== 0.93_75 · Live: feine Linien vom Hinweis zum Text. Liste = Randspalte (L2): Nummern am linken oder rechten Rand, je nachdem wo die Linie kürzer ist;
+// Etiketten = Freiraum (E2): jedes Etikett sucht freien Platz drumherum und verdeckt möglichst keinen anderen Text
+function lvGeo(){const v=document.getElementById('ueV');const lab=document.getElementById('ueLab');const U=UI.ue;if(!v||!lab||!U)return null;const V=lvView();
+ const cw=v.clientWidth,ch=v.clientHeight,vw=v.videoWidth||1,vh=v.videoHeight||1;const sc=V==='list'?Math.min(cw/vw,ch/vh):Math.max(cw/vw,ch/vh);const ox=(cw-vw*sc)/2,oy=(ch-vh*sc)/2;
+ const L=U.live||{};const items=(L.labels||[]).map((x,k)=>Object.assign({k},x)).filter(x=>Array.isArray(x.box)&&x.box.length===4);
+ const X=a=>ox+a*vw*sc,Y=a=>oy+a*vh*sc;const pan=(document.querySelector('#ue .uelpan')||{}).offsetHeight||170;
+ return {v,lab,V,cw,ch,ox,oy,X,Y,items,L,pan,boxes:items.map(x=>({k:x.k,l:X(x.box[0]),t:Y(x.box[1]),r:X(x.box[0]+x.box[2]),b:Y(x.box[1]+x.box[3])}))}}
+function lvSvg(G,lines){let s=G.lab.querySelector('svg.lvln');if(s)s.remove();if(!lines.length)return;s=document.createElementNS('http://www.w3.org/2000/svg','svg');s.setAttribute('class','lvln');s.setAttribute('width',G.cw);s.setAttribute('height',G.ch);
+ const r=n=>Math.round(n*10)/10;s.innerHTML=lines.map(o=>{const on=G.L.sel===o.k;const a=`x1="${r(o.x1)}" y1="${r(o.y1)}" x2="${r(o.x2)}" y2="${r(o.y2)}"`;
+  return `<line ${a} stroke="rgba(0,0,0,.5)" stroke-width="3.2" stroke-linecap="round"/><line ${a} stroke="${on?'#7FD3C7':'#fff'}" stroke-width="${on?1.8:1.3}" stroke-linecap="round"/><circle cx="${r(o.x2)}" cy="${r(o.y2)}" r="3.6" fill="#7FD3C7" stroke="#fff" stroke-width="1.6"/>`}).join('');
+ G.lab.insertBefore(s,G.lab.firstChild)}
+const lvEdge=(bx,by,ax,ay,r)=>{const d=Math.hypot(ax-bx,ay-by)||1;return [bx+(ax-bx)/d*r,by+(ay-by)/d*r]};
+// Liste: Randspalte links/rechts
+function lvList(){const G=lvGeo();if(!G||G.V!=='list')return;const R=12,GAP=2*R+6;const xs={L:G.ox>2*R+10?G.ox/2:R+6,R:G.ox>2*R+10?G.cw-G.ox/2:G.cw-R-6};const P={L:[],R:[]};const lines=[];
+ const fit=(side,ay)=>{let by=Math.max(R+4,ay);P[side].forEach(p=>{if(Math.abs(p-by)<GAP)by=Math.max(by,p+GAP)});return by<=G.ch-R-4?by:null};
+ G.items.slice().sort((a,b)=>a.box[1]-b.box[1]).forEach(x=>{const m=G.lab.querySelector(`.lvmk[data-k="${x.k}"]`);if(!m)return;const ay=Math.max(4,Math.min(G.ch-4,G.Y(x.box[1]+x.box[3]/2)));
+  const aL=Math.max(G.ox,G.X(x.box[0])-2),aR=Math.min(G.cw-G.ox,G.X(x.box[0]+x.box[2])+2);const dL=aL-xs.L,dR=xs.R-aR;
+  let side=dL<=dR?'L':'R';let by=fit(side,ay);if(by==null){side=side==='L'?'R':'L';by=fit(side,ay)}if(by==null){side=dL<=dR?'L':'R';by=G.ch-R-4}
+  P[side].push(by);const bx=xs[side],ax=side==='L'?aL:aR;m.style.left=Math.round(bx)+'px';m.style.top=Math.round(by)+'px';m.classList.add('lv2');
+  const [x1,y1]=lvEdge(bx,by,ax,ay,R+1);lines.push({k:x.k,x1,y1,x2:ax,y2:ay})});
+ lvSvg(G,lines)}
+// Etiketten: Freiraum
+function lvLab(){const G=lvGeo();if(!G||G.V!=='lab')return;const lim=G.ch-G.pan-8;const sw=document.querySelector('#ue .lvsw');const top=sw?Math.round(sw.getBoundingClientRect().bottom-G.lab.getBoundingClientRect().top+8):116;
+ const P=[];const lines=[];const ovA=(l,t,r,b,o)=>Math.max(0,Math.min(r,o.r)-Math.max(l,o.l))*Math.max(0,Math.min(b,o.b)-Math.max(t,o.t));
+ G.lab.querySelectorAll('.lvpt').forEach(d=>d.style.display='none');
+ G.items.slice().sort((a,b)=>a.box[1]-b.box[1]).forEach(x=>{const b=G.lab.querySelector(`.lvlb[data-k="${x.k}"]`);if(!b)return;b.style.display='';
+  const bl=Math.max(6,G.X(x.box[0])),br=Math.min(G.cw-6,G.X(x.box[0]+x.box[2])),bt=Math.max(top,G.Y(x.box[1])),bb=Math.min(lim,G.Y(x.box[1]+x.box[3])),cx=(bl+br)/2,cy=(bt+bb)/2;
+  if(br-bl<8||bb-bt<4){b.style.display='none';return}const w=b.offsetWidth,h=b.offsetHeight;let best=null,bs=1e12;const C=[];
+  [26,46,70].forEach((g,gi)=>{C.push([cx-w/2,bb+g,cx,bb,gi*3]);C.push([cx-w/2,bt-g-h,cx,bt,gi*3+1]);C.push([br+g,cy-h/2,br,cy,gi*3+2]);C.push([bl-g-w,cy-h/2,bl,cy,gi*3+2]);
+   C.push([bl,bb+g,Math.max(bl+8,Math.min(br-8,bl+w/2)),bb,gi*3+1]);C.push([br-w,bb+g,Math.max(bl+8,Math.min(br-8,br-w/2)),bb,gi*3+1])});
+  C.forEach(([l,t,ax,ay,pr])=>{l=Math.max(8,Math.min(G.cw-w-8,l));if(t<top||t+h>lim)return;let s=pr*40;G.boxes.forEach(o=>{s+=ovA(l-3,t-3,l+w+3,t+h+3,o)*(o.k===x.k?8:4)});
+   P.forEach(o=>{s+=ovA(l-5,t-5,l+w+5,t+h+5,{l:o.x,t:o.y,r:o.x+o.w,b:o.y+o.h})*60});if(s<bs){bs=s;best=[l,t,ax,ay]}});
+  if(!best){b.style.display='none';return}const [lx,ly,ax,ay]=best;P.push({x:lx,y:ly,w,h});b.style.left=Math.round(lx)+'px';b.style.top=Math.round(ly)+'px';
+  lines.push({k:x.k,x1:Math.max(lx+6,Math.min(lx+w-6,ax)),y1:Math.max(ly,Math.min(ly+h,ay)),x2:ax,y2:ay})});
+ lvSvg(G,lines)}
+ueLiveUpd=(f0=>function(){f0.apply(this,arguments);const U=UI.ue;if(!U||U.mode!=='live')return;try{const V=lvView();if(V==='list')lvList();else if(V==='lab')lvLab();else{const s=document.querySelector('#ueLab svg.lvln');if(s)s.remove()}}catch(e){}})(ueLiveUpd);
 // ==== /MODUL ui99.js ====
 // ---------- Start ----------
 applyTheme();
