@@ -3871,8 +3871,9 @@ function prCands(c){const out=[];S.stages.forEach((st,i)=>{if(st.gap||st.country
    Etappen-Assistent, KI-Zentrale. Arbeitet mit denselben Reisedaten wie 0.81.
    Vor der ersten Änderung eines Tages wird eine Tagessicherung angelegt.
    ====================================================== */
-const APP_VERSION='0.93_82';
+const APP_VERSION='0.93_83';
 const CHANGELOG=[
+ {v:'0.93_83',d:'21.12.2026',items:['Heute Nacht: Status-Symbol steht in der Hotelzeile vor dem Pfeil – genau in einer Linie mit den Symbolen im Tagesablauf']},
  {v:'0.93_82',d:'21.12.2026',items:['Heute Nacht: Status nur als Symbol wie in der Route (ohne Wort „bezahlt“/„gebucht“/„noch offen“)']},
  {v:'0.93_81',d:'21.12.2026',items:['Heute Nacht: Status wird von Vorlese-Hilfen nicht mehr doppelt angesagt']},
  {v:'0.93_80',d:'21.12.2026',items:['Heute: Status-Symbole wie in der Route – im Tagesablauf, bei „Morgen“ und bei „Heute Nacht“ (offen gestrichelt, gebucht mit Haken, bezahlt gefüllt, ohne Buchung mit Strich) statt farbiger Punkte']},
@@ -15743,11 +15744,11 @@ const NX_K='auszeit27_nxhide';
 function hnCard(){try{const T=today();const cur=stageAt(iso(T));if(!cur||!cur.nights)return '';const i=cur.i;const st=S.stages[i];const h=st.stay||{};const p=byId(st.placeId);const k=Math.round((T-cur.from)/864e5)+1;
  const ok=h.status==='gebucht';const v=eurOf(h);const ll=typeof stageLL==='function'?stageLL(i):null;
  const sub=[cur.nights>1?`Nacht ${k} von ${cur.nights}`:'1 Nacht',h.name&&v?eur(v):'',k===1&&h.cin?'Check-in ab '+esc(h.cin):'',k===cur.nights&&h.cout?'Check-out morgen bis '+esc(h.cout):''].filter(Boolean).map(x=>`<span style="white-space:nowrap">${x}</span>`).join(' · ');
- const sk=ok?rqBk(h):'offen';const pill=`<span class="hnsi" data-st="${sk}">${rqSt(sk,20)}</span>`;
+ const sk=ok?rqBk(h):'offen';const pill=`<span class="rqsti hnsi" data-st="${sk}">${rqSt(sk,18)}</span>`;
  let acts='';if(h.name){const nav=ll&&okLL(ll)?`https://www.google.com/maps/dir/?api=1&destination=${ll[0]},${ll[1]}`:`https://www.google.com/maps/dir/?api=1&destination=${encodeURIComponent(h.name+' '+(h.addr||p?.name||''))}`;
   acts=`<a class="btn" href="${nav}" target="_blank" rel="noopener">${ic('nav',16)}Route</a><button class="btn" data-a="zkStay" data-k="${i}">${U70.ex}Zeigen</button>${h.doc?`<button class="btn" data-a="docOpen" data-k="${esc(st.id)}">${ic('book',16)}Buchung</button>`:h.link&&/^https?:\/\//.test(h.link)?`<a class="btn" href="${esc(h.link)}" target="_blank" rel="noopener">${ic('link',16)}Buchung</a>`:''}`}
  else acts=`<button class="btn p" data-a="hoOpen" data-k="${i}">${ic('spark',16,2.1)}Unterkunft suchen</button><button class="btn" data-a="stay" data-k="${i}">Eintragen</button>`;
- return `<div class="card hn70"><div class="hnh"><span class="lab">Heute Nacht</span><span class="sp"></span>${pill}</div><button class="row hnr" data-a="stay" data-k="${i}"><div class="ic0">${ic('bed',18)}</div><div class="sp"><div class="tt">${esc(h.name||'Unterkunft '+(p?.name||''))}</div><div class="ss wrap" style="margin-top:2px">${h.name?sub:'Noch nicht gebucht · '+sub}</div></div><span class="chev">${ic('chev',16)}</span></button><div class="hnb">${acts}</div></div>`}catch(e){console.warn(e);return ''}}
+ return `<div class="card hn70"><div class="hnh"><span class="lab">Heute Nacht</span></div><button class="row hnr" data-a="stay" data-k="${i}"><div class="ic0">${ic('bed',18)}</div><div class="sp"><div class="tt">${esc(h.name||'Unterkunft '+(p?.name||''))}</div><div class="ss wrap" style="margin-top:2px">${h.name?sub:'Noch nicht gebucht · '+sub}</div></div>${pill}<span class="chev">${ic('chev',16)}</span></button><div class="hnb">${acts}</div></div>`}catch(e){console.warn(e);return ''}}
 vHome=(v0=>function(){const h=v0.apply(this,arguments);try{if(typeof h!=='string'||!h.includes('class="pri"')||!/>Tagesablauf</.test(h)||h.includes('class="h70"'))return h;
  const t=document.createElement('template');t.innerHTML=h;const K=[...t.content.children];const take=f=>{const x=K.find(f);if(x)K.splice(K.indexOf(x),1);return x||null};
  const hd=take(e=>e.classList.contains('hd'));const qa=take(e=>e.classList.contains('qa'));const om=take(e=>e.classList.contains('omh'));
