@@ -2962,6 +2962,17 @@ html:not(.dark) #ue .uesign{box-shadow:0 0 0 1.5px #111214}
 #uez .uezi .t{font-size:16px;font-weight:700;color:#F2F0EB}
 #uez .uezi .s{font-size:12.5px;color:#B9B6B0;margin-top:2px;line-height:1.4}
 #uez .uenum{background:#7FD3C7;color:#0F1A19}
+/* ==== 0.93_77 ==== */
+#zk .zk7in.nm{color:var(--ink);font-weight:600}
+#ue.live #ueStill{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;background:#000;display:none}
+#ue.live #ueStill.on{display:block}
+#ue.live.lv-list #ueStill{inset:auto;left:16px;top:calc(124px + env(safe-area-inset-top,0px));width:calc(100% - 32px);height:calc(100% - 46vh - 134px - env(safe-area-inset-top,0px));border-radius:18px;object-fit:contain;background:#111}
+#ue.live.lv-busy #ueStill.on{animation:lvpulse 1.3s ease-in-out infinite}
+@keyframes lvpulse{50%{filter:brightness(.78)}}
+#ue .lvfz{position:absolute;left:16px;top:calc(134px + env(safe-area-inset-top,0px));z-index:4;display:flex;align-items:center;gap:7px;height:34px;padding:0 13px;border-radius:17px;background:rgba(0,0,0,.62);color:#fff;font-size:13px;font-weight:700}
+#ue.live.lv-list .lvfz{left:26px}
+#ue .lvfz i{width:8px;height:8px;border-radius:4px;background:#7FD3C7}
+#ue .lvfz .spin{width:13px;height:13px;border-width:2px}
 /* ==== /CSS x99.css ==== */
 </style></head><body>
 <main id="main"></main>
@@ -3846,8 +3857,9 @@ function prCands(c){const out=[];S.stages.forEach((st,i)=>{if(st.gap||st.country
    Etappen-Assistent, KI-Zentrale. Arbeitet mit denselben Reisedaten wie 0.81.
    Vor der ersten Änderung eines Tages wird eine Tagessicherung angelegt.
    ====================================================== */
-const APP_VERSION='0.93_76';
+const APP_VERSION='0.93_77';
 const CHANGELOG=[
+ {v:'0.93_77',d:'21.12.2026',items:['Live-Übersetzen: Auto-Standbild – sobald das Bild kurz ruhig ist, bleibt genau dieses Bild stehen und wird gelesen; Übersetzungen und Linien sitzen dadurch genau. Kamera auf Neues → das Standbild geht weg und das Neue wird gelesen; zurück aufs alte Bild → es kommt ohne neues Lesen wieder. ▶ führt zur Kamera zurück, der Auslöser liest sofort','Zeige-Karte: Ziel (Name und Adresse) erscheint nur noch bei Sätzen, die sich darauf beziehen – „Zu diesem Hotel“, „Ich möchte dorthin“, „Hin und zurück“, „Wie lange dauert es?“; nicht mehr bei „Einverstanden“, „Mit Taxameter“, „Hier anhalten“ usw.','Zeige-Karte: Ortsangaben einheitlich – Name, darunter Art und Ort (z. B. „Eure Unterkunft · Siem Reap“), dann die Adresse ohne doppelte Orts- und Ländernamen; für den Fahrer ohne Land']},
  {v:'0.93_76',d:'21.12.2026',items:['Übersetzen → Foto: Nummern stehen in der Randspalte links oder rechts und zeigen mit feiner Linie auf den Text – nichts liegt mehr übereinander','Foto größer; Antippen öffnet es im Vollbild mit eigenem Zoom (zwei Finger, doppelt tippen), Nummern und Linien gehen mit, Nummer antippen zeigt die Übersetzung','Im Übersetzen-Fenster zoomt die Seite nicht mehr versehentlich mit zwei Fingern (das verschob die ganze Ansicht)','Nummer im Foto antippen springt zur Zeile in der Liste; Live-Liste verteilt die Nummern gleichmäßiger']},
  {v:'0.93_75',d:'21.12.2026',items:['Live-Übersetzen, Liste: Nummern stehen in der Randspalte – links oder rechts, je nachdem wo die Linie kürzer ist – und zeigen mit feiner Linie auf den Text','Live-Übersetzen, Etiketten: jedes Etikett sucht sich freien Platz um den Text, verdeckt möglichst keinen anderen Text und zeigt mit feiner Linie darauf','Ausgewählte Nummer: Linie leuchtet türkis']},
  {v:'0.93_74',d:'21.12.2026',items:['Live-Übersetzen: Wackeln blendet die Übersetzungen nicht mehr aus – die App erkennt das gleiche Bild auch leicht verschoben, und die Übersetzungen wandern mit dem Text mit','Live-Übersetzen: erst wenn wirklich etwas anderes im Bild ist, verschwinden die Infos; die Statuszeile sagt dann „Anderes Bild“','Live-Übersetzen: das gleiche Bild nur verschoben wird nicht noch einmal gelesen (spart Kosten)']},
@@ -15646,7 +15658,7 @@ function zkGroups(Z){if(Z.mode==='help')return [['Notfall',['doc','amb','hosp','
 function zkSubT(Z){const t=Z.tgt;return Z.mode==='help'?'Hilfe':t?(t.kind==='s'?'Taxi zur Unterkunft':t.kind==='f'?'Fahrt zum Restaurant':t.kind==='e'?'Zur Botschaft':'Fahrt zum Ziel'):'Eigener Satz'}
 zkRender=function(){const e=document.getElementById('zk');const Z=UI.zk;if(!e||!Z)return;if(Z.tab==null)Z.tab=Z.custom?'o':Z.sel==='cost'?'p':'s';
  const ph=zkPhrase(Z);const busy=ZK_BUSY.has(Z.lang);const loc=Z.tgt&&S.zkLoc?S.zkLoc[Z.tgt.key]:null;const t=Z.tgt;const big=ph.v||'';const miss=!big;const cost=Z.sel==='cost'&&!Z.custom;
- const ff=zkFontCss(Z.lang);const nmL=t?(loc&&loc.nm||t.name):'';const adL=t?(loc&&loc.ad||t.addr||''):'';const adBusy=t&&!loc&&ZK_LOCBUSY.has(t.key);const showT=t&&(!cost||Z.custom);
+ const ff=zkFontCss(Z.lang);const nmL=t?(loc&&loc.nm||t.name):'';const adL=t?zkAddrLoc(loc&&loc.ad||t.addr||'',t,nmL):'';const adBusy=t&&!loc&&ZK_LOCBUSY.has(t.key);const showT=zkShowT(Z);
  const why=busy?'<span class="spin"></span> Übersetzung wird geladen …':Z.custom?'Noch nicht übersetzt – „Übersetzen“ tippen':zkOn()?(aiKey()?(UI.zkErr?'Übersetzen ging nicht: '+esc(UI.zkErr):'<span class="spin"></span> Übersetzung wird geladen …'):'Für die Übersetzung fehlt der Claude-Schlüssel'):'Noch nicht übersetzt – einmal mit Netz öffnen';
  const signIn=(miss?`<div class="zsmiss">${why}</div>`:`<div class="zsph">${esc(big)}</div>`)+(showT?`<div class="zshr"></div><div class="zsnm">${esc(nmL)}</div>${adL?`<div class="zsad">${esc(adL)}</div>`:''}`:'');
  const ico=(n)=>`<span class="zdi">${n}</span>`;const Q=ZK_IQ;
@@ -15778,7 +15790,7 @@ KIA.ueHist=(f0=>function(el){const r=f0.apply(this,arguments);try{if(UI.ue&&UI.u
 const zkBigSize=s=>{const n=String(s||'').length;return n<=28?48:n<=48?42:n<=80?36:n<=130?30:26};
 zkRender=function(){const e=document.getElementById('zk');const Z=UI.zk;if(!e||!Z)return;if(Z.tab==null)Z.tab=Z.custom?'o':Z.sel==='cost'?'p':'s';
  const ph=zkPhrase(Z);const busy=ZK_BUSY.has(Z.lang);const loc=Z.tgt&&S.zkLoc?S.zkLoc[Z.tgt.key]:null;const t=Z.tgt;const big=ph.v||'';const miss=!big;const cost=Z.sel==='cost'&&!Z.custom;
- const ff=zkFontCss(Z.lang);const nmL=t?(loc&&loc.nm||t.name):'';const adL=t?(loc&&loc.ad||t.addr||''):'';const adBusy=t&&!loc&&ZK_LOCBUSY.has(t.key);const showT=t&&(!cost||Z.custom);
+ const ff=zkFontCss(Z.lang);const nmL=t?(loc&&loc.nm||t.name):'';const adL=t?zkAddrLoc(loc&&loc.ad||t.addr||'',t,nmL):'';const adBusy=t&&!loc&&ZK_LOCBUSY.has(t.key);const showT=zkShowT(Z);
  const why=busy?'<span class="spin"></span> Übersetzung wird geladen …':Z.custom?'Noch nicht übersetzt – „Übersetzen“ tippen':zkOn()?(aiKey()?(UI.zkErr?'Übersetzen ging nicht: '+esc(UI.zkErr):'<span class="spin"></span> Übersetzung wird geladen …'):'Für die Übersetzung fehlt der Claude-Schlüssel'):'Noch nicht übersetzt – einmal mit Netz öffnen';
  const spk=zkCanSpeak()&&big;const rt=typeof rateOf==='function'?rateOf(Z.cur):null;const a=+Z.price||0;
  if(Z.full){e.className='zsignm';const fs=zkBigSize(big);
@@ -15787,7 +15799,7 @@ zkRender=function(){const e=document.getElementById('zk');const Z=UI.zk;if(!e||!
  e.className='z1 z70';
  // oben: Deutsch für euch
  let de=`<div class="ue7l">Deutsch · für euch</div>`;if(ph.de)de+=`<div class="zk7de">„${esc(ph.de)}“</div>`;
- if(showT){de+=`<div class="zk7in">${esc(t.name)}${t.sub||t.place?' · '+esc(t.sub||t.place):''}</div>`;if(t.addr)de+=`<div class="zk7in">${esc(t.addr)}</div>`;if(adBusy)de+=`<div class="zk7in"><span class="spin"></span> Adresse in Landesschrift wird geladen …</div>`;else if(loc&&loc.src==='ki')de+=`<div class="zk7in">Landesschrift von Claude übertragen</div>`}
+ if(showT){de+=`<div class="zk7in nm">${esc(t.name)}</div>`;const l2=zkRoleDe(t);if(l2)de+=`<div class="zk7in">${esc(l2)}</div>`;const ad=zkAddrDe(t);if(ad)de+=`<div class="zk7in">${esc(ad)}</div>`;if(adBusy)de+=`<div class="zk7in"><span class="spin"></span> Adresse in Landesschrift wird geladen …</div>`;else if(loc&&loc.src==='ki')de+=`<div class="zk7in">Landesschrift von Claude übertragen</div>`}
  if(cost)de+=`<div class="zk7in">Das Gegenüber tippt den Preis unten ein${rt&&a?' – das sind ≈ '+(a/rt).toLocaleString('de-DE',{minimumFractionDigits:2,maximumFractionDigits:2})+' €':''}</div>`;
  // unten: Landessprache für den Fahrer
  let ls=`<div class="ue7l a">${esc(Z.lname)} · für ${Z.mode==='help'||!t?'das Gegenüber':'den Fahrer'}</div><div class="zk7l ${Z.rot?'rot':''}" style="${ff}">${miss?`<div class="zsmiss">${why}</div>`:`<div class="zsph">${esc(big)}</div>`}${showT?`<div class="zsnm">${esc(nmL)}</div>${adL?`<div class="zsad">${esc(adL)}</div>`:''}`:''}</div>`;
@@ -15811,7 +15823,7 @@ zkRender=function(){const e=document.getElementById('zk');const Z=UI.zk;if(!e||!
  if(B.length)h+=`<div class="zfoot">${B.join('')}</div>`;
  const y=(e.querySelector('.zb')||{}).scrollTop||0;e.innerHTML=h;const b=e.querySelector('.zb');if(b&&y)b.scrollTop=y};
 // Kopieren: mit Ziel Name und Adresse (für Grab), sonst der übersetzte Satz
-KIA.zkCopy=(f0=>async function(){const Z=UI.zk;if(Z&&!Z.tgt){const v=zkPhrase(Z).v;if(!v)return;try{await navigator.clipboard.writeText(v);toast('Kopiert.')}catch(e){toast('Kopieren ging nicht.')}return}return f0.apply(this,arguments)})(KIA.zkCopy);
+KIA.zkCopy=(f0=>async function(){const Z=UI.zk;if(Z&&(!Z.tgt||!zkShowT(Z))){const v=zkPhrase(Z).v;if(!v)return;try{await navigator.clipboard.writeText(v);toast('Kopiert.')}catch(e){toast('Kopieren ging nicht.')}return}return f0.apply(this,arguments)})(KIA.zkCopy);
 // Aus Übersetzen geöffnet: „Verkleinern“ führt zurück zu Übersetzen
 KIA.zkFullX=(f0=>function(){const Z=UI.zk;if(Z&&Z.fromUe&&Z.full){KIA.zkX();return}return f0.apply(this,arguments)})(KIA.zkFullX);
 
@@ -16122,6 +16134,61 @@ uePop=(p0=>function(){const st=history.state||{};if(document.getElementById('uez
 ueClose=(c0=>function(){const z=document.getElementById('uez');if(z){z.remove();UI.uez=null}return c0.apply(this,arguments)})(ueClose);
 Object.assign(window.KIA,{ueZoom:()=>uezOpen(),uezX:()=>uezClose(),uezSel:(el)=>{const F=UI.ue&&UI.ue.foto;if(!F)return;const k=+el.dataset.k;F.sel=F.sel===k?-1:k;uezCard()}});
 window.addEventListener('resize',()=>{if(UI.uez&&document.getElementById('uez')){uezFit()}});
+
+// ==== 0.93_77 · Zeige-Karte: Ziel nur bei Sätzen, die sich darauf beziehen; Ortsangaben einheitlich und ohne Doppelungen ·
+// Live: Auto-Standbild – was gelesen wird, bleibt als Standbild stehen, damit Übersetzung und Linien genau sitzen
+const ZK_TGT_PH={hotel:1,ride:1,back:1,long:1,emb:1};
+function zkShowT(Z){const t=Z&&Z.tgt;if(!t||Z.custom)return false;if(Z.sel==='hotel'&&t.kind!=='s')return false;if(Z.sel==='emb'&&t.kind!=='e')return false;return !!ZK_TGT_PH[Z.sel]}
+const ZK_CTRY={KH:['cambodia','kambodscha','កម្ពុជា','ព្រះរាជាណាចក្រកម្ពុជា'],VN:['vietnam','viet nam','socialist republic of vietnam'],TH:['thailand','ประเทศไทย','ไทย'],LA:['laos','lao','lao pdr','lao people s democratic republic','ລາວ','ສປປ ລາວ'],
+ MY:['malaysia'],ID:['indonesia','indonesien'],PH:['philippines','philippinen','pilipinas'],LK:['sri lanka'],MM:['myanmar','burma','birma','မြန်မာ'],SG:['singapore','singapur'],IN:['india','indien','भारत'],NP:['nepal','नेपाल'],CN:['china','中国'],JP:['japan','日本'],KR:['south korea','korea','südkorea','대한민국'],TW:['taiwan','台灣','台湾']};
+const zkNorm=s=>String(s||'').toLowerCase().normalize('NFD').replace(/[\u0300-\u036f]/g,'').replace(/đ/g,'d')
+ .replace(/\b(city|province|provinz|stadt|kingdom of|konigreich|republic of|thanh pho|tp|krong|khet|district|bezirk)\b/g,' ').replace(/[\s.,;:()\-–]+/g,' ').trim();
+// Adressteile: Land raus, gleiche Teile nur einmal (kürzere Schreibweise gewinnt, z. B. „Siem Reap“ statt „Siem Reap City“), ohne Teile, die schon anderswo stehen
+function zkAddrParts(addr,cty,skip){const C=(ZK_CTRY[cty]||[]).map(zkNorm);const sk=(skip||[]).map(zkNorm).filter(Boolean);const seen=new Map();const out=[];
+ String(addr||'').split(/\s*[,،、，]\s*/).map(x=>x.trim()).filter(Boolean).forEach(p=>{const n=zkNorm(p);if(!n||C.includes(n)||sk.includes(n))return;
+  if(seen.has(n)){const i=seen.get(n);if(p.length<out[i].length)out[i]=p;return}seen.set(n,out.length);out.push(p)});return out}
+const ZK_ROLE={s:'Eure Unterkunft',p:'Ausflug',f:'Restaurant',e:'Botschaft'};
+function zkRoleDe(t){return [ZK_ROLE[t.kind]||'',t.place||''].filter(Boolean).join(' · ')}
+// Deutsch für euch: Adresse ohne Ort (steht in der Zeile darüber) und ohne Land
+function zkAddrDe(t){return zkAddrParts(t.addr,t.cty,[t.place,t.name]).join(', ')}
+// Für den Fahrer: Adresse mit Ort, ohne Land, ohne was schon im Namen steht
+function zkAddrLoc(ad,t,nm){return zkAddrParts(ad,t.cty,String(nm||'').split(/\s*,\s*/)).join(', ')}
+KIA.zkCopy=async function(){const Z=UI.zk;if(!Z)return;const ph=zkPhrase(Z).v||'';let txt=ph;
+ if(zkShowT(Z)){const t=Z.tgt;const loc=S.zkLoc&&S.zkLoc[t.key];const nm=(loc&&loc.nm)||t.name;txt=[nm,zkAddrLoc((loc&&loc.ad)||t.addr||'',t,nm)].filter(Boolean).join(', ')}
+ if(!txt)return;try{await navigator.clipboard.writeText(txt);toast(zkShowT(Z)?'Kopiert – in Grab oder einer anderen App einfügen.':'Kopiert.')}catch(e){toast('Kopieren ging nicht.')}};
+
+// ---------- Live: Auto-Standbild ----------
+function lvStillEl(){let c=document.getElementById('ueStill');const v=document.getElementById('ueV');if(!c&&v){c=document.createElement('canvas');c.id='ueStill';v.insertAdjacentElement('afterend',c)}return c}
+function lvStillGrab(v){const c=lvStillEl();if(!c||!v.videoWidth)return;const sc=Math.min(1,1280/Math.max(v.videoWidth,v.videoHeight));c.width=Math.round(v.videoWidth*sc);c.height=Math.round(v.videoHeight*sc);c.getContext('2d').drawImage(v,0,0,c.width,c.height)}
+// Bild festhalten und lesen (automatisch oder per Auslöser)
+function lvStillRead(v,smp,force){const L=UI.ue.live;lvStillGrab(v);L.still=1;L.frozen=1;L.away=0;L.liveReq=0;UE_CAM.away=0;UE_CAM.shift={dx:0,dy:0};
+ if(!force&&UE_CAM.done&&(L.labels||[]).length&&lvMatch(smp,UE_CAM.done).d<0.05){ueLiveUpd();return}ueLiveAsk(v,smp)}
+ueLoop=function(){if(UE_CAM.tm)clearInterval(UE_CAM.tm);UE_CAM.calm=0;UE_CAM.away=0;UE_CAM.steady=0;
+ UE_CAM.tm=setInterval(()=>{const U=UI.ue;const v=document.getElementById('ueV');if(!U||!U.live||U.mode!=='live'||!v||!v.videoWidth||v.readyState<2)return;const L=U.live;
+  if(!L.stopped&&(Date.now()-L.t0>60000||L.n>=20)){L.stopped=1;L.why=L.n>=20?'20 Bilder gelesen – Runde beendet':'Nach 60 Sekunden gestoppt';ueLiveUpd()}
+  const smp=ueSample(v);const mv=lvDiff(smp,UE_CAM.prev);UE_CAM.prev=smp;let M=null;
+  // Kamera zeigt woanders hin → Standbild weg; zeigt sie wieder auf das gelesene Bild → Standbild zurück (ohne neu zu lesen)
+  if(UE_CAM.done&&!L.busy){M=lvMatch(smp,UE_CAM.done);if(M.d>0.1)UE_CAM.away++;else if(M.d<0.075)UE_CAM.away=0;const away=UE_CAM.away>=2;
+   if(away&&!L.away){L.away=1;L.still=0;L.frozen=0;L.liveReq=0;ueLiveUpd()}
+   else if(!away&&L.away){L.away=0;if((L.labels||[]).length&&!L.liveReq){L.still=1;L.frozen=1}ueLiveUpd()}}
+  if(mv>0.05){UE_CAM.steady=0;UE_CAM.calm=mv<0.1?UE_CAM.calm+1:0}else{UE_CAM.steady++;UE_CAM.calm++}
+  if(L.paused||L.stopped||L.busy||L.still||L.liveReq||Date.now()-UE_CAM.last<1500)return;
+  if(UE_CAM.steady<2&&UE_CAM.calm<5)return;if(UE_CAM.done&&(M||lvMatch(smp,UE_CAM.done)).d<0.05)return;
+  lvStillRead(v,smp,true)},500)};
+// Ergebnis ohne Text → Standbild gleich wieder weg
+ueLiveAsk=(f0=>async function(){const r=await f0.apply(this,arguments);const L=UI.ue&&UI.ue.live;if(L&&L.still&&!L.busy&&!(L.labels||[]).length){L.still=0;L.frozen=0;L.liveReq=1;L.empty=1;ueLiveUpd()}else if(L)L.empty=0;return r})(ueLiveAsk);
+ueLiveAttach=(f0=>async function(){const L=UI.ue&&UI.ue.live;if(L){L.still=0;L.frozen=0;L.liveReq=0;L.away=0}return f0.apply(this,arguments)})(ueLiveAttach);
+Object.assign(window.KIA,{ueLFreeze:()=>{const U=UI.ue;const L=U&&U.live;const v=document.getElementById('ueV');if(!L||!v||!UE_CAM.stream||!v.videoWidth)return;
+ if(L.still){L.still=0;L.frozen=0;L.liveReq=1;ueLiveUpd();return}if(L.busy)return;lvStillRead(v,ueSample(v),false)}});
+ueLiveUpd=(f0=>function(){f0.apply(this,arguments);const U=UI.ue;if(!U||U.mode!=='live')return;const L=U.live||{};const e=document.getElementById('ue');
+ const c=document.getElementById('ueStill');const on=!!(L.still&&c);if(c)c.classList.toggle('on',on);if(e)e.classList.toggle('lv-busy',!!(L.busy&&on));
+ // Infos nur auf dem Standbild – auf dem laufenden Kamerabild würden sie wandern
+ const lab=document.getElementById('ueLab');if(lab){lab.classList.toggle('gone',!on||!!L.away);if(on)lab.style.transform=''}
+ let fz=document.getElementById('lvFz');if(!fz&&e){e.insertAdjacentHTML('beforeend','<div class="lvfz" id="lvFz"></div>');fz=document.getElementById('lvFz')}
+ if(fz){fz.style.display=on?'':'none';fz.innerHTML=L.busy?'<span class="spin"></span>Standbild · liest …':'<i></i>Standbild'}
+ const st=document.querySelector('#ueSt .tx');if(st&&!L.err&&!L.stopped){st.textContent=on?(L.busy?'Liest dieses Bild …':L.paused?'Standbild · pausiert':'Standbild · gelesen'):L.paused?'Pausiert · Auslöser liest trotzdem':L.empty?'Kein Text erkannt · auf Neues richten':L.liveReq?'Kamera · liest, wenn du auf Neues richtest':'Sucher · halte kurz ruhig'}
+ const h=document.getElementById('ueLh2');if(h&&!(L.err&&!UE_CAM.stream))h.textContent=on?(L.busy?'Das Bild steht still, damit die Übersetzung genau sitzt':L.paused||L.stopped?'Liest nichts Neues von selbst · ▶ zur Kamera':'Auf Neues richten → liest von selbst · ▶ zur Kamera'):L.stopped?'„Weiter“ startet eine neue Runde · Auslöser liest sofort':L.paused?'Liest nichts von selbst · Auslöser liest dieses Bild':'Liest von selbst, sobald das Bild 1 Sekunde ruhig ist · Auslöser liest sofort';
+ const sh=document.querySelector('#ue .ueshut');if(sh){if(sh.classList.contains('on')!==on||!sh.firstChild){sh.classList.toggle('on',on);sh.innerHTML=on?`<i>${LV_PLAY}</i>`:'<i></i>'}sh.setAttribute('aria-label',on?'Zurück zur Kamera':'Bild festhalten und lesen')}})(ueLiveUpd);
 // ==== /MODUL ui99.js ====
 // ---------- Start ----------
 applyTheme();
