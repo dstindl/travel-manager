@@ -2979,6 +2979,8 @@ html:not(.dark) #ue .uesign{box-shadow:0 0 0 1.5px #111214}
 .ddg .ddhx{display:flex;flex-direction:column;gap:3px;min-width:0;flex:1}
 .ddg .ddl1{display:flex;align-items:center;gap:8px}
 .ddg .ddh .ddsub{margin:0}
+/* 0.93_79 · Infotexte für euch kursiv in Klammern */
+#zk .zk7in.zk7i{font-style:italic}
 /* ==== /CSS x99.css ==== */
 </style></head><body>
 <main id="main"></main>
@@ -3863,8 +3865,9 @@ function prCands(c){const out=[];S.stages.forEach((st,i)=>{if(st.gap||st.country
    Etappen-Assistent, KI-Zentrale. Arbeitet mit denselben Reisedaten wie 0.81.
    Vor der ersten Änderung eines Tages wird eine Tagessicherung angelegt.
    ====================================================== */
-const APP_VERSION='0.93_78';
+const APP_VERSION='0.93_79';
 const CHANGELOG=[
+ {v:'0.93_79',d:'21.12.2026',items:['Zeige-Karte: Infotexte nur für euch stehen kursiv in Klammern – z. B. „(Eure Unterkunft · Siem Reap)“, „(Landesschrift von Claude übertragen)“, beim Preis „(Das Gegenüber tippt den Preis unten ein …)“; Satz, Name und Adresse bleiben normal']},
  {v:'0.93_78',d:'21.12.2026',items:['Dokumente: Symbole wie in der Etappe – Bett bei der Unterkunft, Ort beim Ausflug, beim Transfer das Verkehrsmittel der Teilstrecke (z. B. „Bestätigung T9.2 · Flug“ mit Flugzeug)','Dokumente: Name bzw. Strecke steht direkt unter der Überschrift der Gruppe']},
  {v:'0.93_77',d:'21.12.2026',items:['Live-Übersetzen: Auto-Standbild – sobald das Bild kurz ruhig ist, bleibt genau dieses Bild stehen und wird gelesen; Übersetzungen und Linien sitzen dadurch genau. Kamera auf Neues → das Standbild geht weg und das Neue wird gelesen; zurück aufs alte Bild → es kommt ohne neues Lesen wieder. ▶ führt zur Kamera zurück, der Auslöser liest sofort','Zeige-Karte: Ziel (Name und Adresse) erscheint nur noch bei Sätzen, die sich darauf beziehen – „Zu diesem Hotel“, „Ich möchte dorthin“, „Hin und zurück“, „Wie lange dauert es?“; nicht mehr bei „Einverstanden“, „Mit Taxameter“, „Hier anhalten“ usw.','Zeige-Karte: Ortsangaben einheitlich – Name, darunter Art und Ort (z. B. „Eure Unterkunft · Siem Reap“), dann die Adresse ohne doppelte Orts- und Ländernamen; für den Fahrer ohne Land']},
  {v:'0.93_76',d:'21.12.2026',items:['Übersetzen → Foto: Nummern stehen in der Randspalte links oder rechts und zeigen mit feiner Linie auf den Text – nichts liegt mehr übereinander','Foto größer; Antippen öffnet es im Vollbild mit eigenem Zoom (zwei Finger, doppelt tippen), Nummern und Linien gehen mit, Nummer antippen zeigt die Übersetzung','Im Übersetzen-Fenster zoomt die Seite nicht mehr versehentlich mit zwei Fingern (das verschob die ganze Ansicht)','Nummer im Foto antippen springt zur Zeile in der Liste; Live-Liste verteilt die Nummern gleichmäßiger']},
@@ -15806,8 +15809,8 @@ zkRender=function(){const e=document.getElementById('zk');const Z=UI.zk;if(!e||!
  e.className='z1 z70';
  // oben: Deutsch für euch
  let de=`<div class="ue7l">Deutsch · für euch</div>`;if(ph.de)de+=`<div class="zk7de">„${esc(ph.de)}“</div>`;
- if(showT){de+=`<div class="zk7in nm">${esc(t.name)}</div>`;const l2=zkRoleDe(t);if(l2)de+=`<div class="zk7in">${esc(l2)}</div>`;const ad=zkAddrDe(t);if(ad)de+=`<div class="zk7in">${esc(ad)}</div>`;if(adBusy)de+=`<div class="zk7in"><span class="spin"></span> Adresse in Landesschrift wird geladen …</div>`;else if(loc&&loc.src==='ki')de+=`<div class="zk7in">Landesschrift von Claude übertragen</div>`}
- if(cost)de+=`<div class="zk7in">Das Gegenüber tippt den Preis unten ein${rt&&a?' – das sind ≈ '+(a/rt).toLocaleString('de-DE',{minimumFractionDigits:2,maximumFractionDigits:2})+' €':''}</div>`;
+ if(showT){de+=`<div class="zk7in nm">${esc(t.name)}</div>`;const l2=zkRoleDe(t);if(l2)de+=`<div class="zk7in zk7i">(${esc(l2)})</div>`;const ad=zkAddrDe(t);if(ad)de+=`<div class="zk7in">${esc(ad)}</div>`;if(adBusy)de+=`<div class="zk7in zk7i"><span class="spin"></span> (Adresse in Landesschrift wird geladen …)</div>`;else if(loc&&loc.src==='ki')de+=`<div class="zk7in zk7i">(Landesschrift von Claude übertragen)</div>`}
+ if(cost)de+=`<div class="zk7in zk7i">(Das Gegenüber tippt den Preis unten ein${rt&&a?' – das sind ≈ '+(a/rt).toLocaleString('de-DE',{minimumFractionDigits:2,maximumFractionDigits:2})+' €':''})</div>`;
  // unten: Landessprache für den Fahrer
  let ls=`<div class="ue7l a">${esc(Z.lname)} · für ${Z.mode==='help'||!t?'das Gegenüber':'den Fahrer'}</div><div class="zk7l ${Z.rot?'rot':''}" style="${ff}">${miss?`<div class="zsmiss">${why}</div>`:`<div class="zsph">${esc(big)}</div>`}${showT?`<div class="zsnm">${esc(nmL)}</div>${adL?`<div class="zsad">${esc(adL)}</div>`:''}`:''}</div>`;
  if(cost){const alt=[...new Set([curDefault(Z.cty),typeof curOfC==='function'?curOfC(Z.cty):null].filter(Boolean))];
