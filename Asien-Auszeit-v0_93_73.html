@@ -2917,6 +2917,20 @@ html:not(.dark) #ue .uesign{box-shadow:0 0 0 1.5px #111214}
 #ue .lvov.on{background:#fff;box-shadow:0 0 0 2px var(--acc),0 2px 8px rgba(0,0,0,.25)}
 #ue .uels .tx{flex:1;min-width:0;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
 #ue .uels{white-space:nowrap}
+/* ==== 0.93_73 · Heute-Karte ==== */
+.hmoff{display:inline-flex;align-items:center;justify-content:center;min-width:16px;height:16px;padding:0 4px;border-radius:8px;background:var(--acc);color:var(--acct);font-size:10px;font-weight:700}
+.hleg .dl{width:16px;height:0;border-top:2.5px solid var(--ink2);border-radius:2px}
+.hpn.t.rs b{background:#E07A2E}
+.hmdim{opacity:.55}
+.hleg .sp{white-space:nowrap;flex:1 0 auto}
+#ue.live #ueLab.gone{opacity:0}
+#ue.live #ueLab.gone *{pointer-events:none!important}
+#ue .ueshut.on{border-color:var(--acc)}
+#ue .ueshut.on i{background:var(--acc);color:#0F1A19;display:flex;align-items:center;justify-content:center}
+#ue .ueshut.on i svg{margin-left:3px}
+#ue .uelh:empty{display:none}
+#ue.live.lv-list .uelh{margin-top:8px}
+.hpn.lf i{left:auto;right:29px}
 /* ==== /CSS x99.css ==== */
 </style></head><body>
 <main id="main"></main>
@@ -3801,8 +3815,9 @@ function prCands(c){const out=[];S.stages.forEach((st,i)=>{if(st.gap||st.country
    Etappen-Assistent, KI-Zentrale. Arbeitet mit denselben Reisedaten wie 0.81.
    Vor der ersten Änderung eines Tages wird eine Tagessicherung angelegt.
    ====================================================== */
-const APP_VERSION='0.93_72';
+const APP_VERSION='0.93_73';
 const CHANGELOG=[
+ {v:'0.93_73',d:'21.12.2026',items:['Heute-Karte: Transfers des Tages als Linie von → nach (gebucht durchgezogen, offen gestrichelt, Flüge dünn, Start als Punkt, T-Nummer in der Mitte – antippen öffnet den Transfer)','Heute-Karte: „Ebenen“ wie auf der Routenkarte – Unterkunft, Transfers, Ausflüge, Restaurants, Ideen, Zeitraum (nur heute oder mit den nächsten 2 Tagen) und Kartenstil; auch im Vollbild; Restaurants des Tages erscheinen jetzt ebenfalls','Live-Übersetzen: zeigt die Kamera nicht mehr auf das gelesene Bild, verschwinden Nummern, Etiketten und Liste – hält man wieder hin, sind sie zurück','Live-Übersetzen: Start sauberer (Kamera erst nutzen, wenn das Bild da ist, kein doppelter Start, nach dem Hintergrund automatisch weiter); liest auch bei wenig Licht und leicht zitternder Hand','Live-Übersetzen: Hinweiszeile erklärt je Zustand Pause, Weiter und Auslöser; Auslöser zeigt beim Standbild ▶ zum Zurückkehren; Nummern-Marker überdecken sich nicht mehr']},
  {v:'0.93_72',d:'21.12.2026',items:['Live-Übersetzung: drei Ansichten per Knopf oben rechts – Liste (Kamera oben, Nummern im Bild, Übersetzungen darunter), Etiketten (kleine Schilder ohne Überlappung, antippen zeigt das Original) und Über dem Text (Übersetzung liegt auf dem Original); die Wahl bleibt gespeichert','Live erkennt die Sprache selbst und übersetzt knapp ohne Zusätze wie „Werbeslogan:“; Statuszeile einzeilig, der Hinweis erscheint nur beim ersten Mal']},
  {v:'0.93_71',d:'21.12.2026',items:['Tagesablauf und „Als Nächstes“: Teilstrecken eines Transfers stehen jetzt in ihrer Reihenfolge (T8.1 → T8.2 → T8.3) – auch wenn nur eine davon eine Uhrzeit hat']},
  {v:'0.93_70',d:'21.12.2026',items:['Heute neu geordnet: Reisehinweise, Wetter, Als Nächstes, Heute Nacht, Tagesablauf, Morgen – die Karte ganz unten; überall gleicher Abstand zwischen den Karten','Neu auf Heute: „Heute Nacht“ mit der Unterkunft und ihrem Status (gebucht/noch offen), Check-in, Preis und Route, Zeigen, Buchung – noch nicht gebucht: Unterkunft suchen oder eintragen','„Als Nächstes“ lässt sich mit ✕ ausblenden – beim nächsten Punkt erscheint die Karte wieder','Testmodus-Leiste antippen öffnet direkt Einstellungen → Testmodus','Übersetzen aufgeräumt: eine Sprachleiste mit Tauschen, eine Karte mit eurem Text oben und der Übersetzung darunter; übersetzt von selbst nach kurzer Tipp-Pause; „Zeigen“ öffnet die große Ansicht für das Gegenüber','Zeige-Karte im gleichen Aufbau: oben Deutsch für euch, unten Landessprache für den Fahrer; „Zeigen“ öffnet die große weiße Ansicht mit sehr großem Text']},
@@ -15818,6 +15833,120 @@ Object.assign(window.KIA,{
  ueLView:(el)=>{try{localStorage.setItem(LV_K,el.dataset.k)}catch(e){}const L=UI.ue&&UI.ue.live;if(L)L.sel=-1;ueLiveUpd();requestAnimationFrame(()=>ueLiveUpd())},
  ueLSel:(el)=>{const L=UI.ue&&UI.ue.live;if(!L)return;const k=+el.dataset.k;L.sel=L.sel===k?-1:k;ueLiveUpd();if(lvView()==='list'){const r=document.querySelector(`#lvLst .lvr[data-k="${k}"]`);if(r)r.scrollIntoView({block:'nearest',behavior:'smooth'})}}});
 window.addEventListener('resize',()=>{if(UI.ue&&UI.ue.mode==='live')ueLiveUpd()});
+
+// ==== 0.93_73 · Heute-Karte: Transfers von → nach als Linie, Ebenen-Filter wie die Routenkarte (Unterkunft, Transfers, Ausflüge, Restaurants, Ideen, Zeitraum, Kartenstil) ====
+const HM_K='auszeit27_hmpref';
+const hmPref=()=>{let o={};try{o=JSON.parse(localStorage.getItem(HM_K)||'{}')}catch(e){}return Object.assign({stay:true,tr:true,ex:true,rs:true,idea:true,next:true},o)};
+const hmPrefSet=(k,v)=>{const o=hmPref();o[k]=v;try{localStorage.setItem(HM_K,JSON.stringify(o))}catch(e){}};
+const hmAll=(h0=>function(){const L=h0.apply(this,arguments);try{const T=today();for(let dd=0;dd<=2;dd++){const t=iso(addDays(T,dd));rsL().filter(f=>f.day===t&&f.lat!=null&&(typeof rsDayOk!=='function'||rsDayOk(f))).forEach(f=>{if(!L.some(x=>x.k==='rs'&&x.ref===f.id))L.push({k:'rs',ref:f.id,ll:[+f.lat,+f.lon],day:dd,time:'',lab:f.name})})}}catch(e){}return L.filter(x=>okLL(x.ll))})(hmTargets);
+hmTargets=function(){const P=hmPref();return hmAll().filter(x=>(x.day===0||P.next)&&(x.k==='stage'||(x.k==='stay'&&P.stay)||(x.k==='leg'&&P.tr)||(x.k==='ex'&&P.ex)||(x.k==='idea'&&P.idea)||(x.k==='rs'&&P.rs)))};
+// Teilstrecken der gezeigten Tage
+function hmSegs(){const P=hmPref();if(!P.tr)return [];const T=today();const days=P.next?[0,1,2]:[0];const D=days.map(dd=>iso(addDays(T,dd)));const out=[];
+ stagesDated().forEach(d=>{if(d.gap)return;const st=S.stages[d.i];let G=[];try{G=trSegs(d.i)}catch(e){}G.forEach(g=>{const ld=g.l.date||iso(d.from);const k=D.indexOf(ld);if(k<0)return;if(!okLL(g.a)||!okLL(g.b))return;out.push(Object.assign({i:d.i,st,day:days[k]},g))})});return out}
+hmHtml=function(){const A=hmAll();if(!A.length&&!hmSegs().length)return '';const L=hmTargets();const t0=L.filter(x=>x.day===0).length,t1=L.length-t0;const T=today();const P=hmPref();const S0=hmSegs();
+ const rng=t1?(()=>{const ds=[...new Set(L.filter(x=>x.day>0).map(x=>x.day))].sort();const a=WD[addDays(T,ds[0]).getDay()],b=WD[addDays(T,ds[ds.length-1]).getDay()];return a===b?a:a+'–'+b})():'';
+ const off=['stay','tr','ex','rs','idea'].filter(k=>!P[k]).length+(P.next?0:1);
+ return `<div class="sec">Karte<span class="r"><button data-a="hmFilter" style="display:inline-flex;align-items:center;gap:5px;margin-right:14px">${ic('layers',14)}Ebenen${off?` <span class="hmoff">${off}</span>`:''}</button><button data-a="hmFull" style="display:inline-flex;align-items:center;gap:5px">${ic('full',14)}Vollbild</button></span></div><div class="card hmapc"><div id="hmap" class="${UI.hmBig?'big':''}"></div>
+ <div class="hleg"><span><i class="dt"></i>Heute · ${t0} ${t0===1?'Ziel':'Ziele'}</span>${t1?`<span><i class="dn"></i>${rng} · ${t1} ${t1===1?'Ziel':'Ziele'}</span>`:''}${S0.length?`<span><i class="dl"></i>${S0.length} ${S0.length===1?'Strecke':'Strecken'}</span>`:''}${S0.length?'':'<span class="sp" style="justify-content:flex-end;color:var(--ink3)">antippen für Infos</span>'}</div></div>`};
+hmDraw=function(){const el=$('#hmap');if(!el)return;if(HMAP){try{HMAP.remove()}catch(e){}HMAP=null}if(!window.L){el.innerHTML='<div class="empty small">Karte braucht Internet.</div>';return}
+ const L0=hmTargets();const dark=isDark();const P=mapPref();const T=TILES2[P.tiles]||TILES2.plain;
+ HMAP=L.map(el,{zoomControl:false,attributionControl:true,tap:true});if(HMAP.attributionControl)HMAP.attributionControl.setPrefix('');
+ L.tileLayer(T.url(dark),{maxZoom:19,maxNativeZoom:T.max,attribution:T.attr}).addTo(HMAP);if(T.lab)L.tileLayer(T.lab(dark),{maxZoom:19,maxNativeZoom:T.max,pane:'overlayPane'}).addTo(HMAP);
+ const Tt=today();const pts=[];const css=getComputedStyle(document.body);const ink=css.getPropertyValue('--ink2').trim()||'#5F6368',warn=css.getPropertyValue('--warn').trim()||'#C68A1E';
+ // Transfers: Linie von → nach, gebucht durchgezogen, offen gestrichelt, Flug dünn; Folgetage blasser
+ HM_LB=[];hmSegs().forEach(g=>{const bk=g.l.status==='gebucht';const fl=g.mode==='flight';let PP=null;try{PP=rdPath(g.a,g.b,g.mode,g.guess)}catch(e){}const op=g.day===0?1:.45;
+  const pl=L.polyline(PP||[g.a,g.b],{color:bk?ink:warn,weight:fl?1.6:3,opacity:(fl?.6:.9)*op,dashArray:bk?null:'6 6'}).addTo(HMAP);if(pl.on)pl.on('click',()=>mapInfo('leg',[g.i,g.j]));
+  if(g.day===0){try{L.circleMarker(g.a,{radius:4,color:'#fff',weight:2,fillColor:bk?ink:warn,fillOpacity:1}).addTo(HMAP)}catch(e){}}
+  const lb=trLabel(g.st,g.j);if(lb){const mid=PP?rdAt(PP,.5):[(g.a[0]+g.b[0])/2,(g.a[1]+g.b[1])/2];const lm=L.marker(mid,{icon:L.divIcon({className:g.day===0?'':'hmdim',html:bbH('log mtr',trDirIc(g.mode,g.a,g.b),lb,bk?'g':'o'),iconSize:[0,0],iconAnchor:[12,12]}),zIndexOffset:300}).addTo(HMAP);HM_LB.push({m:lm,a:g.a,b:g.b,pp:PP});if(lm.on)lm.on('click',()=>mapInfo('leg',[g.i,g.j]))}
+  pts.push(g.a,g.b)});
+ L0.slice().sort((a,b)=>b.day-a.day).forEach(x=>{const t=x.day===0;const inner=t?(x.k==='stay'?ic('bed',12,2.4):x.k==='leg'?ic(x.icn||'route',12,2.4):x.k==='stage'?ic('pin',12,2.4):x.k==='rs'?ic('food',12,2.4):String(x.no||'•')):WD[addDays(Tt,x.day).getDay()];
+  const lab=(t&&x.time?x.time+' ':'')+x.lab;
+  const m=L.marker(x.ll,{icon:L.divIcon({className:'',html:`<div data-k="${x.k}" class="hpn ${t?'t':'n'}${x.k==='rs'?' rs':''}"><b>${inner}</b><i>${esc(lab.length>30?lab.slice(0,29)+'…':lab)}</i></div>`,iconSize:[24,24],iconAnchor:[12,12]}),zIndexOffset:t?1000:400}).addTo(HMAP);
+  if(m.on)m.on('click',()=>mapInfo(x.k,x.ref,{day:x.day}));pts.push(x.ll)});
+ if(UI.me){try{L.circleMarker(UI.me,{radius:7,color:'#fff',weight:2.5,fillColor:'#2F80ED',fillOpacity:1}).addTo(HMAP)}catch(e){}}
+ const fit=()=>{try{HMAP.invalidateSize();if(!pts.length)return;if(pts.length===1)HMAP.setView(pts[0],13);else HMAP.fitBounds(L.latLngBounds(pts),{paddingTopLeft:[28,34],paddingBottomRight:[96,30],maxZoom:14})}catch(e){}hmDcLater()};fit();setTimeout(fit,80);setTimeout(hmDcLater,450);
+ if(HMAP.on){HMAP.on('zoomend',hmDcLater);HMAP.on('resize',hmDcLater)}};
+// Beschriftungen entzerren: Namen von heute zuerst (Unterkunft, Etappe, Ankunft, dann Ausflüge), dann T-Nummern, dann Folgetage.
+// Was sich überdecken würde, bleibt ausgeblendet, bis man hineinzoomt. T-Nummern zu kurzer Strecken entfallen (Linie bleibt).
+let HM_LB=[],HM_DCF=0;
+const hmDcLater=()=>{try{cancelAnimationFrame(HM_DCF)}catch(e){}HM_DCF=requestAnimationFrame(()=>{try{hmDeclut()}catch(e){}})};
+function hmDeclut(){const el=$('#hmap');if(!el||!HMAP||!HMAP.latLngToContainerPoint)return;const R=e=>e.getBoundingClientRect();
+ const ov=(a,b)=>a.left<b.right-1&&b.left<a.right-1&&a.top<b.bottom-1&&b.top<a.bottom-1;const kept=[];
+ const P=[...el.querySelectorAll('.hpn')];P.forEach(p=>{const i=p.querySelector('i');if(i)i.style.visibility=''});
+ const pin=P.map(p=>R(p.querySelector('b')||p));const rk=p=>({stay:0,stage:1,leg:2}[p.dataset.k]??3);
+ const box=R(el);const lab=p=>{const i=p.querySelector('i');if(!i)return;p.classList.remove('lf');let r=R(i);if(r.right>box.right-4&&R(p).left-r.width-8>box.left){p.classList.add('lf');r=R(i)}if(kept.some(o=>ov(o,r)))i.style.visibility='hidden';else kept.push(r)};
+ P.filter(p=>p.classList.contains('t')).sort((a,b)=>rk(a)-rk(b)).forEach(lab);
+ HM_LB.forEach(o=>{const e=o.m.getElement?o.m.getElement():o.m._icon;if(!e)return;e.style.visibility='';let px=0;try{const a=HMAP.latLngToContainerPoint(o.a),b=HMAP.latLngToContainerPoint(o.b);px=Math.hypot(a.x-b.x,a.y-b.y)}catch(x){}
+  if(px<64){e.style.visibility='hidden';return}
+  // Mitte belegt? Dann weiter vorn oder hinten auf der Strecke versuchen
+  const at=f=>{if(o.pp){try{return rdAt(o.pp,f)}catch(x){}}return [o.a[0]+(o.b[0]-o.a[0])*f,o.a[1]+(o.b[1]-o.a[1])*f]};
+  for(const f of [.5,.34,.66,.22,.78]){try{o.m.setLatLng(at(f))}catch(x){}
+   const parts=[...e.querySelectorAll('.c,.xl')].map(R).filter(r=>r.width);if(!parts.length)return;
+   const r={left:Math.min(...parts.map(x=>x.left)),right:Math.max(...parts.map(x=>x.right)),top:Math.min(...parts.map(x=>x.top)),bottom:Math.max(...parts.map(x=>x.bottom))};
+   if(!kept.some(k=>ov(k,r))&&!pin.some(k=>ov(k,r))){kept.push(r);return}}
+  try{o.m.setLatLng(at(.5))}catch(x){}e.style.visibility='hidden'});
+ P.filter(p=>!p.classList.contains('t')).forEach(lab)}
+function hmFilterSheet(){const P=hmPref();const M=mapPref();const t=(k,l,ico)=>`<button class="chip ${P[k]?'on':''}" data-a="hmT" data-k="${k}">${ic(ico,14)}${l}</button>`;
+ sheet(`<div class="sht">Karte Heute</div><div class="mut" style="margin:4px 0 6px">Was angezeigt wird</div>${lbl('Ebenen')}<div class="chips wrapc">${t('stay','Unterkunft','bed')}${t('tr','Transfers','route')}${t('ex','Ausflüge','pin')}${t('rs','Restaurants','food')}${t('idea','Ideen','bulb')}</div>
+ ${lbl('Zeitraum')}<div class="seg"><button class="${P.next?'':'on'}" data-a="hmNext" data-k="0">Nur heute</button><button class="${P.next?'on':''}" data-a="hmNext" data-k="1">Heute und 2 Tage</button></div>
+ ${lbl('Kartenstil')}<div class="seg">${Object.entries(TILES2).map(([k,v])=>`<button class="${M.tiles===k?'on':''}" data-a="hmStyle" data-k="${k}">${v.name}</button>`).join('')}</div>
+ <div class="small mut" style="margin:12px 2px 0;line-height:1.45">Transfers als Linie von → nach: gebucht durchgezogen, offen gestrichelt, Flüge dünn; der kleine Punkt markiert den Start. Folgetage blasser. Antippen öffnet Transfer, Unterkunft oder Ort. Der Kartenstil gilt für alle Karten der App.</div>`);UI.shRe={f:'hmFilterSheet',a:[]}}
+const hmRe=()=>{UI.keepY=true;render();hmFilterSheet()};
+Object.assign(window.KIA,{hmFilter:()=>hmFilterSheet(),hmT:(el)=>{const k=el.dataset.k;hmPrefSet(k,!hmPref()[k]);hmRe()},hmNext:(el)=>{hmPrefSet('next',el.dataset.k==='1');hmRe()},hmStyle:(el)=>{mapPrefSet('tiles',el.dataset.k);hmRe()}});
+// Vollbild der Heute-Karte: Ebenen-Knopf wie auf der Routenkarte
+vHmFull=(v0=>function(){const h=v0.apply(this,arguments);return h.replace('<div class="mtools bot">',`<div class="mtools bot"><button class="mtb" data-a="hmFilter" aria-label="Ebenen">${ic('layers',18)}</button>`)})(vHmFull);
+
+// ==== 0.93_73 · Live: Infos verschwinden, sobald die Kamera nicht mehr auf das gelesene Bild zeigt (kommen zurück, wenn man wieder hinhält) ·
+// sauberer Start (Kamera erst nutzen, wenn das Bild da ist; kein doppelter Start; im Hintergrund nicht neu starten, beim Zurückkommen automatisch weiter) ·
+// Bildruhe robuster (Rauschen bei wenig Licht und Helligkeitsregelung zählen nicht als Bewegung) · Hinweiszeile erklärt Pause / Weiter / Auslöser je Zustand ·
+// Nummern-Marker überdecken sich nicht mehr
+ueSample=function(v){const m=ueSample.m||(ueSample.m=document.createElement('canvas'));const c=ueSample.c||(ueSample.c=document.createElement('canvas'));
+ m.width=192;m.height=144;const gm=m.getContext('2d');gm.imageSmoothingEnabled=true;try{gm.imageSmoothingQuality='high'}catch(e){}gm.drawImage(v,0,0,192,144);
+ c.width=48;c.height=36;const g=c.getContext('2d',{willReadFrequently:true});g.imageSmoothingEnabled=true;try{g.imageSmoothingQuality='high'}catch(e){}g.drawImage(m,0,0,48,36);
+ const d=g.getImageData(0,0,48,36).data;const o=new Uint8Array(48*36);let s=0;for(let i=0;i<o.length;i++){o[i]=(d[i*4]*3+d[i*4+1]*4+d[i*4+2])>>3;s+=o[i]}o.mean=s/o.length;return o};
+// Unterschied zweier Bilder ohne allgemeine Helligkeitsänderung (Belichtung regelt nach)
+const lvDiff=(a,b)=>{if(!a||!b)return 1;const dm=(a.mean||0)-(b.mean||0);let s=0;for(let i=0;i<a.length;i++)s+=Math.abs(a[i]-b[i]-dm);return s/a.length/255};
+ueLoop=function(){if(UE_CAM.tm)clearInterval(UE_CAM.tm);UE_CAM.calm=0;UE_CAM.away=0;UE_CAM.steady=0;
+ UE_CAM.tm=setInterval(()=>{const U=UI.ue;const v=document.getElementById('ueV');if(!U||!U.live||U.mode!=='live'||!v||!v.videoWidth||v.readyState<2)return;const L=U.live;
+  if(!L.stopped&&(Date.now()-L.t0>60000||L.n>=20)){L.stopped=1;L.why=L.n>=20?'20 Bilder gelesen – Runde beendet':'Nach 60 Sekunden gestoppt';ueLiveUpd()}
+  if(L.frozen)return;const smp=ueSample(v);const mv=lvDiff(smp,UE_CAM.prev);UE_CAM.prev=smp;
+  // Zeigt die Kamera noch auf das gelesene Bild? Zwei Messungen hintereinander deutlich anders → Infos ausblenden; wieder ähnlich → einblenden
+  if(UE_CAM.done&&(L.labels||[]).length){const dd=lvDiff(smp,UE_CAM.done);if(dd>0.085)UE_CAM.away++;else if(dd<0.065)UE_CAM.away=0;const now=UE_CAM.away>=2?1:0;if(now!==(L.away||0)){L.away=now;ueLiveUpd()}}
+  if(mv>0.05){UE_CAM.steady=0;UE_CAM.calm=mv<0.1?UE_CAM.calm+1:0}else{UE_CAM.steady++;UE_CAM.calm++}
+  if(L.paused||L.stopped||L.busy||Date.now()-UE_CAM.last<2500)return;
+  // lesen, wenn das Bild ruhig ist – oder wenigstens 3 Sekunden ungefähr ruhig (Hand zittert, wenig Licht)
+  if(UE_CAM.steady<2&&UE_CAM.calm<5)return;if(UE_CAM.done&&lvDiff(smp,UE_CAM.done)<0.05)return;ueLiveAsk(v,smp)},600)};
+ueCamStop=(f0=>function(){UE_CAM.pend=0;UE_CAM.away=0;return f0.apply(this,arguments)})(ueCamStop);
+ueLiveAttach=async function(){const U=UI.ue;if(!U)return;U.live=U.live||{n:0,usd:0,labels:[],t0:Date.now(),paused:0,frozen:0,busy:0,stopped:0,err:''};const L=U.live;
+ if(!ueOn()){L.err='Live braucht Netz.';ueLiveUpd();return}if(!aiKey()){L.err='Für Live braucht es den Claude-Schlüssel (Einstellungen → KI).';ueLiveUpd();return}
+ if(!navigator.mediaDevices||!navigator.mediaDevices.getUserMedia){L.err='Kamera gibt es in diesem Browser nicht – „Foto“ nutzen.';ueLiveUpd();return}
+ if(document.hidden){L.stopped=1;L.bg=1;L.why='Kamera pausiert, weil die App im Hintergrund war';ueLiveUpd();return}
+ if(UE_CAM.pend)return;UE_CAM.pend=1;
+ try{if(!UE_CAM.stream){const s=await navigator.mediaDevices.getUserMedia({video:{facingMode:{ideal:'environment'},width:{ideal:1280},height:{ideal:960}},audio:false});
+   if(!UE_CAM.pend||UE_CAM.stream){try{s.getTracks().forEach(t=>t.stop())}catch(e){}if(!UE_CAM.pend)return}else UE_CAM.stream=s}}
+ catch(e){UE_CAM.pend=0;L.err=e&&e.name==='NotAllowedError'?'Kamera nicht erlaubt – in den Browser-Einstellungen freigeben oder „Foto“ nutzen.':'Kamera ging nicht – „Weiter“ versucht es neu, sonst „Foto“ nutzen.';ueLiveUpd();return}
+ if(!UI.ue||UI.ue.mode!=='live'){ueCamStop();return}
+ const v=document.getElementById('ueV');if(!v){UE_CAM.pend=0;return}if(v.srcObject!==UE_CAM.stream)v.srcObject=UE_CAM.stream;
+ // erst weiter, wenn wirklich Bilder kommen (sonst stimmen Größe und Ruhe-Erkennung nicht)
+ await new Promise(r=>{if(v.readyState>=2&&v.videoWidth)return r();const t=setTimeout(r,3000);const ok=()=>{clearTimeout(t);r()};v.addEventListener('loadeddata',ok,{once:true});v.addEventListener('playing',ok,{once:true})});
+ try{await v.play()}catch(e){}UE_CAM.pend=0;if(!UI.ue||UI.ue.live!==L)return;
+ L.err='';L.stopped=0;L.bg=0;L.frozen=0;L.away=0;L.t0=Date.now();UE_CAM.prev=null;ueLiveUpd();ueLoop();requestAnimationFrame(()=>ueLiveUpd());setTimeout(()=>ueLiveUpd(),400)};
+// zurück aus dem Hintergrund: Kamera von selbst wieder an
+document.addEventListener('visibilitychange',()=>{const U=UI.ue;if(document.hidden||!U||U.mode!=='live'||!U.live||!U.live.bg||UE_CAM.stream)return;U.live.n=0;ueLiveAttach()});
+ueLiveAsk=(f0=>async function(){const r=await f0.apply(this,arguments);const L=UI.ue&&UI.ue.live;if(L&&!L.err){L.away=0;UE_CAM.away=0;ueLiveUpd()}return r})(ueLiveAsk);
+ueLiveH=(f0=>function(){let h=f0.apply(this,arguments);h=h.replace(/<div class="uelh">[^<]*<\/div>/,'');const k='Als Foto</button></div>';const i=h.lastIndexOf(k);
+ return i<0?h:h.slice(0,i+k.length)+'<div class="uelh" id="ueLh2"></div>'+h.slice(i+k.length)})(ueLiveH);
+const LV_PLAY='<svg width="22" height="22" viewBox="0 0 24 24" fill="currentColor" style="display:block"><path d="M8 5.5v13l10.5-6.5z"/></svg>';
+ueLiveUpd=(f0=>function(){f0.apply(this,arguments);const U=UI.ue;if(!U||U.mode!=='live')return;const L=U.live||{};const gone=!!(L.away&&!L.frozen);
+ const lab=document.getElementById('ueLab');if(lab){lab.classList.remove('stale');lab.classList.toggle('gone',gone)}
+ const lst=document.getElementById('lvLst');if(lst&&gone&&lvView()==='list')lst.innerHTML=`<div class="lvempty">${L.busy?'<span class="spin"></span> Liest das neue Bild …':L.paused||L.stopped?'Anderes Bild im Blick – „Weiter“ liest es':'Kamera bewegt – ruhig auf den Text halten, dann liest es neu'}</div>`;
+ // Nummern nicht übereinander: überlappende nach links (am Rand nach rechts) versetzen
+ if(lab&&lvView()==='list'){const P=[];[...lab.querySelectorAll('.lvmk')].sort((a,b)=>parseFloat(a.style.top)-parseFloat(b.style.top)).forEach(m=>{let x=parseFloat(m.style.left),y=parseFloat(m.style.top);const W=lab.clientWidth||300;let g=0,dir=-1;
+   const hit=()=>P.some(p=>Math.abs(p.x-x)<30&&Math.abs(p.y-y)<30);while(hit()&&g++<8){x+=dir*31;if(x<14){x=parseFloat(m.style.left)+31;dir=1}if(x>W-14)break}P.push({x,y});m.style.left=Math.round(x)+'px'})}
+ // Auslöser zeigt, ob das Bild steht
+ const sh=document.querySelector('#ue .ueshut');if(sh){const fz=!!L.frozen;if(sh.classList.contains('on')!==fz||!sh.firstChild){sh.classList.toggle('on',fz);sh.innerHTML=fz?`<i>${LV_PLAY}</i>`:'<i></i>'}sh.setAttribute('aria-label',fz?'Zurück zur Kamera':'Bild festhalten und lesen')}
+ // Hinweiszeile: was die Knöpfe gerade bewirken
+ const h=document.getElementById('ueLh2');if(h)h.textContent=L.err&&!UE_CAM.stream?'':L.stopped?'„Weiter“ startet eine neue Runde (60 s, höchstens 20 Bilder)':L.frozen?'Standbild · Auslöser nochmal: zurück zur Kamera':L.paused?'Liest nichts Neues · „Weiter“ liest wieder von selbst':'Liest von selbst bei ruhigem Bild · Auslöser: Standbild'})(ueLiveUpd);
 // ==== /MODUL ui99.js ====
 // ---------- Start ----------
 applyTheme();
