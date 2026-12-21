@@ -2973,6 +2973,12 @@ html:not(.dark) #ue .uesign{box-shadow:0 0 0 1.5px #111214}
 #ue.live.lv-list .lvfz{left:26px}
 #ue .lvfz i{width:8px;height:8px;border-radius:4px;background:#7FD3C7}
 #ue .lvfz .spin{width:13px;height:13px;border-width:2px}
+/* ==== 0.93_78 · Dokumente ==== */
+.apti.ddtv{background:color-mix(in srgb,var(--trv) 15%,var(--card));color:var(--trv)}
+.ddg .apl.ddh{align-items:flex-start;padding-top:12px;padding-bottom:10px;min-height:0}
+.ddg .ddhx{display:flex;flex-direction:column;gap:3px;min-width:0;flex:1}
+.ddg .ddl1{display:flex;align-items:center;gap:8px}
+.ddg .ddh .ddsub{margin:0}
 /* ==== /CSS x99.css ==== */
 </style></head><body>
 <main id="main"></main>
@@ -3857,8 +3863,9 @@ function prCands(c){const out=[];S.stages.forEach((st,i)=>{if(st.gap||st.country
    Etappen-Assistent, KI-Zentrale. Arbeitet mit denselben Reisedaten wie 0.81.
    Vor der ersten Änderung eines Tages wird eine Tagessicherung angelegt.
    ====================================================== */
-const APP_VERSION='0.93_77';
+const APP_VERSION='0.93_78';
 const CHANGELOG=[
+ {v:'0.93_78',d:'21.12.2026',items:['Dokumente: Symbole wie in der Etappe – Bett bei der Unterkunft, Ort beim Ausflug, beim Transfer das Verkehrsmittel der Teilstrecke (z. B. „Bestätigung T9.2 · Flug“ mit Flugzeug)','Dokumente: Name bzw. Strecke steht direkt unter der Überschrift der Gruppe']},
  {v:'0.93_77',d:'21.12.2026',items:['Live-Übersetzen: Auto-Standbild – sobald das Bild kurz ruhig ist, bleibt genau dieses Bild stehen und wird gelesen; Übersetzungen und Linien sitzen dadurch genau. Kamera auf Neues → das Standbild geht weg und das Neue wird gelesen; zurück aufs alte Bild → es kommt ohne neues Lesen wieder. ▶ führt zur Kamera zurück, der Auslöser liest sofort','Zeige-Karte: Ziel (Name und Adresse) erscheint nur noch bei Sätzen, die sich darauf beziehen – „Zu diesem Hotel“, „Ich möchte dorthin“, „Hin und zurück“, „Wie lange dauert es?“; nicht mehr bei „Einverstanden“, „Mit Taxameter“, „Hier anhalten“ usw.','Zeige-Karte: Ortsangaben einheitlich – Name, darunter Art und Ort (z. B. „Eure Unterkunft · Siem Reap“), dann die Adresse ohne doppelte Orts- und Ländernamen; für den Fahrer ohne Land']},
  {v:'0.93_76',d:'21.12.2026',items:['Übersetzen → Foto: Nummern stehen in der Randspalte links oder rechts und zeigen mit feiner Linie auf den Text – nichts liegt mehr übereinander','Foto größer; Antippen öffnet es im Vollbild mit eigenem Zoom (zwei Finger, doppelt tippen), Nummern und Linien gehen mit, Nummer antippen zeigt die Übersetzung','Im Übersetzen-Fenster zoomt die Seite nicht mehr versehentlich mit zwei Fingern (das verschob die ganze Ansicht)','Nummer im Foto antippen springt zur Zeile in der Liste; Live-Liste verteilt die Nummern gleichmäßiger']},
  {v:'0.93_75',d:'21.12.2026',items:['Live-Übersetzen, Liste: Nummern stehen in der Randspalte – links oder rechts, je nachdem wo die Linie kürzer ist – und zeigen mit feiner Linie auf den Text','Live-Übersetzen, Etiketten: jedes Etikett sucht sich freien Platz um den Text, verdeckt möglichst keinen anderen Text und zeigt mit feiner Linie darauf','Ausgewählte Nummer: Linie leuchtet türkis']},
@@ -16189,6 +16196,16 @@ ueLiveUpd=(f0=>function(){f0.apply(this,arguments);const U=UI.ue;if(!U||U.mode!=
  const st=document.querySelector('#ueSt .tx');if(st&&!L.err&&!L.stopped){st.textContent=on?(L.busy?'Liest dieses Bild …':L.paused?'Standbild · pausiert':'Standbild · gelesen'):L.paused?'Pausiert · Auslöser liest trotzdem':L.empty?'Kein Text erkannt · auf Neues richten':L.liveReq?'Kamera · liest, wenn du auf Neues richtest':'Sucher · halte kurz ruhig'}
  const h=document.getElementById('ueLh2');if(h&&!(L.err&&!UE_CAM.stream))h.textContent=on?(L.busy?'Das Bild steht still, damit die Übersetzung genau sitzt':L.paused||L.stopped?'Liest nichts Neues von selbst · ▶ zur Kamera':'Auf Neues richten → liest von selbst · ▶ zur Kamera'):L.stopped?'„Weiter“ startet eine neue Runde · Auslöser liest sofort':L.paused?'Liest nichts von selbst · Auslöser liest dieses Bild':'Liest von selbst, sobald das Bild 1 Sekunde ruhig ist · Auslöser liest sofort';
  const sh=document.querySelector('#ue .ueshut');if(sh){if(sh.classList.contains('on')!==on||!sh.firstChild){sh.classList.toggle('on',on);sh.innerHTML=on?`<i>${LV_PLAY}</i>`:'<i></i>'}sh.setAttribute('aria-label',on?'Zurück zur Kamera':'Bild festhalten und lesen')}})(ueLiveUpd);
+
+// ==== 0.93_78 · Dokumente: Symbole wie in der Etappe – Unterkunft Bett, Ausflug Ort, Transfer das Verkehrsmittel der Teilstrecke (T9.2 · Flug);
+// Gruppenkopf mit Name/Strecke direkt unter der Überschrift
+atConf=(f0=>function(key){const R=f0.apply(this,arguments);const k=key[0],id=key.slice(2);const bk=`<span class="apti">${ic('book',16)}</span>`;
+ return R.map(h=>{let icn='book',tv=0,mn='';
+  if(k==='H')icn='bed';else if(k==='P')icn='pin';
+  else if(k==='T'){const m=/data-k="[^"]*:L(\d+)"/.exec(h);const st=S.stages[atSt(id)];const l=m&&st?legsOf(st)[+m[1]]:null;if(l){const M=MODES[l.mode]||MODES.car;icn=M[0];mn=M[1];tv=1}}
+  let o=h.replace(bk,`<span class="apti${tv?' ddtv':''}">${ic(icn,16)}</span>`);if(mn)o=o.replace(/(<span class="k2">)([^<]*)(<\/span>)/,(a,p,t,q)=>p+t+' · '+mn+q);return o})})(atConf);
+rqBack=(f0=>function(i,k){const h=f0.apply(this,arguments);if(k!=='d')return h;
+ return h.replace(/<div class="apl"><span class="apt">([^<]*)<\/span><span class="apn">(\d+)<\/span><\/div><div class="ddsub">([^<]*)<\/div>/g,(a,l,n,s)=>`<div class="apl ddh"><span class="ddhx"><span class="ddl1"><span class="apt">${l}</span><span class="apn">${n}</span></span><span class="ddsub">${s}</span></span></div>`)})(rqBack);
 // ==== /MODUL ui99.js ====
 // ---------- Start ----------
 applyTheme();
