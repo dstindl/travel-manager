@@ -2981,6 +2981,9 @@ html:not(.dark) #ue .uesign{box-shadow:0 0 0 1.5px #111214}
 .ddg .ddh .ddsub{margin:0}
 /* 0.93_79 · Infotexte für euch kursiv in Klammern */
 #zk .zk7in.zk7i{font-style:italic}
+/* 0.93_80 · Status-Symbole wie in der Route */
+.row .rqsti{display:flex;flex:none;align-self:center}
+.hnst svg{display:block;flex:none}
 /* ==== /CSS x99.css ==== */
 </style></head><body>
 <main id="main"></main>
@@ -3865,8 +3868,9 @@ function prCands(c){const out=[];S.stages.forEach((st,i)=>{if(st.gap||st.country
    Etappen-Assistent, KI-Zentrale. Arbeitet mit denselben Reisedaten wie 0.81.
    Vor der ersten Änderung eines Tages wird eine Tagessicherung angelegt.
    ====================================================== */
-const APP_VERSION='0.93_79';
+const APP_VERSION='0.93_80';
 const CHANGELOG=[
+ {v:'0.93_80',d:'21.12.2026',items:['Heute: Status-Symbole wie in der Route – im Tagesablauf, bei „Morgen“ und bei „Heute Nacht“ (offen gestrichelt, gebucht mit Haken, bezahlt gefüllt, ohne Buchung mit Strich) statt farbiger Punkte']},
  {v:'0.93_79',d:'21.12.2026',items:['Zeige-Karte: Infotexte nur für euch stehen kursiv in Klammern – z. B. „(Eure Unterkunft · Siem Reap)“, „(Landesschrift von Claude übertragen)“, beim Preis „(Das Gegenüber tippt den Preis unten ein …)“; Satz, Name und Adresse bleiben normal']},
  {v:'0.93_78',d:'21.12.2026',items:['Dokumente: Symbole wie in der Etappe – Bett bei der Unterkunft, Ort beim Ausflug, beim Transfer das Verkehrsmittel der Teilstrecke (z. B. „Bestätigung T9.2 · Flug“ mit Flugzeug)','Dokumente: Name bzw. Strecke steht direkt unter der Überschrift der Gruppe']},
  {v:'0.93_77',d:'21.12.2026',items:['Live-Übersetzen: Auto-Standbild – sobald das Bild kurz ruhig ist, bleibt genau dieses Bild stehen und wird gelesen; Übersetzungen und Linien sitzen dadurch genau. Kamera auf Neues → das Standbild geht weg und das Neue wird gelesen; zurück aufs alte Bild → es kommt ohne neues Lesen wieder. ▶ führt zur Kamera zurück, der Auslöser liest sofort','Zeige-Karte: Ziel (Name und Adresse) erscheint nur noch bei Sätzen, die sich darauf beziehen – „Zu diesem Hotel“, „Ich möchte dorthin“, „Hin und zurück“, „Wie lange dauert es?“; nicht mehr bei „Einverstanden“, „Mit Taxameter“, „Hier anhalten“ usw.','Zeige-Karte: Ortsangaben einheitlich – Name, darunter Art und Ort (z. B. „Eure Unterkunft · Siem Reap“), dann die Adresse ohne doppelte Orts- und Ländernamen; für den Fahrer ohne Land']},
@@ -15734,7 +15738,7 @@ const NX_K='auszeit27_nxhide';
 function hnCard(){try{const T=today();const cur=stageAt(iso(T));if(!cur||!cur.nights)return '';const i=cur.i;const st=S.stages[i];const h=st.stay||{};const p=byId(st.placeId);const k=Math.round((T-cur.from)/864e5)+1;
  const ok=h.status==='gebucht';const v=eurOf(h);const ll=typeof stageLL==='function'?stageLL(i):null;
  const sub=[cur.nights>1?`Nacht ${k} von ${cur.nights}`:'1 Nacht',h.name&&v?eur(v):'',k===1&&h.cin?'Check-in ab '+esc(h.cin):'',k===cur.nights&&h.cout?'Check-out morgen bis '+esc(h.cout):''].filter(Boolean).map(x=>`<span style="white-space:nowrap">${x}</span>`).join(' · ');
- const pill=ok?`<span class="hnst ok">${ic('check',12,2.8)}gebucht</span>`:`<span class="hnst open">noch offen</span>`;
+ const pill=ok?`<span class="hnst ok">${rqSt(rqBk(h),15)}${rqBk(h)==='bezahlt'?'bezahlt':'gebucht'}</span>`:`<span class="hnst open">${rqSt('offen',15)}noch offen</span>`;
  let acts='';if(h.name){const nav=ll&&okLL(ll)?`https://www.google.com/maps/dir/?api=1&destination=${ll[0]},${ll[1]}`:`https://www.google.com/maps/dir/?api=1&destination=${encodeURIComponent(h.name+' '+(h.addr||p?.name||''))}`;
   acts=`<a class="btn" href="${nav}" target="_blank" rel="noopener">${ic('nav',16)}Route</a><button class="btn" data-a="zkStay" data-k="${i}">${U70.ex}Zeigen</button>${h.doc?`<button class="btn" data-a="docOpen" data-k="${esc(st.id)}">${ic('book',16)}Buchung</button>`:h.link&&/^https?:\/\//.test(h.link)?`<a class="btn" href="${esc(h.link)}" target="_blank" rel="noopener">${ic('link',16)}Buchung</a>`:''}`}
  else acts=`<button class="btn p" data-a="hoOpen" data-k="${i}">${ic('spark',16,2.1)}Unterkunft suchen</button><button class="btn" data-a="stay" data-k="${i}">Eintragen</button>`;
@@ -16209,6 +16213,12 @@ atConf=(f0=>function(key){const R=f0.apply(this,arguments);const k=key[0],id=key
   let o=h.replace(bk,`<span class="apti${tv?' ddtv':''}">${ic(icn,16)}</span>`);if(mn)o=o.replace(/(<span class="k2">)([^<]*)(<\/span>)/,(a,p,t,q)=>p+t+' · '+mn+q);return o})})(atConf);
 rqBack=(f0=>function(i,k){const h=f0.apply(this,arguments);if(k!=='d')return h;
  return h.replace(/<div class="apl"><span class="apt">([^<]*)<\/span><span class="apn">(\d+)<\/span><\/div><div class="ddsub">([^<]*)<\/div>/g,(a,l,n,s)=>`<div class="apl ddh"><span class="ddhx"><span class="ddl1"><span class="apt">${l}</span><span class="apn">${n}</span></span><span class="ddsub">${s}</span></span></div>`)})(rqBack);
+
+
+// ==== 0.93_80 · Heute: Status-Symbole wie in der Route (offen = gestrichelter Kreis, gebucht = Kreis mit Haken, bezahlt = gefüllter Kreis mit Haken, ohne Buchung = Kreis mit Strich)
+dayItems=(f0=>function(){const L=f0.apply(this,arguments);try{L.forEach(x=>{if(x._c!=null&&x._j!=null){const st=S.stages[x._c];const l=st?legsOf(st)[x._j]:null;if(l){const k=rqBk(l);x.dot='st-'+k;x.s=String(x.s||'').replace(/· (gebucht|offen)$/,'· '+k)}}
+ else if(x.ll&&x.ll.id&&/data-a="place"/.test(x.a||'')){const p=x.ll;x.dot='st-'+(p.tt?rqBk(p.tt):'ohne')}})}catch(e){}return L})(dayItems);
+row=(r0=>function(o){if(o&&typeof o.dot==='string'&&o.dot.startsWith('st-')){const k=o.dot.slice(3);o=Object.assign({},o,{dot:null,right:(o.right||'')+`<span class="rqsti">${rqSt(k,18)}</span>`})}return r0.call(this,o)})(row);
 // ==== /MODUL ui99.js ====
 // ---------- Start ----------
 applyTheme();
