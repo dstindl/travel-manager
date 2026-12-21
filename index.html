@@ -3030,6 +3030,10 @@ html:not(.dark) #ue .uesign{box-shadow:0 0 0 1.5px #111214}
 .xbel{background:var(--card)!important;border:1px solid var(--line)!important;color:var(--ink)!important;padding:0 20px}
 .xbel svg{color:var(--ki)}
 .xbel.xdel,.xbel.xdel svg{color:var(--err)!important}
+/* 0.93_86 · Etappe unter dem Datum */
+.xv #xDst{display:flex;align-items:center;gap:5px}
+.xv #xDst:empty{display:none}
+.xv #xDst svg{flex:none;color:var(--ink3)}
 /* ==== /CSS x99.css ==== */
 </style></head><body>
 <main id="main"></main>
@@ -3914,8 +3918,9 @@ function prCands(c){const out=[];S.stages.forEach((st,i)=>{if(st.gap||st.country
    Etappen-Assistent, KI-Zentrale. Arbeitet mit denselben Reisedaten wie 0.81.
    Vor der ersten Änderung eines Tages wird eine Tagessicherung angelegt.
    ====================================================== */
-const APP_VERSION='0.93_85';
+const APP_VERSION='0.93_86';
 const CHANGELOG=[
+ {v:'0.93_86',d:'21.12.2026',items:['Neue Ausgabe: unter dem Datum steht die Etappe, die an diesem Tag aktiv ist (z. B. „Etappe 9 · Siem Reap · Nacht 1 von 8“) – ändert sich das Datum, ändert sich die Angabe mit']},
  {v:'0.93_85',d:'21.12.2026',items:['Neue Ausgabe aufgeräumt: Währung als Knopf im Betragsfeld (Pop-up mit der hier üblichen Währung zuerst), darunter gleich der Euro-Wert und Kurs; Kategorien als Kacheln mit Symbol; Datum und Status je in eigener Zeile, Status mit den Symbolen aus der Route','Neue Ausgabe: unten stehen die Ausgaben dieses Tages mit Summe – antippen zum Ändern, Papierkorb zum Löschen (mit Rückgängig); ändert sich das Datum, zeigt die Liste den neuen Tag','„Beleg“ und „Löschen“ in derselben Form wie „Speichern“']},
  {v:'0.93_84',d:'21.12.2026',items:['Karte im Hintergrund: Legende, Offline-Hinweis und Leisten der Karte scheinen nicht mehr durch Pop-ups wie „Neue Ausgabe“']},
  {v:'0.93_83',d:'21.12.2026',items:['Heute Nacht: Status-Symbol steht in der Hotelzeile vor dem Pfeil – genau in einer Linie mit den Symbolen im Tagesablauf']},
@@ -16295,11 +16300,11 @@ expSheet=function(n,draft){const isNew=n==null;const t=iso(today());const cc=xpC
  <div class="xeq" id="xEq"></div>
  <span class="xdl">Wofür</span><input class="fld" id="xTxt" placeholder="z. B. Abendessen" value="${esc(e.txt||'')}">
  <span class="xdl">Kategorie</span><div class="xcat" data-g="cat">${cats.map(c=>`<button type="button" class="${c===cat?'on':''}" data-a="seg" data-k="${esc(c)}">${ic(XP_CI[c]||'more',19)}<span>${esc(c)}</span></button>`).join('')}</div>
- <span class="xdl">Datum</span><input class="fld" id="xDate" type="date" value="${esc(e.date||t)}">
+ <span class="xdl">Datum</span><input class="fld" id="xDate" type="date" value="${esc(e.date||t)}"><div class="xeq" id="xDst"></div>
  <span class="xdl">Status</span><div class="xseg" data-g="paid"><button type="button" class="${e.paid===false?'on':''}" data-a="seg" data-k="0">${xpSv('offen')}offen</button><button type="button" class="${e.paid===false?'':'on'}" data-a="seg" data-k="1">${xpSv('bezahlt')}bezahlt</button></div>
  <div id="xDay"></div></div>
  ${btns(`<button class="btn p" style="flex:1" data-a="expSave">Speichern</button>`,isNew?`<button class="btn xbel" data-a="receipt">${ic('cam',17,2)}Beleg</button>`:`<button class="btn xbel xdel" data-a="expDel" data-k="${n}">${ic('trash',16)}Löschen</button>`)}`);
- xpHint();xpDay();const a=document.getElementById('xAmt');if(a)a.addEventListener('input',xpHint);const d=document.getElementById('xDate');if(d)d.addEventListener('change',xpDay);
+ xpHint();xpDay();xpStage();const a=document.getElementById('xAmt');if(a)a.addEventListener('input',xpHint);const d=document.getElementById('xDate');if(d){d.addEventListener('change',xpDay);d.addEventListener('change',xpStage)}
  if(isNew&&!draft)setTimeout(()=>document.getElementById('xAmt')?.focus(),250)};
 function xpCurPop(){const box=document.querySelector('#sheet .xamt');if(!box)return;const old=box.querySelector('.xpop');if(old){old.remove();return}const sel=gv('cur')||'EUR';const C=xpCurs(sel);
  box.insertAdjacentHTML('beforeend',`<div class="xpop">${C.list.map(c=>`<button type="button" class="${c===sel?'on':''}" data-a="xpCurSet" data-k="${c}"><b>${c}</b><span class="sp">${esc((CUR_INFO[c]||[])[1]||c)}</span>${c===C.def?'<small>hier üblich</small>':c===C.loc?'<small>Landeswährung</small>':''}${c===sel?ic('check',15,2.6):''}</button>`).join('')}</div>`)}
@@ -16310,6 +16315,13 @@ Object.assign(window.KIA,{xpCur:()=>xpCurPop(),
   if(UI.f&&UI.f.n!=null){if(UI.f.n===k){closeSheet();render();UI.undo=()=>{S.expenses.splice(k,0,e);save();render()};toast(`Ausgabe gelöscht. <button class="tb" data-a="undo">Rückgängig</button>`,6000);return}if(UI.f.n>k)UI.f.n--}
   render();xpDay();UI.undo=()=>{S.expenses.splice(k,0,e);if(UI.f&&UI.f.n!=null&&UI.f.n>=k)UI.f.n++;save();render();xpDay()};
   toast(`Ausgabe gelöscht: ${esc(e.txt||e.cat||'')} ${fmtCur(numOf(e.amt),e.cur||'EUR')}. <button class="tb" data-a="undo">Rückgängig</button>`,6000)}});
+
+// 0.93_86 · Neue Ausgabe: unter dem Datum steht die Etappe, die an diesem Tag aktiv ist
+function xpStage(){const el=document.getElementById('xDst');if(!el)return;const d=fv('xDate');if(!d){el.textContent='';return}
+ const ds=stagesDated().filter(x=>!x.gap);let tx='';const c=stageAt(d);
+ if(c){const no=stageNo()[S.stages[c.i].id];const k=Math.round((pd(d)-c.from)/864e5)+1;tx=`Etappe ${no} · ${pname(S.stages[c.i])}${c.nights>1?` · Nacht ${k} von ${c.nights}`:c.nights===1?' · 1 Nacht':''}`}
+ else if(ds.length&&d<iso(ds[0].from))tx='vor der Reise';else if(ds.length&&d>=iso(ds[ds.length-1].to))tx=d===iso(ds[ds.length-1].to)?'Abreisetag':'nach der Reise';
+ el.innerHTML=tx?`${ic('pin',12,2.2)}<span>${esc(tx)}</span>`:''}
 // ==== /MODUL ui99.js ====
 // ---------- Start ----------
 applyTheme();
