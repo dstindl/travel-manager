@@ -3770,8 +3770,9 @@ function prCands(c){const out=[];S.stages.forEach((st,i)=>{if(st.gap||st.country
    Etappen-Assistent, KI-Zentrale. Arbeitet mit denselben Reisedaten wie 0.81.
    Vor der ersten Änderung eines Tages wird eine Tagessicherung angelegt.
    ====================================================== */
-const APP_VERSION='0.93_70';
+const APP_VERSION='0.93_71';
 const CHANGELOG=[
+ {v:'0.93_71',d:'21.12.2026',items:['Tagesablauf und „Als Nächstes“: Teilstrecken eines Transfers stehen jetzt in ihrer Reihenfolge (T8.1 → T8.2 → T8.3) – auch wenn nur eine davon eine Uhrzeit hat']},
  {v:'0.93_70',d:'21.12.2026',items:['Heute neu geordnet: Reisehinweise, Wetter, Als Nächstes, Heute Nacht, Tagesablauf, Morgen – die Karte ganz unten; überall gleicher Abstand zwischen den Karten','Neu auf Heute: „Heute Nacht“ mit der Unterkunft und ihrem Status (gebucht/noch offen), Check-in, Preis und Route, Zeigen, Buchung – noch nicht gebucht: Unterkunft suchen oder eintragen','„Als Nächstes“ lässt sich mit ✕ ausblenden – beim nächsten Punkt erscheint die Karte wieder','Testmodus-Leiste antippen öffnet direkt Einstellungen → Testmodus','Übersetzen aufgeräumt: eine Sprachleiste mit Tauschen, eine Karte mit eurem Text oben und der Übersetzung darunter; übersetzt von selbst nach kurzer Tipp-Pause; „Zeigen“ öffnet die große Ansicht für das Gegenüber','Zeige-Karte im gleichen Aufbau: oben Deutsch für euch, unten Landessprache für den Fahrer; „Zeigen“ öffnet die große weiße Ansicht mit sehr großem Text']},
  {v:'0.93_69',d:'20.12.2026',items:['Zeige-Karte klarer getrennt: oben ein helles Schild nur mit dem, was der Fahrer lesen soll (Satz, Name, Adresse in Landesschrift), darunter „Für euch · auf Deutsch“ mit Satz, Unterkunft und Adresse aus euren Daten. Vollbild zeigt nur das Schild, hell auch im Dunkelmodus. Gilt überall: Unterkunft, Ausflug, Restaurant, Notfall, Preis, Bestellung und Übersetzen – dort steht die Übersetzung ebenfalls als Schild, Rückübersetzung und Aussprache darunter „für euch“','Kräftige Schrift für Khmer, Thai, Laotisch, Singhalesisch und Birmanisch – einmal mit Netz geladen, danach auch offline']},
  {v:'0.93_68',d:'20.12.2026',items:['Neu: Übersetzen – fünfte Kachel auf Heute. Text (tippen oder diktieren, mit Rückübersetzung, Vorlesen, Zeigen, Merken, Antwort anhören), Foto (Speisekarte, Schild, Zettel: Nummern im Bild, Preise in Euro, Gerichte wählen → „Bestellung zeigen“ oder „Als Ausgabe“) und Live (Kamera liest Schilder bei ruhigem Bild, höchstens 20 Bilder bzw. 60 Sekunden je Runde)','Kacheln auf Heute etwas kleiner; Tagesausgabe klein unter „Ausgabe“','Zeige-Karte aufgeräumt: Karte oben mit Vorlesen, Vollbild und Drehen; Reiter Sätze · Eigener Satz · Preis; Sätze in Gruppen, gemerkte Sätze an einer Stelle']},
@@ -15732,6 +15733,13 @@ zkRender=function(){const e=document.getElementById('zk');const Z=UI.zk;if(!e||!
 KIA.zkCopy=(f0=>async function(){const Z=UI.zk;if(Z&&!Z.tgt){const v=zkPhrase(Z).v;if(!v)return;try{await navigator.clipboard.writeText(v);toast('Kopiert.')}catch(e){toast('Kopieren ging nicht.')}return}return f0.apply(this,arguments)})(KIA.zkCopy);
 // Aus Übersetzen geöffnet: „Verkleinern“ führt zurück zu Übersetzen
 KIA.zkFullX=(f0=>function(){const Z=UI.zk;if(Z&&Z.fromUe&&Z.full){KIA.zkX();return}return f0.apply(this,arguments)})(KIA.zkFullX);
+
+// ==== 0.93_71 · Tagesablauf und „Als Nächstes“: Teilstrecken in T-Reihenfolge (T8.1 → T8.2 → T8.3), auch wenn nur einige eine Uhrzeit haben ====
+dayItems=function(t){const out=[];const ds=stagesDated();ds.forEach(d=>{if(d.gap)return;const st=S.stages[d.i];const L=[];legsOf(st).forEach((l,j)=>{const ld=l.date||iso(d.from);if(ld===t){const I=trInfo(d,null,j);L.push({time:l.dep||'',icn:(MODES[l.mode]||MODES.car)[0],t:`${I.from} → ${I.to}`,s:`${trLabel(st,j)} · ${(MODES[l.mode]||MODES.car)[1]} · ${l.status==='gebucht'?'gebucht':'offen'}`,dot:l.status==='gebucht'?'g':'',a:`data-a="leg" data-k="${d.i}" data-j="${j}"`,nav:I.to,_c:d.i,_j:j})}});
+  // Teilstrecke ohne Uhrzeit: direkt hinter die vorherige mit Uhrzeit, sonst direkt vor die nächste
+  L.forEach((x,k)=>{if(x.time){x._k=x.time;return}const pv=L.slice(0,k).reverse().find(y=>y.time);const nx=L.slice(k+1).find(y=>y.time);x._k=pv?pv.time:nx?nx.time:'99'});out.push(...L)});
+ S.places.forEach(p=>{if(p.planned===t&&p.role!=='anchor')out.push({time:p.time||'',icn:'pin',t:p.name,s:`Ausflug ${excNo(p)}${p.tt?.status==='gebucht'?' · gebucht':''}${(k=>k>=0&&typeof lvTxt==='function'&&lvTxt(p,k)?' · '+lvTxt(p,k)+' ab Unterkunft':'')(exStageIdx(p))}`,dot:p.tt?.status==='gebucht'?'g':'n',a:`data-a="place" data-k="${p.id}"`,ll:p})});
+ return out.sort((a,b)=>(a._k||a.time||'99').localeCompare(b._k||b.time||'99')||((a._c!=null?a._c:1e9)-(b._c!=null?b._c:1e9))||((a._j||0)-(b._j||0)))};
 // ==== /MODUL ui99.js ====
 // ---------- Start ----------
 applyTheme();
