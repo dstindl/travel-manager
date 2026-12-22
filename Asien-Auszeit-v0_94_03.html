@@ -3996,8 +3996,9 @@ function prCands(c){const out=[];S.stages.forEach((st,i)=>{if(st.gap||st.country
    Etappen-Assistent, KI-Zentrale. Arbeitet mit denselben Reisedaten wie 0.81.
    Vor der ersten Änderung eines Tages wird eine Tagessicherung angelegt.
    ====================================================== */
-const APP_VERSION='0.94_02';
+const APP_VERSION='0.94_03';
 const CHANGELOG=[
+ {v:'0.94_03',d:'22.12.2026',items:['Unterkunft: Die Kosten stehen jetzt über den Dokumenten, direkt unter der Buchung']},
  {v:'0.94_02',d:'22.12.2026',items:['Geld und Medien: Die Zahlen rechts stehen jetzt in der Mitte der Zeile, auf einer Höhe mit Symbol und Pfeil']},
  {v:'0.94_01',d:'22.12.2026',items:['Ruhigere Zeilen in Geld, Dokumente, Medien, „Fotos und Videos hinzufügen“ und Reise-Film: keine Bubbles mehr in der zweiten Zeile, sondern einfacher Text wie in der Route','Dokumente: fertig oder offen zeigt jetzt ein Symbol rechts – dasselbe wie in der Route']},
  {v:'0.94_00',d:'22.12.2026',items:['Medien aufgeräumt: „Zuletzt“ entfällt, Etappen, Tage, Ausflüge und Videos stehen überall in Reise-Reihenfolge','„Fotos“ ist jetzt zum Ansehen da: je Etappe eine Reihe Vorschau, Ausflüge und Transfers als Zeilen darunter','Bearbeitet wird nur noch in der geöffneten Etappe: eine große Karte mit Etappe, Ausflügen und Transfers, jeder Teil mit eigenem +. „Auswählen“, „Abspielen“ und „Mehr“ oben, Transfer-Fotos brauchen kein eigenes Fenster mehr','Kleines Film-Symbol auf jedem Foto und Video, das im Reise-Film vorkommt – statt Zahlen und ✕']},
@@ -13795,7 +13796,7 @@ function atInsAfter(h,labs,ins){for(const lab of labs){const p=h.indexOf(`<span 
 // Inhaltskarten von Transfer und Unterkunft – dieselben Bausteine für die Etappen-Seite und die Rückseite der Etappenkarte in der Route
 trBoxes=(f0=>function(i){let h=f0.apply(this,arguments);try{const st=S.stages[i];if(!st||typeof h!=='string'||h.includes('atbox'))return h;const has=legsOf(st).length;const key='T:'+st.id;if(!has&&!atOn(key).length)return h;
   const lg=h.lastIndexOf('<div class="card apc apleg"');const o=has>1&&lg>=0?atInsAt(h,lg,atBox(key)):atInsAfter(h,has?['Buchung','Strecke']:['Noch kein Transfer','Kein Transfer nötig'],atBox(key));h=o||h+atBox(key)}catch(e){console.warn('Dokumente',e)}return h})(trBoxes);
-stBoxes=(f0=>function(i){let h=f0.apply(this,arguments);try{const st=S.stages[i];if(!st||!st.stay||!st.stay.name||typeof h!=='string'||h.includes('atbox'))return h;const o=atInsAfter(h,['Buchung'],atBox('H:'+st.id));if(o)h=o}catch(e){console.warn('Dokumente',e)}return h})(stBoxes);
+stBoxes=(f0=>function(i){let h=f0.apply(this,arguments);try{const st=S.stages[i];if(!st||!st.stay||!st.stay.name||typeof h!=='string'||h.includes('atbox'))return h;const o=atInsAfter(h,['Kosten','Buchung'],atBox('H:'+st.id));if(o)h=o}catch(e){console.warn('Dokumente',e)}return h})(stBoxes);
 // „Dokument anhängen“ auch im Menü „Mehr“ (Transfer, Unterkunft, Ausflug)
 const atMenuRow=key=>row({icn:'clip',t:'Dokument anhängen',s:'Foto, Screenshot oder PDF – ohne KI',a:`data-a="atAdd" data-t="${esc(key)}"`});
 const atMenuAdd=key=>{const c=$('#sheet .card');if(!c||c.querySelector('[data-a=atAdd]'))return;const d=c.querySelector('.row.del, .row [style*="--err"]');const x=d&&d.closest('.row');if(x)x.insertAdjacentHTML('beforebegin',atMenuRow(key));else c.insertAdjacentHTML('beforeend',atMenuRow(key))};
