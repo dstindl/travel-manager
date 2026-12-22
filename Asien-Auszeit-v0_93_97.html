@@ -3990,8 +3990,9 @@ function prCands(c){const out=[];S.stages.forEach((st,i)=>{if(st.gap||st.country
    Etappen-Assistent, KI-Zentrale. Arbeitet mit denselben Reisedaten wie 0.81.
    Vor der ersten Änderung eines Tages wird eine Tagessicherung angelegt.
    ====================================================== */
-const APP_VERSION='0.93_96';
+const APP_VERSION='0.93_97';
 const CHANGELOG=[
+ {v:'0.93_97',d:'22.12.2026',items:['Behoben: „Medien“ zeigte nach dem Hinzufügen weiter „Noch keine Fotos“. Neue Fotos erscheinen jetzt sofort – auch nach „Zuordnen“ und dem Abgleich vom zweiten Handy']},
  {v:'0.93_96',d:'22.12.2026',items:['Neu: „Medien“ fasst Fotos, Videos und Reise-Film zusammen – über die Kachel in der Übersicht und das Film-Symbol in der Route','Fotos nach Etappen, Tagen, Ausflügen oder in der Reihenfolge des Films, Videos auf einer eigenen Seite','Verschieben: lange drücken und ziehen, auch in eine andere Etappe oder zu einem Ausflug. „Verschieben“ in der Auswahl zeigt alle Ziele als Liste – auch in den Foto-Fenstern der Etappen','Der Reise-Film nutzt weiterhin dieselben Fotos und Videos in derselben Reihenfolge','„Abspielen“: Diashow im Vollbild mit Fotos und Videos']},
  {v:'0.93_95',d:'22.12.2026',items:['Dokumentencenter: Die Listen nennen nur noch Unterkunft, Transfer oder Ausflug – ein Klick zeigt alle Dokumente dazu, mit Anhängen, Einlesen und dem Weg zur Seite. Das gilt auch für „Als Nächstes gebraucht“ und die Suche','Der Einstieg zählt je Eintrag, z. B. „10 von 17“ Transfers mit Dokument','Behoben: Über den Vorschaubildern lag noch ein Symbol']},
  {v:'0.93_94',d:'22.12.2026',items:['Neu: Dokumentencenter – alle Bestätigungen und Anhänge an einem Ort. Oben steht, was als Nächstes bzw. heute gebraucht wird, darunter Reiseunterlagen, Unterkünfte, Transfers und Ausflüge mit Status; dazu Anhängen, Einlesen und eine Suche über Name, Hotel, Strecke, Anbieter und Code','Fehlende Dokumente: Die App zeigt, was gebucht ist, aber noch kein Dokument hat – antippen zum Anhängen, Einlesen oder „Kein Dokument nötig“','Neu: Reiseunterlagen – Reisepass, Versicherung, Führerschein, Impfpass, eigene Unterlagen und die Einreise je Land aus der Checkliste, mit Gültigkeit und Warnung vor dem Ablauf. In der unverschlüsselten Sicherungsdatei sind sie nicht enthalten','Übersicht: Das Karussell mit Dokumente, Reise geprüft und Checklisten steht jetzt direkt unter den Resttagen, unterwegs unter den Schnellzugriffen']},
@@ -17093,7 +17094,7 @@ function mpMain(){const A=mpAll();const [a,b]=mpC(A);UI.mpL=null;let h=gxPage('M
   h+=gxHd('Zuletzt',gxNote('neueste zuerst'))+`<div class="card mpst"><div class="mpsr">${N.slice(0,12).map(m=>mdThumb(m,0)).join('')}</div></div>`
   +`<div class="card y0c" style="margin-top:12px">${gxRow('data-a="mpGo" data-v="f"','img','Fotos',String(a),[gxB(`${on} von ${G.length} ${G.length===1?'Etappe':'Etappen'}`,'ok','check'),off?gxB(off+' ohne Fotos'):'',R.lost.length?gxB(R.lost.length+' ohne Etappe','wn'):''])}${gxRow('data-a="mpGo" data-v="v"','play','Videos',String(b),[gxB(b?`zusammen ${fmtSec(mpSec(A.filter(m=>m.k==='v')))} Min.`:'noch keine')])}</div>`}
  else h+=`<div class="card"><div class="empty small">Noch keine Fotos. „Hinzufügen“ legt Fotos und Videos zu einer Etappe, einem Ausflug oder einem Transfer. „Zuordnen“ macht das für viele auf einmal.</div></div>`;
- h+=`<button class="card mpfb" data-a="page" data-k="film"><span class="mppo"><b>Asien-Auszeit 2027</b>${ic('play',15,2.2)}</span><span class="sp"><b>Reise-Film</b><small>${F.P?`≈ ${fmtSec(F.P.total)} Min. · `:''}${F.s.size?`${F.s.size} ${F.s.size===1?'Foto oder Video':'Fotos und Videos'}`:'noch ohne Fotos'}</small><span class="y0bs" id="mpFO">${mpOutB()}</span></span>${gxCh()}</button>`;
+ h+=`<button class="card mpfb" data-a="page" data-k="film"><span class="mppo"><b>Asien-Auszeit 2027</b>${ic('play',15,2.2)}</span><span class="sp"><b>Reise-Film</b><small>${F.P?`≈ ${fmtSec(F.P.total)} Min. · `:''}${F.s.size?mdCnt(A.filter(m=>F.s.has(m.id))):'noch ohne Fotos'}</small><span class="y0bs" id="mpFO">${mpOutB()}</span></span>${gxCh()}</button>`;
  if(W.length)h+=`<button class="card x9wn" data-a="gsMobAsk">${gxI('wifi')}<span class="sp"><b>${W.length} ${W.length===1?'wartet':'warten'} auf WLAN</b><small>${esc(gsPendCnt(W))} · volle Größe für das andere Handy</small></span>${gxCh()}</button>`;
  setTimeout(mpOutChk,0);return h}
 // Gibt es schon ein fertiges Video auf diesem Handy?
@@ -17104,7 +17105,12 @@ locLabel=(l0=>function(l){const t=l&&l.stack&&l.stack[l.stack.length-1];if(t&&t.
 // Kachel im Karussell der Übersicht
 function mpTile(){const A=mpAll();return `<button class="card mc" data-a="page" data-k="media"><div style="color:var(--acc)">${ic('img',18)}</div><div>Medien</div><div class="small mut">${A.length?mdCnt(A):'Fotos und Film'}</div></button>`}
 // Seite markieren (Auswählen und Ziehen gelten nur hier und in den Foto-Fenstern), Auswahl nach dem Zeichnen wieder zeigen
-render=(r0=>function(){const r=r0.apply(this,arguments);try{const t=UI.stack[UI.stack.length-1];const m=$('#main');const on=!!t&&t.k==='media';m.classList.toggle('mppg',on);m.classList.toggle('mpfi',on&&t.v==='f'&&mpX().f==='fi');if(on||MS.sel)msPaint()}catch(e){console.warn('Medien',e)}return r})(render);
+render=(r0=>function(){const r=r0.apply(this,arguments);try{const t=UI.stack[UI.stack.length-1];const m=$('#main');const on=!!t&&t.k==='media';if(on)UI.mpSig=mpSig();m.classList.toggle('mppg',on);m.classList.toggle('mpfi',on&&t.v==='f'&&mpX().f==='fi');if(on||MS.sel)msPaint()}catch(e){console.warn('Medien',e)}return r})(render);
+
+// Fotos geändert (hinzugefügt, zugeordnet, vom zweiten Handy), während die Seite offen ist – auch unter einem Fenster: neu zeichnen
+const mpSig=()=>mpAll().map(m=>[m.id,m.sid,m.xid||'',m.ord??'',m.film===false?0:1,m.a??'',m.b??'',m.cap||''].join('~')).join('|');
+function mpLive(){clearTimeout(UI.mpT);UI.mpT=setTimeout(()=>{const t=UI.stack[UI.stack.length-1];if(!t||t.k!=='media')return;if(MS.d)return mpLive();if(UI.mpSig!==mpSig()){UI.keepY=true;render()}},60)}
+save=(s0=>function(){const r=s0.apply(this,arguments);try{const t=UI.stack[UI.stack.length-1];if(t&&t.k==='media')mpLive()}catch(e){}return r})(save);
 
 // ---------- Verschieben: Ziel aus der Liste wählen (Etappe, Ausflug, Transfer) ----------
 const mpAt=(sid,xid)=>{const st=S.stages.find(s=>s.id===sid);if(!st)return '';if(xid===MD_RET)return 'Rückreise';return xid===MD_TR?'Transfer nach '+mpNm(st):xid&&byId(xid)?dcTx(byId(xid).name):mpNm(st)};
@@ -17126,8 +17132,8 @@ function mvDo(el){const V=UI.mv;const st=S.stages[+el.dataset.k];if(!V||!st)retu
 function msShow(id,y){if(sheetOpen()||!$('#main.mppg'))return;const t=document.querySelector(`#main .mdth[data-k="${id}"]`);if(!t)return;const r=t.getBoundingClientRect();if(r.top<120||r.bottom>innerHeight-90)window.scrollBy({top:r.top-(y!=null?Math.max(140,Math.min(innerHeight-200,y-40)):innerHeight*.35),behavior:'instant'});t.classList.add('mpnw');setTimeout(()=>t.classList.remove('mpnw'),1300)}
 // im Foto-Fenster: „Andere Etappe …“ unter „Gehört zu“
 document.addEventListener('change',e=>{const t=e.target;if(!t||t.id!=='mdTo'||t.value!=='__mv')return;const b=document.querySelector('#sheet [data-a=mdSave]');const m=b&&mdAll().find(x=>x.id===b.dataset.k);if(!m)return;const c=fv('mdCap');if(c)m.cap=c.slice(0,80);else delete m.cap;save();mvSheet([m.id])});
-// nach dem Hinzufügen von der Fotos-Seite aus dort bleiben
-mdBack=(b0=>function(sid,xid){if(UI.mdRet==='none'){UI.mdRet=null;if(sheetOpen())closeSheet();UI.keepY=true;render();return}return b0.apply(this,arguments)})(mdBack);
+// nach dem Hinzufügen von der Fotos-Seite aus dort bleiben; sonst die Seite unter dem Foto-Fenster auffrischen (Anzahl in Übersicht, Route, Film)
+mdBack=(b0=>function(sid,xid){if(UI.mdRet==='none'){UI.mdRet=null;if(sheetOpen())closeSheet();UI.keepY=true;render();return}const r=b0.apply(this,arguments);UI.keepY=true;render();return r})(mdBack);
 
 // ---------- Zurück (Android): erst Diashow, großes Foto oder Auswahl beenden, dann die Seite ----------
 // wird vom Zurück-Handler zuerst gefragt; true = erledigt, die Seite bleibt
