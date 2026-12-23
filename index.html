@@ -3139,6 +3139,9 @@ body.zmon{overflow:hidden}body.zmon #nav{z-index:62}.zmbg{position:fixed;inset:0
 @keyframes zmf{from{opacity:0}}@keyframes zmu{from{opacity:0;transform:translateY(14px) scale(.97)}}@media (prefers-reduced-motion:reduce){.zmbg,.zm{animation:none}}#zmw.na .zmbg,#zmw.na .zm{animation:none}
 .zmq{display:flex;align-items:center;gap:10px;width:calc(100% - 28px);margin:14px;padding:0 5px 0 14px;height:46px;border:1.5px solid var(--ki);border-radius:14px;color:var(--ink2);font-size:max(8px,calc(14px - var(--fsd,0px)));font-weight:400;box-sizing:border-box;text-align:left}.zmq .i{color:var(--ki);display:flex}.zmq .b{margin-left:auto;width:34px;height:34px;border-radius:10px;background:var(--ki);color:var(--kit);display:flex;align-items:center;justify-content:center;flex:none}.zmq:active{background:var(--kis)}
 .zmc{font-size:max(8px,calc(11.5px - var(--fsd,0px)));font-weight:700;letter-spacing:.07em;text-transform:uppercase;color:var(--ink2);padding:13px 16px 0;border-top:1px solid var(--line2)}.zmg{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));padding:0 6px}
+.zmu{display:flex;padding:0 6px}.zmsw{flex:none;width:75%;min-width:0;position:relative;padding-bottom:12px;border-right:1px solid var(--line2);box-sizing:border-box}.zmu>.zmt{flex:1;min-width:0}
+.zms{display:flex;overflow-x:auto;overscroll-behavior-x:contain;scroll-snap-type:x mandatory;scrollbar-width:none;touch-action:pan-x;outline:none}.zms::-webkit-scrollbar{display:none}.zms .zmt{flex:0 0 33.3333%;min-width:0;box-sizing:border-box}.zms .zmt:nth-child(3n+1){scroll-snap-align:start}
+.zmd{position:absolute;left:50%;bottom:0;transform:translateX(-50%);display:flex;gap:5px;padding:4px 14px 10px}.zmd i{width:5px;height:5px;border-radius:3px;background:var(--ink3);opacity:.45;transition:width .15s}.zmd i.on{width:14px;background:var(--ink2);opacity:1}.zmt i b{font-size:max(8px,calc(14px - var(--fsd,0px)));font-weight:700;font-variant-numeric:tabular-nums}
 .zmt{display:flex;flex-direction:column;align-items:center;gap:7px;padding:11px 2px 14px;font-size:max(8px,calc(12px - var(--fsd,0px)));font-weight:500;line-height:1.2;color:var(--ink);text-align:center;border-radius:12px}.zmt i{width:40px;height:40px;border-radius:12px;background:color-mix(in srgb,var(--ink) 8%,transparent);display:flex;align-items:center;justify-content:center;font-style:normal}.zmt.p i{background:color-mix(in srgb,var(--acc) 16%,transparent);color:var(--acc)}.zmt.e i{background:color-mix(in srgb,var(--err) 16%,transparent);color:var(--err)}.zmt:active i{background:color-mix(in srgb,var(--ink) 18%,transparent)}
 /* Anzeigefehler */
 html #ue .ue7bar button:not(.sw){padding:0 4px;gap:4px;font-size:max(8px,calc(14px - var(--fsd,0px)))}html #ue .ue7pill{font-size:max(8px,calc(13px - var(--fsd,0px)));gap:8px;padding:0 10px;white-space:nowrap}
@@ -4028,8 +4031,9 @@ function prCands(c){const out=[];S.stages.forEach((st,i)=>{if(st.gap||st.country
    Etappen-Assistent, KI-Zentrale. Arbeitet mit denselben Reisedaten wie 0.81.
    Vor der ersten Änderung eines Tages wird eine Tagessicherung angelegt.
    ====================================================== */
-const APP_VERSION='0.94_09';
+const APP_VERSION='0.94_10';
 const CHANGELOG=[
+ {v:'0.94_10',d:'23.12.2026',items:['Menü › Unterwegs lässt sich nach links wischen: Etappe, Karte, Übersetzen, Taxi, Umrechnen und Essen. SOS bleibt rechts immer sichtbar','„Etappe“ öffnet die heutige, vor der Reise die nächste Etappe. „Karte“ zeigt unterwegs heute und die nächsten Tage, vorher die Karte der nächsten Etappe']},
  {v:'0.94_09',d:'23.12.2026',items:['Menü: Zurück aus einer Funktion führt jetzt in das offene Menü, erst das nächste Zurück schließt es. Nach dem Speichern oder Übernehmen geht es direkt zur Seite']},
  {v:'0.94_08',d:'23.12.2026',items:['Neues zentrales Menü: Der mittlere Knopf heißt jetzt „Menü“ und öffnet Claude, Medien, Dokumente, Checklisten, Reise-Film, Einlesen, Foto, Ort, Ausgabe, Übersetzen, Taxi, Umrechnen und Notfall auf einen Blick','Langes Drücken auf „Menü“ öffnet direkt Claude. ✕, die Zurück-Taste oder ein Tipp daneben schließt das Menü','„+“ in Route und Orte entfällt, alles davon steht im Menü unter „Hinzufügen“','Übersetzen: „Vietnamesisch“ passt jetzt in die Sprachzeile']},
  {v:'0.94_07',d:'23.12.2026',items:['Reise-Film › Kapitel: je Land drei Gruppen zum Aufklappen – Etappen, Ausflüge und Transfers. Überall steht, wie viele Fotos hinterlegt sind','Ein Tipp auf eine Etappe, einen Ausflug oder Transfer springt direkt zu den Medien; Zurück führt an dieselbe Stelle der Kapitel','Medien › Tage: Ausflüge stehen immer direkt unter ihrer Etappe. Es gelten nur noch die Zeiträume aus der Route']},
@@ -17494,18 +17498,24 @@ Object.assign(IC,{zmgrid:'<rect x="4" y="4" width="6.6" height="6.6" rx="1.8"/><
 const ZM_G=[
  ['Öffnen','',[['img','Medien','page','media'],['clip','Dokumente','page','docs'],['list','Checklisten','page','chk'],['film','Reise-Film','page','film']]],
  ['Hinzufügen','p',[['book','Einlesen','plusBk'],['cam','Foto','shAuto'],['pin','Ort','addPlace'],['wallet','Ausgabe','expense']]],
- ['Unterwegs','',[['tr','Übersetzen','ueOpen'],['car','Taxi','zmTaxi'],['trf','Umrechnen','conv'],['alert','Notfall','nfOpen','','e']]]];
-const zmIc=(k,s)=>k==='tr'&&typeof UE_I!=='undefined'?UE_I.tr(s):ic(k,s,1.9);
+ // wischbar, zwei Seiten zu je drei; SOS steht fest daneben
+ ['Unterwegs','',[['st','Etappe','zmStage'],['map','Karte','zmMap'],['tr','Übersetzen','ueOpen'],['car','Taxi','zmTaxi'],['trf','Umrechnen','conv'],['food','Essen','rsNear']],['alert','SOS','nfOpen','','e']]];
+const zmIc=(k,s)=>{if(k==='st'){const i=zkNowStage(),st=S.stages[i];return `<b>${st&&stageNo()[st.id]||'–'}</b>`}return k==='tr'&&typeof UE_I!=='undefined'?UE_I.tr(s):ic(k,s,1.9)};
+const zmT=([i,n,a,k,x],c)=>`<button class="zmt ${x||c||''}" data-zm="${a}" data-zk="${k||''}"><i>${zmIc(i,20)}</i><span>${n}</span></button>`;
 // Knopf in der Menüleiste (wird bei jedem Zeichnen neu gesetzt)
 function zmNav(){const o=!!UI.zm;return `<button class="nv kin zmb${o?' op':''}" data-a="zm" aria-haspopup="dialog" aria-expanded="${o}" aria-label="${o?'Menü schließen':'Menü öffnen, lange drücken für Claude'}"><div class="kib">${o?ic('x',22,2.2):ic('zmgrid',23,2)}</div>${o?'Schließen':'Menü'}</button>`}
 function zmBtn(){const b=document.querySelector('#nav .zmb');if(b)b.outerHTML=zmNav()}
 function zmH(){return `<div class="zmbg" data-a="zmX"></div><div class="zm" role="dialog" aria-modal="true" aria-label="Menü">
  <button class="zmq" data-zm="ki"><span class="i">${ic('spark',17,2)}</span><span>Frag Claude zur Reise …</span><span class="b">${ic('chev',17,2.3)}</span></button>
- ${ZM_G.map(([t,c,L])=>`<div class="zmc">${t}</div><div class="zmg">${L.map(([i,n,a,k,x])=>`<button class="zmt ${x||c}" data-zm="${a}" data-zk="${k||''}"><i>${zmIc(i,20)}</i><span>${n}</span></button>`).join('')}</div>`).join('')}</div>`}
+ ${ZM_G.map(([t,c,L,F])=>F?`<div class="zmc">${t}</div><div class="zmu"><div class="zmsw"><div class="zms" tabindex="-1">${L.map(x=>zmT(x,c)).join('')}</div><button class="zmd" data-a="zmPg" aria-label="Weitere Funktionen">${Array.from({length:Math.ceil(L.length/3)},()=>'<i></i>').join('')}</button></div>${zmT(F,c)}</div>`:`<div class="zmc">${t}</div><div class="zmg">${L.map(x=>zmT(x,c)).join('')}</div>`).join('')}</div>`}
+// wischbare Reihe: Punkte zeigen die Seite; nach Zurück steht sie wieder dort, wo getippt wurde
+const zmPgN=s=>Math.round(s.scrollLeft/Math.max(1,s.clientWidth));
+function zmDots(){const s=document.querySelector('.zms');if(!s)return;UI.zmSc=s.scrollLeft;const n=zmPgN(s);document.querySelectorAll('.zmd i').forEach((e,k)=>e.classList.toggle('on',k===n))}
+function zmStrip(back){const s=document.querySelector('.zms');if(!s)return;s.scrollLeft=back?UI.zmSc||0:0;zmDots();s.addEventListener('scroll',zmDots,{passive:true})}
 // Verlauf: Seite → Menü {zm:1} → Funktion. Der Menü-Eintrag bleibt beim Öffnen einer Funktion liegen, Zurück landet dadurch wieder im offenen Menü.
 // Andere Einträge übernehmen oft den aktuellen Stand; die Marke zm darf dabei nicht mitwandern.
 let ZM_P=0;{const p0=history.pushState;history.pushState=function(s,...a){if(s&&s.zm&&!ZM_P){s=Object.assign({},s);delete s.zm}return p0.call(history,s,...a)}}
-function zmShow(back){UI.zm=1;const d=document.createElement('div');d.id='zmw';if(back)d.className='na';d.innerHTML=zmH();document.body.appendChild(d);d.style.setProperty('--zmb',$('#nav').offsetHeight+'px');document.body.classList.add('zmon');zmBtn();themeSync()}
+function zmShow(back){UI.zm=1;const d=document.createElement('div');d.id='zmw';if(back)d.className='na';d.innerHTML=zmH();document.body.appendChild(d);d.style.setProperty('--zmb',$('#nav').offsetHeight+'px');document.body.classList.add('zmon');zmStrip(back);zmBtn();themeSync()}
 function zmOpen(){if(UI.zm||sheetOpen()||UI.stack.length||!ready())return;navSaveY();ZM_P=1;try{history.pushState(Object.assign({},history.state||{},{zm:1}),'')}catch(e){}ZM_P=0;zmShow()}
 // nur ausblenden (der Verlauf ist schon zurück oder wird vom Aufrufer behandelt)
 function zmHide(){if(!UI.zm)return;UI.zm=0;const d=document.getElementById('zmw');if(d)d.remove();document.body.classList.remove('zmon');zmBtn();themeSync()}
@@ -17517,7 +17527,10 @@ function zmRun(a,k){const b=document.createElement('button');b.dataset.a=a;if(k)
 function zmKi(){const f=()=>{const q=$('#kiq');if(q&&aiKey())q.focus()};if(UI.tab==='ki'&&!UI.stack.length)return UI.zm?zmClose(f):f();zmRun('tab','ki');f()}
 // Taxi: aktuelle bzw. nächste Unterkunft dem Fahrer zeigen, ohne Unterkunft nur die Fahrsätze
 function zmTaxi(){const i=zkNowStage();if(i<0)return toast('Noch keine Etappe in der Route.');const t=zkTgtStay(i);zkOpen(t?{cty:t.cty,tgt:t}:{cty:S.stages[i].country})}
-Object.assign(window.KIA,{zm:()=>{if(UI.zmLp){UI.zmLp=0;return}UI.zm?zmClose():zmOpen()},zmX:()=>zmClose(),zmTaxi:()=>zmTaxi()});
+// Etappe: heutige, vor der Reise die nächste. Karte: unterwegs heute und die nächsten Tage, sonst die Karte dieser Etappe
+function zmStage(){const i=zkNowStage();if(i<0)return toast('Noch keine Etappe in der Route.');openStage(i)}
+function zmMap(){if(onTrip()&&hmTargets().length)return go('home',[{k:'hmap'}]);const st=S.stages[zkNowStage()];const f=st&&mapTarget({dataset:{k:'S:'+st.id}});go(UI.tab,[f?{k:'map',f}:{k:'map'}])}
+Object.assign(window.KIA,{zmStage:()=>zmStage(),zmMap:()=>zmMap(),zmPg:()=>{const s=document.querySelector('.zms');if(!s)return;const n=Math.ceil(s.children.length/3);s.scrollTo({left:(zmPgN(s)+1)%n*s.clientWidth,behavior:'smooth'})},zm:()=>{if(UI.zmLp){UI.zmLp=0;return}UI.zm?zmClose():zmOpen()},zmX:()=>zmClose(),zmTaxi:()=>zmTaxi()});
 mpPop=(p0=>function(){if(UI.zm){zmHide();return true}return p0.apply(this,arguments)})(mpPop);
 // sobald eine Funktion erscheint (Pop-up, Seite, Übersetzen, Taxi), macht das Menü Platz; sein Verlaufseintrag bleibt darunter
 sheet=(s0=>function(){if(UI.zm)zmHide();return s0.apply(this,arguments)})(sheet);
