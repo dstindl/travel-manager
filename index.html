@@ -3136,7 +3136,7 @@ html:not(.dark) #ue .uesign{box-shadow:0 0 0 1.5px #111214}
 .nv.kin.zmb.op{color:var(--ink2)}.zmb.op .kib{background:color-mix(in srgb,var(--ink) 14%,var(--card));color:var(--ink)}
 body.zmon{overflow:hidden}body.zmon #nav{z-index:62}.zmbg{position:fixed;inset:0;z-index:60;background:rgba(20,22,23,.4);touch-action:none;animation:zmf .16s}html.dark .zmbg{background:rgba(0,0,0,.58)}
 .zm{position:fixed;left:14px;right:14px;bottom:calc(var(--zmb,88px) + 14px);z-index:61;max-width:460px;margin:0 auto;max-height:calc(100dvh - var(--zmb,88px) - 40px - env(safe-area-inset-top));overflow-y:auto;overscroll-behavior:contain;box-sizing:border-box;background:var(--card);border:1px solid var(--line);border-radius:22px;box-shadow:0 14px 44px rgba(0,0,0,.35);color:var(--ink);transform-origin:50% 100%;animation:zmu .18s cubic-bezier(.2,.8,.2,1)}
-@keyframes zmf{from{opacity:0}}@keyframes zmu{from{opacity:0;transform:translateY(14px) scale(.97)}}@media (prefers-reduced-motion:reduce){.zmbg,.zm{animation:none}}
+@keyframes zmf{from{opacity:0}}@keyframes zmu{from{opacity:0;transform:translateY(14px) scale(.97)}}@media (prefers-reduced-motion:reduce){.zmbg,.zm{animation:none}}#zmw.na .zmbg,#zmw.na .zm{animation:none}
 .zmq{display:flex;align-items:center;gap:10px;width:calc(100% - 28px);margin:14px;padding:0 5px 0 14px;height:46px;border:1.5px solid var(--ki);border-radius:14px;color:var(--ink2);font-size:max(8px,calc(14px - var(--fsd,0px)));font-weight:400;box-sizing:border-box;text-align:left}.zmq .i{color:var(--ki);display:flex}.zmq .b{margin-left:auto;width:34px;height:34px;border-radius:10px;background:var(--ki);color:var(--kit);display:flex;align-items:center;justify-content:center;flex:none}.zmq:active{background:var(--kis)}
 .zmc{font-size:max(8px,calc(11.5px - var(--fsd,0px)));font-weight:700;letter-spacing:.07em;text-transform:uppercase;color:var(--ink2);padding:13px 16px 0;border-top:1px solid var(--line2)}.zmg{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));padding:0 6px}
 .zmt{display:flex;flex-direction:column;align-items:center;gap:7px;padding:11px 2px 14px;font-size:max(8px,calc(12px - var(--fsd,0px)));font-weight:500;line-height:1.2;color:var(--ink);text-align:center;border-radius:12px}.zmt i{width:40px;height:40px;border-radius:12px;background:color-mix(in srgb,var(--ink) 8%,transparent);display:flex;align-items:center;justify-content:center;font-style:normal}.zmt.p i{background:color-mix(in srgb,var(--acc) 16%,transparent);color:var(--acc)}.zmt.e i{background:color-mix(in srgb,var(--err) 16%,transparent);color:var(--err)}.zmt:active i{background:color-mix(in srgb,var(--ink) 18%,transparent)}
@@ -4028,8 +4028,9 @@ function prCands(c){const out=[];S.stages.forEach((st,i)=>{if(st.gap||st.country
    Etappen-Assistent, KI-Zentrale. Arbeitet mit denselben Reisedaten wie 0.81.
    Vor der ersten Änderung eines Tages wird eine Tagessicherung angelegt.
    ====================================================== */
-const APP_VERSION='0.94_08';
+const APP_VERSION='0.94_09';
 const CHANGELOG=[
+ {v:'0.94_09',d:'23.12.2026',items:['Menü: Zurück aus einer Funktion führt jetzt in das offene Menü, erst das nächste Zurück schließt es. Nach dem Speichern oder Übernehmen geht es direkt zur Seite']},
  {v:'0.94_08',d:'23.12.2026',items:['Neues zentrales Menü: Der mittlere Knopf heißt jetzt „Menü“ und öffnet Claude, Medien, Dokumente, Checklisten, Reise-Film, Einlesen, Foto, Ort, Ausgabe, Übersetzen, Taxi, Umrechnen und Notfall auf einen Blick','Langes Drücken auf „Menü“ öffnet direkt Claude. ✕, die Zurück-Taste oder ein Tipp daneben schließt das Menü','„+“ in Route und Orte entfällt, alles davon steht im Menü unter „Hinzufügen“','Übersetzen: „Vietnamesisch“ passt jetzt in die Sprachzeile']},
  {v:'0.94_07',d:'23.12.2026',items:['Reise-Film › Kapitel: je Land drei Gruppen zum Aufklappen – Etappen, Ausflüge und Transfers. Überall steht, wie viele Fotos hinterlegt sind','Ein Tipp auf eine Etappe, einen Ausflug oder Transfer springt direkt zu den Medien; Zurück führt an dieselbe Stelle der Kapitel','Medien › Tage: Ausflüge stehen immer direkt unter ihrer Etappe. Es gelten nur noch die Zeiträume aus der Route']},
  {v:'0.94_06',d:'23.12.2026',items:['Zuordnen: „Automatisch“ steht jetzt überall oben – beim Zuordnen einzelner oder mehrerer Fotos, unter „Noch zuordnen“ und beim Prüfen. Erkannt wird nach Aufnahmezeit und, wenn im Foto enthalten, nach Ort; mit Rückgängig','Medien › Tage zeigt jetzt die Reisetage aus der Route statt des Aufnahmedatums: Ausflüge am geplanten Tag, Transfers am Reisetag, Etappen in ihrem Zeitraum. Nach Ländern, beim Öffnen zugeklappt','Abspielen: unter jedem Foto steht der Reisetag aus der Route','Einzelnes Foto: Das Datum der Datei heißt jetzt „aufgenommen“']},
@@ -17501,8 +17502,11 @@ function zmBtn(){const b=document.querySelector('#nav .zmb');if(b)b.outerHTML=zm
 function zmH(){return `<div class="zmbg" data-a="zmX"></div><div class="zm" role="dialog" aria-modal="true" aria-label="Menü">
  <button class="zmq" data-zm="ki"><span class="i">${ic('spark',17,2)}</span><span>Frag Claude zur Reise …</span><span class="b">${ic('chev',17,2.3)}</span></button>
  ${ZM_G.map(([t,c,L])=>`<div class="zmc">${t}</div><div class="zmg">${L.map(([i,n,a,k,x])=>`<button class="zmt ${x||c}" data-zm="${a}" data-zk="${k||''}"><i>${zmIc(i,20)}</i><span>${n}</span></button>`).join('')}</div>`).join('')}</div>`}
-function zmOpen(){if(UI.zm||sheetOpen()||UI.stack.length||!ready())return;UI.zm=1;const d=document.createElement('div');d.id='zmw';d.innerHTML=zmH();document.body.appendChild(d);d.style.setProperty('--zmb',$('#nav').offsetHeight+'px');document.body.classList.add('zmon');zmBtn();
- try{history.pushState(Object.assign({},history.state||{},{zm:1}),'')}catch(e){}themeSync()}
+// Verlauf: Seite → Menü {zm:1} → Funktion. Der Menü-Eintrag bleibt beim Öffnen einer Funktion liegen, Zurück landet dadurch wieder im offenen Menü.
+// Andere Einträge übernehmen oft den aktuellen Stand; die Marke zm darf dabei nicht mitwandern.
+let ZM_P=0;{const p0=history.pushState;history.pushState=function(s,...a){if(s&&s.zm&&!ZM_P){s=Object.assign({},s);delete s.zm}return p0.call(history,s,...a)}}
+function zmShow(back){UI.zm=1;const d=document.createElement('div');d.id='zmw';if(back)d.className='na';d.innerHTML=zmH();document.body.appendChild(d);d.style.setProperty('--zmb',$('#nav').offsetHeight+'px');document.body.classList.add('zmon');zmBtn();themeSync()}
+function zmOpen(){if(UI.zm||sheetOpen()||UI.stack.length||!ready())return;navSaveY();ZM_P=1;try{history.pushState(Object.assign({},history.state||{},{zm:1}),'')}catch(e){}ZM_P=0;zmShow()}
 // nur ausblenden (der Verlauf ist schon zurück oder wird vom Aufrufer behandelt)
 function zmHide(){if(!UI.zm)return;UI.zm=0;const d=document.getElementById('zmw');if(d)d.remove();document.body.classList.remove('zmon');zmBtn();themeSync()}
 // schließen und danach fn ausführen: erst den eigenen Verlaufseintrag abbauen, damit Zurück später genau eine Ebene geht
@@ -17510,18 +17514,29 @@ function zmClose(fn){if(!UI.zm)return;zmHide();let done=0;const run=()=>{if(done
  if(!(history.state&&history.state.zm)){run();return}window.addEventListener('popstate',on);setTimeout(run,400);NAV.ignore++;history.back()}
 // vorhandene Aktion so auslösen, als wäre ihr Knopf getippt worden
 function zmRun(a,k){const b=document.createElement('button');b.dataset.a=a;if(k)b.dataset.k=k;b.style.display='none';document.body.appendChild(b);b.click();b.remove()}
-function zmKi(){if(UI.tab!=='ki'||UI.stack.length)zmRun('tab','ki');const q=$('#kiq');if(q&&aiKey())q.focus()}
+function zmKi(){const f=()=>{const q=$('#kiq');if(q&&aiKey())q.focus()};if(UI.tab==='ki'&&!UI.stack.length)return UI.zm?zmClose(f):f();zmRun('tab','ki');f()}
 // Taxi: aktuelle bzw. nächste Unterkunft dem Fahrer zeigen, ohne Unterkunft nur die Fahrsätze
 function zmTaxi(){const i=zkNowStage();if(i<0)return toast('Noch keine Etappe in der Route.');const t=zkTgtStay(i);zkOpen(t?{cty:t.cty,tgt:t}:{cty:S.stages[i].country})}
 Object.assign(window.KIA,{zm:()=>{if(UI.zmLp){UI.zmLp=0;return}UI.zm?zmClose():zmOpen()},zmX:()=>zmClose(),zmTaxi:()=>zmTaxi()});
 mpPop=(p0=>function(){if(UI.zm){zmHide();return true}return p0.apply(this,arguments)})(mpPop);
-// öffnet sich von selbst ein Pop-up oder eine andere Seite (Teilen, Erinnerung), macht das Menü Platz
+// sobald eine Funktion erscheint (Pop-up, Seite, Übersetzen, Taxi), macht das Menü Platz; sein Verlaufseintrag bleibt darunter
 sheet=(s0=>function(){if(UI.zm)zmHide();return s0.apply(this,arguments)})(sheet);
-go=(g0=>function(){if(UI.zm){zmHide();NAV.repl=true}return g0.apply(this,arguments)})(go);
+go=(g0=>function(){if(UI.zm)zmHide();return g0.apply(this,arguments)})(go);
+zkOpen=(z0=>function(){const r=z0.apply(this,arguments);if(UI.zm&&document.getElementById('zk'))zmHide();return r})(zkOpen);
+ueOpen=(u0=>function(){const r=u0.apply(this,arguments);if(UI.zm&&document.getElementById('ue'))zmHide();return r})(ueOpen);
+// Zurück auf dem Menü-Eintrag: Android-Zurück und ✕ zeigen wieder das Menü. Ist die Funktion erledigt (z. B. Ausgabe gespeichert), geht es direkt zur Seite.
+let ZM_IG=false,ZM_X=true;const ZM_CL=/^(close|shBack|shCancel|shCloseAll|shX|ueX|zkX|uezX|wzX|back)$/;
+// schließt die App selbst (history.back/go), ist das keine Zurück-Taste
+{let T=0;['back','go'].forEach(k=>{const f0=history[k];history[k]=function(...a){ZM_IG=true;clearTimeout(T);T=setTimeout(()=>{ZM_IG=false},1500);return f0.apply(history,a)}})}
+document.addEventListener('click',e=>{const t=e.target;if(!t||!t.closest||e.isTrusted===false&&!t.closest('#sheet,#zk,#ue'))return;const b=t.closest('[data-a]');ZM_X=t.id==='shade'||!b||ZM_CL.test(b.dataset.a)},true);
+goBack=(b0=>function(){ZM_X=true;return b0.apply(this,arguments)})(goBack); // ✕ und Zurück-Knopf der Seiten
+{let y=0;document.addEventListener('pointerdown',e=>{y=e.clientY},true);document.addEventListener('pointerup',e=>{if(e.clientY-y>40)ZM_X=true},true)}
+window.addEventListener('popstate',()=>{const s=history.state,self=ZM_IG;ZM_IG=false;if(!s||!s.zm||UI.zm||sheetOpen()||document.getElementById('zk')||document.getElementById('ue')||UI.stack.length)return;
+ if(self&&!ZM_X){NAV.ignore++;history.back();return}zmShow(1)});
 themeSync=(t0=>function(){if(!UI.zm)return t0.apply(this,arguments);try{const bg=getComputedStyle(document.documentElement).getPropertyValue('--bg').trim()||'#F6F5F1';const c=thMix(bg,isDark()?'#000000':'#141617',isDark()?.58:.4);document.querySelectorAll('meta[name=theme-color]').forEach(x=>x.setAttribute('content',c))}catch(e){}})(themeSync);
 // Kacheln und die übrigen Reiter, solange das Menü offen ist
 document.addEventListener('click',e=>{if(!UI.zm)return;const t=e.target.closest('[data-zm]');const n=t?null:e.target.closest('#nav .nv:not(.zmb)');if(!t&&!n)return;e.preventDefault();e.stopPropagation();
- if(n){const k=n.dataset.k;return zmClose(()=>{if(UI.tab!==k)zmRun('tab',k)})}const a=t.dataset.zm,k=t.dataset.zk;zmClose(()=>a==='ki'?zmKi():zmRun(a,k))},true);
+ if(n){const k=n.dataset.k;return zmClose(()=>{if(UI.tab!==k)zmRun('tab',k)})}const a=t.dataset.zm;a==='ki'?zmKi():zmRun(a,t.dataset.zk)},true);
 document.addEventListener('keydown',e=>{if(e.key==='Escape'&&UI.zm)zmClose()});
 // langes Drücken auf „Menü“ → Claude
 {let T=0,x=0,y=0;const off=()=>{clearTimeout(T);T=0};
