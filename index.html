@@ -3261,6 +3261,17 @@ html.dark .kcx{box-shadow:0 6px 22px rgba(0,0,0,.35)}
 .kctm input{height:38px;border:1px solid var(--line);border-radius:10px;background:var(--bg);color:var(--ink);font-family:inherit;font-size:max(8px,calc(14px - var(--fsd,0px)));padding:0 10px}
 html.dark .kctm input{color-scheme:dark}
 .kcwt{width:100%;border:0;background:transparent;outline:none;resize:vertical;color:var(--ink);font-family:inherit;font-size:max(8px,calc(14px - var(--fsd,0px)));line-height:1.5;display:block}
+/* 0.94_18 · Treffer im Chat, fertige Fragen */
+.kcpr{display:flex;flex-direction:column;align-items:flex-end;flex:none;text-align:right}
+.kcpr b{font-size:max(8px,calc(13px - var(--fsd,0px)));font-weight:600;font-variant-numeric:tabular-nums;white-space:nowrap}
+.kcpr small{font-size:max(8px,calc(11px - var(--fsd,0px)));color:var(--ink3);white-space:nowrap}
+.kcqd p+p{margin-top:6px}
+.kcqb a.kcap{display:inline-flex;align-items:center;text-decoration:none}
+.kcrf{display:flex;border-top:1px solid var(--line2)}
+.kcrf button{flex:1;height:44px;background:none;border:0;color:var(--ink2);font-family:inherit;font-size:max(8px,calc(13px - var(--fsd,0px)));font-weight:500}
+.kcrf button+button{border-left:1px solid var(--line2)}
+.kcwu{width:100%;height:44px;border:0;background:transparent;outline:none;color:var(--ink);font-family:inherit;font-size:max(8px,calc(14px - var(--fsd,0px)))}
+.kcsc{flex-shrink:1}
 /* ==== /CSS x99.css ==== */
 </style></head><body>
 <main id="main"></main>
@@ -4145,8 +4156,9 @@ function prCands(c){const out=[];S.stages.forEach((st,i)=>{if(st.gap||st.country
    Etappen-Assistent, KI-Zentrale. Arbeitet mit denselben Reisedaten wie 0.81.
    Vor der ersten Änderung eines Tages wird eine Tagessicherung angelegt.
    ====================================================== */
-const APP_VERSION='0.94_17';
+const APP_VERSION='0.94_18';
 const CHANGELOG=[
+ {v:'0.94_18',d:'23.12.2026',items:['Claude-Chat sucht jetzt selbst: Unterkünfte, Transfers, Ausflüge und Restaurants mit denselben Suchen wie in der App. Die Treffer stehen mit Preis im Chat, mit Begründung zum Aufklappen und „Übernehmen“','„Nimm die zweite“ oder „Welche empfiehlst du?“ geht direkt nach einer Suche','Fertige Fragen zum Antippen, passend zum Stand der Reise: offene Unterkünfte und Transfers, freie Tage, Einreise, unterwegs auch für heute. Die Glühbirne neben der Eingabe zeigt alle','Neuer Chat: Hotels, Transfers, Ausflüge und Essen direkt für eine Etappe suchen, auf Wunsch mit eigenem Hinweis']},
  {v:'0.94_17',d:'23.12.2026',items:['Claude bietet Ausflüge, Restaurants und Änderungen jetzt sofort zum Übernehmen an, ohne Nachfragen. Bei Entscheidungen erscheinen Antworten zum Antippen','Restaurants landen in der Restaurantliste der Etappe, nicht mehr als Ausflug. Vor dem Übernehmen wählt ihr Tag und Uhrzeit','Claude kennt jetzt die Funktionen der App und führt direkt hin, z. B. zur Hotelsuche oder zum Transfervergleich','Vorschläge landen in der richtigen Etappe: Die App prüft die Entfernung','„+“ › „Was Claude über euch weiß“: Vorlieben eintragen, gilt für alle Chats. „Merk dir …“ geht auch','Günstiger: Nur die letzten Fragen gehen mit, der Reiseplan wird zwischengespeichert, Websuche nur bei Bedarf. Oben stehen die Kosten des Chats']},
  {v:'0.94_16',d:'23.12.2026',items:['Wetter: Der gewählte Tag ist über die ganze Spalte markiert und mit heute vorbelegt, vor der Reise mit dem ersten Tag der Etappe','Tippt ihr einen anderen Tag an, zeigt „Stündlich“ diesen Tag von 0 bis 23 Uhr. Antippen geht auf der ganzen Spalte']},
  {v:'0.94_15',d:'23.12.2026',items:['Claude ist jetzt ein Chat: Verlauf von oben nach unten, Eingabe fest unten, neuer Chat und frühere Chats oben rechts. Chats bleiben auf dem Handy','Vorschläge stehen direkt in der Antwort: einzeln oder alle übernehmen, mit „Rückgängig“ zurücknehmen, Antippen öffnet die Etappe','Claude kann mehr im Plan ändern: Etappen einfügen, verschieben und entfernen (nur ohne Buchung), Uhrzeit eines Ausflugs setzen, Ausflug aus dem Plan nehmen, Ausgabe erfassen','„+“ im Chat: Foto oder Screenshot mitschicken, Buchung einlesen, alle Aufgaben. Daneben wählt ihr, worum es geht: ganze Reise, Land oder Etappe','„Reise geprüft“ in der Übersicht öffnet die Hinweise im Chat, ihr könnt direkt dazu nachfragen']},
@@ -17814,7 +17826,7 @@ shBarFix=(f0=>function(){const r=f0.apply(this,arguments);try{shKopf()}catch(e){
 // Vorschläge stehen in der Antwort und lassen sich einzeln übernehmen und zurücknehmen.
 Object.assign(IC,{kcn:'<path d="M12 3H5a2 2 0 0 0-2 2v14a2 2 0 0 0 2 2h14a2 2 0 0 0 2-2v-7"/><path d="M18.375 2.625a1 1 0 0 1 3 3l-9.013 9.014a2 2 0 0 1-.853.505l-2.873.84a.5.5 0 0 1-.62-.62l.84-2.873a2 2 0 0 1 .506-.852z"/>',kch:'<path d="M3 12a9 9 0 1 0 9-9 9.75 9.75 0 0 0-6.74 2.74L3 8"/><path d="M3 3v5h5M12 7v5l4 2"/>',aup:'<path d="m5 12 7-7 7 7M12 19V5"/>',kst:'<rect x="7" y="7" width="10" height="10" rx="2" fill="currentColor"/>'});
 const KC_K='auszeit27_achats',KC_ID='auszeit27_achatid',KC_UN={};
-const KC_T=['addEx','addFood','nights','exDate','chkAdd','chkDone','legMode','exTime','exDel','addStage','moveStage','delStage','exp','know','open'];
+const KC_T=['addEx','addFood','nights','exDate','chkAdd','chkDone','legMode','exTime','exDel','addStage','moveStage','delStage','exp','know','open','search','take'];
 const KC_SYS=`Du bist der Reiseassistent in der privaten Planungs-App „Asien-Auszeit 2027“ von zwei Reisenden aus Deutschland.
 
 STIL
@@ -17826,13 +17838,16 @@ GLEICH ANBIETEN STATT NACHFRAGEN
 - Nennst du einen Ausflug, ein Restaurant oder eine sinnvolle Änderung, hänge die passende Aktion sofort an, auch wenn niemand darum bittet. Frag nie „Soll ich das eintragen?“ oder „Welcher Tag?“. Die App zeigt zu jeder Aktion „Übernehmen“, Tag und Uhrzeit wählen die beiden dort selbst.
 - Ist kein Tag genannt, lass date weg. Nie einen Platzhalter erfinden. Bei einem Tagesplan setzt du date und time selbst.
 - Sollst du etwas auswählen („zwei Restaurants“, „das beste“), wähle selbst.
-- Kannst du etwas nicht selbst ändern, die App aber schon (Hotel suchen, Verbindungen vergleichen, Buchung einlesen), biete mit "open" den direkten Weg an.
+- Die App hat vier eigene Suchen mit echten Angeboten: Unterkünfte, Verbindungen, Ausflüge, Restaurants. Geht es um konkrete Hotels, Preise oder Verbindungen, nutze immer "search" statt selbst Namen, Preise oder Abfahrten zu nennen. Hat der Nutzer danach gefragt, setze "start":true, dann läuft die Suche sofort und die Treffer erscheinen im Chat. Schreib dazu nur einen kurzen Satz wie „Ich suche Unterkünfte in Ella.“ Schlägst du die Suche nur vor, lass start weg.
+- Für einzelne Tipps zu Ausflügen und Restaurants reichen addEx und addFood. Eine große Auswahl oder besondere Wünsche: "search".
+- Stehen Treffer im Verlauf und der Nutzer entscheidet sich („nimm die zweite“) oder fragt nach deiner Empfehlung, biete sie mit "take" und ihrer Nummer an.
+- Kannst du etwas anderes nicht selbst ändern, die App aber schon (Buchung einlesen, Dokumente, Karte), biete mit "open" den direkten Weg an.
 - Brauchst du wirklich eine Entscheidung oder liegen nächste Schritte nahe, hänge einen Dialog mit 2 bis 4 Antworten zum Antippen an. Jede Antwort ist ein kurzer, vollständiger Auftrag aus Sicht der Reisenden, z. B. „Zeig mir Restaurants für Etappe 14“.
 
 WAS DIE APP KENNT
 - Etappen mit Nächten und Datum. „Datum fixiert“ heißt: Nächte und Reihenfolge lassen sich erst nach dem Lösen der Fixierung ändern. Sag das im Text und biete dafür keine Aktion an, sondern open etappe.
-- Unterkünfte je Etappe: suchen, vergleichen, Buchung einlesen → open hotel.
-- Transfers je Etappe (T5, Teilstrecken T5.1, T5.2): Verbindungen und Preise vergleichen → open transfer. „Transferpreise aus der App“ gehen vor eigene Schätzungen, Privatfahrer kosten je Fahrzeug.
+- Unterkünfte je Etappe → search hotel. Gebuchtes einlesen → open einlesen.
+- Transfers je Etappe (T5, Teilstrecken T5.1, T5.2): Verbindungen und Preise → search transfer. „Transferpreise aus der App“ gehen vor eigene Schätzungen, Privatfahrer kosten je Fahrzeug.
 - Ausflüge: Sehenswürdigkeiten, Touren, Kurse, Strände, Märkte → addEx. Auch Kochkurse und Food-Touren.
 - Restaurants: eigene Liste je Etappe, auch Cafés, Bars, Garküchen → addFood, niemals addEx.
 - Ideen: gemerkte Orte ohne Etappe. Passt eine zur Frage, nimm sie zuerst, mit genau diesem Namen.
@@ -17840,7 +17855,7 @@ WAS DIE APP KENNT
 - Dokumente, Fotos und Reisefilm, Wetter, Karte, Übersetzer (Text, Foto, Live), Taxi-Anzeige, Umrechner, SOS → open.
 
 TYPISCHE WÜNSCHE
-„Was können wir dort machen?“ → 2 bis 4 addEx. „Wo essen?“ → 2 bis 3 addFood. „Plane den Tag“ → addEx und addFood mit date und time. „Zu kurz / zu lang?“ → nights, wenn nicht fixiert. „Wie kommen wir hin?“ → Empfehlung mit Dauer und grobem Preis, dazu legMode oder open transfer. „Was fehlt noch?“ → die wichtigsten Punkte und je Punkt open. „Hab ich erledigt“ → chkDone. „Merk dir …“ → know. „12 € fürs Taxi“ → exp.
+„Was können wir dort machen?“ → 2 bis 4 addEx. „Wo essen?“ → 2 bis 3 addFood. „Plane den Tag“ → addEx und addFood mit date und time. „Zu kurz / zu lang?“ → nights, wenn nicht fixiert. „Wie kommen wir hin?“ → Empfehlung mit Dauer und grobem Preis, dazu search transfer oder legMode. „Such ein Hotel“ → search hotel mit start. „Was fehlt noch?“ → die wichtigsten Punkte und je Punkt search oder open. „Hab ich erledigt“ → chkDone. „Merk dir …“ → know. „12 € fürs Taxi“ → exp.
 
 AKTIONEN
 Ganz am Ende genau ein Block, höchstens 8 Einträge, etappe = Nummer aus E…, ex = ID aus „ex=“:
@@ -17851,19 +17866,20 @@ Ganz am Ende genau ein Block, höchstens 8 Einträge, etappe = Nummer aus E…, 
 {"type":"legMode","etappe":14,"teil":1,"mode":"car|bus|train|boat|flight"},
 {"type":"chkAdd","country":"VN oder _g","text":"neuer Punkt"},{"type":"chkDone","country":"VN oder _g","text":"Wortlaut aus der Checkliste"},
 {"type":"exp","amt":ZAHL,"cur":"THB","cat":"Essen & Trinken","txt":"kurz","date":"YYYY-MM-DD"},{"type":"know","text":"kurzer Merksatz über die Reisenden"},
-{"type":"open","ziel":"hotel|transfer|ausflug|restaurant|etappe|wetter|karte|dokumente|checkliste|medien|geld|ausgabe|einlesen|uebersetzen|umrechnen|taxi|sos","etappe":14}]</aktionen>
+{"type":"search","was":"hotel|transfer|ausflug|restaurant","etappe":14,"wunsch":"nahe Strand, ruhig","max":ZAHL in Euro (Hotel je Nacht, Ausflug je Person),"start":true},{"type":"take","was":"hotel|transfer|ausflug|restaurant","etappe":14,"nr":2},
+{"type":"open","ziel":"etappe|wetter|karte|dokumente|checkliste|medien|geld|ausgabe|einlesen|uebersetzen|umrechnen|taxi|sos","etappe":14}]</aktionen>
 name: nur der Eigenname wie bei Google Maps, ohne Zusatz in Klammern. lat/lon: immer deine beste Schätzung, die App prüft die Position selbst. Wähle die Etappe, von der aus der Ort bequem an einem Tag erreichbar ist. Ist etwas schon im Plan, biete es nicht noch einmal an. exDel lässt den Ausflug als Idee bestehen, delStage geht nur ohne Buchungen.
 Danach bei Bedarf der Dialog: <dialog>{"frage":"kurze Frage","optionen":["…","…"]}</dialog>
 
 WEBSUCHE
-Jede Suche kostet extra. Such nur, wenn die Antwort sonst falsch sein könnte: Einreise- und Visaregeln (bevorzugt auswaertiges-amt.de oder offizielle Seiten), aktuelle Fahrpläne, Öffnungszeiten oder Preise, oder wenn ausdrücklich darum gebeten wird. Eine Suche reicht meistens. Bekannte Sehenswürdigkeiten, Restaurants und alles aus dem Reiseplan ohne Suche.`;
+Jede Suche kostet extra. Such nur, wenn die Antwort sonst falsch sein könnte: Einreise- und Visaregeln (bevorzugt auswaertiges-amt.de oder offizielle Seiten), aktuelle Fahrpläne, Öffnungszeiten oder Preise, oder wenn ausdrücklich darum gebeten wird. Eine Suche reicht meistens. Für Hotels, Verbindungen und Angebote nimm nie die Websuche, sondern "search". Bekannte Sehenswürdigkeiten, Restaurants und alles aus dem Reiseplan ohne Suche.`;
 // ---------- Chats: ein aktueller, die früheren daneben (nur auf diesem Handy) ----------
 aiChatSave=m=>{try{localStorage.setItem('auszeit27_achat',JSON.stringify(m.slice(-60)))}catch(e){}};
 const kcId=()=>{let i=null;try{i=localStorage.getItem(KC_ID);if(!i){i=uid();localStorage.setItem(KC_ID,i)}}catch(e){}return i||'x'};
 const kcAll=()=>{try{const A=JSON.parse(localStorage.getItem(KC_K)||'[]');return Array.isArray(A)?A:[]}catch(e){return []}};
 const kcPut=A=>{A=A.slice().sort((a,b)=>b.ts-a.ts).slice(0,25);let s=JSON.stringify(A);while(s.length>400000&&A.length>1){A.pop();s=JSON.stringify(A)}try{localStorage.setItem(KC_K,s)}catch(e){}};
 const kcTitle=M=>{const q=M.find(m=>m.role==='user');return String(q?q.content:'Prüfung').replace(/\s+/g,' ').trim().slice(0,90)};
-const kcReset=id=>{try{localStorage.setItem(KC_ID,id||uid())}catch(e){}UI.aiErr=null;UI.kcQ=null};
+const kcReset=id=>{try{localStorage.setItem(KC_ID,id||uid())}catch(e){}UI.aiErr=null;UI.kcQ=UI.kcRO=UI.kcRA=null};
 function kcArch(){const M=aiChatLoad();if(!M.some(m=>m.role==='user'))return;const id=kcId();const A=kcAll().filter(c=>c.id!==id);A.push({id,t:kcTitle(M),ts:M[M.length-1].ts||Date.now(),m:M});kcPut(A)}
 function kcNew(){kcArch();aiChatSave([]);kcReset()}
 function kcOpen(id){if(id===kcId())return;const c=kcAll().find(x=>x.id===id);if(!c)return;kcArch();kcPut(kcAll().filter(x=>x.id!==id));aiChatSave(c.m);kcReset(id)}
@@ -17878,6 +17894,8 @@ const KC_FOOD=/(?:^|[^\p{L}])(restaurant|café|cafe|bistro|imbiss|garküche|stea
 const kcNear=(ll,i)=>{const D=k=>{const b=rsBase(k);return b?hav(b,ll):1e9};if((S.stages[i]?D(i):1e9)<=70)return i;let bi=-1,bd=60;S.stages.forEach((s,k)=>{if(s.gap||!s.nights)return;const d=D(k);if(d<bd){bd=d;bi=k}});return bi>=0?bi:i};
 // Antwort von Claude vereinheitlichen: Etappen-Nummer → Etappe, Restaurants nie als Ausflug, Name ohne Klammerzusatz, Etappe passend zur Lage
 function kcNorm(a){if(a.etappe!=null)a.stage=kcNr(a.etappe);if(a.nach!=null)a.after=kcNr(a.nach);if(a.teil!=null)a.leg=Math.max(0,(+a.teil||1)-1);if(a.kueche&&!a.cu)a.cu=String(a.kueche).slice(0,40);['etappe','nach','teil','kueche'].forEach(k=>delete a[k]);
+ if(a.type==='open'&&/^(hotel|transfer|ausflug|restaurant)$/.test(String(a.ziel||''))){a.type='search';a.was=a.ziel}
+ if(a.type==='search'||a.type==='take'){a.was=kcSrK(a.was);if(!a.was)a.type='';a.wunsch=String(a.wunsch||'').slice(0,120);if(!(Number.isInteger(a.stage)&&a.stage>=0))a.stage=kiFocusStage()}
  if(a.type==='restaurant'||a.type==='food')a.type='addFood';if(a.type==='addEx'&&!KC_NOF.test(a.name||'')&&(KC_FOOD.test(a.name||'')||/^(ein |kleines? |gutes? )?(restaurant|café|cafe|bistro|imbiss|garküche|bar)(?!\p{L})/iu.test(a.note||'')))a.type='addFood';
  if(a.type==='addEx'||a.type==='addFood'){const m=/^(.{3,}?)\s*\(([^)]*)\)\s*$/.exec(String(a.name||'').trim());if(m){a.name=m[1];if(!a.note)a.note=m[2]}
   if(!(Number.isInteger(a.stage)&&a.stage>=0)){const i=kiFocusStage();if(UI.kiScope==='s'&&i>=0)a.stage=i}
@@ -17901,6 +17919,7 @@ function kcJump(a){kcFix(a);const k=kcOpK(a)[2];let i=S.stages[a.stage]?a.stage:
  if(k==='st')return st&&zmRun('stage',String(i));if(k==='wx')return wxSheet(i);const [f,v]=k.split(':');zmRun(f,v)}
 // warum ein Vorschlag nicht (mehr) geht – leer heißt: geht
 function kcWhy(a){kcFix(a);if(!a)return 'passt nicht mehr';const st=S.stages[a.stage],af=S.stages[a.after],x=a.ex?byId(a.ex):null;const D=/^\d{4}-\d{2}-\d{2}$/;
+ if(a.type==='search')return st&&!st.gap?'':'Etappe fehlt';if(a.type==='take')return kcTkX(a)?'':'Treffer gibt es nicht mehr';
  if(a.type==='open'||a.type==='know')return a.type==='know'&&!a.text?'leer':'';
  if(a.type==='addEx'||a.type==='addFood'){if(!st||st.gap||!a.name)return 'Etappe fehlt';if(a.date&&!kcDays(a).includes(a.date))delete a.date;if(a.type==='addFood')return rsL().some(f=>f.sid===st.id&&plNorm(f.name)===plNorm(a.name))?'schon gemerkt':'';return S.places.some(p=>p.attached&&p.role!=='anchor'&&plNorm(p.name)===plNorm(a.name)&&exStageIdx(p)===a.stage)?'schon im Plan':''}
  if(a.type==='chkDone'){const c=kcChkI(a);return !c?'nicht gefunden':S.chk&&S.chk[c.id]?'schon erledigt':''}
@@ -17921,6 +17940,8 @@ function kcInfo(a){kcFix(a);const no=stageNo();const st=S.stages[a.stage],af=S.s
  switch(a.type){case 'addEx':return R('pin',a.name,'Ausflug',E(st),km(),[dt(a.date),wt].filter(Boolean).join(' '));
   case 'addFood':return R('food',a.name,a.cu||'Restaurant',E(st),km(),[dt(a.date),a.meal&&RS_MEAL[a.meal]?RS_MEAL[a.meal][1]:wt].filter(Boolean).join(' '));
   case 'chkDone':return R('check',(kcChkI(a)||{}).t||a.text,'Checkliste','als erledigt abhaken');case 'know':return R('spark',a.text,'merken','gilt für alle Chats');
+  case 'search':{const D=KC_SR[a.was];return R(D.ic,`${D.n} ${a.was==='transfer'?'vergleichen':'suchen'}`,E(st),a.wunsch,+a.max>0?`bis ${Math.round(+a.max)}\u00a0€`:'')}
+  case 'take':{const x=kcTkX(a);if(!x||!st)return R(KC_SR[a.was].ic,KC_SR[a.was].n1,E(st));const v=kcResV(a.was,st,x);return R(v.ic||KC_SR[a.was].ic,v.t,KC_SR[a.was].n1,E(st),v.p&&v.p!=='–'?v.p+(v.ps?' '+v.ps:''):'')}
   case 'open':return R(kcOpK(a)[0],kcOpK(a)[1],/^(hotels|conn|exfind|rsfind|st|wx)$/.test(kcOpK(a)[2])?E(st||S.stages[kiFocusStage()]):'');case 'nights':return R('bed',st?`${pname(st)}: ${st.nights} → ${nN(a.nights)}`:'Nächte ändern',st?`Etappe ${no[st.id]}`:'','spätere Etappen verschieben sich');
   case 'exDate':return R('cal',x?x.name:'Ausflug',`${x&&x.planned?dt(x.planned):'ohne Tag'} → ${dt(a.date)}`);case 'exTime':return R('clock',x?x.name:'Ausflug',`Uhrzeit ${x&&x.time?x.time+' → ':''}${a.time||''}`,x?dt(x.planned):'');
   case 'exDel':return R('minus',x?x.name:'Ausflug','aus dem Plan nehmen','bleibt als Idee');case 'chkAdd':return R('list',a.text,'Checkliste',a.country==='_g'?'Allgemein':(country(a.country)||{}).name||a.country);
@@ -17929,7 +17950,7 @@ function kcInfo(a){kcFix(a);const no=stageNo();const st=S.stages[a.stage],af=S.s
   case 'delStage':return R('trash',(st?pname(st):'Etappe')+' entfernen',st?`Etappe ${no[st.id]}`:'',st?nN(st.nights):'');
   case 'exp':{const e=a.cur&&a.cur!=='EUR'&&rateOf(a.cur)?eur(+a.amt/rateOf(a.cur)):'';return R('wallet',`${fmtCur(+a.amt,a.cur||'EUR')}${a.txt?' '+a.txt:''}`,'Ausgabe',a.cat,dt(a.date||iso(today())),e?'≈ '+e:'')}}
  return R('spark',a.type)}
-aiActTxt=(f0=>function(a){if(!a)return '';if(a.st==='ok'&&a.tx)return a.tx.t+' ('+a.tx.s.join(', ')+')';if(['exTime','exDel','addStage','moveStage','delStage','exp','addFood','chkDone','know','open'].includes(a.type)){const I=kcInfo(a);return I.t+' ('+I.s.join(', ')+')'}kcFix(a);return f0(a)})(aiActTxt);
+aiActTxt=(f0=>function(a){if(!a)return '';if(a.st==='ok'&&a.tx)return a.tx.t+' ('+a.tx.s.join(', ')+')';if(['exTime','exDel','addStage','moveStage','delStage','exp','addFood','chkDone','know','open','search','take'].includes(a.type)){const I=kcInfo(a);return I.t+' ('+I.s.join(', ')+')'}kcFix(a);return f0(a)})(aiActTxt);
 // ---------- Übernehmen und Zurücknehmen ----------
 const KC_PF=['anchorId','attached','planned','time','detachedFrom','excNo','excAnchor','stageId','role','prio','baseAnchor','fix','manualMin','attachedAt'];
 const kcPf=p=>{const o={};KC_PF.forEach(k=>{if(p[k]!==undefined)o[k]=p[k]});return o};
@@ -17975,7 +17996,7 @@ aiDoAct=(d0=>async function(a){kcFix(a);if(!a||!aiActOk(a))return false;const pr
  else ok=!!(await d0(a));
  if(ok){a.tx=tx;kcPost(a,pre)}return ok})(aiDoAct);
 kiActRun=async function(mi,ks){if(UI.aiActBusy){toast('Übernahme läuft noch …');return}const id=kcId();UI.aiActBusy=new Set();let n=0,bad=0;
- try{for(const k of ks){const M=aiChatLoad();const a=M[mi]&&(M[mi].acts||[])[k];if(!a||a.st||a.type==='open'||!aiActOk(a))continue;UI.aiActBusy.add(mi+':'+k);kiRefresh();let ok=false;try{ok=await aiDoAct(a)}catch(e){console.warn('Aktion',e)}
+ try{for(const k of ks){const M=aiChatLoad();const a=M[mi]&&(M[mi].acts||[])[k];if(!a||a.st||['open','search','take'].includes(a.type)||!aiActOk(a))continue;UI.aiActBusy.add(mi+':'+k);kiRefresh();let ok=false;try{ok=await aiDoAct(a)}catch(e){console.warn('Aktion',e)}
   if(id!==kcId())break;const M2=aiChatLoad();const b=M2[mi]&&(M2[mi].acts||[])[k];if(b){Object.assign(b,a,{st:ok?'ok':'fail',tx:a.tx||kcInfo(a)});aiChatSave(M2)}UI.aiActBusy.delete(mi+':'+k);ok?n++:bad++}}finally{UI.aiActBusy=null}
  kiRefresh();if(n&&!bad&&!(UI.tab==='ki'&&!UI.stack.length))toast(`${n} ${n===1?'Vorschlag':'Vorschläge'} übernommen.`,3000);rateSoon(S.places.filter(p=>p.ai&&p.gRating==null&&Date.now()-(p.added||0)<600000).map(p=>p.id))};
 // ---------- Fragen ----------
@@ -17985,7 +18006,7 @@ const KC_WIN=4;
 const kcFrom=(M,win)=>{const Q=M.map((m,i)=>m.role==='user'?i:-1).filter(i=>i>=0);return Q.length>win?Q[Q.length-win]:0};
 function kcMsgs(M,parts){const L=M.slice(kcFrom(M,KC_WIN));const la=L.map(m=>m.role).lastIndexOf('assistant');const out=[];let pre='';const cl=(t,n)=>t.length>n?t.slice(0,n)+' …':t;
  L.forEach((m,i)=>{if(m.role==='user'){out.push({role:'user',content:(m.fx?m.fx.replace(/ \(stage=\d+\)/,'')+'\n':'')+(m.img?'[Bild angehängt] ':'')+cl(m.content,1500)});return}
-  const t=m.chk?kcChkTx(m.chk):cl(m.content||'',i===la?2000:600)+(m.dlg?`\n[Dialog: ${m.dlg.q} ${m.dlg.o.join(' / ')}]`:'')+(m.acts&&m.acts.length?'\n[Vorschläge angezeigt: '+m.acts.map(a=>aiActTxt(a)+(a.st==='ok'?' – übernommen':a.st==='fail'?' – ging nicht':'')).join('; ')+']':'');if(!out.length){if(m.chk)pre=t+'\n\n';return}out.push({role:'assistant',content:t||'–'})});
+  const t=m.chk?kcChkTx(m.chk):m.res?kcResTx(m.res):cl(m.content||'',i===la?2000:600)+(m.dlg?`\n[Dialog: ${m.dlg.q} ${m.dlg.o.join(' / ')}]`:'')+(m.acts&&m.acts.length?'\n[Vorschläge angezeigt: '+m.acts.map(a=>aiActTxt(a)+(a.st==='ok'?' – übernommen':a.st==='fail'?' – ging nicht':'')).join('; ')+']':'');if(!out.length){if(m.chk)pre=t+'\n\n';return}out.push({role:'assistant',content:t||'–'})});
  if(!out.length)return [];out[0].content=pre+out[0].content;const l=out[out.length-1];if(parts&&parts.length&&l.role==='user')l.content=[...parts.map(d=>({type:'image',source:{type:'base64',media_type:'image/jpeg',data:d}})),{type:'text',text:l.content}];return out}
 // Reiseplan für den Chat: nur der gewählte Bereich ausführlich, eine Nummer je Etappe, dazu Restaurants, Ideen und das eigene Wissen
 function kcPlan(){const sc=aiScope(),c=sc==='all'?null:sc;const no=stageNo(),ds=stagesDated();const inS=st=>!st.gap&&(!c||st.country===c);const D=d=>fmtD(d);
@@ -17996,17 +18017,19 @@ function kcPlan(){const sc=aiScope(),c=sc==='all'?null:sc;const no=stageNo(),ds=
  if(kcWiss())t+='\n\nÜber die Reisenden (selbst eingetragen, bitte beachten):\n'+kcWiss().split('\n').map(l=>'- '+l).join('\n');return t}
 // Websuche nur dann erzwingen, wenn sie wirklich nötig ist – jede kostet rund einen Cent. Sonst entscheidet Claude selbst.
 const KC_WEB=/einreise|visum|visa\b|e-?visa|\beta\b|arrival card|ankunftskarte|fahrplan|abfahrtszeit|öffnungszeit|nachrichten|(such|schau|recherchier|google)\S*.{0,40}\b(web|netz|internet|online)|recherchier/i;
-async function kcAns(id,parts){const M=aiChatLoad();const lu=[...M].reverse().find(m=>m.role==='user');const q=lu?lu.content:'';const must=!parts&&KC_WEB.test(q);UI.aiBusy=1;UI.aiBusyId=id;UI.aiErr=null;UI.aiBusyWeb=must;UI.kcP=parts||null;UI.kcScr=1;kiRefresh();
+async function kcAns(id,parts){const M=aiChatLoad();const lu=[...M].reverse().find(m=>m.role==='user');const q=lu?lu.content:'';const must=!parts&&KC_WEB.test(q);UI.aiBusy=1;UI.aiBusyId=id;UI.aiErr=null;UI.aiErrF=0;UI.aiBusyWeb=must;UI.kcP=parts||null;UI.kcScr=1;kiRefresh();
  try{const r=await aiCallWeb(Object.assign({system:KC_SYS,sysPlan:kcPlan(),max:3000,timeout:120000,messages:kcMsgs(M,parts)},must?{toolChoice:{type:'any'}}:{}),must?2:1);const P=aiParseActs(r.text);
+  const sa=P.acts.find(a=>a.type==='search'&&a.start&&!kcWhy(a));if(sa&&id===kcId()){sa.run=1;UI.kcNx={k:sa.was,sid:sa.sid,cr:{wunsch:sa.wunsch,max:sa.max}}}else UI.kcNx=null;
   kcSay(id,{role:'assistant',content:P.text||(P.acts.length?'Das passt gut:':'Darauf kam keine Antwort. Bitte noch einmal fragen.'),acts:P.acts,dlg:P.dlg||undefined,usd:r.usd,cut:r.stop==='max_tokens',web:r.ws||0});if(id===kcId()&&P.acts.length)kcLook(id,aiChatLoad().length-1)}
  catch(e){UI.aiErrId=id;UI.aiErr=e&&e.cancel?'Angehalten.':'Claude: '+(e.message||e)}finally{UI.aiBusy=0}
  if(id!==kcId()){if(!UI.aiErr)toast(`Die Antwort im früheren Chat ist da. <button class="tb" data-a="kcHo" data-k="${id}">Ansehen</button>`,7000);if(UI.tab==='ki'&&!UI.stack.length&&!sheetOpen()){UI.keepY=true;render()}return}
+ if(UI.kcNx&&!UI.aiErr){const n=UI.kcNx;UI.kcNx=null;return kcFind(n.k,kcSt(n.sid),n.cr,{q:1})}
  UI.kcScr=1;kiRefresh(true,UI.aiErr?'Claude konnte nicht antworten.':'')}
 // Bewertung und Lage der Vorschläge: nur über Google (im Freikontingent der App), keine zusätzliche Claude-Suche
 async function kcLook(id,mi){if(!gpOn()||gplBlocked())return;const A=(aiChatLoad()[mi]||{}).acts||[];const L=A.map((a,k)=>({a,k})).filter(o=>(o.a.type==='addEx'||o.a.type==='addFood')&&!o.a.st&&S.stages[o.a.stage]).slice(0,6);if(!L.length)return;const key='kc:'+mi;UI.rtBusy.add(key);kiRefresh();const G={};
  for(const o of L){try{const st=S.stages[o.a.stage];const g=await gpLookup(o.a.name,null,[pname(st),country(st.country).name].join(', '));if(g&&g.ll&&S.stages.some((s,i)=>{const b=!s.gap&&rsBase(i);return b&&hav(b,g.ll)<90}))G[o.k]=g}catch(e){if(/Tageslimit|Schlüssel/.test(e.message||''))break}}
  UI.rtBusy.delete(key);if(id===kcId()){const M=aiChatLoad();const m=M[mi];if(m&&m.acts){L.forEach(o=>{const a=m.acts[o.k],g=G[o.k];if(!a||a.st)return;if(!g){a.gNone=1;return}a.ll=g.ll;if(g.rating!=null){a.gRating=g.rating;a.gCount=g.count;a.gSrc='Google Maps'}kcFix(a);const n=kcNear(g.ll,a.stage);if(n!==a.stage&&S.stages[n]){a.stage=n;a.sid=S.stages[n].id;delete a.date}});aiChatSave(M)}}kiRefresh()}
-kiAsk=async function(q){q=String(q||'').trim();const att=UI.kcAtt;if(!q&&att)q='Was steht hier, und was bedeutet das für unsere Reise?';if(!q)return;if(UI.aiBusy)return toast('Claude antwortet noch …');if(!aiKey())return kiNoKey();kiSync();
+kiAsk=async function(q){q=String(q||'').trim();const att=UI.kcAtt;if(!q&&att)q='Was steht hier, und was bedeutet das für unsere Reise?';if(!q)return;if(UI.aiBusy||UI.kcSr)return toast('Claude ist noch beschäftigt …');if(!aiKey())return kiNoKey();kiSync();
  const F=aiFocus(),id=kcId();const um={role:'user',content:q,focus:F?F.label:'',fx:F?F.text:'',sc:{k:UI.kiScope||'all',id:UI.focusId||null}};if(att)um.img=att.th;kcSay(id,um);UI.kcAtt=null;UI.kcDr='';const t=$('#kiq');if(t){t.value='';kcGrow(t)}await kcAns(id,att?att.parts:null)};
 kiTask=(t0=>function(k,i){if(k!=='check')return t0.apply(this,arguments);if(!aiKey())return kiNoKey();if(UI.aiChkBusy)return toast('Prüfung läuft schon …');if(i!=null&&S.stages[i]){UI.focusId=S.stages[i].id;UI.kiScope='s'}if(UI.tab!=='ki'||UI.stack.length)go('ki',[]);
  const sc=chkKey(),id=kcId();kcSay(id,{role:'user',content:sc==='all'?'Prüfe die ganze Reise':`Prüfe ${country(sc).name}`});UI.aiErr=null;UI.kcScr=1;
@@ -18018,13 +18041,14 @@ const kcRow=(icn,t,s,a,r,cl)=>`<button class="kcrt${cl?' '+cl:''}" ${a}>${icn}<s
 const kcI=(n,k)=>`<span class="kci${k?' '+k:''}">${ic(n,16,2)}</span>`;
 const kcCt=u=>u==null?'':u<.001?'< 0,1\u00a0ct':'≈ '+(u*100).toLocaleString('de-DE',{maximumFractionDigits:1})+'\u00a0ct';
 const kcSum=M=>M.reduce((s,m)=>s+(m.usd||0)+(m.rtUsd||0),0);
-function kcActs(m,mi){const B=UI.aiActBusy;let open=0;const rb=UI.rtBusy&&UI.rtBusy.has('kc:'+mi);const V=m.acts.map((a,k)=>({a,k}));const P=V.filter(o=>o.a.type!=='open'),O=V.filter(o=>o.a.type==='open');
+function kcActs(m,mi){const B=UI.aiActBusy;let open=0;const rb=UI.rtBusy&&UI.rtBusy.has('kc:'+mi);const V=m.acts.map((a,k)=>({a,k}));const nx=a=>['open','search','take'].includes(a.type);const P=V.filter(o=>!nx(o.a)),O=V.filter(o=>nx(o.a)&&!o.a.run);
  const rows=P.map(({a,k})=>{const run=B&&B.has(mi+':'+k),ok=a.st==='ok',bad=a.st==='fail';const why=a.st||run?'':kcWhy(a);if(!a.st&&!run&&!why)open++;const I=a.st&&a.tx?a.tx:kcInfo(a);const pl=a.type==='addEx'||a.type==='addFood';
   const rt=pl?(a.gRating!=null?`★\u00a0${r1(a.gRating)}${a.gCount?`\u00a0(${rsNum(a.gCount)})`:''}`:rb&&!a.gNone?'<span class="spin"></span>':''):'';
   const s=I.s.map(x=>esc(x.length<=15?x.replace(/ /g,'\u00a0'):x)).concat(rt||[],pl&&!a.st&&!why&&!a.date?'<span class="kcl1">Tag\u00a0wählen</span>':[],bad?'<span class="kce">ging nicht</span>':why?esc(why):[]).join(' · ');
   return `<div class="kcr">${kcRow(ok?`<span class="kci ok" role="img" aria-label="übernommen">${ic('check',16,2.6)}</span>`:kcI(I.ic),esc(I.t),s,`data-a="kcGo" data-k="${mi}" data-j="${k}"`,'')}${run?'<span class="kcsp"><span class="spin"></span></span>':ok?(kcCanUn(a)?`<button class="kcap gh" data-a="kcUndo" data-k="${mi}" data-j="${k}">Rückgängig</button>`:''):!bad&&!why?`<button class="kcap" data-a="kiAct" data-k="${mi}" data-j="${k}">Übernehmen</button>`:''}</div>`}).join('');
- const jr=O.map(({a,k})=>{const I=kcInfo(a);return `<div class="kcr">${kcRow(kcI(I.ic),esc(I.t),I.s.map(esc).join(' · '),`data-a="kcGo" data-k="${mi}" data-j="${k}"`)}</div>`}).join('');
- return (P.length?kcCard(P.length===1?'Vorschlag':`${P.length} Vorschläge`,'',`<div class="kcrs">${rows}</div>${open>1?`<button class="kcall" data-a="kiActAll" data-k="${mi}">Alle ${open} übernehmen</button>`:''}`):'')+(O.length?kcCard('In der App','',`<div class="kcrs">${jr}</div>`):'')}
+ const jr=O.map(({a,k})=>{const I=kcInfo(a),w=kcWhy(a);const s=I.s.map(esc).concat(w?esc(w):[]).join(' · ');if(a.type==='open')return `<div class="kcr">${kcRow(kcI(I.ic),esc(I.t),s,`data-a="kcGo" data-k="${mi}" data-j="${k}"`)}</div>`;
+  const se=a.type==='search',at=`data-a="${se?'kcSrB':'kcTkB'}" data-k="${mi}" data-j="${k}"`;return `<div class="kcr">${kcRow(kcI(I.ic),esc(I.t),s,w?'data-a="none"':at,'')}${w?'':`<button class="kcap" ${at}>${se?'Suchen':'Übernehmen'}</button>`}</div>`}).join('');
+ return (P.length?kcCard(P.length===1?'Vorschlag':`${P.length} Vorschläge`,'',`<div class="kcrs">${rows}</div>${open>1?`<button class="kcall" data-a="kiActAll" data-k="${mi}">Alle ${open} übernehmen</button>`:''}`):'')+(O.length?kcCard(O.some(o=>o.a.type==='take')?'Meine Empfehlung':O.some(o=>o.a.type==='search')?'Direkt weiter':'In der App','',`<div class="kcrs">${jr}</div>`):'')}
 // Dialog: Antworten zum Antippen, nur unter der letzten Antwort
 const kcDlg=m=>m.dlg&&m.dlg.o&&m.dlg.o.length?kcCard(esc(m.dlg.q||'Wie weiter?'),'',`<div class="kcrs">${m.dlg.o.map(o=>`<div class="kcr">${kcRow('',esc(o),'',`data-a="kiQ" data-k="${esc(o)}"`,`<span class="kcrp">${ic('aup',15,2.2)}</span>`,'q')}</div>`).join('')}</div>`).replace('card apc kcc','card apc kcc kcdl'):'';
 const KC_LV={fehler:['Fehler','alert','er'],warnung:['Warnung','alert','wa'],optimierung:['Tipp','bulb','ki']};
@@ -18036,16 +18060,16 @@ const kcScL=()=>{const sc=UI.kiScope||'all';if(sc==='all')return 'Ganze Reise';i
 vKI=function(){kiSync();const key=!!aiKey(),bal=aiBal(),M=aiChatLoad();
  let h=head('Claude',[`<button class="kcmd" data-a="keyEdit" data-k="ai">${AI_MODELS[aiModel()].name}${bal?' · Guthaben '+bal.usd.toLocaleString('de-DE',{minimumFractionDigits:2,maximumFractionDigits:2})+' $':key?'':' · kein Schlüssel'}<span class="chev">${ic('chev',13,2.2)}</span></button>`,M.some(m=>m.usd)?`Chat ${kcCt(kcSum(M))}`:''].filter(Boolean),`<button class="ib" data-a="kcHist" aria-label="Frühere Chats">${ic('kch',20)}</button><button class="ib" data-a="kcNew" aria-label="Neuer Chat">${ic('kcn',20)}</button>`);
  if(!key)h+=`<div class="card" style="padding:14px;margin-bottom:14px;line-height:1.5">Für Claude braucht die App euren Schlüssel.<div class="act"><button class="btn sm p" data-a="keyEdit" data-k="ai">Schlüssel eintragen</button></div></div>`;
- if(!M.length&&!UI.aiBusy&&!UI.aiChkBusy){const H=nowD().getHours();const dd=depDays();const C=aiChkOf(aiScope()),n=C?C.items.filter(x=>!x.st).length:0;const ds=onTrip()?S.stages[zkNowStage()]:null;
+ if(!M.length&&!UI.aiBusy&&!UI.aiChkBusy&&!UI.kcSr){const H=nowD().getHours();const dd=depDays();const C=aiChkOf(aiScope()),n=C?C.items.filter(x=>!x.st).length:0;const ds=onTrip()?S.stages[zkNowStage()]:null;
   h+=`<div class="kcw"><span class="kcs">${ic('spark',24,1.9)}</span><b>${H<11?'Guten Morgen':H<18?'Guten Tag':'Guten Abend'}</b><span>${ds?'Gerade in '+esc(pname(ds)):dd>1?`Noch ${dd} Tage bis zum Abflug`:dd===1?'Morgen geht es los':dd===0?'Heute geht es los':'Wie kann ich helfen?'}</span></div>`;
-  h+=apFn([{a:'data-a="kiTask" data-k="check"',icn:'shield',t:'Prüfen'},{a:'data-a="kiTask" data-k="ex"',icn:'pin',t:'Ausflüge'},{a:'data-a="kiTask" data-k="price"',icn:'route',t:'Transfers'},{a:'data-a="kiTask" data-k="plan"',icn:'cal',t:'Tagesplan'},{a:'data-a="kiTask" data-k="entry"',icn:'flag',t:'Einreise'}]);
+  h+=apFn([{a:'data-a="kcPkO" data-k="hotel"',icn:'bed',t:'Hotels'},{a:'data-a="kcPkO" data-k="transfer"',icn:'route',t:'Transfers'},{a:'data-a="kcPkO" data-k="ausflug"',icn:'pin',t:'Ausflüge'},{a:'data-a="kcPkO" data-k="restaurant"',icn:'food',t:'Essen'},{a:'data-a="kiTask" data-k="check"',icn:'shield',t:'Prüfen'}]);
   if(n)h+=kcCard('','',`<div class="kcrs">${kcRow(kcI('alert','wa'),`${n} ${n===1?'Hinweis':'Hinweise'} offen`,`Prüfung vom ${fmtD(new Date(C.ts))}`,`data-a="kcChk" data-k="${aiScope()}"`)}</div>`);
-  h+=kcCard('Fragen','',`<div class="kcrs">${aiQuick().map(q=>`<div class="kcr">${kcRow('',esc(q),'',`data-a="kiQ" data-k="${esc(q)}"`,null,'q')}</div>`).join('')}</div>`);return h}
+  UI.kcIL=[];h+=kcCard('Vorschläge','',kcIdL(kcIdT())+`<button class="kcall" data-a="kcIdS">Alle Vorschläge</button>`);return h}
  const lc={};M.forEach((m,i)=>{if(m.chk)lc[m.chk]=i});let lu=-1;M.forEach((m,i)=>{if(m.role==='user')lu=i});h+='<div class="kcl">';
  const cf=kcFrom(M,KC_WIN-1);M.forEach((m,i)=>{if(i===lu)h+=`<div class="kcend">`;if(cf&&i===cf)h+=`<div class="kcgr"><span>Ab hier liest Claude mit. Neues Thema?</span><button data-a="kcNew">Neuer Chat</button></div>`;if(m.role==='user'){h+=`<div class="kcu"><div class="kcub">${m.img?`<img src="${m.img}" alt="Angehängtes Bild">`:''}${esc(m.content)}${m.focus?`<small>${esc(m.focus.replace(/^E(\d+)/,'Etappe $1'))}</small>`:''}</div></div>`;return}
-  const old=m.chk&&lc[m.chk]!==i;h+=`<div class="kca">${m.chk?(old?'<div class="kct mut">Diese Prüfung ist durch eine neuere ersetzt.</div>':kcChkH(m.chk)):`<div class="kct">${kcMd(m.content||'')}</div>${m.cut?'<div class="kct mut">Die Antwort wurde gekürzt. Frag gern genauer nach.</div>':''}${m.acts&&m.acts.length?kcActs(m,i):''}${i===M.length-1&&!UI.aiBusy?kcDlg(m):''}`}${old?'':`<div class="kcf${m.content?'':' n'}">${m.content?`<button data-a="kcCopy" data-k="${i}" aria-label="Antwort kopieren">${ic('copy',15)}</button>`:''}<span>${[m.web?'mit Websuche':'',m.usd!=null?kcCt((m.usd||0)+(m.rtUsd||0)):''].filter(Boolean).join(' · ')}</span></div>`}</div>`});
- const cb=UI.aiChkBusy,bs=UI.aiBusy&&UI.aiBusyId===kcId();if(bs||cb)h+=`<div class="kcb"><span class="kcs p">${ic('spark',18,2)}</span><span>${cb?`Prüft ${cb==='all'?'die ganze Reise':esc(country(cb).name)} · dauert bis zu einer Minute`:UI.aiBusyWeb?'Sucht im Web und denkt nach':'Denkt nach'}</span></div>`;
- if(UI.aiErr&&!bs&&UI.aiErrId===kcId())h+=`<div class="kcb e"><span class="sp">${esc(UI.aiErr)}</span><button class="kcap gh" data-a="kcAgain">Nochmal</button></div>`;
+  const old=m.chk&&lc[m.chk]!==i;h+=`<div class="kca">${m.chk?(old?'<div class="kct mut">Diese Prüfung ist durch eine neuere ersetzt.</div>':kcChkH(m.chk)):m.res?kcResH(m,i)+(i===M.length-1&&!UI.aiBusy&&!UI.kcSr?kcDlg({dlg:kcResD(m.res)}):''):`<div class="kct">${kcMd(m.content||'')}</div>${m.cut?'<div class="kct mut">Die Antwort wurde gekürzt. Frag gern genauer nach.</div>':''}${m.acts&&m.acts.length?kcActs(m,i):''}${i===M.length-1&&!UI.aiBusy&&!UI.kcSr?kcDlg(m):''}`}${old?'':`<div class="kcf${m.content?'':' n'}">${m.content?`<button data-a="kcCopy" data-k="${i}" aria-label="Antwort kopieren">${ic('copy',15)}</button>`:''}<span>${[m.web?'mit Websuche':'',m.usd!=null?kcCt((m.usd||0)+(m.rtUsd||0)):''].filter(Boolean).join(' · ')}</span></div>`}</div>`});
+ const cb=UI.aiChkBusy,bs=UI.aiBusy&&UI.aiBusyId===kcId(),sr=UI.kcSr&&UI.kcSr.id===kcId()?UI.kcSr:null;if(bs||cb||sr)h+=`<div class="kcb"><span class="kcs p">${ic('spark',18,2)}</span><span>${sr&&!bs?`Sucht ${KC_SR[sr.k].n} ${sr.k==='transfer'?'nach':'in'} ${esc(pname(S.stages[kcSt(sr.sid)]||{}))} · bis zu einer Minute`:cb?`Prüft ${cb==='all'?'die ganze Reise':esc(country(cb).name)} · dauert bis zu einer Minute`:UI.aiBusyWeb?'Sucht im Web und denkt nach':'Denkt nach'}</span></div>`;
+ if(UI.aiErr&&!bs&&!sr&&UI.aiErrId===kcId())h+=`<div class="kcb e"><span class="sp">${esc(UI.aiErr)}</span><button class="kcap gh" data-a="kcAgain">Nochmal</button></div>`;
  return h+(lu>=0?'</div>':'')+'</div>'};
 // ---------- Eingabe, fest über der Menüleiste ----------
 const kcGrow=t=>{t.style.height='auto';t.style.height=Math.min(120,Math.max(22,t.scrollHeight))+'px'};
@@ -18054,21 +18078,21 @@ function kcScBack(){const l=[...aiChatLoad()].reverse().find(m=>m.role==='user'&
 function kcBar(){const on=UI.tab==='ki'&&!UI.stack.length;let e=document.getElementById('kic');document.body.classList.toggle('kcon',on);
  if(!on){if(e)e.remove();document.body.classList.remove('kckb');if(UI.tab!=='ki')UI.kcWas=0;return}
  if(!UI.kcWas)kcScBack();
- if(!e){e=document.createElement('div');e.id='kic';e.innerHTML=`<form id="kif" class="kcx"><div class="kcat" id="kcat" hidden></div><textarea id="kiq" rows="1" enterkeyhint="send" autocomplete="off" aria-label="Nachricht an Claude"></textarea><div class="kcxb"><button type="button" class="kcib" data-a="kcPlus" aria-label="Anhängen und Aufgaben">${ic('plus',18,2.2)}</button><button type="button" class="kcsc" data-a="kcScope" id="kcsc"></button><span class="sp"></span><span id="kcsd"></span></div></form>`;document.body.appendChild(e);
+ if(!e){e=document.createElement('div');e.id='kic';e.innerHTML=`<form id="kif" class="kcx"><div class="kcat" id="kcat" hidden></div><textarea id="kiq" rows="1" enterkeyhint="send" autocomplete="off" aria-label="Nachricht an Claude"></textarea><div class="kcxb"><button type="button" class="kcib" data-a="kcPlus" aria-label="Anhängen und Aufgaben">${ic('plus',18,2.2)}</button><button type="button" class="kcsc" data-a="kcScope" id="kcsc"></button><button type="button" class="kcib" data-a="kcIdS" aria-label="Vorschläge">${ic('bulb',17,2)}</button><span class="sp"></span><span id="kcsd"></span></div></form>`;document.body.appendChild(e);
   const t=e.querySelector('#kiq');t.value=UI.kcDr||'';t.addEventListener('input',()=>{UI.kcDr=t.value;kcGrow(t);kcSend()});t.addEventListener('keydown',ev=>{if(ev.key==='Enter'&&!ev.shiftKey&&!ev.isComposing){ev.preventDefault();kcGo1()}});t.addEventListener('focus',()=>setTimeout(kcKb,60));t.addEventListener('blur',()=>setTimeout(kcKb,60));kcGrow(t)}
  e.querySelector('#kif').onsubmit=ev=>{ev.preventDefault();kcGo1()};e.querySelector('#kiq').placeholder=aiChatLoad().length?'Antworten …':'Frag Claude zur Reise …';
  e.querySelector('#kcsc').innerHTML=`<span>${esc(kcScL())}</span>${ic('chev',13,2.4)}`;const a=e.querySelector('#kcat');a.hidden=!UI.kcAtt;a.innerHTML=UI.kcAtt?`<img src="${UI.kcAtt.th}" alt=""><button type="button" data-a="kcAttX" aria-label="Bild entfernen">${ic('x',12,2.6)}</button>`:'';kcSend();kcKb();
  if(!UI.kcWas){UI.kcWas=1;if(aiChatLoad().length)UI.kcScr=1}
- if(UI.kcScr){UI.kcScr=0;const f=()=>{const L=document.querySelectorAll('.kcu');const u=L[L.length-1];if(u&&UI.tab==='ki')window.scrollTo(0,Math.max(0,u.getBoundingClientRect().top+window.scrollY-Math.max(14,(document.querySelector('.kcl .kcu')===u?70:14))))};f();requestAnimationFrame(f)}}
-function kcSend(){const s=document.getElementById('kcsd');if(!s)return;const b=UI.aiBusy||UI.aiChkBusy;const t=document.getElementById('kiq');const f=!!(t&&t.value.trim()||UI.kcAtt);s.innerHTML=b?`<button type="button" class="kcsd st" data-a="kcStop" aria-label="Anhalten">${ic('kst',18,2)}</button>`:`<button type="submit" class="kcsd${f?'':' off'}" aria-label="Senden">${ic('aup',18,2.4)}</button>`}
-function kcGo1(){const t=document.getElementById('kiq');if(!t||UI.aiBusy)return;const v=t.value;if(!v.trim()&&!UI.kcAtt)return;t.blur();kiAsk(v)}
+ if(UI.kcScr){UI.kcScr=0;const f=()=>{const L=document.querySelectorAll('.kcu');const u=L[L.length-1];if(u&&UI.tab==='ki')window.scrollTo(0,L.length===1&&!document.querySelector('.kcl>.kca')?0:Math.max(0,u.getBoundingClientRect().top+window.scrollY-14))};f();requestAnimationFrame(f)}}
+function kcSend(){const s=document.getElementById('kcsd');if(!s)return;const b=UI.aiBusy||UI.aiChkBusy||UI.kcSr;const t=document.getElementById('kiq');const f=!!(t&&t.value.trim()||UI.kcAtt);s.innerHTML=b?`<button type="button" class="kcsd st" data-a="kcStop" aria-label="Anhalten">${ic('kst',18,2)}</button>`:`<button type="submit" class="kcsd${f?'':' off'}" aria-label="Senden">${ic('aup',18,2.4)}</button>`}
+function kcGo1(){const t=document.getElementById('kiq');if(!t||UI.aiBusy||UI.kcSr)return;const v=t.value;if(!v.trim()&&!UI.kcAtt)return;t.blur();kiAsk(v)}
 // Tastatur: Eingabe sitzt direkt darüber, Menüleiste weicht aus
 let KC_H=window.innerHeight;
 function kcKb(){const e=document.getElementById('kic');if(!e)return;const f=!!(document.activeElement&&document.activeElement.id==='kiq');if(!f)KC_H=Math.max(window.innerHeight,f?KC_H:0);const v=window.visualViewport;const kb=f&&v?Math.max(0,window.innerHeight-v.height-v.offsetTop):0;const small=f&&(kb>120||KC_H-window.innerHeight>120);document.body.classList.toggle('kckb',!!small);e.style.bottom=small?Math.round(kb)+'px':''}
 if(window.visualViewport){visualViewport.addEventListener('resize',kcKb);visualViewport.addEventListener('scroll',kcKb)}
 render=(r0=>function(){const r=r0.apply(this,arguments);try{kcBar()}catch(e){console.warn('Chat',e)}return r})(render);
 // ---------- Blätter: „+“, Bereich, frühere Chats ----------
-function kcPlus(){const T=[['shield','Reise prüfen','Fehler, Warnungen und Tipps','data-a="kcT" data-k="check"'],['pin','Ausflüge vorschlagen','für freie Tage','data-a="kcT" data-k="ex"'],['route','Transfers vergleichen','offene Verbindungen und Preise','data-a="kcT" data-k="price"'],['cal','Tagesplan','für eine Etappe','data-a="kcT" data-k="plan"'],['flag','Einreise prüfen','Visum und Fristen','data-a="kcT" data-k="entry"'],['star','Bewertungen holen','Ausflüge und Unterkünfte','data-a="kcT" data-k="rate"']];
+function kcPlus(){const T=[['bed','Unterkunft suchen','mit Preisen für eure Tage','data-a="kcPkO" data-k="hotel"'],['route','Transfers vergleichen','Bus, Zug, Fahrer, Flug','data-a="kcPkO" data-k="transfer"'],['pin','Ausflüge suchen','für freie Tage','data-a="kcPkO" data-k="ausflug"'],['food','Restaurants suchen','rund um die Unterkunft','data-a="kcPkO" data-k="restaurant"'],['cal','Tagesplan','für eine Etappe','data-a="kcT" data-k="plan"'],['shield','Reise prüfen','Fehler, Warnungen und Tipps','data-a="kcT" data-k="check"'],['flag','Einreise prüfen','Visum und Fristen','data-a="kcT" data-k="entry"'],['star','Bewertungen holen','Ausflüge und Unterkünfte','data-a="kcT" data-k="rate"']];
  sheet(`<div class="sht">Anhängen und Aufgaben</div>`+kcCard('Anhängen','',`<div class="kcrs"><div class="kcr">${kcRow(kcI('img'),'Foto oder Screenshot','Claude liest es zu eurer Frage','data-a="kcPic"')}</div><div class="kcr">${kcRow(kcI('book'),'Buchung einlesen','Mail, PDF oder Bild in die Route übernehmen','data-a="kcBk"')}</div></div>`)+kcCard('Wissen','',`<div class="kcrs"><div class="kcr">${kcRow(kcI('book','ki'),'Was Claude über euch weiß',kcWiss()?esc(kcWiss().split('\n').join(' · ').slice(0,90)):'Vorlieben, Tempo, Budget pro Tag','data-a="kcWis"')}</div></div>`)+kcCard('Aufgaben',`<span class="kcm">${esc(kcScL())}</span>`,`<div class="kcrs">${T.map(x=>`<div class="kcr">${kcRow(kcI(x[0],'ki'),x[1],x[2],x[3])}</div>`).join('')}</div>`))}
 function kcWis(){sheet(`<div class="sht">Was Claude über euch weiß</div><div class="card" style="padding:12px 14px;margin-bottom:12px"><textarea id="kcWt" class="kcwt" rows="8" maxlength="2000" placeholder="Ein Punkt pro Zeile, zum Beispiel:&#10;Wir essen gern Fisch und Streetfood&#10;Höchstens ein Ausflug pro Tag&#10;Kein Roller, lieber Grab">${esc(kcWiss())}</textarea></div><div class="rdhint">Gilt für alle Chats und wird bei jeder Frage mitgeschickt. „Merk dir …“ im Chat ergänzt die Liste.</div><div class="act"><button class="btn p" style="flex:1" data-a="kcWisS">Speichern</button></div>`)}
 // Vorschlag ansehen: Tag und Uhrzeit wählen, dann übernehmen
@@ -18100,13 +18124,83 @@ Object.assign(window.KIA=window.KIA||{},{
  kcWis:()=>kcWis(),kcWisS:()=>{S.settings.kcWiss=String($('#kcWt').value||'').split('\n').map(l=>l.trim()).filter(Boolean).join('\n').slice(0,2000);save();closeSheet();toast('Gemerkt. Claude beachtet es ab der nächsten Frage.')},
  kcEdD:el=>{const mi=+el.dataset.k,k=+el.dataset.j;kcTmS(mi,k);kcSetA(mi,k,a=>{if(el.dataset.d)a.date=el.dataset.d;else{delete a.date;delete a.time;delete a.meal}});kcEd(mi,k)},kcEdM:el=>{kcSetA(+el.dataset.k,+el.dataset.j,a=>{a.meal=a.meal===el.dataset.m?undefined:el.dataset.m});kcEd(+el.dataset.k,+el.dataset.j)},
  kcEdOk:el=>{const mi=+el.dataset.k,k=+el.dataset.j;kcTmS(mi,k);closeSheet();setTimeout(()=>{UI.keepY=true;render();kiActRun(mi,[k])},180)},
- kcStop:()=>{aiStopAll()},kcAgain:()=>{const M=aiChatLoad();const l=M[M.length-1];if(!l||l.role!=='user'||UI.aiBusy)return;const m=/^Prüfe /.test(l.content);UI.aiErr=null;if(m){aiChatSave(M.slice(0,-1));return kiTask('check')}kcAns(kcId(),UI.kcP)},
+ kcStop:()=>{aiStopAll()},kcAgain:()=>{if(UI.aiErrF&&UI.kcAg&&!UI.kcSr){UI.aiErrF=0;UI.aiErr=null;return UI.kcAg()}const M=aiChatLoad();const l=M[M.length-1];if(!l||l.role!=='user'||UI.aiBusy)return;const m=/^Prüfe /.test(l.content);UI.aiErr=null;if(m){aiChatSave(M.slice(0,-1));return kiTask('check')}kcAns(kcId(),UI.kcP)},
  kcCopy:async el=>{const m=aiChatLoad()[+el.dataset.k];try{await navigator.clipboard.writeText(m.content);toast('Antwort kopiert.')}catch(e){toast('Kopieren ging nicht.')}},
  kcGo:el=>{const m=aiChatLoad()[+el.dataset.k];kcGoA(m&&(m.acts||[])[+el.dataset.j],+el.dataset.k,+el.dataset.j)},
  kcUndo:el=>{const M=aiChatLoad();const a=M[+el.dataset.k]&&(M[+el.dataset.k].acts||[])[+el.dataset.j];if(!a)return;if(kcUn(a)){aiChatSave(M);UI.keepY=true;render();toast('Zurückgenommen.')}else toast('Der Plan wurde inzwischen geändert, bitte in der Etappe anpassen.')},
  kcChk:el=>kcChkOpen(el.dataset.k||'all'),kcQ:el=>{UI.kcQ=UI.kcQ===el.dataset.k?null:el.dataset.k;UI.keepY=true;render()},
  kcChkDo:async el=>{const sc=el.dataset.k;const C=aiChkOf(sc);const x=C&&C.items.find(y=>y.k===+el.dataset.j);if(!x||!x.action||!aiActOk(x.action))return;const ok=await aiDoAct(x.action);if(!ok)return;x.action.st='ok';x.st='ok';UI.kcQ=null;save();UI.keepY=true;render();UI.undo=()=>{if(kcUn(x.action)){x.st='';save();UI.keepY=true;render()}};toast(`Übernommen: ${esc(x.action.tx.t)} <button class="tb" data-a="undo">Rückgängig</button>`,6000)},
  kcChkNo:el=>{const C=aiChkOf(el.dataset.k);const x=C&&C.items.find(y=>y.k===+el.dataset.j);if(!x)return;x.st='no';UI.kcQ=null;save();UI.keepY=true;render();UI.undo=()=>{x.st='';save();UI.keepY=true;render()};toast('Verworfen. <button class="tb" data-a="undo">Rückgängig</button>',5000)}});
+// ===================== 0.94_18: Suchen der App im Chat, Treffer zum Übernehmen, fertige Fragen =====================
+// Dieselben Suchen wie auf den Seiten „Unterkunft finden“, „Verbindungen“, „Ausflüge finden“ und „Restaurants finden“; die Treffer liegen wie dort an der Etappe.
+const KC_SR={hotel:{n:'Unterkünfte',n1:'Unterkunft',ic:'bed',pg:'hotels',run:i=>hotRun(i),get:st=>st.hsug,err:()=>UI.hoErr,pf:'auszeit27_v2hpref'},
+ transfer:{n:'Verbindungen',n1:'Verbindung',ic:'route',pg:'conn',run:i=>cnSearch(i),get:st=>(legsOf(st)[0]||{}).conn,err:()=>UI.cnErr},
+ ausflug:{n:'Ausflüge',n1:'Ausflug',ic:'pin',pg:'exfind',run:i=>exRun(i),get:st=>st.esug,err:()=>UI.exErr,pf:'auszeit27_v2epref'},
+ restaurant:{n:'Restaurants',n1:'Restaurant',ic:'food',pg:'rsfind',run:i=>rcRun(i),get:st=>st.rsug,err:()=>UI.rsErr,pf:typeof RS_PREF==='string'?RS_PREF:null}};
+const kcSrK=k=>{k=String(k||'').toLowerCase();return KC_SR[k]?k:/hotel|unterk/.test(k)?'hotel':/transf|verbind/.test(k)?'transfer':/ausfl/.test(k)?'ausflug':/rest|essen/.test(k)?'restaurant':null};
+const kcSt=sid=>S.stages.findIndex(s=>s.id===sid);
+// Treffer in fester Reihenfolge – dieselbe Nummer in Anzeige, Verlauf und „nimm die zweite“
+function kcResL(k,st){const i=S.stages.indexOf(st);const R=KC_SR[k].get(st);if(!R||!Array.isArray(R.opts)||i<0)return [];
+ if(k==='transfer'){const O=cnOpts(st);const m=connMarks(O);const o=cnOrder(O,m,cnRec(R,O,m));return [...o.L.map(x=>({k:x.k,o:O[x.k],t:x.t})),...o.rest.map(x=>({k:x.k,o:x.o,t:[]}))].filter(x=>x.o).sort((a,b)=>(b.t.includes('Empfehlung')?1:0)-(a.t.includes('Empfehlung')?1:0))}
+ const M=k==='hotel'?hotMarks(R.opts):k==='ausflug'?exMarks(R.opts):rsMarks(R.opts);return R.opts.map((o,n)=>({k:n,o,t:[n===M.best?'Empfehlung':'',n===M.cheap?'Günstigste':'',n===M.top&&n!==M.best?'Beste Bewertung':''].filter(Boolean)}))}
+function kcResV(k,st,x){const i=S.stages.indexOf(st),o=x.o;
+ if(k==='hotel')return {t:o.name,s:[x.t[0],o.area||o.type,rtTxt(o)],p:o.pn?`${eur(o.pn)}`:'–',ps:o.pn?'pro Nacht':'',on:!!(st.stay&&st.stay.name&&st.stay.name.toLowerCase()===o.name.toLowerCase()),d:[o.why,(o.amen||[]).join(', '),o.pn?`Preis: ${o.psrc||'Schätzung'}${o.real?'':' (geschätzt)'}`:''],l:(o.links||{}).booking||(o.links||{}).agoda||(o.links||{}).expedia||''};
+ if(k==='transfer')return {t:o.title||modeLabel(o.mode),ic:(MODES[o.mode]||MODES.car)[0],s:[x.t.slice().sort((a,b)=>(b==='Empfehlung')-(a==='Empfehlung')).join(', '),o.dur,o.ops],p:connEur(o)>0?`≈ ${eur(connEur(o))}`:'–',ps:'gesamt',on:(legsOf(st)[0]||{}).connSel===x.k,d:[(o.segs||[]).length>1?o.segs.map(s=>`${modeLabel(s.mode)} ${[s.from,s.to].filter(Boolean).join(' → ')}`.trim()).join(', '):'',o.note,o.real===2?'':o.real===1?'Preis zum Teil geschätzt':'Preis geschätzt']};
+ if(k==='ausflug')return {t:o.name,s:[x.t[0],o.kind,o.dur,o.gRating!=null?`★ ${r1(o.gRating)}`:''],p:o.per==='free'?'frei':exTwo(o)!=null?`≈ ${eur(exTwo(o))}`:'–',ps:'',on:exIn(i,o),d:[o.why,o.tip,o.dist],l:o.purl};
+ const km=rsKm(o,rsBase(i));return {t:o.name,s:[x.t[0],rsCuOf(o),o.gR!=null?`★ ${r1(o.gR)}${o.gN?` (${rsNum(o.gN)})`:''}`:'',km!=null?rsDistTxt(km):''],p:rsPl(o)||'',ps:'',on:rsIn(i,o),d:[o.why,o.tip],l:o.gUri}}
+// Übernehmen: mit den vorhandenen Rückfragen der App (gebucht? bezahlt? welcher Tag?)
+function kcTake(k,i,n){const st=S.stages[i];if(!st)return;if(k==='hotel')return hoAsk(i,n);if(k==='transfer')return connAsk(i,n,false,'page');if(k==='ausflug'){UI.picks['ex:'+st.id]=new Set([String(n)]);UI.kxRet=null;return exAsk(i)}UI.picks['rs:'+st.id]=new Set([String(n)]);return rcSaveSel(i)}
+const kcResTx=r=>{const st=S.stages[kcSt(r.sid)];if(!st)return '';const L=kcResL(r.k,st).slice(0,6);const no=stageNo();return `Treffer der App-Suche (${KC_SR[r.k].n}, E${no[st.id]} ${pname(st)}):\n`+L.map((x,n)=>{const v=kcResV(r.k,st,x);return `${n+1}. ${v.t} – ${[...v.s,v.p&&v.p!=='–'?v.p+(v.ps?' '+v.ps:''):'',v.on?'übernommen':'',(v.d[0]||'').slice(0,140)].filter(Boolean).join(', ')}`}).join('\n')};
+function kcResH(m,mi){const r=m.res,i=kcSt(r.sid),st=S.stages[i],D=KC_SR[r.k];const R=st&&D.get(st);if(!R||!R.opts)return '<div class="kct mut">Diese Treffer gibt es nicht mehr.</div>';if(R.ts!==r.ts)return '<div class="kct mut">Diese Suche ist durch eine neuere ersetzt.</div>';
+ const L=kcResL(r.k,st),all=UI.kcRA===mi,V=all?L:L.slice(0,4);const d=stagesDated()[i];const b=L[0]?kcResV(r.k,st,L[0]):null;const wy=b?(r.k==='transfer'?(L[0].k===R.best?R.bestWhy:''):b.d[0]):'';const n=L.length;const w=r.k==='transfer'?`${dl((legsOf(st)[0]||{}).date?pd(legsOf(st)[0].date):d.from)}`:`${dl(d.from)} bis ${dl(d.to)}`;
+ let h=`<div class="kct">${n} ${n===1?D.n1:D.n} ${r.k==='transfer'?'nach':'für'} <b>${esc(pname(st))}</b>, ${w}${b?` Am besten passt <b>${esc(b.t)}</b>${wy?': '+esc(wy):'.'}`:''}</div>`;
+ h+=kcCard(D.n,`<span class="kcm">${fmtD(new Date(R.ts))}</span>`,`<div class="kcrs">${V.map(x=>{const v=kcResV(r.k,st,x);const id=mi+':'+x.k,op=UI.kcRO===id;const s=v.s.filter(Boolean).map(x=>esc(String(x).length<=18?String(x).replace(/ /g,'\u00a0'):x)).join(' · ');
+  return `<div class="kcr${op?' op':''}">${kcRow(v.on?`<span class="kci ok" role="img" aria-label="übernommen">${ic('check',16,2.6)}</span>`:kcI(v.ic||D.ic),esc(v.t),s,`data-a="kcRo" data-k="${id}" aria-expanded="${op}"`,`${v.p?`<span class="kcpr"><b>${esc(v.p)}</b>${v.ps?`<small>${v.ps}</small>`:''}</span>`:''}${gxCh(1,op)}`)}</div>${op?`<div class="kcqd">${v.d.filter(Boolean).map(t=>`<p>${esc(t)}</p>`).join('')}<div class="kcqb">${v.on?'<span class="kcm">Schon übernommen</span>':`<button class="kcap" data-a="kcTk" data-k="${r.k}" data-i="${r.sid}" data-n="${x.k}">Übernehmen</button>`}${v.l?`<a class="kcap gh" href="${esc(v.l)}" target="_blank" rel="noopener">Anbieter</a>`:''}</div></div>`:''}`}).join('')}</div>${n>4&&!all?`<button class="kcall" data-a="kcRa" data-k="${mi}">Alle ${n} zeigen</button>`:''}<div class="kcrf"><button data-a="kcRp" data-k="${r.k}" data-i="${r.sid}">Alle Details</button><button data-a="kcRn" data-k="${r.k}" data-i="${r.sid}">Neu suchen</button></div>`);
+ return h}
+const kcResD=r=>{const st=S.stages[kcSt(r.sid)];if(!st)return null;const p=pname(st);return {q:'Wie weiter?',o:{hotel:['Vergleiche die besten drei Unterkünfte',`Such günstigere Unterkünfte in ${p}`,`Such etwas Zentraleres in ${p}`],transfer:['Welche Verbindung empfiehlst du uns?','Welche ist mit viel Gepäck am bequemsten?'],ausflug:['Welche passen am besten zu unseren freien Tagen?',`Such ruhigere Ausflüge in ${p}`],restaurant:['Welches davon für den ersten Abend?',`Such etwas Einfaches und Günstiges in ${p}`]}[r.k]}};
+// ---------- Suche starten ----------
+async function kcFind(k,i,cr,o){o=o||{};cr=cr||{};const st=S.stages[i],D=KC_SR[k];if(!st||!D)return;if(!aiKey())return kiNoKey();if(UI.kcSr||UI.aiBusy||UI.aiChkBusy)return toast('Claude ist noch beschäftigt …');if(k==='transfer'&&!legsOf(st).length)return toast('Zu dieser Etappe gibt es keinen Transfer.');
+ if(UI.tab!=='ki'||UI.stack.length)go('ki',[]);const id=kcId(),sid=st.id;const w=String(cr.wunsch||'').trim();const mx=+cr.max>0?Math.round(+cr.max):0;
+ if(!o.q){UI.focusId=sid;UI.kiScope='s';kiSync();const p=pname(st);kcSay(id,{role:'user',content:`${{hotel:'Such eine Unterkunft in '+p,transfer:'Vergleiche Verbindungen nach '+p,ausflug:'Such Ausflüge in '+p,restaurant:'Such Restaurants in '+p}[k]}${w?', '+w:''}${mx?`, bis ${mx} €`:''}`,focus:`E${stageNo()[sid]} ${p}`,sc:{k:'s',id:sid}})}
+ const d=stagesDated()[i];const R0=D.get(st);const same=R0&&R0.opts&&R0.opts.length&&Date.now()-R0.ts<14*864e5&&(!R0.from||R0.from===iso(d.from)&&R0.to===iso(d.to));
+ if(same&&!w&&!mx&&!o.neu){kcSay(id,{role:'assistant',content:'',res:{k,sid,ts:R0.ts}});UI.kcScr=1;return kiRefresh(true)}
+ const pf=D.pf?localStorage.getItem(D.pf):null;UI.kcSr={id,k,sid};UI.aiErr=null;UI.kcScr=1;UI.kcAg=()=>kcFind(k,kcSt(sid),cr,{q:1,neu:1});kiRefresh();
+ try{if(k==='hotel'){UI.hc=null;const c=hcOf(st);c.free=w;if(mx)c.max=String(mx);if(+cr.bewertung)c.rt=String(cr.bewertung)}else if(k==='ausflug'){UI.ec=null;const c=ecOf(st);c.free=w;if(mx)c.bud=String(mx)}else if(k==='restaurant'){UI.rc=null;rcOf(st).free=w}
+  await D.run(i)}catch(e){console.warn('Suche',e)}
+ // Wünsche aus dem Chat gelten nur für diese Suche, nicht als neue Voreinstellung
+ finally{if(D.pf)try{pf==null?localStorage.removeItem(D.pf):localStorage.setItem(D.pf,pf)}catch(e){}UI.hc=UI.ec=UI.rc=null;UI.kcSr=null}
+ const s2=S.stages[kcSt(sid)];const R=s2&&D.get(s2);const ok=R&&R.opts&&R.opts.length&&(!R0||R.ts!==R0.ts);
+ if(ok){UI.kcRO=null;UI.kcRA=null;kcSay(id,{role:'assistant',content:'',res:{k,sid,ts:R.ts},usd:R.usd||0})}else{const e=D.err();UI.aiErrId=id;UI.aiErr=e&&e.m?e.m:'Suche angehalten.';UI.aiErrF=1}
+ if(id===kcId())UI.kcScr=1;kiRefresh(true,ok?`${R.opts.length} ${D.n} für ${pname(s2)} gefunden.`:'Die Suche hat nichts ergeben.')}
+// ---------- Fertige Fragen, passend zum Stand der Reise ----------
+function kcIdeas(){kiSync();const sc=aiScope(),fs=UI.kiScope==='s'?S.stages[kiFocusStage()]:null;const ds=stagesDated(),no=stageNo(),t=iso(today()),trip=onTrip();
+ const I=S.stages.map((st,i)=>({st,i,d:ds[i]})).filter(o=>!o.st.gap&&(fs?o.st===fs:sc==='all'||o.st.country===sc)&&iso(o.d.to)>=t);const E=o=>`Etappe ${no[o.st.id]}`,P=o=>pname(o.st),Z=d=>`${dl(d.from)} bis ${dl(d.to)}`;const G=[];const add=(g,L)=>{if(L.length)G.push({g,L})};
+ if(trip){const i=zkNowStage(),n=S.stages[i];if(n&&(!fs||fs===n))add('Heute',[{ic:'sun',t:'Was machen wir heute?',s:`in ${pname(n)}`,i},{ic:'food',t:'Wo essen wir heute Abend?',s:'nah an der Unterkunft',i},{ic:'bulb',t:'Was geht hier bei Regen?',i}])}
+ add('Buchen',[...I.filter(o=>o.d.nights&&!(o.st.stay&&o.st.stay.name)).map(o=>({ic:'bed',t:`Unterkunft in ${P(o)} suchen`,s:`${E(o)} · ${Z(o.d)}`,f:'hotel',i:o.i,d:o.d.from})),...I.filter(o=>o.i>0&&legsOf(o.st).length&&!legsOf(o.st).some(l=>l.status==='gebucht')).map(o=>({ic:'route',t:`Verbindung nach ${P(o)} vergleichen`,s:`${E(o)} · ${dl((legsOf(o.st)[0]||{}).date?pd(legsOf(o.st)[0].date):o.d.from)}`,f:'transfer',i:o.i,d:o.d.from}))].sort((a,b)=>a.d-b.d).slice(0,6));
+ const fr=I.map(o=>({o,n:o.d.nights>1?freeDays(o.i,o.d).length:0})).filter(x=>x.n);
+ add('Planen',[...fr.slice(0,3).map(({o,n})=>({ic:'pin',t:`Ausflüge in ${P(o)} suchen`,s:`${E(o)} · ${n===1?'1 freier Tag':n+' freie Tage'}`,f:'ausflug',i:o.i})),...I.filter(o=>o.d.nights&&!rsN(o.i)).slice(0,2).map(o=>({ic:'food',t:`Restaurants in ${P(o)} suchen`,s:`${E(o)} · noch keine gemerkt`,f:'restaurant',i:o.i})),...fr.slice(0,1).map(({o})=>({ic:'cal',t:`Plane uns einen freien Tag in ${P(o)}`,s:'mit Uhrzeiten und Essen',i:o.i}))]);
+ const c=S.countries.find(c=>(sc==='all'||c.id===sc)&&I.some(o=>o.st.country===c.id)&&chkList(c.id).some(x=>!(S.chk||{})[x.id]));
+ add('Prüfen und fragen',[{ic:'shield',t:sc==='all'?'Reise prüfen':`${country(sc).name} prüfen`,s:'Fehler, Warnungen und Tipps',task:'check'},{ic:'cal',t:'Was ist als Nächstes zu buchen?',i:fs?I[0]&&I[0].i:null},c?{ic:'flag',t:`Was fehlt für die Einreise nach ${c.name}?`,s:`${chkList(c.id).filter(x=>(S.chk||{})[x.id]).length} von ${chkList(c.id).length} erledigt`}:null,{ic:'wallet',t:'Liegen wir im Budget?'},{ic:'clip',t:'Was sollten wir einpacken?',s:'passend zu Wetter und Route'}].filter(Boolean));
+ return G}
+const kcIdT=()=>{const G=kcIdeas();const g=n=>(G.find(x=>x.g===n)||{L:[]}).L;const B=g('Buchen'),P=g('Planen');const L=[...g('Heute'),B.find(x=>x.f==='hotel'),B.find(x=>x.f==='transfer'),P.find(x=>x.f==='ausflug'),P.find(x=>x.f==='restaurant'),...g('Prüfen und fragen').slice(1)].filter(Boolean);return L.slice(0,5)};
+const kcIdR=(x,n)=>`<div class="kcr">${kcRow(kcI(x.ic,'ki'),esc(x.t),esc(x.s||''),`data-a="kcIdGo" data-k="${n}"`)}</div>`;
+function kcIdL(L,o){return `<div class="kcrs">${L.map(x=>{UI.kcIL.push(x);return kcIdR(x,UI.kcIL.length-1)}).join('')}</div>`}
+function kcIdS(){UI.kcIL=[];const G=kcIdeas();sheet(`<div class="sht">Vorschläge</div>`+G.map((x,n)=>kcCard(x.g,n===0?`<span class="kcm">${esc(kcScL())}</span>`:'',kcIdL(x.L))).join('')+`<div class="rdhint">„Suchen“ und „vergleichen“ nutzen die Suchen der App, etwa 1 bis 5 ct. Fragen kosten meist unter 1 ct.</div>`)}
+function kcIdGo(x){if(!x)return;const run=()=>{if(x.task)return kiTask(x.task);if(x.f)return kcFind(x.f,x.i);if(x.i!=null&&S.stages[x.i]){UI.focusId=S.stages[x.i].id;UI.kiScope='s'}kiAsk(x.t)};if(sheetOpen()){closeSheet();setTimeout(run,240)}else run()}
+// ---------- Etappe für eine Suche wählen ----------
+function kcPick(k){const D=KC_SR[k];if(UI.kiScope==='s'){const i=kiFocusStage();if(S.stages[i])return kcFind(k,i)}const ds=stagesDated(),no=stageNo(),t=iso(today()),sc=aiScope();
+ const L=S.stages.map((st,i)=>({st,i,d:ds[i]})).filter(o=>!o.st.gap&&(sc==='all'||o.st.country===sc)&&iso(o.d.to)>=t&&(k==='transfer'?legsOf(o.st).length:o.d.nights));
+ const op=o=>k==='hotel'?!(o.st.stay&&o.st.stay.name):k==='transfer'?!legsOf(o.st).some(l=>l.status==='gebucht'):k==='ausflug'?o.d.nights>1&&freeDays(o.i,o.d).length>0:!rsN(o.i);
+ const s=o=>k==='hotel'?(o.st.stay&&o.st.stay.name)||'noch keine':k==='transfer'?(op(o)?'offen':'gebucht'):k==='ausflug'?(n=>n===1?'1 freier Tag':n?n+' freie Tage':'kein freier Tag')(o.d.nights>1?freeDays(o.i,o.d).length:0):rsN(o.i)?rsN(o.i)+' gemerkt':'noch keine gemerkt';
+ const R=o=>`<div class="kcr">${kcRow(`<span class="kci no">${no[o.st.id]}</span>`,esc(pname(o.st)),`${dl(o.d.from)} · ${esc(s(o))}`,`data-a="kcPk" data-k="${k}" data-i="${o.i}"`)}</div>`;const A=L.filter(op),B=L.filter(o=>!op(o));
+ sheet(`<div class="sht">${{hotel:'Unterkunft suchen',transfer:'Verbindungen vergleichen',ausflug:'Ausflüge suchen',restaurant:'Restaurants suchen'}[k]}</div>${k==='transfer'?'':`<div class="card" style="padding:4px 14px;margin-bottom:14px"><input id="kcWu" class="kcwu" placeholder="Wunsch, z. B. ${{hotel:'ruhig, Pool, nahe Zentrum',ausflug:'Natur, wenig Fahrt',restaurant:'Fisch, einfach, lokal'}[k]}" autocomplete="off"></div>`}${A.length?kcCard(k==='transfer'||k==='hotel'?'Offen':'Noch Platz','',`<div class="kcrs">${A.map(R).join('')}</div>`):''}${B.length?kcCard('Weitere Etappen','',`<div class="kcrs">${B.map(R).join('')}</div>`):''}<div class="rdhint">Eine Suche kostet etwa 1 bis 5 ct und dauert bis zu einer Minute.</div>`)}
+Object.assign(window.KIA=window.KIA||{},{kcIdGo:el=>kcIdGo((UI.kcIL||[])[+el.dataset.k]),kcIdS:()=>kcIdS(),
+ kcRo:el=>{UI.kcRO=UI.kcRO===el.dataset.k?null:el.dataset.k;UI.keepY=true;render()},kcRa:el=>{UI.kcRA=+el.dataset.k;UI.keepY=true;render()},
+ kcTk:el=>kcTake(el.dataset.k,kcSt(el.dataset.i),+el.dataset.n),kcRp:el=>{const i=kcSt(el.dataset.i);if(i<0)return;UI.hc=UI.ec=UI.rc=null;go('ki',[Object.assign({k:KC_SR[el.dataset.k].pg,sid:el.dataset.i},el.dataset.k==='transfer'?{j:0}:{})])},
+ kcRn:el=>kcFind(el.dataset.k,kcSt(el.dataset.i),{},{neu:1}),kcSrB:el=>{const m=aiChatLoad()[+el.dataset.k];const a=m&&(m.acts||[])[+el.dataset.j];if(!a)return;kcFix(a);kcFind(a.was,a.stage,a,{q:1,neu:!!(a.wunsch||a.max)})},
+ kcTkB:el=>{const m=aiChatLoad()[+el.dataset.k];const a=m&&(m.acts||[])[+el.dataset.j];const x=a&&kcTkX(a);if(x)kcTake(a.was,a.stage,x.k)},
+ kcPkO:el=>{const k=el.dataset.k;if(sheetOpen()){closeSheet();setTimeout(()=>kcPick(k),240)}else kcPick(k)},kcPk:el=>{const k=el.dataset.k,i=+el.dataset.i,w=($('#kcWu')||{}).value||'';closeSheet();setTimeout(()=>kcFind(k,i,{wunsch:w}),240)}});
+const kcTkX=a=>{kcFix(a);const st=S.stages[a.stage];return st&&KC_SR[a.was]?kcResL(a.was,st)[(+a.nr||1)-1]:null};
 // ==== /MODUL ui99.js ====
 // ---------- Start ----------
 applyTheme();
