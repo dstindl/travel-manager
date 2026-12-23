@@ -3349,6 +3349,9 @@ html.dark .kctm input{color-scheme:dark}
 .rzfr .kcrs{padding:0}.pgic.rzfl{background:none!important;border:0!important;font-size:max(8px,calc(26px - var(--fsd,0px)))!important;color:inherit!important}
 #sheet a.row,#sheet a.row *{text-decoration:none}#sheet a.row{color:var(--ink)}
 .apleg>.apl+.apr{border-top:1px solid var(--line2)}
+/* 0.94_25 Etappe davor und danach: immer am unteren Rand, auch bei kurzen Seiten */
+#sheet:has(>.kpg)>.kpg{margin-top:auto}#sheet:has(>.kpg)>:nth-last-child(2):not([hidden]){margin-bottom:16px}
+.apf .apfb,.apfs .apfb{border-radius:0}
 /* ==== /CSS x99.css ==== */
 </style></head><body>
 <main id="main"></main>
@@ -4233,8 +4236,9 @@ function prCands(c){const out=[];S.stages.forEach((st,i)=>{if(st.gap||st.country
    Etappen-Assistent, KI-Zentrale. Arbeitet mit denselben Reisedaten wie 0.81.
    Vor der ersten Änderung eines Tages wird eine Tagessicherung angelegt.
    ====================================================== */
-const APP_VERSION='0.94_24';
+const APP_VERSION='0.94_25';
 const CHANGELOG=[
+ {v:'0.94_25',d:'23.12.2026',items:['Etappe davor und danach steht jetzt immer am unteren Rand, auch wenn die Seite kurz ist','Restaurants: Öffnungszeiten ohne doppeltes „Uhr“','Funktionskacheln: gerade Trennlinie neben den Claude-Kacheln']},
  {v:'0.94_24',d:'23.12.2026',items:['Route: Der Zeitstrahl sitzt jetzt in der Karte der gewählten Etappe. Gelb heißt offen: Buchung, Einreise oder Ausflug fehlt noch','Die Etappennummer steht als Text in der zweiten Zeile, die Flagge links. Ein Tipp auf eine Flagge unter dem Strahl zeigt nur dieses Land','Unterwegs zeigt eine rote Linie, wo ihr gerade seid, und die Karte zählt die Nächte. Nach der Reise wächst der Strahl mit euren Fotos','Jede Etappe hat drei Karten: Ankommen, Vor Ort, Weiter – in der Route und auf der Etappen-Seite gleich','Ausflüge: Geplantes mit Tag, Ausflüge ohne Tag und freie Tage gebündelt','Transfer und Unterkunft: leere Angaben stehen zusammen in einer Zeile „Angaben ergänzen“','Google Maps liegt auf der Etappen-Seite jetzt unter •••','Kosten und Tage: Status als Text oder ein Zeichen statt Etiketten']},
  {v:'0.94_23',d:'23.12.2026',items:['Neu: Nach der Reise wird die Übersicht zum Rückblick mit Reisefilm, Medien, Karte und Kosten','Im Rückblick steht, was noch abzuschließen ist: Fotos, offene Zahlungen, fehlende Beträge, Sicherung','Testmodus: „Vor der Reise“ und „Nach der Reise“ sind jetzt mit einem Tipp wählbar, so lassen sich alle drei Ansichten durchschalten','Geld zählt die Tage jetzt wie die Übersicht bis zum Abflug']},
  {v:'0.94_22',d:'23.12.2026',items:['Neu: „To-dos“ zeigt alles Offene auf einer Seite, nach Zeit sortiert: Jetzt dran, Bis zum Abflug, Buchungen, Unterwegs. Die Checklisten und „Reise geprüft“ sind darin aufgegangen','Die Checklisten sind sortiert: Regeln wie das Verbot von E-Zigaretten stehen im Reiter „Gut zu wissen“, Doppeltes und Unpassendes zählt nicht mehr mit. Eure Haken und eigenen Punkte bleiben','Wichtige Punkte wie Reisepass, Versicherung und Impfberatung haben jetzt eine Frist und stehen rechtzeitig oben','Übersicht: nur noch ein Block mit dem, was jetzt dran ist, dazu der Abflug. Reisehinweise erscheinen dort nur noch bei echten Warnungen','Heute: Der Tag steht direkt oben, To-dos nur, wenn diese Woche etwas ansteht','„Prüfen“ in den To-dos bündelt Reise, Einreise und Reisehinweise. Hinweise von Claude erscheinen in der Liste, wenn sie nicht schon als Buchung dastehen']},
@@ -14625,7 +14629,7 @@ function rsOpen(f,now){now=now||new Date();const mm=now.getHours()*60+now.getMin
  for(const [a,b] of (Y||[]))if(b>1440&&mm<b-1440)return {on:1,t:`offen bis ${rsHM(b-1440)}`};
  for(const [a,b] of (T||[]))if(mm>=a&&mm<b)return {on:1,t:a===0&&b>=1440?'24 Stunden offen':`offen bis ${rsHM(b)}`};
  const nx=(T||[]).find(([a])=>a>mm);if(nx)return {on:0,t:`öffnet ${rsHM(nx[0])}`};return {on:0,t:T&&!T.length?'heute geschlossen':'jetzt geschlossen'}}
-const rsHrs=t=>String(t||'').replace(/(\d{1,2}):00/g,'$1').replace(/\b0(\d)/g,'$1').replace(/\s*[–—-]\s*/g,'–');
+const rsHrs=t=>String(t||'').replace(/\s*Uhr/g,'').replace(/(\d{1,2}):00/g,'$1').replace(/\b0(\d)/g,'$1').replace(/\s*[–—-]\s*/g,'–');
 function rsHrsShort(f){const w=f&&f.oh&&f.oh.w;if(!w||w.length!==7)return '';const op=w.filter(x=>!rsShut(x));if(!op.length)return 'geschlossen';
  if(op.every(x=>x===op[0])){const cl=w.map((x,k)=>rsShut(x)?GP_DN[k]:null).filter(Boolean);return /24\s*Stunden/i.test(op[0])?'24 h offen':rsHrs(op[0])+' Uhr'+(cl.length===1?` · ${cl[0]} zu`:'')}return 'wechselnde Zeiten'}
 // Tage der Etappe, an denen das Lokal laut Google zu hat
