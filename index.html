@@ -3247,6 +3247,20 @@ html.dark .kcx{box-shadow:0 6px 22px rgba(0,0,0,.35)}
 #wxRead b{font-size:max(8px,calc(13px - var(--fsd,0px)));font-weight:500;line-height:1.35;color:var(--ink)}
 #wxRead span{font-size:max(8px,calc(12px - var(--fsd,0px)));line-height:1.35;color:var(--ink2)}
 #wxHd{font-weight:500;color:var(--ink)}
+/* 0.94_17 · Chat: sofort anbieten, Dialog, Grenze des Verlaufs */
+.kcl1{color:var(--acc);font-weight:500}
+.kcdl .apt{text-transform:none;letter-spacing:0;font-size:max(8px,calc(13px - var(--fsd,0px)));font-weight:600;color:var(--ink);white-space:normal;flex:1}
+.kcrp{width:28px;height:28px;border-radius:14px;background:var(--kis);color:var(--ki);display:flex;align-items:center;justify-content:center;flex:none}
+.kcgr{display:flex;flex-wrap:wrap;align-items:center;justify-content:center;gap:2px 6px;border-top:1px dashed var(--line);margin:6px 0 18px;padding-top:10px;font-size:max(8px,calc(12px - var(--fsd,0px)));color:var(--ink3)}
+.kcgr button{background:none;border:0;padding:4px 2px;font:inherit;font-weight:600;color:var(--ki)}
+.kcnt{padding:0 16px 14px 60px;margin-top:-2px;font-size:max(8px,calc(13px - var(--fsd,0px)));line-height:1.5;color:var(--ink2)}
+.kcwd{padding:12px 16px 14px}
+.kcwd .dchips{display:flex;flex-wrap:wrap;gap:8px}
+.kcwd .rsmeal{margin-top:12px}
+.kctm{display:flex;align-items:center;justify-content:space-between;margin-top:12px;font-size:max(8px,calc(13px - var(--fsd,0px)))}
+.kctm input{height:38px;border:1px solid var(--line);border-radius:10px;background:var(--bg);color:var(--ink);font-family:inherit;font-size:max(8px,calc(14px - var(--fsd,0px)));padding:0 10px}
+html.dark .kctm input{color-scheme:dark}
+.kcwt{width:100%;border:0;background:transparent;outline:none;resize:vertical;color:var(--ink);font-family:inherit;font-size:max(8px,calc(14px - var(--fsd,0px)));line-height:1.5;display:block}
 /* ==== /CSS x99.css ==== */
 </style></head><body>
 <main id="main"></main>
@@ -3938,7 +3952,7 @@ function reattachAsk(x){if(!x.planned)return;const a=dayAnchor(x.planned);if(!a|
  if(confirm(`An diesem Tag übernachtet ihr in ${a.name}. „${x.name}“ an ${a.name} umhängen?`))attachTo(x,a.id)}
 const AI_BAL='auszeit27_abal';
 const AI_LS='auszeit27_akey',AI_MOD='auszeit27_amodel',AI_AUTO='auszeit27_aauto',AI_USE='auszeit27_ause';
-const AI_MODELS={haiku:{id:'claude-haiku-5-5',name:'Haiku 5.5',pin:0.10,pout:0.50,hint:'schnell, ca. 0,1 Cent pro Buchung'},sonnet:{id:'claude-sonnet-5-5',name:'Sonnet 5.5',pin:2,pout:10,hint:'genauer, ca. 2 Cent pro Buchung'}};
+const AI_MODELS={haiku:{id:'claude-haiku-5-5',name:'Haiku 5.5',pin:0.10,pout:0.50,hint:'schnell, ca. 0,1 Cent pro Buchung'},sonnet:{id:'claude-sonnet-5-5',name:'Sonnet 5.5',pin:2,pout:10,cr:.05,hint:'genauer, ca. 2 Cent pro Buchung'}};
 function aiKey(){try{return localStorage.getItem(AI_LS)||''}catch(e){return ''}}
 function aiModel(){let m='haiku';try{m=localStorage.getItem(AI_MOD)||'haiku'}catch(e){}return AI_MODELS[m]?m:'haiku'}
 function aiAuto(){try{return localStorage.getItem(AI_AUTO)!=='0'}catch(e){return true}}
@@ -3979,17 +3993,17 @@ async function aiCall(o){const k=aiKey();if(!k)throw new Error('Kein Claude-Schl
  let msgs=o.messages;const hd={'content-type':'application/json','x-api-key':k,'anthropic-version':'2023-06-01','anthropic-dangerous-direct-browser-access':'true'};if(o.beta)hd['anthropic-beta']=o.beta;
  // Stufe (effort) je Aufgabe; Nachdenken vorab aus. Lehnt die API etwas ab, nur für diese Anfrage ohne den Parameter wiederholen.
  let EF=typeof aiEffort==='function'?aiEffort(o,M):null;let TP=o.temperature;
- const send=noTh=>fetch('https://api.anthropic.com/v1/messages',{method:'POST',signal:ctl.signal,headers:hd,body:JSON.stringify(Object.assign({model:M.id,max_tokens:o.max||1500,system:o.system||undefined,messages:msgs},o.tools?{tools:o.tools}:{},o.tools&&o.toolChoice?{tool_choice:o.toolChoice}:{},TP!=null&&noTh?{temperature:TP}:{},noTh?{thinking:aiNoThink(M)}:{},EF?{output_config:{effort:EF}}:{}))});
+ const send=noTh=>fetch('https://api.anthropic.com/v1/messages',{method:'POST',signal:ctl.signal,headers:hd,body:JSON.stringify(Object.assign({model:M.id,max_tokens:o.max||1500,system:o.sysPlan?[{type:'text',text:o.system},{type:'text',text:o.sysPlan,cache_control:{type:'ephemeral'}}]:o.system||undefined,messages:msgs},o.tools?{tools:o.tools}:{},o.tools&&o.toolChoice?{tool_choice:o.toolChoice}:{},TP!=null&&noTh?{temperature:TP}:{},noTh?{thinking:aiNoThink(M)}:{},EF?{output_config:{effort:EF}}:{}))});
  try{let th=true;r=await send(th);j=await r.json().catch(()=>({}));
   if(r.status===400&&/thinking/i.test(j?.error?.message||'')){th=false;r=await send(th);j=await r.json().catch(()=>({}))}
   if(EF&&r.status===400&&/effort|output_config/i.test(j?.error?.message||'')){EF=null;r=await send(th);j=await r.json().catch(()=>({}))}
   if(TP!=null&&r.status===400&&/temperature/i.test(j?.error?.message||'')){TP=null;r=await send(th);j=await r.json().catch(()=>({}))}
   // lange Werkzeug-Läufe: fortsetzen
-  let acc=[...(j.content||[])],ui=0,uo=0,ws=0;const addU=x=>{const u=x.usage||{};ui+=u.input_tokens||0;uo+=u.output_tokens||0;ws+=u.server_tool_use?.web_search_requests||0};if(r.ok)addU(j);
+  let acc=[...(j.content||[])],ui=0,uo=0,ws=0,cw=0,cr=0;const addU=x=>{const u=x.usage||{};ui+=u.input_tokens||0;cw+=u.cache_creation_input_tokens||0;cr+=u.cache_read_input_tokens||0;uo+=u.output_tokens||0;ws+=u.server_tool_use?.web_search_requests||0};if(r.ok)addU(j);
   for(let n=0;r.ok&&j.stop_reason==='pause_turn'&&n<3;n++){msgs=[...msgs,{role:'assistant',content:j.content}];r=await send(th);j=await r.json().catch(()=>({}));if(r.ok){acc=acc.concat(j.content||[]);addU(j)}}
-  if(r.ok){j.content=acc;j.usage={input_tokens:ui,output_tokens:uo,_ws:ws}}}catch(e){if(ctl._user)throw aiCancelErr();throw new Error(e.name==='AbortError'?'Zeitüberschreitung':'keine Verbindung')}finally{clearTimeout(tm);AI_CTL.delete(ctl)}
+  if(r.ok){j.content=acc;j.usage={input_tokens:ui,output_tokens:uo,_ws:ws,_cw:cw,_cr:cr}}}catch(e){if(ctl._user)throw aiCancelErr();throw new Error(e.name==='AbortError'?'Zeitüberschreitung':'keine Verbindung')}finally{clearTimeout(tm);AI_CTL.delete(ctl)}
  if(!r.ok){const m=j?.error?.message||('HTTP '+r.status);if(/credit balance/i.test(m)){const b=aiBal()||{ts:Date.now(),used:0};b.usd=0;b.empty=1;aiBalSet(b)}throw new Error(r.status===401?'Schlüssel ungültig':/credit balance/i.test(m)?'Guthaben aufgebraucht – in der Anthropic Console aufladen':r.status===429?'zu viele Anfragen, kurz warten':r.status===529||r.status===503?'Claude ist gerade überlastet':m)}
- const u=j.usage||{};const usd=((u.input_tokens||0)*M.pin+(u.output_tokens||0)*M.pout)/1e6+(u._ws||0)*0.01;aiCount(usd);UI._lastWs=u._ws||0;
+ const u=j.usage||{};const usd=(((u.input_tokens||0)+(u._cw||0)*1.25+(u._cr||0)*(M.cr||.1))*M.pin+(u.output_tokens||0)*M.pout)/1e6+(u._ws||0)*0.01;aiCount(usd);UI._lastWs=u._ws||0;
  const C=j.content||[];let li=-1;C.forEach((c,n)=>{if(c.type!=='text')li=n});const tail=C.slice(li+1).filter(c=>c.type==='text').map(c=>c.text).join('');const text=tail.trim()?tail:C.filter(c=>c.type==='text').map(c=>c.text).join('');UI.aiLastRaw=text;return {text,usd,model:M.name,eff:EF,stop:j.stop_reason,ws:UI._lastWs||0,blocks:C}}
 function aiStripCm(t){let o='',q=false,e=false;for(let i=0;i<t.length;i++){const c=t[i];if(q){o+=c;if(e)e=false;else if(c==='\\')e=true;else if(c==='"')q=false;continue}if(c==='"'){q=true;o+=c;continue}if(c==='/'&&t[i+1]==='/'){while(i<t.length&&t[i]!=='\n')i++;o+='\n';continue}o+=c}return o}
 function aiJson(t){t=String(t||'').replace(/```(?:json)?/g,'');const a=t.indexOf('{');if(a<0)throw new Error('Antwort nicht lesbar');t=t.slice(a);
@@ -4131,8 +4145,9 @@ function prCands(c){const out=[];S.stages.forEach((st,i)=>{if(st.gap||st.country
    Etappen-Assistent, KI-Zentrale. Arbeitet mit denselben Reisedaten wie 0.81.
    Vor der ersten Änderung eines Tages wird eine Tagessicherung angelegt.
    ====================================================== */
-const APP_VERSION='0.94_16';
+const APP_VERSION='0.94_17';
 const CHANGELOG=[
+ {v:'0.94_17',d:'23.12.2026',items:['Claude bietet Ausflüge, Restaurants und Änderungen jetzt sofort zum Übernehmen an, ohne Nachfragen. Bei Entscheidungen erscheinen Antworten zum Antippen','Restaurants landen in der Restaurantliste der Etappe, nicht mehr als Ausflug. Vor dem Übernehmen wählt ihr Tag und Uhrzeit','Claude kennt jetzt die Funktionen der App und führt direkt hin, z. B. zur Hotelsuche oder zum Transfervergleich','Vorschläge landen in der richtigen Etappe: Die App prüft die Entfernung','„+“ › „Was Claude über euch weiß“: Vorlieben eintragen, gilt für alle Chats. „Merk dir …“ geht auch','Günstiger: Nur die letzten Fragen gehen mit, der Reiseplan wird zwischengespeichert, Websuche nur bei Bedarf. Oben stehen die Kosten des Chats']},
  {v:'0.94_16',d:'23.12.2026',items:['Wetter: Der gewählte Tag ist über die ganze Spalte markiert und mit heute vorbelegt, vor der Reise mit dem ersten Tag der Etappe','Tippt ihr einen anderen Tag an, zeigt „Stündlich“ diesen Tag von 0 bis 23 Uhr. Antippen geht auf der ganzen Spalte']},
  {v:'0.94_15',d:'23.12.2026',items:['Claude ist jetzt ein Chat: Verlauf von oben nach unten, Eingabe fest unten, neuer Chat und frühere Chats oben rechts. Chats bleiben auf dem Handy','Vorschläge stehen direkt in der Antwort: einzeln oder alle übernehmen, mit „Rückgängig“ zurücknehmen, Antippen öffnet die Etappe','Claude kann mehr im Plan ändern: Etappen einfügen, verschieben und entfernen (nur ohne Buchung), Uhrzeit eines Ausflugs setzen, Ausflug aus dem Plan nehmen, Ausgabe erfassen','„+“ im Chat: Foto oder Screenshot mitschicken, Buchung einlesen, alle Aufgaben. Daneben wählt ihr, worum es geht: ganze Reise, Land oder Etappe','„Reise geprüft“ in der Übersicht öffnet die Hinweise im Chat, ihr könnt direkt dazu nachfragen']},
  {v:'0.94_14',d:'23.12.2026',items:['Essen in der Nähe: „Filter“ steht jetzt als Symbol oben neben „Neu suchen“. Die Auswahl erscheint erst beim Antippen, die Zahl zeigt, wie viele Filter aktiv sind','Menü: Symbol lange drücken und ziehen ändert die Reihenfolge in seiner Gruppe. SOS bleibt fest, die Reihenfolge gilt je Handy','Übersetzen › Foto: Preise stehen jetzt groß in Euro, darunter der Betrag vor Ort – auch wenn auf der Karte keine Währung steht. Live zeigt den Euro-Betrag direkt an der Übersetzung','Wetter: Das Tagessymbol zeigt jetzt, was zwischen 7 und 18 Uhr überwiegt – eine Stunde Niesel macht daraus keinen Regentag mehr. Neu sind Symbole für teils sonnig, Nieselregen, Schauer und Nacht; kurzer oder nächtlicher Regen steht im Text dabei','Pop-ups, die Inhalte nachladen (z. B. Wetter): Titel und ✕ stehen jetzt immer in einer Zeile','Übersicht: „Abflug in“ zählt jetzt genau bis zum Abflugtag, vorher ein bis zwei Tage zu viel']},
@@ -17799,16 +17814,49 @@ shBarFix=(f0=>function(){const r=f0.apply(this,arguments);try{shKopf()}catch(e){
 // Vorschläge stehen in der Antwort und lassen sich einzeln übernehmen und zurücknehmen.
 Object.assign(IC,{kcn:'<path d="M12 3H5a2 2 0 0 0-2 2v14a2 2 0 0 0 2 2h14a2 2 0 0 0 2-2v-7"/><path d="M18.375 2.625a1 1 0 0 1 3 3l-9.013 9.014a2 2 0 0 1-.853.505l-2.873.84a.5.5 0 0 1-.62-.62l.84-2.873a2 2 0 0 1 .506-.852z"/>',kch:'<path d="M3 12a9 9 0 1 0 9-9 9.75 9.75 0 0 0-6.74 2.74L3 8"/><path d="M3 3v5h5M12 7v5l4 2"/>',aup:'<path d="m5 12 7-7 7 7M12 19V5"/>',kst:'<rect x="7" y="7" width="10" height="10" rx="2" fill="currentColor"/>'});
 const KC_K='auszeit27_achats',KC_ID='auszeit27_achatid',KC_UN={};
-const KC_T=['addEx','nights','exDate','chkAdd','legMode','exTime','exDel','addStage','moveStage','delStage','exp'];
-const KC_SYS=`
-Zusätzlich erlaubte Aktionen, gleicher Block und gleiche Regeln:
-{"type":"exTime","ex":"ID","time":"HH:MM"} setzt die Uhrzeit eines Ausflugs.
-{"type":"exDel","ex":"ID"} nimmt einen Ausflug aus dem Plan, er bleibt als Idee erhalten.
-{"type":"addStage","after":ZAHL,"name":"Ort","country":"VN","lat":ZAHL,"lon":ZAHL,"nights":ZAHL} fügt eine neue Etappe nach der Etappe mit stage=after ein (lat/lon immer angeben).
-{"type":"moveStage","stage":ZAHL,"after":ZAHL} verschiebt eine Etappe innerhalb desselben Landes hinter die Etappe after.
-{"type":"delStage","stage":ZAHL} entfernt eine Etappe, nur ohne Buchungen.
-{"type":"exp","amt":ZAHL,"cur":"THB","cat":"Essen & Trinken","txt":"kurz","date":"YYYY-MM-DD"} erfasst eine bezahlte Ausgabe.
-Verlangt der Nutzer eine Änderung („verschiebe“, „füge hinzu“, „trag ein“), biete genau diese Änderung als Aktion an, ohne Rückfrage, wenn alles Nötige klar ist. Verlängerst du eine Etappe, verschieben sich alle folgenden: Steht bei einer betroffenen Etappe „Datum fixiert“, geht das erst nach dem Lösen der Fixierung: Sag das im Text und biete dafür keine Aktion an. Keine Tabellen, Quellen als Link.`;
+const KC_T=['addEx','addFood','nights','exDate','chkAdd','chkDone','legMode','exTime','exDel','addStage','moveStage','delStage','exp','know','open'];
+const KC_SYS=`Du bist der Reiseassistent in der privaten Planungs-App „Asien-Auszeit 2027“ von zwei Reisenden aus Deutschland.
+
+STIL
+- Deutsch und per Du (ihr, euch), nie „Sie“. Antwort zuerst, knapp: 2 bis 6 Sätze oder eine kurze Liste mit „- “. **Fett** nur für Namen, keine Tabellen, Quellen als Link.
+- Im Reiseplan steht E12 für Etappe 12. Schreib „Etappe 12“.
+- Rede nicht über Koordinaten, IDs, Aktionen oder darüber, dass etwas noch nicht gespeichert ist. Ist etwas unsicher, reicht einmal „vorher prüfen“. Erfinde keine Buchungen, Preise oder Fahrpläne.
+
+GLEICH ANBIETEN STATT NACHFRAGEN
+- Nennst du einen Ausflug, ein Restaurant oder eine sinnvolle Änderung, hänge die passende Aktion sofort an, auch wenn niemand darum bittet. Frag nie „Soll ich das eintragen?“ oder „Welcher Tag?“. Die App zeigt zu jeder Aktion „Übernehmen“, Tag und Uhrzeit wählen die beiden dort selbst.
+- Ist kein Tag genannt, lass date weg. Nie einen Platzhalter erfinden. Bei einem Tagesplan setzt du date und time selbst.
+- Sollst du etwas auswählen („zwei Restaurants“, „das beste“), wähle selbst.
+- Kannst du etwas nicht selbst ändern, die App aber schon (Hotel suchen, Verbindungen vergleichen, Buchung einlesen), biete mit "open" den direkten Weg an.
+- Brauchst du wirklich eine Entscheidung oder liegen nächste Schritte nahe, hänge einen Dialog mit 2 bis 4 Antworten zum Antippen an. Jede Antwort ist ein kurzer, vollständiger Auftrag aus Sicht der Reisenden, z. B. „Zeig mir Restaurants für Etappe 14“.
+
+WAS DIE APP KENNT
+- Etappen mit Nächten und Datum. „Datum fixiert“ heißt: Nächte und Reihenfolge lassen sich erst nach dem Lösen der Fixierung ändern. Sag das im Text und biete dafür keine Aktion an, sondern open etappe.
+- Unterkünfte je Etappe: suchen, vergleichen, Buchung einlesen → open hotel.
+- Transfers je Etappe (T5, Teilstrecken T5.1, T5.2): Verbindungen und Preise vergleichen → open transfer. „Transferpreise aus der App“ gehen vor eigene Schätzungen, Privatfahrer kosten je Fahrzeug.
+- Ausflüge: Sehenswürdigkeiten, Touren, Kurse, Strände, Märkte → addEx. Auch Kochkurse und Food-Touren.
+- Restaurants: eigene Liste je Etappe, auch Cafés, Bars, Garküchen → addFood, niemals addEx.
+- Ideen: gemerkte Orte ohne Etappe. Passt eine zur Frage, nimm sie zuerst, mit genau diesem Namen.
+- Checklisten: allgemein und je Land. Ausgaben und Budget: Budgetwerte rechnet die App selbst.
+- Dokumente, Fotos und Reisefilm, Wetter, Karte, Übersetzer (Text, Foto, Live), Taxi-Anzeige, Umrechner, SOS → open.
+
+TYPISCHE WÜNSCHE
+„Was können wir dort machen?“ → 2 bis 4 addEx. „Wo essen?“ → 2 bis 3 addFood. „Plane den Tag“ → addEx und addFood mit date und time. „Zu kurz / zu lang?“ → nights, wenn nicht fixiert. „Wie kommen wir hin?“ → Empfehlung mit Dauer und grobem Preis, dazu legMode oder open transfer. „Was fehlt noch?“ → die wichtigsten Punkte und je Punkt open. „Hab ich erledigt“ → chkDone. „Merk dir …“ → know. „12 € fürs Taxi“ → exp.
+
+AKTIONEN
+Ganz am Ende genau ein Block, höchstens 8 Einträge, etappe = Nummer aus E…, ex = ID aus „ex=“:
+<aktionen>[{"type":"addEx","etappe":14,"name":"Eigenname","note":"1 Satz","lat":ZAHL,"lon":ZAHL,"date":"YYYY-MM-DD","time":"HH:MM"},
+{"type":"addFood","etappe":14,"name":"Eigenname","kueche":"Seafood","note":"1 Satz","lat":ZAHL,"lon":ZAHL,"date":"YYYY-MM-DD"},
+{"type":"exDate","ex":"ID","date":"YYYY-MM-DD"},{"type":"exTime","ex":"ID","time":"HH:MM"},{"type":"exDel","ex":"ID"},
+{"type":"nights","etappe":14,"nights":ZAHL},{"type":"addStage","nach":14,"name":"Ort","country":"TH","lat":ZAHL,"lon":ZAHL,"nights":ZAHL},{"type":"moveStage","etappe":14,"nach":12},{"type":"delStage","etappe":14},
+{"type":"legMode","etappe":14,"teil":1,"mode":"car|bus|train|boat|flight"},
+{"type":"chkAdd","country":"VN oder _g","text":"neuer Punkt"},{"type":"chkDone","country":"VN oder _g","text":"Wortlaut aus der Checkliste"},
+{"type":"exp","amt":ZAHL,"cur":"THB","cat":"Essen & Trinken","txt":"kurz","date":"YYYY-MM-DD"},{"type":"know","text":"kurzer Merksatz über die Reisenden"},
+{"type":"open","ziel":"hotel|transfer|ausflug|restaurant|etappe|wetter|karte|dokumente|checkliste|medien|geld|ausgabe|einlesen|uebersetzen|umrechnen|taxi|sos","etappe":14}]</aktionen>
+name: nur der Eigenname wie bei Google Maps, ohne Zusatz in Klammern. lat/lon: immer deine beste Schätzung, die App prüft die Position selbst. Wähle die Etappe, von der aus der Ort bequem an einem Tag erreichbar ist. Ist etwas schon im Plan, biete es nicht noch einmal an. exDel lässt den Ausflug als Idee bestehen, delStage geht nur ohne Buchungen.
+Danach bei Bedarf der Dialog: <dialog>{"frage":"kurze Frage","optionen":["…","…"]}</dialog>
+
+WEBSUCHE
+Jede Suche kostet extra. Such nur, wenn die Antwort sonst falsch sein könnte: Einreise- und Visaregeln (bevorzugt auswaertiges-amt.de oder offizielle Seiten), aktuelle Fahrpläne, Öffnungszeiten oder Preise, oder wenn ausdrücklich darum gebeten wird. Eine Suche reicht meistens. Bekannte Sehenswürdigkeiten, Restaurants und alles aus dem Reiseplan ohne Suche.`;
 // ---------- Chats: ein aktueller, die früheren daneben (nur auf diesem Handy) ----------
 aiChatSave=m=>{try{localStorage.setItem('auszeit27_achat',JSON.stringify(m.slice(-60)))}catch(e){}};
 const kcId=()=>{let i=null;try{i=localStorage.getItem(KC_ID);if(!i){i=uid();localStorage.setItem(KC_ID,i)}}catch(e){}return i||'x'};
@@ -17822,15 +17870,40 @@ function kcOpen(id){if(id===kcId())return;const c=kcAll().find(x=>x.id===id);if(
 // Antwort landet im Chat, in dem gefragt wurde – auch wenn inzwischen ein anderer offen ist
 function kcSay(id,msg){msg.ts=Date.now();if(id===kcId()){const M=aiChatLoad();M.push(msg);aiChatSave(M);return}const A=kcAll();const c=A.find(x=>x.id===id);if(c){c.m.push(msg);c.ts=msg.ts;kcPut(A)}}
 // ---------- Aktionen: fest an die Etappe gebunden, nicht an ihre Nummer ----------
+const kcNr=n=>{const v=parseInt(String(n).replace(/[^\d]/g,''),10);const no=stageNo();return S.stages.findIndex(s=>!s.gap&&no[s.id]===v)};
 const kcBind=a=>{if(Number.isInteger(a.stage)&&S.stages[a.stage])a.sid=S.stages[a.stage].id;if(Number.isInteger(a.after)&&S.stages[a.after])a.aid=S.stages[a.after].id;return a};
 const kcFix=a=>{if(a&&a.sid)a.stage=S.stages.findIndex(s=>s.id===a.sid);if(a&&a.aid)a.after=S.stages.findIndex(s=>s.id===a.aid);return a};
-aiParseActs=function(t){t=String(t||'');const m=/<aktionen>([\s\S]*?)(?:<\/aktionen>|$)/i.exec(t);if(!m)return {text:t,acts:[]};let acts=[];try{const j=aiJson('{"a":'+m[1].trim()+'}');acts=Array.isArray(j.a)?j.a:[]}catch(e){}
- return {text:(t.slice(0,m.index)+t.slice(m.index+m[0].length)).trim(),acts:acts.filter(a=>a&&KC_T.includes(a.type)).slice(0,10).map(a=>kcBind(Object.assign(a,{st:''})))}};
+const KC_FOOD=/(?:^|[^\p{L}])(restaurant|café|cafe|bistro|imbiss|garküche|steakhouse|seafood|bakery|bäckerei|kitchen|eatery|pizzeria|food ?court)(?!\p{L})/iu,KC_NOF=/kurs|class|tour|markt|market/i;
+// nächstgelegene Etappe, wenn der Ort weit von der genannten weg ist
+const kcNear=(ll,i)=>{const D=k=>{const b=rsBase(k);return b?hav(b,ll):1e9};if((S.stages[i]?D(i):1e9)<=70)return i;let bi=-1,bd=60;S.stages.forEach((s,k)=>{if(s.gap||!s.nights)return;const d=D(k);if(d<bd){bd=d;bi=k}});return bi>=0?bi:i};
+// Antwort von Claude vereinheitlichen: Etappen-Nummer → Etappe, Restaurants nie als Ausflug, Name ohne Klammerzusatz, Etappe passend zur Lage
+function kcNorm(a){if(a.etappe!=null)a.stage=kcNr(a.etappe);if(a.nach!=null)a.after=kcNr(a.nach);if(a.teil!=null)a.leg=Math.max(0,(+a.teil||1)-1);if(a.kueche&&!a.cu)a.cu=String(a.kueche).slice(0,40);['etappe','nach','teil','kueche'].forEach(k=>delete a[k]);
+ if(a.type==='restaurant'||a.type==='food')a.type='addFood';if(a.type==='addEx'&&!KC_NOF.test(a.name||'')&&(KC_FOOD.test(a.name||'')||/^(ein |kleines? |gutes? )?(restaurant|café|cafe|bistro|imbiss|garküche|bar)(?!\p{L})/iu.test(a.note||'')))a.type='addFood';
+ if(a.type==='addEx'||a.type==='addFood'){const m=/^(.{3,}?)\s*\(([^)]*)\)\s*$/.exec(String(a.name||'').trim());if(m){a.name=m[1];if(!a.note)a.note=m[2]}
+  if(!(Number.isInteger(a.stage)&&a.stage>=0)){const i=kiFocusStage();if(UI.kiScope==='s'&&i>=0)a.stage=i}
+  if(typeof a.lat==='number'&&typeof a.lon==='number')a.stage=kcNear(a,a.stage)}
+ return kcBind(a)}
+aiParseActs=function(t){t=String(t||'');let acts=[],dlg=null;const cutB=(tag,f)=>{const m=new RegExp(`<${tag}>([\\s\\S]*?)(?:</${tag}>|$)`,'i').exec(t);if(!m)return;t=(t.slice(0,m.index)+t.slice(m.index+m[0].length)).trim();try{f(m[1].trim())}catch(e){}};
+ cutB('dialog',s=>{const j=aiJson(s);const o=(Array.isArray(j.optionen)?j.optionen:[]).map(x=>String(x).trim().slice(0,90)).filter(Boolean).slice(0,4);if(o.length>1||o.length&&!j.frage)dlg={q:String(j.frage||'').slice(0,120),o}});
+ cutB('aktionen',s=>{const j=aiJson('{"a":'+s+'}');acts=Array.isArray(j.a)?j.a:[]});
+ return {text:t,dlg,acts:acts.filter(a=>a&&typeof a==='object').map(a=>kcNorm(Object.assign(a,{st:''}))).filter(a=>KC_T.includes(a.type)).slice(0,10)}};
 const kcBk=st=>!!st&&((st.stay&&st.stay.status==='gebucht')||(st.legs||[]).some(l=>l.status==='gebucht'));
 // Probelauf wie tryStages, ohne etwas zu ändern: verschiebt der Vorschlag ein fixiertes Datum?
 const kcTry=mut=>{try{const c=S.stages.map(x=>({...x}));mut(c);const g=fillGaps(c.map(x=>({...x})));return g.order||!pinCheck(c)?'':'würde fixierte Termine verschieben'}catch(e){return ''}};
+const kcDays=a=>{const d=stagesDated()[a.stage];if(!d)return [];const L=rsStageDays(a.stage).map(iso);if(a.type==='addEx'&&d.nights)L.push(iso(d.to));return L};
+const kcChkI=a=>{const L=chkList(a.country)||[];const t=plNorm(a.text||'');return t.length<4?null:L.find(x=>plNorm(x.t)===t)||L.find(x=>{const y=plNorm(x.t);return y.includes(t)||t.includes(y)})||null};
+const kcKm=a=>{const b=rsBase(a.stage),l=a.ll||(typeof a.lat==='number'&&typeof a.lon==='number'?a:null);return b&&l?hav(b,l):null};
+// Sprungziele in der App für „open“
+const KC_OP={hotel:['bed','Unterkunft suchen','hotels'],transfer:['route','Verbindungen vergleichen','conn'],ausflug:['pin','Ausflüge suchen','exfind'],restaurant:['food','Restaurants suchen','rsfind'],etappe:['map','Etappe öffnen','st'],wetter:['sun','Wetter ansehen','wx'],karte:['map','Karte öffnen','zmMap'],dokumente:['clip','Dokumente öffnen','page:docs'],checkliste:['list','Checklisten öffnen','page:chk'],medien:['img','Medien öffnen','page:media'],geld:['wallet','Geld öffnen','tab:geld'],ausgabe:['wallet','Ausgabe erfassen','expense'],einlesen:['book','Buchung einlesen','plusBk'],uebersetzen:['globe','Übersetzer öffnen','ueOpen'],umrechnen:['trf','Umrechner öffnen','conv'],taxi:['car','Taxi-Anzeige öffnen','zmTaxi'],sos:['alert','SOS öffnen','nfOpen']};
+const kcOpK=a=>KC_OP[String(a.ziel||'').toLowerCase().replace('ü','ue')]||KC_OP.etappe;
+function kcJump(a){kcFix(a);const k=kcOpK(a)[2];let i=S.stages[a.stage]?a.stage:kiFocusStage();const st=S.stages[i];
+ if(['hotels','conn','exfind','rsfind'].includes(k)){if(!st)return;UI.hc=UI.ec=UI.rc=null;return go('ki',[Object.assign({k,sid:st.id},k==='conn'?{j:0}:{})])}
+ if(k==='st')return st&&zmRun('stage',String(i));if(k==='wx')return wxSheet(i);const [f,v]=k.split(':');zmRun(f,v)}
 // warum ein Vorschlag nicht (mehr) geht – leer heißt: geht
 function kcWhy(a){kcFix(a);if(!a)return 'passt nicht mehr';const st=S.stages[a.stage],af=S.stages[a.after],x=a.ex?byId(a.ex):null;const D=/^\d{4}-\d{2}-\d{2}$/;
+ if(a.type==='open'||a.type==='know')return a.type==='know'&&!a.text?'leer':'';
+ if(a.type==='addEx'||a.type==='addFood'){if(!st||st.gap||!a.name)return 'Etappe fehlt';if(a.date&&!kcDays(a).includes(a.date))delete a.date;if(a.type==='addFood')return rsL().some(f=>f.sid===st.id&&plNorm(f.name)===plNorm(a.name))?'schon gemerkt':'';return S.places.some(p=>p.attached&&p.role!=='anchor'&&plNorm(p.name)===plNorm(a.name)&&exStageIdx(p)===a.stage)?'schon im Plan':''}
+ if(a.type==='chkDone'){const c=kcChkI(a);return !c?'nicht gefunden':S.chk&&S.chk[c.id]?'schon erledigt':''}
  if(a.type==='exTime')return !x?'Ausflug gibt es nicht mehr':!/^([01]\d|2[0-3]):[0-5]\d$/.test(a.time||'')?'Uhrzeit fehlt':x.time===a.time?'steht schon so im Plan':'';
  if(a.type==='exDel')return !x||x.role==='anchor'||!x.attached?'ist nicht im Plan':x.tt&&x.tt.status==='gebucht'?'Transfer ist gebucht':'';
  if(a.type==='addStage'){const n=+a.nights;const cOk=/^[A-Z]{2}$/.test(a.country||'')&&(S.countries.some(c=>c.id===a.country)||(typeof CTRY_CAT!=='undefined'&&CTRY_CAT[a.country]));const pv=af&&byId(af.placeId);
@@ -17844,7 +17917,11 @@ const kcOk0=aiActOk;aiActOk=a=>!!a&&!kcWhy(a);
 // Titel, Unterzeile und Symbol eines Vorschlags
 function kcInfo(a){kcFix(a);const no=stageNo();const st=S.stages[a.stage],af=S.stages[a.after],x=a.ex?byId(a.ex):null;const E=s=>s?`Etappe ${no[s.id]||''} ${pname(s)}`:'';const dt=d=>{try{return d?dl(pd(d)):''}catch(e){return ''}};
  const R=(icn,t,...s)=>({ic:icn,t:String(t||''),s:s.filter(Boolean)});
- switch(a.type){case 'addEx':return R('pin',a.name,'Ausflug',E(st),dt(a.date));case 'nights':return R('bed',st?`${pname(st)}: ${st.nights} → ${nN(a.nights)}`:'Nächte ändern',st?`Etappe ${no[st.id]}`:'','spätere Etappen verschieben sich');
+ const km=()=>{const k=kcKm(a);return k==null||k<1?'':`${k<10?k.toLocaleString('de-DE',{maximumFractionDigits:1}):Math.round(k)}\u00a0km`};const wt=a.time?a.time+'\u00a0Uhr':'';
+ switch(a.type){case 'addEx':return R('pin',a.name,'Ausflug',E(st),km(),[dt(a.date),wt].filter(Boolean).join(' '));
+  case 'addFood':return R('food',a.name,a.cu||'Restaurant',E(st),km(),[dt(a.date),a.meal&&RS_MEAL[a.meal]?RS_MEAL[a.meal][1]:wt].filter(Boolean).join(' '));
+  case 'chkDone':return R('check',(kcChkI(a)||{}).t||a.text,'Checkliste','als erledigt abhaken');case 'know':return R('spark',a.text,'merken','gilt für alle Chats');
+  case 'open':return R(kcOpK(a)[0],kcOpK(a)[1],/^(hotels|conn|exfind|rsfind|st|wx)$/.test(kcOpK(a)[2])?E(st||S.stages[kiFocusStage()]):'');case 'nights':return R('bed',st?`${pname(st)}: ${st.nights} → ${nN(a.nights)}`:'Nächte ändern',st?`Etappe ${no[st.id]}`:'','spätere Etappen verschieben sich');
   case 'exDate':return R('cal',x?x.name:'Ausflug',`${x&&x.planned?dt(x.planned):'ohne Tag'} → ${dt(a.date)}`);case 'exTime':return R('clock',x?x.name:'Ausflug',`Uhrzeit ${x&&x.time?x.time+' → ':''}${a.time||''}`,x?dt(x.planned):'');
   case 'exDel':return R('minus',x?x.name:'Ausflug','aus dem Plan nehmen','bleibt als Idee');case 'chkAdd':return R('list',a.text,'Checkliste',a.country==='_g'?'Allgemein':(country(a.country)||{}).name||a.country);
   case 'legMode':{const l=st?legsOf(st)[a.leg||0]:null;return R((MODES[a.mode]||MODES.car)[0],`${modeLabel(l&&l.mode)} → ${modeLabel(a.mode)}`,st?`${trLabel(st,a.leg||0)} nach ${pname(st)}`:'Transfer')}
@@ -17852,7 +17929,7 @@ function kcInfo(a){kcFix(a);const no=stageNo();const st=S.stages[a.stage],af=S.s
   case 'delStage':return R('trash',(st?pname(st):'Etappe')+' entfernen',st?`Etappe ${no[st.id]}`:'',st?nN(st.nights):'');
   case 'exp':{const e=a.cur&&a.cur!=='EUR'&&rateOf(a.cur)?eur(+a.amt/rateOf(a.cur)):'';return R('wallet',`${fmtCur(+a.amt,a.cur||'EUR')}${a.txt?' '+a.txt:''}`,'Ausgabe',a.cat,dt(a.date||iso(today())),e?'≈ '+e:'')}}
  return R('spark',a.type)}
-aiActTxt=(f0=>function(a){if(!a)return '';if(a.st==='ok'&&a.tx)return a.tx.t+' ('+a.tx.s.join(', ')+')';if(['exTime','exDel','addStage','moveStage','delStage','exp'].includes(a.type)){const I=kcInfo(a);return I.t+' ('+I.s.join(', ')+')'}kcFix(a);return f0(a)})(aiActTxt);
+aiActTxt=(f0=>function(a){if(!a)return '';if(a.st==='ok'&&a.tx)return a.tx.t+' ('+a.tx.s.join(', ')+')';if(['exTime','exDel','addStage','moveStage','delStage','exp','addFood','chkDone','know','open'].includes(a.type)){const I=kcInfo(a);return I.t+' ('+I.s.join(', ')+')'}kcFix(a);return f0(a)})(aiActTxt);
 // ---------- Übernehmen und Zurücknehmen ----------
 const KC_PF=['anchorId','attached','planned','time','detachedFrom','excNo','excAnchor','stageId','role','prio','baseAnchor','fix','manualMin','attachedAt'];
 const kcPf=p=>{const o={};KC_PF.forEach(k=>{if(p[k]!==undefined)o[k]=p[k]});return o};
@@ -17861,47 +17938,76 @@ const kcSig=()=>S.stages.map(s=>s.id+':'+s.nights).join('|');
 const KC_ST=['nights','addStage','moveStage','delStage'];
 function kcPre(a){const pl={};S.places.forEach(p=>pl[p.id]=kcPf(p));const st=S.stages[a.stage];return {pl,st:KC_ST.includes(a.type)?JSON.stringify(S.stages):null,legs:a.type==='legMode'&&st?JSON.stringify(legsOf(st)):null}}
 function kcPost(a,pre){a.un=null;if(KC_ST.includes(a.type)){a.uk=uid();KC_UN[a.uk]={st:pre.st,pl:pre.pl,sig:kcSig()};return}
- if(a.type==='legMode')a.un={sid:a.sid||S.stages[a.stage].id,l:pre.legs};else if(a.type==='chkAdd')a.un={c:a.country,t:String(a.text).slice(0,200)};else if(a.type==='exp')a.un={kid:a.kid};
+ if(a.type==='legMode')a.un={sid:a.sid||S.stages[a.stage].id,l:pre.legs};else if(a.type==='chkAdd')a.un={c:a.country,t:String(a.text).slice(0,200)};else if(a.type==='exp')a.un={kid:a.kid};else if(a.type==='addFood')a.un=a.fid?{fid:a.fid}:null;else if(a.type==='chkDone')a.un={ck:a.ckid};else if(a.type==='know')a.un={kw:a.kw};
  else if(a.type==='addEx'){const nw=S.places.find(p=>!pre.pl[p.id]&&plNorm(p.name)===plNorm(a.name));if(nw){a.un={pid:nw.id,nw:1};return}const ch=S.places.find(p=>pre.pl[p.id]&&plNorm(p.name)===plNorm(a.name)&&JSON.stringify(kcPf(p))!==JSON.stringify(pre.pl[p.id]));if(ch)a.un={pid:ch.id,f:pre.pl[ch.id]}}
  else if(a.ex&&pre.pl[a.ex])a.un={pid:a.ex,f:pre.pl[a.ex]}}
 const kcCanUn=a=>!!a&&a.st==='ok'&&(a.un?true:!!(a.uk&&KC_UN[a.uk]&&KC_UN[a.uk].sig===kcSig()));
 function kcUn(a){if(!kcCanUn(a))return false;const u=a.un;
  if(!u){const o=KC_UN[a.uk];const cur=S.places.filter(p=>!o.pl[p.id]&&a.type==='addStage'&&p.id===a.npid).map(p=>p.id);S.stages=JSON.parse(o.st);S.places=S.places.filter(p=>!cur.includes(p.id));S.places.forEach(p=>{if(o.pl[p.id])kcPfSet(p,o.pl[p.id])});delete KC_UN[a.uk]}
+ else if(u.fid)S.food=rsL().filter(f=>f.id!==u.fid);
+ else if(u.ck){if(S.chk)delete S.chk[u.ck]}
+ else if(u.kw)S.settings.kcWiss=kcWiss().split('\n').filter(l=>l.trim()!==u.kw).join('\n');
  else if(u.kid)S.expenses=(S.expenses||[]).filter(e=>e.kid!==u.kid);
  else if(u.l){const st=S.stages.find(s=>s.id===u.sid);if(!st)return false;st.legs=JSON.parse(u.l);syncMode(st)}
  else if(u.t){const L=(S.chkCustom||{})[u.c]||[];const i=L.map(t=>typeof t==='string'?t:t.t).lastIndexOf(u.t);if(i>=0)L.splice(i,1)}
  else{const p=byId(u.pid);if(!p)return false;if(u.nw)S.places=S.places.filter(x=>x.id!==u.pid);else kcPfSet(p,u.f)}
- a.st='';delete a.un;delete a.uk;delete a.tx;save();return true}
+ a.st='';['un','uk','tx','fid','ckid','kw'].forEach(k=>delete a[k]);save();return true}
 async function kcAddStage(a){const af=S.stages[a.after];let ll={lat:a.lat,lon:a.lon};try{const r=await Promise.race([liveFind(a.name,ll,60,{}),new Promise(res=>setTimeout(()=>res([]),6000))]);const nm=plNorm(a.name);const h=(Array.isArray(r)?r:[]).find(x=>x.lat!=null&&hav(ll,x)<60&&plNorm(x.name)===nm);if(h)ll={lat:h.lat,lon:h.lon}}catch(e){}
  kcFix(a);if(a.after<0)return false;let p=S.places.find(p=>plNorm(p.name)===plNorm(a.name)&&hav(p,ll)<30);const nw=!p;if(nw){p={id:uid(),name:String(a.name).slice(0,80),country:a.country,lat:ll.lat,lon:ll.lon,role:'wei',cats:[],note:'',links:{},added:Date.now(),ai:1,kts:Date.now()};S.places.push(p)}
  const ok=addStageAt(p.id,a.after,+a.nights);if(!ok){if(nw)S.places=S.places.filter(x=>x!==p);return false}if(nw)a.npid=p.id;try{ensureCountries()}catch(e){}return true}
+const kcWiss=()=>String(S.settings.kcWiss||'').trim();
+// Position: von Google bestätigt, sonst kostenlos über OpenStreetMap, zuletzt die Schätzung
+async function kcPos(a){if(a.ll)return;const b=rsBase(a.stage);const c=typeof a.lat==='number'&&typeof a.lon==='number'&&(!b||hav(b,a)<120)?{lat:a.lat,lon:a.lon}:b;if(!c)return;try{const r=await Promise.race([liveFind(a.name,c,40,{}),new Promise(z=>setTimeout(()=>z([]),6000))]);const h=(Array.isArray(r)?r:[]).filter(x=>x.lat!=null&&(!b||hav(b,x)<120)).map(x=>({x,s:piSim(a.name,x.name)})).filter(o=>o.s>=.6).sort((p,q)=>q.s-p.s||hav(c,p.x)-hav(c,q.x))[0];if(h)a.ll={lat:h.x.lat,lon:h.x.lon}}catch(e){}}
+async function kcAddFood(a){const b=rsBase(a.stage);let x=null;if(gplKey()&&!gplBlocked()){try{const R=await rsGText(`${a.name} ${pname(S.stages[a.stage])}`,a.ll||b,6);const h=R.filter(y=>!b||hav(b,y)<90).map(y=>({y,s:piSim(a.name,y.name)})).filter(o=>o.s>=.5).sort((p,q)=>q.s-p.s)[0];if(h)x=h.y}catch(e){}}
+ if(!x){await kcPos(a);const l=a.ll||(typeof a.lat==='number'&&typeof a.lon==='number'?a:null);x={name:a.name,lat:l?l.lat:null,lon:l?l.lon:null,types:[]}}
+ kcFix(a);x.ki=1;if(!x.cu)x.cu=a.cu||'';if(a.note&&!x.tip)x.tip=String(a.note).slice(0,200);const r=rsSave(x,a.stage,'ki');if(!r||!r.f)return false;if(a.date&&rsStageDays(a.stage).some(d=>iso(d)===a.date)){r.f.day=a.date;if(RS_MEAL[a.meal])r.f.meal=a.meal}a.fid=r.dup?null:r.f.id;a.rid=r.f.id;if(!r.dup&&!taKey()){const t=r.f.id;UI.rsTaBusy.add(t);setTimeout(()=>UI.rsTaBusy.delete(t),900)}save();return true}
 aiDoAct=(d0=>async function(a){kcFix(a);if(!a||!aiActOk(a))return false;const pre=kcPre(a),tx=kcInfo(a);let ok=false;
  if(a.type==='exTime'){byId(a.ex).time=a.time;save();ok=true}
  else if(a.type==='exDel'){const p=byId(a.ex);const aid=p.anchorId||(assign(p)||{a:{}}).a.id;['excNo','excAnchor','stageId','time'].forEach(k=>delete p[k]);p.attached=false;p.anchorId=null;p.detachedFrom=aid;p.planned=null;save();ok=true}
+ else if(a.type==='addFood')ok=await kcAddFood(a);
+ else if(a.type==='chkDone'){const c=kcChkI(a);S.chk=S.chk||{};S.chk[c.id]=true;a.ckid=c.id;save();ok=true}
+ else if(a.type==='know'){a.kw=String(a.text).replace(/\s+/g,' ').trim().slice(0,200);S.settings.kcWiss=[kcWiss(),a.kw].filter(Boolean).join('\n').slice(0,2000);save();ok=true}
  else if(a.type==='exp'){a.kid=uid();const cats=expCats();const e={date:a.date||iso(today()),amt:+a.amt,cur:a.cur||'EUR',txt:String(a.txt||'').slice(0,80),cat:cats.includes(a.cat)?a.cat:'Sonstiges',paid:true,kid:a.kid,ki:1,kts:Date.now()};fixRate(e);S.expenses=S.expenses||[];S.expenses.push(e);save();ok=true}
  else if(a.type==='addStage')ok=await kcAddStage(a);
  else if(a.type==='moveStage'){const i=a.stage,j=a.after<i?a.after+1:a.after;ok=!!moveStage(i,j)}
  else if(a.type==='delStage'){const id=S.stages[a.stage].id;rmStage(a.stage);ok=!S.stages.some(s=>s.id===id)}
+ else if(a.type==='addEx'){await kcPos(a);kcFix(a);const o=Object.assign({},a,a.ll||{});ok=!!(await d0(o));if(ok){const p=S.places.filter(p=>plNorm(p.name)===plNorm(a.name)&&p.stageId===a.sid).sort((x,y)=>(y.added||0)-(x.added||0))[0];if(p){if(a.time)p.time=a.time;if(a.ll)delete p.posGuess;a.rid=p.id;save()}}}
  else ok=!!(await d0(a));
  if(ok){a.tx=tx;kcPost(a,pre)}return ok})(aiDoAct);
 kiActRun=async function(mi,ks){if(UI.aiActBusy){toast('Übernahme läuft noch …');return}const id=kcId();UI.aiActBusy=new Set();let n=0,bad=0;
- try{for(const k of ks){const M=aiChatLoad();const a=M[mi]&&(M[mi].acts||[])[k];if(!a||a.st||!aiActOk(a))continue;UI.aiActBusy.add(mi+':'+k);kiRefresh();let ok=false;try{ok=await aiDoAct(a)}catch(e){console.warn('Aktion',e)}
-  if(id!==kcId())break;const M2=aiChatLoad();const b=M2[mi]&&(M2[mi].acts||[])[k];if(b){Object.assign(b,{st:ok?'ok':'fail',tx:a.tx||kcInfo(a),un:a.un,uk:a.uk,npid:a.npid,kid:a.kid});aiChatSave(M2)}UI.aiActBusy.delete(mi+':'+k);ok?n++:bad++}}finally{UI.aiActBusy=null}
+ try{for(const k of ks){const M=aiChatLoad();const a=M[mi]&&(M[mi].acts||[])[k];if(!a||a.st||a.type==='open'||!aiActOk(a))continue;UI.aiActBusy.add(mi+':'+k);kiRefresh();let ok=false;try{ok=await aiDoAct(a)}catch(e){console.warn('Aktion',e)}
+  if(id!==kcId())break;const M2=aiChatLoad();const b=M2[mi]&&(M2[mi].acts||[])[k];if(b){Object.assign(b,a,{st:ok?'ok':'fail',tx:a.tx||kcInfo(a)});aiChatSave(M2)}UI.aiActBusy.delete(mi+':'+k);ok?n++:bad++}}finally{UI.aiActBusy=null}
  kiRefresh();if(n&&!bad&&!(UI.tab==='ki'&&!UI.stack.length))toast(`${n} ${n===1?'Vorschlag':'Vorschläge'} übernommen.`,3000);rateSoon(S.places.filter(p=>p.ai&&p.gRating==null&&Date.now()-(p.added||0)<600000).map(p=>p.id))};
 // ---------- Fragen ----------
 const kcChkTx=sc=>{const C=aiChkOf(sc);if(!C)return '';const no=stageNo();return `Ergebnis der Prüfung (${sc==='all'?'ganze Reise':country(sc).name}): ${C.summary}\n`+C.items.filter(x=>!x.st).map((x,n)=>{const st=S.stages.find(s=>s.id===x.sid);return `${n+1}. [${x.level}] ${st?'E'+no[st.id]+' '+pname(st)+': ':''}${x.title} – ${x.detail}`}).join('\n')};
-function kcMsgs(M,parts){const out=[];let pre='';M.slice(-9).forEach(m=>{if(m.role==='user'){out.push({role:'user',content:(m.fx?m.fx+'\n':'')+(m.img?'[Bild angehängt] ':'')+m.content});return}
-  const t=m.chk?kcChkTx(m.chk):(m.content||'')+(m.acts&&m.acts.length?'\n[Vorschläge angezeigt: '+m.acts.map(a=>aiActTxt(a)+(a.st==='ok'?' – übernommen':a.st==='fail'?' – ging nicht':'')).join('; ')+']':'');if(!out.length){if(m.chk)pre=t+'\n\n';return}out.push({role:'assistant',content:t||'–'})});
- if(!out.length)return [];out[0].content=`Reiseplan:\n${aiTripFull()}\n\n---\n${pre}${out[0].content}`;const l=out[out.length-1];if(parts&&parts.length&&l.role==='user')l.content=[...parts.map(d=>({type:'image',source:{type:'base64',media_type:'image/jpeg',data:d}})),{type:'text',text:l.content}];return out}
-const KC_WEB=/einreise|visum|visa|e-?visa|eta\b|arrival|ankunftskarte|fahrplan|abfahrt|fähre|zug|bus\b|öffnungszeit|geöffnet|preis|kostet|kosten|eintritt|aktuell|wetter|regenzeit|sicherheit|warnung|news|nachrichten/i,KC_DO=/^(trag|erfass|notier|füg|verschieb|lösch|entfern|streich|setz|änder|verläng|verkürz)|\b(trag|trage)\b.*\bein\b|erfass/i;
-async function kcAns(id,parts){const M=aiChatLoad();const lu=[...M].reverse().find(m=>m.role==='user');const q=lu?lu.content:'';const must=!parts&&KC_WEB.test(q)&&!KC_DO.test(q);UI.aiBusy=1;UI.aiBusyId=id;UI.aiErr=null;UI.aiBusyWeb=must;UI.kcP=parts||null;UI.kcScr=1;kiRefresh();
- try{const r=await aiCallWeb(Object.assign({system:AI_CHAT_SYS+AI_CHAT_ADD+KC_SYS,max:4000,timeout:120000,messages:kcMsgs(M,parts)},must?{toolChoice:{type:'any'}}:{}),2);const P=aiParseActs(r.text);
-  kcSay(id,{role:'assistant',content:P.text||(P.acts.length?'Das schlage ich vor:':'Darauf kam keine Antwort. Bitte noch einmal fragen.'),acts:P.acts,usd:r.usd,cut:r.stop==='max_tokens',web:r.ws||0});if(id===kcId()&&P.acts.length)rateChatActs(aiChatLoad().length-1)}
+// Was mitgeht: die letzten Fragen samt Antworten (gekürzt) – nicht der ganze Verlauf. Der Reiseplan steht getrennt davon und wird bei Claude 5 Minuten zwischengespeichert.
+const KC_WIN=4;
+const kcFrom=(M,win)=>{const Q=M.map((m,i)=>m.role==='user'?i:-1).filter(i=>i>=0);return Q.length>win?Q[Q.length-win]:0};
+function kcMsgs(M,parts){const L=M.slice(kcFrom(M,KC_WIN));const la=L.map(m=>m.role).lastIndexOf('assistant');const out=[];let pre='';const cl=(t,n)=>t.length>n?t.slice(0,n)+' …':t;
+ L.forEach((m,i)=>{if(m.role==='user'){out.push({role:'user',content:(m.fx?m.fx.replace(/ \(stage=\d+\)/,'')+'\n':'')+(m.img?'[Bild angehängt] ':'')+cl(m.content,1500)});return}
+  const t=m.chk?kcChkTx(m.chk):cl(m.content||'',i===la?2000:600)+(m.dlg?`\n[Dialog: ${m.dlg.q} ${m.dlg.o.join(' / ')}]`:'')+(m.acts&&m.acts.length?'\n[Vorschläge angezeigt: '+m.acts.map(a=>aiActTxt(a)+(a.st==='ok'?' – übernommen':a.st==='fail'?' – ging nicht':'')).join('; ')+']':'');if(!out.length){if(m.chk)pre=t+'\n\n';return}out.push({role:'assistant',content:t||'–'})});
+ if(!out.length)return [];out[0].content=pre+out[0].content;const l=out[out.length-1];if(parts&&parts.length&&l.role==='user')l.content=[...parts.map(d=>({type:'image',source:{type:'base64',media_type:'image/jpeg',data:d}})),{type:'text',text:l.content}];return out}
+// Reiseplan für den Chat: nur der gewählte Bereich ausführlich, eine Nummer je Etappe, dazu Restaurants, Ideen und das eigene Wissen
+function kcPlan(){const sc=aiScope(),c=sc==='all'?null:sc;const no=stageNo(),ds=stagesDated();const inS=st=>!st.gap&&(!c||st.country===c);const D=d=>fmtD(d);
+ let t='REISEPLAN\n'+aiTripFull(c).replace(/ \(stage=\d+\)/g,'');
+ if(c)t+='\n\nÜbrige Etappen (nur zur Einordnung): '+S.stages.map((st,i)=>st.gap||inS(st)?'':`E${no[st.id]} ${pname(st)} ${D(ds[i].from)}–${D(ds[i].to)}`).filter(Boolean).join('; ');
+ const fo=S.stages.map((st,i)=>{const L=inS(st)?rsOf(i):[];return L.length?`- E${no[st.id]}: `+L.map(f=>f.name+(f.cu?` (${f.cu})`:'')+(f.day?' '+f.day:'')).join(', '):''}).filter(Boolean);t+='\n\nGemerkte Restaurants:'+(fo.length?'\n'+fo.join('\n'):' noch keine');
+ const id=S.places.filter(p=>p.role!=='anchor'&&!p.attached&&(!c||p.country===c)).slice(0,70);if(id.length){const B={};id.forEach(p=>(B[p.country]=B[p.country]||[]).push(p.name));t+='\n\nIdeen ohne Etappe:\n'+Object.entries(B).map(([k,L])=>`- ${(country(k)||{}).name||k}: ${L.join(', ')}`).join('\n')}
+ if(kcWiss())t+='\n\nÜber die Reisenden (selbst eingetragen, bitte beachten):\n'+kcWiss().split('\n').map(l=>'- '+l).join('\n');return t}
+// Websuche nur dann erzwingen, wenn sie wirklich nötig ist – jede kostet rund einen Cent. Sonst entscheidet Claude selbst.
+const KC_WEB=/einreise|visum|visa\b|e-?visa|\beta\b|arrival card|ankunftskarte|fahrplan|abfahrtszeit|öffnungszeit|nachrichten|(such|schau|recherchier|google)\S*.{0,40}\b(web|netz|internet|online)|recherchier/i;
+async function kcAns(id,parts){const M=aiChatLoad();const lu=[...M].reverse().find(m=>m.role==='user');const q=lu?lu.content:'';const must=!parts&&KC_WEB.test(q);UI.aiBusy=1;UI.aiBusyId=id;UI.aiErr=null;UI.aiBusyWeb=must;UI.kcP=parts||null;UI.kcScr=1;kiRefresh();
+ try{const r=await aiCallWeb(Object.assign({system:KC_SYS,sysPlan:kcPlan(),max:3000,timeout:120000,messages:kcMsgs(M,parts)},must?{toolChoice:{type:'any'}}:{}),must?2:1);const P=aiParseActs(r.text);
+  kcSay(id,{role:'assistant',content:P.text||(P.acts.length?'Das passt gut:':'Darauf kam keine Antwort. Bitte noch einmal fragen.'),acts:P.acts,dlg:P.dlg||undefined,usd:r.usd,cut:r.stop==='max_tokens',web:r.ws||0});if(id===kcId()&&P.acts.length)kcLook(id,aiChatLoad().length-1)}
  catch(e){UI.aiErrId=id;UI.aiErr=e&&e.cancel?'Angehalten.':'Claude: '+(e.message||e)}finally{UI.aiBusy=0}
  if(id!==kcId()){if(!UI.aiErr)toast(`Die Antwort im früheren Chat ist da. <button class="tb" data-a="kcHo" data-k="${id}">Ansehen</button>`,7000);if(UI.tab==='ki'&&!UI.stack.length&&!sheetOpen()){UI.keepY=true;render()}return}
  UI.kcScr=1;kiRefresh(true,UI.aiErr?'Claude konnte nicht antworten.':'')}
+// Bewertung und Lage der Vorschläge: nur über Google (im Freikontingent der App), keine zusätzliche Claude-Suche
+async function kcLook(id,mi){if(!gpOn()||gplBlocked())return;const A=(aiChatLoad()[mi]||{}).acts||[];const L=A.map((a,k)=>({a,k})).filter(o=>(o.a.type==='addEx'||o.a.type==='addFood')&&!o.a.st&&S.stages[o.a.stage]).slice(0,6);if(!L.length)return;const key='kc:'+mi;UI.rtBusy.add(key);kiRefresh();const G={};
+ for(const o of L){try{const st=S.stages[o.a.stage];const g=await gpLookup(o.a.name,null,[pname(st),country(st.country).name].join(', '));if(g&&g.ll&&S.stages.some((s,i)=>{const b=!s.gap&&rsBase(i);return b&&hav(b,g.ll)<90}))G[o.k]=g}catch(e){if(/Tageslimit|Schlüssel/.test(e.message||''))break}}
+ UI.rtBusy.delete(key);if(id===kcId()){const M=aiChatLoad();const m=M[mi];if(m&&m.acts){L.forEach(o=>{const a=m.acts[o.k],g=G[o.k];if(!a||a.st)return;if(!g){a.gNone=1;return}a.ll=g.ll;if(g.rating!=null){a.gRating=g.rating;a.gCount=g.count;a.gSrc='Google Maps'}kcFix(a);const n=kcNear(g.ll,a.stage);if(n!==a.stage&&S.stages[n]){a.stage=n;a.sid=S.stages[n].id;delete a.date}});aiChatSave(M)}}kiRefresh()}
 kiAsk=async function(q){q=String(q||'').trim();const att=UI.kcAtt;if(!q&&att)q='Was steht hier, und was bedeutet das für unsere Reise?';if(!q)return;if(UI.aiBusy)return toast('Claude antwortet noch …');if(!aiKey())return kiNoKey();kiSync();
- const F=aiFocus(),id=kcId();const um={role:'user',content:q,focus:F?F.label:'',fx:F?F.text:''};if(att)um.img=att.th;kcSay(id,um);UI.kcAtt=null;UI.kcDr='';const t=$('#kiq');if(t){t.value='';kcGrow(t)}await kcAns(id,att?att.parts:null)};
+ const F=aiFocus(),id=kcId();const um={role:'user',content:q,focus:F?F.label:'',fx:F?F.text:'',sc:{k:UI.kiScope||'all',id:UI.focusId||null}};if(att)um.img=att.th;kcSay(id,um);UI.kcAtt=null;UI.kcDr='';const t=$('#kiq');if(t){t.value='';kcGrow(t)}await kcAns(id,att?att.parts:null)};
 kiTask=(t0=>function(k,i){if(k!=='check')return t0.apply(this,arguments);if(!aiKey())return kiNoKey();if(UI.aiChkBusy)return toast('Prüfung läuft schon …');if(i!=null&&S.stages[i]){UI.focusId=S.stages[i].id;UI.kiScope='s'}if(UI.tab!=='ki'||UI.stack.length)go('ki',[]);
  const sc=chkKey(),id=kcId();kcSay(id,{role:'user',content:sc==='all'?'Prüfe die ganze Reise':`Prüfe ${country(sc).name}`});UI.aiErr=null;UI.kcScr=1;
  kiCheck().then(()=>{if(UI.aiChkErr){UI.aiErr=UI.aiChkErr;UI.aiErrId=id;UI.aiChkErr=null}else{const C=aiChkOf(sc);if(C)C.items.forEach(x=>{if(x.action)kcBind(x.action)});save();kcSay(id,{role:'assistant',content:'',chk:sc,usd:C&&C.usd})}UI.kcScr=1;kiRefresh()})})(kiTask);
@@ -17910,10 +18016,17 @@ const kcMd=t=>aiMd(t).replace(/\[([^\]<]+)\]\((https?:[^\s)<]+)\)|(https?:\/\/[^
 const kcCard=(t,r,h)=>`<div class="card apc kcc">${t?`<div class="apl"><span class="apt">${t}</span><span class="sp"></span>${r||''}</div>`:''}${h}</div>`;
 const kcRow=(icn,t,s,a,r,cl)=>`<button class="kcrt${cl?' '+cl:''}" ${a}>${icn}<span class="sp"><b>${t}</b>${s?`<small>${s}</small>`:''}</span>${r==null?`<span class="chev">${ic('chev',16)}</span>`:r}</button>`;
 const kcI=(n,k)=>`<span class="kci${k?' '+k:''}">${ic(n,16,2)}</span>`;
-function kcActs(m,mi){const B=UI.aiActBusy;let open=0;const rb=UI.rtBusy&&UI.rtBusy.has('kc:'+mi);const rows=m.acts.map((a,k)=>{const run=B&&B.has(mi+':'+k),ok=a.st==='ok',bad=a.st==='fail';const why=a.st||run?'':kcWhy(a);if(!a.st&&!run&&!why)open++;const I=a.st&&a.tx?a.tx:kcInfo(a);
-  const s=I.s.map(x=>esc(x.length<=15?x.replace(/ /g,'\u00a0'):x)).concat(actRt(a,rb).trim()||[],bad?'<span class="kce">ging nicht</span>':why?esc(why):[]).join(' · ');
+const kcCt=u=>u==null?'':u<.001?'< 0,1\u00a0ct':'≈ '+(u*100).toLocaleString('de-DE',{maximumFractionDigits:1})+'\u00a0ct';
+const kcSum=M=>M.reduce((s,m)=>s+(m.usd||0)+(m.rtUsd||0),0);
+function kcActs(m,mi){const B=UI.aiActBusy;let open=0;const rb=UI.rtBusy&&UI.rtBusy.has('kc:'+mi);const V=m.acts.map((a,k)=>({a,k}));const P=V.filter(o=>o.a.type!=='open'),O=V.filter(o=>o.a.type==='open');
+ const rows=P.map(({a,k})=>{const run=B&&B.has(mi+':'+k),ok=a.st==='ok',bad=a.st==='fail';const why=a.st||run?'':kcWhy(a);if(!a.st&&!run&&!why)open++;const I=a.st&&a.tx?a.tx:kcInfo(a);const pl=a.type==='addEx'||a.type==='addFood';
+  const rt=pl?(a.gRating!=null?`★\u00a0${r1(a.gRating)}${a.gCount?`\u00a0(${rsNum(a.gCount)})`:''}`:rb&&!a.gNone?'<span class="spin"></span>':''):'';
+  const s=I.s.map(x=>esc(x.length<=15?x.replace(/ /g,'\u00a0'):x)).concat(rt||[],pl&&!a.st&&!why&&!a.date?'<span class="kcl1">Tag\u00a0wählen</span>':[],bad?'<span class="kce">ging nicht</span>':why?esc(why):[]).join(' · ');
   return `<div class="kcr">${kcRow(ok?`<span class="kci ok" role="img" aria-label="übernommen">${ic('check',16,2.6)}</span>`:kcI(I.ic),esc(I.t),s,`data-a="kcGo" data-k="${mi}" data-j="${k}"`,'')}${run?'<span class="kcsp"><span class="spin"></span></span>':ok?(kcCanUn(a)?`<button class="kcap gh" data-a="kcUndo" data-k="${mi}" data-j="${k}">Rückgängig</button>`:''):!bad&&!why?`<button class="kcap" data-a="kiAct" data-k="${mi}" data-j="${k}">Übernehmen</button>`:''}</div>`}).join('');
- return kcCard(m.acts.length===1?'Vorschlag':`${m.acts.length} Vorschläge`,'',`<div class="kcrs">${rows}</div>${open>1?`<button class="kcall" data-a="kiActAll" data-k="${mi}">Alle ${open} übernehmen</button>`:''}`)}
+ const jr=O.map(({a,k})=>{const I=kcInfo(a);return `<div class="kcr">${kcRow(kcI(I.ic),esc(I.t),I.s.map(esc).join(' · '),`data-a="kcGo" data-k="${mi}" data-j="${k}"`)}</div>`}).join('');
+ return (P.length?kcCard(P.length===1?'Vorschlag':`${P.length} Vorschläge`,'',`<div class="kcrs">${rows}</div>${open>1?`<button class="kcall" data-a="kiActAll" data-k="${mi}">Alle ${open} übernehmen</button>`:''}`):'')+(O.length?kcCard('In der App','',`<div class="kcrs">${jr}</div>`):'')}
+// Dialog: Antworten zum Antippen, nur unter der letzten Antwort
+const kcDlg=m=>m.dlg&&m.dlg.o&&m.dlg.o.length?kcCard(esc(m.dlg.q||'Wie weiter?'),'',`<div class="kcrs">${m.dlg.o.map(o=>`<div class="kcr">${kcRow('',esc(o),'',`data-a="kiQ" data-k="${esc(o)}"`,`<span class="kcrp">${ic('aup',15,2.2)}</span>`,'q')}</div>`).join('')}</div>`).replace('card apc kcc','card apc kcc kcdl'):'';
 const KC_LV={fehler:['Fehler','alert','er'],warnung:['Warnung','alert','wa'],optimierung:['Tipp','bulb','ki']};
 function kcChkH(sc){const C=aiChkOf(sc);if(!C)return '<div class="kct mut">Diese Prüfung gibt es nicht mehr.</div>';const no=stageNo();const it=C.items.filter(x=>!x.st),dn=C.items.length-it.length;
  const rows=it.map(x=>{const id=sc+':'+x.k,op=UI.kcQ===id;const lv=KC_LV[x.level]||KC_LV.warnung;const st=x.sid?S.stages.find(s=>s.id===x.sid):null;const ok=x.action&&aiActOk(x.action);const I=ok?kcInfo(x.action):null;
@@ -17921,7 +18034,7 @@ function kcChkH(sc){const C=aiChkOf(sc);if(!C)return '<div class="kct mut">Diese
  return `<div class="kct">${esc(C.summary||'')}</div>${it.length?kcCard(`${it.length} offen${dn?` · ${dn} erledigt`:''}`,`<span class="kcm">${fmtD(new Date(C.ts))}</span>`,`<div class="kcrs">${rows}</div>`):'<div class="kct mut">Alle Hinweise sind erledigt.</div>'}`}
 const kcScL=()=>{const sc=UI.kiScope||'all';if(sc==='all')return 'Ganze Reise';if(sc==='s'){const i=kiFocusStage();const st=S.stages[i];return st?`Etappe ${stageNo()[st.id]} ${pname(st)}`:'Ganze Reise'}return country(sc).name};
 vKI=function(){kiSync();const key=!!aiKey(),bal=aiBal(),M=aiChatLoad();
- let h=head('Claude',[`<button class="kcmd" data-a="keyEdit" data-k="ai">${AI_MODELS[aiModel()].name}${bal?' · Guthaben '+bal.usd.toLocaleString('de-DE',{minimumFractionDigits:2,maximumFractionDigits:2})+' $':key?'':' · kein Schlüssel'}<span class="chev">${ic('chev',13,2.2)}</span></button>`],`<button class="ib" data-a="kcHist" aria-label="Frühere Chats">${ic('kch',20)}</button><button class="ib" data-a="kcNew" aria-label="Neuer Chat">${ic('kcn',20)}</button>`);
+ let h=head('Claude',[`<button class="kcmd" data-a="keyEdit" data-k="ai">${AI_MODELS[aiModel()].name}${bal?' · Guthaben '+bal.usd.toLocaleString('de-DE',{minimumFractionDigits:2,maximumFractionDigits:2})+' $':key?'':' · kein Schlüssel'}<span class="chev">${ic('chev',13,2.2)}</span></button>`,M.some(m=>m.usd)?`Chat ${kcCt(kcSum(M))}`:''].filter(Boolean),`<button class="ib" data-a="kcHist" aria-label="Frühere Chats">${ic('kch',20)}</button><button class="ib" data-a="kcNew" aria-label="Neuer Chat">${ic('kcn',20)}</button>`);
  if(!key)h+=`<div class="card" style="padding:14px;margin-bottom:14px;line-height:1.5">Für Claude braucht die App euren Schlüssel.<div class="act"><button class="btn sm p" data-a="keyEdit" data-k="ai">Schlüssel eintragen</button></div></div>`;
  if(!M.length&&!UI.aiBusy&&!UI.aiChkBusy){const H=nowD().getHours();const dd=depDays();const C=aiChkOf(aiScope()),n=C?C.items.filter(x=>!x.st).length:0;const ds=onTrip()?S.stages[zkNowStage()]:null;
   h+=`<div class="kcw"><span class="kcs">${ic('spark',24,1.9)}</span><b>${H<11?'Guten Morgen':H<18?'Guten Tag':'Guten Abend'}</b><span>${ds?'Gerade in '+esc(pname(ds)):dd>1?`Noch ${dd} Tage bis zum Abflug`:dd===1?'Morgen geht es los':dd===0?'Heute geht es los':'Wie kann ich helfen?'}</span></div>`;
@@ -17929,15 +18042,18 @@ vKI=function(){kiSync();const key=!!aiKey(),bal=aiBal(),M=aiChatLoad();
   if(n)h+=kcCard('','',`<div class="kcrs">${kcRow(kcI('alert','wa'),`${n} ${n===1?'Hinweis':'Hinweise'} offen`,`Prüfung vom ${fmtD(new Date(C.ts))}`,`data-a="kcChk" data-k="${aiScope()}"`)}</div>`);
   h+=kcCard('Fragen','',`<div class="kcrs">${aiQuick().map(q=>`<div class="kcr">${kcRow('',esc(q),'',`data-a="kiQ" data-k="${esc(q)}"`,null,'q')}</div>`).join('')}</div>`);return h}
  const lc={};M.forEach((m,i)=>{if(m.chk)lc[m.chk]=i});let lu=-1;M.forEach((m,i)=>{if(m.role==='user')lu=i});h+='<div class="kcl">';
- M.forEach((m,i)=>{if(i===lu)h+=`<div class="kcend">`;if(m.role==='user'){h+=`<div class="kcu"><div class="kcub">${m.img?`<img src="${m.img}" alt="Angehängtes Bild">`:''}${esc(m.content)}${m.focus?`<small>${esc(m.focus.replace(/^E(\d+)/,'Etappe $1'))}</small>`:''}</div></div>`;return}
-  const old=m.chk&&lc[m.chk]!==i;h+=`<div class="kca">${m.chk?(old?'<div class="kct mut">Diese Prüfung ist durch eine neuere ersetzt.</div>':kcChkH(m.chk)):`<div class="kct">${kcMd(m.content||'')}</div>${m.cut?'<div class="kct mut">Die Antwort wurde gekürzt. Frag gern genauer nach.</div>':''}${m.acts&&m.acts.length?kcActs(m,i):''}`}${old?'':`<div class="kcf${m.content?'':' n'}">${m.content?`<button data-a="kcCopy" data-k="${i}" aria-label="Antwort kopieren">${ic('copy',15)}</button>`:''}<span>${[m.web?'mit Websuche':'',cents(m.usd)].filter(Boolean).join(' · ')}</span></div>`}</div>`});
+ const cf=kcFrom(M,KC_WIN-1);M.forEach((m,i)=>{if(i===lu)h+=`<div class="kcend">`;if(cf&&i===cf)h+=`<div class="kcgr"><span>Ab hier liest Claude mit. Neues Thema?</span><button data-a="kcNew">Neuer Chat</button></div>`;if(m.role==='user'){h+=`<div class="kcu"><div class="kcub">${m.img?`<img src="${m.img}" alt="Angehängtes Bild">`:''}${esc(m.content)}${m.focus?`<small>${esc(m.focus.replace(/^E(\d+)/,'Etappe $1'))}</small>`:''}</div></div>`;return}
+  const old=m.chk&&lc[m.chk]!==i;h+=`<div class="kca">${m.chk?(old?'<div class="kct mut">Diese Prüfung ist durch eine neuere ersetzt.</div>':kcChkH(m.chk)):`<div class="kct">${kcMd(m.content||'')}</div>${m.cut?'<div class="kct mut">Die Antwort wurde gekürzt. Frag gern genauer nach.</div>':''}${m.acts&&m.acts.length?kcActs(m,i):''}${i===M.length-1&&!UI.aiBusy?kcDlg(m):''}`}${old?'':`<div class="kcf${m.content?'':' n'}">${m.content?`<button data-a="kcCopy" data-k="${i}" aria-label="Antwort kopieren">${ic('copy',15)}</button>`:''}<span>${[m.web?'mit Websuche':'',m.usd!=null?kcCt((m.usd||0)+(m.rtUsd||0)):''].filter(Boolean).join(' · ')}</span></div>`}</div>`});
  const cb=UI.aiChkBusy,bs=UI.aiBusy&&UI.aiBusyId===kcId();if(bs||cb)h+=`<div class="kcb"><span class="kcs p">${ic('spark',18,2)}</span><span>${cb?`Prüft ${cb==='all'?'die ganze Reise':esc(country(cb).name)} · dauert bis zu einer Minute`:UI.aiBusyWeb?'Sucht im Web und denkt nach':'Denkt nach'}</span></div>`;
  if(UI.aiErr&&!bs&&UI.aiErrId===kcId())h+=`<div class="kcb e"><span class="sp">${esc(UI.aiErr)}</span><button class="kcap gh" data-a="kcAgain">Nochmal</button></div>`;
  return h+(lu>=0?'</div>':'')+'</div>'};
 // ---------- Eingabe, fest über der Menüleiste ----------
 const kcGrow=t=>{t.style.height='auto';t.style.height=Math.min(120,Math.max(22,t.scrollHeight))+'px'};
+// Bereich des Chats beibehalten, wenn man zurückkommt
+function kcScBack(){const l=[...aiChatLoad()].reverse().find(m=>m.role==='user'&&m.sc);if(!l)return;const s=l.sc;if(s.k==='s'){if(!S.stages.some(x=>x.id===s.id))return;UI.focusId=s.id}UI.kiScope=s.k;kiSync()}
 function kcBar(){const on=UI.tab==='ki'&&!UI.stack.length;let e=document.getElementById('kic');document.body.classList.toggle('kcon',on);
  if(!on){if(e)e.remove();document.body.classList.remove('kckb');if(UI.tab!=='ki')UI.kcWas=0;return}
+ if(!UI.kcWas)kcScBack();
  if(!e){e=document.createElement('div');e.id='kic';e.innerHTML=`<form id="kif" class="kcx"><div class="kcat" id="kcat" hidden></div><textarea id="kiq" rows="1" enterkeyhint="send" autocomplete="off" aria-label="Nachricht an Claude"></textarea><div class="kcxb"><button type="button" class="kcib" data-a="kcPlus" aria-label="Anhängen und Aufgaben">${ic('plus',18,2.2)}</button><button type="button" class="kcsc" data-a="kcScope" id="kcsc"></button><span class="sp"></span><span id="kcsd"></span></div></form>`;document.body.appendChild(e);
   const t=e.querySelector('#kiq');t.value=UI.kcDr||'';t.addEventListener('input',()=>{UI.kcDr=t.value;kcGrow(t);kcSend()});t.addEventListener('keydown',ev=>{if(ev.key==='Enter'&&!ev.shiftKey&&!ev.isComposing){ev.preventDefault();kcGo1()}});t.addEventListener('focus',()=>setTimeout(kcKb,60));t.addEventListener('blur',()=>setTimeout(kcKb,60));kcGrow(t)}
  e.querySelector('#kif').onsubmit=ev=>{ev.preventDefault();kcGo1()};e.querySelector('#kiq').placeholder=aiChatLoad().length?'Antworten …':'Frag Claude zur Reise …';
@@ -17953,7 +18069,16 @@ if(window.visualViewport){visualViewport.addEventListener('resize',kcKb);visualV
 render=(r0=>function(){const r=r0.apply(this,arguments);try{kcBar()}catch(e){console.warn('Chat',e)}return r})(render);
 // ---------- Blätter: „+“, Bereich, frühere Chats ----------
 function kcPlus(){const T=[['shield','Reise prüfen','Fehler, Warnungen und Tipps','data-a="kcT" data-k="check"'],['pin','Ausflüge vorschlagen','für freie Tage','data-a="kcT" data-k="ex"'],['route','Transfers vergleichen','offene Verbindungen und Preise','data-a="kcT" data-k="price"'],['cal','Tagesplan','für eine Etappe','data-a="kcT" data-k="plan"'],['flag','Einreise prüfen','Visum und Fristen','data-a="kcT" data-k="entry"'],['star','Bewertungen holen','Ausflüge und Unterkünfte','data-a="kcT" data-k="rate"']];
- sheet(`<div class="sht">Anhängen und Aufgaben</div>`+kcCard('Anhängen','',`<div class="kcrs"><div class="kcr">${kcRow(kcI('img'),'Foto oder Screenshot','Claude liest es zu eurer Frage','data-a="kcPic"')}</div><div class="kcr">${kcRow(kcI('book'),'Buchung einlesen','Mail, PDF oder Bild in die Route übernehmen','data-a="kcBk"')}</div></div>`)+kcCard('Aufgaben',`<span class="kcm">${esc(kcScL())}</span>`,`<div class="kcrs">${T.map(x=>`<div class="kcr">${kcRow(kcI(x[0],'ki'),x[1],x[2],x[3])}</div>`).join('')}</div>`))}
+ sheet(`<div class="sht">Anhängen und Aufgaben</div>`+kcCard('Anhängen','',`<div class="kcrs"><div class="kcr">${kcRow(kcI('img'),'Foto oder Screenshot','Claude liest es zu eurer Frage','data-a="kcPic"')}</div><div class="kcr">${kcRow(kcI('book'),'Buchung einlesen','Mail, PDF oder Bild in die Route übernehmen','data-a="kcBk"')}</div></div>`)+kcCard('Wissen','',`<div class="kcrs"><div class="kcr">${kcRow(kcI('book','ki'),'Was Claude über euch weiß',kcWiss()?esc(kcWiss().split('\n').join(' · ').slice(0,90)):'Vorlieben, Tempo, Budget pro Tag','data-a="kcWis"')}</div></div>`)+kcCard('Aufgaben',`<span class="kcm">${esc(kcScL())}</span>`,`<div class="kcrs">${T.map(x=>`<div class="kcr">${kcRow(kcI(x[0],'ki'),x[1],x[2],x[3])}</div>`).join('')}</div>`))}
+function kcWis(){sheet(`<div class="sht">Was Claude über euch weiß</div><div class="card" style="padding:12px 14px;margin-bottom:12px"><textarea id="kcWt" class="kcwt" rows="8" maxlength="2000" placeholder="Ein Punkt pro Zeile, zum Beispiel:&#10;Wir essen gern Fisch und Streetfood&#10;Höchstens ein Ausflug pro Tag&#10;Kein Roller, lieber Grab">${esc(kcWiss())}</textarea></div><div class="rdhint">Gilt für alle Chats und wird bei jeder Frage mitgeschickt. „Merk dir …“ im Chat ergänzt die Liste.</div><div class="act"><button class="btn p" style="flex:1" data-a="kcWisS">Speichern</button></div>`)}
+// Vorschlag ansehen: Tag und Uhrzeit wählen, dann übernehmen
+function kcEd(mi,k){const m=aiChatLoad()[mi];const a=m&&(m.acts||[])[k];if(!a)return;kcFix(a);const I=kcInfo(a),st=S.stages[a.stage];const food=a.type==='addFood',km=kcKm(a);const D=kcDays(a);const w=kcWhy(a);const at=`data-a="kcEdD" data-k="${mi}" data-j="${k}"`;const l=a.ll||(typeof a.lat==='number'?a:null);const no=stageNo();
+ const pl=d=>S.places.filter(p=>p.attached&&p.planned===d&&p.role!=='anchor').map(p=>p.name).concat(food?rsL().filter(f=>f.day===d).map(f=>f.name):[]);const on=a.date?pl(a.date):[];
+ sheet(`<div class="sht">${esc(a.name)}</div>`+kcCard('','',`<div class="kcrs"><div class="kcr"><span class="kcrt">${kcI(I.ic)}<span class="sp"><b>${esc([food?a.cu||'Restaurant':'Ausflug',st?`Etappe ${no[st.id]} ${pname(st)}`:''].filter(Boolean).join(' · '))}</b><small>${[a.gRating!=null?`★ ${r1(a.gRating)}${a.gCount?` (${rsNum(a.gCount)})`:''}`:'',km!=null?`${km<1?'unter 1':Math.round(km)} km entfernt`:''].filter(Boolean).join(' · ')||'Lage wird beim Übernehmen geprüft'}</small></span></span></div></div>${a.note?`<div class="kcnt">${esc(a.note)}</div>`:''}`)
+ +kcCard('Wann',a.date?`<span class="kcm">${dl(pd(a.date))}</span>`:'',`<div class="kcwd"><div class="dchips">${['',...D].map(d=>`<button class="chip ${(a.date||'')===d?'on':''}" ${at} data-d="${d}">${(a.date||'')===d?ic('check',12,2.6)+' ':''}${d?dl(pd(d)).replace(/\.$/,''):'ohne Tag'}</button>`).join('')}</div>${on.length?`<div class="kcm" style="margin-top:10px">An dem Tag schon geplant: ${esc(on.join(', '))}</div>`:''}${a.date?(food?rsMealSeg(a.meal,`data-a="kcEdM" data-k="${mi}" data-j="${k}"`):`<label class="kctm"><span>Uhrzeit</span><input type="time" id="kcTm" value="${esc(a.time||'')}"></label>`):''}</div>`)
+ +`<div class="act">${l?`<button class="btn gh" data-a="mapAt" data-k="X" data-ll="${l.lat},${l.lon}" data-n="${esc(a.name)}" data-c="${esc(st?st.country:'')}">Karte</button>`:''}<button class="btn ki" style="flex:1" data-a="kcEdOk" data-k="${mi}" data-j="${k}"${w?' disabled':''}>${w?esc(w):'Übernehmen'}</button></div>`)}
+const kcSetA=(mi,k,f)=>{const M=aiChatLoad();const a=M[mi]&&(M[mi].acts||[])[k];if(a&&!a.st){f(a);aiChatSave(M)}};
+const kcTmS=(mi,k)=>{const t=$('#kcTm');if(t)kcSetA(mi,k,a=>{if(t.value)a.time=t.value;else delete a.time})};
 function kcScope(){const sc=UI.kiScope||'all';const no=stageNo(),ds=stagesDated();const fi=kiFocusStage();const ck=on=>on?`<span class="kcok">${ic('check',17,2.6)}</span>`:'';const cs=[...new Set(S.stages.filter(s=>!s.gap).map(s=>s.country))];
  let r=`<div class="kcr">${kcRow(kcI('route'),'Ganze Reise',`${Object.keys(S.stages.filter(s=>!s.gap)).length} Etappen`,'data-a="kcSc" data-k="all"',ck(sc==='all'))}</div>`;
  cs.forEach(c=>{const L=S.stages.map((s,i)=>({s,i})).filter(o=>!o.s.gap&&o.s.country===c);const op=UI.kcSo===c;r+=`<div class="kcr">${kcRow(`<span class="kci fl">${flag(c)||''}</span>`,esc(country(c).name),L.length===1?'1 Etappe':L.length+' Etappen',`data-a="kcSc" data-k="${c}"`,ck(sc===c))}<button class="kcdd" data-a="kcSo" data-k="${c}" aria-expanded="${op}" aria-label="Etappen in ${esc(country(c).name)}">${gxCh(1,op)}</button></div>`;
@@ -17964,17 +18089,20 @@ function kcHist(){const A=kcAll().sort((a,b)=>b.ts-a.ts);const M=aiChatLoad(),cu
  sheet(`<div class="sht">Frühere Chats</div>${cu||A.length?kcCard('','',`<div class="kcrs">${cu?row({t:kcTitle(M),ts:M[M.length-1].ts||Date.now(),m:M},1):''}${A.map(c=>row(c)).join('')}</div>`):'<div class="card"><div class="empty small">Noch keine Chats.</div></div>'}<div class="rdhint">Chats bleiben auf diesem Handy. Die letzten 25 werden aufgehoben.</div>`)}
 function kcPic(){const f=document.createElement('input');f.type='file';f.accept='image/*';f.onchange=async()=>{const x=f.files&&f.files[0];if(!x)return;try{const parts=(await bkImgParts(x)).slice(0,3);const im=new Image();im.src='data:image/jpeg;base64,'+parts[0];await im.decode();const k=Math.min(1,220/Math.max(im.width,im.height));const c=document.createElement('canvas');c.width=Math.max(1,Math.round(im.width*k));c.height=Math.max(1,Math.round(im.height*k));c.getContext('2d').drawImage(im,0,0,c.width,c.height);UI.kcAtt={parts,th:c.toDataURL('image/jpeg',.7)};if(sheetOpen())closeSheet();kcBar();setTimeout(()=>{const t=$('#kiq');if(t)t.focus()},250)}catch(e){toast('Bild ging nicht: '+esc(e.message||e))}};f.click()}
 function kcChkOpen(sc){if(!aiChkOf(sc)){UI.kiScope=sc;return go('ki',[])}const M=aiChatLoad();const l=M[M.length-1];if(!(l&&l.chk===sc)){kcNew();kcSay(kcId(),{role:'assistant',content:'',chk:sc})}UI.kiScope=sc;go('ki',[]);window.scrollTo(0,0)}
-function kcGoA(a){kcFix(a);if(!a)return;if(a.type==='exp'){zmRun('tab','geld');return}if(a.type==='chkAdd'){zmRun('page','chk');return}
+function kcGoA(a,mi,j){kcFix(a);if(!a)return;if(a.type==='open')return kcJump(a);if((a.type==='addEx'||a.type==='addFood')&&!a.st)return kcEd(mi,j);if(a.type==='addFood'&&rsById(a.rid))return rsDet(a.rid);if(a.type==='addEx'&&a.rid&&byId(a.rid))return zmRun('place',a.rid);if(a.type==='know')return kcWis();if(a.type==='chkDone')return zmRun('page','chk');if(a.type==='exp'){zmRun('tab','geld');return}if(a.type==='chkAdd'){zmRun('page','chk');return}
  let i=-1;if(a.type==='addStage')i=a.st==='ok'?S.stages.findIndex(s=>plNorm(pname(s))===plNorm(a.name)):a.after;else if(a.sid)i=a.stage;else if(a.ex){const p=byId(a.ex);i=p?exStageIdx(p):-1}
  if(i>=0&&S.stages[i])zmRun('stage',String(i));else toast('Dazu gibt es keine Etappe mehr.')}
 Object.assign(window.KIA=window.KIA||{},{
  kcNew:()=>{if(!aiChatLoad().length)return $('#kiq')&&$('#kiq').focus();kcNew();render();window.scrollTo(0,0)},kcHist:()=>kcHist(),kcPlus:()=>kcPlus(),kcScope:()=>{UI.kcSo=null;kcScope()},kcSo:el=>{UI.kcSo=UI.kcSo===el.dataset.k?null:el.dataset.k;kcScope()},
  kcSc:el=>{UI.kiScope=el.dataset.k;if(el.dataset.i!=null)UI.focusId=S.stages[+el.dataset.i].id;closeSheet();UI.keepY=true;render()},
- kcHo:el=>{kcOpen(el.dataset.k);if(sheetOpen())closeSheet();UI.kcScr=1;if(UI.tab!=='ki'||UI.stack.length)go('ki',[]);else render()},kcHx:el=>{const id=el.dataset.k;const c=kcAll().find(x=>x.id===id);if(!c)return;kcPut(kcAll().filter(x=>x.id!==id));kcHist();UI.undo=()=>{kcPut(kcAll().concat(c));if(sheetOpen())kcHist()};toast('Chat gelöscht. <button class="tb" data-a="undo">Rückgängig</button>',6000)},closeSheet0:()=>closeSheet(),
+ kcHo:el=>{kcOpen(el.dataset.k);kcScBack();if(sheetOpen())closeSheet();UI.kcScr=1;if(UI.tab!=='ki'||UI.stack.length)go('ki',[]);else render()},kcHx:el=>{const id=el.dataset.k;const c=kcAll().find(x=>x.id===id);if(!c)return;kcPut(kcAll().filter(x=>x.id!==id));kcHist();UI.undo=()=>{kcPut(kcAll().concat(c));if(sheetOpen())kcHist()};toast('Chat gelöscht. <button class="tb" data-a="undo">Rückgängig</button>',6000)},closeSheet0:()=>closeSheet(),
  kcT:el=>{const k=el.dataset.k;closeSheet();setTimeout(()=>kiTask(k),220)},kcPic:()=>kcPic(),kcAttX:()=>{UI.kcAtt=null;kcBar()},kcBk:()=>{closeSheet();setTimeout(()=>zmRun('plusBk'),220)},
+ kcWis:()=>kcWis(),kcWisS:()=>{S.settings.kcWiss=String($('#kcWt').value||'').split('\n').map(l=>l.trim()).filter(Boolean).join('\n').slice(0,2000);save();closeSheet();toast('Gemerkt. Claude beachtet es ab der nächsten Frage.')},
+ kcEdD:el=>{const mi=+el.dataset.k,k=+el.dataset.j;kcTmS(mi,k);kcSetA(mi,k,a=>{if(el.dataset.d)a.date=el.dataset.d;else{delete a.date;delete a.time;delete a.meal}});kcEd(mi,k)},kcEdM:el=>{kcSetA(+el.dataset.k,+el.dataset.j,a=>{a.meal=a.meal===el.dataset.m?undefined:el.dataset.m});kcEd(+el.dataset.k,+el.dataset.j)},
+ kcEdOk:el=>{const mi=+el.dataset.k,k=+el.dataset.j;kcTmS(mi,k);closeSheet();setTimeout(()=>{UI.keepY=true;render();kiActRun(mi,[k])},180)},
  kcStop:()=>{aiStopAll()},kcAgain:()=>{const M=aiChatLoad();const l=M[M.length-1];if(!l||l.role!=='user'||UI.aiBusy)return;const m=/^Prüfe /.test(l.content);UI.aiErr=null;if(m){aiChatSave(M.slice(0,-1));return kiTask('check')}kcAns(kcId(),UI.kcP)},
  kcCopy:async el=>{const m=aiChatLoad()[+el.dataset.k];try{await navigator.clipboard.writeText(m.content);toast('Antwort kopiert.')}catch(e){toast('Kopieren ging nicht.')}},
- kcGo:el=>{const m=aiChatLoad()[+el.dataset.k];kcGoA(m&&(m.acts||[])[+el.dataset.j])},
+ kcGo:el=>{const m=aiChatLoad()[+el.dataset.k];kcGoA(m&&(m.acts||[])[+el.dataset.j],+el.dataset.k,+el.dataset.j)},
  kcUndo:el=>{const M=aiChatLoad();const a=M[+el.dataset.k]&&(M[+el.dataset.k].acts||[])[+el.dataset.j];if(!a)return;if(kcUn(a)){aiChatSave(M);UI.keepY=true;render();toast('Zurückgenommen.')}else toast('Der Plan wurde inzwischen geändert, bitte in der Etappe anpassen.')},
  kcChk:el=>kcChkOpen(el.dataset.k||'all'),kcQ:el=>{UI.kcQ=UI.kcQ===el.dataset.k?null:el.dataset.k;UI.keepY=true;render()},
  kcChkDo:async el=>{const sc=el.dataset.k;const C=aiChkOf(sc);const x=C&&C.items.find(y=>y.k===+el.dataset.j);if(!x||!x.action||!aiActOk(x.action))return;const ok=await aiDoAct(x.action);if(!ok)return;x.action.st='ok';x.st='ok';UI.kcQ=null;save();UI.keepY=true;render();UI.undo=()=>{if(kcUn(x.action)){x.st='';save();UI.keepY=true;render()}};toast(`Übernommen: ${esc(x.action.tx.t)} <button class="tb" data-a="undo">Rückgängig</button>`,6000)},
