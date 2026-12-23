@@ -3388,6 +3388,9 @@ html.dark #etAr button{background:color-mix(in srgb,#34373b 90%,transparent);box
 body:not(.pgpop) #main>:last-child,body.etpg #main>:last-child{margin-bottom:14px!important}
 body.etpg.pgpop main{padding-bottom:calc(108px + env(safe-area-inset-bottom))}
 .hd .meta:has(.rqmo) span+span:before{margin:0 min(10px,calc(5px + 2.5*var(--fsd,0px)))}
+/* 0.94_29 Orte und Suchtreffer: Kacheln wie überall statt Kreise in Kartenfarben */
+.ic0.bbx{width:32px;height:32px}.ic0.bbx .bb .c{width:32px;height:32px;border-radius:10px;background:var(--chip)!important;color:var(--ink2)!important;border:0;box-shadow:none}
+.ic0.bbx .bb.stg .c{font-size:max(8px,calc(13px - var(--fsd,0px)));font-weight:600;color:var(--ink)!important}.ic0.bbx .bb.stg.multi .c{border-radius:10px}.ic0.bbx .bb .c svg{width:16px;height:16px}
 /* ==== /CSS x99.css ==== */
 </style></head><body>
 <main id="main"></main>
@@ -4272,8 +4275,9 @@ function prCands(c){const out=[];S.stages.forEach((st,i)=>{if(st.gap||st.country
    Etappen-Assistent, KI-Zentrale. Arbeitet mit denselben Reisedaten wie 0.81.
    Vor der ersten Änderung eines Tages wird eine Tagessicherung angelegt.
    ====================================================== */
-const APP_VERSION='0.94_28';
+const APP_VERSION='0.94_29';
 const CHANGELOG=[
+ {v:'0.94_29',d:'23.12.2026',items:['Orte: Etappennummern, Ausflüge und Ideen stehen in neutralen Kacheln wie in „Alle Etappen“','Orte: Die zweite Zeile ist kürzer und wird nicht mehr abgeschnitten']},
  {v:'0.94_28',d:'23.12.2026',items:['Route: „Alle Etappen“ ersetzt das Menü ••• und die alte Liste. Hinzufügen, Sortieren und Löschen liegen oben, ein Tipp auf eine Zeile wählt die Etappe','Das Kartensymbol in der Route öffnet die Karte direkt im Vollbild','Im Kopf der Route steht kurz „13 offen“ und läuft nicht mehr unter die Symbole','Etappen-Seite: unten jetzt auch Etappe davor und danach, der gewählte Reiter bleibt beim Blättern','Beim Öffnen der Route zeigen zwei Pfeile 3 Sekunden lang, dass ihr seitlich wischen könnt. Antippen blättert','Übersicht, Route, Orte, Geld und Etappen-Seite enden unten mit demselben Abstand zur Leiste','Behoben: Beim Wischen rutschte die Menüleiste nach unten','Mehrere Etappen löschen geht wieder, auch aus der Etappe heraus']},
  {v:'0.94_27',d:'23.12.2026',items:['Route: Der Zeitstrahl ist in Ruhe klein. Beim Tippen oder Ziehen klappen Flaggen und Monate auf und liegen kurz über dem Inhalt, nach 3 Sekunden gehen sie wieder zu','Etappe davor und danach ist jetzt so hoch wie die Menüleiste, mit Etappennummer in der zweiten Zeile']},
  {v:'0.94_26',d:'23.12.2026',items:['Etappe davor und danach: schmale Zeile statt großer Knöpfe, mehr Platz für den Inhalt – auch in Medien']},
@@ -18747,6 +18751,12 @@ Object.assign(window.KIA,{rgMap:()=>rgMap(),etAll:()=>etAllN(),rgSelOn:()=>{UI.r
  // Blättern ersetzt die Seite: Zurück führt wie vorher aus der Etappe heraus
  sgNb:el=>{const k=+el.dataset.k,st=S.stages[k],i=sgPgOn();if(!st||i<0)return;UI.sgTabs[st.id]=sgTab3(i);RBQ.id=st.id;if(RBQ.z&&RBQ.z!==st.country)RBQ.z=null;NAV.repl=true;go(UI.tab,[...UI.stack.slice(0,-1),{k:'stage',id:st.id}])},
  rbCty:el=>{const c=el.dataset.k;RBQ.z=c;const d=etList().find(x=>S.stages[x.i].country===c);if(d)RBQ.id=S.stages[d.i].id;else RBQ.z=null;go('route',[])}});
+// ===================== 0.94_29 · Orte: neutrale Kacheln, Zeile 2 ohne abgeschnittenen Rest =====================
+vOrte=(v0=>function(){const h=v0.apply(this,arguments);if(typeof h!=='string')return h;try{const t=document.createElement('template');t.innerHTML=h;
+ t.content.querySelectorAll('.orl .row').forEach(r=>{r.querySelectorAll('.tt .kif').forEach(k=>k.remove());const g=r.closest('.orl').dataset.g,f=r.querySelector('.olf'),l=r.querySelector('.olt');if(!f)return;
+  if(g==='Etappe'){f.textContent=f.textContent.replace(/\b(?:Mo|Di|Mi|Do|Fr|Sa|So) (?=\d)/g,'');if(l){l.lastChild&&l.lastChild.nodeType===3&&l.querySelector('b')&&l.lastChild.remove();if(!l.textContent.trim())l.remove()}}
+  else if(g==='Eingeplant'){if(l)l.remove();const n=f.lastChild;if(n&&n.nodeType===3&&f.querySelector('b')&&/^\s*\([\d.]+\)\s*$/.test(n.textContent))n.remove()}});
+ return t.innerHTML}catch(e){console.warn('Orte',e);return h}})(vOrte);
 // ==== /MODUL ui99.js ====
 // ---------- Start ----------
 applyTheme();
