@@ -3160,7 +3160,7 @@ html #ue .ue7bar button:not(.sw){padding:0 4px;gap:4px;font-size:max(8px,calc(14
 html .apf.n5 .apfb>span,html .apfs.n5 .apfb>span{max-width:100%;line-height:1.2;white-space:normal;hyphens:manual;-webkit-hyphens:manual;overflow-wrap:normal;word-break:normal}
 .dis87{display:-webkit-box;-webkit-line-clamp:2;-webkit-box-orient:vertical;overflow:hidden;white-space:normal!important}
 /* 0.94_15 · Claude als Chat */
-body.kcon main{padding-bottom:150px}
+body.kcon main{padding-bottom:var(--kcp,150px)}
 body.kcon .toast{bottom:calc(206px + env(safe-area-inset-bottom))}
 .kcmd{display:inline-flex;align-items:center;gap:3px;background:none;border:0;padding:0;font:inherit;color:inherit}
 .kcmd .chev{color:var(--ink3)}
@@ -3208,7 +3208,7 @@ body.kcon .toast{bottom:calc(206px + env(safe-area-inset-bottom))}
 .kcqb{display:flex;flex-wrap:wrap;gap:8px;margin-top:12px}
 .kcl{display:flex;flex-direction:column}
 .kcend{display:flex;flex-direction:column}
-.kcl>*+.kcend{min-height:calc(100vh - 330px)}
+.kcl>*+.kcend{min-height:calc(100vh - var(--kcp,150px) - 94px)}
 .kcu{display:flex;justify-content:flex-end;margin:4px 0 16px}
 .kcub{max-width:86%;background:var(--chip);border-radius:18px;padding:10px 14px;font-size:max(8px,calc(14px - var(--fsd,0px)));line-height:1.45;overflow-wrap:anywhere;white-space:pre-wrap}
 .kcub small{display:block;font-size:max(8px,calc(11px - var(--fsd,0px)));color:var(--ink3);margin-top:3px}
@@ -3276,6 +3276,24 @@ html.dark .kctm input{color-scheme:dark}
 /* SOS rund, Tippfläche etwas größer als der Kreis */
 .nfsos::after{content:'';position:absolute;inset:-6px -4px}
 .nfsos{position:relative;width:34px;height:34px;flex:0 0 34px;padding:0;border-radius:50%;justify-content:center;font-size:max(8px,calc(12px - var(--fsd,0px)));letter-spacing:.3px;line-height:1}
+
+/* Menü: gleicher Senden-Knopf wie im Chat */
+.zmq .b{border-radius:17px}
+
+/* Notfall: Hilfe-Sätze rot wie der SOS-Knopf, Länder bündig mit den Karten */
+.card.nfhc{border:1.5px solid color-mix(in srgb,var(--err) 60%,transparent)}
+.nfhc .ic0{background:color-mix(in srgb,var(--err) 16%,var(--card));color:var(--err)}
+.nfhc .chev{color:var(--err)}
+.chips.nfcc{margin-left:-20px;margin-right:-20px}
+
+/* Notfall: Unterkunft in Blau, damit sie sich von den Behörden abhebt */
+:root{--nfh:#1F6FC4}html.dark{--nfh:#7DB4F2}
+.nfh .ic0,.nfh .nfcall{background:color-mix(in srgb,var(--nfh) 18%,var(--card));color:var(--nfh)}
+.nfh button.sp{text-align:left;background:none;border:0;padding:0;font:inherit;color:inherit}
+.nfh .ss .num{color:var(--ink2)}
+
+.nfnl{font-weight:600;color:var(--ink);font-variant-numeric:tabular-nums}
+.card.zkst{margin-bottom:12px}
 /* ==== /CSS x99.css ==== */
 </style></head><body>
 <main id="main"></main>
@@ -4160,8 +4178,9 @@ function prCands(c){const out=[];S.stages.forEach((st,i)=>{if(st.gap||st.country
    Etappen-Assistent, KI-Zentrale. Arbeitet mit denselben Reisedaten wie 0.81.
    Vor der ersten Änderung eines Tages wird eine Tagessicherung angelegt.
    ====================================================== */
-const APP_VERSION='0.94_20';
+const APP_VERSION='0.94_21';
 const CHANGELOG=[
+ {v:'0.94_21',d:'23.12.2026',items:['Claude-Chat: Beim Öffnen steht das Ende des Chats direkt über der Eingabe, auch mit offener Tastatur','Tastatur auf oder zu: Der Text über der Eingabe bleibt stehen und verschwindet nicht mehr dahinter','Menü: Der Knopf im Claude-Feld ist jetzt der gleiche Pfeil wie im Chat','Notfall: Hilfe-Sätze sind rot umrandet wie der SOS-Knopf','Notfall: Die Unterkunft vom jeweiligen Tag steht mit Anruf-Knopf bei den Notrufnummern','Unterkunft: neues Feld Telefon. Neue Buchungen und die Google-Bewertung füllen es mit, sonst per Knopf bei Google suchen']},
  {v:'0.94_20',d:'23.12.2026',items:['Claude-Chat: Fahrten zu Ausflügen haben jetzt eine eigene Suche (Taxi, Fahrer, Tour). Fragt ihr nach einem Ausflugsziel wie Koh Ker, geht es nicht mehr um die Anreise zur Etappe','Kosten vorher: Teurere Suchen (ab 10 ct) starten nicht mehr von selbst. Ihr seht, was die letzte gekostet hat, und könnt das Modell direkt umstellen','Schon gebuchte Transfers und Unterkünfte sucht der Chat nicht mehr ungefragt neu','Fertige Fragen: offene Fahrten zu geplanten Ausflügen','Übersicht: SOS-Knopf ist jetzt rund']},
  {v:'0.94_19',d:'23.12.2026',items:['Claude-Chats sind jetzt auf allen Geräten im Abgleich zu sehen. Schreiben zwei Geräte im selben Chat, bleiben alle Nachrichten erhalten. Welcher Chat offen ist, merkt sich jedes Gerät selbst','Die Chats und „Was Claude über euch weiß“ stehen auch in der Sicherungsdatei']},
  {v:'0.94_18',d:'23.12.2026',items:['Claude-Chat sucht jetzt selbst: Unterkünfte, Transfers, Ausflüge und Restaurants mit denselben Suchen wie in der App. Die Treffer stehen mit Preis im Chat, mit Begründung zum Aufklappen und „Übernehmen“','„Nimm die zweite“ oder „Welche empfiehlst du?“ geht direkt nach einer Suche','Fertige Fragen zum Antippen, passend zum Stand der Reise: offene Unterkünfte und Transfers, freie Tage, Einreise, unterwegs auch für heute. Die Glühbirne neben der Eingabe zeigt alle','Neuer Chat: Hotels, Transfers, Ausflüge und Essen direkt für eine Etappe suchen, auf Wunsch mit eigenem Hinweis']},
@@ -4745,7 +4764,7 @@ function staySheet(i){const st=S.stages[i];if(!st)return;const d=stagesDated()[i
  sheet(`<div class="sht">Unterkunft</div><div class="mut" style="margin:4px 0 6px">${esc(p?.name||'')} · Etappe ${stageNo()[st.id]} · ${fmtD(d.from)}–${fmtD(d.to)} · ${nN(d.nights)}</div>${kiNote(h,'Von KI vorgeschlagen (Unterkunft finden) – Preis und Ausstattung bitte prüfen')}
  <div class="fbtn" style="margin:8px 0 2px"><button class="btn sm kio" data-a="hoOpen" data-k="${i}">${ic('spark',15,2.2)}${h.name?'Alternativen (KI)':'Vorschläge (KI)'}</button>${h.name?(h.link&&/^https?:\/\//.test(h.link)?`<a class="btn sm" href="${esc(h.link)}" target="_blank" rel="noopener">${ic('link',15)}Buchungsseite</a>`:'')+'</div>':''}${h.name?'':`<a class="btn sm" href="https://www.booking.com/searchresults.de.html?ss=${q}&checkin=${iso(d.from)}&checkout=${iso(d.to)}&group_adults=${paxN()}&no_rooms=${paxRooms()}&group_children=0&selected_currency=EUR" target="_blank" rel="noopener">${ic('search',15)}Booking.com</a><a class="btn sm" href="https://www.google.com/maps/search/?api=1&query=${encodeURIComponent('Hotels '+(p?.name||''))}" target="_blank" rel="noopener">${ic('map',15)}Google Maps</a><button class="btn sm kio" data-a="bkStart" data-kind="stay" data-i="${i}">${ic('spark',15,2.2)}Buchung einlesen</button></div>`}
  ${h.name?`<div class="small" style="margin:8px 2px 0;display:flex;align-items:center;gap:8px"><span class="sp mut">${h.gRating!=null?rateTxt(h,true):'noch keine Bewertung'}</span><button class="btn gh sm k" data-a="rateStay" data-k="${i}">${ic('spark',14,2.2)}${h.gRating!=null?'neu holen':'Bewertung holen'}</button></div>`:''}
- ${fld('hName','Name',h.name,{ph:'z. B. La Siesta Classic'})}${fld('hAddr','Adresse',h.addr,{ph:'Straße, Viertel oder Link'})}
+ ${fld('hName','Name',h.name,{ph:'z. B. La Siesta Classic'})}${fld('hAddr','Adresse',h.addr,{ph:'Straße, Viertel oder Link'})}${fld('hTel','Telefon',stTelRaw(st),{type:'tel',ph:'+84 …'})}
  ${lbl('Status')}${seg('status',[['offen','offen'],['gebucht','gebucht']],h.status||'offen')}
  <div class="frow">${fld('hCin','Check-in ab',h.cin,{type:'time',half:1})}${fld('hCout','Check-out bis',h.cout,{type:'time',half:1})}</div>
  <div class="frow">${fld('hBkIn','Gebucht von',h.bkIn,{type:'date',half:1})}${fld('hBkOut','bis',h.bkOut,{type:'date',half:1})}</div>
@@ -4757,8 +4776,8 @@ function staySheet(i){const st=S.stages[i];if(!st)return;const d=stagesDated()[i
  ${btns(`<button class="btn p" style="flex:1" data-a="staySave">Speichern</button>`,`<button class="btn" data-a="close">Abbrechen</button>`)}
  ${st.stay?`<div class="fbtn" style="margin-top:8px">${docBtn(st.id,st.stay)}${h.link?`<a class="btn gh sm" href="${esc(h.link)}" target="_blank" rel="noopener">${ic('link',15)}Buchung öffnen</a>`:''}${h.name?mapBtn('H:'+i,'btn gh sm')+gmBtn('https://www.google.com/maps/search/?api=1&query='+encodeURIComponent(h.name+' '+(h.addr||p?.name||'')),'btn gh sm'):''}<button class="btn gh sm" style="color:var(--err);margin-left:auto" data-a="stayDel" data-k="${i}">${ic('trash',15)}Entfernen</button></div>`:''}`)}
 function staySave(){const {i}=UI.f;const st=S.stages[i];const h=Object.assign({},st.stay||{});const oldName=(h.name||'').toLowerCase();
- const F={name:fv('hName'),addr:fv('hAddr'),status:gv('status')||'offen',cin:fv('hCin'),cout:fv('hCout'),bkIn:fv('hBkIn'),bkOut:fv('hBkOut'),code:fv('hCode'),portal:fv('hPortal'),cost:fv('hCost'),cur:fv('hCost_cur'),paid:gv('paid')!=='0',link:fv('hLink'),note:fv('hNote')};
- const oc=h.cost;Object.assign(h,F);if(String(F.cost||'')!==String(oc||''))delete h.costEst;if((h.name||'').toLowerCase()!==oldName){['gRating','gCount','gSrc','gVia','gNone','gTs','ki'].forEach(k=>delete h[k])}Object.keys(h).forEach(k=>{if(h[k]==null||h[k]==='')delete h[k]});fixRate(h);st.stay=h;save();closeSheet();render();toast('Unterkunft gespeichert.');if(h.name)rateSoon(null,[st.id])}
+ const F={name:fv('hName'),addr:fv('hAddr'),tel:fv('hTel'),status:gv('status')||'offen',cin:fv('hCin'),cout:fv('hCout'),bkIn:fv('hBkIn'),bkOut:fv('hBkOut'),code:fv('hCode'),portal:fv('hPortal'),cost:fv('hCost'),cur:fv('hCost_cur'),paid:gv('paid')!=='0',link:fv('hLink'),note:fv('hNote')};
+ const oc=h.cost;Object.assign(h,F);if(String(F.cost||'')!==String(oc||''))delete h.costEst;if((h.name||'').toLowerCase()!==oldName){['gRating','gCount','gSrc','gVia','gNone','gTs','ki'].forEach(k=>delete h[k])}stTelSet(h,st.stay);Object.keys(h).forEach(k=>{if(h[k]==null||h[k]==='')delete h[k]});fixRate(h);st.stay=h;save();closeSheet();render();toast('Unterkunft gespeichert.');if(h.name)rateSoon(null,[st.id])}
 
 // ---------- Ausgabe ----------
 function expSheet(n,draft){const isNew=n==null;const t=iso(today());const cs=stageAt(t)||stagesDated()[0];const e=isNew?(draft||{date:t,cur:UI.cur||curDefault(cs.country),cat:'Essen & Trinken',paid:true}):S.expenses[n];if(!e)return;UI.f={n};
@@ -5238,8 +5257,8 @@ function bkApply2(){const B=UI.bk,b=B.b;const i=+($('#bkSt')?.value??B.st);const
    const q=[A.meet,A.title].filter(Boolean)[0];if(q)liveFind(q,p,60,{}).then(r=>{const y=Array.isArray(r)&&r.find(y=>y.lat!=null&&(!p||hav(p,y)<60));if(y&&x.approx){x.lat=y.lat;x.lon=y.lon;delete x.approx;save()}}).catch(()=>{})}
   if(A.date)x.planned=iso(A.date);x.tt=Object.assign({mode:'tour',dir:'both'},x.tt||{},{mode:'tour',status:'gebucht',paid:b.paid!==false},A.time?{dep:A.time}:{},A.meet?{from:A.meet}:{},A.op?{op:A.op}:{},b.cost!=null?{cost:String(b.cost).replace('.',','),cur:b.cur||'EUR'}:{},(b.portal||b.prov)?{portal:b.portal||b.prov}:{},b.link?{link:b.link}:{},{note:bkNote(b,[x.tt?.note])||undefined});
   fixRate(x.tt);save();bkDocSave('P:'+x.id,x.tt);closeSheet();render();placeSheet(x.id);rateSoon([x.id])}
- else{const notes=[st.stay?.note,b.room,b.guests,b.extra,b.cancel,b.pin?'PIN '+b.pin:'',b.phone?'Tel. '+b.phone:''].filter(Boolean);const h=Object.assign({paid:true},st.stay||{});const nameChanged=b.name&&h.name&&h.name.toLowerCase()!==b.name.toLowerCase();if(nameChanged){delete h.ll;delete h.maps;delete h.addr;['gRating','gCount','gSrc','gVia','gNone','gTs'].forEach(k=>delete h[k])}
-  Object.assign(h,{status:'gebucht'},b.name?{name:b.name}:{},b.addr?{addr:b.addr}:{},b.cinT?{cin:b.cinT}:{},b.coutT?{cout:b.coutT}:{},b.code?{code:b.code}:{},b.cost!=null?{cost:String(b.cost).replace('.',','),cur:b.cur||h.cur}:{},b.link?{link:b.link}:{},(b.portal||b.prov)?{portal:b.portal||b.prov}:{},b.cin?{bkIn:iso(b.cin)}:{},b.cout?{bkOut:iso(b.cout)}:{},{paid:b.paid!==false});
+ else{const notes=[st.stay?.note,b.room,b.guests,b.extra,b.cancel,b.pin?'PIN '+b.pin:''].filter(Boolean);const h=Object.assign({paid:true},st.stay||{});const nameChanged=b.name&&h.name&&h.name.toLowerCase()!==b.name.toLowerCase();if(nameChanged){delete h.ll;delete h.maps;delete h.addr;if(piSim(h.name,b.name)<.5){delete h.tel;if(telNote(h.note))h.telNo=1}['gRating','gCount','gSrc','gVia','gNone','gTs'].forEach(k=>delete h[k])}
+  Object.assign(h,{status:'gebucht'},b.name?{name:b.name}:{},b.addr?{addr:b.addr}:{},b.phone?{tel:b.phone}:{},b.cinT?{cin:b.cinT}:{},b.coutT?{cout:b.coutT}:{},b.code?{code:b.code}:{},b.cost!=null?{cost:String(b.cost).replace('.',','),cur:b.cur||h.cur}:{},b.link?{link:b.link}:{},(b.portal||b.prov)?{portal:b.portal||b.prov}:{},b.cin?{bkIn:iso(b.cin)}:{},b.cout?{bkOut:iso(b.cout)}:{},{paid:b.paid!==false});
   h.note=[...new Set(notes)].join(' · ').slice(0,300)||h.note;Object.keys(h).forEach(k=>{if(h[k]==null||h[k]==='')delete h[k]});fixRate(h);st.stay=h;save();bkDocSave(st.id,h);closeSheet();render();staySheet(i);rateSoon(null,[st.id]);
   if(!h.ll&&(h.name||h.addr)){const p=byId(st.placeId);liveFind([h.name,h.addr].filter(Boolean).join(', '),p,40,{}).then(r=>{const x=Array.isArray(r)&&r.find(x=>x.lat!=null&&(!p||hav(p,x)<40));if(x&&st.stay===h&&!h.ll){h.ll={lat:x.lat,lon:x.lon};if(x.gUri&&!h.maps)h.maps=x.gUri;save()}}).catch(()=>{})}}
  UI.undo=undo;toast(`Buchung übernommen – bitte kurz prüfen. <button class="tb" data-a="undo">Rückgängig</button>`,8000)}
@@ -5401,7 +5420,7 @@ function rateSoon(pids,sids,force){if(!aiKey()||(!autoRate()&&!force))return;con
  if(RQ.p.size||RQ.s.size){clearTimeout(RQ.t);RQ.t=setTimeout(rateFlush,1200)}}
 async function rateFlush(){if(RQ.busy){RQ.t=setTimeout(rateFlush,2000);return}const P=[...RQ.p].slice(0,10),Sx=[...RQ.s].slice(0,Math.max(0,10-P.length));if(!P.length&&!Sx.length)return;P.forEach(x=>RQ.p.delete(x));Sx.forEach(x=>RQ.s.delete(x));
  const T=P.map(id=>{const p=byId(id);return p&&{o:p,name:p.name,where:whereOf(p),lat:p.lat,lon:p.lon}}).concat(Sx.map(id=>{const st=S.stages.find(s=>s.id===id);const p=byId(st?.placeId);return st&&st.stay&&{o:st.stay,name:st.stay.name+' (Unterkunft)',where:[st.stay.addr,p?.name,country(st.country).name].filter(Boolean).join(', '),lat:st.stay.ll?.lat,lon:st.stay.ll?.lon}})).filter(Boolean);
- if(!T.length)return;RQ.busy=true;UI.rateBusy=T.length;try{const r=await kiRate(T);let n=0;T.forEach((x,i)=>{rateSet(x.o,r.out[i]);if(r.out[i])n++});save();UI.keepY=true;if(!sheetOpen())render();if(n)toast(`${n} ${n===1?'Bewertung':'Bewertungen'} ergänzt (${r.usd?'Claude · '+cents(r.usd):'Google Maps'})`,4000)}
+ if(!T.length)return;RQ.busy=true;UI.rateBusy=T.length;try{const r=await kiRate(T);let n=0;T.forEach((x,i)=>{rateSet(x.o,r.out[i]);if(r.out[i]){n++;if(r.out[i].tel&&S.stages.some(s=>s.stay===x.o&&!stTel(s)))x.o.tel=r.out[i].tel}});save();UI.keepY=true;if(!sheetOpen())render();if(n)toast(`${n} ${n===1?'Bewertung':'Bewertungen'} ergänzt (${r.usd?'Claude · '+cents(r.usd):'Google Maps'})`,4000)}
  catch(e){console.warn('Bewertungen',e)}finally{RQ.busy=false;UI.rateBusy=0;if(RQ.p.size||RQ.s.size)RQ.t=setTimeout(rateFlush,1500)}}
 // Suchtreffer bewerten (noch keine gespeicherten Orte)
 async function rateResults(R){if(!R||!R.list||!aiKey()||!autoRate())return;const L=R.list.filter(x=>x.gRating==null&&!x.saved).slice(0,8);if(!L.length)return;R.rating=true;rf();
@@ -5847,7 +5866,7 @@ function hoDo(F){const A=UI.hoAsk;UI.hoAsk=null;if(!A)return;const st=S.stages[A
  const tot=o.pn&&d.nights?Math.round(o.pn*d.nights):null;if(tot){h.cost=String(tot);h.cur='EUR';h.costEst=1}
  const bl=hLinkB((o.links||{}).booking,st);if(bl)h.link=bl;else if(!same)delete h.link;
  h.note=[[o.type,o.area,o.dist].filter(Boolean).join(' · '),o.pn?`ca. ${eur(o.pn)}/Nacht (${o.psrc||'KI'})`:'',rtTxt(o),(o.pay||[]).length?'Zahlung: '+o.pay.join(', '):'',o.amen.join(', ')].filter(Boolean).join(' – ').slice(0,400);
- if(!same)['gRating','gCount','gSrc','gVia','gNone','gTs','ll','code','portal','bkIn','bkOut','cin','cout','doc'].forEach(k=>delete h[k]);fixRate(h);if(o.ll&&o.ll.lat!=null)h.ll={lat:o.ll.lat,lon:o.ll.lon};if(o.rsrc==='Google'&&o.rt&&o.sc===5){h.gRating=Math.round(o.rt*10)/10;if(o.rev)h.gCount=o.rev;else delete h.gCount;h.gSrc='Google';h.gVia='Google Hotels';h.gTs=Date.now();delete h.gNone;delete h.gAlt}st.stay=h;save();
+ if(!same)['gRating','gCount','gSrc','gVia','gNone','gTs','ll','code','portal','bkIn','bkOut','cin','cout','doc','tel','telNo'].forEach(k=>delete h[k]);fixRate(h);if(o.ll&&o.ll.lat!=null)h.ll={lat:o.ll.lat,lon:o.ll.lon};if(o.rsrc==='Google'&&o.rt&&o.sc===5){h.gRating=Math.round(o.rt*10)/10;if(o.rev)h.gCount=o.rev;else delete h.gCount;h.gSrc='Google';h.gVia='Google Hotels';h.gTs=Date.now();delete h.gNone;delete h.gAlt}st.stay=h;save();
  UI.undo=()=>{const v=JSON.parse(snap);if(v)st.stay=v;else delete st.stay;save();render()};closeSheet();render();rateSoon(null,[st.id]);
  toast(`Unterkunft übernommen: ${esc(o.name)}${tot?' · ≈ '+eur(tot):''}${F.booked?' · gebucht':''}${F.paid?' · bezahlt':''}. <button class="tb" data-a="undo">Rückgängig</button>`,8000)}
 Object.assign(window.KIA=window.KIA||{},{
@@ -7185,13 +7204,13 @@ Object.assign(window.KIA,{ghFull:(el)=>ghFullLoad(+el.dataset.k,+el.dataset.o)})
 {const l0=hotLinks;hotLinks=function(o,st,place){let h=l0.apply(this,arguments);if(o&&(o.gtok||(o.xo&&o.xo.src==='Google Hotels')))h+=lnk(esc(ghPage(o,place,st)),'Google Hotels');if(o&&o.web)h+=lnk(esc(o.web),'Website');return h}}
 
 // ===== Google Maps direkt: Bewertung, Öffnungszeiten, Website (Places API, Enterprise-Felder) =====
-const GP_F='id,displayName,location,rating,userRatingCount,regularOpeningHours,googleMapsUri,websiteUri,businessStatus';
+const GP_F='id,displayName,location,rating,userRatingCount,regularOpeningHours,googleMapsUri,websiteUri,businessStatus,internationalPhoneNumber';
 // Mit Google-Schlüssel kommen Bewertungen standardmäßig direkt von Google (auch in der Ortssuche: eine Abfrage liefert die Sterne aller Treffer)
 gplRate=function(){try{const v=localStorage.getItem(GPL_RATE);return v==='1'||(v!=='0'&&!!gplKey())}catch(e){return false}};
 function gpOn(){return !!gplKey()&&gplRate()}
 const GP_C=new Map();const GP_DN=['Mo','Di','Mi','Do','Fr','Sa','So'];
 function gpOh(r,st){if(!r&&!st)return null;const w=(r&&Array.isArray(r.weekdayDescriptions)?r.weekdayDescriptions:[]).slice(0,7).map(s=>String(s||'').replace(/^[^:]+:\s*/,'').replace(/ | /g,' ').trim().slice(0,60));return {w:w.length===7?w:[],st:st&&st!=='OPERATIONAL'?String(st):'',ts:Date.now(),src:'Google Maps'}}
-function gpMap(g){if(!g)return null;return {gid:String(g.id||''),name:g.displayName&&g.displayName.text||'',rating:g.rating!=null?Math.round(g.rating*10)/10:null,count:g.userRatingCount??null,oh:gpOh(g.regularOpeningHours,g.businessStatus),uri:g.googleMapsUri||'',web:g.websiteUri||'',ll:g.location?{lat:g.location.latitude,lon:g.location.longitude}:null}}
+function gpMap(g){if(!g)return null;return {gid:String(g.id||''),name:g.displayName&&g.displayName.text||'',rating:g.rating!=null?Math.round(g.rating*10)/10:null,count:g.userRatingCount??null,oh:gpOh(g.regularOpeningHours,g.businessStatus),uri:g.googleMapsUri||'',web:g.websiteUri||'',tel:g.internationalPhoneNumber||'',ll:g.location?{lat:g.location.latitude,lon:g.location.longitude}:null}}
 async function gpFetch(url,opt){const key=gplKey();if(!key)throw new Error('Kein Google-Schlüssel');if(gplBlocked())throw new Error(`Google-Tageslimit erreicht (${gplMax()} Abfragen)`);
  const ac=new AbortController();const tm=setTimeout(()=>ac.abort(),12000);try{const r=await fetch(url,Object.assign({signal:ac.signal},opt,{headers:Object.assign({'X-Goog-Api-Key':key},opt.headers||{})}));gplCount();const j=await r.json().catch(()=>({}));if(!r.ok)throw new Error(j&&j.error&&j.error.message||('HTTP '+r.status));return j}
  catch(e){if(e.name==='AbortError')throw new Error('Google antwortet nicht');throw e}finally{clearTimeout(tm)}}
@@ -7207,7 +7226,7 @@ function gpApply(p,g){if(!p||!g)return;if(g.gid)p.gid=g.gid;if(g.rating!=null)ra
 // Bewertungen: mit Google-Schlüssel direkt aus Google Maps (Öffnungszeiten kommen gleich mit), Rest über Claude
 kiRate=(k0=>async function(list){const pre=list.map(()=>null);
  if(gpOn()&&!gplBlocked())for(let n=0;n<list.length;n++){const x=list[n];try{const c=x.lat!=null&&isFinite(+x.lat)?{lat:+x.lat,lon:+x.lon}:null;const g=await gpLookup(x.name,c,x.where);
-  if(g&&g.rating!=null)pre[n]={gRating:g.rating,gCount:g.count,gSrc:'Google Maps',gVia:'google',gid:g.gid,oh:g.oh}}catch(e){if(/Tageslimit|Schlüssel/.test(e.message||''))break}}
+  if(g&&g.rating!=null)pre[n]={gRating:g.rating,gCount:g.count,gSrc:'Google Maps',gVia:'google',gid:g.gid,oh:g.oh,tel:g.tel}}catch(e){if(/Tageslimit|Schlüssel/.test(e.message||''))break}}
  const idx=list.map((x,n)=>pre[n]?-1:n).filter(n=>n>=0);if(!idx.length||!aiKey())return {out:pre,usd:0};
  const r=await k0(idx.map(n=>list[n]));idx.forEach((n,m)=>{pre[n]=r.out[m]});return {out:pre,usd:r.usd}})(kiRate);
 {const s0=rateSet;rateSet=function(o,r){s0.apply(this,arguments);if(o&&r&&o.id&&r.gVia==='google'){if(r.gid)o.gid=r.gid;if(r.oh)o.oh=r.oh}}}
@@ -10606,7 +10625,7 @@ staySheet=(s0=>function(i){const r=s0.apply(this,arguments);try{const S0=$('#she
  const segBox=g=>{const e=S0.querySelector(`.seg[data-g=${g}]`);if(!e)return [];const l=e.previousElementSibling&&e.previousElementSibling.classList.contains('lab')?e.previousElementSibling:null;return [l,e].filter(Boolean)};
  const mk=t=>{const w=document.createElement('div');w.className='sgfs';w.innerHTML=`<div class="sgfh">${t}</div>`;return w};
  const nm=box('hName');if(!nm)return r;const A=mk('Unterkunft'),B=mk('Aufenthalt'),C=mk('Buchung'),K=mk('Kosten');
- nm.before(A);[box('hName'),box('hAddr')].forEach(e=>e&&A.append(e));
+ nm.before(A);[box('hName'),box('hAddr'),box('hTel')].forEach(e=>e&&A.append(e));
  A.after(B);[box('hCin'),box('hBkIn')].forEach(e=>e&&B.append(e));const cov=B.nextElementSibling&&B.nextElementSibling.classList.contains('small')&&!B.nextElementSibling.querySelector('input')?B.nextElementSibling:null;if(cov)B.append(cov);
  B.after(C);[...segBox('status'),...segBox('paid'),box('hCode'),box('hLink')].forEach(e=>e&&C.append(e));
  C.after(K);const mc=S0.querySelector('#hCost');const mb=mc&&(mc.closest('.frow')||mc.closest('label')||mc.parentElement);if(mb)K.append(mb);
@@ -12626,7 +12645,8 @@ function stBoxes(i){const d=stagesDated()[i];const st=S.stages[i];const p=byId(s
  const tg=(f,val,l1)=>`<span class="tgs2"><button class="${val?'':'on o'}" data-a="sgTg" data-i="${i}" data-f="${f}" data-v="${f==='status'?'offen':'0'}">offen</button><button class="${val?'on g':''}" data-a="sgTg" data-i="${i}" data-f="${f}" data-v="${f==='status'?'gebucht':'1'}">${val?ic('check',12,2.8):''}${l1}</button></span>`;
  const rt=h.gRating!=null?`<span class="rt">${ic('star',12,2.2)}${String(Math.round(h.gRating*10)/10).replace('.',',')}</span>${h.gCount?' · '+h.gCount.toLocaleString('de-DE')+' Bewertungen':''}`:'';
  const nm=`<button class="sggr apnm" ${K('nm')}><span class="sp"><span class="k2">${esc(h.name)}${h.ki?` <span class="kif">${ic('spark',10,2.4)}KI</span>`:''}</span>${rt||h.addr?`<span class="s2">${rt}${rt&&h.addr?' · ':''}${h.addr?esc(h.addr):''}</span>`:''}</span><span class="chev">${ic('chev',15)}</span></button>`;
- return apBox('Unterkunft',[nm,sgGr('Check-in',`${dl(d.from)} · ${h.cin?'ab '+esc(h.cin):'Zeit offen'}`,K('cin'),!h.cin),sgGr('Check-out',`${dl(d.to)} · ${h.cout?'bis '+esc(h.cout):'Zeit offen'}`,K('cout'),!h.cout),
+ return apBox('Unterkunft',[nm,sgGr('Telefon',stTelRaw(st)?esc(stTelRaw(st)):'hinterlegen',K('tel'),!stTelRaw(st)),
+   sgGr('Check-in',`${dl(d.from)} · ${h.cin?'ab '+esc(h.cin):'Zeit offen'}`,K('cin'),!h.cin),sgGr('Check-out',`${dl(d.to)} · ${h.cout?'bis '+esc(h.cout):'Zeit offen'}`,K('cout'),!h.cout),
    cov?apInfo(`<span style="color:var(--${cov.lvl==='err'?'err':'warn'})">${esc(cov.t)}.</span>`):''])
   +apBox('Buchung',[`<div class="sggr tg"><span class="k">Gebucht</span>${tg('status',ok,'gebucht')}</div>`,`<div class="sggr tg"><span class="k">Bezahlt</span>${tg('paid',pd2,'bezahlt')}</div>`,
    sgGr('Portal',h.portal?esc(h.portal):'–',K('portal'),!h.portal),apCode(h.code,`s:${i}:code`),
@@ -12694,7 +12714,7 @@ rqCats=(c0=>function(i){return c0.apply(this,arguments).map(c=>c.k==='t'?Object.
 stPgMenu=(m0=>function(i){const r=m0.apply(this,arguments);try{const c=$('#sheet .card');if(c&&!c.querySelector('[data-a=stay]'))c.insertAdjacentHTML('afterbegin',row({icn:'pen',t:'Alle Angaben im Formular',s:'alle Felder auf einmal bearbeiten',a:`data-a="stay" data-k="${i}"`}))}catch(e){}return r})(stPgMenu);
 trPgMenu=(m0=>function(i){const r=m0.apply(this,arguments);try{const c=$('#sheet .card');if(c&&!c.querySelector('[data-a=leg]'))c.insertAdjacentHTML('afterbegin',row({icn:'pen',t:'Alle Angaben im Formular',s:'Verkehrsmittel, Orte, Zeiten, Buchung auf einmal',a:`data-a="leg" data-k="${i}" data-j="0"`}))}catch(e){}return r})(trPgMenu);
 // ---------- Kleines Pop-up für genau ein Feld ----------
-const FPL={nm:'Name und Adresse',cin:'Check-in',cout:'Check-out',bk:'Gebucht für',portal:'Portal',code:'Buchungscode',cost:'Kosten',link:'Link zur Buchung',note:'Notiz',
+const FPL={tel:'Telefon',nm:'Name und Adresse',cin:'Check-in',cout:'Check-out',bk:'Gebucht für',portal:'Portal',code:'Buchungscode',cost:'Kosten',link:'Link zur Buchung',note:'Notiz',
  mode:'Verkehrsmittel',from:'Von',to:'Nach',dep:'Abfahrt',arr:'Ankunft',dur:'Dauer',op:'Anbieter',no:'Nummer'};
 function fpOpen(key){const P=key.split(':');const kind=P[0],i=+P[1];const st=S.stages[i];if(!st)return;const d=stagesDated()[i];
  let f,j=0,o;if(kind==='s'){f=P[2];o=st.stay||{}}else{j=+P[2];f=P[3];o=legsOf(st)[j]||{}}UI.fp={kind,i,j,f};
@@ -12715,19 +12735,21 @@ function fpOpen(key){const P=key.split(':');const kind=P[0],i=+P[1];const st=S.s
   else if(f==='op')body=fld('fpA','Anbieter',o.op,{ph:'z. B. Vietjet, Grab, Futa Bus'})+(o.mode==='flight'?fld('fpB','Fluggesellschaft',o.airline):'');
   else if(f==='no')body=fld('fpA',o.mode==='flight'?'Flugnummer':'Nummer',o.no);
   else if(f==='cost')body=money('fpA',o.cost,o.cur||curDefault(st.country),'Preis gesamt');}
- if(!body){if(f==='portal')body=fld('fpA','Portal',o.portal,{ph:'z. B. Booking.com'});
+ if(!body){if(f==='tel')body=fld('fpA','Telefon',stTelRaw(st),{type:'tel',ph:'+84 …'})+`<div class="small mut" id="fpTelT">Am besten mit Landesvorwahl, dann klappt der Anruf auch mit deutscher SIM.</div>`+(gplKey()&&o.name?`<button class="btn" data-a="fpTel">${ic('search',15)}Bei Google suchen</button>`:'');
+  else if(f==='portal')body=fld('fpA','Portal',o.portal,{ph:'z. B. Booking.com'});
   else if(f==='code')body=fld('fpA','Buchungscode',o.code)+(o.code?`<button class="btn sm" style="margin-top:10px" data-a="sgCopy" data-v="${esc(o.code)}">${ic('copy',14)}Kopieren</button>`:'');
   else if(f==='link')body=fld('fpA','Link zur Buchung',o.link,{type:'url',ph:'https://…'});
   else if(f==='note')body=`<label class="fl0"><span>Notiz</span><textarea class="fld" id="fpA" rows="4">${esc(o.note||'')}</textarea></label>`}
  sheet(`<div class="sht">${FPL[f]||'Bearbeiten'}</div><div class="mut" style="margin:4px 0 12px">${sub}</div><div class="fpb">${body}</div>${btns('<button class="btn p" style="flex:1" data-a="fpSave">Speichern</button>','<button class="btn" data-a="close">Abbrechen</button>')}`);
  try{$('#sheet').classList.add('fpsh');try{shSize();shStack()}catch(x){}}catch(e){}}
-function fpSave(){const F=UI.fp;if(!F)return;const st=S.stages[F.i];if(!st)return;const f=F.f;const A=fv('fpA'),B=fv('fpB');
+function fpSave(){const F=UI.fp;if(!F)return;const st=S.stages[F.i];if(!st)return;const f=F.f;const A=fv('fpA'),B=fv('fpB');if(F.kind==='s'&&f==='tel'&&A&&!telFmt(A,st.country))return toast('Die Nummer ist unvollständig. Bitte mit Landesvorwahl, zum Beispiel +84 …',5000);
  if(F.kind==='s'){const h=Object.assign({},st.stay||{});const oldName=(h.name||'').toLowerCase();const oc=h.cost;
   if(f==='nm'){h.name=A;h.addr=B}else if(f==='cin')h.cin=A;else if(f==='cout')h.cout=A;
   else if(f==='bk'){const d=stagesDated()[F.i];h.bkIn=A&&A!==iso(d.from)?A:null;h.bkOut=B&&B!==iso(d.to)?B:null}
   else if(f==='cost'){h.cost=A;h.cur=fv('fpA_cur')}else h[f]=A;
   if(String(h.cost||'')!==String(oc||''))delete h.costEst;
   if((h.name||'').toLowerCase()!==oldName)['gRating','gCount','gSrc','gVia','gNone','gTs','ki'].forEach(k=>delete h[k]);
+  stTelSet(h,st.stay);
   Object.keys(h).forEach(k=>{if(h[k]==null||h[k]==='')delete h[k]});fixRate(h);st.stay=h;save();closeSheet();UI.keepY=true;render();toast('Gespeichert.');if(f==='nm'&&h.name&&(h.name||'').toLowerCase()!==oldName)try{rateSoon(null,[st.id])}catch(e){}}
  else{const L=legsOf(st);const l=Object.assign({},L[F.j]||{});const oc=l.cost;const I=trInfo(stagesDated()[F.i],null,F.j);
   if(f==='mode'){l.mode=gv('fpMode')||l.mode||'car';if(l.est&&l.est.mode&&l.est.mode!==l.mode)delete l.est}
@@ -14244,7 +14266,7 @@ function rqRefresh(){const m=$('#sheet .rqpgm');if(!m||!sheetOpen())return;const
 render=(r0=>function(){const r=r0.apply(this,arguments);try{if(!UI.rqRef&&sheetOpen()&&$('#sheet .rqpgm')){UI.rqRef=1;Promise.resolve().then(()=>{UI.rqRef=0;rqRefresh()})}}catch(e){}return r})(render);
 // Ein Kind-Pop-up (Ausflug, Preis, Formular …) schließt → zurück zur Ebene darunter, solange das Etappen-Pop-up die Basis ist.
 // ✕, Navigation auf eine andere Seite und das Etappen-Pop-up selbst schließen wie gewohnt.
-closeSheet=(c0=>function(how){const bk=UI.shBack||[];const base=bk.length&&bk[0].re&&bk[0].re.f==='rqPage';const self=sheetOpen()&&!!$('#sheet .rqpgm');const stop=UI.rqStop||UI.rqNav||how==='pop';UI.rqStop=false;
+closeSheet=(c0=>function(how){const bk=UI.shBack||[];const base=bk.length&&bk[0].re&&(bk[0].re.f==='rqPage'||bk[0].re.f==='nfSheet'&&bk[bk.length-1].re.f==='rqPage');const self=sheetOpen()&&!!$('#sheet .rqpgm');const stop=UI.rqStop||UI.rqNav||how==='pop';UI.rqStop=false;
  if(base&&!self&&!stop&&sheetOpen()&&typeof shBackDo==='function'&&shBackDo())return;return c0.apply(this,arguments)})(closeSheet);
 go=(g0=>function(){UI.rqNav=true;try{return g0.apply(this,arguments)}finally{UI.rqNav=false}})(go);
 {const c0=KIA.shCloseAll;KIA.shCloseAll=function(){UI.rqStop=true;try{return c0.apply(this,arguments)}finally{UI.rqStop=false}}}
@@ -15530,7 +15552,7 @@ async function zkLocFetch(t){if(!t||!t.key)return;const L=zkLangOf(t.cty);if(!L)
 // Ziele
 function zkTgtPlace(id){const p=byId(id);if(!p)return null;const i=typeof exStageIdx==='function'?exStageIdx(p):-1;const st=i>=0?S.stages[i]:null;return {kind:'p',key:'p:'+p.id,cty:p.country&&p.country!=='_ext'?p.country:(st&&st.country),name:p.name,addr:p.addr||'',lat:p.lat,lon:p.lon,place:st?pname(st):''}}
 function zkTgtFood(id){const f=typeof rsById==='function'?rsById(id):null;if(!f)return null;const i=typeof rsStI==='function'?rsStI(f):-1;const st=i>=0?S.stages[i]:null;return {kind:'f',key:'f:'+f.id,cty:st&&st.country,name:f.name,addr:f.addr||'',lat:f.lat,lon:f.lon,place:st?pname(st):''}}
-function zkTgtStay(i){const st=S.stages[i];if(!st||!st.stay||!st.stay.name)return null;const h=st.stay;const ll=h.ll||{};return {kind:'s',key:'s:'+st.id,cty:st.country,name:h.name,addr:h.addr||'',lat:ll.lat,lon:ll.lon,place:pname(st),sub:'Eure Unterkunft · '+pname(st)}}
+function zkTgtStay(i){const st=S.stages[i];if(!st||!st.stay||!st.stay.name)return null;const h=st.stay;const ll=h.ll||{};return {tel:stTel(st),kind:'s',key:'s:'+st.id,cty:st.country,name:h.name,addr:h.addr||'',lat:ll.lat,lon:ll.lon,place:pname(st),sub:'Eure Unterkunft · '+pname(st)}}
 function zkRouteC(){const seen=[];(S.stages||[]).forEach(s=>{if(!s.gap&&s.country&&s.country!=='_ext'&&!seen.includes(s.country))seen.push(s.country)});return seen}
 function zkNowStage(){const t=iso(today());const d=stageAt(t);if(d)return d.i;const ds=stagesDated().filter(x=>!x.gap);const n=ds.find(x=>iso(x.to)>t);return n?n.i:(ds[0]?ds[0].i:-1)}
 function zkOpen(o){const L=zkLangOf(o.cty);if(!L){toast('Für dieses Land ist noch keine Sprache hinterlegt.');return}
@@ -15582,7 +15604,7 @@ function zkRender(){const e=document.getElementById('zk');const Z=UI.zk;if(!e||!
  if(Z.sel==='cost'&&!Z.custom)h+=`<div class="zlab">Antwort zeigen</div><div class="zchips"><button class="zchip" data-a="zkSel" data-k="ok">Einverstanden</button><button class="zchip" data-a="zkSel" data-k="exp">Zu teuer</button></div>`;
  if(zkCanSpeak()&&big&&ZK_VOICES.length&&!zkVoiceOf(Z.tag))h+=`<div class="zhint" style="margin-top:14px">Keine ${esc(Z.lname)}-Stimme auf dem Handy – Android: Einstellungen → Sprachausgabe → Google → Sprachdaten installieren.</div>`;
  h+='</div>';
- const ad=t?((loc&&loc.ad)||t.addr||''):'';const tel=(loc&&loc.tel)||'';
+ const ad=t?((loc&&loc.ad)||t.addr||''):'';const tel=(t&&t.tel)||(loc&&loc.tel)||'';
  const B=[zkSR()?`<button class="btn ${Z.reply&&Z.reply.st==='hear'?'on':''}" data-a="zkReply">${ZK_I.mic}Antwort</button>`:'',t?`<button class="btn" data-a="zkCopy">${ZK_I.copy}Kopieren</button>`:'',t&&(t.lat!=null||ad)?`<a class="btn" href="${t.lat!=null?`https://www.google.com/maps/dir/?api=1&destination=${t.lat},${t.lon}`:'https://www.google.com/maps/search/?api=1&query='+encodeURIComponent(t.name+' '+ad)}" target="_blank" rel="noopener">${ic('nav',16)}Route</a>`:'',tel?`<a class="btn" href="tel:${esc(tel.replace(/\s/g,''))}">${ic('phone',16)}Anrufen</a>`:''].filter(Boolean);
  if(B.length)h+=`<div class="zfoot">${B.join('')}</div>`;
  const y=(e.querySelector('.zb')||{}).scrollTop||0;e.innerHTML=h;const b=e.querySelector('.zb');if(b&&y)b.scrollTop=y}
@@ -15603,18 +15625,34 @@ const NF={VN:{n:[['Polizei','113','lock'],['Rettungsdienst','115','plus','Kranke
 const NF_STAND='20.12.2026';
 const nfTel=n=>'tel:'+String(n).replace(/[^\d+]/g,'');
 const nfCall=n=>`<a class="nfcall" href="${nfTel(n)}" aria-label="Anrufen">${ic('phone',16,2.2)}</a>`;
+// Telefonnummer der Unterkunft: eigenes Feld, sonst „Tel. …“ aus der Notiz (ältere Buchungen)
+const TEL_CC={VN:'84',KH:'855',TH:'66',MY:'60',LK:'94',SG:'65',ID:'62',LA:'856',DE:'49'};
+const telNote=t=>{const M=[...String(t||'').matchAll(/(?:Tel(?:efon)?\.?|Phone)\s*:?\s*(\+?\d[\d\s\-()\/]{6,20}\d)/gi)];return M.length?M[M.length-1][1].trim():''};
+function stTelRaw(st){const h=st&&st.stay;if(!h)return '';return String(h.tel||(h.telNo?'':telNote(h.note))||'').trim()}
+// gültig = vollständig wählbar aus dem Ausland; 024 … wird mit dem Land zu +84 24 …
+function telFmt(t,c){let x=String(t||'').replace(/\(0\)/g,'').replace(/[^\d+]/g,'');if(x.startsWith('00'))x='+'+x.slice(2);const cc=TEL_CC[c];if(!x.startsWith('+')&&cc){if(x.startsWith('0'))x='+'+cc+x.slice(1);else if(x.startsWith(cc)&&x.length>=cc.length+8)x='+'+x}return /^\+[1-9]\d{8,14}$/.test(x)?x:''}
+const stTel=st=>telFmt(stTelRaw(st),st&&st.country);
+const telShow=(t,c)=>{const r=String(t).trim();const f=telFmt(r,c);return /^(\+|00)/.test(r)?r:f.replace('+'+TEL_CC[c],'+'+TEL_CC[c]+' ')};
+// nach dem Bearbeiten: andere Unterkunft → alte Nummer gilt nicht mehr; Feld geleert → auch die aus der Notiz nicht
+function stTelSet(h,old){old=old||{};const o=stTelRaw({stay:old}),neu=old.name&&h.name&&piSim(old.name,h.name)<.5;if(neu&&(!h.tel||h.tel===o)){delete h.tel;if(telNote(h.note))h.telNo=1}else if(!h.tel&&old.tel&&telNote(h.note))h.telNo=1;if(h.tel)delete h.telNo}
+// Unterkunft zum Land: heutige, sonst die nächste dort, sonst die letzte
+function nfStayI(c){const t=iso(today());const d=stageAt(t);if(d&&!d.gap&&S.stages[d.i].country===c)return d.i;const L=stagesDated().filter(x=>!x.gap&&S.stages[x.i].country===c);const n=L.find(x=>iso(x.to)>t)||L[L.length-1];return n?n.i:-1}
+const nfStayW=i=>{const t=iso(today()),d=stagesDated()[i],c=stageAt(t);return c&&c.i===i?'Eure Unterkunft heute':iso(d.from)>t?'Unterkunft ab '+dl(d.from):'Unterkunft bis '+dl(d.to)};
+function nfStayRow(c){const i=nfStayI(c);if(i<0||!stagesDated()[i].nights)return '';const st=S.stages[i],h=st.stay||{},t=stTel(st),raw=stTelRaw(st);const a=`data-a="nfStay" data-k="${i}"`,ic0=`<div class="ic0">${ic('bed',17)}</div>`;
+ if(t)return `<div class="row nfh" style="align-items:center">${ic0}<button class="sp" ${a}><div class="tt">${esc(h.name||'Unterkunft')}</div><div class="ss wrap" style="margin-top:2px">${nfStayW(i)}<br><span class="num">${esc(telShow(raw,st.country))}</span></div></button>${nfCall(t)}</div>`;
+ return `<button class="row nfh" style="align-items:center;width:100%;text-align:left" ${a}>${ic0}<div class="sp"><div class="tt">${esc(h.name||'Unterkunft '+pname(st))}</div><div class="ss wrap" style="margin-top:2px">${nfStayW(i)}<br>${h.name?(raw?'Telefonnummer unvollständig, bitte prüfen':'Telefonnummer fehlt, bitte hinterlegen'):'Noch keine eingetragen, bitte hinterlegen'}</div></div>${rqSt('offen',18)}<span class="chev">${ic('chev',16)}</span></button>`}
 function nfDefC(){const i=zkNowStage();return i>=0?S.stages[i].country:zkRouteC()[0]}
 function nfSheet(c){c=c||UI.nfC||nfDefC();UI.nfC=c;const D=NF[c];const cs=zkRouteC();const i=zkNowStage();const st=i>=0?S.stages[i]:null;const ins=(S.nf&&S.nf.ins)||{};const L=zkLangOf(c);
  const row=(icn,t,s,right,a)=>`<${a?'button':'div'} class="row" style="align-items:center${a?';width:100%;text-align:left':''}" ${a||''}><div class="ic0">${ic(icn,17)}</div><div class="sp"><div class="tt">${t}</div>${s?`<div class="ss wrap" style="margin-top:2px">${s}</div>`:''}</div>${right||''}</${a?'button':'div'}>`;
- let h=`<div class="sht">Notfall · ${esc(country(c).name)}</div><div class="mut" style="margin:4px 0 10px;line-height:1.45">Offline gespeichert${st?' · '+esc(pname(st)):''} · Nummern von Auswärtigem Amt und Botschaften, Stand ${NF_STAND}</div>`;
+ let h=`<div class="sht">Notfall · ${esc(country(c).name)}</div><div class="mut" style="margin:4px 0 10px;line-height:1.45">Offline gespeichert${nfStayI(c)>=0?' · '+esc(pname(S.stages[nfStayI(c)])):''} · Nummern von Auswärtigem Amt und Botschaften, Stand ${NF_STAND}</div>`;
  if(cs.length>1)h+=`<div class="chips nfcc">${cs.map(x=>`<button class="chip ${x===c?'on':''}" data-a="nfC" data-k="${x}">${flag(x)||''} ${esc(country(x).name)}</button>`).join('')}</div>`;
- if(D){h+=`<div class="sec" style="margin-top:0">Notruf</div><div class="card">${D.n.map(([t,n,icn,s])=>row(icn||'alert',t,s,`<span class="nfnum">${n}</span>${nfCall(n)}`)).join('')}</div>`;if(D.note)h+=`<div class="small mut" style="margin:8px 4px 0;line-height:1.45">${D.note}</div>`}
- else h+=`<div class="card" style="padding:14px"><div class="small mut" style="line-height:1.45">Für ${esc(country(c).name)} sind noch keine Notrufnummern hinterlegt. Bitte vor der Reise beim Auswärtigen Amt nachsehen.</div></div>`;
- if(L)h+=`<div class="card" style="margin-top:10px">${row('car','Hilfe-Sätze zeigen','„Ich brauche einen Arzt“, „Bitte rufen Sie einen Krankenwagen“ … auf '+esc(L[1]),`<span class="chev">${ic('chev',16)}</span>`,`data-a="nfHelp" data-k="${c}"`)}</div>`;
+ if(D){h+=`<div class="sec" style="margin-top:0">Notruf</div><div class="card">${D.n.map(([t,n,icn,s])=>String(n).length>7?row(icn||'alert',t,`${s?s+'<br>':''}<span class="nfnl">${n}</span>`,nfCall(n)):row(icn||'alert',t,s,`<span class="nfnum">${n}</span>${nfCall(n)}`)).join('')}${nfStayRow(c)}</div>`;if(D.note)h+=`<div class="small mut" style="margin:8px 4px 0;line-height:1.45">${D.note}</div>`}
+ else h+=`<div class="card" style="padding:14px"><div class="small mut" style="line-height:1.45">Für ${esc(country(c).name)} sind noch keine Notrufnummern hinterlegt. Bitte vor der Reise beim Auswärtigen Amt nachsehen.</div></div>${nfStayRow(c)?`<div class="card" style="margin-top:10px">${nfStayRow(c)}</div>`:''}`;
+ if(L)h+=`<div class="card nfhc" style="margin-top:10px">${row('help','Hilfe-Sätze zeigen','„Ich brauche einen Arzt“, „Bitte rufen Sie einen Krankenwagen“ … auf '+esc(L[1]),`<span class="chev">${ic('chev',16)}</span>`,`data-a="nfHelp" data-k="${c}"`)}</div>`;
  if(D&&D.emb)D.emb.forEach((m,k)=>{h+=`<div class="sec">${esc(m.t)}</div><div class="card">${m.ad?row('pin',esc(m.ad),'Adresse · dem Fahrer zeigen',`<span class="chev">${ic('chev',16)}</span>`,`data-a="nfEmb" data-k="${c}" data-n="${k}"`):''}${m.tel?row('info','Telefon',esc(m.tel)+(m.em?' · zu den Öffnungszeiten':''),nfCall(m.tel)):''}${m.em?row('clock','Notfall',esc(m.em)+' · '+esc(m.emT||''),nfCall(m.em)):''}</div>`});
  h+=`<div class="sec">Versicherung</div><div class="card">${[['name','Versicherer','book'],['pol','Policennummer','key'],['tel','Notfall-Hotline','phone']].map(([k,t,icn])=>`<div class="row" style="align-items:center"><div class="ic0">${ic(icn,17)}</div><button class="sp" style="text-align:left" data-a="nfEdit" data-k="${k}"><div class="tt">${t}</div><div class="ss" style="margin-top:2px">${ins[k]?esc(ins[k]):'<span style="color:var(--acc)">eintragen</span>'}</div></button>${k==='tel'&&ins.tel?nfCall(ins.tel):`<button class="chev" data-a="nfEdit" data-k="${k}" aria-label="Bearbeiten">${ic('chev',16)}</button>`}</div>`).join('')}</div>`;
  h+=`<div class="sec">Karten sperren</div><div class="card">${row('wallet','Sperr-Notruf','+49 116 116 aus dem Ausland · alternativ +49 30 4050 4050',nfCall('+49116116'))}</div>`;
- if(st&&st.stay&&st.stay.name)h+=`<div class="sec">${zkNowStage()===i&&stageAt(iso(today()))?'Eure Unterkunft heute':'Nächste Unterkunft'}</div><div class="card">${row('bed',esc(st.stay.name),(st.stay.addr?esc(st.stay.addr)+' · ':'')+'dem Fahrer zeigen',`<span class="chev">${ic('chev',16)}</span>`,`data-a="zkStay" data-k="${i}"`)}</div>`;
+ const hi=nfStayI(c),hs=hi>=0?S.stages[hi].stay:null;if(hs&&hs.name)h+=`<div class="sec">${nfStayW(hi)}</div><div class="card">${row('bed',esc(hs.name),(hs.addr?esc(hs.addr)+' · ':'')+'dem Fahrer zeigen',`<span class="chev">${ic('chev',16)}</span>`,`data-a="zkStay" data-k="${hi}"`)}</div>`;
  sheet(h);UI.shRe={f:'nfSheet',a:[c]}}
 function nfEditSheet(k){const ins=(S.nf&&S.nf.ins)||{};const T={name:'Versicherer',pol:'Policennummer',tel:'Notfall-Hotline'}[k];
  sheet(`<div class="sht">${T}</div><div class="mut" style="margin:4px 0 10px;line-height:1.45">Gilt für die Notfall-Karte in allen Ländern und gleicht sich mit dem anderen Handy ab.</div>${fld('nfF',T,ins[k]||'',{type:k==='tel'?'tel':'text',ph:k==='tel'?'+49 …':'',attr:'autocomplete="off"'})}${btns(`<button class="btn p" style="flex:1" data-a="nfSave" data-k="${k}">Speichern</button>`,`<button class="btn" data-a="shBack">Abbrechen</button>`)}`)}
@@ -15647,6 +15685,10 @@ Object.assign(window.KIA,{
  zkReply:()=>{const Z=UI.zk;if(Z&&Z.reply&&Z.reply.st==='hear'){zkRecStop();Z.reply=null;zkRender();return}zkListen('reply')},
  zkCopy:async()=>{const Z=UI.zk;if(!Z||!Z.tgt)return;const loc=S.zkLoc&&S.zkLoc[Z.tgt.key];const t=[(loc&&loc.nm)||Z.tgt.name,(loc&&loc.ad)||Z.tgt.addr].filter(Boolean).join(', ');try{await navigator.clipboard.writeText(t);toast('Kopiert – in Grab oder einer anderen App einfügen.')}catch(e){toast('Kopieren ging nicht.')}},
  nfOpen:()=>nfSheet(),
+ nfStay:(el)=>{const i=+el.dataset.k;if(rqHas(i,'u'))rqPage(i,'u');else staySheet(i)},
+ fpTel:async(el)=>{const F=UI.fp,st=F&&S.stages[F.i],h=st&&st.stay;if(!h||!h.name)return;const T=$('#fpTelT');if(gplBlocked()){if(T)T.textContent='Das Google-Tageslimit ist erreicht.';return}const o=el.innerHTML;el.disabled=true;el.innerHTML='<span class="spin"></span>Sucht …';let m='',g=null;
+  try{const l=h.ll&&h.ll.lat!=null?{lat:+h.ll.lat,lon:+h.ll.lon}:null;g=await gpLookup(h.name,l,[h.addr,pname(st),country(st.country).name].filter(Boolean).join(', '))}catch(e){m='Google: '+(e.message||e)}
+  if(UI.fp!==F||!el.isConnected)return;el.disabled=false;el.innerHTML=o;if(g&&g.tel){$('#fpA').value=g.tel;m=`Gefunden bei „${g.name}“. Passt das, dann speichern.`}else if(!m)m=g?`„${g.name}“ hat bei Google keine Telefonnummer.`:'Google hat die Unterkunft nicht gefunden.';const T2=$('#fpTelT');if(T2)T2.textContent=m},
  nfC:(el)=>rsReopen('nfSheet',[el.dataset.k]),
  nfHelp:(el)=>zkOpen({cty:el.dataset.k,mode:'help'}),
  nfEmb:(el)=>{const m=((NF[el.dataset.k]||{}).emb||[])[+el.dataset.n];if(!m)return;zkOpen({cty:el.dataset.k,sel:'emb',tgt:{kind:'e',key:'e:'+el.dataset.k+':'+el.dataset.n,cty:el.dataset.k,name:m.t,addr:m.ad,q:m.q}})},
@@ -16059,7 +16101,7 @@ zkRender=function(){const e=document.getElementById('zk');const Z=UI.zk;if(!e||!
  else{h+=cost?`<div class="zlab">Antwort zeigen</div><div class="zg2"><button data-a="zkSel" data-k="ok">Einverstanden</button><button data-a="zkSel" data-k="exp">Das ist zu teuer</button></div>`:`<div class="zg2"><button data-a="zkTab" data-k="p">${ic('wallet',16,2)}Betrag eintippen lassen</button></div>`}
  if(zkCanSpeak()&&big&&ZK_VOICES.length&&!zkVoiceOf(Z.tag))h+=`<div class="zhint" style="margin-top:14px">Keine ${esc(Z.lname)}-Stimme auf dem Handy – Android: Einstellungen → Sprachausgabe → Google → Sprachdaten installieren.</div>`;
  h+='</div>';
- const ad=t?((loc&&loc.ad)||t.addr||''):'';const tel=(loc&&loc.tel)||'';
+ const ad=t?((loc&&loc.ad)||t.addr||''):'';const tel=(t&&t.tel)||(loc&&loc.tel)||'';
  const B=[zkSR()?`<button class="btn ${Z.reply&&Z.reply.st==='hear'?'on':''}" data-a="zkReply">${ZK_I.mic}Antwort</button>`:'',t?`<button class="btn" data-a="zkCopy">${ZK_I.copy}Kopieren</button>`:'',t&&(t.lat!=null||ad)?`<a class="btn" href="${t.lat!=null?`https://www.google.com/maps/dir/?api=1&destination=${t.lat},${t.lon}`:'https://www.google.com/maps/search/?api=1&query='+encodeURIComponent(t.name+' '+ad)}" target="_blank" rel="noopener">${ic('nav',16)}Route</a>`:'',tel?`<a class="btn" href="tel:${esc(tel.replace(/\s/g,''))}">${ic('phone',16)}Anrufen</a>`:''].filter(Boolean);
  if(B.length)h+=`<div class="zfoot">${B.join('')}</div>`;
  const y=(e.querySelector('.zb')||{}).scrollTop||0;e.innerHTML=h;const b=e.querySelector('.zb');if(b&&y)b.scrollTop=y};
@@ -16191,7 +16233,7 @@ zkRender=function(){const e=document.getElementById('zk');const Z=UI.zk;if(!e||!
  else{h+=cost?`<div class="zlab">Antwort zeigen</div><div class="zg2"><button data-a="zkSel" data-k="ok">Einverstanden</button><button data-a="zkSel" data-k="exp">Das ist zu teuer</button></div>`:`<div class="zg2"><button data-a="zkTab" data-k="p">${ic('wallet',16,2)}Betrag eintippen lassen</button></div>`}
  if(zkCanSpeak()&&big&&ZK_VOICES.length&&!zkVoiceOf(Z.tag))h+=`<div class="zhint" style="margin-top:14px">Keine ${esc(Z.lname)}-Stimme auf dem Handy – Android: Einstellungen → Sprachausgabe → Google → Sprachdaten installieren.</div>`;
  h+='</div>';
- const ad=t?((loc&&loc.ad)||t.addr||''):'';const tel=(loc&&loc.tel)||'';
+ const ad=t?((loc&&loc.ad)||t.addr||''):'';const tel=(t&&t.tel)||(loc&&loc.tel)||'';
  const B=[zkSR()?`<button class="btn ${Z.reply&&Z.reply.st==='hear'?'on':''}" data-a="zkReply">${ZK_I.mic}Antwort</button>`:'',t&&(t.lat!=null||ad)?`<a class="btn" href="${t.lat!=null?`https://www.google.com/maps/dir/?api=1&destination=${t.lat},${t.lon}`:'https://www.google.com/maps/search/?api=1&query='+encodeURIComponent(t.name+' '+ad)}" target="_blank" rel="noopener">${ic('nav',16)}Route</a>`:'',tel?`<a class="btn" href="tel:${esc(tel.replace(/\s/g,''))}">${ic('phone',16)}Anrufen</a>`:''].filter(Boolean);
  if(B.length)h+=`<div class="zfoot">${B.join('')}</div>`;
  const y=(e.querySelector('.zb')||{}).scrollTop||0;e.innerHTML=h;const b=e.querySelector('.zb');if(b&&y)b.scrollTop=y};
@@ -17660,7 +17702,7 @@ const zmT=([i,n,a,k,x],c)=>`<button class="zmt ${x||c||''}" data-zm="${a}" data-
 function zmNav(){const o=!!UI.zm;return `<button class="nv kin zmb${o?' op':''}" data-a="zm" aria-haspopup="dialog" aria-expanded="${o}" aria-label="${o?'Menü schließen':'Menü öffnen, lange drücken für Claude'}"><div class="kib">${o?ic('x',22,2.2):ic('zmgrid',23,2)}</div>${o?'Schließen':'Menü'}</button>`}
 function zmBtn(){const b=document.querySelector('#nav .zmb');if(b)b.outerHTML=zmNav()}
 function zmH(){return `<div class="zmbg" data-a="zmX"></div><div class="zm" role="dialog" aria-modal="true" aria-label="Menü">
- <button class="zmq" data-zm="ki"><span class="i">${ic('spark',17,2)}</span><span>Frag Claude zur Reise …</span><span class="b">${ic('chev',17,2.3)}</span></button>
+ <button class="zmq" data-zm="ki"><span class="i">${ic('spark',17,2)}</span><span>Frag Claude zur Reise …</span><span class="b">${ic('aup',18,2.4)}</span></button>
  ${ZM_G.map(([t,c,L,F])=>F?`<div class="zmc">${t}</div><div class="zmu"><div class="zmsw"><div class="zms" tabindex="-1">${L.map(x=>zmT(x,c)).join('')}</div><button class="zmd" data-a="zmPg" aria-label="Weitere Funktionen">${Array.from({length:Math.ceil(L.length/3)},()=>'<i></i>').join('')}</button></div>${zmT(F,c)}</div>`:`<div class="zmc">${t}</div><div class="zmg">${L.map(x=>zmT(x,c)).join('')}</div>`).join('')}</div>`}
 // wischbare Reihe: Punkte zeigen die Seite; nach Zurück steht sie wieder dort, wo getippt wurde
 const zmPgC=s=>Math.ceil(s.children.length/3),zmMx=s=>Math.max(1,s.scrollWidth-s.clientWidth),zmPgN=s=>Math.round(s.scrollLeft/zmMx(s)*(zmPgC(s)-1));
@@ -17678,7 +17720,7 @@ function zmClose(fn){if(!UI.zm)return;zmHide();let done=0;const run=()=>{if(done
  if(!(history.state&&history.state.zm)){run();return}window.addEventListener('popstate',on);setTimeout(run,400);NAV.ignore++;history.back()}
 // vorhandene Aktion so auslösen, als wäre ihr Knopf getippt worden
 function zmRun(a,k){const b=document.createElement('button');b.dataset.a=a;if(k)b.dataset.k=k;b.style.display='none';document.body.appendChild(b);b.click();b.remove()}
-function zmKi(){const f=()=>{const q=$('#kiq');if(q&&aiKey())q.focus()};if(UI.tab==='ki'&&!UI.stack.length)return UI.zm?zmClose(f):f();zmRun('tab','ki');f()}
+function zmKi(){const f=()=>{const q=$('#kiq');if(q&&aiKey())q.focus()};const e=()=>{if(aiChatLoad().length)kcEnd();f()};if(UI.tab==='ki'&&!UI.stack.length)return UI.zm?zmClose(e):e();UI.kcScr=aiChatLoad().length?2:0;zmRun('tab','ki');f()}
 // Taxi: aktuelle bzw. nächste Unterkunft dem Fahrer zeigen, ohne Unterkunft nur die Fahrsätze
 function zmTaxi(){const i=zkNowStage();if(i<0)return toast('Noch keine Etappe in der Route.');const t=zkTgtStay(i);zkOpen(t?{cty:t.cty,tgt:t}:{cty:S.stages[i].country})}
 // Etappe: heutige, vor der Reise die nächste. Karte: unterwegs heute und die nächsten Tage, sonst die Karte dieser Etappe
@@ -17830,7 +17872,7 @@ shBarFix=(f0=>function(){const r=f0.apply(this,arguments);try{shKopf()}catch(e){
 // ===================== 0.94_15: Claude als Chat =====================
 // Aufbau wie in der Claude-App: Verlauf von oben nach unten, Eingabe fest unten, frühere Chats im Kopf.
 // Vorschläge stehen in der Antwort und lassen sich einzeln übernehmen und zurücknehmen.
-Object.assign(IC,{kcn:'<path d="M12 3H5a2 2 0 0 0-2 2v14a2 2 0 0 0 2 2h14a2 2 0 0 0 2-2v-7"/><path d="M18.375 2.625a1 1 0 0 1 3 3l-9.013 9.014a2 2 0 0 1-.853.505l-2.873.84a.5.5 0 0 1-.62-.62l.84-2.873a2 2 0 0 1 .506-.852z"/>',kch:'<path d="M3 12a9 9 0 1 0 9-9 9.75 9.75 0 0 0-6.74 2.74L3 8"/><path d="M3 3v5h5M12 7v5l4 2"/>',aup:'<path d="m5 12 7-7 7 7M12 19V5"/>',kst:'<rect x="7" y="7" width="10" height="10" rx="2" fill="currentColor"/>'});
+Object.assign(IC,{kcn:'<path d="M12 3H5a2 2 0 0 0-2 2v14a2 2 0 0 0 2 2h14a2 2 0 0 0 2-2v-7"/><path d="M18.375 2.625a1 1 0 0 1 3 3l-9.013 9.014a2 2 0 0 1-.853.505l-2.873.84a.5.5 0 0 1-.62-.62l.84-2.873a2 2 0 0 1 .506-.852z"/>',kch:'<path d="M3 12a9 9 0 1 0 9-9 9.75 9.75 0 0 0-6.74 2.74L3 8"/><path d="M3 3v5h5M12 7v5l4 2"/>',aup:'<path d="m5 12 7-7 7 7M12 19V5"/>',help:'<path d="M21 15a2 2 0 0 1-2 2H7l-4 4V5a2 2 0 0 1 2-2h14a2 2 0 0 1 2 2z"/><path d="M12 6.5v3.5M12 13.2h.01"/>',kst:'<rect x="7" y="7" width="10" height="10" rx="2" fill="currentColor"/>'});
 const KC_K='auszeit27_achats',KC_ID='auszeit27_achatid',KC_UN={};
 const KC_T=['addEx','addFood','nights','exDate','chkAdd','chkDone','legMode','exTime','exDel','addStage','moveStage','delStage','exp','know','open','search','take'];
 const KC_SYS=`Du bist der Reiseassistent in der privaten Planungs-App „Asien-Auszeit 2027“ von zwei Reisenden aus Deutschland.
@@ -18098,19 +18140,27 @@ const kcGrow=t=>{t.style.height='auto';t.style.height=Math.min(120,Math.max(22,t
 // Bereich des Chats beibehalten, wenn man zurückkommt
 function kcScBack(){const l=[...aiChatLoad()].reverse().find(m=>m.role==='user'&&m.sc);if(!l)return;const s=l.sc;if(s.k==='s'){if(!S.stages.some(x=>x.id===s.id))return;UI.focusId=s.id}UI.kiScope=s.k;kiSync()}
 function kcBar(){const on=UI.tab==='ki'&&!UI.stack.length;let e=document.getElementById('kic');document.body.classList.toggle('kcon',on);
- if(!on){if(e)e.remove();document.body.classList.remove('kckb');if(UI.tab!=='ki')UI.kcWas=0;return}
+ if(!on){UI.kcPin=null;if(e)e.remove();document.body.classList.remove('kckb');if(UI.tab!=='ki')UI.kcWas=0;return}
  if(!UI.kcWas)kcScBack();
  if(!e){e=document.createElement('div');e.id='kic';e.innerHTML=`<form id="kif" class="kcx"><div class="kcat" id="kcat" hidden></div><textarea id="kiq" rows="1" enterkeyhint="send" autocomplete="off" aria-label="Nachricht an Claude"></textarea><div class="kcxb"><button type="button" class="kcib" data-a="kcPlus" aria-label="Anhängen und Aufgaben">${ic('plus',18,2.2)}</button><button type="button" class="kcsc" data-a="kcScope" id="kcsc"></button><button type="button" class="kcib" data-a="kcIdS" aria-label="Vorschläge">${ic('bulb',17,2)}</button><span class="sp"></span><span id="kcsd"></span></div></form>`;document.body.appendChild(e);
-  const t=e.querySelector('#kiq');t.value=UI.kcDr||'';t.addEventListener('input',()=>{UI.kcDr=t.value;kcGrow(t);kcSend()});t.addEventListener('keydown',ev=>{if(ev.key==='Enter'&&!ev.shiftKey&&!ev.isComposing){ev.preventDefault();kcGo1()}});t.addEventListener('focus',()=>setTimeout(kcKb,60));t.addEventListener('blur',()=>setTimeout(kcKb,60));kcGrow(t)}
+  const t=e.querySelector('#kiq');t.value=UI.kcDr||'';t.addEventListener('input',()=>{UI.kcDr=t.value;kcGrow(t);kcSend();kcKb()});t.addEventListener('keydown',ev=>{if(ev.key==='Enter'&&!ev.shiftKey&&!ev.isComposing){ev.preventDefault();kcGo1()}});t.addEventListener('focus',()=>{kcHold();setTimeout(kcKb,60)});t.addEventListener('blur',()=>setTimeout(kcKb,60));kcGrow(t)}
  e.querySelector('#kif').onsubmit=ev=>{ev.preventDefault();kcGo1()};e.querySelector('#kiq').placeholder=aiChatLoad().length?'Antworten …':'Frag Claude zur Reise …';
  e.querySelector('#kcsc').innerHTML=`<span>${esc(kcScL())}</span>${ic('chev',13,2.4)}`;const a=e.querySelector('#kcat');a.hidden=!UI.kcAtt;a.innerHTML=UI.kcAtt?`<img src="${UI.kcAtt.th}" alt=""><button type="button" data-a="kcAttX" aria-label="Bild entfernen">${ic('x',12,2.6)}</button>`:'';kcSend();kcKb();
- if(!UI.kcWas){UI.kcWas=1;if(aiChatLoad().length)UI.kcScr=1}
- if(UI.kcScr){UI.kcScr=0;const f=()=>{const L=document.querySelectorAll('.kcu');const u=L[L.length-1];if(u&&UI.tab==='ki')window.scrollTo(0,L.length===1&&!document.querySelector('.kcl>.kca')?0:Math.max(0,u.getBoundingClientRect().top+window.scrollY-14))};f();requestAnimationFrame(f)}}
+ if(!UI.kcWas){UI.kcWas=1;if(aiChatLoad().length&&!UI.kcScr)UI.kcScr=2}
+ if(UI.kcScr===2){UI.kcScr=0;kcEnd()}
+ if(UI.kcScr){UI.kcScr=0;UI.kcPin=null;const f=()=>{const L=document.querySelectorAll('.kcu');const u=L[L.length-1];if(u&&UI.tab==='ki')window.scrollTo(0,L.length===1&&!document.querySelector('.kcl>.kca')?0:Math.max(0,u.getBoundingClientRect().top+window.scrollY-14))};f();requestAnimationFrame(f)}}
 function kcSend(){const s=document.getElementById('kcsd');if(!s)return;const b=UI.aiBusy||UI.aiChkBusy||UI.kcSr;const t=document.getElementById('kiq');const f=!!(t&&t.value.trim()||UI.kcAtt);s.innerHTML=b?`<button type="button" class="kcsd st" data-a="kcStop" aria-label="Anhalten">${ic('kst',18,2)}</button>`:`<button type="submit" class="kcsd${f?'':' off'}" aria-label="Senden">${ic('aup',18,2.4)}</button>`}
 function kcGo1(){const t=document.getElementById('kiq');if(!t||UI.aiBusy||UI.kcSr)return;const v=t.value;if(!v.trim()&&!UI.kcAtt)return;t.blur();kiAsk(v)}
 // Tastatur: Eingabe sitzt direkt darüber, Menüleiste weicht aus
 let KC_H=window.innerHeight;
-function kcKb(){const e=document.getElementById('kic');if(!e)return;const f=!!(document.activeElement&&document.activeElement.id==='kiq');if(!f)KC_H=Math.max(window.innerHeight,f?KC_H:0);const v=window.visualViewport;const kb=f&&v?Math.max(0,window.innerHeight-v.height-v.offsetTop):0;const small=f&&(kb>120||KC_H-window.innerHeight>120);document.body.classList.toggle('kckb',!!small);e.style.bottom=small?Math.round(kb)+'px':''}
+function kcKb(){const e=document.getElementById('kic');if(!e)return;const f=!!(document.activeElement&&document.activeElement.id==='kiq');if(!f)KC_H=Math.max(window.innerHeight,f?KC_H:0);const v=window.visualViewport;const kb=f&&v?Math.max(0,window.innerHeight-v.height-v.offsetTop):0;const small=f&&(kb>120||KC_H-window.innerHeight>120);document.body.classList.toggle('kckb',!!small);e.style.bottom=small?Math.round(kb)+'px':'';const x=e.querySelector('.kcx');if(x)document.body.style.setProperty('--kcp',Math.max(150,Math.round(window.innerHeight-x.getBoundingClientRect().top+4))+'px');kcAlign()}
+// Lage im Chat halten: Beim Öffnen steht das Chat-Ende direkt über der Eingabe. Öffnet sich die Tastatur, bleibt die Zeile
+// über der Eingabe stehen, die vorher dort war. Sobald man scrollt oder tippt, gilt wieder die eigene Lage.
+const kcEndY=()=>{const c=document.querySelector('.kcl>.kcend')||document.querySelector('.kcl');const l=c&&c.lastElementChild;return l?l.getBoundingClientRect().bottom+window.scrollY:0};
+function kcAlign(){const P=UI.kcPin,x=document.querySelector('#kic .kcx');if(!P||!x||UI.tab!=='ki'||UI.stack.length||sheetOpen())return;const y=(P.y==null?kcEndY()+14:P.y)-x.getBoundingClientRect().top;const t=Math.round(Math.max(P.min||0,y,0));if(Math.abs(t-window.scrollY)>1)window.scrollTo(0,t)}
+function kcEnd(){const P=UI.kcPin={min:0};kcAlign();requestAnimationFrame(kcAlign);[120,350,700].forEach(t=>setTimeout(()=>{if(UI.kcPin===P)kcAlign()},t))}
+function kcHold(){if(UI.kcPin||!aiChatLoad().length)return;const x=document.querySelector('#kic .kcx');if(!x)return;const t=x.getBoundingClientRect().top,y=window.scrollY;UI.kcPin=kcEndY()-y<=t+24?{min:y}:{y:y+t,min:0}}
+['pointerdown','touchmove','wheel'].forEach(n=>document.addEventListener(n,e=>{if(UI.kcPin&&!(e.target.closest&&e.target.closest('#kic')))UI.kcPin=null},{passive:true,capture:true}));
 if(window.visualViewport){visualViewport.addEventListener('resize',kcKb);visualViewport.addEventListener('scroll',kcKb)}
 render=(r0=>function(){const r=r0.apply(this,arguments);try{kcBar()}catch(e){console.warn('Chat',e)}return r})(render);
 // ---------- Blätter: „+“, Bereich, frühere Chats ----------
@@ -18134,14 +18184,14 @@ function kcHist(){const me=kcId(),A=kcL().filter(kcHasQ).sort((a,b)=>(b.ts||0)-(
  const row=c=>{const on=c.id===me;return `<div class="kcr">${kcRow('',esc(c.t),[dt(c.ts),n(c),c.dev&&c.dev!==dv?esc(c.dev):'',on?'offen':''].filter(Boolean).join(' · '),on?'data-a="closeSheet0"':`data-a="kcHo" data-k="${esc(c.id)}"`,null,'h')}${on?'':`<button class="kcdd" data-a="kcHx" data-k="${esc(c.id)}" aria-label="Chat löschen">${ic('trash',16)}</button>`}</div>`};
  sheet(`<div class="sht">Frühere Chats</div>${A.length?kcCard('','',`<div class="kcrs">${A.map(row).join('')}</div>`):'<div class="card"><div class="empty small">Noch keine Chats.</div></div>'}<div class="rdhint">${gsOn()?'Alle Geräte im Abgleich sehen diese Chats. Löschen gilt überall.':'Die Chats liegen auf diesem Gerät. Mit dem Geräte-Abgleich (Einstellungen) sehen sie auch eure anderen Geräte.'} Sie stehen auch in der Sicherungsdatei. Die letzten 25 werden aufgehoben.</div>`)}
 function kcPic(){const f=document.createElement('input');f.type='file';f.accept='image/*';f.onchange=async()=>{const x=f.files&&f.files[0];if(!x)return;try{const parts=(await bkImgParts(x)).slice(0,3);const im=new Image();im.src='data:image/jpeg;base64,'+parts[0];await im.decode();const k=Math.min(1,150/Math.max(im.width,im.height));const c=document.createElement('canvas');c.width=Math.max(1,Math.round(im.width*k));c.height=Math.max(1,Math.round(im.height*k));c.getContext('2d').drawImage(im,0,0,c.width,c.height);UI.kcAtt={parts,th:c.toDataURL('image/jpeg',.6)};if(sheetOpen())closeSheet();kcBar();setTimeout(()=>{const t=$('#kiq');if(t)t.focus()},250)}catch(e){toast('Bild ging nicht: '+esc(e.message||e))}};f.click()}
-function kcChkOpen(sc){if(!aiChkOf(sc)){UI.kiScope=sc;return go('ki',[])}const M=aiChatLoad();const l=M[M.length-1];if(!(l&&l.chk===sc)){kcNew();kcSay(kcId(),{role:'assistant',content:'',chk:sc})}UI.kiScope=sc;go('ki',[]);window.scrollTo(0,0)}
+function kcChkOpen(sc){if(!aiChkOf(sc)){UI.kiScope=sc;return go('ki',[])}const M=aiChatLoad();const l=M[M.length-1];if(!(l&&l.chk===sc)){kcNew();kcSay(kcId(),{role:'assistant',content:'',chk:sc})}UI.kiScope=sc;UI.kcScr=1;go('ki',[]);window.scrollTo(0,0)}
 function kcGoA(a,mi,j){kcFix(a);if(!a)return;if(a.type==='open')return kcJump(a);if((a.type==='addEx'||a.type==='addFood')&&!a.st)return kcEd(mi,j);if(a.type==='addFood'&&rsById(a.rid))return rsDet(a.rid);if(a.type==='addEx'&&a.rid&&byId(a.rid))return zmRun('place',a.rid);if(a.type==='know')return kcWis();if(a.type==='chkDone')return zmRun('page','chk');if(a.type==='exp'){zmRun('tab','geld');return}if(a.type==='chkAdd'){zmRun('page','chk');return}
  let i=-1;if(a.type==='addStage')i=a.st==='ok'?S.stages.findIndex(s=>plNorm(pname(s))===plNorm(a.name)):a.after;else if(a.sid)i=a.stage;else if(a.ex){const p=byId(a.ex);i=p?exStageIdx(p):-1}
  if(i>=0&&S.stages[i])zmRun('stage',String(i));else toast('Dazu gibt es keine Etappe mehr.')}
 Object.assign(window.KIA=window.KIA||{},{
  kcNew:()=>{if(!aiChatLoad().length)return $('#kiq')&&$('#kiq').focus();kcNew();render();window.scrollTo(0,0)},kcHist:()=>kcHist(),kcPlus:()=>kcPlus(),kcScope:()=>{UI.kcSo=null;kcScope()},kcSo:el=>{UI.kcSo=UI.kcSo===el.dataset.k?null:el.dataset.k;kcScope()},
  kcSc:el=>{UI.kiScope=el.dataset.k;if(el.dataset.i!=null)UI.focusId=S.stages[+el.dataset.i].id;closeSheet();UI.keepY=true;render()},
- kcHo:el=>{kcOpen(el.dataset.k);kcScBack();if(sheetOpen())closeSheet();UI.kcScr=1;if(UI.tab!=='ki'||UI.stack.length)go('ki',[]);else render()},kcHx:el=>{const id=el.dataset.k;const c=kcGet(id);if(!c)return;S.chats=S.chats.filter(x=>x.id!==id);save();kcHist();UI.undo=()=>{kcL().push(c);save();if(sheetOpen())kcHist()};toast('Chat gelöscht. <button class="tb" data-a="undo">Rückgängig</button>',6000)},closeSheet0:()=>closeSheet(),
+ kcHo:el=>{kcOpen(el.dataset.k);kcScBack();if(sheetOpen())closeSheet();UI.kcScr=el.closest&&el.closest('#toast')?1:2;if(UI.tab!=='ki'||UI.stack.length)go('ki',[]);else render()},kcHx:el=>{const id=el.dataset.k;const c=kcGet(id);if(!c)return;S.chats=S.chats.filter(x=>x.id!==id);save();kcHist();UI.undo=()=>{kcL().push(c);save();if(sheetOpen())kcHist()};toast('Chat gelöscht. <button class="tb" data-a="undo">Rückgängig</button>',6000)},closeSheet0:()=>closeSheet(),
  kcT:el=>{const k=el.dataset.k;closeSheet();setTimeout(()=>kiTask(k),220)},kcPic:()=>kcPic(),kcAttX:()=>{UI.kcAtt=null;kcBar()},kcBk:()=>{closeSheet();setTimeout(()=>zmRun('plusBk'),220)},
  kcWis:()=>kcWis(),kcWisS:()=>{S.settings.kcWiss=String($('#kcWt').value||'').split('\n').map(l=>l.trim()).filter(Boolean).join('\n').slice(0,2000);save();closeSheet();toast('Gemerkt. Claude beachtet es ab der nächsten Frage.')},
  kcEdD:el=>{const mi=+el.dataset.k,k=+el.dataset.j;kcTmS(mi,k);kcSetA(mi,k,a=>{if(el.dataset.d)a.date=el.dataset.d;else{delete a.date;delete a.time;delete a.meal}});kcEd(mi,k)},kcEdM:el=>{kcSetA(+el.dataset.k,+el.dataset.j,a=>{a.meal=a.meal===el.dataset.m?undefined:el.dataset.m});kcEd(+el.dataset.k,+el.dataset.j)},
