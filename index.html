@@ -3297,7 +3297,7 @@ html.dark .kctm input{color-scheme:dark}
 
 /* ===== To-dos (0.94_22) ===== */
 .swp>.row.tdr,.row.tdr{display:flex;align-items:center;gap:0;padding:0;min-height:52px;background:var(--card);border-top:0}
-.tdl>.row.tdr+.row.tdr{border-top:1px solid var(--line2)!important}
+.tdl>.row.tdr+.row.tdr,.kcrs>.kcr+.row.tdr{border-top:1px solid var(--line2)!important}
 .tdl .swp{--ins:16px}
 .tdl>.swp+.swp:before,.tdsub>.swp:before{left:0}
 .tdr>.ckb{margin:0 0 0 20px;flex:none;position:relative}
@@ -3321,6 +3321,9 @@ html.dark .kctm input{color-scheme:dark}
 .tdtx{padding:12px 14px;line-height:1.5}.tdtx p{margin:0}.tdtx p+p{margin-top:8px;color:var(--ink2)}
 .tdmv{display:block;margin:14px auto 0;padding:8px 12px;background:none;border:0;font:inherit;font-size:max(8px,calc(12.5px - var(--fsd,0px)));font-weight:500;color:var(--ink2)}.tdmv.e{color:var(--err)}
 .tdx{width:30px;height:30px;margin:-6px -8px -6px 0;display:flex;align-items:center;justify-content:center;background:none;border:0;color:var(--ink2)}
+
+/* Rückblick */
+.rbv{font-size:max(8px,calc(13px - var(--fsd,0px)));font-weight:600;white-space:nowrap}.kcm.rbt{font-weight:600;color:var(--ink)}
 /* ==== /CSS x99.css ==== */
 </style></head><body>
 <main id="main"></main>
@@ -4205,8 +4208,9 @@ function prCands(c){const out=[];S.stages.forEach((st,i)=>{if(st.gap||st.country
    Etappen-Assistent, KI-Zentrale. Arbeitet mit denselben Reisedaten wie 0.81.
    Vor der ersten Änderung eines Tages wird eine Tagessicherung angelegt.
    ====================================================== */
-const APP_VERSION='0.94_22';
+const APP_VERSION='0.94_23';
 const CHANGELOG=[
+ {v:'0.94_23',d:'23.12.2026',items:['Neu: Nach der Reise wird die Übersicht zum Rückblick mit Reisefilm, Medien, Karte und Kosten','Im Rückblick steht, was noch abzuschließen ist: Fotos, offene Zahlungen, fehlende Beträge, Sicherung','Testmodus: „Vor der Reise“ und „Nach der Reise“ sind jetzt mit einem Tipp wählbar, so lassen sich alle drei Ansichten durchschalten','Geld zählt die Tage jetzt wie die Übersicht bis zum Abflug']},
  {v:'0.94_22',d:'23.12.2026',items:['Neu: „To-dos“ zeigt alles Offene auf einer Seite, nach Zeit sortiert: Jetzt dran, Bis zum Abflug, Buchungen, Unterwegs. Die Checklisten und „Reise geprüft“ sind darin aufgegangen','Die Checklisten sind sortiert: Regeln wie das Verbot von E-Zigaretten stehen im Reiter „Gut zu wissen“, Doppeltes und Unpassendes zählt nicht mehr mit. Eure Haken und eigenen Punkte bleiben','Wichtige Punkte wie Reisepass, Versicherung und Impfberatung haben jetzt eine Frist und stehen rechtzeitig oben','Übersicht: nur noch ein Block mit dem, was jetzt dran ist, dazu der Abflug. Reisehinweise erscheinen dort nur noch bei echten Warnungen','Heute: Der Tag steht direkt oben, To-dos nur, wenn diese Woche etwas ansteht','„Prüfen“ in den To-dos bündelt Reise, Einreise und Reisehinweise. Hinweise von Claude erscheinen in der Liste, wenn sie nicht schon als Buchung dastehen']},
  {v:'0.94_21',d:'23.12.2026',items:['Claude-Chat: Beim Öffnen steht das Ende des Chats direkt über der Eingabe, auch mit offener Tastatur','Tastatur auf oder zu: Der Text über der Eingabe bleibt stehen und verschwindet nicht mehr dahinter','Menü: Der Knopf im Claude-Feld ist jetzt der gleiche Pfeil wie im Chat','Notfall: Hilfe-Sätze sind rot umrandet wie der SOS-Knopf','Notfall: Die Unterkunft vom jeweiligen Tag steht mit Anruf-Knopf bei den Notrufnummern','Unterkunft: neues Feld Telefon. Neue Buchungen und die Google-Bewertung füllen es mit, sonst per Knopf bei Google suchen']},
  {v:'0.94_20',d:'23.12.2026',items:['Claude-Chat: Fahrten zu Ausflügen haben jetzt eine eigene Suche (Taxi, Fahrer, Tour). Fragt ihr nach einem Ausflugsziel wie Koh Ker, geht es nicht mehr um die Anreise zur Etappe','Kosten vorher: Teurere Suchen (ab 10 ct) starten nicht mehr von selbst. Ihr seht, was die letzte gekostet hat, und könnt das Modell direkt umstellen','Schon gebuchte Transfers und Unterkünfte sucht der Chat nicht mehr ungefragt neu','Fertige Fragen: offene Fahrten zu geplanten Ausflügen','Übersicht: SOS-Knopf ist jetzt rund']},
@@ -7883,7 +7887,7 @@ const gHatch=k=>`repeating-linear-gradient(135deg,${k} 0 2px,color-mix(in srgb,$
 function gBar(I,O,mx,col,o={}){const w=v=>Math.max(0,Math.min(100,v/Math.max(1,mx)*100));const wi=w(I),wo=w(O);const h=o.h||12;
  return `<div class="gbar" style="height:${h}px">${wi>0.3?`<i style="width:${wi}%;background:${col}"></i>`:''}${wo>0.3?`<i style="width:${wo}%;background:${gHatch(col)}"></i>`:''}${o.mark!=null?`<b class="gmk" style="left:${w(o.mark)}%"></b>`:''}</div>`}
 function gHead(){const b=budget();const ds=stagesDated().filter(d=>!d.gap);let sub='';if(ds.length){const a=D0(),e=ds[ds.length-1].to;const t=today();const N=Math.round((e-a)/864e5);const n=Math.floor((new Date(iso(t)+'T12:00:00')-a)/864e5)+1;
-  sub=n<1?`noch ${1-n} ${1-n===1?'Tag':'Tage'} bis zum Start`:n>N?'Reise beendet':`Tag ${n} von ${N}`}
+  sub=n<1?(k=>k>0?`noch ${k} ${k===1?'Tag':'Tage'} bis zum Abflug`:'Abflug heute')(depDays()):n>N?'Reise beendet':`Tag ${n} von ${N}`}
  return head('Geld',[b?'Budget '+eur(b.B)+' '+paxTxt():'kein Budget',sub].filter(Boolean))}
 function gTabs(){const T=UI.gTab||'ov';return `<div class="gtabs">${[['ov','Überblick'],['ct','Länder'],['ar','Arten'],['ex','Ausgaben']].map(([k,l])=>`<button class="${T===k?'on':''}" data-a="gTab" data-k="${k}">${l}</button>`).join('')}</div>`}
 function gScope(){const sc=UI.gSc||'all';const cs=caCountries();if(cs.length<2)return '';return `<div class="chips gsc">${[['all','Ganze Reise']].concat(cs.map(c=>[c,cname(c)])).map(([k,l])=>`<button class="chip ${sc===k?'on':''}" data-a="gSc" data-k="${k}">${l}</button>`).join('')}</div>`}
@@ -18371,7 +18375,7 @@ function tdAll(){if(TDC)return TDC;const L=[];const t0=iso(today()),d0=D0(),O=S.
    const art=x.old?'x':B?B[0]:own||tk?'a':tdArtKi(x,n);const due=own?null:x.due!=null&&art==='a'?x.due:B&&B[3]!=null?B[3]:null;const nodate=due==null;
    const date=addDays(en?en.date:d0,nodate?(c==='_g'?-7:-3):due);
    L.push({id:x.id,c,x,own,ki,art,tk:tk?(tdGlob.has(tk)?tk:tk+'@'+c):'',t:B&&B[1]||x.t,s:B&&B[2]||'',sh:B&&B[5]||(own?'eigener Punkt':''),date,nodate,win:TD_WIN.has(x.id),dup:[],rk:B&&B[0]==='a'?0:own&&!ki?1:own?2:3,
-    past:c==='_g'?t0>=iso(d0)&&!TD_KEEP.has(x.id):own&&!/einreise|visum/.test(n)?t0>=last:t0>iso(en.date)})})});
+    past:c==='_g'?t0>=(TD_KEEP.has(x.id)?rbEnd():iso(d0)):own&&!/einreise|visum/.test(n)?t0>=last:t0>iso(en.date)})})});
  const P={};L.forEach(o=>{if(o.tk&&o.art==='a'&&(!P[o.tk]||o.rk<P[o.tk].rk))P[o.tk]=o});
  L.forEach(o=>{const p=o.tk&&P[o.tk];if(p&&p!==o&&!(o.own&&!o.ki)&&o.art!=='x'){o.art='d';o.of=p}if(O[o.id]==='a'||O[o.id]==='r'){o.art=O[o.id];o.ov=1;delete o.of}if(o.of)o.of.dup.push(o)});
  L.forEach(o=>{o.done=!!(S.chk&&(S.chk[o.id]||o.dup.some(d=>S.chk[d.id])))});
@@ -18486,6 +18490,30 @@ function tdWeek(){const w=iso(addDays(nowD(),7));const L=openList().filter(x=>is
 vHome=(v0=>function(){const h=v0.apply(this,arguments);try{if(typeof h!=='string'||!h.includes('class="h70"'))return h;const t=document.createElement('template');t.innerHTML=h;const C=t.content;C.querySelectorAll('.car.hmore').forEach(e=>{if(!e.children.length)e.remove()});
  const n=tdDocs();const qa=C.querySelector('.qa');if(n&&qa)qa.insertAdjacentHTML('afterend',n);
  const x=tdWeek();if(x){const m=[...C.children].find(e=>e.classList.contains('sec')&&e.querySelector('[data-a=hmFull]'))||C.querySelector('.hmapc');if(m)m.insertAdjacentHTML('beforebegin',x);else C.append(Object.assign(document.createElement('div'),{innerHTML:x}).firstElementChild)}return t.innerHTML}catch(e){console.warn('Heute',e)}return h})(vHome);
+// ===================== 0.94_23 · Rückblick: die Übersicht nach der Reise =====================
+const rbEnd=()=>{const L=stagesDated().filter(d=>!d.gap);return L.length?iso(L[L.length-1].to):''};
+const rbOn=()=>{const e=rbEnd();return !!e&&iso(today())>=e};
+const RB_CAT=[['Unterkunft','bed',['u'],['Unterkunft']],['Transport','route',['t'],['Transport']],['Ausflüge und Eintritte','pin',['a'],['Aktivitäten & Eintritte']],['Essen und Trinken','food',[],['Essen & Trinken']],['Einkauf','wallet',[],['Einkauf']]];
+function rbCost(){const Q=gxCalc();const L=Q.L.filter(q=>q.st!=='pr'&&q.v>0),E=Q.E;const sum=a=>a.reduce((s,o)=>s+(o.v||0),0);const used=new Set();
+ const C=RB_CAT.map(([t,ic0,k,c])=>{const a=L.filter(q=>k.includes(q.x.k)),b=E.filter(o=>c.includes(o.c));b.forEach(o=>used.add(o));return {t,ic:ic0,v:sum(a)+sum(b)}});const r=sum(E.filter(o=>!used.has(o)));if(r)C.push({t:'Sonstiges',ic:'more',v:r});
+ return {C:C.filter(x=>x.v>0).sort((a,b)=>b.v-a.v),tot:sum(L)+sum(E),open:L.filter(q=>q.st==='tp').length+E.filter(o=>o.st==='tp').length,none:Q.L.filter(q=>q.st==='pr'&&!q.gone&&q.x.k!=='a').length}}
+// Rückreisetag: der Heimweg steht noch vor dem Rückblick
+function rbHome(){if(iso(today())!==rbEnd())return '';let H=null;try{H=mlHomeE('out')}catch(e){}return kcCard('Heute',`<span class="kcm">${dl(pd(rbEnd()))}</span>`,`<div class="kcrs"><div class="kcr">${kcRow(kcI('plane'),H&&H.t?esc(H.t.replace(/^Rückreise · /,'')):'Rückreise',H&&H.t?'Rückreise':'gute Heimreise','data-a="tab" data-k="route"',undefined,'h')}</div></div>`)}
+function vRueck(){const ds=stagesDated().filter(d=>!d.gap);const cs=[];ds.forEach(d=>{if(!cs.includes(d.country))cs.push(d.country)});const y=pd(rbEnd()).getFullYear();const pl=(n,a,b)=>`${n} ${n===1?a:b}`;
+ let h=head('Rückblick',[`${fmtD(D0())} – ${fmtD(pd(rbEnd()))}${y}`,`${totalN()+1} Tage`,`${cs.length} Länder`],`<button class="ib" data-a="page" data-k="settings" aria-label="Einstellungen">${ic('gear',21)}</button>`);
+ let ph=[],lost=0,days=0;try{ph=mpAll();lost=mpGroups().lost.length;days=new Set(ph.map(mpDay).filter(Boolean)).size}catch(e){}const ex=S.places.filter(p=>p.attached&&p.role!=='anchor'&&p.planned).length;
+ h+=apFn([{a:'data-a="filmOpen"',icn:'film' in IC?'film':'play',t:'Reisefilm'},{a:'data-a="page" data-k="media"',icn:'img',t:'Medien'},{a:'data-a="rbMap"',icn:'map',t:'Karte'},{a:'data-a="tab" data-k="geld"',icn:'wallet',t:'Kosten'}])+rbHome()+tdDocs()+tdSt3([['Etappen',ds.length],['Ausflüge',ex],['Fotos',ph.length]]);
+ let K=null;try{K=rbCost()}catch(e){console.warn('Rückblick',e)}
+ const R=[],row=(i,t,s,a)=>R.push(`<div class="kcr">${kcRow(kcI(i),t,s,a,undefined,'h')}</div>`);
+ if(!ph.length)row('img','Fotos hinzufügen','noch keine, sie kommen auch in den Film','data-a="page" data-k="media"');else if(lost)row('img','Fotos zuordnen',`${pl(lost,'Foto','Fotos')} ohne Etappe`,'data-a="page" data-k="media"');
+ if(K&&K.open)row('wallet','Zahlungen prüfen',`${K.open} noch als offen markiert`,'data-a="tab" data-k="geld"');if(K&&K.none)row('wallet','Beträge nachtragen',`${pl(K.none,'Buchung','Buchungen')} ohne Betrag`,'data-a="tab" data-k="geld"');
+ const bk=!!(S.chk&&S.chk.rb_bak);if(!bk)R.push(`<div class="row tdr"><button class="ckb" data-a="rbBak" aria-label="erledigt"></button>${kcRow('','Reise sichern','eine Datei außerhalb des Handys','data-a="page" data-k="settings"',undefined,'h')}</div>`);
+ let mb=0;try{mb=omReady()?omTot()/1048576:0}catch(e){}if(mb>0)row('map','Offline-Karten löschen',`gibt ${ofMB(mb)} frei`,'data-a="omOpen"');
+ if(R.length)h+=kcCard('Noch abschließen',tdNum(R.length),`<div class="kcrs">${R.join('')}</div>`);
+ if(K&&K.C.length){const B=budgetTotal();const d=B?B-K.tot:0;h+=kcCard('Kosten',`<span class="kcm num rbt">${eur(K.tot)}</span>`,`<div class="kcrs">${K.C.map(x=>`<div class="kcr">${kcRow(kcI(x.ic),esc(x.t),`${Math.round(x.v/K.tot*100)} %`,'data-a="tab" data-k="geld"',`<span class="rbv num">${eur(x.v)}</span>`)}</div>`).join('')}${B?`<div class="kcr">${kcRow(kcI(d>=0?'check':'alert',d>=0?'':'wa'),d>=0?'Unter dem Budget':'Über dem Budget',`Budget ${eur(B)}`,'data-a="tab" data-k="geld"',`<span class="rbv num">${eur(Math.abs(d))}</span>`)}</div>`:''}</div>`)}
+ h+=kcCard('Länder','',`<div class="kcrs">${cs.map(c=>{const D=ds.filter(d=>d.country===c);const n=D.reduce((a,d)=>a+(d.nights||0),0);const f=ph.filter(m=>D.some(d=>S.stages[d.i].id===m.sid)).length;return `<div class="kcr">${kcRow(tdFl(c),esc(country(c).name),[pl(D.length,'Etappe','Etappen'),nN(n),f?pl(f,'Foto','Fotos'):''].filter(Boolean).join(' · '),`data-a="rbCty" data-k="${c}"`)}</div>`}).join('')}</div>`);return h}
+vUebersicht=(u0=>function(){return rbOn()?vRueck():u0.apply(this,arguments)})(vUebersicht);
+Object.assign(window.KIA,{rbMap:()=>{UI.mst=null;go('home',[{k:'map'}])},rbCty:el=>{UI.rc=el.dataset.k;go('route',[])},rbBak:()=>{S.chk=S.chk||{};S.chk.rb_bak=true;save();UI.keepY=true;render();UI.undo=()=>{delete S.chk.rb_bak;save();UI.keepY=true;render()};toast('Erledigt: Reise sichern. <button class="tb" data-a="undo">Rückgängig</button>',5000)}});
 // ==== /MODUL ui99.js ====
 // ---------- Start ----------
 applyTheme();
