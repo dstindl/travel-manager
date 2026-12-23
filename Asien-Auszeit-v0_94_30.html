@@ -3391,6 +3391,12 @@ body.etpg.pgpop main{padding-bottom:calc(108px + env(safe-area-inset-bottom))}
 /* 0.94_29 Orte und Suchtreffer: Kacheln wie überall statt Kreise in Kartenfarben */
 .ic0.bbx{width:32px;height:32px}.ic0.bbx .bb .c{width:32px;height:32px;border-radius:10px;background:var(--chip)!important;color:var(--ink2)!important;border:0;box-shadow:none}
 .ic0.bbx .bb.stg .c{font-size:max(8px,calc(13px - var(--fsd,0px)));font-weight:600;color:var(--ink)!important}.ic0.bbx .bb.stg.multi .c{border-radius:10px}.ic0.bbx .bb .c svg{width:16px;height:16px}
+/* 0.94_30 Orte: Suchfeld mit Filter-Symbol, Art als Leiste */
+.card.orq2{display:flex;align-items:stretch;overflow:hidden;margin:0 0 14px;padding:0}.orq2 .orin{flex:1;min-width:0}.orq2 .orin .lsq{border-radius:0;height:50px}
+.orfb{flex:none;width:52px;border:0;border-left:1px solid var(--line2);background:none;color:var(--ink2);display:flex;align-items:center;justify-content:center;padding:0}.orfb span{font-size:max(8px,calc(20px - var(--fsd,0px)));line-height:1}.orfb:active{background:var(--chip)}
+.orsg{margin:0 0 14px}.orsg .shtabs{display:grid;grid-template-columns:repeat(4,1fr);margin:0}.orsg .shtabs button{padding:0}
+.orck{width:18px;display:inline-flex;justify-content:flex-end;color:var(--acc);flex:none}
+#main>.orsg+.sec{margin-top:0}
 /* ==== /CSS x99.css ==== */
 </style></head><body>
 <main id="main"></main>
@@ -4275,8 +4281,9 @@ function prCands(c){const out=[];S.stages.forEach((st,i)=>{if(st.gap||st.country
    Etappen-Assistent, KI-Zentrale. Arbeitet mit denselben Reisedaten wie 0.81.
    Vor der ersten Änderung eines Tages wird eine Tagessicherung angelegt.
    ====================================================== */
-const APP_VERSION='0.94_29';
+const APP_VERSION='0.94_30';
 const CHANGELOG=[
+ {v:'0.94_30',d:'23.12.2026',items:['Orte aufgeräumt: Neben dem Suchfeld sitzt ein Filter-Symbol für Länder und den Import aus Google Maps. Ist ein Land gewählt, zeigt es dessen Flagge','Orte: Alle, Etappen, Eingeplant und Ideen sind jetzt eine Leiste wie auf der Etappen-Seite']},
  {v:'0.94_29',d:'23.12.2026',items:['Orte: Etappennummern, Ausflüge und Ideen stehen in neutralen Kacheln wie in „Alle Etappen“','Orte: Die zweite Zeile ist kürzer und wird nicht mehr abgeschnitten']},
  {v:'0.94_28',d:'23.12.2026',items:['Route: „Alle Etappen“ ersetzt das Menü ••• und die alte Liste. Hinzufügen, Sortieren und Löschen liegen oben, ein Tipp auf eine Zeile wählt die Etappe','Das Kartensymbol in der Route öffnet die Karte direkt im Vollbild','Im Kopf der Route steht kurz „13 offen“ und läuft nicht mehr unter die Symbole','Etappen-Seite: unten jetzt auch Etappe davor und danach, der gewählte Reiter bleibt beim Blättern','Beim Öffnen der Route zeigen zwei Pfeile 3 Sekunden lang, dass ihr seitlich wischen könnt. Antippen blättert','Übersicht, Route, Orte, Geld und Etappen-Seite enden unten mit demselben Abstand zur Leiste','Behoben: Beim Wischen rutschte die Menüleiste nach unten','Mehrere Etappen löschen geht wieder, auch aus der Etappe heraus']},
  {v:'0.94_27',d:'23.12.2026',items:['Route: Der Zeitstrahl ist in Ruhe klein. Beim Tippen oder Ziehen klappen Flaggen und Monate auf und liegen kurz über dem Inhalt, nach 3 Sekunden gehen sie wieder zu','Etappe davor und danach ist jetzt so hoch wie die Menüleiste, mit Etappennummer in der zweiten Zeile']},
@@ -18757,6 +18764,21 @@ vOrte=(v0=>function(){const h=v0.apply(this,arguments);if(typeof h!=='string')re
   if(g==='Etappe'){f.textContent=f.textContent.replace(/\b(?:Mo|Di|Mi|Do|Fr|Sa|So) (?=\d)/g,'');if(l){l.lastChild&&l.lastChild.nodeType===3&&l.querySelector('b')&&l.lastChild.remove();if(!l.textContent.trim())l.remove()}}
   else if(g==='Eingeplant'){if(l)l.remove();const n=f.lastChild;if(n&&n.nodeType===3&&f.querySelector('b')&&/^\s*\([\d.]+\)\s*$/.test(n.textContent))n.remove()}});
  return t.innerHTML}catch(e){console.warn('Orte',e);return h}})(vOrte);
+// ===================== 0.94_30 · Orte: Suchfeld mit Filter-Symbol, Art als Leiste =====================
+const OR_T=[['alle','Alle'],['Etappe','Etappen'],['Eingeplant','Eingeplant'],['Idee','Ideen']];
+vOrte=(v0=>function(){const h=v0.apply(this,arguments);if(typeof h!=='string'||!h.includes('class="orin"'))return h;try{const t=document.createElement('template');t.innerHTML=h;const c=t.content,k=c.querySelector('.orq'),f=UI.of||'alle',l=UI.oc||'';if(!k)return h;
+ k.querySelectorAll(':scope>.g5m').forEach(e=>e.remove());k.className='card orq orq2';const n=l?country(l).name:'';
+ k.insertAdjacentHTML('beforeend',`<button class="orfb" data-a="orFil" aria-label="${l?`Filter: ${esc(n)}`:'Nach Land filtern, importieren'}">${l&&flag(l)?`<span>${flag(l)}</span>`:ic('filt',19,2)}</button>`);
+ const i=k.querySelector('input');if(i&&l)i.setAttribute('placeholder',`In ${n} suchen …`);
+ const C=[...c.children].filter(e=>e.matches('.chips'));if(C.length){C[0].insertAdjacentHTML('beforebegin',`<div class="sgtabw orsg"><div class="shtabs sgtabs">${OR_T.map(([a,b])=>`<button class="${f===a?'on':''}" data-a="of" data-k="${a}" aria-pressed="${f===a}">${b}</button>`).join('')}</div></div>`);C.forEach(e=>e.remove())}
+ return t.innerHTML}catch(e){console.warn('Orte',e);return h}})(vOrte);
+// Länder mit Anzahl, passend zur gewählten Art; darunter der seltene Import
+function orFilSheet(){const f=UI.of||'alle',l=UI.oc||'';const all=S.places.filter(p=>p.country!=='_ext'),L=all.filter(p=>f==='alle'||pState(p)===f);const n=c=>L.filter(p=>(p.country||'')===c).length;const cs=ocOrder(all).filter(c=>c&&(n(c)||c===l));
+ const row=(g,t,c,m)=>`<div class="kcr">${kcRow(g,esc(t),'',`data-a="orLand" data-k="${esc(c)}" aria-pressed="${c===l}"`,`<span class="kcm num">${m}</span><span class="orck">${c===l?ic('check',17,2.6):''}</span>`)}</div>`;
+ const lab=(OR_T.find(x=>x[0]===f)||OR_T[0])[1];
+ sheet(`<div class="sht">Orte filtern</div>${kcCard('Land','',`<div class="kcrs">${row(kcI('globe'),'Alle Länder','',L.length)}${cs.map(c=>row(flag(c)?`<span class="kci kcfl">${flag(c)}</span>`:kcI('pin'),country(c).name,c,n(c))).join('')}</div>`)}${kcCard('Mehr','',`<div class="kcrs"><div class="kcr">${kcRow(kcI('ul'),'Aus Google Maps importieren','als Idee, Ausflug oder Etappe übernehmen','data-a="giOpen"','','h').replace('</button>',`<span class="chev">${ic('chev',16)}</span></button>`)}</div></div>`)}`);
+ rsHdr('filt','Orte filtern',[f==='alle'?'alle Orte':`nur ${lab}`,l?esc(country(l).name):'alle Länder'],'',{f:'orFilSheet',a:[]})}
+Object.assign(window.KIA,{orFil:()=>orFilSheet(),orLand:el=>{const k=el.dataset.k||'';UI.shBack=[];closeSheet();KIA.oc({dataset:{k}})}});
 // ==== /MODUL ui99.js ====
 // ---------- Start ----------
 applyTheme();
