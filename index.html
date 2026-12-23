@@ -3370,6 +3370,24 @@ html.dark .kctm input{color-scheme:dark}
 .card.rz{overflow:visible}.rz>.kcrs{border-radius:0 0 13px 13px;overflow:hidden;background:var(--card)}
 .rz .kcrt .sp>b,.rz .kcrt .sp>small{display:block;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
 .rzf span{pointer-events:none}.rzf button{pointer-events:auto;z-index:1;width:34px}
+/* 0.94_28 Alle Etappen, Leiste auf der Etappen-Seite */
+.rgfl{font-size:max(8px,calc(15px - var(--fsd,0px)));margin-right:9px;letter-spacing:0;vertical-align:-1px}.rgall .kci.rgcu{background:color-mix(in srgb,var(--acc) 18%,var(--card));color:var(--acc)}.rgall .kci.rgon{background:var(--acc);color:#fff}html.dark .rgall .kci.rgon{color:var(--bg)}
+.kpg.mpgo .btn.rgdel{background:var(--err);border-color:var(--err)}.kpg.mpgo .btn.rgdel:disabled{opacity:.4}
+.rz .rqbb.rzb i.gp,.rz .rqbb.rzh i.gp{background:none;box-shadow:inset 0 0 0 1px var(--line)}
+#sgPg{position:fixed;left:0;right:0;bottom:0;z-index:20;display:flex;align-items:stretch;gap:0;padding:0 0 env(safe-area-inset-bottom);background:var(--nav);border-top:1px solid var(--line)}
+/* Wischen verschiebt die Karten: nichts darf die Seite breiter machen, sonst rutscht am Handy die Menüleiste */
+#main{overflow-x:clip}
+#etAr{position:fixed;left:0;right:0;top:50%;height:0;z-index:15;pointer-events:none;opacity:0;transition:opacity .22s}#etAr.on{opacity:1}
+#etAr button{position:absolute;top:-23px;width:46px;height:46px;border-radius:23px;border:1px solid var(--line);background:color-mix(in srgb,var(--card) 88%,transparent);-webkit-backdrop-filter:blur(8px);backdrop-filter:blur(8px);box-shadow:0 6px 20px rgba(0,0,0,.22);color:var(--ink);display:flex;align-items:center;justify-content:center;padding:0}
+#etAr button[hidden]{display:none}#etAr.on button{pointer-events:auto}#etAr button:first-child{left:6px}#etAr button:last-child{right:6px}#etAr button:active{background:var(--chip)}
+html.dark #etAr button{background:color-mix(in srgb,#34373b 90%,transparent);box-shadow:0 6px 20px rgba(0,0,0,.5)}
+@keyframes etl{0%,100%{transform:none}50%{transform:translateX(-4px)}}@keyframes etr{0%,100%{transform:none}50%{transform:translateX(4px)}}
+#etAr.on button:first-child svg{animation:etl .7s ease-in-out .25s 2}#etAr.on button:last-child svg{animation:etr .7s ease-in-out .25s 2}
+@media (prefers-reduced-motion:reduce){#etAr button svg{animation:none!important}}
+/* Hauptseiten und Etappen-Seite: am Seitenende überall derselbe Abstand zur Leiste unten (wie Übersicht) */
+body:not(.pgpop) #main>:last-child,body.etpg #main>:last-child{margin-bottom:14px!important}
+body.etpg.pgpop main{padding-bottom:calc(108px + env(safe-area-inset-bottom))}
+.hd .meta:has(.rqmo) span+span:before{margin:0 min(10px,calc(5px + 2.5*var(--fsd,0px)))}
 /* ==== /CSS x99.css ==== */
 </style></head><body>
 <main id="main"></main>
@@ -4254,8 +4272,9 @@ function prCands(c){const out=[];S.stages.forEach((st,i)=>{if(st.gap||st.country
    Etappen-Assistent, KI-Zentrale. Arbeitet mit denselben Reisedaten wie 0.81.
    Vor der ersten Änderung eines Tages wird eine Tagessicherung angelegt.
    ====================================================== */
-const APP_VERSION='0.94_27';
+const APP_VERSION='0.94_28';
 const CHANGELOG=[
+ {v:'0.94_28',d:'23.12.2026',items:['Route: „Alle Etappen“ ersetzt das Menü ••• und die alte Liste. Hinzufügen, Sortieren und Löschen liegen oben, ein Tipp auf eine Zeile wählt die Etappe','Das Kartensymbol in der Route öffnet die Karte direkt im Vollbild','Im Kopf der Route steht kurz „13 offen“ und läuft nicht mehr unter die Symbole','Etappen-Seite: unten jetzt auch Etappe davor und danach, der gewählte Reiter bleibt beim Blättern','Beim Öffnen der Route zeigen zwei Pfeile 3 Sekunden lang, dass ihr seitlich wischen könnt. Antippen blättert','Übersicht, Route, Orte, Geld und Etappen-Seite enden unten mit demselben Abstand zur Leiste','Behoben: Beim Wischen rutschte die Menüleiste nach unten','Mehrere Etappen löschen geht wieder, auch aus der Etappe heraus']},
  {v:'0.94_27',d:'23.12.2026',items:['Route: Der Zeitstrahl ist in Ruhe klein. Beim Tippen oder Ziehen klappen Flaggen und Monate auf und liegen kurz über dem Inhalt, nach 3 Sekunden gehen sie wieder zu','Etappe davor und danach ist jetzt so hoch wie die Menüleiste, mit Etappennummer in der zweiten Zeile']},
  {v:'0.94_26',d:'23.12.2026',items:['Etappe davor und danach: schmale Zeile statt großer Knöpfe, mehr Platz für den Inhalt – auch in Medien']},
  {v:'0.94_25',d:'23.12.2026',items:['Etappe davor und danach steht jetzt immer am unteren Rand, auch wenn die Seite kurz ist','Restaurants: Öffnungszeiten ohne doppeltes „Uhr“','Funktionskacheln: gerade Trennlinie neben den Claude-Kacheln']},
@@ -18572,9 +18591,9 @@ rqInfo=(r0=>function(i){const I=r0.apply(this,arguments);try{const past=iso(I.d.
 const rgNow=()=>{const t=iso(today());const d=stageAt(t);return d&&!d.gap?d.i:-1};
 const rgPhase=()=>rbOn()?'nach':rgNow()>=0&&onTrip()?'unter':'vor';
 // ---------- Zeitstrahl ----------
-const rgEach=f=>{let pc=null;return stagesDated().filter(d=>!d.gap).map((d,n)=>{const c=S.stages[d.i].country;const nw=c!==pc;const ml=n===0?0:nw?8:2;pc=c;return f(d,`flex:${Math.max(d.nights,.6)} 1 0;margin-left:${ml}px`,nw,c,n)}).join('')};
+const rgEach=(f,g)=>{let pc=null,n=0;return stagesDated().map(d=>{const w=`flex:${Math.max(d.nights,.6)} 1 0;margin-left:`;if(d.gap)return `<${g?'i class="gp"':'span'} style="${w}${n?2:0}px"></${g?'i':'span'}>`;const c=S.stages[d.i].country;const nw=c!==pc;const ml=n===0?0:nw?8:2;pc=c;return f(d,`${w}${ml}px`,nw,c,n++)}).join('')};
 const RG_M=['Jan','Feb','Mär','Apr','Mai','Jun','Jul','Aug','Sep','Okt','Nov','Dez'];
-function rgMonths(){const ds=stagesDated().filter(d=>!d.gap);const tot=ds.reduce((a,d)=>a+Math.max(d.nights,.6),0);let run=0,last=-9,cur=-1;const L={};
+function rgMonths(){const ds=stagesDated();const tot=ds.reduce((a,d)=>a+Math.max(d.nights,.6),0);let run=0,last=-9,cur=-1;const L={};
  ds.forEach(d=>{const w=Math.max(d.nights,.6),a=new Date(d.from),y=a.getMonth();if(cur<0){const nx=new Date(a.getFullYear(),y+1,1,12);if((nx-a)/864e5/tot>.09){L[d.i]=[0,RG_M[y]];last=0}cur=y}
   const f=new Date(d.from),t=new Date(d.to);const m1=new Date(f.getFullYear(),f.getMonth()+1,1,12);if(m1<t&&m1.getMonth()!==cur){const p=(m1-f)/864e5/w;const at=(run+p*w)/tot;if(at-last>.09&&at<.95){L[d.i]=[Math.min(1,p)*100,RG_M[m1.getMonth()]];last=at}cur=m1.getMonth()}
   else if(f.getMonth()!==cur){const at=run/tot;if(at-last>.09&&at<.95){L[d.i]=[0,RG_M[f.getMonth()]];last=at}cur=f.getMonth()}run+=w});
@@ -18583,8 +18602,8 @@ const rgFlags=()=>`<div class="rzf">${rgEach((d,s,nw,c)=>`<span style="${s}">${n
 function rgCls(d,sel){const t=iso(today()),ph=rgPhase();const c=[];if(ph==='unter'&&iso(d.to)<=t)c.push('pa');else if(rqInfo(d.i).op)c.push('o');if(ph==='unter'&&d.i===rgNow())c.push('td');if(d.i===sel)c.push('on');return c.join(' ')}
 const rgTd=d=>rgPhase()==='unter'&&d.i===rgNow()?`;--p:${Math.max(2,Math.min(98,(nowD()-new Date(d.from))/864e5/Math.max(1,d.nights)*100)).toFixed(0)}%`:'';
 function rgFull(sel){if(rgPhase()==='nach'){const N={};try{mpAll().forEach(m=>{N[m.sid]=(N[m.sid]||0)+1})}catch(e){}const mx=Math.max(1,...Object.values(N));const any=Object.keys(N).length;
-  if(any)return `<div class="rqbw rzw"><div class="rqbb rzh" aria-label="Zeitstrahl: ziehen wählt die Etappe">${rgEach((d,s)=>{const n=N[S.stages[d.i].id]||0;return `<i data-i="${d.i}" class="${d.i===sel?'on':''}" style="${s};height:${n?Math.max(6,Math.round(Math.sqrt(n/mx)*36)):4}px"></i>`})}</div><span class="rqbub"></span></div><div class="rzx"><div>${rgFlags()}</div></div>`}
- return `<div class="rqbw rzw"><div class="rqbb rzb" aria-label="Zeitstrahl: ziehen wählt die Etappe">${rgEach((d,s)=>`<i data-i="${d.i}" class="${rgCls(d,sel)}" style="${s}${rgTd(d)}"></i>`)}</div><span class="rqbub"></span></div><div class="rzx"><div>${rgFlags()}${rgMonths()}</div></div>`}
+  if(any)return `<div class="rqbw rzw"><div class="rqbb rzh" aria-label="Zeitstrahl: ziehen wählt die Etappe">${rgEach((d,s)=>{const n=N[S.stages[d.i].id]||0;return `<i data-i="${d.i}" class="${d.i===sel?'on':''}" style="${s};height:${n?Math.max(6,Math.round(Math.sqrt(n/mx)*36)):4}px"></i>`},1)}</div><span class="rqbub"></span></div><div class="rzx"><div>${rgFlags()}</div></div>`}
+ return `<div class="rqbw rzw"><div class="rqbb rzb" aria-label="Zeitstrahl: ziehen wählt die Etappe">${rgEach((d,s)=>`<i data-i="${d.i}" class="${rgCls(d,sel)}" style="${s}${rgTd(d)}"></i>`,1)}</div><span class="rqbub"></span></div><div class="rzx"><div>${rgFlags()}${rgMonths()}</div></div>`}
 // Ein Land füllt den Strahl, darunter die Anreisetage
 function rgZoom(sel,c){const ds=stagesDated().filter(d=>!d.gap&&S.stages[d.i].country===c);if(!ds.length){RBQ.z=null;return rgFull(sel)}const n=ds.reduce((a,d)=>a+d.nights,0);const s=d=>`flex:${Math.max(d.nights,1)} 1 26px;margin-left:${d===ds[0]?0:3}px`;
  return `<div class="rqbw rzw"><div class="rqbb rzb z" aria-label="Zeitstrahl ${esc(country(c).name)}: ziehen wählt die Etappe">${ds.map(d=>`<i data-i="${d.i}" class="${rgCls(d,sel)}" style="${s(d)}${rgTd(d)}"></i>`).join('')}</div><span class="rqbub"></span></div><div class="rzd">${ds.map(d=>`<span style="${s(d)}">${fmtD(d.from)}</span>`).join('')}</div>
@@ -18598,13 +18617,25 @@ const rgRow=i=>kcRow(`<span class="kci kcfl rzfl">${flag(S.stages[i].country)}</
 rqTop=function(){const i=rqIdx();return `<div class="card apc kcc rz${RBQ.z?' zo':RZ.op?' op':''}${rgPhase()==='nach'?' rzp':''}"><div class="rzt">${RBQ.z?rgZoom(i,RBQ.z):rgFull(i)}</div><div class="kcrs"><div class="kcr" id="rgrow">${rgRow(i)}</div></div></div>`};
 // In Ruhe nur Strahl und Etappe. Berühren klappt Flaggen und Monate über dem Inhalt auf, 3 Sekunden danach wieder zu
 const RZ={op:0,t:0,down:0};
-const rzSet=on=>{RZ.op=on?1:0;clearTimeout(RZ.t);const c=document.querySelector('.rz');if(c&&!c.classList.contains('zo'))c.classList.toggle('op',!!on)};
-const rzWake=()=>{if(RBQ.z)return;rzSet(1);RZ.t=setTimeout(()=>RZ.down?rzWake():rzSet(0),3000)};
-document.addEventListener('pointerdown',e=>{const t=e.target.closest?e.target:null;if(t&&t.closest('.rz .rzt')){RZ.down=1;rzWake()}else if(RZ.op&&!(t&&t.closest('.rz')))rzSet(0)},{passive:true,capture:true});
+const rzSet=on=>{RZ.op=on?1:0;clearTimeout(RZ.t);const c=document.querySelector('.rz');if(c&&!c.classList.contains('zo'))c.classList.toggle('op',!!on);if(!on)etHide()};
+const rzWake=()=>{etShow();if(RBQ.z)return;rzSet(1);RZ.t=setTimeout(()=>RZ.down?rzWake():rzSet(0),3000)};
+document.addEventListener('pointerdown',e=>{const t=e.target.closest?e.target:null;if(t&&t.closest('.rz .rzt')){RZ.down=1;rzWake()}else if(RZ.op&&!(t&&t.closest('.rz,#etAr')))rzSet(0)},{passive:true,capture:true});
 ['pointerup','pointercancel'].forEach(n=>document.addEventListener(n,()=>{if(!RZ.down)return;RZ.down=0;if(RZ.op)rzWake()},{passive:true,capture:true}));
+// Pfeile links und rechts: zeigen beim Öffnen der Route für 3 Sekunden, dass man seitlich wischen kann. Antippen blättert
+const ET={t:0,on:0,at:0};
+const etOk=()=>UI.tab==='route'&&!UI.stack.length&&UI.view==='band'&&!sheetOpen()&&!UI.zm&&etList().length>1&&!!document.querySelector('#main .rz');
+function etHide(now){clearTimeout(ET.t);ET.on=0;const e=document.getElementById('etAr');if(!e)return;if(now)e.remove();else e.classList.remove('on')}
+function etPaint(){const e=document.getElementById('etAr');if(!e)return;const i=rqIdx();[...e.children].forEach(b=>{const k=+b.dataset.d<0?rqPrev(i):rqNext(i);b.hidden=k<0;if(k>=0)b.setAttribute('aria-label',`Etappe ${+b.dataset.d<0?'davor':'danach'}: ${pname(S.stages[k])}`)})}
+function etShow(){if(!etOk())return;let e=document.getElementById('etAr');if(!e){e=document.createElement('div');e.id='etAr';e.innerHTML=`<button data-a="etGo" data-d="-1">${ic('chevl',22,2.2)}</button><button data-a="etGo" data-d="1">${ic('chev',22,2.2)}</button>`;document.body.appendChild(e);void e.offsetWidth}
+ etPaint();e.classList.add('on');ET.on=1;clearTimeout(ET.t);ET.t=setTimeout(()=>RZ.down?etShow():etHide(),3000)}
+rqGo=(g0=>function(){const r=g0.apply(this,arguments);if(ET.on){etPaint();etShow()}return r})(rqGo);
 rqPick=(p0=>function(i){const was=RBQ.id;const r=p0.apply(this,arguments);if(was!==RBQ.id){const e=document.getElementById('rgrow');if(e&&S.stages[i])e.innerHTML=rgRow(i)}return r})(rqPick);
 // Nach der Reise steht im Kopf nichts mehr zu Offenem
-head=(h0=>function(t,m){if(t==='Route'&&Array.isArray(m)&&rgPhase()==='nach')m=m.filter(x=>!/rqmo/.test(x));return h0.apply(this,[t,m].concat([].slice.call(arguments,2)))})(head);
+head=(h0=>function(t,m){if(t!=='Route'||!Array.isArray(m))return h0.apply(this,arguments);const A=[].slice.call(arguments);
+ // „offen“ kurz, damit der Text nicht unter die Symbole läuft; ••• ist jetzt die Liste aller Etappen, die Karte öffnet im Vollbild
+ A[1]=(rgPhase()==='nach'?m.filter(x=>!/rqmo/.test(x)):m).map(x=>String(x).replace(' davon offen',' offen'));
+ if(typeof A[2]==='string')A[2]=A[2].replace('data-a="rqView" data-k="karte"','data-a="rgMap"').replace(/<button class="ib" data-a="rqMenu"[^>]*>[\s\S]*?<\/button>/,`<button class="ib" data-a="etAll" aria-label="Alle Etappen">${ic('list',20)}</button>`);
+ return h0.apply(this,A)})(head);
 // Unterwegs beginnt die Route jeden Tag bei der aktuellen Etappe
 rqView=(v0=>function(){try{const t=iso(today());if(UI.rgDay!==t){const n=rgNow();if(n>=0&&(UI.rgDay||rgPhase()==='unter')){RBQ.id=S.stages[n].id;RBQ.z=null}UI.rgDay=t}}catch(e){}const h=v0.apply(this,arguments);const m='<div id="rqtop" class="rqhtop">',p=typeof h==='string'?h.indexOf(m):-1,q=p>=0?h.indexOf('<div class="rqcw"',p):-1;
  // Der Strahl gehört in die Karte, nicht mehr in den Seitenkopf
@@ -18674,6 +18705,48 @@ Object.assign(window.KIA,{rgDd:el=>{const k=el.dataset.k;UI.rgO[k]=!UI.rgO[k];co
 // beim Öffnen einer Seite ist alles zugeklappt
 rqPage=(p0=>function(){if(!UI.shBacking)Object.keys(UI.rgO).forEach(k=>{if(k[0]!=='x')delete UI.rgO[k]});return p0.apply(this,arguments)})(rqPage);
 go=(g0=>function(tab,stack){if((stack||[]).length!==UI.stack.length||tab!==UI.tab)UI.rgO={};return g0.apply(this,arguments)})(go);
+// ===================== 0.94_28 · Alle Etappen statt •••-Menü und alter Liste, Leiste auf der Etappen-Seite =====================
+const etList=()=>stagesDated().filter(d=>!d.gap);
+function etAll(){const D=stagesDated(),R=etList(),no=stageNo(),X=UI.rgSel,cur=RBQ.id,G=[];if(!R.length){UI.rgSel=null;closeSheet();return}
+ if(X)[...X].forEach(id=>{if(!R.some(d=>S.stages[d.i].id===id))X.delete(id)});
+ D.forEach(d=>{let g=G[G.length-1];if(d.gap){if(g)g.L.push(d);return}const c=S.stages[d.i].country;if(!g||g.c!==c)G.push(g={c,L:[],n:0});g.L.push(d);g.n+=d.nights});
+ const row=d=>{if(d.gap)return `<div class="kcr">${kcRow(kcI('cal'),`${nN(d.nights)} frei`,`vor dem fixierten Datum ${dl(d.to)}`,'data-a="none"','')}</div>`;
+  const st=S.stages[d.i],on=X&&X.has(st.id);const lk=st.pinFrom||st.pinTo?` <span class="rqlk" title="Datum fixiert">${ic('lock',11,2.2)}</span>`:'';
+  return `<div class="kcr">${kcRow(on?`<span class="kci no rgon">${ic('check',16,2.8)}</span>`:`<span class="kci no${!X&&st.id===cur?' rgcu':''}">${no[st.id]}</span>`,esc(pname(st)),`${fmtD(d.from)} – ${fmtD(d.to)} · ${d.nights?nN(d.nights):'Durchreise'}${lk}`,X?`data-a="rgTick" data-k="${st.id}" aria-pressed="${!!on}"`:`data-a="rgPick" data-k="${st.id}"`,X?'':`${rqInfo(d.i).op?`<span class="rqsi">${rqSt('offen',18)}</span>`:''}<span class="chev">${ic('chev',16)}</span>`,'h')}</div>`};
+ const n=X?X.size:0;const F=X?'':apFn([{a:'data-a="stageAdd"',icn:'plus',t:'Hinzufügen'},{a:'data-a="sortOpen"',icn:'sort',t:'Sortieren'},{a:'data-a="rgSelOn"',icn:'trash',t:'Löschen'}]);
+ const y=UI.shBacking&&UI.shRe&&/^etAll/.test(UI.shRe.f)&&sheetOpen()?$('#sheet').scrollTop:0;
+ sheet(`<div class="sht">${X?'Etappen löschen':'Alle Etappen'}</div>${F}<div class="rgall">${G.map(g=>kcCard(`<span class="rgfl">${flag(g.c)}</span>${esc(country(g.c).name)}`,tdNum(nN(g.n)),`<div class="kcrs">${g.L.map(row).join('')}</div>`)).join('')}</div>${X?`<div class="kpg mpgo"><button class="btn" data-a="rgSelOff">Abbrechen</button><button class="btn p rgdel" data-a="rgDel"${n?'':' disabled'}>${n?`${n} ${n===1?'Etappe':'Etappen'} löschen`:'Löschen'}</button></div>`:''}`);
+ rsHdr('list',X?'Etappen löschen':'Alle Etappen',X?[n?`${n} ausgewählt`:'antippen zum Auswählen']:[`${R.length} ${R.length===1?'Etappe':'Etappen'}`,nN(R.reduce((a,d)=>a+d.nights,0))],'',{f:X?'etAllX':'etAllN',a:[]});if(y)$('#sheet').scrollTop=y}
+// Zurück und ✕ führen aus dem Auswählen in die Liste, aus der Rückfrage wieder ins Auswählen
+function etAllN(){UI.rgSel=null;UI.rsel=null;etAll()}
+function etAllX(){UI.rsel=null;UI.rgSel=UI.rgSel||new Set();etAll()}
+const rgRe=()=>{const b=UI.shBacking;UI.shBacking=true;try{etAll()}finally{UI.shBacking=b}};
+// Mehrere löschen läuft jetzt in dieser Seite; Rückfrage und Rückgängig bleiben
+rselBar=()=>{const b=document.getElementById('rselBar');if(b)b.remove();document.body.classList.remove('rselon')};
+rselAsk=(a0=>function(){const r=a0.apply(this,arguments);if(UI.shBack.length)document.querySelectorAll('#sheet .btn[data-a=close]').forEach(b=>{b.dataset.a='shBack'});return r})(rselAsk);
+rselOn=i=>{UI.rgSel=new Set(i!=null&&S.stages[i]?[S.stages[i].id]:[]);etAll()};
+rselDo=(d0=>function(){UI.rgSel=null;UI.shBack=[];const c=UI.stack.length;const r=d0.apply(this,arguments);UI.rsel=null;if(sheetOpen())closeSheet(true);if(c)go('route',[]);return r})(rselDo);
+closeSheet=(c0=>function(){const r=c0.apply(this,arguments);if(!sheetOpen()){UI.rgSel=null;UI.rsel=null}return r})(closeSheet);
+// Reise ohne Etappen: nur der Weg zur ersten Etappe
+rqView=(v0=>function(){if(etList().length)return v0.apply(this,arguments);return head('Route',['noch keine Etappen'],'')+kcCard('','',`<div class="kcrs"><div class="kcr">${kcRow(kcI('plus'),'Etappe hinzufügen','erster Ort eurer Reise','data-a="stageAdd"')}</div></div>`)})(rqView);
+vRoute=(v0=>function(){if(!sortOn())UI.view='band';return v0.apply(this,arguments)})(vRoute);
+const rgMap=()=>{closeSheet(true);UI.rc=RBQ.z||'all';UI.mst=null;UI.mapView=null;go('route',[{k:'map'}])};
+KIA.rqView=(k0=>function(el){const k=el.dataset.k;if(k==='karte')return rgMap();if(k==='liste')return etAllN();return k0.apply(this,arguments)})(KIA.rqView);
+// ---------- Etappen-Seite: Etappe davor und danach, gleiche Leiste wie in den Pop-ups ----------
+const sgPgOn=()=>{const t=UI.stack[UI.stack.length-1];return t&&t.k==='stage'&&!t.tab?S.stages.findIndex(s=>s.id===t.id):-1};
+function sgPager(){let e=document.getElementById('sgPg');const i=sgPgOn();const P=i>=0?rqPrev(i):-1,N=i>=0?rqNext(i):-1;const on=P>=0||N>=0;document.body.classList.toggle('etpg',on);if(!on){if(e)e.remove();return}
+ const no=stageNo();const b=(k,d)=>{if(k<0)return '<span class="kpb kpe"></span>';const st=S.stages[k];return `<button class="kpb${d>0?' r':''}" data-a="sgNb" data-k="${k}" aria-label="Etappe ${d<0?'davor':'danach'}: ${esc(pname(st))}">${d<0?ic('chevl',18,2.2):''}<span><small>Etappe ${no[st.id]}</small><b>${esc(pname(st))}</b></span>${d>0?ic('chev',18,2.2):''}</button>`};
+ if(!e){e=document.createElement('div');e.id='sgPg';e.className='kpg';document.body.appendChild(e)}e.innerHTML=b(P,-1)+b(N,1)}
+render=(r0=>function(){const r=r0.apply(this,arguments);try{sgPager();const on=etOk();if(!on)etHide(1);else if(!ET.at)etShow();else etPaint();ET.at=on}catch(e){console.warn('Leiste',e)}return r})(render);
+sheet=(s0=>function(){etHide(1);return s0.apply(this,arguments)})(sheet);
+Object.assign(window.KIA,{rgMap:()=>rgMap(),etAll:()=>etAllN(),rgSelOn:()=>{UI.rgSel=new Set();etAll()},rgSelOff:()=>{if(!shBackDo())closeSheet()},
+ rgTick:el=>{const X=UI.rgSel;if(!X)return;const k=el.dataset.k;X.has(k)?X.delete(k):X.add(k);rgRe()},
+ rgDel:()=>{if(!UI.rgSel||!UI.rgSel.size)return;UI.rsel={ids:new Set(UI.rgSel)};rselAsk()},
+ rgPick:el=>{const id=el.dataset.k;const i=S.stages.findIndex(s=>s.id===id);if(i<0)return;UI.shBack=[];closeSheet(true);RBQ.id=id;RBQ.flip=null;if(RBQ.z&&RBQ.z!==S.stages[i].country)RBQ.z=null;if(UI.tab!=='route'||UI.stack.length)go('route',[]);else{render();window.scrollTo(0,0)}},
+ etGo:el=>{const i=rqIdx(),d=+el.dataset.d,k=d<0?rqPrev(i):rqNext(i);if(k<0)return;if(RZ.op)rzWake();else etShow();rqGo(k,d)},
+ // Blättern ersetzt die Seite: Zurück führt wie vorher aus der Etappe heraus
+ sgNb:el=>{const k=+el.dataset.k,st=S.stages[k],i=sgPgOn();if(!st||i<0)return;UI.sgTabs[st.id]=sgTab3(i);RBQ.id=st.id;if(RBQ.z&&RBQ.z!==st.country)RBQ.z=null;NAV.repl=true;go(UI.tab,[...UI.stack.slice(0,-1),{k:'stage',id:st.id}])},
+ rbCty:el=>{const c=el.dataset.k;RBQ.z=c;const d=etList().find(x=>S.stages[x.i].country===c);if(d)RBQ.id=S.stages[d.i].id;else RBQ.z=null;go('route',[])}});
 // ==== /MODUL ui99.js ====
 // ---------- Start ----------
 applyTheme();
