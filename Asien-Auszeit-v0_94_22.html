@@ -3294,6 +3294,33 @@ html.dark .kctm input{color-scheme:dark}
 
 .nfnl{font-weight:600;color:var(--ink);font-variant-numeric:tabular-nums}
 .card.zkst{margin-bottom:12px}
+
+/* ===== To-dos (0.94_22) ===== */
+.swp>.row.tdr,.row.tdr{display:flex;align-items:center;gap:0;padding:0;min-height:52px;background:var(--card);border-top:0}
+.tdl>.row.tdr+.row.tdr{border-top:1px solid var(--line2)!important}
+.tdl .swp{--ins:16px}
+.tdl>.swp+.swp:before,.tdsub>.swp:before{left:0}
+.tdr>.ckb{margin:0 0 0 20px;flex:none;position:relative}
+.tdr>.ckb:after{content:'';position:absolute;inset:-14px -10px -14px -18px}
+.tdr>.ckb+.kcrt{padding-left:16px}
+.kcap.p{background:var(--acc);color:#fff;margin-right:12px}html.dark .kcap.p{color:var(--bg)}
+.kcall.p{color:var(--acc)}
+.tdch svg{transform:rotate(90deg);transition:transform .15s}.tdch.on svg{transform:rotate(-90deg)}
+.kcrt>.kcm.num{margin-right:-4px}
+.tdsub{border-top:1px solid var(--line2);position:relative}.tdsub>.swp:first-child:before{display:none}
+.tdsub .row.tdr+.row.tdr,.tdsub>.kcr+.kcr{border-top:1px solid var(--line2)!important}.tdsub>.kcr:first-child{border-top:0}
+.tdru{display:flex;flex-direction:column;padding:4px 14px 12px 60px}.tdru.in{padding:2px 14px 10px 16px}
+.tdru>b{font-size:max(8px,calc(12px - var(--fsd,0px)));font-weight:600;color:var(--ink);margin:10px 0 0}
+.tdru>button{display:flex;align-items:flex-start;gap:10px;text-align:left;background:none;border:0;padding:6px 0;font:inherit;font-size:max(8px,calc(12.5px - var(--fsd,0px)));line-height:1.45;color:var(--ink2);min-height:32px}
+.tdru>button span{flex:1;min-width:0}.tdru>button svg{flex:none;margin-top:2px;color:var(--ink3)}
+.tdru>button+button{border-top:1px solid var(--line2)}
+.tdtabs{margin:0 0 14px}
+.card.tdst{display:flex;padding:14px 0;margin-bottom:14px}.tdst>div{flex:1 1 0;min-width:0;padding:0 14px 0 16px}.tdst>div+div{border-left:1px solid var(--line2)}
+.tdst span{display:block;font-size:max(8px,calc(12px - var(--fsd,0px)));color:var(--ink2)}.tdst b{display:block;font-size:max(8px,calc(16px - var(--fsd,0px)));font-weight:600;margin-top:2px;white-space:nowrap}.tdst b i{font-style:normal;font-size:max(8px,calc(12px - var(--fsd,0px)));font-weight:500;color:var(--ink2)}
+.tdst u{display:block;height:4px;border-radius:2px;background:var(--line2);margin-top:8px;text-decoration:none}.tdst s{display:block;height:4px;border-radius:2px;background:var(--ink2);text-decoration:none}
+.tdtx{padding:12px 14px;line-height:1.5}.tdtx p{margin:0}.tdtx p+p{margin-top:8px;color:var(--ink2)}
+.tdmv{display:block;margin:14px auto 0;padding:8px 12px;background:none;border:0;font:inherit;font-size:max(8px,calc(12.5px - var(--fsd,0px)));font-weight:500;color:var(--ink2)}.tdmv.e{color:var(--err)}
+.tdx{width:30px;height:30px;margin:-6px -8px -6px 0;display:flex;align-items:center;justify-content:center;background:none;border:0;color:var(--ink2)}
 /* ==== /CSS x99.css ==== */
 </style></head><body>
 <main id="main"></main>
@@ -3606,7 +3633,7 @@ function stageCost(i){const ds=stagesDated()[i];const st=S.stages[i];const days=
  const ec=(S.expenses||[]).filter(e=>days.includes(e.date)&&e.cat!=='Unterkunft'&&e.cat!=='Transport').reduce((a,e)=>a+(eurOf(e,'amt')||0),0);const ec2=(S.expenses||[]).filter(e=>days.includes(e.date)&&(e.cat==='Unterkunft'||e.cat==='Transport')).reduce((a,e)=>a+(eurOf(e,'amt')||0),0);if(ec2){c+=ec2;parts.push(['Ausgaben Unterkunft/Transport',ec2])}if(ec){c+=ec;parts.push(['Ausgaben vor Ort',ec])}
  const bs=budgetState();let budget=null;if(bs){const fixSt=fixItems().filter(x=>x.i===i).reduce((a2,x)=>a2+x.amt,0);const past=iso(ds.to)<=iso(nowD());budget=fixSt+ds.nights*(past?bs.plan:bs.daily)}return {c,parts,budget}}
 function openItems(){const out=[];const ds=stagesDated();const today=nowD();today.setHours(0,0,0,0);
- S.countries.forEach(c=>{const en=entryOf(c.id);if(!en)return;chkList(c.id).forEach(x=>{if(S.chk?.[x.id]||x.due==null)return;out.push({kind:'einreise',grp:'Vor der Reise',c:c.id,t:x.t,s:'Checkliste Einreise '+country(c.id).name,date:addDays(en.date,x.due),deadline:true,a:`data-a="check" data-k="${c.id}"`,icn:'check'})})});
+ S.countries.forEach(c=>{const en=entryOf(c.id);if(!en)return;tdTasks().filter(o=>o.c===c.id&&!o.done&&!o.past&&!o.nodate).forEach(o=>{const x={t:o.t,due:Math.round((o.date-en.date)/864e5)};out.push({kind:'einreise',grp:'Vor der Reise',c:c.id,t:x.t,s:'Checkliste Einreise '+country(c.id).name,date:addDays(en.date,x.due),deadline:true,a:`data-a="check" data-k="${c.id}"`,icn:'check'})})});
  S.stages.forEach((st,i)=>{const d=ds[i];const p=byId(st.placeId);if(!p||st.gap)return;
   if(!d.nights){}else if(st.stay?.status!=='gebucht')out.push({kind:'unterkunft',grp:country(st.country).name,c:st.country,t:'Unterkunft '+p.name,s:`${fmtD(d.from)}–${fmtD(d.to)}, ${d.nights} N${st.stay?.name?', '+st.stay.name:''}`,date:d.from,a:`data-a="hotelOpen" data-i="${i}"`,icn:'bed'});
   else out.push({kind:'unterkunft',booked:true});
@@ -4096,7 +4123,7 @@ function aiTripFull(scope){scope=scope&&scope!=='all'?scope:null;const ds=stages
   legsOf(st).forEach((l,j)=>{let I={};try{I=trInfo(d,null,j)}catch(e){}L.push(`  Anreise ${trLabel(st,j)}: ${(MODES[l.mode||I.m]||MODES.car)[1]} ${I.from||''} → ${I.to||''}${I.km?' (~'+I.km+' km'+(I.min?', ~'+fmtMin(I.min):'')+')':''} · ${l.status||'offen'}${l.date?' · '+l.date:''}${l.dep?' ab '+l.dep:''}${l.arr?' an '+l.arr:''}${l.no?' · '+l.no:''}`)});
   excursionsSt(i).forEach(o=>{const x=o.p;L.push(`  Ausflug [ex=${x.id}] ${x.name}${x.planned?' · '+x.planned:' · ohne Datum'}${x.tt?' · Transfer '+(x.tt.status||'offen'):''}`)})});
  L.push('\nEinreise und Checklisten (die App geht von deutschen Reisepässen aus; Visa-Angaben in der App entsprechend):');
- const chkTxt=c=>{const l=chkList(c);const dn=l.filter(x=>S.chk?.[x.id]).length;const en=c==='_g'?{date:D0()}:entryOf(c);return `${l.length?` Checkliste ${dn}/${l.length} erledigt:`:''}${l.map(x=>`\n  [${S.chk?.[x.id]?'x':' '}] ${String(x.t).slice(0,110)}${x.due!=null&&en?' (fällig '+D(addDays(en.date,x.due))+')':''}`).join('')}`};
+ const chkTxt=c=>{return tdTxt(c);const l=chkList(c);const dn=l.filter(x=>S.chk?.[x.id]).length;const en=c==='_g'?{date:D0()}:entryOf(c);return `${l.length?` Checkliste ${dn}/${l.length} erledigt:`:''}${l.map(x=>`\n  [${S.chk?.[x.id]?'x':' '}] ${String(x.t).slice(0,110)}${x.due!=null&&en?' (fällig '+D(addDays(en.date,x.due))+')':''}`).join('')}`};
  if(!scope)L.push(`- Allgemein (vor Abflug):${chkTxt('_g')}`);
  S.countries.forEach(c=>{if(scope&&c.id!==scope)return;const en=entryOf(c.id);if(!en)return;const v=visaOf(c.id);L.push(`- ${c.name} [country=${c.id}]: Einreise ${D(en.date)} in ${en.place?.name||''}, Aufenthalt ${stayDaysOf(c.id)} Tage${v?`, laut App: ${v[1]} bis ${v[0]} Tage`:''}.${chkTxt(c.id)}`)});
  const o=openItems().filter(x=>!x.booked&&x.t&&x.kind!=='einreise'&&(!scope||x.c===scope)).slice(0,40);if(o.length){L.push('\nOffen:');o.forEach(x=>L.push(`- ${x.t}${x.s?' ('+x.s+')':''}${x.date?' · fällig '+D(x.date):''}`))}
@@ -4178,8 +4205,9 @@ function prCands(c){const out=[];S.stages.forEach((st,i)=>{if(st.gap||st.country
    Etappen-Assistent, KI-Zentrale. Arbeitet mit denselben Reisedaten wie 0.81.
    Vor der ersten Änderung eines Tages wird eine Tagessicherung angelegt.
    ====================================================== */
-const APP_VERSION='0.94_21';
+const APP_VERSION='0.94_22';
 const CHANGELOG=[
+ {v:'0.94_22',d:'23.12.2026',items:['Neu: „To-dos“ zeigt alles Offene auf einer Seite, nach Zeit sortiert: Jetzt dran, Bis zum Abflug, Buchungen, Unterwegs. Die Checklisten und „Reise geprüft“ sind darin aufgegangen','Die Checklisten sind sortiert: Regeln wie das Verbot von E-Zigaretten stehen im Reiter „Gut zu wissen“, Doppeltes und Unpassendes zählt nicht mehr mit. Eure Haken und eigenen Punkte bleiben','Wichtige Punkte wie Reisepass, Versicherung und Impfberatung haben jetzt eine Frist und stehen rechtzeitig oben','Übersicht: nur noch ein Block mit dem, was jetzt dran ist, dazu der Abflug. Reisehinweise erscheinen dort nur noch bei echten Warnungen','Heute: Der Tag steht direkt oben, To-dos nur, wenn diese Woche etwas ansteht','„Prüfen“ in den To-dos bündelt Reise, Einreise und Reisehinweise. Hinweise von Claude erscheinen in der Liste, wenn sie nicht schon als Buchung dastehen']},
  {v:'0.94_21',d:'23.12.2026',items:['Claude-Chat: Beim Öffnen steht das Ende des Chats direkt über der Eingabe, auch mit offener Tastatur','Tastatur auf oder zu: Der Text über der Eingabe bleibt stehen und verschwindet nicht mehr dahinter','Menü: Der Knopf im Claude-Feld ist jetzt der gleiche Pfeil wie im Chat','Notfall: Hilfe-Sätze sind rot umrandet wie der SOS-Knopf','Notfall: Die Unterkunft vom jeweiligen Tag steht mit Anruf-Knopf bei den Notrufnummern','Unterkunft: neues Feld Telefon. Neue Buchungen und die Google-Bewertung füllen es mit, sonst per Knopf bei Google suchen']},
  {v:'0.94_20',d:'23.12.2026',items:['Claude-Chat: Fahrten zu Ausflügen haben jetzt eine eigene Suche (Taxi, Fahrer, Tour). Fragt ihr nach einem Ausflugsziel wie Koh Ker, geht es nicht mehr um die Anreise zur Etappe','Kosten vorher: Teurere Suchen (ab 10 ct) starten nicht mehr von selbst. Ihr seht, was die letzte gekostet hat, und könnt das Modell direkt umstellen','Schon gebuchte Transfers und Unterkünfte sucht der Chat nicht mehr ungefragt neu','Fertige Fragen: offene Fahrten zu geplanten Ausflügen','Übersicht: SOS-Knopf ist jetzt rund']},
  {v:'0.94_19',d:'23.12.2026',items:['Claude-Chats sind jetzt auf allen Geräten im Abgleich zu sehen. Schreiben zwei Geräte im selben Chat, bleiben alle Nachrichten erhalten. Welcher Chat offen ist, merkt sich jedes Gerät selbst','Die Chats und „Was Claude über euch weiß“ stehen auch in der Sicherungsdatei']},
@@ -4574,7 +4602,7 @@ function vSettings(){const st=S.settings;const ds=stagesDated();const end=ds[ds.
  const r=(icn,t,v,s,a)=>`<button class="row" style="align-items:flex-start" ${a||''}><div class="ic0">${ic(icn,17)}</div><div class="sp"><div style="display:flex;align-items:baseline;gap:10px"><div class="tt sp">${t}</div>${v?`<span class="small" style="color:var(--ink);font-weight:500;white-space:nowrap">${v}</span>`:''}</div>${s?`<div class="ss wrap" style="margin-top:3px">${s}</div>`:''}</div>${a?`<span class="chev" style="padding-top:2px">${ic('chev',16)}</span>`:''}</button>`;
  let h=backBtn()+head('Einstellungen',['Asien-Auszeit 2027','Version '+APP_VERSION]);
  h+=`<div class="sec" style="margin-top:0">Darstellung</div><div class="card" style="padding:14px"><div class="lab" style="margin-bottom:8px">Erscheinungsbild</div><div class="seg">${[['auto','Automatisch'],['light','Hell'],['dark','Dunkel']].map(([x,l])=>`<button class="${t===x?'on':''}" data-a="theme" data-k="${x}">${l}</button>`).join('')}</div><div class="small mut" style="margin-top:8px">Automatisch folgt der Einstellung des Handys.</div></div>`;
- h+=`<div class="sec">Reise</div><div class="card">${r('flag','Checklisten',chkStat().d+' von '+chkStat().n,'Einreise und Vorbereitung je Land','data-a="page" data-k="chk"')}${r('cal','Reisebeginn',dl(D0())+' '+D0().getFullYear(),`bis ${fmtDY(end)} · ${totalN()} Nächte, ergibt sich aus den Etappen`,'data-a="startEdit"')}${r('globe','Länder',String([...new Set(S.stages.map(x=>x.country))].length),[...new Set(S.stages.map(x=>country(x.country).name))].join(', '))}${r('wallet','Budget',b?eur(b.B):'nicht festgelegt',b?`${st.budgetMode==='total'?'Gesamtbetrag':'Tagessatz '+eur(st.dailyBudget)} · ${paxTxt()}`:'Tagessatz oder Gesamtbetrag','data-a="budgetEdit"')}${r('layers','Währungen',curs.length+'',`${curs.join(', ')} · Kurse ${S.fx?.ts?'vom '+new Date(S.fx.ts).toLocaleDateString('de-DE'):'Startwerte'}`,'data-a="fxLoad"')}</div>`;
+ h+=`<div class="sec">Reise</div><div class="card">${r('list','To-dos',tdStat().d+' von '+tdStat().n,'Aufgaben, Buchungen und Regeln je Land','data-a="page" data-k="offen"')}${r('cal','Reisebeginn',dl(D0())+' '+D0().getFullYear(),`bis ${fmtDY(end)} · ${totalN()} Nächte, ergibt sich aus den Etappen`,'data-a="startEdit"')}${r('globe','Länder',String([...new Set(S.stages.map(x=>x.country))].length),[...new Set(S.stages.map(x=>country(x.country).name))].join(', '))}${r('wallet','Budget',b?eur(b.B):'nicht festgelegt',b?`${st.budgetMode==='total'?'Gesamtbetrag':'Tagessatz '+eur(st.dailyBudget)} · ${paxTxt()}`:'Tagessatz oder Gesamtbetrag','data-a="budgetEdit"')}${r('layers','Währungen',curs.length+'',`${curs.join(', ')} · Kurse ${S.fx?.ts?'vom '+new Date(S.fx.ts).toLocaleDateString('de-DE'):'Startwerte'}`,'data-a="fxLoad"')}</div>`;
  h+=remSettings()+disSettings();
  h+=`<div class="sec">KI und Dienste</div><div class="card">${r('spark','Claude',k?'aktiv':'aus',k?`${mdl}${bal?' · Guthaben ca. '+bal.usd.toLocaleString('de-DE',{minimumFractionDigits:2,maximumFractionDigits:2})+' $':''}${aiUse().n?' · Monat '+aiUsd(aiUse().usd):''}`:'Schlüssel eintragen','data-a="keyEdit" data-k="ai"')}${r('spark','Alle Bewertungen aktualisieren',UI.ra&&UI.ra.run?UI.ra.done+'/'+UI.ra.n:(raState()&&raState().done?fmtD(new Date(raState().ts)):''),UI.ra&&UI.ra.run?'läuft · '+esc(raLine()):(typeof gpOn==='function'&&gpOn()?'alle Orte und Unterkünfte einmal über Google Maps (ohne Claude)':'alle Orte und Unterkünfte einmal über Claude (ca. 1 ct je Ort)'),'data-a="rateAll"')}${typeof tipsRow==='function'?tipsRow():''}${r('star','Bewertungen automatisch',autoRate()?'an':'aus',(typeof gpOn==='function'&&gpOn()?'Google Maps liefert Bewertung und Öffnungszeiten bei Suche und beim Hinzufügen – ohne Claude':'Claude holt die Google-Bewertung bei Suche und beim Hinzufügen (je Anfrage ca. 1–3 ct)'),'data-a="autoRate"')}${r('search','Google-Suche',g?'aktiv':'aus','Orte und Adressen','data-a="keyEdit" data-k="gpl"')}${typeof taRow==='function'?taRow(r):''}${typeof posRow==='function'?posRow(r):''}</div><div class="small mut" style="margin:8px 4px 0">Schlüssel bleiben nur auf diesem Gerät und gelten für beide Apps.</div>`;
  h+=gsSettings();
@@ -6032,8 +6060,8 @@ Object.assign(window.KIA=window.KIA||{},{
 // ===================== Einreise-Checklisten: Karte vor jedem Landeswechsel, KI-Aktualisierung im Hintergrund =====================
 const AI_ENTRY_SYS=`Du prüfst für eine Reise-App die aktuellen Einreisebestimmungen für deutsche Staatsangehörige (Tourismus). Nutze die Websuche, vorrangig das Auswärtige Amt (auswaertiges-amt.de), offizielle Einreise- und E-Visum-Portale sowie Botschaften. Prüfe die vorhandene Checkliste Punkt für Punkt und ergänze neue Pflichten (z. B. digitale Einreisekarte, Gebühren, Registrierung, Zollregeln).
 Antworte am Ende NUR mit JSON ohne Kommentare:
-{"visa":{"days":ZAHL oder null,"label":"z. B. visumfrei, E-Visum, Visum bei Ankunft, ETA"},"items":[{"id":"ID aus der Liste, bei neuen Punkten null","st":"ok|changed|obsolete|new","g":"Einreise|Zoll|Gesundheit|Geld|Sicherheit","t":"Aufgabe kurz","h":"Hinweis 1–2 Sätze oder null","l":"offizieller Link oder null","due":Tage relativ zur Einreise (negativ = vorher) oder null}],"note":"1–2 Sätze: was sich geändert hat oder dass alles aktuell ist","src":"Quellen kurz"}
-Regeln: Für jeden vorhandenen Punkt genau ein Eintrag – bei "ok" reichen id und st. "changed" mit neuem Text, Hinweis, Link oder Frist. "obsolete" nur, wenn die Regel nachweislich nicht mehr gilt. Neue Pflichten als "new" mit Frist (z. B. -3 für „frühestens 3 Tage vor Ankunft“). Nur belegte Angaben, nichts erfinden; Links nur zu offiziellen Seiten.`;
+{"visa":{"days":ZAHL oder null,"label":"z. B. visumfrei, E-Visum, Visum bei Ankunft, ETA"},"items":[{"id":"ID aus der Liste, bei neuen Punkten null","st":"ok|changed|obsolete|new","g":"Einreise|Zoll|Gesundheit|Geld|Sicherheit","t":"Aufgabe kurz","h":"Hinweis 1–2 Sätze oder null","l":"offizieller Link oder null","due":Tage relativ zur Einreise (negativ = vorher) oder null,"art":"aufgabe|regel"}],"note":"1–2 Sätze: was sich geändert hat oder dass alles aktuell ist","src":"Quellen kurz"}
+Regeln: Für jeden vorhandenen Punkt genau ein Eintrag – bei "ok" reichen id und st. "changed" mit neuem Text, Hinweis, Link oder Frist. "obsolete" nur, wenn die Regel nachweislich nicht mehr gilt. Neue Pflichten als "new" mit Frist (z. B. -3 für „frühestens 3 Tage vor Ankunft“). "art" bei neuen Punkten: aufgabe = muss man vorab oder bei der Einreise aktiv erledigen, regel = nur wissen oder beachten. Keine neuen Punkte zu Reisepass-Gültigkeit, Kopien, Krankenversicherung, Krisenvorsorgeliste, Weiterreise-Nachweis (steht alles schon in der allgemeinen Liste) und nichts zu eigenem Fahrzeug. Nur belegte Angaben, nichts erfinden; Links nur zu offiziellen Seiten.`;
 const entPref=()=>{try{return JSON.parse(localStorage.getItem('auszeit27_v2ent')||'{}')}catch(e){return {}}};
 const entAuto=()=>entPref().auto!==false;
 const hsh=t=>{let h=0;for(const ch of String(t))h=(h*31+ch.charCodeAt(0))|0;return Math.abs(h).toString(36).slice(0,6)};
@@ -6041,7 +6069,7 @@ const hsh=t=>{let h=0;for(const ch of String(t))h=(h*31+ch.charCodeAt(0))|0;retu
 {const cl0=chkList;chkList=function(c){const L=cl0(c);const V=S.chkLive&&S.chkLive[c];if(!V||!Array.isArray(V.items))return L;const by={};V.items.forEach(u=>{if(u.id)by[u.id]=u});const out=[];
  L.forEach(x=>{const u=by[x.id];if(!u||u.st==='ok'||x.custom!=null){out.push(x);return}if(u.st==='obsolete'){if(!S.chk?.[x.id])out.push(Object.assign({},x,{old:1}));return}
   out.push(Object.assign({},x,{t:u.t||x.t,h:u.h!=null?u.h:x.h,l:u.l||x.l,due:u.due!==undefined&&u.due!==null?u.due:x.due,chg:1}))});
- const cu=out.filter(x=>x.custom!=null),base=out.filter(x=>x.custom==null);V.items.filter(u=>u.st==='new'&&u.t).forEach(u=>base.push({g:u.g||'Einreise',id:u.id,t:u.t,h:u.h||'',l:u.l||'',due:u.due!=null?u.due:null,ki:1,chg:1}));return base.concat(cu)}}
+ const cu=out.filter(x=>x.custom!=null),base=out.filter(x=>x.custom==null);V.items.filter(u=>u.st==='new'&&u.t).forEach(u=>base.push({g:u.g||'Einreise',id:u.id,t:u.t,h:u.h||'',l:u.l||'',due:u.due!=null?u.due:null,ki:1,chg:1,a:u.a}));return base.concat(cu)}}
 {const vo0=visaOf;visaOf=function(c){const v=(S.settings.visaCustom||{})[c];if(v&&v[0])return v;const V=S.chkLive&&S.chkLive[c];if(V&&V.visa&&V.visa.days)return [V.visa.days,V.visa.label||'laut KI'];return vo0(c)}}
 UI.entBusy=UI.entBusy||new Set();
 async function entryRefresh(c,quiet){if(!aiKey()||c==='_g'||UI.entBusy.has(c))return;const en=entryOf(c);if(!en)return;UI.entBusy.add(c);UI.entT0=UI.entT0||{};UI.entT0[c]=Date.now();if(!quiet)entRefresh();busyTick();
@@ -6050,7 +6078,7 @@ async function entryRefresh(c,quiet){if(!aiKey()||c==='_g'||UI.entBusy.has(c))re
 Checkliste:\n${L.map(x=>`- ${x.id} [${x.g}] ${x.t}${x.h?' | Hinweis: '+x.h:''}${x.l?' | Link: '+x.l:''}${x.due!=null?' | Frist: '+x.due+' Tage':''}`).join('\n')}`;
  try{const r=await aiCallWeb({system:AI_ENTRY_SYS,max:3500,timeout:120000,messages:[{role:'user',content:msg}]},4);const J=aiJson(r.text);const ids=new Set(L.map(x=>x.id));
   const items=(Array.isArray(J.items)?J.items:[]).map(u=>{u=u||{};const st=['ok','changed','obsolete','new'].includes(u.st)?u.st:'ok';const t=u.t?String(u.t).slice(0,200):'';let id=u.id&&ids.has(u.id)?u.id:null;if(!id&&st!=='new')return null;if(st==='new'){if(!t)return null;id='lv_'+c+'_'+hsh(plNorm(t))}
-   return {id,st:id&&ids.has(id)?(st==='new'?'changed':st):'new',g:u.g?String(u.g).slice(0,20):'',t,h:u.h&&u.h!=='null'?String(u.h).slice(0,400):null,l:u.l&&/^https?:\/\//.test(u.l)?String(u.l).slice(0,300):null,due:typeof u.due==='number'?Math.round(u.due):null}}).filter(Boolean);
+   return {id,st:id&&ids.has(id)?(st==='new'?'changed':st):'new',g:u.g?String(u.g).slice(0,20):'',t,h:u.h&&u.h!=='null'?String(u.h).slice(0,400):null,l:u.l&&/^https?:\/\//.test(u.l)?String(u.l).slice(0,300):null,due:typeof u.due==='number'?Math.round(u.due):null,a:u.art==='aufgabe'?'a':u.art==='regel'?'r':undefined}}).filter(Boolean);
   const v=J.visa&&typeof J.visa==='object'&&num0(J.visa.days)?{days:Math.round(num0(J.visa.days)),label:String(J.visa.label||'').slice(0,30)}:null;
   S.chkLive=S.chkLive||{};const n=items.filter(u=>u.st!=='ok').length;S.chkLive[c]={ts:Date.now(),items,visa:v,note:String(J.note||'').slice(0,300),src:String(J.src||'').slice(0,100),usd:r.usd,n};save();
   if(!quiet||n)toast(`Einreise ${esc(country(c).name)} geprüft: ${n?n+' Änderung'+(n>1?'en':''):'alles aktuell'}.`,4000)}
@@ -6092,7 +6120,7 @@ function remSettings(){const P=remPref();const n=remOff().length;const E=entPref
  return `<div class="sec">Erinnerungen</div><div class="card" style="padding:14px"><div class="lab" style="margin-bottom:8px">Beim Start der App an Fälliges erinnern</div><div class="seg">${[[1,'Ein'],[0,'Aus']].map(([v,l])=>`<button class="${(P.on?1:0)===v?'on':''}" data-a="remOn" data-k="${v}">${l}</button>`).join('')}</div>
  <div class="lab" style="margin:14px 0 8px">Tage vorher erinnern</div><div class="card stp" style="box-shadow:none"><span class="sp">${P.days} ${P.days===1?'Tag':'Tage'}</span><button class="sb" data-a="remDays" data-d="-1" aria-label="weniger">${ic('minus',18,2.2)}</button><b class="num">${P.days}</b><button class="sb" data-a="remDays" data-d="1" aria-label="mehr">${ic('plus',18,2.2)}</button></div>
  <div class="act" style="flex-wrap:wrap">${remDue().length?`<button class="btn sm" data-a="remShow">Jetzt anzeigen (${remDue().length})</button>`:''}${n?`<button class="btn sm gh" data-a="remReset">${n} ausgeblendete zurückholen</button>`:''}</div></div>
- <div class="card" style="padding:14px;margin-top:10px"><div class="lab" style="margin-bottom:8px">Einreise-Checklisten im Hintergrund mit KI aktualisieren</div><div class="seg">${[[1,'Ein'],[0,'Aus']].map(([v,l])=>`<button class="${(E.auto!==false?1:0)===v?'on':''}" data-a="entAuto" data-k="${v}">${l}</button>`).join('')}</div><div class="small mut" style="margin-top:8px;line-height:1.45">Prüft Länder mit Einreise in den nächsten 6 Monaten alle 14 Tage (je Land ca. 3–5 ct).</div></div>`}
+ <div class="card" style="padding:14px;margin-top:10px"><div class="lab" style="margin-bottom:8px">Einreise im Hintergrund mit KI prüfen</div><div class="seg">${[[1,'Ein'],[0,'Aus']].map(([v,l])=>`<button class="${(E.auto!==false?1:0)===v?'on':''}" data-a="entAuto" data-k="${v}">${l}</button>`).join('')}</div><div class="small mut" style="margin-top:8px;line-height:1.45">Prüft Länder mit Einreise in den nächsten 6 Monaten alle 14 Tage (je Land ca. 3–5 ct).</div></div>`}
 Object.assign(window.KIA=window.KIA||{},{
  chkGo:(el)=>{UI.chkC=el.dataset.k;go(UI.tab,[...UI.stack,{k:'chk'}])},
  entRun:(el)=>entryRefresh(el.dataset.k,false),
@@ -6122,7 +6150,7 @@ function icsBuild(){const L=['BEGIN:VCALENDAR','VERSION:2.0','PRODID:-//Asien-Au
     ev({uid:'leg-'+st.id+'-'+j,d1:date,t1:fmtHM(t0),d2,t2:fmtHM(t1),sum,loc:I.from,desc,alarms:l.mode==='flight'?['-PT3H','-P1D']:['-PT2H']})}
    else ev({uid:'leg-'+st.id+'-'+j,allDay:1,d1:date,sum,loc:I.from,desc:desc+(desc?' · ':'')+'Abfahrtszeit noch offen',alarms:l.status==='gebucht'?['-P1D']:['-P'+P.days+'D']})});
   exOf(d.i).forEach(e=>{if(!e.planned)return;ev({uid:'ex-'+e.id,allDay:1,d1:e.planned,sum:`Ausflug: ${e.name}`,loc:e.lat!=null?`${e.name} (${(+e.lat).toFixed(5)}, ${(+e.lon).toFixed(5)})`:e.name,url:e.lat!=null?`https://www.google.com/maps/search/?api=1&query=${e.lat},${e.lon}`:'',desc:[e.note,e.gRating!=null?'Google ★ '+r1(e.gRating):''].filter(Boolean).join(' · ')})})});
- chkCountries().forEach(c=>chkList(c).forEach(x=>{if(S.chk?.[x.id]||x.due==null)return;const due=chkDue(c,x);if(!due)return;ev({uid:'chk-'+x.id,allDay:1,d1:iso(due),sum:`Frist: ${x.t}`,desc:[c==='_g'?'Vor der Reise':'Einreise '+country(c).name,x.h,x.l].filter(Boolean).join(' · '),url:x.l&&/^https?:/.test(x.l)?x.l:'',alarms:['-P'+P.days+'D','-P1D']})}));
+ chkCountries().forEach(c=>tdTasks().filter(o=>o.c===c&&!o.done&&!o.nodate&&!o.past).forEach(o=>{const x=Object.assign({},o.x,{t:o.t}),due=o.date;ev({uid:'chk-'+x.id,allDay:1,d1:iso(due),sum:`Frist: ${x.t}`,desc:[c==='_g'?'Vor der Reise':'Einreise '+country(c).name,x.h,x.l].filter(Boolean).join(' · '),url:x.l&&/^https?:/.test(x.l)?x.l:'',alarms:['-P'+P.days+'D','-P1D']})}));
  L.push('END:VCALENDAR');return {text:L.join('\r\n')+'\r\n',n}}
 async function icsExport(){const {text,n}=icsBuild();const name='Asien-Auszeit-2027.ics';const blob=new Blob([text],{type:'text/calendar;charset=utf-8'});
  try{const f=new File([blob],name,{type:'text/calendar'});if(navigator.canShare&&navigator.canShare({files:[f]})){await navigator.share({files:[f],title:'Asien-Auszeit 2027'});toast(`${n} Termine geteilt.`);return}}catch(e){if(e&&e.name==='AbortError')return}
@@ -6523,7 +6551,7 @@ Object.assign(window.KIA=window.KIA||{},{
 const dbgS=()=>{S.settings.debug=S.settings.debug||{on:false,target:'',date:''};return S.settings.debug};
 function dbgTarget(){const d=dbgS();if(!d.on||!d.target)return null;if(d.target.startsWith('C:')){const c=d.target.slice(2);const f=S.stages.find(s=>s.country===c);const p=f&&byId(f.placeId);return p&&p.lat!=null?{lat:p.lat,lon:p.lon,name:country(c).name}:null}const p=byId(d.target);return p&&p.lat!=null?{lat:p.lat,lon:p.lon,name:p.name}:null}
 function dbgSettings(){const d=dbgS();const ds=stagesDated().filter(x=>!x.gap);const end=ds.length?ds[ds.length-1].to:D0();
- const chips=[['Reisebeginn',iso(D0())],['Tag 5',iso(addDays(D0(),4))],['Tag 20',iso(addDays(D0(),19))],['Letzter Tag',iso(addDays(end,-1))]];
+ const chips=[['Vor der Reise',iso(addDays(D0(),-14))],['Reisebeginn',iso(D0())],['Tag 5',iso(addDays(D0(),4))],['Tag 20',iso(addDays(D0(),19))],['Letzter Tag',iso(addDays(end,-1))],['Nach der Reise',iso(addDays(end,3))]];
  const cs=[...new Set(S.stages.filter(s=>!s.gap).map(s=>s.country))];
  return `<div class="sec">Testmodus</div><div class="card" style="padding:14px"><div class="lab" style="margin-bottom:8px">Datum und Standort simulieren</div><div class="seg">${[[1,'Ein'],[0,'Aus']].map(([v,l])=>`<button class="${(d.on?1:0)===v?'on':''}" data-a="dbgOn" data-k="${v}">${l}</button>`).join('')}</div>
  ${d.on?`<div class="lab" style="margin:14px 0 8px">Heute ist</div><div style="display:flex;gap:8px;align-items:center"><input class="fld" id="dbgD" type="date" value="${esc(d.date||'')}" style="flex:1"><button class="btn sm gh" data-a="dbgDate" data-k="">echtes Datum</button></div>
@@ -12353,7 +12381,7 @@ function rqInfo(i){const d=stagesDated()[i];const st=S.stages[i];
  const ex=exOf(i).slice().sort((a,b)=>(a.planned||'9').localeCompare(b.planned||'9'));
  const E=ex.map(x=>({x,s:x.tt&&x.tt.status==='gebucht'?rqBk(x.tt):x.planned?'ohne':'offen'}));
  let free=[];try{free=d.nights>1?(steps(i)[3].free||[]):[]}catch(e){}
- let EN=null;try{const pv=rqPrev(i);if((pv<0||S.stages[pv].country!==st.country)&&entryOf(st.country)){const L=chkList(st.country);if(L.length)EN={dn:L.filter(x=>S.chk&&S.chk[x.id]).length,n:L.length}}}catch(e){}
+ let EN=null;try{const pv=rqPrev(i);if((pv<0||S.stages[pv].country!==st.country)&&entryOf(st.country)){const T=tdStat(st.country);EN={dn:T.d,n:T.n}}}catch(e){}
  const P=[U,W].filter(v=>v!=null);
  const done=P.every(v=>v!=='offen')&&!free.length&&E.every(e=>e.s!=='offen')&&(!EN||EN.dn===EN.n);
  const any=P.some(v=>v!=='offen')||E.some(e=>e.s==='gebucht'||e.s==='bezahlt')||!!(EN&&EN.dn>0);
@@ -12375,7 +12403,7 @@ function rqBandZ(sel,c){const ds=stagesDated().filter(d=>!d.gap&&S.stages[d.i].c
  <div class="rqbw z"><div class="rqbb z">${b}</div><span class="rqbub"></span></div><div class="rqzd"><span>${fmtD(ds[0].from)}</span><span>${fmtD(ds[ds.length-1].to)}</span></div>`}
 function rqTop(){const i=rqIdx();const R=stagesDated().filter(d=>!d.gap);const n0=R.filter(d=>rqInfo(d.i).lv<2).length;
  const lg=`<span class="rqlg"><b class="l2"></b>fertig</span><span class="rqlg"><b class="l1"></b>teils</span><span class="rqlg"><b class="l0"></b>offen</span>`;
- const ob=n0?`<button class="rqo" data-a="rqNextOpen" aria-label="Zur nächsten Etappe mit Offenem">${rqSt('offen',15)}${n0} offen</button>`:`<span class="rqo">${rqSt('bezahlt',15)}alles fertig</span>`;
+ const ob=n0?`<button class="rqo" data-a="rqNextOpen" aria-label="Zur nächsten Etappe mit Offenem">${rqSt('offen',15)}${n0} davon offen</button>`:`<span class="rqo">${rqSt('bezahlt',15)}alles fertig</span>`;
  return (RBQ.z?rqBandZ(i,RBQ.z):rqBandFull(i))}
 // ---------- Etappenkarte ----------
 function rqRow(o){return `<div class="rqr" role="button" ${o.a||''}><span class="rqt${o.w?' w':''}${o.e?' e':''}">${ic(o.icn,17)}</span><span class="sp"><span class="rqk${o.e?' e':''}">${o.t}</span>${o.s?`<span class="rqs">${o.s}</span>`:''}</span>${o.st?`<span class="rqsi">${rqSt(o.st)}</span>`:''}<span class="rqchv">${ic(o.ext?'ext':'chev',o.ext?15:16)}</span></div>`}
@@ -12389,7 +12417,7 @@ function rqTrRow(j,anreise,fk){const st=S.stages[j];const L=legsOf(st);const ds=
  return rqRow({icn:md[0],w:1,t,s,st:rqTrSt(j),a:fk?`data-a="rqFlip" data-k="${fk}"`:`data-a="sgGo" data-k="${st.id}" data-t="t"`})}
 // Kurzer Stand je Kategorie (für Leiste und Rückseite)
 function rqCats(i){const I=rqInfo(i);const {d,st}=I;const C=[];
- if(I.EN)C.push({k:'e',icn:'flag',lab:'Einreise',n:`${I.EN.dn}/${I.EN.n}`,st:I.EN.dn===I.EN.n?'bezahlt':'offen'});
+ if(I.EN)C.push({k:'e',icn:'flag',lab:'Einreise',n:I.EN.n?`${I.EN.dn}/${I.EN.n}`:'',st:I.EN.dn===I.EN.n?'bezahlt':'offen'});
  if(d.nights)C.push({k:'u',icn:'bed',lab:'Unterkunft',st:I.U});
  const ao=I.free.length||I.E.some(e=>e.s==='offen');C.push({k:'a',icn:'pin',lab:'Ausflüge',n:I.E.length?String(I.E.length):'',st:ao?'offen':I.E.length?(I.E.every(e=>e.s==='bezahlt'||e.s==='ohne')&&I.E.some(e=>e.s==='bezahlt')?'bezahlt':I.E.some(e=>e.s==='gebucht'||e.s==='bezahlt')?'gebucht':'ohne'):'ohne'});
  if(I.nx>=0){const L=legsOf(S.stages[I.nx]);C.push({k:'t',icn:L.length?(MODES[L[0].mode]||MODES.car)[0]:'walk',lab:'Weiterreise',w:1,st:I.W})}
@@ -12401,7 +12429,7 @@ function rqHd(i,on){const I=rqInfo(i);const {d,st}=I;const c=st.country;const no
 function rqCard(i){const I=rqInfo(i);const {d,st}=I;const c=st.country;const no=stageNo()[st.id];
  const hd=rqHd(i);let h='';
  if(rqPrev(i)<0&&legsOf(st).length)h+=rqSec('Anreise',rqTrRow(i,true,'ta'));
- if(I.EN)h+=rqSec('Einreise',rqRow({icn:'flag',t:`Einreise ${esc(country(c).name)}`,s:`${I.EN.dn} von ${I.EN.n} erledigt`,st:I.EN.dn===I.EN.n?'bezahlt':'offen',a:'data-a="rqFlip" data-k="e"'}));
+ if(I.EN)h+=rqSec('Einreise',rqRow({icn:'flag',t:`Einreise ${esc(country(c).name)}`,s:I.EN.n?`${I.EN.dn} von ${I.EN.n} erledigt`:'nichts zu erledigen',st:I.EN.dn===I.EN.n?'bezahlt':'offen',a:'data-a="rqFlip" data-k="e"'}));
  if(d.nights){const y=st.stay||{};const v=y.name?eurOf(y):null;
   h+=rqSec('Unterkunft',y.name?rqRow({icn:'bed',t:esc(y.name),s:`${nN(d.nights)}${v!=null?' · '+eur(v):''}`,st:I.U,a:'data-a="rqFlip" data-k="u"'})
    :rqRow({icn:'bed',e:1,t:'noch keine',s:'eintragen oder Vorschläge holen',st:'offen',a:'data-a="rqFlip" data-k="u"'}))}
@@ -12458,7 +12486,7 @@ function rqView(){const ds=stagesDated();const R=ds.filter(d=>!d.gap);
  if(RBQ.z&&!R.some(d=>S.stages[d.i].country===RBQ.z))RBQ.z=null;
  const btn=`<div class="rthb" style="display:flex;gap:4px"><button class="ib" data-a="rqView" data-k="karte" aria-label="Karte">${ic('map',20)}</button><button class="ib" data-a="rqMenu" aria-label="Mehr">${ic('more',20)}</button></div>`;
  const n0=R.filter(d=>rqInfo(d.i).lv<2).length;
- const mo=n0?`<button class="rqmo" data-a="rqNextOpen" aria-label="Zur nächsten Etappe mit Offenem">${n0} offen ${ic('chev',13,2.4)}</button>`:`<span class="rqmok">alles fertig</span>`;
+ const mo=n0?`<button class="rqmo" data-a="rqNextOpen" aria-label="Zur nächsten Etappe mit Offenem">${n0} davon offen ${ic('chev',13,2.4)}</button>`:`<span class="rqmok">alles fertig</span>`;
  let h=head('Route',[`${fmtD(R[0].from)} – ${fmtD(R[R.length-1].to)}`,`${R.length} Etappen`,mo],btn);
  h+=`<div id="rqtop">${rqTop()}</div><div class="rqcw" id="rqcw">${rqFace(rqIdx())}</div>`;
  return h}
@@ -12815,7 +12843,7 @@ vStage=(v0=>function(i){let h=v0.apply(this,arguments);const top=UI.stack[UI.sta
 function entBoxes(c){const en=entryOf(c);const v=visaOf(c);const V=S.chkLive&&S.chkLive[c];const busy=UI.entBusy&&UI.entBusy.has(c);
  const ds=stagesDated().filter(x=>!x.gap&&x.country===c);const days=ds.length?Math.round((ds[ds.length-1].to-ds[0].from)/864e5)+1:0;
  const rows=[en?sgGr('Einreise',`${dl(en.date)}${en.place?' · '+esc(en.place.name):''}`,`data-a="stDates" data-k="${ds[0]?ds[0].i:0}"`):'',
-  days?apInfoKV('Aufenthalt',`${days} Tage${v?` · ${esc(v[1])}${v[0]?' bis '+v[0]+' Tage':''}`:''}`):'',
+  days?apInfoKV('Aufenthalt',`${days} Tage${v?` · ${esc(tdVisa(v))}`:''}`):'',
   apInfoKV('KI-Prüfung',busy?'<span class="spin"></span> prüft gerade …':V?`geprüft ${fmtD(new Date(V.ts))}${V.n?` · ${V.n} Änderung${V.n>1?'en':''}`:' · aktuell'}`:'noch nicht mit aktuellen Quellen geprüft'),
   V&&V.note?apInfo(esc(V.note)):'',!aiKey()?apInfo('Für die KI-Prüfung einen Claude-Schlüssel in den Einstellungen eintragen.'):''];
  return apBox('Einreise',rows)}
@@ -13037,7 +13065,7 @@ rqView=function(){const ds=stagesDated();const R=ds.filter(d=>!d.gap);
  if(RBQ.z&&!R.some(d=>S.stages[d.i].country===RBQ.z))RBQ.z=null;
  const btn=`<div class="rthb" style="display:flex;gap:4px"><button class="ib" data-a="rqView" data-k="karte" aria-label="Karte">${ic('map',20)}</button><button class="ib" data-a="rqMenu" aria-label="Mehr">${ic('more',20)}</button></div>`;
  const n0=R.filter(d=>rqInfo(d.i).lv<2).length;
- const mo=n0?`<button class="rqmo" data-a="rqNextOpen" aria-label="Zur nächsten Etappe mit Offenem">${n0} offen ${ic('chev',13,2.4)}</button>`:`<span class="rqmok">alles fertig</span>`;
+ const mo=n0?`<button class="rqmo" data-a="rqNextOpen" aria-label="Zur nächsten Etappe mit Offenem">${n0} davon offen ${ic('chev',13,2.4)}</button>`:`<span class="rqmok">alles fertig</span>`;
  let h=head('Route',[`${fmtD(R[0].from)} – ${fmtD(R[R.length-1].to)}`,`${R.length} Etappen`,mo],btn);
  // Zeitstrahl im Kopf (H1): unter Datum und Etappen, vor der Trennlinie des Kopfs
  h=h.replace(/<\/div>$/,`<div id="rqtop" class="rqhtop">${rqTop()}</div></div>`);
@@ -15340,8 +15368,8 @@ Object.assign(window.KIA,{gsWifi:()=>gsWifiSheet(),gswSet:(el)=>{try{localStorag
 // ==== 0.93_61 · Einstellungen in Gruppen, Suche, Einrichtungsassistent ====
 // Erste Ebene: Gruppen mit aktuellem Stand · zweite Ebene: die bisherigen Bereiche. Inhalte kommen unverändert aus vSettings.
 const EZG=[
- {k:'reise',t:'Reise',ic:'globe',secs:['Reise'],c:0,d:'Reisende, Checklisten, Reisebeginn, Budget, Währungen'},
- {k:'erin',t:'Erinnerungen',ic:'clock',secs:['Erinnerungen'],c:0,d:'Fälliges beim Start, Einreise-Checklisten und Reisehinweise'},
+ {k:'reise',t:'Reise',ic:'globe',secs:['Reise'],c:0,d:'Reisende, To-dos, Reisebeginn, Budget, Währungen'},
+ {k:'erin',t:'Erinnerungen',ic:'clock',secs:['Erinnerungen'],c:0,d:'Fälliges beim Start, Einreise und Reisehinweise'},
  {k:'trf',t:'Transfers',ic:'trf',secs:['Transfers'],c:0,d:'Was euch wichtiger ist · automatisch neu ermitteln'},
  {k:'dar',t:'Darstellung',ic:'sun',secs:['Darstellung'],c:1,d:'Hell oder dunkel, Schrift, Hintergrund · nur dieses Gerät'},
  {k:'ki',t:'KI und Dienste',ic:'spark',secs:['KI und Dienste'],c:1,d:'Claude, Google, Tripadvisor, Preise und Prüfungen · Schlüssel bleiben auf diesem Gerät'},
@@ -17136,7 +17164,7 @@ function duSheet(id){const x=duGet(id);if(!x){closeSheet();return}const s=duSt(x
  const inf=x.cc?`<div class="card dui"><b>${esc(x.info)}</b>${x.h?`<span>${esc(x.h)}</span>`:''}</div>`:'';
  const F=[];if(x.who||x.cu)F.push(fld('duN',x.who?'Für wen':'Bezeichnung',x.r.n||'',{ph:x.who?x.sub||'Name':'z. B. Mietwagen-Vollmacht',half:x.ex?1:0,attr:`data-du="n" data-k="${esc(id)}"`}));if(x.ex)F.push(fld('duE','Gültig bis',x.r.exp||'',{type:'date',half:F.length?1:0,attr:`data-du="exp" data-k="${esc(id)}"`}));
  const R=[];if(x.l)R.push(`<a class="y1i" href="${esc(x.l)}" target="_blank" rel="noopener">${gxI('link')}<span class="sp"><b>Offizielle Seite</b><small>${esc(x.l.replace(/^https?:\/\/(www\.)?/,'').replace(/\/.*$/,''))}</small></span>${gxCh()}</a>`);
- if(x.chk&&!x.free)R.push(`<button class="y1i" ${dcAct('duChk',{k:id})}>${gxI('check')}<span class="sp"><b>${st?'Wieder offen':'Als erledigt markieren'}</b><small>gilt auch in der Checkliste</small></span></button>`);
+ if(x.chk&&!x.free)R.push(`<button class="y1i" ${dcAct('duChk',{k:id})}>${gxI('check')}<span class="sp"><b>${st?'Wieder offen':'Als erledigt markieren'}</b><small>gilt auch in den To-dos</small></span></button>`);
  if(x.cu)R.push(`<button class="y1i" ${dcAct('duDel',{k:id})}>${gxI('trash','wn')}<span class="sp"><b>Löschen</b><small>Unterlage samt Dokumenten</small></span></button>`);
  else if(!x.free)R.push(`<button class="y1i" ${dcAct('duOff',{k:id})}>${gxI(x.r.off?'undo':'minus')}<span class="sp"><b>${x.r.off?'Doch nötig':'Nicht nötig'}</b><small>${x.r.off?'wieder als fehlend zählen':'zählt dann nicht mehr als fehlend'}</small></span></button>`);
  sheet(`<div class="sht" data-dusheet="${esc(id)}">${esc(x.nm)}</div><div class="mut" style="margin:4px 0 12px">${esc(s.s)}${x.en?' · Einreise '+dl(pd(x.en)):''}</div>${inf}${F.length?`<div class="${F.length>1?'frow':''} duf">${F.join('')}</div>`:''}
@@ -17226,7 +17254,7 @@ function dcArea(v){const R=dcData();const X=dcX();const G=(v==='h'?R.H:v==='t'?R
  if(zk.length&&F==='a')h+=gxHd('Kein Dokument nötig',gxNote('antippen zum Ändern'))+gxList(dcEnts(zk.map(k=>dcG(R,k))),'dcz'+v,{n:5});
  return h}
 function dcPapers(){const R=dcData();const U=R.U;const n=R.n.u,m=R.m.u;const meta=[n===1?'1 Dokument':n?n+' Dokumente':'noch keine Dokumente',m?`${m} ${m===1?'fehlt':'fehlen'}`:''].filter(Boolean).join(' · ');
- return gxPage('Reiseunterlagen',[meta],'pass')+gxHd('Für die ganze Reise')+`<div class="card x9dl">${U.g.map(duRow).join('')}<button class="x9add" data-a="duNew">${ic('plus',15,2.2)}Weitere Unterlage</button></div>`+(U.c.length?gxHd('Einreise je Land',gxNote('aus eurer Checkliste'))+`<div class="card x9dl">${U.c.map(duRow).join('')}</div>`:'')
+ return gxPage('Reiseunterlagen',[meta],'pass')+gxHd('Für die ganze Reise')+`<div class="card x9dl">${U.g.map(duRow).join('')}<button class="x9add" data-a="duNew">${ic('plus',15,2.2)}Weitere Unterlage</button></div>`+(U.c.length?gxHd('Einreise je Land',gxNote('aus euren To-dos'))+`<div class="card x9dl">${U.c.map(duRow).join('')}</div>`:'')
  +`<div class="x9nt dcnt">Gespeichert auf dem Handy, Abgleich zum zweiten Handy nur verschlüsselt. In der Sicherungsdatei sind diese Dokumente nicht enthalten, weil sie unverschlüsselt ist.</div>`}
 // Suche über alle Dokumente: Name, Hotel, Strecke, Anbieter, Buchungscode, Land
 function dcFind(q){const R=dcData();const W=q.toLowerCase().split(/\s+/).filter(Boolean);const hit=t=>{const x=t.toLowerCase();return W.every(w=>x.includes(w))};const L=[];
@@ -17692,7 +17720,7 @@ Object.assign(KIA,{
 // ==================================================================================================
 Object.assign(IC,{zmgrid:'<rect x="4" y="4" width="6.6" height="6.6" rx="1.8"/><rect x="13.4" y="4" width="6.6" height="6.6" rx="1.8"/><rect x="4" y="13.4" width="6.6" height="6.6" rx="1.8"/><rect x="13.4" y="13.4" width="6.6" height="6.6" rx="1.8"/>'});
 const ZM_G=[
- ['Öffnen','',[['img','Medien','page','media'],['clip','Dokumente','page','docs'],['list','Checklisten','page','chk'],['gear','Einstellungen','page','settings']]],
+ ['Öffnen','',[['img','Medien','page','media'],['clip','Dokumente','page','docs'],['list','To-dos','page','offen'],['gear','Einstellungen','page','settings']]],
  ['Hinzufügen','p',[['book','Einlesen','plusBk'],['cam','Foto','shAuto'],['pin','Ort','addPlace'],['wallet','Ausgabe','expense']]],
  // wischbar, drei sind sichtbar; SOS steht fest daneben
  ['Unterwegs','',[['st','Etappe','zmStage'],['map','Karte','zmMap'],['sun','Wetter','zmWx'],['tr','Übersetzen','ueOpen'],['car','Taxi','zmTaxi'],['trf','Umrechnen','conv'],['food','Essen','rsNear']],['alert','SOS','nfOpen','','e']]];
@@ -17822,7 +17850,7 @@ render=(r0=>function(){const r=r0.apply(this,arguments);try{if(!$('#map'))docume
 // ==================================================================================================
 IC.filt='<path d="M4 6.5h16M7 12h10M10.2 17.5h3.6"/>';
 // ---------- Menü: Symbole innerhalb der Kategorie per langem Drücken verschieben (Reihenfolge nur auf diesem Handy) ----------
-const ZM_OK='auszeit27_zmord';const zmOrd=()=>{try{return JSON.parse(localStorage.getItem(ZM_OK)||'{}')||{}}catch(e){return {}}};const zmKey=e=>e.dataset.zm+(e.dataset.zk?':'+e.dataset.zk:'');
+const ZM_OK='auszeit27_zmord';const zmOrd=()=>{try{return JSON.parse((localStorage.getItem(ZM_OK)||'{}').replace(/page:chk"/g,'page:offen"'))||{}}catch(e){return {}}};const zmKey=e=>e.dataset.zm+(e.dataset.zk?':'+e.dataset.zk:'');
 {const z0=zmH;zmH=function(){const h=z0.apply(this,arguments);const O=zmOrd();if(!Object.keys(O).length)return h;const t=document.createElement('template');t.innerHTML=h;
  t.content.querySelectorAll('.zmg,.zms').forEach((b,n)=>{const o=O[n];if(!Array.isArray(o))return;const L=[...b.children];const ix=(e,i)=>{const k=o.indexOf(zmKey(e));return k<0?1e3+i:k};L.map((e,i)=>({e,k:ix(e,i)})).sort((a,c)=>a.k-c.k).forEach(x=>b.appendChild(x.e))});return t.innerHTML}}
 let ZD=null;
@@ -17901,7 +17929,7 @@ WAS DIE APP KENNT
 - Ausflüge: Sehenswürdigkeiten, Touren, Kurse, Strände, Märkte → addEx. Auch Kochkurse und Food-Touren.
 - Restaurants: eigene Liste je Etappe, auch Cafés, Bars, Garküchen → addFood, niemals addEx.
 - Ideen: gemerkte Orte ohne Etappe. Passt eine zur Frage, nimm sie zuerst, mit genau diesem Namen.
-- Checklisten: allgemein und je Land. Ausgaben und Budget: Budgetwerte rechnet die App selbst.
+- To-dos: eine Seite mit allen offenen Aufgaben (vor dem Abflug und je Land) und Buchungen, dazu der Reiter „Gut zu wissen“ mit Regeln je Land. chkAdd legt eine neue Aufgabe an. Ausgaben und Budget: Budgetwerte rechnet die App selbst.
 - Dokumente, Fotos und Reisefilm, Wetter, Karte, Übersetzer (Text, Foto, Live), Taxi-Anzeige, Umrechner, SOS → open.
 
 TYPISCHE WÜNSCHE
@@ -17914,7 +17942,7 @@ Ganz am Ende genau ein Block, höchstens 8 Einträge, etappe = Nummer aus E…, 
 {"type":"exDate","ex":"ID","date":"YYYY-MM-DD"},{"type":"exTime","ex":"ID","time":"HH:MM"},{"type":"exDel","ex":"ID"},
 {"type":"nights","etappe":14,"nights":ZAHL},{"type":"addStage","nach":14,"name":"Ort","country":"TH","lat":ZAHL,"lon":ZAHL,"nights":ZAHL},{"type":"moveStage","etappe":14,"nach":12},{"type":"delStage","etappe":14},
 {"type":"legMode","etappe":14,"teil":1,"mode":"car|bus|train|boat|flight"},
-{"type":"chkAdd","country":"VN oder _g","text":"neuer Punkt"},{"type":"chkDone","country":"VN oder _g","text":"Wortlaut aus der Checkliste"},
+{"type":"chkAdd","country":"VN oder _g","text":"neuer Punkt"},{"type":"chkDone","country":"VN oder _g","text":"Titel der Aufgabe"},
 {"type":"exp","amt":ZAHL,"cur":"THB","cat":"Essen & Trinken","txt":"kurz","date":"YYYY-MM-DD"},{"type":"know","text":"kurzer Merksatz über die Reisenden"},
 {"type":"search","was":"fahrt","ex":"ID","start":true},{"type":"search","was":"hotel|transfer|ausflug|restaurant","etappe":14,"wunsch":"nahe Strand, ruhig","max":ZAHL in Euro (Hotel je Nacht, Ausflug je Person),"start":true},{"type":"take","was":"hotel|transfer|ausflug|restaurant","etappe":14,"nr":2},{"type":"take","was":"fahrt","ex":"ID","nr":1},
 {"type":"open","ziel":"etappe|wetter|karte|dokumente|checkliste|medien|geld|ausgabe|einlesen|uebersetzen|umrechnen|taxi|sos","etappe":14}]</aktionen>
@@ -17972,10 +18000,10 @@ const kcBk=st=>!!st&&((st.stay&&st.stay.status==='gebucht')||(st.legs||[]).some(
 // Probelauf wie tryStages, ohne etwas zu ändern: verschiebt der Vorschlag ein fixiertes Datum?
 const kcTry=mut=>{try{const c=S.stages.map(x=>({...x}));mut(c);const g=fillGaps(c.map(x=>({...x})));return g.order||!pinCheck(c)?'':'würde fixierte Termine verschieben'}catch(e){return ''}};
 const kcDays=a=>{const d=stagesDated()[a.stage];if(!d)return [];const L=rsStageDays(a.stage).map(iso);if(a.type==='addEx'&&d.nights)L.push(iso(d.to));return L};
-const kcChkI=a=>{const L=chkList(a.country)||[];const t=plNorm(a.text||'');return t.length<4?null:L.find(x=>plNorm(x.t)===t)||L.find(x=>{const y=plNorm(x.t);return y.includes(t)||t.includes(y)})||null};
+const kcChkI=a=>{const L=chkList(a.country)||[];const t=plNorm(a.text||'');const T=t.length<4?null:tdTasks().find(o=>plNorm(o.t)===t)||tdTasks().find(o=>o.c===a.country&&(plNorm(o.t).includes(t)||t.includes(plNorm(o.t))));if(T)return T.x;return t.length<4?null:L.find(x=>plNorm(x.t)===t)||L.find(x=>{const y=plNorm(x.t);return y.includes(t)||t.includes(y)})||null};
 const kcKm=a=>{const b=rsBase(a.stage),l=a.ll||(typeof a.lat==='number'&&typeof a.lon==='number'?a:null);return b&&l?hav(b,l):null};
 // Sprungziele in der App für „open“
-const KC_OP={hotel:['bed','Unterkunft suchen','hotels'],transfer:['route','Verbindungen vergleichen','conn'],ausflug:['pin','Ausflüge suchen','exfind'],restaurant:['food','Restaurants suchen','rsfind'],etappe:['map','Etappe öffnen','st'],wetter:['sun','Wetter ansehen','wx'],karte:['map','Karte öffnen','zmMap'],dokumente:['clip','Dokumente öffnen','page:docs'],checkliste:['list','Checklisten öffnen','page:chk'],medien:['img','Medien öffnen','page:media'],geld:['wallet','Geld öffnen','tab:geld'],ausgabe:['wallet','Ausgabe erfassen','expense'],einlesen:['book','Buchung einlesen','plusBk'],uebersetzen:['globe','Übersetzer öffnen','ueOpen'],umrechnen:['trf','Umrechner öffnen','conv'],taxi:['car','Taxi-Anzeige öffnen','zmTaxi'],sos:['alert','SOS öffnen','nfOpen']};
+const KC_OP={hotel:['bed','Unterkunft suchen','hotels'],transfer:['route','Verbindungen vergleichen','conn'],ausflug:['pin','Ausflüge suchen','exfind'],restaurant:['food','Restaurants suchen','rsfind'],etappe:['map','Etappe öffnen','st'],wetter:['sun','Wetter ansehen','wx'],karte:['map','Karte öffnen','zmMap'],dokumente:['clip','Dokumente öffnen','page:docs'],checkliste:['list','To-dos öffnen','page:offen'],medien:['img','Medien öffnen','page:media'],geld:['wallet','Geld öffnen','tab:geld'],ausgabe:['wallet','Ausgabe erfassen','expense'],einlesen:['book','Buchung einlesen','plusBk'],uebersetzen:['globe','Übersetzer öffnen','ueOpen'],umrechnen:['trf','Umrechner öffnen','conv'],taxi:['car','Taxi-Anzeige öffnen','zmTaxi'],sos:['alert','SOS öffnen','nfOpen']};
 const kcOpK=a=>KC_OP[String(a.ziel||'').toLowerCase().replace('ü','ue')]||KC_OP.etappe;
 function kcJump(a){kcFix(a);const k=kcOpK(a)[2];let i=S.stages[a.stage]?a.stage:kiFocusStage();const st=S.stages[i];
  if(['hotels','conn','exfind','rsfind'].includes(k)){if(!st)return;UI.hc=UI.ec=UI.rc=null;return go('ki',[Object.assign({k,sid:st.id},k==='conn'?{j:0}:{})])}
@@ -18002,12 +18030,12 @@ function kcInfo(a){kcFix(a);const no=stageNo();const st=S.stages[a.stage],af=S.s
  const km=()=>{const k=kcKm(a);return k==null||k<1?'':`${k<10?k.toLocaleString('de-DE',{maximumFractionDigits:1}):Math.round(k)}\u00a0km`};const wt=a.time?a.time+'\u00a0Uhr':'';
  switch(a.type){case 'addEx':return R('pin',a.name,'Ausflug',E(st),km(),[dt(a.date),wt].filter(Boolean).join(' '));
   case 'addFood':return R('food',a.name,a.cu||'Restaurant',E(st),km(),[dt(a.date),a.meal&&RS_MEAL[a.meal]?RS_MEAL[a.meal][1]:wt].filter(Boolean).join(' '));
-  case 'chkDone':return R('check',(kcChkI(a)||{}).t||a.text,'Checkliste','als erledigt abhaken');case 'know':return R('spark',a.text,'merken','gilt für alle Chats');
+  case 'chkDone':return R('check',(kcChkI(a)||{}).t||a.text,'To-do','als erledigt abhaken');case 'know':return R('spark',a.text,'merken','gilt für alle Chats');
   case 'search':{const D=KC_SR[a.was];const kc=kcCost(a.was).t,bk=kcBooked(a.was,st)?'schon gebucht':'';if(a.was==='fahrt')return R(D.ic,`Fahrt zu ${(x||{}).name||'Ausflug'} suchen`,E(st),kc);return R(D.ic,`${D.n} ${a.was==='transfer'?'vergleichen':'suchen'}`,E(st),a.wunsch,+a.max>0?`bis ${Math.round(+a.max)}\u00a0€`:'',bk,kc)}
   case 'take':{const tx=kcTkX(a);if(!tx||!st)return R(KC_SR[a.was].ic,KC_SR[a.was].n1,E(st));const v=kcResV(a.was,st,tx,a.ex);return R(v.ic||KC_SR[a.was].ic,v.t,KC_SR[a.was].n1,E(st),v.p&&v.p!=='–'?v.p+(v.ps?' '+v.ps:''):'')}
   case 'open':return R(kcOpK(a)[0],kcOpK(a)[1],/^(hotels|conn|exfind|rsfind|st|wx)$/.test(kcOpK(a)[2])?E(st||S.stages[kiFocusStage()]):'');case 'nights':return R('bed',st?`${pname(st)}: ${st.nights} → ${nN(a.nights)}`:'Nächte ändern',st?`Etappe ${no[st.id]}`:'','spätere Etappen verschieben sich');
   case 'exDate':return R('cal',x?x.name:'Ausflug',`${x&&x.planned?dt(x.planned):'ohne Tag'} → ${dt(a.date)}`);case 'exTime':return R('clock',x?x.name:'Ausflug',`Uhrzeit ${x&&x.time?x.time+' → ':''}${a.time||''}`,x?dt(x.planned):'');
-  case 'exDel':return R('minus',x?x.name:'Ausflug','aus dem Plan nehmen','bleibt als Idee');case 'chkAdd':return R('list',a.text,'Checkliste',a.country==='_g'?'Allgemein':(country(a.country)||{}).name||a.country);
+  case 'exDel':return R('minus',x?x.name:'Ausflug','aus dem Plan nehmen','bleibt als Idee');case 'chkAdd':return R('list',a.text,'neues To-do',a.country==='_g'?'Allgemein':(country(a.country)||{}).name||a.country);
   case 'legMode':{const l=st?legsOf(st)[a.leg||0]:null;return R((MODES[a.mode]||MODES.car)[0],`${modeLabel(l&&l.mode)} → ${modeLabel(a.mode)}`,st?`${trLabel(st,a.leg||0)} nach ${pname(st)}`:'Transfer')}
   case 'addStage':return R('plus',a.name,'neue Etappe',nN(+a.nights||0),af?'nach '+pname(af):'');case 'moveStage':return R('mvto',(st?pname(st):'Etappe')+' verschieben',st?`Etappe ${no[st.id]}`:'',af?'künftig nach '+pname(af):'');
   case 'delStage':return R('trash',(st?pname(st):'Etappe')+' entfernen',st?`Etappe ${no[st.id]}`:'',st?nN(st.nights):'');
@@ -18185,7 +18213,7 @@ function kcHist(){const me=kcId(),A=kcL().filter(kcHasQ).sort((a,b)=>(b.ts||0)-(
  sheet(`<div class="sht">Frühere Chats</div>${A.length?kcCard('','',`<div class="kcrs">${A.map(row).join('')}</div>`):'<div class="card"><div class="empty small">Noch keine Chats.</div></div>'}<div class="rdhint">${gsOn()?'Alle Geräte im Abgleich sehen diese Chats. Löschen gilt überall.':'Die Chats liegen auf diesem Gerät. Mit dem Geräte-Abgleich (Einstellungen) sehen sie auch eure anderen Geräte.'} Sie stehen auch in der Sicherungsdatei. Die letzten 25 werden aufgehoben.</div>`)}
 function kcPic(){const f=document.createElement('input');f.type='file';f.accept='image/*';f.onchange=async()=>{const x=f.files&&f.files[0];if(!x)return;try{const parts=(await bkImgParts(x)).slice(0,3);const im=new Image();im.src='data:image/jpeg;base64,'+parts[0];await im.decode();const k=Math.min(1,150/Math.max(im.width,im.height));const c=document.createElement('canvas');c.width=Math.max(1,Math.round(im.width*k));c.height=Math.max(1,Math.round(im.height*k));c.getContext('2d').drawImage(im,0,0,c.width,c.height);UI.kcAtt={parts,th:c.toDataURL('image/jpeg',.6)};if(sheetOpen())closeSheet();kcBar();setTimeout(()=>{const t=$('#kiq');if(t)t.focus()},250)}catch(e){toast('Bild ging nicht: '+esc(e.message||e))}};f.click()}
 function kcChkOpen(sc){if(!aiChkOf(sc)){UI.kiScope=sc;return go('ki',[])}const M=aiChatLoad();const l=M[M.length-1];if(!(l&&l.chk===sc)){kcNew();kcSay(kcId(),{role:'assistant',content:'',chk:sc})}UI.kiScope=sc;UI.kcScr=1;go('ki',[]);window.scrollTo(0,0)}
-function kcGoA(a,mi,j){kcFix(a);if(!a)return;if(a.type==='open')return kcJump(a);if((a.type==='addEx'||a.type==='addFood')&&!a.st)return kcEd(mi,j);if(a.type==='addFood'&&rsById(a.rid))return rsDet(a.rid);if(a.type==='addEx'&&a.rid&&byId(a.rid))return zmRun('place',a.rid);if(a.type==='know')return kcWis();if(a.type==='chkDone')return zmRun('page','chk');if(a.type==='exp'){zmRun('tab','geld');return}if(a.type==='chkAdd'){zmRun('page','chk');return}
+function kcGoA(a,mi,j){kcFix(a);if(!a)return;if(a.type==='open')return kcJump(a);if((a.type==='addEx'||a.type==='addFood')&&!a.st)return kcEd(mi,j);if(a.type==='addFood'&&rsById(a.rid))return rsDet(a.rid);if(a.type==='addEx'&&a.rid&&byId(a.rid))return zmRun('place',a.rid);if(a.type==='know')return kcWis();if(a.type==='chkDone')return zmRun('page','offen');if(a.type==='exp'){zmRun('tab','geld');return}if(a.type==='chkAdd'){zmRun('page','offen');return}
  let i=-1;if(a.type==='addStage')i=a.st==='ok'?S.stages.findIndex(s=>plNorm(pname(s))===plNorm(a.name)):a.after;else if(a.sid)i=a.stage;else if(a.ex){const p=byId(a.ex);i=p?exStageIdx(p):-1}
  if(i>=0&&S.stages[i])zmRun('stage',String(i));else toast('Dazu gibt es keine Etappe mehr.')}
 Object.assign(window.KIA=window.KIA||{},{
@@ -18270,8 +18298,8 @@ function kcIdeas(){kiSync();const sc=aiScope(),fs=UI.kiScope==='s'?S.stages[kiFo
  add('Fahrten zu Ausflügen',fx.sort((a,b)=>a.p.planned<b.p.planned?-1:1).slice(0,4).map(({p,i})=>({ic:'car',t:p.name.replace(/\s*\((?=.{18,}\)).*?\)\s*/g,' ').trim(),s:`${E({st:S.stages[i]})} · ${dl(pd(p.planned))}${cT('fahrt')}`,f:'fahrt',i,ex:p.id})));
  const fr=I.map(o=>({o,n:o.d.nights>1?freeDays(o.i,o.d).length:0})).filter(x=>x.n);
  add('Planen',[...fr.slice(0,3).map(({o,n})=>({ic:'pin',t:`Ausflüge in ${P(o)} suchen`,s:`${E(o)} · ${n===1?'1 freier Tag':n+' freie Tage'}${cT('ausflug')}`,f:'ausflug',i:o.i})),...I.filter(o=>o.d.nights&&!rsN(o.i)).slice(0,2).map(o=>({ic:'food',t:`Restaurants in ${P(o)} suchen`,s:`${E(o)} · noch keine gemerkt${cT('restaurant')}`,f:'restaurant',i:o.i})),...fr.slice(0,1).map(({o})=>({ic:'cal',t:`Plane uns einen freien Tag in ${P(o)}`,s:'mit Uhrzeiten und Essen',i:o.i}))]);
- const c=S.countries.find(c=>(sc==='all'||c.id===sc)&&I.some(o=>o.st.country===c.id)&&chkList(c.id).some(x=>!(S.chk||{})[x.id]));
- add('Prüfen und fragen',[{ic:'shield',t:sc==='all'?'Reise prüfen':`${country(sc).name} prüfen`,s:'Fehler, Warnungen und Tipps',task:'check'},{ic:'cal',t:'Was ist als Nächstes zu buchen?',i:fs?I[0]&&I[0].i:null},c?{ic:'flag',t:`Was fehlt für die Einreise nach ${c.name}?`,s:`${chkList(c.id).filter(x=>(S.chk||{})[x.id]).length} von ${chkList(c.id).length} erledigt`}:null,{ic:'wallet',t:'Liegen wir im Budget?'},{ic:'clip',t:'Was sollten wir einpacken?',s:'passend zu Wetter und Route'}].filter(Boolean));
+ const c=S.countries.find(c=>(sc==='all'||c.id===sc)&&I.some(o=>o.st.country===c.id)&&tdTasks().some(x=>x.c===c.id&&!x.done));
+ add('Prüfen und fragen',[{ic:'shield',t:sc==='all'?'Reise prüfen':`${country(sc).name} prüfen`,s:'Fehler, Warnungen und Tipps',task:'check'},{ic:'cal',t:'Was ist als Nächstes zu buchen?',i:fs?I[0]&&I[0].i:null},c?{ic:'flag',t:`Was fehlt für die Einreise nach ${c.name}?`,s:`${tdStat(c.id).d} von ${tdStat(c.id).n} erledigt`}:null,{ic:'wallet',t:'Liegen wir im Budget?'},{ic:'clip',t:'Was sollten wir einpacken?',s:'passend zu Wetter und Route'}].filter(Boolean));
  return G}
 const kcIdT=()=>{const G=kcIdeas();const g=n=>(G.find(x=>x.g===n)||{L:[]}).L;const B=g('Buchen'),P=g('Planen');const L=[...g('Heute'),B.find(x=>x.f==='hotel'),B.find(x=>x.f==='transfer'),P.find(x=>x.f==='ausflug'),P.find(x=>x.f==='restaurant'),...g('Prüfen und fragen').slice(1)].filter(Boolean);return L.slice(0,5)};
 const kcIdR=(x,n)=>`<div class="kcr">${kcRow(kcI(x.ic,'ki'),esc(x.t),esc(x.s||''),`data-a="kcIdGo" data-k="${n}"`)}</div>`;
@@ -18296,6 +18324,168 @@ const kcTkX=a=>{kcFix(a);const st=S.stages[a.stage];return st&&KC_SR[a.was]?kcRe
 const KC_MK={hotel:'hotels',transfer:'conn',ausflug:'ex',restaurant:'rs'};
 function kcAskC(k,f,bk){const c=kcCost(k);if(c.v<=KC_MAX&&!bk)return f();UI.kcYes=f;sheet(`<div class="sht">${KC_SR[k].n} suchen?</div>${bk?`<div class="mut" style="margin:4px 0 14px;line-height:1.5">${k==='hotel'?'Die Unterkunft':'Der Transfer'} dieser Etappe ist schon gebucht. Die Suche zeigt nur Alternativen, eure Buchung bleibt.</div>`:''}<div class="card" style="padding:0 14px 14px;margin-bottom:14px">${KC_MK[k]?kmodSeg(KC_MK[k]):`<div class="mut" style="padding-top:14px">${esc(kcHintC(k))}</div>`}</div>${btns(`<button class="btn ki" style="flex:1" data-a="kcYes">Suchen</button>`,`<button class="btn gh" data-a="closeSheet0">Abbrechen</button>`)}`)}
 Object.assign(window.KIA,{kcYes:()=>{const f=UI.kcYes;UI.kcYes=null;closeSheet();if(f)setTimeout(f,240)}});
+// ===================== 0.94_22 · To-dos auf einer Seite =====================
+// Die Checklisten mischen Aufgaben, Regeln und Doppeltes. Hier wird sortiert:
+// a = Aufgabe zum Abhaken · r = Regel zum Nachlesen · d = doppelt (steht schon bei einer anderen Aufgabe) · x = für die Reise unpassend
+// Eintrag: [Art, Titel, Unterzeile, Frist in Tagen (vor Abflug bzw. Einreise), Thema, Kurzname]
+const TD_B={
+ g1:['a','Reisepass prüfen','6 Monate über das Reiseende hinaus gültig',-60,'pass'],
+ g2:['a','Kopien von Pass, Visa, Versicherung','digital und zweimal auf Papier',-14,'copies'],
+ g3:['a','Krisenvorsorgeliste Elefand','Reise beim Auswärtigen Amt eintragen',-14,'elefand'],
+ g4:['a','Auslandskrankenversicherung','für die ganze Reise, 12 Wochen',-56,'kv'],
+ g5:['a','Internationaler Führerschein','falls ihr Roller oder Auto fahrt',-42],
+ g6:['a','Reisemedizinische Beratung','6 bis 8 Wochen vor Abflug',-63],
+ g7:['a','Reiseapotheke und Mückenschutz','Medikamente mit Bescheinigung auf Englisch',-14],
+ g8:['a','Impfpass und Nachweise','digital und auf Papier',-7],
+ g9:['a','Zwei Kreditkarten','ohne Auslandsgebühr, getrennt aufbewahren',-28],
+ g10:['a','US-Dollar besorgen','neue, unbeschädigte Scheine',-14],
+ g11:['a','eSIM oder Datentarif','für alle Länder, Handy ohne SIM-Lock',-14],
+ g12:['a','Offline-Karten laden','am besten im WLAN',-7],
+ g13:['a','Weiterreise-Nachweise','für jedes Land bei der Einreise',-7,'onward'],
+ g14:['x'],g15:['r'],
+ g16:['a','Sicherung der App speichern','eine Datei außerhalb des Handys',-2],
+ vn1:['r'],vn2:['d','','',null,'pass'],vn3:['d','','',null,'onward'],vn4:['r'],vn5:['r'],vn6:['r'],vn7:['r'],vn8:['r'],vn9:['r'],
+ kh1:['a','Visum für Kambodscha','E-Visum vorab oder bei Ankunft',-14,'visa','Visum'],kh2:['a','e-Arrival Card für Kambodscha','online ausfüllen, QR-Code speichern',-3,'card','Arrival Card'],kh3:['d','','',null,'pass'],kh4:['r'],kh5:['r'],kh6:['r'],kh7:['r'],
+ th1:['r'],th2:['a','Digital Arrival Card für Thailand','online, frühestens 3 Tage vorher',-3,'card','Arrival Card'],th3:['d','','',null,'pass'],th4:['r'],th5:['r'],th6:['r'],
+ lk1:['a','ETA für Sri Lanka','online, für Deutsche kostenlos',-14,'visa','ETA'],lk2:['a','Einreisekarte für Sri Lanka','online oder am Flughafen',-1,'card','Einreisekarte'],lk3:['d','','',null,'pass'],lk4:['r'],lk5:['r'],
+ my1:['r'],my2:['a','Digital Arrival Card für Malaysia','online, frühestens 3 Tage vorher',-3,'card','Arrival Card'],my3:['d','','',null,'pass'],my4:['r'],
+ ph1:['r'],ph2:['a','eTravel für die Philippinen','online, frühestens 3 Tage vorher',-3,'card','eTravel'],ph3:['d','','',null,'pass'],ph4:['r'],
+ id1:['a','Visum für Indonesien','e-VOA vorab online',-14,'visa','Visum'],id2:['a','Arrival Card für Indonesien','online, frühestens 3 Tage vorher',-3,'card','Arrival Card'],id3:['a','Tourismusabgabe für Bali','online vorab bezahlen',-7,'','Abgabe'],id4:['d','','',null,'pass'],id5:['x']};
+const TD_WIN=new Set(['th2','my2','ph2','id2']);// erst ab diesem Tag möglich
+const TD_KEEP=new Set(['g12']);// auch unterwegs noch sinnvoll
+const tdN=t=>String(t||'').normalize('NFD').replace(/[\u0300-\u036f]/g,'').toLowerCase();
+// Thema eines Punktes von Claude oder eines eigenen Punktes: gleiches Thema = gleiche Aufgabe
+function tdTopic(n){if(/elefand|krisenvorsorge/.test(n))return 'elefand';if(/krankenversicherung|reiseschutz/.test(n))return 'kv';if(/kopie/.test(n)&&/pass|visum|versicherung/.test(n))return 'copies';
+ if(/arrival card|einreisekarte|ankunftskarte|\b(cea|tdac|mdac)\b|etravel/.test(n)&&!/ausreise/.test(n))return 'card';
+ if(/\bvisum|evisa|e-visum|\beta\b/.test(n)&&/beantrag/.test(n)&&!/verlanger|gultigkeit|nutzungsfrist/.test(n))return 'visa';
+ if(/barmittel|bargeld/.test(n)&&/nachweis/.test(n))return 'cash';
+ if(/(weiter|ruck)[-/ ]*(oder |weiter)*(reise|flug)|ausreiseticket/.test(n)&&/nachweis|ticket|bereithalten|bestatigt/.test(n))return 'onward';
+ if(/reisepass|\bpass\b/.test(n)&&/gultig|monate/.test(n))return 'pass';return ''}
+const tdArtKi=(x,n)=>/fahrzeug|zulassung|\brfid\b|\bvep\b/.test(n)?'x':x.a==='a'||x.a==='r'?x.a:/^keine?\b|verbot|beacht|einhalten|\bachten|moglich|falls|zollfrei|meiden|aufbewahren|verpflichtend|nur /.test(n)?'r':/beantrag|ausfull|registrier|abschliess|besorgen|buchen|anmelden|bezahlen|einpacken|impfung|ausdrucken/.test(n)?'a':'r';
+const tdGlob=new Set(['pass','copies','elefand','kv','onward']);
+let TDC=null;
+// Alle Punkte, sortiert nach Art; je Durchlauf nur einmal gerechnet
+function tdAll(){if(TDC)return TDC;const L=[];const t0=iso(today()),d0=D0(),O=S.tdArt||{};
+ chkCountries().forEach(c=>{const en=c==='_g'?null:entryOf(c);const ds=en?stagesDated().filter(d=>!d.gap&&d.country===c):[];const last=ds.length?iso(ds[ds.length-1].to):'';
+  chkList(c).forEach(x=>{const B=TD_B[x.id],n=tdN(x.t),own=x.custom!=null,ki=!!x.ki||own&&chkIsKi(x.t);const tk=B?B[4]||'':tdTopic(n);
+   const art=x.old?'x':B?B[0]:own||tk?'a':tdArtKi(x,n);const due=own?null:x.due!=null&&art==='a'?x.due:B&&B[3]!=null?B[3]:null;const nodate=due==null;
+   const date=addDays(en?en.date:d0,nodate?(c==='_g'?-7:-3):due);
+   L.push({id:x.id,c,x,own,ki,art,tk:tk?(tdGlob.has(tk)?tk:tk+'@'+c):'',t:B&&B[1]||x.t,s:B&&B[2]||'',sh:B&&B[5]||(own?'eigener Punkt':''),date,nodate,win:TD_WIN.has(x.id),dup:[],rk:B&&B[0]==='a'?0:own&&!ki?1:own?2:3,
+    past:c==='_g'?t0>=iso(d0)&&!TD_KEEP.has(x.id):own&&!/einreise|visum/.test(n)?t0>=last:t0>iso(en.date)})})});
+ const P={};L.forEach(o=>{if(o.tk&&o.art==='a'&&(!P[o.tk]||o.rk<P[o.tk].rk))P[o.tk]=o});
+ L.forEach(o=>{const p=o.tk&&P[o.tk];if(p&&p!==o&&!(o.own&&!o.ki)&&o.art!=='x'){o.art='d';o.of=p}if(O[o.id]==='a'||O[o.id]==='r'){o.art=O[o.id];o.ov=1;delete o.of}if(o.of)o.of.dup.push(o)});
+ L.forEach(o=>{o.done=!!(S.chk&&(S.chk[o.id]||o.dup.some(d=>S.chk[d.id])))});
+ {const m=L.find(o=>o.id==='g6'),n=Math.round((d0-nowD())/864e5);if(m&&m.art==='a'&&n>0)m.s+=n<=56&&n>=42?', also jetzt':n<42?', bitte bald':''}
+ try{const m=L.find(o=>o.id==='g12');if(m&&m.art==='a'){const C=omCover();if(C.n&&!C.nm){m.t='Grab installieren';m.s='für Taxi und Roller, die Karten sind schon geladen'}else if(C.n){m.map=1;m.s=OM.busy?(OM.busy.t||'wird geladen'):`${C.nm} ${C.nm===1?'Etappe':'Etappen'}, am besten im WLAN`}}}catch(e){}
+ TDC=L;setTimeout(()=>{TDC=null},0);return L}
+save=(s0=>function(){TDC=null;return s0.apply(this,arguments)})(save);
+const tdTasks=()=>tdAll().filter(o=>o.art==='a');
+const tdStat=c=>{const T=tdTasks().filter(o=>!c||o.c===c);return {n:T.length,d:T.filter(o=>o.done).length}};
+// Kurzfassung für Claude: nur Aufgaben, Regeln kosten sonst bei jeder Frage mit
+function tdTxt(c){const T=tdTasks().filter(o=>o.c===c&&!o.past);const d=T.filter(o=>o.done).length;return `${T.length?` Aufgaben ${d}/${T.length} erledigt:`:' Keine offenen Aufgaben.'}${T.map(o=>`\n  [${o.done?'x':' '}] ${o.t.slice(0,110)}${o.nodate?'':` (${o.win?'ab':'bis'} ${fmtD(o.date)})`}`).join('')}`}
+const tdWho=c=>c==='_g'?'Vor dem Abflug':country(c).name;
+function tdDue(o){if(o.nodate)return '';const n=Math.round((o.date-nowD())/864e5);if(o.win)return n>0?`ab ${dl(o.date)} möglich`:'jetzt möglich';return n>7?`bis ${dl(o.date)}`:''}
+const tdSub=o=>[o.s||(o.own?'eigener Punkt':''),(o.done?'erledigt':tdDue(o)).replace(/ /g,'\u00a0')].filter(Boolean).join('\u00a0· ');
+const tdO=o=>({k:'chk',id:o.id,key:'chk:'+o.id,icn:'flag',t:o.t,h:o.x.h,l:o.x.l,s:tdWho(o.c),date:o.date,c:o.c,o});
+// Offene Punkte der ganzen App: Aufgaben und Buchungen, ohne das, was schon vorbei ist
+openList=(o0=>function(){const t=iso(today());const ds=stagesDated();const B=o0.apply(this,arguments).filter(x=>x.k!=='chk'&&(x.k==='stay'?iso(ds[x.i].to)>t:iso(x.date)>=t));const L=B.concat(tdTasks().filter(o=>!o.done&&!o.past).map(tdO)).sort((a,b)=>a.date-b.date);
+ return L.filter(x=>!UI.later.includes(x.key)).concat(UI.later.map(k=>L.find(x=>x.key===k)).filter(Boolean))})(openList);
+// Hinweise aus „Reise prüfen“, die nicht ohnehin schon als Buchung oder Aufgabe dastehen
+function tdAi(){const C=aiChkOf('all');if(!C||!Array.isArray(C.items))return [];const O=openList();const ds=stagesDated();return C.items.filter(x=>{if(x.st||x.level==='optimierung')return false;const i=x.sid?S.stages.findIndex(s=>s.id===x.sid):-1;const n=tdN(x.title);
+  if(i>=0&&iso(ds[i].to)<iso(today()))return false;if(/unterkunft|hotel/.test(n)&&/fehlt|offen|nicht gebucht/.test(n))return false;
+  if(/transfer|verbindung|fahrt|flug|bus|zug|boot|fahre|taxi/.test(n)&&(i<0||O.some(o=>o.k==='tr'&&(o.i===i||o.i===i+1))))return false;
+  if(/einreise|visum|nachweis|bargeld|arrival/.test(n)&&(i<0||tdTasks().some(o=>o.c===S.stages[i].country&&!o.done)))return false;return true})}
+const tdN0=()=>openList().length+tdAi().length;
+const tdSort=L=>L;
+function tdGroups(){const G={now:[],pre:[],book:[],way:{},ai:tdAi(),old:tdTasks().filter(o=>!o.done&&o.past)};const t=nowD(),w=iso(addDays(t,7)),v=iso(addDays(t,14)),d0=iso(D0()),trip=iso(today())>=d0;
+ openList().forEach(x=>{const d=iso(x.date);if(x.k!=='chk'){(d<=v?G.now:G.book).push(x);return}if(!x.o.nodate&&d<=w||x.o.nodate&&trip&&d<=w){G.now.push(x);return}if(!trip&&d<=d0){G.pre.push(x);return}(G.way[x.c]=G.way[x.c]||[]).push(x)});return G}
+// ---------- Zeilen ----------
+const tdNum=n=>`<span class="kcm num">${n}</span>`;
+const tdCh=on=>`<span class="chev tdch${on?' on':''}">${ic('chev',16)}</span>`;
+const tdFl=c=>c==='_g'?kcI('globe'):`<span class="kci kcfl">${flag(c)}</span>`;
+const tdCk=(o,s)=>`<button class="ckb${o.done?' on':''}" data-a="tdT" data-k="${esc(o.id)}"${s?' data-s="1"':''} aria-label="${o.done?'wieder offen':'erledigt'}">${o.done?ic('check',14,2.6):''}</button>`;
+function tdRow(x){let h;if(x.k==='chk'){const o=x.o;const s=tdSub(o);const lo=o.map&&navigator.onLine!==false&&!OM.busy;h=`<div class="row tdr">${tdCk(o)}${kcRow('',esc(o.t),esc(s),`data-a="openIt" data-k="${esc(x.key)}"`,lo?'':undefined,'h')}${lo?'<button class="kcap p" data-a="omLoad">Laden</button>':''}</div>`}
+ else{const T=td87T(x);let t=T.t,s=T.s;if(x.k==='stay'){const d=stagesDated()[x.i];t=`Unterkunft in ${pname(S.stages[x.i])} buchen`;s=`${nN(d.nights)} · ab ${dl(d.from)}`}h=`<div class="row tdr">${kcRow(kcI(x.icn),esc(t),esc(s).replace(/ · /g,'\u00a0· '),`data-a="openIt" data-k="${esc(x.key)}"`,undefined,'h')}</div>`}
+ return swp(h,'open',x.key)}
+const tdAiRow=x=>{const no=stageNo();const st=x.sid?S.stages.find(s=>s.id===x.sid):null;const lv=KC_LV[x.level]||KC_LV.warnung;return `<div class="row tdr">${kcRow(kcI(lv[1],lv[2]),esc(x.title),[lv[0],st?`Etappe ${no[st.id]} ${esc(pname(st))}`:''].filter(Boolean).join(' · '),`data-a="tdAi" data-k="${x.k}"`,undefined,'h')}</div>`};
+// Karte mit den ersten Zeilen, der Rest auf Antippen
+function tdCard(t,L,k,lim,row,r){if(!L.length)return '';const all=(UI.tdX||{})[k]||L.length<=lim+1;return kcCard(t,r||tdNum(L.length),`<div class="kcrs tdl">${(all?L:L.slice(0,lim)).map(row||tdRow).join('')}</div>${all?'':`<button class="kcall p" data-a="tdMore" data-k="${k}">Alle ${L.length} zeigen</button>`}`)}
+const tdSeg=()=>`<div class="shtabs sgtabs tdtabs"><button class="${UI.tdTab==='w'?'':'on'}" data-a="tdTab" data-k="a">Zu tun</button><button class="${UI.tdTab==='w'?'on':''}" data-a="tdTab" data-k="w">Gut zu wissen</button></div>`;
+vOffen=function(){const st=tdStat(),n=tdN0(),w=UI.tdTab==='w';UI.tdO=UI.tdO||{};
+ let h=backBtn()+head('To-dos',w?['Regeln und Meldungen','nichts zum Abhaken']:[`${n} offen`,`${st.d} von ${st.n} Aufgaben erledigt`])+apFn([{a:'data-a="tdNew"',icn:'plus',t:'Eigener Punkt'},{a:'data-a="tdPr"',icn:'spark',t:'Prüfen',ki:1},{a:'data-a="tdDone"',icn:'check',t:'Erledigt'}])+tdSeg();
+ if(w)return h+tdWis();const G=tdGroups(),trip=iso(today())>=iso(D0());
+ h+=tdCard('Jetzt dran',G.now,'now',8);h+=tdCard('Aus der Prüfung',G.ai,'ai',3,tdAiRow);h+=tdCard('Bis zum Abflug',G.pre,'pre',3);h+=tdCard(trip?'Weitere Buchungen':'Buchungen',G.book,'book',2);
+ const W=chkCountries().filter(c=>(G.way[c]||[]).length);if(W.length)h+=kcCard(trip?'Nächste Länder':'Unterwegs',tdNum(W.reduce((a,c)=>a+G.way[c].length,0)),`<div class="kcrs tdl">${W.map(c=>{const L=G.way[c],on=UI.tdO['l:'+c];const nm=[...new Set(L.map(x=>x.o.sh||x.o.t))].join(', ');return `<div class="kcr">${kcRow(tdFl(c),esc(country(c).name),esc(nm)+` · ab\u00a0${dl(L[0].date).replace(/ /g,'\u00a0')}`,`data-a="tdDd" data-k="l:${c}" aria-expanded="${!!on}"`,tdNum(L.length)+tdCh(on),'h')}</div>${on?`<div class="tdsub">${L.map(tdRow).join('')}</div>`:''}`}).join('')}</div>`);
+ if(G.old.length){const on=UI.tdO.old;h+=kcCard('Von vorher',tdNum(G.old.length),`<div class="kcrs tdl"><div class="kcr">${kcRow(kcI('clock'),'Offen geblieben','Frist ist vorbei, meist erledigt',`data-a="tdDd" data-k="old" aria-expanded="${!!on}"`,tdCh(on))}</div>${on?`<div class="tdsub">${G.old.map(o=>`<div class="row tdr">${tdCk(o)}${kcRow('',esc(o.t),esc(tdWho(o.c)),`data-a="tdSh" data-k="${esc(o.id)}"`,undefined,'h')}</div>`).join('')}</div>`:''}</div>`)}
+ if(!n&&!G.old.length)h+=`<div class="card"><div class="empty">Alles erledigt.</div></div>`;return h};
+vChk=function(){return vOffen()};
+// ---------- Gut zu wissen ----------
+// Claude liefert teils lange Bezeichnungen, hier reicht das Wesentliche
+function tdVisa(v){if(!v)return '';const l=tdN(v[1]);const t=/visumfrei/.test(l)?'visumfrei':/\beta\b|reisegenehm/.test(l)?'ETA nötig':/visum|visa/.test(l)?'Visum nötig':String(v[1]).replace(/\s*\(.*$/,'');return t+(v[0]?`, bis ${v[0]} Tage`:'')}
+function tdWis(){const D=S.dis,L=typeof disSort==='function'?disSort(disItems()):disItems();const hot=L.filter(x=>x.level!=='info'),inf=L.filter(x=>x.level==='info');const on=UI.tdO.dis;
+ const dr=x=>`<div class="kcr">${kcRow(kcI('alert',x.level==='crit'?'er':x.level==='warn'?'wa':''),esc(x.title),esc([x.lab&&!/^Aufenthalt/.test(x.lab)?x.lab:'',x.date?dl(pd(x.date)):''].filter(Boolean).join(' · ')),`data-a="disOpen" data-k="${x.id}"`,undefined,'h')}</div>`;
+ let h=kcCard('Aktuelle Meldungen',DIS_RUN?'<span class="spin"></span>':D&&D.ts?`<span class="kcm">${fmtD(new Date(D.ts))}</span>`:'',`<div class="kcrs">${hot.map(dr).join('')}${inf.length?`<div class="kcr">${kcRow(kcI('check'),hot.length?'Weitere Meldungen':'Keine Warnung für eure Route',`${inf.length} ${inf.length===1?'Meldung':'Meldungen'} ohne Handlungsbedarf`,`data-a="tdDd" data-k="dis" aria-expanded="${!!on}"`,tdCh(on))}</div>${on?`<div class="tdsub">${inf.map(dr).join('')}</div>`:''}`:hot.length?'':`<div class="kcr">${kcRow(kcI(D&&D.ts?'check':'spark',D&&D.ts?'':'ki'),D&&D.ts?'Keine Störungen gefunden':'Noch nicht geprüft','Streiks, Wetter und Ausfälle für die nächsten Tage','data-a="tdPr"')}</div>`}</div>`);
+ const A=tdAll();h+=kcCard('Regeln','',`<div class="kcrs">${chkCountries().map(c=>{const R=A.filter(o=>o.art==='r'&&o.c===c);const g=c==='_g';if(!R.length&&g)return '';const k='w:'+c,on=UI.tdO[k];const v=g?null:visaOf(c),dy=g?0:stayDaysOf(c),ov=v&&v[0]&&dy>v[0];
+  const s=g?'gilt überall':[tdVisa(v),ov?`ihr bleibt ${dy} Tage`:''].filter(Boolean).join(' · ');const gr=[...new Set(R.map(o=>o.x.g||'Allgemein'))];const sc=g?null:secCountry(c);
+  return `<div class="kcr">${kcRow(tdFl(c),g?'Alle Länder':esc(country(c).name),ov?`<span class="kce">${esc(s)}</span>`:esc(s),`data-a="tdDd" data-k="${k}" aria-expanded="${!!on}"`,tdNum(R.length)+tdCh(on))}</div>${on?`<div class="tdru">${gr.map(q=>`<b>${esc(q)}</b>${R.filter(o=>(o.x.g||'Allgemein')===q).map(o=>`<button data-a="tdSh" data-k="${esc(o.id)}"><span>${esc(o.x.t.replace(/^Hinweis: /,''))}</span>${ic('chev',14)}</button>`).join('')}`).join('')}${sc?`<b>Sicherheitslage</b><button data-a="tdSec" data-k="${c}"><span>${esc(sc.why)}</span>${ic('chev',14)}</button>`:''}</div>`:''}`}).join('')}</div>`);
+ const Z=A.filter(o=>o.art==='d'||o.art==='x');if(Z.length)h+=kcCard('','',`<div class="kcrs"><div class="kcr">${kcRow(kcI('list'),`${Z.length} Punkte zusammengefasst`,'doppelt oder für eure Reise unpassend','data-a="tdHid"')}</div></div>`);return h}
+// ---------- Blätter ----------
+function tdSheet(id){const o=tdAll().find(y=>y.id===id);if(!o)return;const x=o.x;const full=o.t!==x.t?x.t.replace(/^Hinweis: /,''):'';const t=o.art==='a'?o.t:x.t.replace(/^Hinweis: /,'');const due=o.nodate?'':o.done?'':o.past?'Frist ist vorbei':o.win?tdDue(o):o.art==='a'?(iso(o.date)<iso(today())?'jetzt dran':dueIn(o.date)):'';
+ const why=o.art==='d'?`Steht schon bei „${o.of?o.of.t:''}“.`:o.art==='x'?(x.old?'Gilt laut Prüfung nicht mehr.':x.id==='g14'?'Die Botschaften stehen offline auf der Notfall-Seite.':'Passt nicht zu eurer Reise, ihr fahrt nicht mit eigenem Auto.'):'';
+ const T=[full,x.h,why].filter(Boolean);
+ sheet(`<div class="sht" style="line-height:1.3">${esc(t)}</div><div class="mut" style="margin:6px 0 12px">${[tdWho(o.c),o.own?'eigener Punkt':'',due,o.done?'erledigt':''].filter(Boolean).map(esc).join(' · ')}</div>${T.length?`<div class="card tdtx">${T.map(q=>`<p>${esc(q)}</p>`).join('')}</div>`:''}`
+ +(x.l?`<a class="btn" style="margin-top:10px;width:100%" href="${esc(x.l)}" target="_blank" rel="noopener">${ic('link',16)}Offizielle Seite öffnen</a>`:'')+(o.map&&!o.done?`<button class="btn" style="margin-top:10px;width:100%" data-a="omLoad">${ic('map',16)}Karten jetzt laden</button>`:'')+(o.id==='g16'?`<button class="btn" style="margin-top:10px;width:100%" data-a="tdBak">${ic('gear',16)}Zu Daten und Sicherung</button>`:'')
+ +(o.dup.length?`<div class="small mut" style="margin:12px 4px 0;line-height:1.5">Enthält auch: ${o.dup.map(d=>esc(d.x.t)).join(' · ')}</div>`:'')
+ +(o.art==='a'?(o.own?`<button class="tdmv e" data-a="chkDel" data-k="${esc(o.c)}" data-i="${x.custom}">Punkt löschen</button>`:`<button class="tdmv" data-a="tdMv" data-k="${esc(id)}" data-v="r">Ist für uns keine Aufgabe</button>`)+btns(`<button class="btn${o.done?'':' p'}" style="flex:1" data-a="tdT" data-s="1" data-k="${esc(id)}">${o.done?'Wieder offen':'Erledigt'}</button>`,o.done||o.past?'':`<button class="btn" data-a="later" data-k="chk:${esc(id)}">Später</button>`):btns(`<button class="btn" style="flex:1" data-a="tdMv" data-k="${esc(id)}" data-v="a">Als To-do übernehmen</button>`)))}
+chkSheet=tdSheet;chkSheet2=tdSheet;
+function tdDoneS(){const L=tdTasks().filter(o=>o.done);sheet(`<div class="sht">Erledigt</div><div class="mut" style="margin:4px 0 12px">${L.length} von ${tdTasks().length} Aufgaben</div>${L.length?kcCard('','',`<div class="kcrs tdl">${L.map(o=>`<div class="row tdr">${tdCk(o,0)}${kcRow('',esc(o.t),esc(tdWho(o.c)),`data-a="tdSh" data-k="${esc(o.id)}"`,undefined,'h')}</div>`).join('')}</div>`):'<div class="card"><div class="empty small">Noch nichts erledigt.</div></div>'}`);UI.shRe={f:'tdDoneS',a:[]}}
+function tdHidS(){const Z=tdAll().filter(o=>o.art==='d'||o.art==='x');const row=o=>`<div class="kcr">${kcRow(tdFl(o.c),esc(o.x.t),o.art==='d'?`steht bei „${esc(o.of?o.of.t:'')}“`:'passt nicht zu eurer Reise',`data-a="tdSh" data-k="${esc(o.id)}"`,undefined,'h')}</div>`;const D=Z.filter(o=>o.art==='d'),X=Z.filter(o=>o.art==='x');
+ sheet(`<div class="sht">Zusammengefasst</div><div class="mut" style="margin:4px 0 12px;line-height:1.45">Diese Punkte zählen nicht mit. Fehlt euch einer, antippen und als To-do übernehmen.</div>${D.length?kcCard('Doppelt',tdNum(D.length),`<div class="kcrs">${D.map(row).join('')}</div>`):''}${X.length?kcCard('Unpassend',tdNum(X.length),`<div class="kcrs">${X.map(row).join('')}</div>`):''}`);UI.shRe={f:'tdHidS',a:[]}}
+function tdNewS(c){const cs=chkCountries();c=c||'_g';UI.tdNc=c;sheet(`<div class="sht">Eigener Punkt</div><div class="mut" style="margin:4px 0 12px">Kommt zu euren To-dos</div><div class="fpb">${fld('tdNt','Punkt',null,{ph:'z. B. Adapter einpacken'})}</div><div class="lab" style="margin:14px 2px 8px">Gehört zu</div><div class="chips wrapc tdnc">${cs.map(k=>`<button class="chip ${k===c?'on':''}" data-a="tdNc" data-k="${k}">${k==='_g'?'Vor dem Abflug':(flag(k)||'')+' '+esc(country(k).name)}</button>`).join('')}</div>${btns('<button class="btn p" style="flex:1" data-a="tdNs">Hinzufügen</button>','<button class="btn" data-a="shBack">Abbrechen</button>')}`)}
+function tdPrS(){const C=aiChkOf('all'),D=S.dis;const o=C?C.items.filter(x=>!x.st):[];const f=o.filter(x=>x.level==='fehler').length,w=o.filter(x=>x.level==='warnung').length;const b=(a,on)=>on?'<span class="kcsp"><span class="spin"></span></span>':`<button class="kcap" ${a}>Prüfen</button>`;const rn=UI.aiChkBusy==='all';
+ sheet(`<div class="sht">Prüfen</div><div class="mut" style="margin:4px 0 12px">Claude prüft und ergänzt eure To-dos</div>${aiKey()?'':'<div class="rdhint">Dafür fehlt noch der Claude-Schlüssel in den Einstellungen.</div>'}<span class="tdpr" hidden></span>`
+ +kcCard('','',`<div class="kcrs"><div class="kcr">${kcRow(kcI('shield','ki'),'Ganze Reise',C?`${fmtD(new Date(C.ts))} · ${f} Fehler · ${w} ${w===1?'Warnung':'Warnungen'}`:'Lücken, Anschlüsse und Fehler im Plan',C?'data-a="kcChk" data-k="all"':'data-a="tdPrA"','')}${b('data-a="tdPrA"',rn)}</div><div class="kcr">${kcRow(kcI('alert','ki'),'Reisehinweise',D&&D.ts?`${fmtD(new Date(D.ts))} · Streiks, Wetter, Ausfälle`:'Streiks, Wetter, Ausfälle','data-a="tdPrD"','')}${b('data-a="tdPrD"',DIS_RUN)}</div></div>`)
+ +kcCard('Einreise','',`<div class="kcrs">${chkCountries().filter(c=>c!=='_g').map(c=>{const V=S.chkLive&&S.chkLive[c];const i=stagesDated().findIndex(d=>!d.gap&&d.country===c);return `<div class="kcr">${kcRow(tdFl(c),esc(country(c).name),V?`${fmtD(new Date(V.ts))}${V.n?` · ${V.n} ${V.n===1?'Änderung':'Änderungen'}`:' · alles aktuell'}`:'noch nicht geprüft',`data-a="tdEn" data-k="${i}"`,'')}${b(`data-a="tdPrE" data-k="${c}"`,UI.entBusy&&UI.entBusy.has(c))}</div>`}).join('')}</div>`));UI.shRe={f:'tdPrS',a:[]}}
+entRefresh=(e0=>function(){if(sheetOpen()&&document.querySelector('#sheet .tdpr'))return rsReopen('tdPrS',[]);return e0.apply(this,arguments)})(entRefresh);
+// ---------- Umschalten ----------
+function tdSet(id,sh){const o=tdAll().find(y=>y.id===id);if(!o)return;const old=JSON.stringify(S.chk||{});S.chk=S.chk||{};const was=o.done;if(was){delete S.chk[id];o.dup.forEach(d=>delete S.chk[d.id])}else S.chk[id]=true;save();const in2=sheetOpen()&&!sh;if(sh)closeSheet();UI.keepY=true;render();if(in2&&UI.shRe&&UI.shRe.f==='tdDoneS')rsReopen('tdDoneS',[]);
+ UI.undo=()=>{S.chk=JSON.parse(old);save();UI.keepY=true;render()};toast(`${was?'Wieder offen':'Erledigt'}: ${esc(o.t.length>40?o.t.slice(0,38)+' …':o.t)}. <button class="tb" data-a="undo">Rückgängig</button>`,5000)}
+Object.assign(window.KIA,{tdT:el=>tdSet(el.dataset.k,!!el.dataset.s),tdSh:el=>tdSheet(el.dataset.k),
+ tdTab:el=>{UI.tdTab=el.dataset.k;UI.keepY=false;render();window.scrollTo(0,0)},tdMore:el=>{(UI.tdX=UI.tdX||{})[el.dataset.k]=1;UI.keepY=true;render()},tdDd:el=>{const k=el.dataset.k;UI.tdO=UI.tdO||{};UI.tdO[k]=!UI.tdO[k];UI.keepY=true;render()},
+ tdMv:el=>{const id=el.dataset.k,v=el.dataset.v;const p=JSON.stringify(S.tdArt||{});S.tdArt=S.tdArt||{};S.tdArt[id]=v;save();closeSheet();UI.keepY=true;render();UI.undo=()=>{S.tdArt=JSON.parse(p);save();UI.keepY=true;render()};toast(`${v==='a'?'Steht jetzt unter „Zu tun“':'Steht jetzt unter „Gut zu wissen“'}. <button class="tb" data-a="undo">Rückgängig</button>`,5000)},
+ tdNew:()=>tdNewS(),tdNc:el=>{UI.tdNc=el.dataset.k;document.querySelectorAll('#sheet .tdnc .chip').forEach(b=>b.classList.toggle('on',b===el))},tdNs:()=>{const t=(fv('tdNt')||'').trim();if(!t)return toast('Bitte zuerst den Punkt eintragen.');const c=UI.tdNc||'_g';S.chkCustom=S.chkCustom||{};(S.chkCustom[c]=S.chkCustom[c]||[]).push(t.slice(0,200));save();closeSheet();UI.tdTab='a';render();toast('Hinzugefügt.')},
+ tdPr:()=>tdPrS(),tdDone:()=>tdDoneS(),tdHid:()=>tdHidS(),tdSec:el=>sheet(`<div class="sht">Sicherheitslage ${esc(country(el.dataset.k).name)}</div>${secBox(el.dataset.k)}`),
+ tdAi:el=>{UI.kcQ='all:'+el.dataset.k;kcChkOpen('all')},tdEn:el=>{const i=+el.dataset.k;if(i>=0&&rqHas(i,'e'))rqPage(i,'e')},
+ tdPrA:()=>{if(!aiKey())return kiNoKey();closeSheet();UI.kiScope='all';setTimeout(()=>{go('ki',[]);kiTask('check',null)},260)},tdPrD:()=>{if(!aiKey())return kiNoKey();closeSheet();UI.tdTab='w';setTimeout(()=>{UI.keepY=true;render();disRun(true)},260)},tdPrE:el=>{entryRefresh(el.dataset.k,false);rsReopen('tdPrS',[])},
+ tdBak:()=>{closeSheet();setTimeout(()=>zmRun('page','settings'),260)},tdAll:()=>zmRun('page','offen')});
+// Seite öffnen: Reiter und Aufklapper frisch
+go=(g0=>function(tab,stack){const k=s=>(s&&s.length?s[s.length-1]:{}).k;const n=k(stack),a=k(UI.stack);if((n==='offen'||n==='chk')&&n!==a){UI.tdTab=n==='chk'?'w':'a';UI.tdX={};UI.tdO={};if(n==='chk'&&UI.chkC&&UI.chkC!=='_g')UI.tdO['w:'+UI.chkC]=true;UI.chkC=null}return g0.apply(this,arguments)})(go);
+PG_IC['To-dos']='list';
+locLabel=(l0=>function(l){const t=l&&l.stack&&l.stack[l.stack.length-1];return t&&(t.k==='offen'||t.k==='chk')?'To-dos':l0.apply(this,arguments)})(locLabel);
+// ---------- Einreise einer Etappe: Aufgaben zum Abhaken, Regeln zum Nachlesen ----------
+rqBack=(b0=>function(i,k){const h=b0.apply(this,arguments);if(k!=='e'||typeof h!=='string')return h;try{const c=S.stages[i].country;const A=tdAll().filter(o=>o.c===c),T=A.filter(o=>o.art==='a'),R=A.filter(o=>o.art==='r');const w=document.createElement('template');w.innerHTML=h;const C=[...w.content.querySelectorAll('.card.apc')].find(e=>/^Checkliste/.test((e.querySelector('.apt')||{}).textContent||''));if(!C)return h;const d=T.filter(o=>o.done).length;
+  const x=(T.length?kcCard('Zu tun',`<span class="kcm num">${d} von ${T.length}</span>`,`<div class="kcrs tdl">${T.map(o=>`<div class="row tdr">${tdCk(o)}${kcRow('',esc(o.t),esc(tdSub(o)),`data-a="tdSh" data-k="${esc(o.id)}"`,undefined,'h')}</div>`).join('')}</div>`):'')+(R.length?kcCard('Gut zu wissen',tdNum(R.length),`<div class="tdru in">${[...new Set(R.map(o=>o.x.g||'Allgemein'))].map(q=>`<b>${esc(q)}</b>${R.filter(o=>(o.x.g||'Allgemein')===q).map(o=>`<button data-a="tdSh" data-k="${esc(o.id)}"><span>${esc(o.x.t)}</span>${ic('chev',14)}</button>`).join('')}`).join('')}</div>`):'');
+  C.insertAdjacentHTML('afterend',x);C.remove();const s=w.content.querySelector('.aphS');if(s)s.textContent=T.length?`${d} von ${T.length} erledigt`:'nichts zu erledigen';return w.innerHTML}catch(e){console.warn('Einreise',e);return h}})(rqBack);
+// ---------- Übersicht vor der Reise ----------
+const tdSt3=A=>`<div class="card tdst">${A.map(x=>`<div><span>${x[0]}</span><b class="num">${x[1]}${x[2]?` <i>${x[2]}</i>`:''}</b>${x[3]!=null?`<u><s style="width:${x[3]}%"></s></u>`:''}</div>`).join('')}</div>`;
+function tdDisCard(){try{if(!disPref().on||UI.disClosed)return '';const L=disSort(disItems()).filter(x=>x.level!=='info');if(!L.length)return '';return kcCard('Reisehinweise',`<button class="tdx" data-a="disClose" aria-label="Bis zum nächsten Start ausblenden">${ic('x',15,2.2)}</button>`,`<div class="kcrs">${L.slice(0,3).map(x=>`<div class="kcr">${kcRow(kcI('alert',x.level==='crit'?'er':'wa'),esc(x.title),esc([x.lab||'',x.date?dl(pd(x.date)):''].filter(Boolean).join(' · ')),`data-a="disOpen" data-k="${x.id}"`,undefined,'h')}</div>`).join('')}</div>`)}catch(e){return ''}}
+// An Tagen, an denen ihr Dokumente braucht: ganz oben
+function tdDocs(){try{if(!dcTile())return '';const N=dcNext(dcFresh());return kcCard('','',`<div class="kcrs"><div class="kcr">${kcRow(kcI('clip'),'Dokumente für heute',`${N.rows.length} bereit`,'data-a="page" data-k="docs"')}</div></div>`).replace('card apc kcc','card apc kcc tddoc')}catch(e){return ''}}
+disCard=()=>tdDisCard();omHintH=()=>'';
+function tdFly(){try{const i=S.stages.findIndex(s=>!s.gap);if(i<0)return '';const d=stagesDated()[i],st=S.stages[i];const L=legsOf(st);const I=L.length?trInfo(d,null,0):null;const l0=L[0]||{};const dt=l0.date?pd(l0.date):d.from;let nd=0;try{const g=dcFresh().T.find(g=>g.key==='T:'+st.id);nd=g?g.docs.length:0}catch(e){}const h=st.stay||{};
+ const R=[];if(I)R.push(`<div class="kcr">${kcRow(kcI(L.some(l=>l.mode==='flight')?'plane':(MODES[l0.mode]||MODES.car)[0]),`${esc(I.from)} nach ${esc(pname(st))}`,[l0.dep?`ab ${esc(l0.dep)}`:'',nd?`${nd} ${nd===1?'Dokument':'Dokumente'}`:''].filter(Boolean).join(' · '),`data-a="tdPg" data-k="${i}" data-p="ta"`,undefined,'h')}</div>`);
+ if(h.name)R.push(`<div class="kcr">${kcRow(kcI('bed'),esc(h.name),`erste Unterkunft · ${nN(d.nights)}`,`data-a="tdPg" data-k="${i}" data-p="u"`,undefined,'h')}</div>`);return R.length?kcCard('Abflug',`<span class="kcm">${dl(dt)}</span>`,`<div class="kcrs">${R.join('')}</div>`):''}catch(e){console.warn('Abflug',e);return ''}}
+Object.assign(window.KIA,{tdPg:el=>{const i=+el.dataset.k;if(rqHas(i,el.dataset.p))rqPage(i,el.dataset.p);else openStage(i)}});
+vUebersicht=function(){const ds=stagesDated();const end=ds[ds.length-1].to;const cs=[...new Set(S.stages.filter(s=>!s.gap).map(s=>s.country))];const days=depDays();const b=bookedStats(),t=tdStat();const G=tdGroups(),n=tdN0();
+ let h=head('Asien-Auszeit 2027',[`${dl(D0())} – ${dl(end)}`,`${totalN()+1} Tage`,`${cs.length} Länder`],`<button class="ib" data-a="page" data-k="settings" aria-label="Einstellungen">${ic('gear',21)}</button>`);
+ h+=tdSt3([[days===0?'Abflug':'Abflug in',days===0?'heute':days===1?'1 Tag':days>0?days+' Tagen':'–'],['Gebucht',b.b,'von '+b.n,Math.round(b.b/Math.max(1,b.n)*100)],['Vorbereitet',t.d,'von '+t.n,Math.round(t.d/Math.max(1,t.n)*100)]])+tdDocs()+tdDisCard();
+ const L=(G.now.length?G.now:openList().slice(0,3));const m=L.slice(0,5);h+=n?kcCard(G.now.length?'Jetzt dran':'Als Nächstes',`<span class="kcm num">${n} offen</span>`,`<div class="kcrs tdl">${m.map(tdRow).join('')}</div><button class="kcall p" data-a="page" data-k="offen">Alle To-dos</button>`):kcCard('To-dos','',`<div class="kcrs"><div class="kcr">${kcRow(kcI('check'),'Alles erledigt','Regeln und Meldungen ansehen','data-a="page" data-k="offen"')}</div></div>`);
+ return h+tdFly()};
+// ---------- Heute: To-dos nur, wenn diese Woche etwas ansteht ----------
+function tdWeek(){const w=iso(addDays(nowD(),7));const L=openList().filter(x=>iso(x.date)<=w&&!(x.k==='chk'&&x.o.nodate&&!x.o.own));if(!L.length)return '';return kcCard('Diese Woche',`<span class="kcm num">${L.length} ${L.length===1?'To-do':'To-dos'}</span>`,`<div class="kcrs tdl">${L.slice(0,3).map(tdRow).join('')}</div>${L.length>3?`<button class="kcall p" data-a="page" data-k="offen">Alle To-dos</button>`:''}`)}
+vHome=(v0=>function(){const h=v0.apply(this,arguments);try{if(typeof h!=='string'||!h.includes('class="h70"'))return h;const t=document.createElement('template');t.innerHTML=h;const C=t.content;C.querySelectorAll('.car.hmore').forEach(e=>{if(!e.children.length)e.remove()});
+ const n=tdDocs();const qa=C.querySelector('.qa');if(n&&qa)qa.insertAdjacentHTML('afterend',n);
+ const x=tdWeek();if(x){const m=[...C.children].find(e=>e.classList.contains('sec')&&e.querySelector('[data-a=hmFull]'))||C.querySelector('.hmapc');if(m)m.insertAdjacentHTML('beforebegin',x);else C.append(Object.assign(document.createElement('div'),{innerHTML:x}).firstElementChild)}return t.innerHTML}catch(e){console.warn('Heute',e)}return h})(vHome);
 // ==== /MODUL ui99.js ====
 // ---------- Start ----------
 applyTheme();
