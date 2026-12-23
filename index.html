@@ -3092,6 +3092,8 @@ html:not(.dark) #ue .uesign{box-shadow:0 0 0 1.5px #111214}
 .mpno{flex:none;width:32px;height:32px;border-radius:10px;background:var(--chip);color:var(--ink);display:flex;align-items:center;justify-content:center;font-size:max(8px,calc(12px - var(--fsd,0px)));font-weight:700;font-variant-numeric:tabular-nums}.mpno.ex{color:var(--warn)}.mpno.tf{color:var(--ink2)}.mpno.on{background:var(--acc);color:var(--bg)}.mpno.fl{background:none;font-size:max(8px,calc(19px - var(--fsd,0px)))}.mpno.fl *{margin:0!important}
 .mpgs{display:none}.mpgr.op>.mpgs{display:block}.mpgr.op,.mpse.op{background:color-mix(in srgb,var(--acc) 5%,transparent)}.mpgr.op .mpr,.mpse.op .mpr{border-top-color:var(--line)}.mpgr.op>.mpgs .mpno:not(.fl):not(.on),.mpse.op .mpno:not(.on){background:color-mix(in srgb,var(--ink) 9%,transparent)}.mpgr.in .mpgs .mpr{padding-left:30px}
 .mpcap{display:flex;align-items:center;padding:13px 14px 11px;font-size:max(8px,calc(11.5px - var(--fsd,0px)));font-weight:700;letter-spacing:.07em;text-transform:uppercase;color:var(--ink2)}.mpcap span{margin-left:auto;letter-spacing:0;font-size:max(8px,calc(13px - var(--fsd,0px)));font-weight:500;color:var(--ink)}.mpcap+.mpr,.mpcap+.mpgr>.mpr,.mpcap+.mpse>.mpr{border-top:1px solid var(--line2)!important}
+.mpday{padding:14px 14px 7px;font-size:max(8px,calc(12px - var(--fsd,0px)));font-weight:600;color:var(--ink2);border-top:1px solid var(--line)}.mpday.td{color:var(--acc)}.mpgr.op .mpday+.mpr{border-top:0}
+.mpau .mpr small{white-space:normal;overflow:visible;line-height:1.35}.mpau .mpr:disabled{opacity:1}.mpau .mpr:disabled b{color:var(--ink3)}.mpau .mpr:disabled .mpno{color:var(--ink3);background:var(--ln,transparent)}
 .mprd{flex:none;width:22px;height:22px;border-radius:50%;border:2px solid var(--line);box-sizing:border-box;display:flex;align-items:center;justify-content:center;color:var(--bg)}.mprd.on{background:var(--acc);border-color:var(--acc)}.mpr.tg.on{background:color-mix(in srgb,var(--acc) 9%,transparent)}
 .mpse+.mpse>.mpr{border-top:1px solid var(--line2)}.mpbd{padding:2px 14px 14px}.mpbd.mpb1{padding-top:14px}.mpcap+.mpbd.mpb1{padding-top:0}.mpbd .mdgrid{margin:0}.mdgrid.mpe0{grid-template-columns:1fr}
 .mpadd{aspect-ratio:1;border-radius:10px;border:1.5px dashed color-mix(in srgb,var(--acc) 55%,transparent);background:color-mix(in srgb,var(--acc) 6%,transparent);color:var(--acc);display:flex;flex-direction:column;align-items:center;justify-content:center;gap:5px;font-size:max(8px,calc(11.5px - var(--fsd,0px)));font-weight:600;line-height:1.25;text-align:center;padding:4px;box-sizing:border-box;width:100%}.mpadd.w{aspect-ratio:auto;height:48px;flex-direction:row;gap:8px}.mpadd:active{background:color-mix(in srgb,var(--acc) 14%,transparent)}#sheet.mdsel .mpadd{opacity:.35;pointer-events:none}
@@ -4014,8 +4016,9 @@ function prCands(c){const out=[];S.stages.forEach((st,i)=>{if(st.gap||st.country
    Etappen-Assistent, KI-Zentrale. Arbeitet mit denselben Reisedaten wie 0.81.
    Vor der ersten Änderung eines Tages wird eine Tagessicherung angelegt.
    ====================================================== */
-const APP_VERSION='0.94_05';
+const APP_VERSION='0.94_06';
 const CHANGELOG=[
+ {v:'0.94_06',d:'23.12.2026',items:['Zuordnen: „Automatisch“ steht jetzt überall oben – beim Zuordnen einzelner oder mehrerer Fotos, unter „Noch zuordnen“ und beim Prüfen. Erkannt wird nach Aufnahmezeit und, wenn im Foto enthalten, nach Ort; mit Rückgängig','Medien › Tage zeigt jetzt die Reisetage aus der Route statt des Aufnahmedatums: Ausflüge am geplanten Tag, Transfers am Reisetag, Etappen in ihrem Zeitraum. Nach Ländern, beim Öffnen zugeklappt','Abspielen: unter jedem Foto steht der Reisetag aus der Route','Einzelnes Foto: Das Datum der Datei heißt jetzt „aufgenommen“']},
  {v:'0.94_05',d:'23.12.2026',items:['Reise-Film zeigt jetzt standardmäßig die ganze Route: alle Etappen und Transfers, auch ohne Fotos. Umschaltbar unter Reise-Film › Kapitel auf „Nur mit Fotos“','Medien: nur noch „Etappen“ und „Tage“. Videos liegen bei ihrer Etappe','Aufklapp-Listen sind beim Öffnen immer zugeklappt: Medien, Etappe, Zuordnen, Kapitel und Film-Einstellungen','Video bearbeiten: antippen, „Bearbeiten“ – Ausschnitt, Ton oder einen anderen Teil aus dem Original wählen. Platz, Zuordnung und Text bleiben']},
  {v:'0.94_04',d:'23.12.2026',items:['Medien neu aufgebaut: Länder und Etappen mit Anzahl, ohne Bilder. „Tage“ und „Videos“ sind dieselbe Liste, nur anders sortiert','Etappe ist jetzt der einzige Ort für Fotos: Etappe, Ausflüge und Transfers zum Aufklappen, die gestrichelte Kachel legt genau dort ab, unten geht es zur Etappe davor und danach','Falsch zugeordnet? Lange drücken und auf einen anderen Abschnitt oder unten auf die Etappe davor bzw. danach ziehen – oder „Zuordnen“ antippen','Großansicht: Film, Zuordnen, Text und Entfernen direkt am Foto, bei Videos auch der Ausschnitt. Das zweite Bearbeiten-Fenster entfällt','„Hinzufügen“ und Teilen an die App: Die App verteilt nach Zeit und Ort, ihr prüft nur noch. Danach geht es direkt zur Etappe. Fotos ohne Zuordnung stehen in Medien ganz oben','Reise-Film: Kapitel nur noch mit Schaltern, Fotos liegen unter Medien. Das Film-Symbol in der Route entfällt','Google-Album für die ganze Reise, je Land und je Etappe: Es gilt immer das genaueste. Kachel „Album“ in Medien und in jeder Etappe']},
  {v:'0.94_03',d:'22.12.2026',items:['Unterkunft: Die Kosten stehen jetzt über den Dokumenten, direkt unter der Buchung']},
@@ -7950,9 +7953,9 @@ function mdKind(f){const t=String(f.type||'').toLowerCase(),n=String(f.name||'')
 const mdLen=m=>Math.max(.5,(m.b!=null?m.b:(m.d||5))-(m.a||0));
 async function mdAddFiles(files,sid,xid){const L=[...files];if(!L.length)return;const imgs=L.filter(f=>mdKind(f)==='i'),vids=L.filter(f=>mdKind(f)==='v');const unk=L.length-imgs.length-vids.length;let ok=0,bad=0;UI.mdBusy=1;
  for(let n=0;n<imgs.length;n++){toast(`Fotos werden vorbereitet … ${n+1}/${imgs.length}`,60000);try{const f=imgs[n];const r=await mdImg(f);const id=mdNew();await mdStore(id,r.full,r.th,'image/jpeg');
-   const ts=(await mdExifDate(f))||f.lastModified||Date.now();mdPush({id,sid,xid:xid||null,k:'i',w:r.w,h:r.h,ts,add:Date.now(),film:true});ok++}catch(e){bad++}}
+   const t0=await mdExifDate(f),lc=mdLoc(await mdExif(f));const ts=t0||f.lastModified||Date.now();mdPush({id,sid,xid:xid||null,k:'i',w:r.w,h:r.h,ts,...(t0?{}:{tf:1}),...lc,add:Date.now(),film:true});ok++}catch(e){bad++}}
  if(imgs.length){save();toast(`${ok} ${ok===1?'Foto':'Fotos'} hinzugefügt${bad?` · ${bad} nicht lesbar (z. B. HEIC)`:''}${unk?` · ${unk} ${unk===1?'Datei':'Dateien'} weder Foto noch Video`:''}${vids.length?` · weiter mit ${vids.length===1?'dem Video':vids.length+' Videos'}`:''}.`,4000)}else if(unk)toast(`${unk} ${unk===1?'Datei ist':'Dateien sind'} weder Foto noch Video.`,4000)
- if(vids.length){let TS=[];try{TS=(await Promise.all(vids.map(v=>mdMp4Meta(v)))).map(m=>m.ts||null)}catch(e){}UI.mdBusy=0;UI.mdQ={sid,xid,L:vids,TS,n:0};mdClipSheet()}else{UI.mdBusy=0;mdBack(sid,xid);verKick()}}
+ if(vids.length){let TS=[],LC=[];try{const V=await Promise.all(vids.map(v=>mdMp4Meta(v)));TS=V.map(m=>m.ts||null);LC=V.map(mdLoc)}catch(e){}UI.mdBusy=0;UI.mdQ={sid,xid,L:vids,TS,LC,n:0};mdClipSheet()}else{UI.mdBusy=0;mdBack(sid,xid);verKick()}}
 function mdBack(sid,xid){const i=S.stages.findIndex(s=>s.id===sid);if(i>=0&&UI.mdRet!=='none')mdSheet(i,xid);else{UI.keepY=true;render()}}
 function mdPick(sid,xid){UI.mdTarget={sid,xid:xid||null};let el=document.getElementById('mdIn');if(!el){el=document.createElement('input');el.type='file';el.id='mdIn';el.multiple=true;el.accept='image/*,video/*';el.style.display='none';document.body.appendChild(el);
   el.addEventListener('change',()=>{const T=UI.mdTarget;const f=[...el.files];el.value='';if(T&&f.length)mdAddFiles(f,T.sid,T.xid)})}el.click()}
@@ -7977,7 +7980,7 @@ Object.assign(window.KIA=window.KIA||{},{
  mdClipSkip:()=>{const Q=UI.mdQ;if(!Q)return;Q.n++;mdClipSheet()},
  mdClipDo:async(el)=>{const Q=UI.mdQ;if(!Q||Q.busy)return;Q.len=+(gv('mdLen')||6);Q.vol=gv('mdVol')||'low';Q.busy=1;el.disabled=true;const pr=$('#mdProg');const show=p=>{if(pr)pr.innerHTML=`<div class="small" style="margin:12px 2px 6px;display:flex;justify-content:space-between"><b>Clip wird gekürzt …</b><span class="num mut">${Math.round(p*100)} %</span></div><div class="prog1"><i style="width:${Math.round(p*100)}%"></i></div>`};show(0);
   try{const f=Q.L[Q.n];const r=await mdClip(f,Q.start||0,Q.len,show);const id=mdNew();await mdStore(id,r.blob,r.th,r.blob.type);
-   const T=(Q.T&&Q.T[Q.n])||Q;mdPush({id,sid:T.sid,xid:T.xid||null,k:'v',w:r.w,h:r.h,d:r.d,vol:Q.vol,ts:(Q.TS&&Q.TS[Q.n])||f.lastModified||Date.now(),add:Date.now(),film:true});save();toast(`Video hinzugefügt (${fmtSec(r.d)}).`,3000)}
+   const T=(Q.T&&Q.T[Q.n])||Q;mdPush({id,sid:T.sid,xid:T.xid||null,k:'v',w:r.w,h:r.h,d:r.d,vol:Q.vol,ts:(Q.TS&&Q.TS[Q.n])||f.lastModified||Date.now(),...(Q.TS&&Q.TS[Q.n]?{}:{tf:1}),...((Q.LC&&Q.LC[Q.n])||{}),add:Date.now(),film:true});save();toast(`Video hinzugefügt (${fmtSec(r.d)}).`,3000)}
   catch(e){toast('Video konnte nicht gekürzt werden: '+esc(e.message||e),6000)}Q.busy=0;Q.n++;mdClipSheet()}});
 // ---------- Fotos einer Etappe (mit Ausflügen) ----------
 function mdThumb(m,n){return `<button class="mdth${m.film===false?' off':''}${m.k==='v'?' vid':''}" data-a="mdTap" data-k="${m.id}" data-mdt="${m.id}" aria-label="${m.k==='v'?'Video':'Foto'} öffnen">${m.film!==false&&n?`<span class="mdn">${n}</span>`:''}${m.film===false?`<span class="mdo">${ic('eyeoff',13,2.2)}</span>`:''}${m.k==='v'?`<span class="mdv">${ic('play',10,2.4)} ${fmtSec(mdLen(m))}</span>`:''}<span class="mdx" role="button" data-a="mdX" data-k="${m.id}" aria-label="${m.k==='v'?'Video':'Foto'} entfernen">${ic('x',11,3)}</span></button>`}
@@ -9363,9 +9366,9 @@ function shChooser(ks,keep){const R=UI.shr;if(!R||!ks.length)return;const y0=kee
   ${btns(`<button class="btn" style="flex:1" data-a="shBack">Zurück</button>`)}`);if(y0)$('#sheet').scrollTop=y0}
 async function shDoImport(){const R=UI.shr;if(!R)return;const use=R.list.filter(i=>!i.skip&&i.tgt);const imgs=use.filter(i=>i.kind==='i'),vids=use.filter(i=>i.kind==='v');closeSheet();let ok=0,bad=0;
  for(let n=0;n<imgs.length;n++){const it=imgs[n];toast(`Fotos werden gespeichert … ${n+1}/${imgs.length}`,60000);try{const r=await mdImg(it.f);const id=mdNew();await mdStore(id,r.full,r.th,'image/jpeg');const T=it.tgt;
-   mdPush({id,sid:T.sid,xid:T.xid||null,k:'i',w:r.w,h:r.h,ts:it.ts||it.f.lastModified||Date.now(),add:Date.now(),film:true});ok++}catch(e){bad++}}
+   mdPush({id,sid:T.sid,xid:T.xid||null,k:'i',w:r.w,h:r.h,ts:it.ts||it.f.lastModified||Date.now(),...(it.ts?{}:{tf:1}),...mdLoc(it),add:Date.now(),film:true});ok++}catch(e){bad++}}
  if(imgs.length){save();toast(`${ok} ${ok===1?'Foto':'Fotos'} zugeordnet${bad?` · ${bad} nicht lesbar (z. B. HEIC)`:''}${vids.length?` · weiter mit ${vids.length===1?'dem Video':vids.length+' Videos'}`:''}.`,4000)}
- if(vids.length){UI.mdQ={L:vids.map(v=>v.f),T:vids.map(v=>v.tgt),TS:vids.map(v=>v.ts),n:0,sid:vids[0].tgt.sid,xid:vids[0].tgt.xid,after:shAfter};mdClipSheet()}else shAfter()}
+ if(vids.length){UI.mdQ={L:vids.map(v=>v.f),T:vids.map(v=>v.tgt),TS:vids.map(v=>v.ts),LC:vids.map(mdLoc),n:0,sid:vids[0].tgt.sid,xid:vids[0].tgt.xid,after:shAfter};mdClipSheet()}else shAfter()}
 function shAfter(){const R=UI.shr;UI.shr=null;if(R)R.items.forEach(i=>{if(i.url)try{URL.revokeObjectURL(i.url)}catch(e){}});if(sheetOpen())closeSheet();UI.keepY=true;render();const bk=R&&R.bkF;if(bk&&bk.length){UI.bkPre=null;bkRun({files:bk})}verKick()}
 Object.assign(window.KIA=window.KIA||{},{
  shCls:(el)=>{const R=UI.shr;if(!R)return;const g=el.dataset.k,v=el.dataset.v;R.items.filter(i=>i.g0===g).forEach(i=>{i.cls=(v==='film'&&!i.kind)?'beleg':v});shSortSheet()},
@@ -17074,9 +17077,11 @@ Object.assign(IC,{mvto:'<path d="M4 7V5.5A1.5 1.5 0 0 1 5.5 4H10l2 2.5h6.5A1.5 1
 const mpX=()=>UI.mpx||(UI.mpx={f:'et',sec:{}});
 const mpAll=()=>mdAll().filter(m=>m.xid!=='_tb');
 const mpById=id=>mdAll().find(m=>m.id===id);
+// Aufnahmeort nur merken, wenn er an der Route liegt (auf rund 100 m gerundet); tf = nur Dateidatum, keine Aufnahmezeit
+function mdLoc(it){if(!it||it.lat==null)return {};const P={lat:it.lat,lon:it.lon};const near=stagesDated().some(d=>{if(d.gap)return false;const l=stageLL(d.i);return (l&&hav({lat:l[0],lon:l[1]},P)<60)||exOf(d.i).some(o=>o.lat!=null&&hav({lat:o.lat,lon:o.lon},P)<10)});return near?{lat:Math.round(it.lat*1e3)/1e3,lon:Math.round(it.lon*1e3)/1e3}:{}}
 const mpOld=(a,b)=>(a.ts||0)-(b.ts||0);
 const mpNm=st=>st?dcTx(pname(st)).replace(/\u200b/g,''):'Nicht zugeordnet';
-const mpDay=m=>m.ts?iso(new Date(m.ts)):'';
+const mpDay=m=>m.ts&&!m.tf?iso(new Date(m.ts)):'';
 const mpIx=m=>{const i=S.stages.findIndex(s=>s.id===m.sid);return i>=0&&!S.stages[i].gap?i:-1};
 // alle Abschnitte in Film-Reihenfolge: Transfer dorthin → Etappe → Ausflüge (→ Rückreise)
 function mpEnts(){const E=[];mlCountries().forEach(c=>mlEntries(c).forEach(e=>E.push(e)));return E.map((e,n)=>({e,n})).sort((a,b)=>a.e.i-b.e.i||a.n-b.n).map(x=>x.e)}
@@ -17111,7 +17116,7 @@ const mpIc=(e,on)=>e.kind==='st'?mpNo(e.no,on?'on':''):e.kind==='ex'?mpNo(ic('pi
 const mpR=(i,t,s,n,a,o)=>{o=o||{};return `<button class="mpr${o.k?' '+o.k:''}" ${a}${o.ex!=null?` aria-expanded="${!!o.ex}"`:''}${o.pr!=null?` aria-pressed="${!!o.pr}"`:''}>${i}<span class="sp"><b>${t}</b>${s?`<small>${s}</small>`:''}</span>${n==null?'':`<b class="num${n?'':' z'}">${n||'–'}</b>`}${o.r||''}</button>`};
 const mpFn=L=>`<div class="card apf y0f mpfn" style="--n:${L.length}">${L.map(([a,i,t,k,off,x])=>`<button class="apfb${k?' '+k:''}" data-a="${a}"${x?' '+x:''}${off?' disabled':''}>${ic(i,19,2.1)}<span>${t}</span></button>`).join('')}</div>`;
 // Länder zum Aufklappen, darin die Etappen – auf der Medien-Seite, beim Zuordnen und beim Prüfen dieselbe Liste
-function mpLand(o){const G=mpGroups().G;return mlCountries().map(c=>{const L=G.filter(g=>g.st.country===c);if(!L.length)return '';const on=o.op===c;return `<div class="mpgr${on?' op':''}" data-c="${c}">${mpR(mpNo(flag(c),'fl'),esc(country(c).name),o.sub?o.sub(c,L):'',o.n?L.reduce((a,g)=>a+g.all.length,0):null,'data-a="mpGr"',{k:'l',ex:on,r:(o.rt?o.rt(c):'')+gxCh(1,on)})}<div class="mpgs">${o.first?o.first(c):''}${L.map(o.st).join('')}</div></div>`}).join('')}
+function mpLand(o){const G=mpGroups().G;return mlCountries().map(c=>{const L=G.filter(g=>g.st.country===c);if(!L.length)return '';const on=o.op===c;return `<div class="mpgr${on?' op':''}" data-c="${c}">${mpR(mpNo(flag(c),'fl'),esc(country(c).name),o.sub?o.sub(c,L):'',o.n?L.reduce((a,g)=>a+g.all.length,0):null,'data-a="mpGr"',{k:'l',ex:on,r:(o.rt?o.rt(c):'')+gxCh(1,on)})}<div class="mpgs">${o.first?o.first(c):''}${o.body?o.body(c,L):L.map(o.st).join('')}</div></div>`}).join('')}
 // ein Ziel (Etappe selbst, Ausflug, Transfer) mit Auswahlkreis
 const mpTg=(e,a,on,i)=>mpR(mpIc(e,on),esc(mpTl(e)),esc(mpSub(e,i==null?e.i:i)),null,a,{k:'tg'+(on?' on':''),pr:on,r:`<span class="mprd${on?' on':''}">${on?ic('check',13,3.2):''}</span>`});
 // Zielauswahl über alle Etappen: Land → Etappe → Etappe selbst, Ausflüge, Transfers
@@ -17134,18 +17139,24 @@ const MP_T=[['et','Etappen'],['tg','Tage']];
 const mpCur=()=>mpX().c||null;
 function mpMain(){const A=mpAll();const n=A.length;const X=mpX();const R=mpGroups();
  let h=gxPage('Medien',[n?mdCnt(A):'noch keine Fotos'],'img')+mpFn([['shAuto','plus','Hinzufügen','p'],['mplAsk','play','Abspielen','',!n],['mpAlbs','link','Album'],['page','film','Reise-Film','',0,'data-k="film"']]);
- if(R.lost.length)h+=`<div class="card mpsc">${mpR(mpNo(ic('alert',15,2.2),'ex'),`${msN(R.lost)} noch zuordnen`,'antippen und Etappe wählen',null,'data-a="mpLs"',{r:gxCh()})}</div>`;
+ if(R.lost.length)h+=`<div class="card mpsc">${mpR(mpNo(ic('alert',15,2.2),'ex'),`${msN(R.lost)} noch zuordnen`,'automatisch oder von Hand',null,'data-a="mpLs"',{r:gxCh()})}</div>`;
  if(!n)h+=`<div class="card mpsc mp3">${[['Hinzufügen','Fotos und Videos am Handy auswählen'],['Prüfen','Die App verteilt nach Zeit und Ort'],['Ordnen','In der Etappe sortieren und beschriften']].map(([t,s],k)=>`<div>${mpNo(k+1,k?'':'on')}<b>${t}</b><small>${s}</small></div>`).join('')}</div>`;
  h+=`<div class="sgtabw mptb"><div class="shtabs sgtabs mpt2">${MP_T.map(([k,l])=>`<button class="${X.f===k?'on':''}" data-a="mpF" data-v="${k}">${l}</button>`).join('')}</div></div>`;
- h+=`<div class="card mpsc">${X.f==='tg'?mpDaysH(R):mpLand({op:mpCur(),n:1,st:g=>mpR(mpNo(g.no),esc(mpNm(g.st)),mpDt(g.d),g.all.length,mpOpen(g.i),{r:gxCh()})})}</div>`;
+ h+=`<div class="card mpsc">${X.f==='tg'?mpDaysH():mpLand({op:mpCur(),n:1,st:g=>mpR(mpNo(g.no),esc(mpNm(g.st)),mpDt(g.d),g.all.length,mpOpen(g.i),{r:gxCh()})})}</div>`;
  const W=typeof gsPendAll==='function'&&gsOn()?gsPendAll().filter(x=>/^M:/.test(x.k)):[];
  if(W.length)h+=`<div class="card mpsc">${mpR(mpNo(ic('wifi',15,2)),`${W.length} ${W.length===1?'wartet':'warten'} auf WLAN`,`${esc(gsPendCnt(W))} · volle Größe für das andere Handy`,null,'data-a="gsMobAsk"',{r:gxCh()})}</div>`;
  return h}
 const mpNone=t=>`<div class="empty small">${t}</div>`;
-// je Tag und Etappe eine Zeile, in Reise-Reihenfolge; Antippen öffnet die Etappe an dieser Stelle
-function mpDaysH(R){const by=new Map();R.G.forEach(g=>g.all.forEach(m=>{const k=mpDay(m)+'|'+g.i;if(!by.has(k))by.set(k,{d:mpDay(m),g,M:[]});by.get(k).M.push(m)}));const T=iso(today());
- const L=[...by.values()];L.forEach(x=>x.M.sort(mpOld));L.sort((a,b)=>a.d<b.d?-1:a.d>b.d?1:a.g.i-b.g.i);if(!L.length)return mpNone('Noch keine Fotos.');
- return L.map(x=>{const d=x.d?pd(x.d):null;const N=[...new Set(x.M.map(m=>mpAt(m.sid,m.xid)))];return mpR(mpNo(d?dl(d).split(' ')[0]:'–',x.d===T?'on':''),d?(x.d===T?'Heute · ':'')+d.toLocaleDateString('de-DE',{day:'numeric',month:'long'}):'Ohne Datum',esc(N.join(' · ')),x.M.length,`data-a="mpTo" data-k="${x.M[0].id}"`,{r:gxCh()})}).join('')}
+// Tage = Reisetage aus der Route, nicht das Datum der Datei: Ausflug → geplanter Tag, Transfer → Reisetag,
+// Etappe → Aufnahmetag, wenn er in ihren Zeitraum fällt, sonst der ganze Zeitraum. '' = kein genauer Tag
+function mpRtDay(e,g,m){if(e.kind==='tr')return iso(e.home==='out'?g.d.to:e.o?e.o.d.from:g.d.from);if(e.kind==='ex'&&e.x&&e.x.planned)return String(e.x.planned).slice(0,10);const k=mpDay(m);return k&&k>=iso(g.d.from)&&k<=iso(g.d.to)?k:''}
+// Reisetag eines Fotos als Text (Abspielen): genauer Tag, sonst Zeitraum der Etappe
+function mpRtTx(m){for(const g of mpGroups().G)for(const e of g.E)if(e.L.some(x=>x.id===m.id)){const d=mpRtDay(e,g,m);return d?pd(d).toLocaleDateString('de-DE',{weekday:'short',day:'numeric',month:'long'}).replace('.,',''):mpDt(g.d)}return ''}
+function mpDaysH(){const T=iso(today());return mpLand({op:mpCur(),n:1,body:(c,L)=>{const by=new Map();
+ L.forEach(g=>mpParts(g).forEach(e=>e.L.forEach(m=>{const d=mpRtDay(e,g,m);const k=d||iso(g.d.to)+'z'+g.i;if(!by.has(k))by.set(k,{d,g,P:new Map()});const P=by.get(k).P,s=mpSk(e);if(!P.has(s))P.set(s,{e,g,M:[]});P.get(s).M.push(m)})));
+ if(!by.size)return mpNone('Noch keine Fotos.');
+ return [...by].sort((a,b)=>a[0]<b[0]?-1:1).map(([k,x])=>{const P=[...x.P.values()];const t=x.d?`${x.d===T?'Heute · ':''}${pd(x.d).toLocaleDateString('de-DE',{weekday:'short',day:'numeric',month:'long'}).replace('.,','')}`:mpDt(x.g.d);
+  return `<div class="mpday${x.d===T?' td':''}">${t}</div>${P.map(({e,g,M})=>mpR(mpIc(e),esc(mpTl(e)),e.kind==='ex'?'Ausflug'+(x.d?'':' · ohne Tag'):e.kind==='tr'?mpKind(e,g.i):'Etappe',M.length,`data-a="mpTo" data-k="${M[0].id}"`,{r:gxCh()})).join('')}`}).join('')}})}
 function vMedia(){return mpMain()}
 locLabel=(l0=>function(l){const t=l&&l.stack&&l.stack[l.stack.length-1];if(t&&t.k==='media')return 'Medien';return l0.apply(this,arguments)})(locLabel);
 // Kachel im Karussell der Übersicht
@@ -17192,7 +17203,7 @@ function mpFlash(id){const s=$('#sheet');const t=sheetOpen()&&s.querySelector(`.
 function msShow(id){mpFlash(id)}
 // Fotos ohne Etappe (gelöschter Ausflug, ohne Zeit und Ort)
 function mpLostSheet(){const L=mpGroups().lost;if(!L.length){if(sheetOpen())closeSheet();return}mpNoBack(/^(mdSheet|mpLostSheet|mpReLb)$/);
- sheet(`<i data-mdsheet="-1" data-mdk="lost" hidden></i>${mpFull}<div class="sht">Noch zuordnen</div>${`<div class="card apf y0f mpfn" style="--n:3"><button class="apfb" data-a="msSel">${ic('check',19,2.1)}<span class="mpa">Auswählen</span><span class="mpb">Fertig</span></button><button class="apfb" data-a="msAll">${ic('mpall',19,2.1)}<span>Alle</span></button><button class="apfb p" data-a="mpLsAll">${ic('mvto',19,2.1)}<span>Zuordnen</span></button></div>`}<div class="card mpsc"><div class="mpbd mpb1"><div class="mdgrid" data-sid="" data-xid="">${L.map(m=>mdThumb(m)).join('')}</div></div></div>`);
+ sheet(`<i data-mdsheet="-1" data-mdk="lost" hidden></i>${mpFull}<div class="sht">Noch zuordnen</div>${`<div class="card apf y0f mpfn" style="--n:4"><button class="apfb" data-a="msSel">${ic('check',19,2.1)}<span class="mpa">Auswählen</span><span class="mpb">Fertig</span></button><button class="apfb" data-a="msAll">${ic('mpall',19,2.1)}<span>Alle</span></button><button class="apfb p" data-a="mpLsAuto">${ic('spark',19,2.1)}<span>Automatisch</span></button><button class="apfb p" data-a="mpLsAll">${ic('mvto',19,2.1)}<span>Zuordnen</span></button></div>`}<div class="card mpsc"><div class="mpbd mpb1"><div class="mdgrid" data-sid="" data-xid="">${L.map(m=>mdThumb(m)).join('')}</div></div></div>`);
  mpHdr('alert','Noch zuordnen',`${mdCnt(L)} ohne Etappe`);UI.shRe={f:'mpLostSheet',a:[]};msPaint()}
 
 // ---------- Auswählen und Ziehen: innerhalb des Abschnitts, auf zugeklappte Abschnitte, in die Etappe davor oder danach ----------
@@ -17227,20 +17238,35 @@ msDragStart=function(P){const s=$('#sheet');const k=msKey()||'';if(!s||!MS.sel||
 {const d0=msDrop;msDrop=function(){const D=MS.d;const T=D&&D.tg;if(!T||!(T.hd||D.sh))return d0.apply(this,arguments);msDragStop();const el=T.hd||T.g;const q=el&&el.closest('.mpse');
  if(D.sh){const R=UI.shr;if(!q||!R||el===D.og)return;const t=shTgt(q.dataset.mpk);D.ids.forEach(id=>{R.list[+id.slice(3)].tgt=t?Object.assign({},t):null});msEnd();shAssignSheet(1);return}
  const L=D.ids.map(mpById).filter(Boolean);if(el.dataset.dsid!=null)return void mpMove(L,msSid(el.dataset.dsid),null);const k=q.dataset.mpk,j=k.indexOf('|');mpMove(L,msSid(k.slice(0,j)),k.slice(j+1)||null)}}
-// Fotos einem Abschnitt zuordnen (nach Aufnahmezeit einsortiert), mit Rückgängig; go = was danach gezeigt wird
-function mpMove(L,sid,xid,go){xid=xid||null;L=L.filter(m=>m.sid!==sid||(m.xid||null)!==xid);const re=()=>{if(mpShI()!=null)mdRefresh();else{UI.keepY=true;render()}};if(!L.length){msEnd();if(go)go();toast('Schon dort.');return}
- const aff=new Set(mdOf(sid,xid));L.forEach(m=>{aff.add(m);mdOf(m.sid,m.xid).forEach(x=>aff.add(x))});const snap=[...aff].map(m=>({m,sid:m.sid,xid:m.xid,ord:m.ord}));
- L.slice().sort(mpOld).forEach(m=>{m.sid=sid;m.xid=xid;mdPlace(m)});save();MS.sel=null;MS.key=null;if(go)go();else re();
+// Fotos zuordnen (nach Aufnahmezeit einsortiert), mit Rückgängig; T = [{m,sid,xid}], go = was danach gezeigt wird
+function mpMoves(T,go,tx){T=T.map(t=>({m:t.m,sid:t.sid,xid:t.xid||null})).filter(t=>t.m.sid!==t.sid||(t.m.xid||null)!==t.xid);const re=()=>{if(mpShI()!=null)mdRefresh();else{UI.keepY=true;render()}};if(!T.length){msEnd();if(go)go();toast('Schon dort.');return}
+ const aff=new Set();T.forEach(t=>{aff.add(t.m);mdOf(t.sid,t.xid).forEach(x=>aff.add(x));mdOf(t.m.sid,t.m.xid).forEach(x=>aff.add(x))});const snap=[...aff].map(m=>({m,sid:m.sid,xid:m.xid,ord:m.ord}));
+ T.slice().sort((a,b)=>mpOld(a.m,b.m)).forEach(t=>{t.m.sid=t.sid;t.m.xid=t.xid;mdPlace(t.m)});save();MS.sel=null;MS.key=null;if(go)go();else re();
  UI.undo=()=>{snap.forEach(o=>{o.m.sid=o.sid;if(o.xid===undefined)delete o.m.xid;else o.m.xid=o.xid;if(o.ord===undefined)delete o.m.ord;else o.m.ord=o.ord});save();re()};
- toast(`${msN(L)} → ${esc(mpAt(sid,xid))}. <button class="tb" data-a="undo">Rückgängig</button>`,6000)}
+ toast(`${tx||`${msN(T.map(t=>t.m))} → ${esc(mpAt(T[0].sid,T[0].xid))}`}. <button class="tb" data-a="undo">Rückgängig</button>`,6000)}
+const mpMove=(L,sid,xid,go)=>mpMoves(L.map(m=>({m,sid,xid})),go);
+
+// ---------- Automatisch: gleiche Erkennung wie beim Hinzufügen (Aufnahmezeit, wenn vorhanden auch Ort) ----------
+const mpSug=m=>shSuggest({ts:m.tf?null:m.ts||null,lat:m.lat??null,lon:m.lon??null});
+const mpWhyNo=(m,w)=>/^ohne/.test(w)?'ohne Aufnahmezeit':`aufgenommen ${fmtD(new Date(m.ts))}, ${w}`;
+// A = [{tgt,why,m}] → was „Automatisch“ tun würde, in einer Zeile
+function mpAutoTx(A){const H=A.filter(a=>a.tgt),no=A.length-H.length;if(!H.length){if(A.length===1)return 'Kein Treffer: '+mpWhyNo(A[0].m,A[0].why);const w=[...new Set(A.map(a=>/^ohne/.test(a.why)?'ohne Aufnahmezeit':a.why))];return 'Kein Treffer: '+(w.length===1?'alle '+w[0]:'außerhalb der Reisezeit oder ohne Aufnahmezeit')}
+ const c=new Map();H.forEach(a=>{const k=a.tgt.sid+'|'+(a.tgt.xid||'');if(!c.has(k))c.set(k,{t:a.tgt,n:0});c.get(k).n++});const C=[...c.values()].sort((a,b)=>b.n-a.n);const how=H.every(a=>a.why==='Ort')?'nach Aufnahmeort':H.some(a=>/Ort/.test(a.why))?'nach Zeit und Ort':'nach Aufnahmezeit';
+ return (A.length===1?`${mpAt(C[0].t.sid,C[0].t.xid)} · ${how}`:C.slice(0,3).map(x=>`${mpAt(x.t.sid,x.t.xid)} ${x.n}`).join(', ')+(C.length>3?` und ${C.length-3} weitere`:''))+(no?` · ${no} ohne Treffer`:'')}
+const mpAutoR=(A,at,on)=>{const ok=A.some(a=>a.tgt);return `<div class="card mpsc mpau">${mpR(mpNo(ic('spark',15,2),'on'),'Automatisch',esc(mpAutoTx(A)),null,at+(ok?'':' disabled'),{k:'tg'+(on?' on':''),pr:!!on,r:ok?`<span class="mprd${on?' on':''}">${on?ic('check',13,3.2):''}</span>`:''})}</div>`};
+function mpAuto(M,go){const A=M.map(m=>({m,...mpSug(m)}));const H=A.filter(a=>a.tgt),no=A.length-H.length;if(!H.length){toast(esc(mpAutoTx(A))+'.',5000);return}
+ const one=new Set(H.map(a=>a.tgt.sid+'|'+(a.tgt.xid||''))).size===1;mpMoves(H.map(a=>({m:a.m,sid:a.tgt.sid,xid:a.tgt.xid})),go,`${msN(H.map(a=>a.m))} ${one?'→ '+esc(mpAt(H[0].tgt.sid,H[0].tgt.xid)):'automatisch zugeordnet'}${no?` · ${no} ohne Treffer`:''}`)}
 
 // ---------- Zuordnen: Ziel aus der Liste wählen ----------
 const mvOn=M=>e=>M.length>0&&M.every(m=>m.sid===e.key.sid&&(m.xid||null)===(e.key.xid||null));
 function mvSheet(ids,from){const M=ids.map(mpById).filter(Boolean);if(!M.length)return;const at=mpShI();const i=mpIx(M[0]);const on=mvOn(M);UI.mv={ids:M.map(m=>m.id),at:at!=null?at:i};
  const a=e=>mpAtE('mvGo',e);const one=new Set(M.map(m=>m.sid+'|'+(m.xid||''))).size===1&&i>=0;const q=i>=0?mpSecs(i):null;
- sheet(`<i id="mvMk" hidden></i>${mpFull}<div class="sht">Zuordnen</div>${q?`<div class="card mpsc"><div class="mpcap">Diese Etappe</div>${q.L.map(e=>mpTg(e,a(e),on(e),i)).join('')}</div>`:''}<div class="card mpsc"><div class="mpcap">${q?'Andere Etappe':'Etappe wählen'}</div>${mpTree(null,a,on)}</div>`);
+ const A=M.map(m=>({m,...mpSug(m)}));const aon=A.every(x=>x.tgt&&x.tgt.sid===x.m.sid&&(x.tgt.xid||null)===(x.m.xid||null));
+ sheet(`<i id="mvMk" hidden></i>${mpFull}<div class="sht">Zuordnen</div>${mpAutoR(A,'data-a="mvAuto"',aon)}${q?`<div class="card mpsc"><div class="mpcap">Diese Etappe</div>${q.L.map(e=>mpTg(e,a(e),on(e),i)).join('')}</div>`:''}<div class="card mpsc"><div class="mpcap">${q?'Andere Etappe':'Etappe wählen'}</div>${mpTree(null,a,on)}</div>`);
  mpHdr('mvto','Zuordnen',`${msN(M)}${one?' aus '+esc(mpAt(M[0].sid,M[0].xid)):''} · wohin?`);const B=UI.shBack[UI.shBack.length-1];if(from&&B)B.re={f:'mpReLb',a:[from]}}
-function mvDo(el){const V=UI.mv;const st=S.stages[+el.dataset.k];if(!V||!st)return;UI.mv=null;mpMove(V.ids.map(mpById).filter(Boolean),st.id,el.dataset.x||null,()=>{UI.keepY=true;if(V.at!=null){mdSheet(V.at);if(V.at<0&&sheetOpen()&&!mpGroups().lost.length)closeSheet()}else closeSheet();render()})}
+const mvBack=V=>()=>{UI.keepY=true;if(V.at!=null){mdSheet(V.at);if(V.at<0&&sheetOpen()&&!mpGroups().lost.length)closeSheet()}else closeSheet();render()};
+function mvDo(el){const V=UI.mv;const st=S.stages[+el.dataset.k];if(!V||!st)return;UI.mv=null;mpMove(V.ids.map(mpById).filter(Boolean),st.id,el.dataset.x||null,mvBack(V))}
+function mvAuto(){const V=UI.mv;if(!V)return;UI.mv=null;mpAuto(V.ids.map(mpById).filter(Boolean),mvBack(V))}
 // Abbrechen beim Zuordnen aus der Großansicht: wieder dieses Foto
 function mpReLb(id){const c=UI.lbCtx||{};mdSheet(c.i==null?mpIx(mpById(id)):c.i,c.k||null);const t=$('#sheet').querySelector(`.mdth[data-k="${id}"]`);if(t)KIA.mdTap(t)}
 
@@ -17257,7 +17283,7 @@ mdLight=function(id,L){const m=mpById(id);if(!m)return;LB.L=(L&&L.length?L:mdOf(
    else if(k==='cutOk'){const vb=$('#mdLbE [data-g=mdVol2] .on');if(vb)m.vol=vb.dataset.k;const T=UI.mdTrim;if(T){if(T.a>.05)m.a=Math.round(T.a*10)/10;else delete m.a;if(T.b<T.d-.05)m.b=Math.round(T.b*10)/10;else delete m.b}save();LB.dirty=1;mdLbShow()}})}
  LB.hs=history.state;LB.open=1;el.classList.remove('bare');el.classList.add('on');mdLbShow()};
 mdLbShow=function(){const m=mpLbI();if(!m)return mdLbClose(LB.dirty?0:1);const el=$('#mdLb'),n=LB.L.length,v=m.k==='v',on=m.film!==false;mpLbStop();mpLbEd(null);el.classList.toggle('vid',v);UI.mdTrim=null;
- $('#mdLbT').textContent=`${LB.k+1} von ${n}`;const pl=mpAt(m.sid,m.xid)||'Nicht zugeordnet';$('#mdLbC').textContent=m.cap||pl;$('#mdLbM').textContent=[m.cap?pl:'',m.ts?fmtDT(m.ts):'',v?`${fmtSec(mdLen(m))} Min. im Film`:''].filter(Boolean).join(' · ');
+ $('#mdLbT').textContent=`${LB.k+1} von ${n}`;const pl=mpAt(m.sid,m.xid)||'Nicht zugeordnet';$('#mdLbC').textContent=m.cap||pl;$('#mdLbM').textContent=[m.cap?pl:'',m.ts?(m.tf?'Datei vom ':'aufgenommen ')+fmtDT(m.ts):'',v?`${fmtSec(mdLen(m))} Min.`:''].filter(Boolean).join(' · ');
  const f=$('#mdLbF');f.classList.toggle('on',on);f.setAttribute('aria-pressed',String(on));f.innerHTML=`${ic(on?'film':'eyeoff',19,2.1)}<span>${on?'Im Film':'Film aus'}</span>`;
  el.querySelector('[data-lb=p]').disabled=LB.k<=0;el.querySelector('[data-lb=n]').disabled=LB.k>=n-1;
  const im=$('#mdLbI');LB.z={s:1,x:0,y:0};im.classList.remove('drag');im.style.transform='';im.style.opacity='';im.removeAttribute('src');
@@ -17278,7 +17304,7 @@ function mpLbEd(k){const el=$('#mdLb'),E=$('#mdLbE'),m=mpLbI();if(!E)return;LB.e
 function mpVidNew(m){let el=document.getElementById('mpVi');if(!el){el=document.createElement('input');el.type='file';el.id='mpVi';el.accept='video/*';el.style.display='none';document.body.appendChild(el);el.addEventListener('change',()=>{const f=el.files[0];const o=mpById(el.dataset.k);el.value='';if(f&&o)mpVidSwap(o,f)})}el.dataset.k=m.id;el.click()}
 function mpVidSwap(o,f){const at=Object.assign({},UI.lbCtx);const had=new Set(mdAll().map(x=>x.id));LB.ed=null;mdLbClose(1);LB.dirty=0;if(at.i!=null&&mpShI()!==at.i)mdSheet(at.i,at.k);
  UI.mdQ={sid:o.sid,xid:o.xid,L:[f],TS:[o.ts],n:0,vol:o.vol,after:()=>{const A=mdAll();const n=A.find(x=>!had.has(x.id)&&x.k==='v');const back=id=>{mpNoBack(/^(mdSheet|mpLostSheet|mpReLb)$/);UI.lbCtx=at;mpReLb(id)};if(!n){back(o.id);return}
-  if(o.ord!=null)n.ord=o.ord;else delete n.ord;if(o.cap)n.cap=o.cap;n.film=o.film!==false;const F=filmCfg();Object.values(F.tb||{}).forEach(t=>{if(t&&t.mid===o.id)t.mid=n.id});A.splice(A.indexOf(o),1);save();UI.keepY=true;render();back(n.id);
+  if(o.ord!=null)n.ord=o.ord;else delete n.ord;if(o.cap)n.cap=o.cap;n.film=o.film!==false;['lat','lon','tf'].forEach(k=>{if(o[k]!=null)n[k]=o[k];else delete n[k]});const F=filmCfg();Object.values(F.tb||{}).forEach(t=>{if(t&&t.mid===o.id)t.mid=n.id});A.splice(A.indexOf(o),1);save();UI.keepY=true;render();back(n.id);
   UI.undo=()=>{const k=mdAll().indexOf(n);if(k>=0)mdAll().splice(k,1);mdAll().push(o);save();if(LB.open){LB.dirty=0;mdLbClose(1)}mdRefresh()};toast('Video ersetzt. <button class="tb" data-a="undo">Rückgängig</button>',6000);
   setTimeout(()=>{const L=new Set(mdAll().map(x=>x.id));[o.id,n.id].forEach(id=>{if(!L.has(id)){bkDel('M:'+id).catch(()=>{});bkDel('M:'+id+':t').catch(()=>{})}});try{verKick()}catch(e){}},15000)}};mdClipSheet()}
 // überall sonst: Foto oder Video öffnet dieselbe Großansicht in seiner Etappe
@@ -17327,14 +17353,14 @@ shAssignSheet=function(){const R=UI.shr;if(!R)return;const was=mpShI()===-2;cons
  mpHdr('spark','Zuordnung prüfen',`${n} ${n===1?'neue Datei':'neue'} · nach ${ort?'Zeit und Ort':'Aufnahmezeit'} verteilt${R.bkF&&R.bkF.length?` · ${R.bkF.length} ${R.bkF.length===1?'Beleg':'Belege'}`:''}`);UI.shRe={f:'shAssignSheet',a:[]};if(y)$('#sheet').scrollTop=y;msPaint()};
 // Ziel ändern: Vorschläge, Suche, dann dieselbe Länderliste
 shChooser=function(ks){const R=UI.shr;if(!R||!ks.length)return;if(mpShI()===-2)R.ay=$('#sheet').scrollTop;R.ch=ks;R.q='';const it=R.list[ks[0]];const cur=ks.every(k=>shKey(R.list[k].tgt)===shKey(it.tgt))?shKey(it.tgt):'';const ds=stagesDated().filter(d=>!d.gap);
- const EN=mpEnts();const E=new Map(EN.map(e=>[mlKey(e),e]));const opts=[];const add=T=>{const k=shKey(T);if(k&&E.has(k)&&!opts.includes(k)&&opts.length<5)opts.push(k)};if(it.sug)add(it.sug);
+ const EN=mpEnts();const E=new Map(EN.map(e=>[mlKey(e),e]));const opts=[];const add=T=>{const k=shKey(T);if(k&&E.has(k)&&!opts.includes(k)&&opts.length<5)opts.push(k)};if(ks.length===1&&it.sug)opts.push(shKey(it.sug));
  const D=it.ts?iso(new Date(it.ts)):null;const on=D?ds.filter(d=>iso(d.from)<=D&&D<=iso(d.to)):[];
  on.forEach(d=>{const st=S.stages[d.i];add({sid:st.id,xid:null});if(filmTrList().some(o=>o.st.id===st.id)&&iso(d.from)===D)add({sid:st.id,xid:MD_TR});exOf(d.i).slice().sort((a,b)=>(b.planned===D)-(a.planned===D)).slice(0,4).forEach(x=>add({sid:st.id,xid:x.id}))});
- const at=e=>`data-a="shSet" data-k="${esc(mlKey(e))}"`,is=e=>mlKey(e)===cur;R.opt=k=>E.has(k)?mpTg(E.get(k),at(E.get(k)),is(E.get(k))):'';
+ const at=e=>`data-a="shSet" data-k="${esc(mlKey(e))}"`,is=e=>mlKey(e)===cur;const AU=ks.map(k=>({m:R.list[k],tgt:R.list[k].sug,why:R.list[k].why||'ohne Datum'}));const aon=ks.every(k=>R.list[k].sug&&shKey(R.list[k].sug)===shKey(R.list[k].tgt));if(ks.length===1&&it.sug)opts.shift();R.opt=k=>E.has(k)?mpTg(E.get(k),at(E.get(k)),is(E.get(k))):'';
  R.idx=EN.map(e=>({k:mlKey(e),h:`${mpTl(e)} ${mpSub(e,e.i)} ${mpNm(S.stages[e.i])} ${country(S.stages[e.i].country).name} ${e.kind==='tr'?'transfer':''}`}));
  const vid=ks.every(k=>R.list[k].kind==='v');const near=ks.length===1?shNear(it):'';
  sheet(`${mpFull}<div class="sht">Zuordnen</div><div class="mpcp n${Math.min(4,ks.length)}">${ks.slice(0,6).map(k=>{const i=R.list[k];return i.kind==='v'?`<span><video src="${i.url}#t=0.5" muted playsinline preload="metadata"></video></span>`:`<span style="background-image:url('${i.url}')"></span>`}).join('')}${ks.length>6?`<em>+${ks.length-6}</em>`:''}</div>${near?`<div class="mphi">${esc(near)}</div>`:''}
-  ${opts.length?`<div class="card mpsc"><div class="mpcap">${it.sug?'Vorschlag':'Passt zum Aufnahmetag'}</div>${opts.map(R.opt).join('')}</div>`:''}
+  ${mpAutoR(AU,'data-a="shSet" data-k="*"',aon)}${opts.length?`<div class="card mpsc"><div class="mpcap">Passt zum Aufnahmetag</div>${opts.map(R.opt).join('')}</div>`:''}
   <label class="shq mpq">${ic('search',16,2.2)}<input id="shQ" type="search" placeholder="Etappe, Transfer oder Ausflug suchen" autocomplete="off"></label><div id="shRes"></div>
   <div id="shCtys"><div class="card mpsc"><div class="mpcap">Alle Etappen</div>${mpTree(null,at,is)}</div></div>
   <div class="card mpsc">${mpR(mpNo(ic('x',14,2.4)),'Nicht übernehmen',ks.length>1?'diese Fotos bleiben draußen':'bleibt draußen',null,'data-a="shSet" data-k="-"')}</div>`);
@@ -17388,7 +17414,7 @@ function mplBtn(){const b=$('#mplB');if(b){b.innerHTML=MPL.run?'<svg width="22" 
 function mplBar(ms,run){const p=$('#mplP');if(!p)return;p.style.transition='none';p.style.width=run===2?p.style.width:'0%';void p.offsetWidth;if(MPL.run){p.style.transition=`width ${ms}ms linear`;p.style.width='100%'}}
 function mplTimer(ms){clearTimeout(MPL.tm);MPL.t0=performance.now();MPL.left=ms;if(MPL.run)MPL.tm=setTimeout(()=>mplShow(MPL.k+1),ms)}
 async function mplShow(k){const el=$('#mpl');if(!el||!MPL.on)return;clearTimeout(MPL.tm);const n=MPL.L.length;if(k<0)k=0;if(k>=n){MPL.end=1;mplRun(false);el.classList.remove('bare');return}MPL.end=0;MPL.k=k;const q=++MPL.seq;const m=MPL.L[k];
- $('#mplT').textContent=`${k+1} / ${n}`;$('#mplC').textContent=m.cap||mpAt(m.sid,m.xid)||'Nicht zugeordnet';$('#mplM').textContent=[m.cap?mpAt(m.sid,m.xid):'',m.ts?fmtDT(m.ts):''].filter(Boolean).join(' · ');mplBtn();
+ $('#mplT').textContent=`${k+1} / ${n}`;$('#mplC').textContent=m.cap||mpAt(m.sid,m.xid)||'Nicht zugeordnet';$('#mplM').textContent=[m.cap?mpAt(m.sid,m.xid):'',mpRtTx(m)].filter(Boolean).join(' · ');mplBtn();
  const [th,fu]=await Promise.all([mdUrl(m.id,true),mdUrl(m.id,false)]);if(q!==MPL.seq||!MPL.on)return;const s=$('#mplS');const d=document.createElement('div');d.className='mplf';d.innerHTML=(th?`<i style="background-image:url('${th}')"></i>`:'');let ms=MPL_S,v=null;
  if(m.k==='v'&&fu){v=document.createElement('video');v.playsInline=true;v.src=fu;v.muted=m.vol==='mute';const a=m.a||0;ms=Math.max(1000,mdLen(m)*1000);v.addEventListener('loadedmetadata',()=>{try{v.currentTime=a}catch(e){}},{once:true});d.appendChild(v)}
  else if(fu||th){const im=new Image();im.alt='';im.src=fu||th;try{await im.decode()}catch(e){if(th&&fu)im.src=th}if(q!==MPL.seq||!MPL.on)return;d.appendChild(im)}else d.insertAdjacentHTML('beforeend','<span class="mplx">Noch nicht auf diesem Handy</span>');
@@ -17416,7 +17442,7 @@ Object.assign(KIA,{
  mpTo:el=>{const m=mpById(el.dataset.k);if(!m)return;mdSheet(mpIx(m),m.xid||'');setTimeout(()=>mpFlash(m.id),260)},
  mpF:el=>{const X=mpX();if(X.f===el.dataset.v)return;X.f=el.dataset.v;UI.keepY=true;render()},
  mpOpen:()=>{closeSheet();go('home',[{k:'media'}])},filmOpen:()=>{closeSheet();go('home',[{k:'media'},{k:'film'}])},filmKap:()=>filmChSheet(''),
- mpLs:()=>mpLostSheet(),mpLsAll:()=>{const L=MS.sel&&MS.sel.size?[...MS.sel]:mpGroups().lost.map(m=>m.id);if(L.length)mvSheet(L)},
+ mpLs:()=>mpLostSheet(),mpLsAll:()=>{const L=MS.sel&&MS.sel.size?[...MS.sel]:mpGroups().lost.map(m=>m.id);if(L.length)mvSheet(L)},mpLsAuto:()=>{const L=(MS.sel&&MS.sel.size?[...MS.sel]:mpGroups().lost.map(m=>m.id)).map(mpById).filter(Boolean);if(L.length)mpAuto(L,()=>{UI.keepY=true;if(mpGroups().lost.length)mpLostSheet();else closeSheet();render()})},mvAuto:()=>mvAuto(),
  mdOpen:el=>{UI.mdRet=null;if(!el.dataset.x)mpShut(+el.dataset.k);mdSheet(+el.dataset.k,el.dataset.x||null)},mdItem:el=>mdItemSheet(el.dataset.k),mdQuickOpen:()=>KIA.shAuto(),
  mdTap:el=>{const m=mpById(el.dataset.k);if(!m)return;const g=el.closest('.mdgrid');const q=el.closest('.mpse');UI.lbCtx={i:mpShI(),k:q?q.dataset.mpk:null};mdLight(m.id,g?[...g.querySelectorAll('.mdth')].map(t=>mpById(t.dataset.k)).filter(Boolean):null)},
  msSel:()=>{if(MS.sel){msEnd();return}const k=msKey();if(!k)return;const i=mpShI();if(i>=0&&!$('#sheet .mpse.op')){const e=mpSecs(i).L.find(e=>e.L.length);const h=e&&[...document.querySelectorAll('#sheet .mpse')].find(x=>x.dataset.mpk===mpSk(e));if(h)KIA.mpSe(h.firstElementChild)}MS.sel=new Set();MS.key=k;MS.hs=history.state;msPaint()},
@@ -17426,7 +17452,7 @@ Object.assign(KIA,{
  mpPl:el=>MS.sel?KIA.msAll():KIA.mplSt(el),mplSt:el=>{const q=mpSecs(+el.dataset.k);const L=q?q.L.flatMap(e=>e.L):[];if(L.length)mplStart(L)},
  mplAsk:()=>mplAsk(),mplGo:el=>{const O=UI.mplO;const x=O&&O[+el.dataset.k];if(!x)return;closeSheet();setTimeout(()=>mplStart(x[1]),60)}});
 {const d0=KIA.msDel;KIA.msDel=function(){if(MS.sel&&/^sh:/.test(MS.key||'')){const R=UI.shr;[...MS.sel].forEach(id=>{R.list[shIdx(id)].skip=1});msEnd();shAssignSheet();return}return d0.apply(this,arguments)}}
-{const s0=KIA.shSet;KIA.shSet=function(el){const R=UI.shr;if(!R||!R.ch)return;const k=el.dataset.k;R.ch.forEach(i=>{if(k==='-')R.list[i].skip=1;else R.list[i].tgt=shTgt(k)});R.ch=null;shAssignSheet()}}
+{const s0=KIA.shSet;KIA.shSet=function(el){const R=UI.shr;if(!R||!R.ch)return;const k=el.dataset.k;R.ch.forEach(i=>{if(k==='-')R.list[i].skip=1;else if(k==='*'){if(R.list[i].sug)R.list[i].tgt=R.list[i].sug}else R.list[i].tgt=shTgt(k)});R.ch=null;shAssignSheet()}}
 // ==== /MODUL ui99.js ====
 // ---------- Start ----------
 applyTheme();
