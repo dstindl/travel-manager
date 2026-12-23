@@ -3144,6 +3144,7 @@ body.zmon{overflow:hidden}body.zmon #nav{z-index:62}.zmbg{position:fixed;inset:0
 .zmd{position:absolute;left:50%;bottom:0;transform:translateX(-50%);display:flex;gap:5px;padding:4px 14px 10px}.zmd i{width:5px;height:5px;border-radius:3px;background:var(--ink3);opacity:.45;transition:width .15s}.zmd i.on{width:14px;background:var(--ink2);opacity:1}.zmt i b{font-size:max(8px,calc(14px - var(--fsd,0px)));font-weight:700;font-variant-numeric:tabular-nums}
 .zmt{display:flex;flex-direction:column;align-items:center;gap:7px;padding:11px 2px 14px;font-size:max(8px,calc(12px - var(--fsd,0px)));font-weight:500;line-height:1.2;color:var(--ink);text-align:center;border-radius:12px}.zmt i{width:40px;height:40px;border-radius:12px;background:color-mix(in srgb,var(--ink) 8%,transparent);display:flex;align-items:center;justify-content:center;font-style:normal}.zmt.p i{background:color-mix(in srgb,var(--acc) 16%,transparent);color:var(--acc)}.zmt.e i{background:color-mix(in srgb,var(--err) 16%,transparent);color:var(--err)}.zmt:active i{background:color-mix(in srgb,var(--ink) 18%,transparent)}
 /* Anzeigefehler */
+html .qa.qa5>button{font-size:min(9.6px,calc(10.5px - var(--fsd,0px)))}
 html #ue .ue7bar button:not(.sw){padding:0 4px;gap:4px;font-size:max(8px,calc(14px - var(--fsd,0px)))}html #ue .ue7pill{font-size:max(8px,calc(13px - var(--fsd,0px)));gap:8px;padding:0 10px;white-space:nowrap}
 html .apf.n5 .apfb>span,html .apfs.n5 .apfb>span{max-width:100%;line-height:1.2;white-space:normal;hyphens:manual;-webkit-hyphens:manual;overflow-wrap:normal;word-break:normal}
 .dis87{display:-webkit-box;-webkit-line-clamp:2;-webkit-box-orient:vertical;overflow:hidden;white-space:normal!important}
@@ -4031,8 +4032,9 @@ function prCands(c){const out=[];S.stages.forEach((st,i)=>{if(st.gap||st.country
    Etappen-Assistent, KI-Zentrale. Arbeitet mit denselben Reisedaten wie 0.81.
    Vor der ersten Änderung eines Tages wird eine Tagessicherung angelegt.
    ====================================================== */
-const APP_VERSION='0.94_11';
+const APP_VERSION='0.94_12';
 const CHANGELOG=[
+ {v:'0.94_12',d:'23.12.2026',items:['Übersicht: Medien und Dokumente stehen nur noch im Menü. Im Karussell bleibt, was offen ist – „Reise geprüft“ und „Checklisten“ stehen jetzt vorn','An Tagen, an denen ihr Dokumente braucht (Abflug, Transfer, Check-in), erscheint dort „Dokumente · 1 für heute“']},
  {v:'0.94_11',d:'23.12.2026',items:['Menü › Öffnen: „Einstellungen“ statt „Reise-Film“. Den Film findet ihr unter Medien']},
  {v:'0.94_10',d:'23.12.2026',items:['Menü › Unterwegs lässt sich nach links wischen: Etappe, Karte, Übersetzen, Taxi, Umrechnen und Essen. SOS bleibt rechts immer sichtbar','„Etappe“ öffnet die heutige, vor der Reise die nächste Etappe. „Karte“ zeigt unterwegs heute und die nächsten Tage, vorher die Karte der nächsten Etappe']},
  {v:'0.94_09',d:'23.12.2026',items:['Menü: Zurück aus einer Funktion führt jetzt in das offene Menü, erst das nächste Zurück schließt es. Nach dem Speichern oder Übernehmen geht es direkt zur Seite']},
@@ -17049,10 +17051,11 @@ function dcMissSheet(key,i,j){const R=dcData();const x=[...R.m.h,...R.m.t,...R.m
  <div class="card x9dl" style="margin-top:12px">${rw(k==='T'?'trf':k==='H'?'bed':'pin',k==='T'?'Transfer öffnen':k==='H'?'Unterkunft öffnen':'Ausflug öffnen','zur Seite wechseln',dcAct('dcOpen',{t:key}))}${rw(o&&o.nd?'undo':'minus',o&&o.nd?'Doch nötig':'Kein Dokument nötig',o&&o.nd?'wieder als fehlend zählen':'zählt dann nicht mehr als fehlend',dcAct('dcNd',{t:key,j}),'',0)}</div>`);UI.shRe={f:'dcMissSheet',a:[key,i,j]}}
 
 // ===================== Übersicht: Karussell oben, mit Kachel „Dokumente“ =====================
-function dcTile(){const R=dcFresh();const m=R.mAll+R.w;const N=dcNext(R);const td=N&&N.d===dcTod()&&typeof onTrip==='function'&&onTrip();return `<button class="card mc" data-a="page" data-k="docs"><div style="color:var(--acc)">${ic('clip',18)}</div><div>Dokumente</div><div class="small mut">${td?`${N.rows.length} für heute`:R.all||m?`${R.all} da${m?` · ${m} fehlen`:''}`:'noch keine'}</div></button>`}
+// Kachel nur an Tagen, an denen Dokumente gebraucht werden (auch Abflug- und Rückreisetag); sonst steht das Dokumentencenter im Menü
+function dcTile(){const N=dcNext(dcFresh());const n=N&&N.d===dcTod()?N.rows.length:0;return n?`<button class="card mc" data-a="page" data-k="docs"><div style="color:var(--acc)">${ic('clip',18)}</div><div>Dokumente</div><div class="small mut">${n} für heute</div></button>`:''}
 vHome=(v0=>function(){const h=v0.apply(this,arguments);try{if(typeof h!=='string')return h;const t=document.createElement('template');t.innerHTML=h;const C=t.content;let car=C.querySelector('.car.hmore');const qa=C.querySelector('.qa.rq4');
  if(!car){if(!qa)return h;const u=document.createElement('template');u.innerHTML=vUebersicht();car=u.content.querySelector('.car.hmore');if(!car)return h}
- car.querySelectorAll('[data-a=preview]').forEach((x,n)=>{if(qa)x.remove()});car.classList.add('hmt');car.insertAdjacentHTML('afterbegin',dcTile()+(typeof mpTile==='function'?mpTile():''));
+ car.querySelectorAll('[data-a=preview]').forEach((x,n)=>{if(qa)x.remove()});car.classList.add('hmt');car.insertAdjacentHTML('afterbegin',dcTile());
  const a=qa||[...C.children].find(e=>e.classList.contains('card')&&/^\s*Abflug in/.test(e.textContent))||C.querySelector('.hd');if(!a)return h;a.insertAdjacentElement('afterend',car);return t.innerHTML}catch(e){console.warn('Karussell',e);return h}})(vHome);
 
 // ===================== Sicherungsdatei ohne Reiseunterlagen =====================
@@ -17180,8 +17183,6 @@ function mpDaysH(){const T=iso(today());const hd=(t,on)=>`<div class="mpday${on?
    const b=st&&(st.L.length||ex.length)?hd(mpDt(g.d),iso(g.d.from)<=T&&T<=iso(g.d.to))+row(st,g)+ex.map(e=>row(e,g)).join(''):'';return tr.filter(t=>!t.o).map(t=>t.h).join('')+b+tr.filter(t=>t.o).map(t=>t.h).join('')}).join('');return h||mpNone('Noch keine Fotos.')}})}
 function vMedia(){return mpMain()}
 locLabel=(l0=>function(l){const t=l&&l.stack&&l.stack[l.stack.length-1];if(t&&t.k==='media')return 'Medien';return l0.apply(this,arguments)})(locLabel);
-// Kachel im Karussell der Übersicht
-function mpTile(){const A=mpAll();return `<button class="card mc" data-a="page" data-k="media"><div style="color:var(--acc)">${ic('img',18)}</div><div>Medien</div><div class="small mut">${A.length?mdCnt(A):'Fotos und Film'}</div></button>`}
 // Fotos geändert (hinzugefügt, zugeordnet, vom zweiten Handy), während die Seite offen ist – auch unter einem Fenster: neu zeichnen
 const mpSig=()=>mpAll().map(m=>[m.id,m.sid,m.xid||'',m.film===false?0:1,m.a??'',m.b??''].join('~')).join('|');
 const mpOnPg=()=>{const t=UI.stack[UI.stack.length-1];return !!t&&t.k==='media'};
