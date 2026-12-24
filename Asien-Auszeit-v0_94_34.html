@@ -3449,6 +3449,13 @@ body.etpg.pgpop main{padding-bottom:calc(108px + env(safe-area-inset-bottom))}
 #ue .uelpan{border-radius:16px}#ue .uelb{border-radius:12px;font-size:max(8px,calc(13px - var(--fsd,0px)))}#ue .uels{font-size:max(8px,calc(13px - var(--fsd,0px)))}#ue .uelh{font-size:max(8px,calc(12px - var(--fsd,0px)))}
 #ue .lvr .n{border-radius:8px;background:rgba(255,255,255,.14);color:#fff;font-weight:600}#ue .lvr.on .n{background:var(--acc);color:#0F1A19}#ue .lvr .t{font-size:max(8px,calc(15px - var(--fsd,0px)));font-weight:500}#ue .lvr .s{font-size:max(8px,calc(13px - var(--fsd,0px)))}
 #ue .lvmk.lv2{border-radius:8px;background:#fff;color:#111214;font-weight:600;box-shadow:0 0 0 1.5px rgba(0,0,0,.55),0 3px 8px rgba(0,0,0,.35)}#ue .lvmk.lv2.on{background:#7FD3C7;color:#0F1A19;box-shadow:0 0 0 1.5px rgba(0,0,0,.55),0 3px 8px rgba(0,0,0,.35)}
+/* 0.94_34 Lücken in der Route */
+.rz .rqbb.rzb i.gp.lk{background:var(--err);box-shadow:none;min-width:8px;height:14px}.rz .rqbb.rzb i.gp.ow{background:none;box-shadow:inset 0 0 0 1px var(--ink3);min-width:6px}
+.gpc{border-color:color-mix(in srgb,var(--err) 45%,var(--line))!important}.kcrs>.gpr+*{border-top:1px solid var(--line2)!important}
+.hd .meta .gpm{background:none;border:0;padding:8px 0;margin:-8px 0;font:inherit;font-weight:600;color:var(--err)}
+#nav.leer{display:none!important}
+/* 0.94_34 am PC: neue Fenster und Leisten so breit wie die Seite */
+@media (min-width:700px){#ue.unw{left:50%;right:auto;width:560px;margin-left:-280px}#zk.zw .zwt,#zk.zw .zwb,#zk.zw .zwtl{width:560px;margin-left:auto;margin-right:auto}#zk.zw .zwm{width:536px;margin-left:auto;margin-right:auto}#zk.zw .zwl,.mapfull>.mst{left:50%;right:auto;width:560px;margin-left:-280px}.mapfull>.mst{width:536px;margin-left:-268px}#nav,#sgPg{padding-left:calc(50% - 280px)!important;padding-right:calc(50% - 280px)!important}#etAr button:first-child{left:calc(50% - 330px)}#etAr button:last-child{right:calc(50% - 330px)}}
 /* ==== /CSS x99.css ==== */
 </style></head><body>
 <main id="main"></main>
@@ -4333,8 +4340,9 @@ function prCands(c){const out=[];S.stages.forEach((st,i)=>{if(st.gap||st.country
    Etappen-Assistent, KI-Zentrale. Arbeitet mit denselben Reisedaten wie 0.81.
    Vor der ersten Änderung eines Tages wird eine Tagessicherung angelegt.
    ====================================================== */
-const APP_VERSION='0.94_33';
+const APP_VERSION='0.94_34';
 const CHANGELOG=[
+ {v:'0.94_34',d:'24.12.2026',items:['Route: Nächte ohne Etappe sind rot im Zeitstrahl, stehen im Kopf, als Hinweis bei der Etappe davor und danach und in beiden Listen. Antippen zeigt, wie sich die Lücke schließen lässt – oder „Nacht unterwegs“','Lücken stehen auch oben in der Erinnerung beim Start, in der Übersicht und bei den To-dos','Neues Gerät: Der erste Start bietet „Mit dem Abgleich verbinden“ und „Sicherungsdatei laden“. Ein leeres Gerät übernimmt den Stand von selbst','Nach dem Laden einer Sicherungsdatei fragt die App, ob das Gerät verbunden werden soll. Eigene Einträge von dort kommen beim Zusammenführen dazu','Einstellungen: „Geräte“ steht wieder unter „Abgleich und Geräte“, dort auch „Jetzt abgleichen“']},
  {v:'0.94_33',d:'24.12.2026',items:['Zeigen: Die Satzliste öffnet oben, der gewählte Satz ist zu sehen','Heute: An Tagen ohne Etappe steht das jetzt da, statt einer leeren Ortsangabe']},
  {v:'0.94_32',d:'24.12.2026',items:['Zeigen aus Unterkunft, Ausflug, Restaurant und Notfall öffnet sofort groß und hell. Unten steht der Satz auf Deutsch, die Pfeile führen zum nächsten, Hochziehen zeigt alle Sätze, eigene Sätze und Preis','Zeigen: Der Fahrer tippt den Preis groß ein, unten steht der Betrag in Euro. Antworten erscheinen dort auf Deutsch','Übersetzen im Aufbau der übrigen Seiten: eine Karte für Eingabe und Ergebnis, Funktionen als Kacheln, unten zwei Mikrofone für Deutsch und die Landessprache','Karte aus Unterkunft, Ausflug und Restaurant: gleiche Leiste mit Pfeilen, Liste zum Hochziehen und Listen-Symbol','Übersetzen › Foto: eine Zeile je Gericht mit Preis in Euro rechts. Erklärung und Anzahl erscheinen beim Antippen']},
  {v:'0.94_31',d:'24.12.2026',items:['Karte aus der Route: startet bei der gewählten Etappe. Das Routen-Symbol zeigt die ganze Reise, ruhig nur mit Etappen und Linien – Ausflüge und Unterkünfte erscheinen beim Hineinzoomen','Karte: Liste zum Hochziehen mit allen Etappen, Ausflügen und Ideen. Öffnen per Tipp oder Wisch auf die Leiste oder über das Listen-Symbol; Suche und Auswahl gelten für Liste und Karte','Karte: Ist ein Ausflug gewählt, blättern die Pfeile durch die Ausflüge']},
@@ -6414,7 +6422,7 @@ window.addEventListener('online',()=>{if(gsOn()&&GS.err==='offline')gsRun('onlin
 // ---------- Einrichten, Entsperren, Einstellungen ----------
 const gsCk=(id,l,on)=>`<label class="ck" style="display:flex;gap:8px;align-items:center;margin:12px 2px 0;font-size:max(8px,calc(13px - var(--fsd,0px)))"><input type="checkbox" id="${id}" ${on?'checked':''}>${l}</label>`;
 function gsSetupSheet(){const c=gsCfg()||{};
- sheet(`<div class="sht">Abgleich einrichten</div><div class="mut" style="margin:4px 0 10px;line-height:1.45">Reise, Einstellungen, KI-Verlauf und die geteilten Buchungsbestätigungen liegen verschlüsselt in einem privaten GitHub-Repository. Jedes Handy bekommt denselben Token und dasselbe Passwort oder dieselbe PIN.</div>
+ sheet(`<div class="sht">Abgleich einrichten</div><div class="mut" style="margin:4px 0 10px;line-height:1.45">Reise, Einstellungen, KI-Verlauf und die geteilten Buchungsbestätigungen liegen verschlüsselt in einem privaten GitHub-Repository. Jedes Gerät bekommt dasselbe Repository und dasselbe Passwort (oder dieselbe PIN), der Token darf je Gerät ein eigener sein.</div>
  ${fld('gsRepo','Repository (Besitzer/Name)',c.repo||'',{ph:'dstindl/auszeit-daten',attr:'autocomplete="off" autocapitalize="off" spellcheck="false"'})}
  ${fld('gsTok','Token','',{type:'password',ph:c.token?'gespeichert – zum Ändern neu eingeben':'github_pat_…',attr:'autocomplete="off"'})}
  ${fld('gsSec','Passwort oder PIN','',{type:'password',ph:'mind. 8 Zeichen oder 6 Ziffern',attr:'autocomplete="new-password"'})}
@@ -6424,7 +6432,7 @@ function gsSetupSheet(){const c=gsCfg()||{};
  <details style="margin-top:12px"><summary class="small" style="font-weight:600;cursor:pointer">So legst du Repository und Token an</summary><ol class="small" style="margin:8px 0 0 18px;padding:0;line-height:1.55">
  <li><a href="https://github.com/new" target="_blank" rel="noopener">github.com/new</a>: Name z. B. <b>auszeit-daten</b>, <b>Private</b> wählen, erstellen.</li>
  <li><a href="https://github.com/settings/personal-access-tokens/new" target="_blank" rel="noopener">Fine-grained Token anlegen</a>: Ablauf nach Reiseende, „Only select repositories“ → das neue Repository, unter Permissions „Contents: Read and write“.</li>
- <li>Token kopieren und hier einfügen. Auf dem zweiten Handy dasselbe Repository, denselben Token und dasselbe Passwort eintragen.</li></ol></details>
+ <li>Token kopieren und hier einfügen. GitHub zeigt ihn nur einmal, also gleich im Passwort-Manager sichern. Auf weiteren Geräten dasselbe Repository und dasselbe Passwort eintragen, dazu diesen oder einen eigenen Token.</li></ol></details>
  <div id="gsMsg" class="small" style="color:var(--err);margin-top:10px;min-height:1px"></div>
  ${btns(`<button class="btn p" style="flex:1" data-a="gsConnect">Verbinden</button>`,`<button class="btn" data-a="close">Abbrechen</button>`)}`)}
 async function gsCheckSecret(c,sec){const m=await gsGet('meta.json',c);if(!m)return {meta:null};const meta=JSON.parse(gsTD.decode(m.bytes));const key=await gsDerive(sec,meta.salt,meta.iter);
@@ -6455,7 +6463,7 @@ async function gsUnlock(){const c=gsCfg();const sec=($('#gsSec2')||{}).value||''
  try{const {key}=await gsCheckSecret(c,sec);if(!key)throw new Error('Auf GitHub fehlt meta.json – Abgleich bitte neu einrichten.');GS.key=key;if(rem)await gsRemember(key,c.repo);GS.err=null;closeSheet();gsRun('manual')}catch(e){msg(e.message||String(e))}}
 function gsSettings(){const c=gsCfg();const st=gsSt();
  const row=(icn,t,v,s,a,red)=>`<button class="row" style="align-items:flex-start" ${a||''}><div class="ic0" ${red?'style="color:var(--err)"':''}>${ic(icn,17)}</div><div class="sp"><div style="display:flex;align-items:baseline;gap:10px"><div class="tt sp" ${red?'style="color:var(--err)"':''}>${t}</div>${v?`<span class="small" style="color:var(--ink);font-weight:500;white-space:nowrap">${v}</span>`:''}</div>${s?`<div class="ss wrap" style="margin-top:3px">${s}</div>`:''}</div>${a?`<span class="chev" style="padding-top:2px">${ic('chev',16)}</span>`:''}</button>`;
- if(!gsOn())return `<div class="sec">Abgleich</div><div class="card">${row('lock','Abgleich zwischen euren Handys','aus','Privates GitHub-Repository, auf dem Handy verschlüsselt · mit Reise, Einstellungen, KI-Verlauf und geteilten Buchungsbestätigungen','data-a="gsSetup"')}</div>`+devSection();
+ if(!gsOn())return `<div class="sec">Abgleich</div><div class="card">${row('lock','Mit dem Abgleich verbinden','aus','Privates GitHub-Repository, auf dem Gerät verschlüsselt · mit Reise, Einstellungen, KI-Verlauf und geteilten Buchungsbestätigungen','data-a="gsSetup"')}</div>`+devSection();
  const fmt=t=>new Date(t).toLocaleString('de-DE',{day:'2-digit',month:'2-digit',hour:'2-digit',minute:'2-digit'});
  const stat=GS.busy?'gleicht ab …':GS.err==='locked'?'gesperrt – Passwort oder PIN eingeben':GS.err==='offline'?'offline – gleicht ab, sobald Netz da ist':GS.err?'Fehler: '+esc(GS.err):st.ts?'zuletzt '+fmt(st.ts):'noch nicht abgeglichen';
  const remd=(()=>{try{const r=JSON.parse(localStorage.getItem(GS_KEY)||'null');return !!(r&&r.repo===c.repo)}catch(e){return false}})();
@@ -7131,15 +7139,15 @@ function devSection(){const c=gsCfg();const on=gsOn();const D=devCache();const i
  return `<div class="sec">Geräte<span class="r"><button data-a="devGuide">+ Gerät verbinden</button></span></div><div class="card">${rows}</div><div class="small mut" style="margin:8px 4px 0;line-height:1.45">${ids.length} ${ids.length===1?'Gerät':'Geräte'} am Abgleich. Ein neues Gerät erscheint nach seinem ersten Abgleich; „zuletzt aktiv“ wird höchstens alle 3 Stunden aktualisiert.</div>`}
 function devGuideSheet(){const c=gsCfg()||{};const on=gsOn();const url=location.origin+location.pathname;const cp=(t,v)=>`<button class="chip" style="margin:6px 6px 0 0" data-a="copyTxt" data-k="${esc(v)}">${ic('copy',13)} ${t}</button>`;
  const st=(n,t,b)=>`<div class="gstep"><b class="n">${n}</b><div class="sp"><div style="font-weight:600;font-size:max(8px,calc(13px - var(--fsd,0px)))">${t}</div><div class="small mut" style="margin-top:3px;line-height:1.5">${b}</div></div></div>`;
- sheet(`<div class="sht">Weiteres Gerät verbinden</div><div class="mut" style="margin:4px 0 10px;line-height:1.45">Alle Geräte nutzen dasselbe private Repository, denselben Token und dasselbe Passwort bzw. dieselbe PIN. Danach teilen sie Reise, Einstellungen, KI-Verlauf und Buchungsbelege.</div>
+ sheet(`<div class="sht">Weiteres Gerät verbinden</div><div class="mut" style="margin:4px 0 10px;line-height:1.45">Alle Geräte nutzen dasselbe private Repository und dasselbe Passwort bzw. dieselbe PIN. Danach teilen sie Reise, Einstellungen, KI-Verlauf und Buchungsbelege.</div>
  ${on?'':`<div class="card kb" style="border-color:var(--warn)"><div class="small" style="line-height:1.5">Zuerst auf <b>diesem</b> Gerät den Abgleich einrichten – danach die Schritte auf dem neuen Gerät.</div><div class="act"><button class="btn p" style="flex:1" data-a="gsSetup">Abgleich hier einrichten</button></div></div>`}
  <div class="card" style="padding:4px 14px">
  ${st(1,'App auf dem neuen Gerät öffnen',`${esc(url)}<br>Android (Chrome): Menü ⋮ → „App installieren“. iPhone (Safari): Teilen → „Zum Home-Bildschirm“.<br>${cp('Link kopieren',url)}`)}
- ${st(2,'Abgleich öffnen','Dort Einstellungen → Abgleich → „Abgleich zwischen euren Handys“.')}
+ ${st(2,'Abgleich öffnen','Beim ersten Start „Mit dem Abgleich verbinden“. Ist die Reise dort schon geladen: Einstellungen → Abgleich und Geräte.')}
  ${st(3,'Repository eintragen',on?`<b>${esc(c.repo)}</b><br>${cp('Repository kopieren',c.repo)}`:'Besitzer/Name des privaten Repositorys, z. B. dstindl/auszeit-daten.')}
- ${st(4,'Denselben Token einfügen','Am besten aus eurem Passwort-Manager. Die App gibt den Token bewusst nicht weiter – er bleibt auf jedem Gerät für sich. Läuft er ab, neuen Token anlegen und auf allen Geräten unter Abgleich → „ändern“ eintragen.')}
+ ${st(4,'Token einfügen','Aus eurem Passwort-Manager, oder auf dem neuen Gerät einen eigenen anlegen: <a href="https://github.com/settings/personal-access-tokens/new" target="_blank" rel="noopener">GitHub-Token</a>, nur dieses Repository, „Contents: Read and write“. Die App zeigt den gespeicherten Token bewusst nicht an.')}
  ${st(5,'Passwort oder PIN und Gerätename','Dasselbe Passwort bzw. dieselbe PIN wie hier, dazu ein eigener Name, z. B. „iPhone Partnerin“. Dann „Verbinden“.')}
- ${st(6,'Ersten Abgleich wählen','Neues Gerät ohne eigene Reisedaten: „Stand von GitHub übernehmen“. Hat es schon eigene Änderungen: „Zusammenführen“.')}</div>
+ ${st(6,'Ersten Abgleich wählen','Ein leeres Gerät übernimmt den Stand von selbst. Hat es schon eigene Einträge, bietet die App „Zusammenführen“ an.')}</div>
  <div class="small mut" style="margin:10px 4px 0;line-height:1.45">Danach erscheint das Gerät unter Einstellungen → Geräte. Belege gleichen sich beim nächsten Abgleich ab.</div>
  ${btns(`<button class="btn" style="flex:1" data-a="close">Fertig</button>`)}`)}
 function devInfoSheet(k){const D=devCache();const x=D&&D.L&&D.L[k];if(!x)return;
@@ -15462,7 +15470,7 @@ function gsMobGo(keys){const L=keys||gsPendAll().map(x=>x.k);L.forEach(k=>GS_MOB
 function gsPendSheet(){const P=GS_PEND||{up:[],down:[]};const bu=P.up.reduce((a,x)=>a+(x.b||0),0),bd=P.down.reduce((a,x)=>a+(x.b||0),0);const n=P.up.length+P.down.length;const st=gsSt();
  const rowx=(icn,t,s,v)=>`<div class="gswr"><span class="apti">${ic(icn,16)}</span><div class="sp"><div class="t">${t}</div><div class="s">${s}</div></div><span class="v">≈ ${v}</span></div>`;
  sheet(`<div class="sht">Fotos warten auf WLAN</div>${rsRe('gsPendSheet',[])}<div class="card apc"><div class="apl"><span class="apt">Noch nicht abgeglichen</span></div>
-  ${P.up.length?rowx('ul','Hochladen',gsPendCnt(P.up)+' von diesem Handy',gsMB(bu)):''}${P.down.length?rowx('dl','Herunterladen',gsPendCnt(P.down)+' vom anderen Handy',gsMB(bd)):''}
+  ${P.up.length?rowx('ul','Hochladen',gsPendCnt(P.up)+' von diesem Handy',gsMB(bu)):''}${P.down.length?rowx('dl','Herunterladen',gsPendCnt(P.down)+' vom anderen Gerät',gsMB(bd)):''}
   <div class="gswsum"><span>Über mobile Daten zusammen</span><span>≈ ${gsMB(bu+bd)}</span></div></div>
   <div class="gswnote">Vorschaubilder und Dokumente sind schon da. Im WLAN geht der Rest von allein.</div>
   <div class="fbtn"><button class="btn p" style="flex:1" data-a="close">${ic('wifi',16)}Im WLAN übertragen</button></div><div class="fbtn"><button class="btn" style="flex:1" data-a="gsMobGo">Jetzt mobil übertragen · ${gsMB(bu+bd)}</button></div>`);
@@ -15481,22 +15489,22 @@ function gsWifiSheet(){const w=gsWifiOnly();const L=gsPendAll();const opt=(k,t,s
  sheet(`<div class="sht">Fotos und Videos</div>${rsRe('gsWifiSheet',[])}<div class="card apc"><div class="apl"><span class="apt">Übertragen</span></div>${opt('always','Immer','auch über mobile Daten',!w)}${opt('wifi','Nur im WLAN','unterwegs warten Fotos und Videos, bis ihr im WLAN seid',w)}</div>
   <div class="card apc" style="margin-top:12px"><div class="apl"><span class="apt">Immer sofort</span></div><div class="gswr"><span class="apti">${ic('doc',16)}</span><div class="sp"><div class="t">Reisedaten und Dokumente</div><div class="s">klein – Buchungen, PDFs, Anhänge</div></div></div><div class="gswr"><span class="apti">${ic('img',16)}</span><div class="sp"><div class="t">Vorschaubilder</div><div class="s">ca. 30 KB je Foto – ihr seht sofort, was dazugekommen ist</div></div></div></div>
   ${L.length?`<div class="card apc" style="margin-top:12px"><div class="gswr"><span class="apti">${ic('wifi',16)}</span><div class="sp"><div class="t">${gsPendCnt(L)} warte${L.length===1?'t':'n'}</div><div class="s">≈ ${gsMB(gsPendB())}</div></div><button class="btn sm" data-a="gsMobGo">Jetzt</button></div></div>`:''}
-  <div class="gswnote">Fotos in voller Größe ca. 1 MB, Video-Ausschnitte (bis 10 s) ca. 3 MB. Gilt für beide Richtungen und nur auf diesem Handy. Gerade: ${esc(gsNetTxt())}.</div>`);
- rsHdr('img','Fotos und Videos',['Abgleich zwischen euren Handys',w?'Nur im WLAN':'Immer'],'',{f:'gsWifiSheet',a:[]})}
+  <div class="gswnote">Fotos in voller Größe ca. 1 MB, Video-Ausschnitte (bis 10 s) ca. 3 MB. Gilt für beide Richtungen und nur auf diesem Gerät. Gerade: ${esc(gsNetTxt())}.</div>`);
+ rsHdr('img','Fotos und Videos',['Abgleich zwischen euren Geräten',w?'Nur im WLAN':'Immer'],'',{f:'gsWifiSheet',a:[]})}
 // Foto in voller Größe fehlt → Hinweis im Großbild
 mdLbShow=(f0=>function(){const r=f0.apply(this,arguments);try{gswLbCheck()}catch(e){}return r})(mdLbShow);
 async function gswLbCheck(){const el=document.getElementById('mdLb');if(!el)return;const m=LB.L[LB.k];const old=el.querySelector('.gswlb');if(old)old.remove();el.classList.remove('gswpv');if(!m||!gsOn())return;
  const k='M:'+m.id;const v=await bkGet(k).catch(()=>null);if(v&&v.blob)return;if(LB.L[LB.k]!==m)return;const R=GS_PEND&&GS_PEND.down.find(x=>x.k===k);
- el.classList.add('gswpv');el.insertAdjacentHTML('beforeend',`<div class="gswlb"><div class="t">Foto noch nicht in voller Größe hier</div><div class="s">${R?'Es kommt im WLAN automatisch. Jetzt über mobile Daten laden?':'Es liegt noch auf dem anderen Handy und kommt, sobald es dort hochgeladen ist.'}</div>${R?`<div class="bt"><button class="btn p" data-a="gswLbDl" data-k="${esc(k)}">Jetzt laden · ${gsMB(R.b)}</button><button class="btn" data-a="gswLbX">Später</button></div>`:''}</div>`)}
+ el.classList.add('gswpv');el.insertAdjacentHTML('beforeend',`<div class="gswlb"><div class="t">Foto noch nicht in voller Größe hier</div><div class="s">${R?'Es kommt im WLAN automatisch. Jetzt über mobile Daten laden?':'Es liegt noch auf dem anderen Gerät und kommt, sobald es dort hochgeladen ist.'}</div>${R?`<div class="bt"><button class="btn p" data-a="gswLbDl" data-k="${esc(k)}">Jetzt laden · ${gsMB(R.b)}</button><button class="btn" data-a="gswLbX">Später</button></div>`:''}</div>`)}
 // Video-Ausschnitt ohne volle Größe → Hinweis im Video-Blatt
 mdItemSheet=(f0=>function(id){const r=f0.apply(this,arguments);(async()=>{try{const m=mdAll().find(x=>x.id===id);if(!m||m.k!=='v'||!gsOn())return;const k='M:'+id;const v=await bkGet(k).catch(()=>null);if(v&&v.blob)return;const sh=$('#sheet');if(!sh||sh.querySelector('.gswv'))return;const R=GS_PEND&&GS_PEND.down.find(x=>x.k===k);
- const at=sh.querySelector('#mdBig')||sh.querySelector('.card');if(at)at.insertAdjacentHTML('beforebegin',`<div class="gswfilm gswv"><div class="t">${ic('img',16)} Video noch nicht in voller Größe hier</div><div class="s">${R?'Es kommt im WLAN automatisch. Jetzt über mobile Daten laden?':'Es liegt noch auf dem anderen Handy und kommt, sobald es dort hochgeladen ist.'}</div>${R?`<div class="bt"><button class="btn p" data-a="gswVidDl" data-k="${esc(k)}" data-id="${esc(id)}">Jetzt laden · ${gsMB(R.b)}</button></div>`:''}</div>`)}catch(e){}})();return r})(mdItemSheet);
+ const at=sh.querySelector('#mdBig')||sh.querySelector('.card');if(at)at.insertAdjacentHTML('beforebegin',`<div class="gswfilm gswv"><div class="t">${ic('img',16)} Video noch nicht in voller Größe hier</div><div class="s">${R?'Es kommt im WLAN automatisch. Jetzt über mobile Daten laden?':'Es liegt noch auf dem anderen Gerät und kommt, sobald es dort hochgeladen ist.'}</div>${R?`<div class="bt"><button class="btn p" data-a="gswVidDl" data-k="${esc(k)}" data-id="${esc(id)}">Jetzt laden · ${gsMB(R.b)}</button></div>`:''}</div>`)}catch(e){}})();return r})(mdItemSheet);
 // Film: fehlende Fotos/Videos vor „Video erstellen“
 async function gswFilmCalc(){try{const P=filmPlan();const M=new Map();P.T.forEach(x=>{[x.m].concat(x.ms||[],x.ph||[]).forEach(m=>{if(m&&m.id)M.set(m.id,m)})});const have=new Set((await gsDocKeys()).map(String));
  const miss=[...M.values()].filter(m=>!have.has('M:'+m.id));const R=miss.map(m=>GS_PEND&&GS_PEND.down.find(x=>x.k==='M:'+m.id)).filter(Boolean);UI.gswFilm={miss,R,b:R.reduce((a,x)=>a+(x.b||0),0),ts:Date.now()};gswFilmLine(true)}catch(e){console.warn('Film: fehlende Fotos',e)}}
 function gswFilmLine(fresh){const b=document.querySelector('[data-a=filmRec]');if(!b||UI.film)return;const F=UI.gswFilm;if(!F||Date.now()-F.ts>15000){if(!fresh&&!UI.gswFilmBusy){UI.gswFilmBusy=1;gswFilmCalc().finally(()=>{UI.gswFilmBusy=0})}if(!F)return}
  const host=b.parentElement;const old=document.querySelector('.gswfm');if(old)old.remove();if(!F.miss.length||UI.gswFilmOk||!gsOn())return;const v=F.miss.filter(m=>m.k==='v').length,f=F.miss.length-v;const what=[f?`${f} Foto${f===1?'':'s'}`:'',v?`${v} Video${v===1?'':'s'}`:''].filter(Boolean).join(' und ');const away=F.miss.length-F.R.length;
- host.insertAdjacentHTML('afterend',`<div class="gswfilm gswfm"><div class="t">${ic('img',16)} ${what} noch nicht in voller Größe</div><div class="s">${F.R.length?`Sie kommen im WLAN. Für den Film jetzt laden (≈ ${gsMB(F.b)}) – oder ohne sie erstellen.`:''}${away?` ${away} lieg${away===1?'t':'en'} noch auf dem anderen Handy und komm${away===1?'t':'en'}, sobald ${away===1?'es':'sie'} dort hochgeladen ${away===1?'ist':'sind'}.`:''}</div><div class="bt">${F.R.length?`<button class="btn p" data-a="gswFilmDl">Jetzt laden · ${gsMB(F.b)}</button>`:''}<button class="btn" data-a="gswFilmOk">Ohne sie</button></div></div>`)}
+ host.insertAdjacentHTML('afterend',`<div class="gswfilm gswfm"><div class="t">${ic('img',16)} ${what} noch nicht in voller Größe</div><div class="s">${F.R.length?`Sie kommen im WLAN. Für den Film jetzt laden (≈ ${gsMB(F.b)}) – oder ohne sie erstellen.`:''}${away?` ${away} lieg${away===1?'t':'en'} noch auf dem anderen Gerät und komm${away===1?'t':'en'}, sobald ${away===1?'es':'sie'} dort hochgeladen ${away===1?'ist':'sind'}.`:''}</div><div class="bt">${F.R.length?`<button class="btn p" data-a="gswFilmDl">Jetzt laden · ${gsMB(F.b)}</button>`:''}<button class="btn" data-a="gswFilmOk">Ohne sie</button></div></div>`)}
 render=(r0=>function(){const r=r0.apply(this,arguments);try{gswLine()}catch(e){}try{gswFilmLine()}catch(e){}return r})(render);
 Object.assign(window.KIA,{gsWifi:()=>gsWifiSheet(),gswSet:(el)=>{try{localStorage.setItem(GSW_K,el.dataset.k)}catch(e){}rsReopen('gsWifiSheet',[]);if(el.dataset.k==='always'||gsNet()!=='mobile')gsRun('manual')},
  gsMobGo:()=>gsMobGo(),gsMobAsk:()=>gsPendSheet(),gswLbX:()=>{const e=document.querySelector('#mdLb .gswlb');if(e)e.remove()},
@@ -15512,7 +15520,7 @@ const EZG=[
  {k:'trf',t:'Transfers',ic:'trf',secs:['Transfers'],c:0,d:'Was euch wichtiger ist · automatisch neu ermitteln'},
  {k:'dar',t:'Darstellung',ic:'sun',secs:['Darstellung'],c:1,d:'Hell oder dunkel, Schrift, Hintergrund · nur dieses Gerät'},
  {k:'ki',t:'KI und Dienste',ic:'spark',secs:['KI und Dienste'],c:1,d:'Claude, Google, Tripadvisor, Preise und Prüfungen · Schlüssel bleiben auf diesem Gerät'},
- {k:'abg',t:'Abgleich und Geräte',ic:'refresh',secs:['Abgleich','Geräte'],c:1,d:'Eure Handys, Fotos und Videos'},
+ {k:'abg',t:'Abgleich und Geräte',ic:'refresh',secs:['Abgleich','Geräte'],c:1,d:'Eure Geräte, Fotos und Videos'},
  {k:'dat',t:'Daten und Sicherung',ic:'dl',secs:['Offline','Sicherung','Daten'],c:1,d:'Offline-Check, Karten offline, Sicherungen, Kalender'},
  {k:'ueb',t:'Über die App',ic:'info',secs:['Über','Testmodus'],c:1,d:'Version, Was ist neu, Testmodus, vorherige App'}];
 let EZ_IDX=[],EZ_G=EZG;
@@ -15543,7 +15551,7 @@ function ezSum(P,g){const L=ezNodes(P,g);const rv=t=>ezRowVal(L,t);const sg=ezSe
   case 'ki':{const c=rv('Claude').v,gs=rv('Google-Suche').v,ta=rv('Tripadvisor').v,pos=rv('Positionen prüfen').v;
    const run=UI.ra&&UI.ra.run?`Bewertungen ${UI.ra.done}/${UI.ra.n}`:UI.ta&&UI.ta.run?`Gut zu wissen ${UI.ta.done}/${UI.ta.n}`:'';
    return ['Claude '+(c||'aus'),[`Google-Suche ${gs||'aus'}`,ta?`Tripadvisor ${ta}`:''].filter(Boolean).join(' · '),run?ezPill(run,'run'):/offen/.test(pos)?ezPill(pos.replace(' offen','')+' Positionen offen'):'']}
-  case 'abg':{if(!(typeof gsOn==='function'&&gsOn()))return ['aus','Reise, Belege und Fotos zwischen euren Handys teilen'];
+  case 'abg':{if(!(typeof gsOn==='function'&&gsOn()))return ['aus','Reise, Belege und Fotos zwischen euren Geräten teilen'];
    const j=rv('Jetzt abgleichen');const err=GS&&GS.err&&GS.err!=='offline';return [GS&&GS.busy?'gleicht ab …':'an',[j.s,'Fotos '+(typeof gsWifiOnly==='function'&&gsWifiOnly()?'nur im WLAN':'immer')].filter(Boolean).join(' · '),err?ezPill(GS.err==='locked'?'gesperrt':'Fehler','err'):'']}
   case 'dat':{if(typeof ofSum==='function'){const o=ofSum();if(o)return o}let t=rv('Tagessicherung').v;const td=new Date();const dd=x=>String(x.getDate()).padStart(2,'0')+'.'+String(x.getMonth()+1).padStart(2,'0')+'.';t=t.replace(dd(td)+', ','heute ').replace(dd(new Date(td.getTime()-864e5))+', ','gestern ');return ['','Kalender · Sichern · Wiederherstellen'+(t?' · Tagessicherung '+t:'')]}
   case 'ueb':{const on=typeof dbgS==='function'&&dbgS().on;return [rv('Version').v||APP_VERSION,'Was ist neu · Testmodus '+(on?'an':'aus')+' · vorherige App',on?ezPill('Testmodus an'):'']}
@@ -15555,7 +15563,7 @@ const ezHeadKeep=P=>P.head.filter(e=>!e.classList.contains('hd')).map(e=>e.outer
 function ezOverview(P){const q=UI.ezQ||'';let h=P.head.map(e=>e.outerHTML).join('');
  h+=`<label class="shq lsq rsq ezq">${ic('search',16,2.2)}<input id="ezQ" type="search" value="${esc(q)}" placeholder="Einstellung suchen …" enterkeyhint="search" autocomplete="off"><button type="button" class="lsx" data-a="ezClr"${q?'':' hidden'} aria-label="Leeren">${ic('x',14,2.4)}</button></label>`;
  h+=`<div id="ezRes"${q?'':' hidden'}>${q?ezResH(q):''}</div><div id="ezOv"${q?' hidden':''}>`;
- const o=wzOpenL().length;h+=`<div class="card ezwz">${ezRow('spark','Einrichtungsassistent',o?ezPill(o+' offen'):ezPill('eingerichtet','ok'),'Schlüssel, Abgleich und Einstellungen Schritt für Schritt – auch für ein neues Handy','data-a="wzStart"')}</div>`;
+ const o=wzOpenL().length;h+=`<div class="card ezwz">${ezRow('spark','Einrichtungsassistent',o?ezPill(o+' offen'):ezPill('eingerichtet','ok'),'Schlüssel, Abgleich und Einstellungen Schritt für Schritt – auch für ein neues Gerät','data-a="wzStart"')}</div>`;
  [['Eure Reise',0],['App',1]].forEach(([t,c])=>{const L=P.G.filter(g=>g.c===c);if(!L.length)return;
   h+=`<div class="sec">${t}</div><div class="card">${L.map(g=>{const x=ezSum(P,g);return ezRow(g.ic,g.t,x[0],x[1],`data-a="ezOpen" data-k="${g.k}"`,x[2])}).join('')}</div>`});
  return h+'</div>'}
@@ -15578,7 +15586,7 @@ const wzSv=o=>{try{localStorage.setItem(WZ_K,JSON.stringify(Object.assign(wzSt()
 const wzMark=(f,k)=>{const s=wzSt();const m=Object.assign({},s[f]||{});m[k]=Date.now();wzSv({[f]:m})};
 const wzThemeL=()=>{try{const t=themePref();return {auto:'Automatisch',light:'Hell',dark:'Dunkel'}[t]||'Automatisch'}catch(e){return 'Automatisch'}};
 const WZ=[
- {k:'gs',t:'Abgleich zwischen euren Handys',ic:'refresh',ess:1,s:'Reise, Belege und Fotos mit dem anderen Handy teilen',cfg:()=>gsOn(),v:()=>gsOn()?'verbunden':'aus'},
+ {k:'gs',t:'Abgleich zwischen euren Geräten',ic:'refresh',ess:1,s:'Reise, Belege und Fotos mit dem anderen Gerät teilen',cfg:()=>gsOn(),v:()=>gsOn()?'verbunden':'aus'},
  {k:'ai',t:'Claude',ic:'spark',ess:1,key:1,s:'KI-Suche, Bewertungen, Prüfungen',cfg:()=>!!aiKey(),v:()=>aiKey()?'aktiv · '+(AI_MODELS[aiModel()]||{}).name:'fehlt'},
  {k:'gpl',t:'Google-Suche',ic:'search',ess:1,key:1,s:'Orte, Adressen, Öffnungszeiten',cfg:()=>!!gplKey(),v:()=>gplKey()?'aktiv':'fehlt'},
  {k:'ta',t:'Tripadvisor',ic:'star',opt:1,key:1,s:'ohne Schlüssel über Claude',cfg:()=>!!taKey(),v:()=>taKey()?'aktiv':'optional'},
@@ -15596,7 +15604,7 @@ const wzValC=st=>st==='ok'?'color:var(--ok);font-weight:600':st==='open'?'color:
 const wzFoot=(a,b)=>`<div class="wzf">${a}${b}</div>`;
 function wzPage(P,t){const k=t.wz;const seq=Array.isArray(t.seq)&&t.seq.length?t.seq:WZ.map(x=>x.k);const keep=ezHeadKeep(P);
  if(k==='start'){const o=wzOpenL();const n=wzDoneN();
-  let h=keep+ezHead('Einrichtung',[`Dieses Handy · ${n} von ${WZ.length} erledigt. Schlüssel und Zugangsdaten bleiben nur auf diesem Gerät.`],'spark');
+  let h=keep+ezHead('Einrichtung',[`Dieses Gerät · ${n} von ${WZ.length} erledigt. Schlüssel und Zugangsdaten bleiben nur auf diesem Gerät.`],'spark');
   h+=`<div class="wzb"><div class="prog" style="margin:0 0 14px">${WZ.map(x=>`<i class="${wzStat(x)==='ok'?'f':''}"></i>`).join('')}</div>`;
   h+=`<div class="card">${WZ.map((x,i)=>{const st=wzStat(x);return `<button class="row" style="align-items:center" data-a="wzGo" data-k="${x.k}">${wzCirc(x,i)}<div class="sp"><div style="display:flex;align-items:baseline;gap:10px"><div class="tt sp">${x.t}</div><span class="small" style="white-space:nowrap;${wzValC(st)}">${st==='skip'?'übersprungen':st==='open'&&x.set?'prüfen':esc(x.v())}</span></div><div class="ss wrap" style="margin-top:2px">${x.s}</div></div><span class="chev">${ic('chev',16)}</span></button>`}).join('')}</div></div>`;
   return h+wzFoot(o.length?`<button class="btn p" style="flex:1" data-a="wzRun" data-k="open">Offene Schritte · ${o.length}</button>`:`<button class="btn p" style="flex:1" data-a="wzRun" data-k="all">Alle Schritte durchgehen</button>`,o.length?`<button class="btn" data-a="wzRun" data-k="all">Alle</button>`:`<button class="btn" data-a="wzX">Schließen</button>`)}
@@ -15622,8 +15630,8 @@ function wzBody(P,x){const k=x.k;
   b+=`<div class="wzres">${c&&c.run?`<span class="spin"></span>Prüfe den Schlüssel …`:c&&c.ok?`<span class="ok">${ic('check',16,2.6)}${esc(c.m)}</span>`:c&&c.ok===0?`<span class="${c.net?'warn':'err'}">${ic(c.net?'clock':'alert',16,2.2)}${esc(c.m)}</span><button class="btn sm gh" data-a="wzCheck" data-k="${k}">Erneut prüfen</button>`:has?`<span class="ok">${ic('check',16,2.6)}Gespeichert</span><button class="btn sm gh" data-a="wzCheck" data-k="${k}">Prüfen</button>`:''}${c&&c.warn?`<div class="small" style="color:var(--warn);width:100%">${esc(c.warn)}</div>`:''}</div>`;
   if(k==='ai'){const m=aiModel();b+=`<div class="lab" style="margin:16px 2px 6px">Modell</div><div class="seg">${[['haiku','Haiku 5.5 · günstig'],['sonnet','Sonnet 5.5 · genauer']].map(([v,l])=>`<button class="${m===v?'on':''}" data-a="wzModel" data-k="${v}">${l}</button>`).join('')}</div>`}
   b+=`<div class="card" style="margin-top:14px"><a class="row" href="${K.url}" target="_blank" rel="noopener" style="text-decoration:none;color:inherit"><div class="ic0" style="color:var(--ki)">${ic('key',17)}</div><div class="sp"><div class="tt">Schlüssel holen</div><div class="ss wrap" style="margin-top:2px">${K.urlT}</div></div><span class="chev">${ic('link',15)}</span></a></div>`;
-  return b+`<div class="wznote">${ic('lock',14,2)}<span>Bleibt nur auf diesem Handy – wird nicht abgeglichen, nicht gesichert und nicht exportiert. Auf dem zweiten Handy fragt der Assistent ihn einmal ab.</span></div>`}
- if(k==='gs'){const on=gsOn();return `<div class="mut wztx">${on?'Verbunden. Reise, Einstellungen, KI-Verlauf und Belege gleichen sich mit dem anderen Handy ab.':'Nur nötig, wenn ihr die App auf zwei Handys nutzt. Reise, Einstellungen, KI-Verlauf und Belege liegen dann verschlüsselt in eurem privaten GitHub-Repository – auf dem neuen Handy einfach denselben Token und dasselbe Passwort eintragen.'}</div>`+wzSecH(P,'Abgleich',false)+wzSecH(P,'Geräte',true)}
+  return b+`<div class="wznote">${ic('lock',14,2)}<span>Bleibt nur auf diesem Gerät – wird nicht abgeglichen, nicht gesichert und nicht exportiert. Auf dem zweiten Gerät fragt der Assistent ihn einmal ab.</span></div>`}
+ if(k==='gs'){const on=gsOn();return `<div class="mut wztx">${on?'Verbunden. Reise, Einstellungen, KI-Verlauf und Belege gleichen sich mit dem anderen Gerät ab.':'Nur nötig, wenn ihr die App auf mehreren Geräten nutzt. Reise, Einstellungen, KI-Verlauf und Belege liegen dann verschlüsselt in eurem privaten GitHub-Repository – auf dem neuen Gerät dann Repository, Token und dasselbe Passwort eintragen.'}</div>`+wzSecH(P,'Abgleich',false)+wzSecH(P,'Geräte',true)}
  if(k==='px'){const L=P.sec['KI und Dienste']||[];let r='';L.forEach(e=>{const b=e.querySelector&&e.querySelector('[data-a="pxOpen"]');if(b&&!r)r=b.outerHTML});
   return `<div class="mut wztx">Optional. Ein eigener kleiner Dienst (Cloudflare Worker, kostenlos) holt Hotelpreise für eure Daten von Google Hotels und Tripadvisor. Die Anleitung führt Schritt für Schritt durch die Einrichtung.</div><div class="card">${r}</div>`}
  if(k==='dar')return `<div class="mut wztx">Gilt nur auf diesem Gerät – die Wirkung siehst du sofort.</div>`+wzSecH(P,'Darstellung',false);
@@ -15656,10 +15664,10 @@ function wzExit(){const st=UI.stack||[];let i=st.length-1;while(i>=0&&st[i].k===
  if(n>0&&typeof curN==='function'&&curN()>=n){history.go(-n);return}go(UI.tab,tgt)}
 function ezUp(){const st=UI.stack||[];const t=st[st.length-1]||{};if(t.wz)return wzExit();
  const p=st[st.length-2];if(p&&p.k==='settings'&&!p.g&&!p.wz)return goBack();go(UI.tab,[...st.slice(0,-1),{k:'settings'}])}
-// Übersicht: Karte „Dieses Handy einrichten“ (nur solange Pflicht-Schritte offen sind und nicht weggeklickt)
+// Übersicht: Karte „Dieses Gerät einrichten“ (nur solange Pflicht-Schritte offen sind und nicht weggeklickt)
 function wzHome(){const m=$('#main');if(!m||m.querySelector('.wzhome'))return;if(!(UI.tab==='home'&&!(UI.stack&&UI.stack.length)))return;const s=wzSt();if(s.later)return;const o=wzEssOpen();if(!o.length)return;
  const c=m.querySelector(':scope > .card, :scope > .pri, :scope > .gswl');const n=wzDoneN();
- const h=`<div class="card wzhome"><div class="hdl"><div class="ic0">${ic('spark',17)}</div><div class="sp"><div class="tt">Dieses Handy einrichten</div><div class="ss wrap">${n} von ${WZ.length} erledigt · noch offen: ${o.map(x=>x.k==='gs'?'Abgleich':x.t).join(', ')}</div></div></div><div class="prog">${WZ.map(x=>`<i class="${wzStat(x)==='ok'?'f':''}"></i>`).join('')}</div><div class="fbtn"><button class="btn p sm" style="flex:1" data-a="wzRun" data-k="open">Weiter einrichten</button><button class="btn sm" data-a="wzLater">Später</button></div></div>`;
+ const h=`<div class="card wzhome"><div class="hdl"><div class="ic0">${ic('spark',17)}</div><div class="sp"><div class="tt">Dieses Gerät einrichten</div><div class="ss wrap">${n} von ${WZ.length} erledigt · noch offen: ${o.map(x=>x.k==='gs'?'Abgleich':x.t).join(', ')}</div></div></div><div class="prog">${WZ.map(x=>`<i class="${wzStat(x)==='ok'?'f':''}"></i>`).join('')}</div><div class="fbtn"><button class="btn p sm" style="flex:1" data-a="wzRun" data-k="open">Weiter einrichten</button><button class="btn sm" data-a="wzLater">Später</button></div></div>`;
  if(c)c.insertAdjacentHTML('beforebegin',h);else m.insertAdjacentHTML('beforeend',h)}
 vSettings=(s0=>function(){let h=s0.apply(this,arguments);if(typeof h!=='string')return h;try{if(typeof ezExtra==='function')h=ezExtra(h)}catch(e){console.warn(e)}try{const t=ezTop();const P=ezParse(h);
  if(t.wz)return wzPage(P,t);if(t.g)return ezGroup(P,t.g);return ezOverview(P)}catch(e){console.warn('Einstellungen',e);return h}})(vSettings);
@@ -15685,7 +15693,7 @@ Object.assign(window.KIA,{
  wzWifi:(el)=>{try{localStorage.setItem(GSW_K,el.dataset.k)}catch(e){}UI.keepY=true;render();try{if(gsOn()&&(el.dataset.k==='always'||gsNet()!=='mobile'))gsRun('manual')}catch(e){}}});
 // Neues Handy: noch keine Schlüssel, kein Abgleich, nie eingerichtet → Assistent startet einmal von selbst
 (()=>{let n=0;const tick=()=>{try{const s=wzSt();if(s.auto||s.done||s.later||aiKey()||gplKey()||gsOn())return;let used=false;try{used=!!localStorage.getItem(AI_USE)||!!localStorage.getItem(GPL_USE)}catch(e){}if(used)return;
- if(sheetOpen()||(UI.stack&&UI.stack.length)||UI.tab!=='home'){if(++n<14)setTimeout(tick,1500);return}wzSv({auto:Date.now()});go(UI.tab,[{k:'settings',wz:'start'}])}catch(e){}};setTimeout(tick,2200)})();
+ if(!ready())return;if(sheetOpen()||(UI.stack&&UI.stack.length)||UI.tab!=='home'){if(++n<14)setTimeout(tick,1500);return}wzSv({auto:Date.now()});go(UI.tab,[{k:'settings',wz:'start'}])}catch(e){}};setTimeout(tick,2200)})();
 // ==== 0.93_63 · Zeige-Karte (Taxi, Hilfe-Sätze) und Notfall-Karte ====
 // Sprache je Land: [Sprachcode, Name, Sprachausgabe/Spracherkennung]
 const ZK_LANG={VN:['vi','Vietnamesisch','vi-VN'],KH:['km','Khmer','km-KH'],TH:['th','Thai','th-TH'],LA:['lo','Laotisch','lo-LA'],MY:['ms','Malaiisch','ms-MY'],ID:['id','Indonesisch','id-ID'],PH:['fil','Filipino','fil-PH'],LK:['si','Singhalesisch','si-LK'],MM:['my','Birmanisch','my-MM'],SG:['en','Englisch','en-SG'],IN:['hi','Hindi','hi-IN'],NP:['ne','Nepali','ne-NP'],CN:['zh','Chinesisch','zh-CN'],JP:['ja','Japanisch','ja-JP'],KR:['ko','Koreanisch','ko-KR'],TW:['zh-TW','Chinesisch','zh-TW']};
@@ -15822,7 +15830,7 @@ function nfSheet(c){c=c||UI.nfC||nfDefC();UI.nfC=c;const D=NF[c];const cs=zkRout
  const hi=nfStayI(c),hs=hi>=0?S.stages[hi].stay:null;if(hs&&hs.name)h+=`<div class="sec">${nfStayW(hi)}</div><div class="card">${row('bed',esc(hs.name),(hs.addr?esc(hs.addr)+' · ':'')+'dem Fahrer zeigen',`<span class="chev">${ic('chev',16)}</span>`,`data-a="zkStay" data-k="${hi}"`)}</div>`;
  sheet(h);UI.shRe={f:'nfSheet',a:[c]}}
 function nfEditSheet(k){const ins=(S.nf&&S.nf.ins)||{};const T={name:'Versicherer',pol:'Policennummer',tel:'Notfall-Hotline'}[k];
- sheet(`<div class="sht">${T}</div><div class="mut" style="margin:4px 0 10px;line-height:1.45">Gilt für die Notfall-Karte in allen Ländern und gleicht sich mit dem anderen Handy ab.</div>${fld('nfF',T,ins[k]||'',{type:k==='tel'?'tel':'text',ph:k==='tel'?'+49 …':'',attr:'autocomplete="off"'})}${btns(`<button class="btn p" style="flex:1" data-a="nfSave" data-k="${k}">Speichern</button>`,`<button class="btn" data-a="shBack">Abbrechen</button>`)}`)}
+ sheet(`<div class="sht">${T}</div><div class="mut" style="margin:4px 0 10px;line-height:1.45">Gilt für die Notfall-Karte in allen Ländern und gleicht sich mit dem anderen Gerät ab.</div>${fld('nfF',T,ins[k]||'',{type:k==='tel'?'tel':'text',ph:k==='tel'?'+49 …':'',attr:'autocomplete="off"'})}${btns(`<button class="btn p" style="flex:1" data-a="nfSave" data-k="${k}">Speichern</button>`,`<button class="btn" data-a="shBack">Abbrechen</button>`)}`)}
 // Einstiege: SOS auf Übersicht/Heute, „Zeigen“ bei Ausflug, Restaurant und Unterkunft
 vHome=(v0=>function(){const h=v0.apply(this,arguments);try{if(typeof h==='string'){const a='<button class="ib" data-a="page" data-k="settings"';if(h.includes(a)&&!h.includes('data-a="nfOpen"'))return h.replace(a,`<button class="nfsos" data-a="nfOpen" aria-label="Notfall">SOS</button>`+a)}}catch(e){}return h})(vHome);
 function zkFnBtn(a){const c=document.querySelector('#sheet .apf');if(!c||c.querySelector('[data-a^="zk"]'))return;const n=c.children.length;const b=document.createElement('button');b.className='apfb';b.setAttribute('data-a',a.split(' ')[0]);a.split(' ').slice(1).forEach(x=>{const m=/^data-([a-z]+)=(.*)$/.exec(x);if(m)b.dataset[m[1]]=m[2]});b.innerHTML=`${ic('car',18,1.9)}<span>Zeigen</span>`;c.insertBefore(b,c.children[Math.min(2,n)]||null);c.style.setProperty('--n',String(Math.min(n+1,6)));c.classList.add('n5');
@@ -15883,12 +15891,12 @@ function ofStays(){const L=stagesDated().filter(d=>!d.gap).map(d=>d.i).filter(i=
 async function ofApp(){try{if(!navigator.serviceWorker||!navigator.serviceWorker.controller)return false;const k=await caches.keys();const c=k.find(x=>x==='auszeit-'+APP_VERSION);if(!c)return false;const m=await (await caches.open(c)).match(new URL('index.html',location.href).href);return !!m||!!(await caches.match('index.html'))}catch(e){return false}}
 async function ofRun(){const R=[];const ds=stagesDated().filter(d=>!d.gap);
  const app=await ofApp();R.push(app?{s:'ok',t:'App',d:'startet ohne Netz – Version '+APP_VERSION+' gespeichert'}:{s:'w',t:'App',d:'noch nicht offline gespeichert – einmal neu öffnen, solange Netz da ist'});
- R.push({s:'ok',t:'Reisedaten',d:`${ds.length} Etappen, ${(S.places||[]).length} Orte, ${(S.food||[]).length} Restaurants – liegen auf diesem Handy`});
+ R.push({s:'ok',t:'Reisedaten',d:`${ds.length} Etappen, ${(S.places||[]).length} Orte, ${(S.food||[]).length} Restaurants – liegen auf diesem Gerät`});
  const L=ofLangs();const lm=L.filter(l=>zkMissing(l).length);const nfm=zkRouteC().filter(c=>!NF[c]);
  R.push(lm.length?{s:'w',t:'Zeige-Karte: Sätze',d:`${L.length-lm.length} von ${L.length} Sprachen gespeichert – es fehlen ${lm.map(ofLangName).join(', ')}`,a:aiKey()?'ofZkLoad':'',al:'Laden'}:{s:'ok',t:'Zeige-Karte: Sätze',d:`${L.length} Sprachen gespeichert (${L.map(ofLangName).join(', ')})`});
  const st=ofStays();R.push(!st.n?null:st.miss.length?{s:'w',t:'Adressen in Landesschrift',d:`${st.have} von ${st.n} gespeichert`,a:gplKey()||aiKey()?'ofLocLoad':'',al:'Laden'}:{s:'ok',t:'Adressen in Landesschrift',d:`alle ${st.n} gespeichert`});
  R.push(nfm.length?{s:'w',t:'Notfall-Karte',d:'ohne Nummern für '+nfm.map(c=>country(c).name).join(', ')}:{s:'ok',t:'Notfall-Karte',d:`Notrufnummern und Botschaften für ${zkRouteC().length} Länder`});
- const D=await ofDocs();R.push(!D.n?{s:'ok',t:'Dokumente',d:'noch keine angehängt'}:D.miss.length?{s:'w',t:'Dokumente',d:`${D.have} von ${D.n} auf diesem Handy – ${D.miss.length} ${D.miss.length===1?'liegt':'liegen'} nur auf dem anderen Handy`,a:gsOn()?'ofDocDl':'',al:'Laden'}:{s:'ok',t:'Dokumente',d:`alle ${D.n} auf diesem Handy`});
+ const D=await ofDocs();R.push(!D.n?{s:'ok',t:'Dokumente',d:'noch keine angehängt'}:D.miss.length?{s:'w',t:'Dokumente',d:`${D.have} von ${D.n} auf diesem Gerät – ${D.miss.length} ${D.miss.length===1?'liegt':'liegen'} nur auf dem anderen Gerät`,a:gsOn()?'ofDocDl':'',al:'Laden'}:{s:'ok',t:'Dokumente',d:`alle ${D.n} auf diesem Gerät`});
  const P=typeof gsPendAll==='function'?gsPendAll():[];const Pd=P.filter(x=>GS_PEND&&GS_PEND.down.includes(x));R.push(Pd.length?{s:'w',t:'Fotos in voller Größe',d:`${gsPendCnt(Pd)} warten auf WLAN – Vorschaubilder sind da`,a:'gsMobGo',al:'Laden · '+gsMB(Pd.reduce((a,x)=>a+(x.b||0),0))}:null);
  const M=await ofStageMaps();R.push(!M.n?null:M.miss.length?{s:'w',t:'Karten',d:(()=>{const nm=[...new Set(M.miss.map(i=>pname(S.stages[i])))];return `${M.ok} von ${M.n} Etappen gespeichert – es fehlen ${nm.slice(0,3).join(', ')}${nm.length>3?' u. a.':''}`})(),a:'ofMapGo',al:'Ansehen',k:M.miss[0]}:{s:'ok',t:'Karten',d:`alle ${M.n} Etappen gespeichert`});
  zkVoices();if(zkCanSpeak()&&ZK_VOICES.length){const vm=L.filter(l=>{const tag=(Object.values(ZK_LANG).find(x=>x[0]===l)||[])[2];return tag&&!zkVoiceOf(tag)});R.push(vm.length?{s:'w',t:'Vorlesen',d:`Keine Stimme für ${vm.map(ofLangName).join(', ')} – Android: Einstellungen → Sprachausgabe → Google → Sprachdaten installieren`}:{s:'ok',t:'Vorlesen',d:'Stimmen für alle Sprachen der Route da'})}
@@ -15900,11 +15908,11 @@ function ofSheet(busy){const R=UI.ofR;const head=`<div class="sht">Offline-Check
  sheet(head+body+btns(`<button class="btn p" style="flex:1" data-a="ofOpen"${busy?' disabled':''}>Erneut prüfen</button>`));UI.shRe={f:'ofSheet',a:[]}}
 async function ofOpen(){if(sheetOpen()&&UI.shRe&&UI.shRe.f==='ofSheet')rsReopen('ofSheet',[1]);else ofSheet(1);try{await ofRun()}catch(e){console.warn(e)}if(sheetOpen()&&UI.shRe&&UI.shRe.f==='ofSheet')rsReopen('ofSheet',[]);ofStat()}
 function ofMapSheet(){const T=UI.ofT||{n:0,mb:0};const M=UI.ofR&&UI.ofR.M;
- sheet(`<div class="sht">Karten offline</div><div class="mut" style="margin:4px 0 10px;line-height:1.45">Kartenausschnitte, die ihr einmal angesehen habt, bleiben auf diesem Handy – ohne Netz zeigt die Karte sie weiter.</div>
+ sheet(`<div class="sht">Karten offline</div><div class="mut" style="margin:4px 0 10px;line-height:1.45">Kartenausschnitte, die ihr einmal angesehen habt, bleiben auf diesem Gerät – ohne Netz zeigt die Karte sie weiter.</div>
  <div class="card"><div class="row"><div class="ic0">${ic('map',17)}</div><div class="sp"><div class="tt">Gespeichert</div><div class="ss" style="margin-top:2px">${T.n.toLocaleString('de-DE')} Kartenkacheln${M?` · ${M.ok} von ${M.n} Etappen`:''}</div></div><span class="d9b">${ofMB(T.mb)}</span></div><div class="row"><div class="ic0">${ic('layers',17)}</div><div class="sp"><div class="tt">Höchstens</div><div class="ss" style="margin-top:2px">ca. 200 MB (${TILE_MAX.toLocaleString('de-DE')} Kacheln) – die ältesten fallen zuerst heraus</div></div></div></div>
  <div class="small mut" style="margin:10px 4px 0;line-height:1.45">Tipp: Vor der Reise im WLAN jede Etappe einmal auf der Karte ansehen und etwas hineinzoomen. Der Offline-Check zeigt, welche noch fehlen.</div>
  ${btns(`<button class="btn" style="flex:1" data-a="ofOpen">Offline-Check</button>`,`<button class="btn gh" style="color:var(--err)" data-a="ofTileDel">Leeren</button>`)}`);UI.shRe={f:'ofMapSheet',a:[]}}
-// ---------- Sicherungen auf diesem Handy (IndexedDB, nur lokal) ----------
+// ---------- Sicherungen auf diesem Gerät (IndexedDB, nur lokal) ----------
 const SN_P='X:snap:';
 const snCnt=o=>({st:(o.stages||[]).filter(s=>!s.gap).length,pl:(o.places||[]).length,fd:(o.food||[]).length,bk:(o.stages||[]).filter(s=>s.stay&&s.stay.status==='gebucht').length,ex:(o.expenses||[]).length,at:Object.keys(o.att||{}).length});
 async function snKeys(){const db=await bkDb();return new Promise((res,rej)=>{const tx=db.transaction('docs','readonly');const rq=tx.objectStore('docs').getAllKeys(IDBKeyRange.bound(SN_P,SN_P+'\uffff'));rq.onsuccess=()=>res((rq.result||[]).map(String));rq.onerror=()=>rej(rq.error)})}
@@ -15914,15 +15922,15 @@ async function snTake(){if(!S||!S.stages)return;const K=await snKeys();const kd=
  const K2=await snKeys();const prune=async(p,keep)=>{const L=K2.filter(k=>k.startsWith(SN_P+p)).sort();for(const k of L.slice(0,Math.max(0,L.length-keep)))await bkDel(k)};await prune('d:',7);await prune('w:',4);await prune('r:',3);UI.snN=(await snKeys()).length}
 async function snList(){const K=(await snKeys()).sort().reverse();const out=[];for(const k of K){const v=await bkGet(k);if(v)out.push({k,ts:v.ts,cnt:v.cnt||{},kind:k.slice(SN_P.length,SN_P.length+1)})}return out}
 const snLab=x=>({d:'Täglich',w:'Wöchentlich',r:'Vor dem Zurückholen'})[x];
-async function snSheet(){sheet(`<div class="sht">Sicherungen auf diesem Handy</div><div class="mut" style="margin:4px 0 10px;line-height:1.45">Täglich für 7 Tage, wöchentlich für 4 Wochen – beim ersten Öffnen des Tages. Bleiben nur auf diesem Handy.</div><div class="card" style="padding:18px;display:flex;gap:10px;align-items:center"><span class="spin"></span><span class="mut">Lade …</span></div>`);UI.shRe={f:'snSheet',a:[]};
+async function snSheet(){sheet(`<div class="sht">Sicherungen auf diesem Gerät</div><div class="mut" style="margin:4px 0 10px;line-height:1.45">Täglich für 7 Tage, wöchentlich für 4 Wochen – beim ersten Öffnen des Tages. Bleiben nur auf diesem Gerät.</div><div class="card" style="padding:18px;display:flex;gap:10px;align-items:center"><span class="spin"></span><span class="mut">Lade …</span></div>`);UI.shRe={f:'snSheet',a:[]};
  let L=[];try{L=await snList()}catch(e){console.warn(e)}if(!sheetOpen()||!UI.shRe||UI.shRe.f!=='snSheet')return;
  const G=['d','w','r'].map(g=>[g,L.filter(x=>x.kind===g)]).filter(([g,l])=>l.length);
  const b=G.length?G.map(([g,l],i)=>`<div class="sec"${i?'':' style="margin-top:0"'}>${snLab(g)}</div><div class="card">${l.map(x=>`<button class="row" style="align-items:center;width:100%;text-align:left" data-a="snPrev" data-k="${esc(x.k)}"><div class="ic0">${ic('undo',17)}</div><div class="sp"><div class="tt">${ofHM(x.ts)}</div><div class="ss" style="margin-top:2px">${x.cnt.st||0} Etappen · ${x.cnt.pl||0} Orte · ${x.cnt.fd||0} Restaurants</div></div><span class="chev">${ic('chev',16)}</span></button>`).join('')}</div>`).join(''):`<div class="card" style="padding:16px"><div class="small mut">Noch keine Sicherung – sie entsteht beim nächsten Öffnen der App.</div></div>`;
  rsReopen('snSheetH',[b])}
-function snSheetH(b){sheet(`<div class="sht">Sicherungen auf diesem Handy</div><div class="mut" style="margin:4px 0 10px;line-height:1.45">Täglich für 7 Tage, wöchentlich für 4 Wochen – beim ersten Öffnen des Tages. Bleiben nur auf diesem Handy.</div>${b}`);UI.shRe={f:'snSheet',a:[]}}
+function snSheetH(b){sheet(`<div class="sht">Sicherungen auf diesem Gerät</div><div class="mut" style="margin:4px 0 10px;line-height:1.45">Täglich für 7 Tage, wöchentlich für 4 Wochen – beim ersten Öffnen des Tages. Bleiben nur auf diesem Gerät.</div>${b}`);UI.shRe={f:'snSheet',a:[]}}
 // ---------- Versionen im Abgleich (GitHub) ----------
 async function gvList(page){const j=await gsApi('GET','/commits?path=data.bin&per_page=30&page='+(page||1));return (Array.isArray(j)?j:[]).map(x=>{const m=String(x.commit&&x.commit.message||'');const dev=(/·\s*([^·]+?)\s*·/.exec(m)||[])[1]||'';return {sha:x.sha,ts:Date.parse((x.commit&&(x.commit.committer||x.commit.author)||{}).date||'')||0,dev}})}
-async function gvSheet(more){if(!gsOn()){sheet(`<div class="sht">Versionen im Abgleich</div><div class="mut" style="margin:4px 0 10px;line-height:1.45">Gibt es, sobald der Abgleich zwischen euren Handys eingerichtet ist – jeder Abgleich ist dann ein Stand, den ihr zurückholen könnt.</div>${btns(`<button class="btn p" style="flex:1" data-a="gsSetup">Abgleich einrichten</button>`)}`);return}
+async function gvSheet(more){if(!gsOn()){sheet(`<div class="sht">Versionen im Abgleich</div><div class="mut" style="margin:4px 0 10px;line-height:1.45">Gibt es, sobald der Abgleich zwischen euren Geräten eingerichtet ist – jeder Abgleich ist dann ein Stand, den ihr zurückholen könnt.</div>${btns(`<button class="btn p" style="flex:1" data-a="gsSetup">Abgleich einrichten</button>`)}`);return}
  UI.gv=UI.gv||{L:[],page:0};sheet(`<div class="sht">Versionen im Abgleich</div><div class="mut" style="margin:4px 0 10px;line-height:1.45">Stände in eurem privaten GitHub-Repository, verschlüsselt. Tippen zeigt, was sich seitdem geändert hat.</div><div class="card" style="padding:18px;display:flex;gap:10px;align-items:center"><span class="spin"></span><span class="mut">Lade …</span></div>`);UI.shRe={f:'gvSheetH',a:[]};
  try{const p=more?UI.gv.page+1:1;const L=await gvList(p);UI.gv={L:more?UI.gv.L.concat(L):L,page:p,end:L.length<30,err:null}}catch(e){UI.gv.err=String(e.message||e)}
  if(sheetOpen()&&UI.shRe&&UI.shRe.f==='gvSheetH')rsReopen('gvSheetH',[])}
@@ -15935,15 +15943,15 @@ function gvSheetH(){const V=UI.gv||{L:[]};const day=ts=>{const d=iso(new Date(ts
 function rvSheet(){const R=UI.rv;if(!R)return;const a=R.cnt,b=snCnt(S);const D=[['Etappen','st'],['Orte und Ausflüge','pl'],['Restaurants','fd'],['Unterkünfte gebucht','bk'],['Ausgaben','ex'],['Dokumente','at']];
  const df=(x,y)=>y-x;sheet(`<div class="sht">Stand vom ${esc(R.lab)}</div><div class="mut" style="margin:4px 0 10px;line-height:1.45">${esc(R.src)} · Vergleich mit jetzt</div>
  <div class="sec" style="margin-top:0">Unterschiede</div><div class="card rvd"><div class="row" style="padding-top:10px;padding-bottom:10px"><div class="sp small mut">Bereich</div><span class="small mut rvc">damals</span><span class="small mut rvc">jetzt</span></div>${D.map(([t,k])=>{const d=df(a[k]||0,b[k]||0);return `<div class="row" style="align-items:center"><div class="sp"><div class="tt">${t}</div></div><span class="rvc" style="color:var(--ink2)">${a[k]||0}</span><span class="rvc" style="font-weight:600">${b[k]||0}${d?` <span class="small" style="color:${d>0?'var(--ok)':'var(--warn)'}">${d>0?'+':''}${d}</span>`:''}</span></div>`}).join('')}</div>
- <div class="card" style="margin-top:10px"><div class="row" style="align-items:flex-start"><div class="ic0">${ic('info',17)}</div><div class="sp"><div class="ss wrap" style="line-height:1.45">Der jetzige Stand wird vorher als Sicherung auf diesem Handy abgelegt – ihr könnt jederzeit wieder zurück.${gsOn()?' Nach dem Zurückholen gilt der Stand über den Abgleich auf beiden Handys.':''} Fotos und Dokumente bleiben unberührt.</div></div></div></div>
+ <div class="card" style="margin-top:10px"><div class="row" style="align-items:flex-start"><div class="ic0">${ic('info',17)}</div><div class="sp"><div class="ss wrap" style="line-height:1.45">Der jetzige Stand wird vorher als Sicherung auf diesem Gerät abgelegt – ihr könnt jederzeit wieder zurück.${gsOn()?' Nach dem Zurückholen gilt der Stand über den Abgleich auf beiden Handys.':''} Fotos und Dokumente bleiben unberührt.</div></div></div></div>
  ${btns(`<button class="btn p" style="flex:1" data-a="rvDo">Diesen Stand zurückholen</button>`,`<button class="btn" data-a="shBack">Abbrechen</button>`)}`)}
 async function rvDo(){const R=UI.rv;if(!R||!R.obj)return;try{await snPut(SN_P+'r:'+new Date().toISOString().replace(/[:.]/g,'-'))}catch(e){toast('Sicherung vorher ging nicht – abgebrochen.');return}
- const o=R.obj;S=o;S.settings=Object.assign(seed().settings,S.settings||{});S.sugg=S.sugg||{};S.rejected=S.rejected||[];S.wiki=S.wiki||{};migrate();save();UI.rv=null;closeSheet();render();toast('Stand vom '+esc(R.lab)+' zurückgeholt. Der vorige Stand liegt unter „Sicherungen auf diesem Handy“.',6000);try{if(gsOn())gsRun('manual')}catch(e){}snTake().catch(()=>{})}
+ const o=R.obj;S=o;S.settings=Object.assign(seed().settings,S.settings||{});S.sugg=S.sugg||{};S.rejected=S.rejected||[];S.wiki=S.wiki||{};migrate();save();UI.rv=null;closeSheet();render();toast('Stand vom '+esc(R.lab)+' zurückgeholt. Der vorige Stand liegt unter „Sicherungen auf diesem Gerät“.',6000);try{if(gsOn())gsRun('manual')}catch(e){}snTake().catch(()=>{})}
 // ---------- Einstellungen: Bereiche Offline und Sicherung ----------
 function ezExtra(h){if(!h.includes('<div class="sec">Daten</div>')||h.includes('data-a="ofOpen"'))return h;const L=ofLast();const T=UI.ofT;
  const r=(icn,t,v,s,a,st)=>`<button class="row" style="align-items:flex-start" ${a}><div class="ic0"${st?` style="${st}"`:''}>${ic(icn,17)}</div><div class="sp"><div style="display:flex;align-items:baseline;gap:10px"><div class="tt sp">${t}</div>${v?`<span class="small" style="color:var(--ink);font-weight:500;white-space:nowrap">${v}</span>`:''}</div>${s?`<div class="ss wrap" style="margin-top:3px">${s}</div>`:''}</div><span class="chev" style="padding-top:2px">${ic('chev',16)}</span></button>`;
  const add=`<div class="sec">Offline</div><div class="card">${r('wifi','Offline-Check',L?(L.w?L.w+' '+(L.w===1?'Hinweis':'Hinweise'):'alles da'):'',`Prüft, was ohne Netz funktioniert und was noch fehlt${L?' · zuletzt '+ofHM(L.ts):''}`,'data-a="ofOpen"','background:color-mix(in srgb,var(--acc) 16%,var(--card));color:var(--acc)')}${r('map','Karten offline',T?ofMB(T.mb):'','Ausschnitte, die ihr einmal angesehen habt, bleiben gespeichert · höchstens ca. 200 MB','data-a="ofMaps"')}</div>
- <div class="sec">Sicherung</div><div class="card osec">${r('refresh','Versionen im Abgleich',gsOn()?'':'aus',gsOn()?'Jeder Abgleich ist ein Stand auf GitHub – ansehen und zurückholen':'gibt es, sobald der Abgleich eingerichtet ist','data-a="gvOpen"')}${r('undo','Sicherungen auf diesem Handy',UI.snN!=null?String(UI.snN):'','täglich für 7 Tage, wöchentlich für 4 Wochen – auch ohne Abgleich und Netz','data-a="snOpen"')}</div>`;
+ <div class="sec">Sicherung</div><div class="card osec">${r('refresh','Versionen im Abgleich',gsOn()?'':'aus',gsOn()?'Jeder Abgleich ist ein Stand auf GitHub – ansehen und zurückholen':'gibt es, sobald der Abgleich eingerichtet ist','data-a="gvOpen"')}${r('undo','Sicherungen auf diesem Gerät',UI.snN!=null?String(UI.snN):'','täglich für 7 Tage, wöchentlich für 4 Wochen – auch ohne Abgleich und Netz','data-a="snOpen"')}</div>`;
  const d=document.createElement('div');d.innerHTML=h.replace('<div class="sec">Daten</div>',add+'<div class="sec">Daten</div>');
  const tg=[...d.querySelectorAll('.row')].find(x=>(x.querySelector('.tt')||{}).textContent==='Tagessicherung');const os=d.querySelector('.osec');if(tg&&os)os.appendChild(tg);return d.innerHTML}
 function ofSum(){const L=ofLast();const T=UI.ofT;return [L&&L.w?L.w+' '+(L.w===1?'Hinweis':'Hinweise'):'',['Offline-Check'+(L?' '+ofHM(L.ts):''),T?'Karten '+ofMB(T.mb):'','Versionen','Sicherungen'].filter(Boolean).join(' · ')]}
@@ -15959,7 +15967,7 @@ Object.assign(window.KIA,{
  ofDocDl:async(el)=>{el.disabled=true;const D=await ofDocs();let n=0,ok=0;for(const id of D.miss){el.textContent=`${++n}/${D.miss.length}`;try{if(await gsOneDl('A:'+id))ok++}catch(e){}}toast(`${ok} von ${D.miss.length} geladen.`);ofOpen()},
  ofMapGo:(el)=>{const i=+el.dataset.k;const ll=stageLL(i);if(!okLL(ll))return;const st=S.stages[i];const b=document.createElement('button');b.dataset.k='X';b.dataset.ll=ll[0]+','+ll[1];b.dataset.n=pname(st);b.dataset.c=st.country;KIA.mapAt(b)},
  snOpen:()=>snSheet(),
- snPrev:async(el)=>{const v=await bkGet(el.dataset.k);if(!v)return;let o;try{o=JSON.parse(v.raw)}catch(e){toast('Sicherung nicht lesbar.');return}UI.rv={obj:o,cnt:snCnt(o),lab:ofHM(v.ts),src:'Sicherung auf diesem Handy'};rvSheet()},
+ snPrev:async(el)=>{const v=await bkGet(el.dataset.k);if(!v)return;let o;try{o=JSON.parse(v.raw)}catch(e){toast('Sicherung nicht lesbar.');return}UI.rv={obj:o,cnt:snCnt(o),lab:ofHM(v.ts),src:'Sicherung auf diesem Gerät'};rvSheet()},
  gvOpen:()=>gvSheet(),gvMore:()=>gvSheet(true),
  gvPrev:async(el)=>{const sha=el.dataset.k;const x=(UI.gv&&UI.gv.L||[]).find(y=>y.sha===sha);toast('Lade Stand …',2000);try{const key=await gsGetKey();if(!key){gsUnlockSheet();return}const g=await gsGet('data.bin?ref='+sha);if(!g)throw new Error('nicht gefunden');const R=await gsUnpack(await gsDec(key,g.bytes));const o=R.s||R;
    UI.rv={obj:o,cnt:snCnt(o),lab:x?ofHM(x.ts):'',src:'Abgleich'+(x&&x.dev?' · '+x.dev:'')};if(typeof hideToast==='function')hideToast();rvSheet()}catch(e){toast('Laden ging nicht: '+esc(String(e.message||e)),5000)}},
@@ -17360,9 +17368,9 @@ function dcEntSheet(key){const h=dcHead(key);if(!h){closeSheet();return}const R=
  <div class="card x9dl">${rows}${rw('clip','Dokument anhängen','Foto, Screenshot oder PDF – ohne KI',dcAct('dcAtt',{t:key}),'acc')}${rd?rw('spark','Bestätigung einlesen','Claude liest Daten und Preis mit',`data-a="bkStart" data-kind="${k==='T'?'tr':'stay'}" data-i="${h.i}"${k==='T'?` data-j="${mj}"`:''}`,'ki'):''}</div>
  <div class="card x9dl" style="margin-top:12px">${rw(k==='T'?'trf':k==='H'?'bed':'pin',h.go,'zur Seite wechseln',dcAct('dcOpen',{t:key}))}${m||nd.length?rw(nd.length&&!m?'undo':'minus',nd.length&&!m?'Doch nötig':'Kein Dokument nötig',nd.length&&!m?'wieder als fehlend zählen':m>1?`gilt für alle ${m} Teilstrecken ohne Dokument`:'zählt dann nicht mehr als fehlend',dcAct('dcNdAll',{t:key}),'',0):''}</div>`);UI.shRe={f:'dcEntSheet',a:[key]};atHydrate($('#sheet'))}
 
-// ===================== Liegt alles auf diesem Handy? =====================
+// ===================== Liegt alles auf diesem Gerät? =====================
 async function dcOffRun(){const R=dcData();const sig=R.keys.join('|');if(UI.dcOff&&UI.dcOff.sig===sig)return;if(UI.dcOffB===sig)return;UI.dcOffB=sig;try{const have=new Set(await gsDocKeys());const miss=R.keys.filter(k=>!have.has(k));UI.dcOff={sig,miss};if(dcTop()&&!sheetOpen()&&!(document.activeElement&&document.activeElement.id==='dcQ')){UI.keepY=true;render()}}catch(e){}finally{UI.dcOffB=null}}
-function dcOffTxt(R){const o=UI.dcOff;if(!o||o.sig!==R.keys.join('|'))return '';return !R.all?'':!o.miss.length?'alle auf diesem Handy':`${o.miss.length} nicht auf diesem Handy`}
+function dcOffTxt(R){const o=UI.dcOff;if(!o||o.sig!==R.keys.join('|'))return '';return !R.all?'':!o.miss.length?'alle auf diesem Gerät':`${o.miss.length} nicht auf diesem Gerät`}
 
 // ===================== Einstieg =====================
 // Was wird am nächsten Tag mit Transfer, Check-in oder Ausflug gebraucht? Heute zuerst.
@@ -17378,7 +17386,7 @@ const dcMain=()=>{const R=dcData();const N=dcNext(R);const off=dcOffTxt(R);let h
  const tx=(k,x)=>{const e=R.e[k];return e.miss?`${e.have} von ${e.all} da`:e.have?(e.have===1||x?e.have+' da':`alle ${e.have} da`):x?'':'noch keine'};const ok=k=>R.e[k].miss?false:R.e[k].have?true:null;
  const xo=dcTod()>duEnd()?0:S.stages.reduce((a,s,i)=>a+(s.gap?0:exOf(i).filter(p=>!dcBooked(p.tt)).length),0);
  h+=`<div class="card y0c dcmn">${gxRow(dcAct('dcGo',{v:'u'}),'pass','Reiseunterlagen','',[tx('u'),R.w?(R.w===1?'1 läuft ab':R.w+' laufen ab'):''],'',R.w?false:ok('u'))}${gxRow(dcAct('dcGo',{v:'h'}),'bed','Unterkünfte','',[tx('h')],'',ok('h'))}${gxRow(dcAct('dcGo',{v:'t'}),'trf','Transfers','',[tx('t')],'',ok('t'))}${gxRow(dcAct('dcGo',{v:'p'}),'pin','Ausflüge','',[tx('p',xo),xo?xo+' ohne Buchung':''],'',xo&&!R.e.p.miss?null:ok('p'))}</div>`;
- const o=UI.dcOff;if(o&&o.miss.length&&R.all)h+=`<button class="card x9wn" data-a="dcDl">${gxI('dl','wn')}<span class="sp"><b>${o.miss.length===1?'1 Dokument liegt':o.miss.length+' Dokumente liegen'} nicht auf diesem Handy</b><small>${gsOn()?'antippen zum Laden':'mit dem Abgleich kommen sie auf beide Handys'}</small></span>${gxCh()}</button>`;
+ const o=UI.dcOff;if(o&&o.miss.length&&R.all)h+=`<button class="card x9wn" data-a="dcDl">${gxI('dl','wn')}<span class="sp"><b>${o.miss.length===1?'1 Dokument liegt':o.miss.length+' Dokumente liegen'} nicht auf diesem Gerät</b><small>${gsOn()?'antippen zum Laden':'mit dem Abgleich kommen sie auf beide Geräte'}</small></span>${gxCh()}</button>`;
  return h};
 
 // ===================== Bereiche =====================
@@ -17394,7 +17402,7 @@ function dcArea(v){const R=dcData();const X=dcX();const G=(v==='h'?R.H:v==='t'?R
  return h}
 function dcPapers(){const R=dcData();const U=R.U;const n=R.n.u,m=R.m.u;const meta=[n===1?'1 Dokument':n?n+' Dokumente':'noch keine Dokumente',m?`${m} ${m===1?'fehlt':'fehlen'}`:''].filter(Boolean).join(' · ');
  return gxPage('Reiseunterlagen',[meta],'pass')+gxHd('Für die ganze Reise')+`<div class="card x9dl">${U.g.map(duRow).join('')}<button class="x9add" data-a="duNew">${ic('plus',15,2.2)}Weitere Unterlage</button></div>`+(U.c.length?gxHd('Einreise je Land',gxNote('aus euren To-dos'))+`<div class="card x9dl">${U.c.map(duRow).join('')}</div>`:'')
- +`<div class="x9nt dcnt">Gespeichert auf dem Handy, Abgleich zum zweiten Handy nur verschlüsselt. In der Sicherungsdatei sind diese Dokumente nicht enthalten, weil sie unverschlüsselt ist.</div>`}
+ +`<div class="x9nt dcnt">Gespeichert auf dem Handy, Abgleich zum zweiten Gerät nur verschlüsselt. In der Sicherungsdatei sind diese Dokumente nicht enthalten, weil sie unverschlüsselt ist.</div>`}
 // Suche über alle Dokumente: Name, Hotel, Strecke, Anbieter, Buchungscode, Land
 function dcFind(q){const R=dcData();const W=q.toLowerCase().split(/\s+/).filter(Boolean);const hit=t=>{const x=t.toLowerCase();return W.every(w=>x.includes(w))};const L=[];
  R.U.all.forEach(x=>{if(!x.att.length&&!W.length)return;if(hit([x.nm,x.info||'',x.r.n||'','Reiseunterlagen Einreise',...x.att.map(a=>(atAll()[a]||{}).name||'')].join(' ')))L.push({d:'0',html:duRow(x)})});
@@ -17435,7 +17443,7 @@ Object.assign(KIA,{
  dcNdAll:el=>{const key=el.dataset.t;const R=dcFresh();const M=dcG(R,key).miss,N=R.nd.filter(x=>x.key===key);const on=M.length>0;const O=(on?M:N).map(x=>dcOb(key,x.j)).filter(Boolean);if(!O.length)return;const set=v=>O.forEach(o=>{if(v)o.nd=1;else delete o.nd});set(on);save();closeSheet();dcRe();dcUndo(on?'Kein Dokument nötig.':'Zählt wieder als fehlend.',()=>set(!on))},
  dcOpen:el=>{const k=el.dataset.t;if(k[0]==='P'){placeSheet(k.slice(2));return}go('route',[{k:'stage',id:k.slice(2),tab:k[0]==='H'?'u':'t'}])},
  dcNd:el=>{const o=dcOb(el.dataset.t,el.dataset.j);if(!o)return;const was=o.nd;if(was)delete o.nd;else o.nd=1;save();closeSheet();dcRe();dcUndo(was?'Zählt wieder als fehlend.':'Kein Dokument nötig.',()=>{if(was)o.nd=1;else delete o.nd})},
- dcDl:async()=>{const o=UI.dcOff;if(!o||!o.miss.length)return;if(!gsOn()){toast('Diese Dokumente liegen nur auf dem Handy, auf dem sie angehängt wurden. Mit dem Abgleich (Einstellungen) kommen sie auf beide Handys.',6000);return}
+ dcDl:async()=>{const o=UI.dcOff;if(!o||!o.miss.length)return;if(!gsOn()){toast('Diese Dokumente liegen nur auf dem Handy, auf dem sie angehängt wurden. Mit dem Abgleich (Einstellungen) kommen sie auf beide Geräte.',6000);return}
   let ok=0,n=0;for(const k of o.miss.slice()){toast(`Lade ${++n} von ${o.miss.length} …`,4000);try{const r=await gsOneDl(k);if(r===false)return;if(r)ok++;if(/^A:/.test(k))try{await gsOneDl(k+':t')}catch(e){}}catch(e){}}UI.dcOff=null;toast(`${ok} von ${o.miss.length} geladen.`);dcRe()},
  duOpen:el=>duSheet(el.dataset.k),duAtt:el=>{UI.duBack=el.dataset.k;atAdd('G:'+el.dataset.k)},
  duPick:()=>{if(UI.atp){UI.atp.duO=!UI.atp.duO;const n=$('#sheet').scrollTop;atPickRender();$('#sheet').scrollTop=n}},
@@ -17544,7 +17552,7 @@ function mpDaysH(){const T=iso(today());const hd=(t,on)=>`<div class="mpday${on?
    const b=st&&(st.L.length||ex.length)?hd(mpDt(g.d),iso(g.d.from)<=T&&T<=iso(g.d.to))+row(st,g)+ex.map(e=>row(e,g)).join(''):'';return tr.filter(t=>!t.o).map(t=>t.h).join('')+b+tr.filter(t=>t.o).map(t=>t.h).join('')}).join('');return h||mpNone('Noch keine Fotos.')}})}
 function vMedia(){return mpMain()}
 locLabel=(l0=>function(l){const t=l&&l.stack&&l.stack[l.stack.length-1];if(t&&t.k==='media')return 'Medien';return l0.apply(this,arguments)})(locLabel);
-// Fotos geändert (hinzugefügt, zugeordnet, vom zweiten Handy), während die Seite offen ist – auch unter einem Fenster: neu zeichnen
+// Fotos geändert (hinzugefügt, zugeordnet, vom zweiten Gerät), während die Seite offen ist – auch unter einem Fenster: neu zeichnen
 const mpSig=()=>mpAll().map(m=>[m.id,m.sid,m.xid||'',m.film===false?0:1,m.a??'',m.b??''].join('~')).join('|');
 const mpOnPg=()=>{const t=UI.stack[UI.stack.length-1];return !!t&&t.k==='media'};
 render=(r0=>function(){const r=r0.apply(this,arguments);if(mpOnPg())UI.mpSig=mpSig();return r})(render);
@@ -17674,7 +17682,7 @@ mdLbShow=function(){const m=mpLbI();if(!m)return mdLbClose(LB.dirty?0:1);const e
 mdLbClose=(f0=>function(){if(LB.open&&LB.ed){mpLbEd(null);return}mpLbStop();return f0.apply(this,arguments)})(mdLbClose);
 function mpLbStop(){const v=$('#mdBigV');if(v){try{v.pause()}catch(e){}v.remove()}const b=$('#mdVp');if(b)b.classList.remove('hid')}
 // Video über das Standbild legen; Ausschnitt a–b
-async function mpLbVid(){const m=mpLbI();if(!m||m.k!=='v')return null;let v=$('#mdBigV');if(v)return v;const u=await mdUrl(m.id,false);if(!u||mpLbI()!==m){if(!u)toast('Dieses Video ist noch nicht auf diesem Handy.');return null}
+async function mpLbVid(){const m=mpLbI();if(!m||m.k!=='v')return null;let v=$('#mdBigV');if(v)return v;const u=await mdUrl(m.id,false);if(!u||mpLbI()!==m){if(!u)toast('Dieses Video ist noch nicht auf diesem Gerät.');return null}
  v=$('#mdBigV');if(v)return v;const D=Math.max(.5,m.d||5);UI.mdTrim={a:m.a||0,b:m.b!=null?Math.min(D,m.b):D,d:D};v=document.createElement('video');v.id='mdBigV';v.playsInline=true;v.preload='auto';v.muted=m.vol==='mute';v.src=u;$('#mdLbS').appendChild(v);const T=UI.mdTrim,b=$('#mdVp');
  v.addEventListener('loadedmetadata',()=>{try{v.currentTime=T.a+.05}catch(e){}},{once:true});v.addEventListener('timeupdate',()=>{if(!v.paused&&v.currentTime>=T.b-.04)v.pause()});v.addEventListener('play',()=>b.classList.add('hid'));v.addEventListener('pause',()=>b.classList.remove('hid'));return v}
 async function mpLbPlay(){const v=await mpLbVid();if(!v)return;if(v.paused)KIA.mdTrPlay();else v.pause()}
@@ -17817,7 +17825,7 @@ async function mplShow(k){const el=$('#mpl');if(!el||!MPL.on)return;clearTimeout
  $('#mplT').textContent=`${k+1} / ${n}`;$('#mplC').textContent=m.cap||mpAt(m.sid,m.xid)||'Nicht zugeordnet';$('#mplM').textContent=[m.cap?mpAt(m.sid,m.xid):'',mpRtTx(m)].filter(Boolean).join(' · ');mplBtn();
  const [th,fu]=await Promise.all([mdUrl(m.id,true),mdUrl(m.id,false)]);if(q!==MPL.seq||!MPL.on)return;const s=$('#mplS');const d=document.createElement('div');d.className='mplf';d.innerHTML=(th?`<i style="background-image:url('${th}')"></i>`:'');let ms=MPL_S,v=null;
  if(m.k==='v'&&fu){v=document.createElement('video');v.playsInline=true;v.src=fu;v.muted=m.vol==='mute';const a=m.a||0;ms=Math.max(1000,mdLen(m)*1000);v.addEventListener('loadedmetadata',()=>{try{v.currentTime=a}catch(e){}},{once:true});d.appendChild(v)}
- else if(fu||th){const im=new Image();im.alt='';im.src=fu||th;try{await im.decode()}catch(e){if(th&&fu)im.src=th}if(q!==MPL.seq||!MPL.on)return;d.appendChild(im)}else d.insertAdjacentHTML('beforeend','<span class="mplx">Noch nicht auf diesem Handy</span>');
+ else if(fu||th){const im=new Image();im.alt='';im.src=fu||th;try{await im.decode()}catch(e){if(th&&fu)im.src=th}if(q!==MPL.seq||!MPL.on)return;d.appendChild(im)}else d.insertAdjacentHTML('beforeend','<span class="mplx">Noch nicht auf diesem Gerät</span>');
  [...s.children].forEach(o=>{const w=o.querySelector('video');if(w)w.pause();o.classList.remove('on');setTimeout(()=>o.remove(),520)});s.appendChild(d);void d.offsetWidth;d.classList.add('on');MPL.v=v;
  if(v&&MPL.run)v.play().catch(()=>{v.muted=true;v.play().catch(()=>{})});mplTimer(ms);mplBar(ms);const nx=MPL.L[k+1];if(nx&&nx.k!=='v')mdUrl(nx.id,false).then(u=>{if(u){const i=new Image();i.src=u}})}
 function mplRun(on){if(on&&MPL.end){MPL.run=1;mplShow(0);return}const was=MPL.run;MPL.run=on?1:0;mplBtn();const p=$('#mplP');if(!on){clearTimeout(MPL.tm);if(was)MPL.left=Math.max(200,MPL.left-(performance.now()-(MPL.t0||0)));if(p){const w=getComputedStyle(p).width;p.style.transition='none';p.style.width=w}if(MPL.v)MPL.v.pause()}else if(!was){if(MPL.v)MPL.v.play().catch(()=>{});mplTimer(MPL.left);if(p){void p.offsetWidth;p.style.transition=`width ${MPL.left}ms linear`;p.style.width='100%'}}}
@@ -18657,7 +18665,7 @@ rqInfo=(r0=>function(i){const I=r0.apply(this,arguments);try{const past=iso(I.d.
 const rgNow=()=>{const t=iso(today());const d=stageAt(t);return d&&!d.gap?d.i:-1};
 const rgPhase=()=>rbOn()?'nach':rgNow()>=0&&onTrip()?'unter':'vor';
 // ---------- Zeitstrahl ----------
-const rgEach=(f,g)=>{let pc=null,n=0;return stagesDated().map(d=>{const w=`flex:${Math.max(d.nights,.6)} 1 0;margin-left:`;if(d.gap)return `<${g?'i class="gp"':'span'} style="${w}${n?2:0}px"></${g?'i':'span'}>`;const c=S.stages[d.i].country;const nw=c!==pc;const ml=n===0?0:nw?8:2;pc=c;return f(d,`${w}${ml}px`,nw,c,n++)}).join('')};
+const rgEach=(f,g)=>{let pc=null,n=0;return stagesDated().map(d=>{const w=`flex:${Math.max(d.nights,.6)} 1 0;margin-left:`;if(d.gap)return `<${g?`i class="gp${gpCls(d)}" data-g="${S.stages[d.i].id}"`:'span'} style="${w}${n?2:0}px"></${g?'i':'span'}>`;const c=S.stages[d.i].country;const nw=c!==pc;const ml=n===0?0:nw?8:2;pc=c;return f(d,`${w}${ml}px`,nw,c,n++)}).join('')};
 const RG_M=['Jan','Feb','Mär','Apr','Mai','Jun','Jul','Aug','Sep','Okt','Nov','Dez'];
 function rgMonths(){const ds=stagesDated();const tot=ds.reduce((a,d)=>a+Math.max(d.nights,.6),0);let run=0,last=-9,cur=-1;const L={};
  ds.forEach(d=>{const w=Math.max(d.nights,.6),a=new Date(d.from),y=a.getMonth();if(cur<0){const nx=new Date(a.getFullYear(),y+1,1,12);if((nx-a)/864e5/tot>.09){L[d.i]=[0,RG_M[y]];last=0}cur=y}
@@ -18699,7 +18707,7 @@ rqPick=(p0=>function(i){const was=RBQ.id;const r=p0.apply(this,arguments);if(was
 // Nach der Reise steht im Kopf nichts mehr zu Offenem
 head=(h0=>function(t,m){if(t!=='Route'||!Array.isArray(m))return h0.apply(this,arguments);const A=[].slice.call(arguments);
  // „offen“ kurz, damit der Text nicht unter die Symbole läuft; ••• ist jetzt die Liste aller Etappen, die Karte öffnet im Vollbild
- A[1]=(rgPhase()==='nach'?m.filter(x=>!/rqmo/.test(x)):m).map(x=>String(x).replace(' davon offen',' offen'));
+ A[1]=gpMeta(rgPhase()==='nach'?m.filter(x=>!/rqmo/.test(x)):m).map(x=>String(x).replace(' davon offen',' offen'));
  if(typeof A[2]==='string')A[2]=A[2].replace('data-a="rqView" data-k="karte"','data-a="rgMap"').replace(/<button class="ib" data-a="rqMenu"[^>]*>[\s\S]*?<\/button>/,`<button class="ib" data-a="etAll" aria-label="Alle Etappen">${ic('list',20)}</button>`);
  return h0.apply(this,A)})(head);
 // Unterwegs beginnt die Route jeden Tag bei der aktuellen Etappe
@@ -18776,7 +18784,7 @@ const etList=()=>stagesDated().filter(d=>!d.gap);
 function etAll(){const D=stagesDated(),R=etList(),no=stageNo(),X=UI.rgSel,cur=RBQ.id,G=[];if(!R.length){UI.rgSel=null;closeSheet();return}
  if(X)[...X].forEach(id=>{if(!R.some(d=>S.stages[d.i].id===id))X.delete(id)});
  D.forEach(d=>{let g=G[G.length-1];if(d.gap){if(g)g.L.push(d);return}const c=S.stages[d.i].country;if(!g||g.c!==c)G.push(g={c,L:[],n:0});g.L.push(d);g.n+=d.nights});
- const row=d=>{if(d.gap)return `<div class="kcr">${kcRow(kcI('cal'),`${nN(d.nights)} frei`,`vor dem fixierten Datum ${dl(d.to)}`,'data-a="none"','')}</div>`;
+ const row=d=>{if(d.gap)return X||!d.nights?'':gpRow(d);
   const st=S.stages[d.i],on=X&&X.has(st.id);const lk=st.pinFrom||st.pinTo?` <span class="rqlk" title="Datum fixiert">${ic('lock',11,2.2)}</span>`:'';
   return `<div class="kcr">${kcRow(on?`<span class="kci no rgon">${ic('check',16,2.8)}</span>`:`<span class="kci no${!X&&st.id===cur?' rgcu':''}">${no[st.id]}</span>`,esc(pname(st)),`${fmtD(d.from)} – ${fmtD(d.to)} · ${d.nights?nN(d.nights):'Durchreise'}${lk}`,X?`data-a="rgTick" data-k="${st.id}" aria-pressed="${!!on}"`:`data-a="rgPick" data-k="${st.id}"`,X?'':`${rqInfo(d.i).op?`<span class="rqsi">${rqSt('offen',18)}</span>`:''}<span class="chev">${ic('chev',16)}</span>`,'h')}</div>`};
  const n=X?X.size:0;const F=X?'':apFn([{a:'data-a="stageAdd"',icn:'plus',t:'Hinzufügen'},{a:'data-a="sortOpen"',icn:'sort',t:'Sortieren'},{a:'data-a="rgSelOn"',icn:'trash',t:'Löschen'}]);
@@ -18924,7 +18932,7 @@ function mklBody(){const H=mklHits(),T=MKL.t,no=stageNo(),q=H.q;const cur=UI.mst
  let h='';const byC=(L,f)=>{const G=[];L.forEach(x=>{const c=f(x);let g=G[G.length-1];if(!g||g.c!==c)G.push(g={c,L:[]});g.L.push(x)});return G};
  if(T==='ex')byC(H.G.filter(g=>g.X.length),g=>g.st.country).forEach(g=>{const n=g.L.reduce((a,x)=>a+x.X.length,0);h+=C(cty(g.c),n,g.L.map(x=>x.X.map(e=>ex(e,x.st)).join('')).join(''))});
  else if(T!=='idea')byC(H.G,g=>g.st.country).forEach(g=>{h+=C(cty(g.c),nN(g.L.reduce((a,x)=>a+x.d.nights,0)),g.L.map(x=>{const i=x.d.i,n=x.X.length,id=x.st.id,op=n&&(q?!x.hit||MKL.op[id]:MKL.op[id]!=null?MKL.op[id]:i===cur);
-   return `<div class="kcr mklr">${kcRow(`<span class="kci no${i===cur?' rgcu':''}">${no[id]}</span>`,esc(pname(x.st)),[`${fmtD(x.d.from)} – ${fmtD(x.d.to)}`,n?`${n} ${n===1?'Ausflug':'Ausflüge'}`:x.d.nights?nN(x.d.nights):'Durchreise'].join(' · '),`data-a="mklGo" data-k="stage" data-id="${id}"`,'','h')}${n?`<button class="mklx" data-a="mklTg" data-id="${id}" aria-expanded="${!!op}" aria-label="Ausflüge ${op?'zuklappen':'zeigen'}">${tdCh(op)}</button>`:''}</div>${op?x.X.map(e=>ex(e,x.st,1)).join(''):''}`}).join(''))});
+   return `<div class="kcr mklr">${kcRow(`<span class="kci no${i===cur?' rgcu':''}">${no[id]}</span>`,esc(pname(x.st)),[`${fmtD(x.d.from)} – ${fmtD(x.d.to)}`,n?`${n} ${n===1?'Ausflug':'Ausflüge'}`:x.d.nights?nN(x.d.nights):'Durchreise'].join(' · '),`data-a="mklGo" data-k="stage" data-id="${id}"`,'','h')}${n?`<button class="mklx" data-a="mklTg" data-id="${id}" aria-expanded="${!!op}" aria-label="Ausflüge ${op?'zuklappen':'zeigen'}">${tdCh(op)}</button>`:''}</div>${op?x.X.map(e=>ex(e,x.st,1)).join(''):''}${q?'':gpAfter(i)}`}).join(''))});
  if(H.stay.length)h+=C('Unterkünfte',H.stay.length,H.stay.map(o=>`<div class="kcr">${kcRow(lit(kcI('bed'),on('stay',S.stages[o.i].id)),esc(o.h.name),`Etappe ${no[S.stages[o.i].id]} · ${esc(pname(S.stages[o.i]))}`,`data-a="mklGo" data-k="stay" data-id="${S.stages[o.i].id}"`,'','h')}</div>`).join(''));
  if(H.rs.length)h+=C('Restaurants',H.rs.length,H.rs.map(f=>`<div class="kcr">${kcRow(lit(kcI('food'),on('rs',f.id)),esc(f.name),`Etappe ${no[S.stages[rsStI(f)].id]} · ${esc(pname(S.stages[rsStI(f)]))}`,`data-a="mklGo" data-k="rs" data-id="${f.id}"`,'','h')}</div>`).join(''));
  const idr=x=>`<div class="kcr">${kcRow(lit(kcI('bulb'),on('idea',x.id)),esc(x.name),[T==='idea'?'':esc(country(x.country).name),x.gRating!=null?rateTxt(x):'',mklLL(x)?'':'ohne Position'].filter(Boolean).join(' · '),`data-a="mklGo" data-k="idea" data-id="${x.id}"`,'','h')}</div>`;
@@ -19103,6 +19111,105 @@ Object.assign(window.KIA,{unDe:()=>unHear('dict'),unFo:()=>unHear('reply'),unBk:
  unOwn:el=>{const U=UI.ue,o=(S.zkOwn||[]).find(x=>x.id===el.dataset.k);if(U&&o&&o.tr&&o.tr[U.l])zkOpen({cty:U.c,custom:{id:o.id,de:o.de,tr:o.tr[U.l]},tab:'o',fromUe:1})}});
 // Tipp auf den Streifen über dem Fenster schließt eine Ebene, wie bei allen Pop-ups
 document.addEventListener('click',e=>{if(e.target&&e.target.id==='ue'&&UI.ue&&e.target.className==='unw'){const b=e.target.querySelector('.unh .pgx:last-child');if(b&&e.clientY<e.target.getBoundingClientRect().top)b.click()}});
+// ===================== 0.94_34 · Neues Gerät und Abgleich, Lücken in der Route =====================
+// ---------- Erster Start ohne Reisedaten ----------
+const NW_K='auszeit27_nw';
+// Neues Gerät: „Neu in Version …“ und die Erinnerung kommen erst später
+const nwSeen=()=>{try{localStorage.setItem('auszeit27_seen',APP_VERSION);localStorage.setItem('auszeit27_v2remts',String(Date.now()))}catch(e){}};
+const nwSet=v=>{try{v?sessionStorage.setItem(NW_K,v):sessionStorage.removeItem(NW_K)}catch(e){}};
+const nwRow=(i,t,s,a)=>`<div class="kcr">${kcRow(kcI(i),t,s,a,null,'h')}</div>`;
+emptyState=function(){UI.stack=[];UI.tab='home';document.body.classList.remove('pgpop','pgk2');
+ $('#main').innerHTML=head('Asien-Auszeit 2027',['neu auf diesem Gerät'])+kcCard('Reise holen','',`<div class="kcrs">${nwRow('refresh','Mit dem Abgleich verbinden','empfohlen · aktueller Stand, Änderungen gehen in beide Richtungen','data-a="gsSetup"')}${nwRow('ul','Sicherungsdatei laden','einmalige Kopie, ohne Verbindung zu anderen Geräten','data-a="importAsk"')}</div>`)+'<div class="zwht">Für den Abgleich braucht ihr das Repository, einen Token und euer Passwort. Danach erscheint dieses Gerät auch auf den anderen.</div>';
+ $('#nav').innerHTML='';$('#nav').classList.add('leer');$('#fab').hidden=true};
+// ---------- Sicherungsdatei laden ----------
+importAsk=function(){const neu=!ready(),on=gsOn();sheet(`<div class="sht">Sicherungsdatei laden</div>${kcCard('','',`<div class="kcrs"><div class="kcr"><label class="kcrt h">${kcI('ul')}<span class="sp"><b>Datei wählen</b><small>Auszeit2027_Daten_….json</small></span><span class="chev">${ic('chev',16)}</span><input type="file" id="impF" accept=".json,application/json" hidden></label></div></div>`)}<div class="zwht">${neu?'Die Datei bekommst du auf dem anderen Gerät unter Einstellungen › Sicherung.':`Ersetzt alle Reisedaten auf diesem Gerät. Der heutige Stand bleibt als Tagessicherung erhalten.${on?' Durch den Abgleich gilt die Datei danach auch auf den anderen Geräten.':''}`}</div>`);
+ rsHdr('ul','Sicherungsdatei laden',[neu?'einmalige Kopie der Reise':'ersetzt die Reise auf diesem Gerät'],'',null);const f=$('#impF');if(f)f.onchange=e=>{const x=e.target.files[0];if(x)nwImport(x)}};
+async function nwImport(f){const neu=!ready();try{const o=JSON.parse(await f.text());if(!o||!Array.isArray(o.stages)||!Array.isArray(o.places))throw new Error('Keine Reisedaten');
+  const DOC=o._docs;delete o._docs;if(!neu)backupToday();if(!Array.isArray(o.chats)&&S&&Array.isArray(S.chats))o.chats=S.chats;S=o;S.settings=Object.assign(seed().settings,S.settings);S.sugg=S.sugg||{};S.rejected=S.rejected||[];S.wiki=S.wiki||{};migrate();save();
+  // Geladener Stand als Ausgangspunkt: beim späteren Verbinden zählt nur, was danach dazukam
+  try{await gsKvSet('imp',gsOn()?null:{ts:Date.now(),s:gsLocal().s})}catch(e){}
+  if(DOC&&typeof bkRestoreDocs==='function')await bkRestoreDocs(DOC);
+  if(neu){nwSet('imp');nwSeen();try{wzSv({auto:Date.now()})}catch(e){}location.reload();return}
+  closeSheet();render();toast(`Wiederhergestellt: ${S.stages.length} Etappen, ${S.places.length} Orte.`);if(!gsOn())setTimeout(nwConn,700)}
+ catch(err){toast('Datei nicht lesbar: '+esc(err.message),6000)}}
+// Nach dem Laden: ohne Abgleich ist das nur eine Kopie
+function nwConn(){if(gsOn()||!ready())return;if(sheetOpen()){setTimeout(nwConn,1500);return}
+ sheet(`<div class="sht">Reise geladen</div>${kcCard('','',`<div class="kcrs">${nwRow('refresh','Mit dem Abgleich verbinden','Einträge kommen auf allen Geräten an','data-a="gsSetup"')}${nwRow('phone','Nur auf diesem Gerät nutzen','andere Geräte sehen deine Einträge nicht','data-a="close"')}</div>`)}<div class="zwht">Verbinden geht auch später unter Einstellungen › Abgleich und Geräte.</div>`);
+ rsHdr('check','Reise geladen',[`${etList().length} Etappen`,'noch nicht verbunden'],'',{f:'nwConn',a:[]})}
+// ---------- Verbinden ----------
+// Leeres Gerät: Stand übernehmen, ohne Rückfrage, dann sauber neu starten
+async function nwAdopt(){const c=gsCfg(),key=await gsGetKey();const d=await gsGet('data.bin',c);if(!d)throw new Error('Auf GitHub liegt noch keine Reise.');let R;try{R=await gsUnpack(await gsDec(key,d.bytes))}catch(e){throw new Error('Der Stand auf GitHub lässt sich nicht öffnen.')}
+ const ver=+(/Math\.max\(S\.v\|\|0,(\d+)\)/.exec(migrate.toString())||[])[1]||1e9;if((R.sv||0)>ver)throw new Error('Das andere Gerät nutzt eine neuere App-Version. Lade diese Seite neu und verbinde dann noch einmal.');
+ gsApply({s:R.s,p:R.p||{}});await gsKvSet('base',{s:R.s,p:R.p||{}});await gsKvSet('imp',null);gsStSet({sha:d.sha,mode:null,lt:R.ts||Date.now()});nwSet('ad:'+(R.dev||''));nwSeen();try{wzSv({auto:Date.now()})}catch(e){}location.reload()}
+const NW_L=[['expenses','Ausgabe','Ausgaben'],['stages','Etappe','Etappen'],['places','Ort','Orte'],['food','Restaurant','Restaurants'],['media','Foto','Fotos'],['chats','Chat','Chats'],['zkOwn','gemerkter Satz','gemerkte Sätze']];
+async function nwNew(R){let I=null;try{I=await gsKv('imp')}catch(e){}const L=gsLocal().s,r=R&&R.s||{};return NW_L.map(([k,a,b])=>{const B=new Set([].concat(r[k]||[],I&&I.s&&I.s[k]||[]).map(x=>x&&String(x.id)));const n=(L[k]||[]).filter(x=>x&&x.id!=null&&!B.has(String(x.id))).length;return n?`${n} ${n===1?a:b}`:''}).filter(Boolean)}
+gsFirstSheet=async function(R){if(!ready()){try{await nwAdopt()}catch(e){const m=$('#gsMsg');if(m)m.textContent=e.message||String(e);else toast(esc(e.message||e),7000);const b=$('#sheet [data-a=gsConnect]');if(b){b.disabled=false;b.textContent='Verbinden'}try{const c=gsCfg();if(c)localStorage.setItem(GS_CFG,JSON.stringify(Object.assign(c,{on:false})))}catch(x){}}return}
+ let N=[];try{N=await nwNew(R)}catch(e){console.warn('Vergleich',e)}const when=R&&R.ts?dl(new Date(R.ts))+' '+new Date(R.ts).toLocaleTimeString('de-DE',{hour:'2-digit',minute:'2-digit'}):'';
+ const M=`<div class="kcr">${kcRow(kcI('layers'),'Zusammenführen',`${N.length?'empfohlen · ':''}${N.length?`${esc(N.join(', '))} von hier ${N.length===1&&/^1 /.test(N[0])?'kommt':'kommen'} dazu`:'behält Änderungen von beiden Seiten'}`,'data-a="gsFirst" data-k="merge"',null,'h')}</div>`;
+ const A=`<div class="kcr">${kcRow(kcI('dl'),'Stand der anderen Geräte übernehmen',`${N.length?'':'empfohlen · '}${N.length?'was nur hier steht, entfällt':'hier steht nichts, was dort fehlt'}`,'data-a="gsFirst" data-k="adopt"',null,'h')}</div>`;
+ sheet(`<div class="sht">Verbunden</div>${kcCard('Daten auf diesem Gerät','',`<div class="kcrs">${N.length?M+A:A+M}</div>`)}<div class="zwht">Der bisherige Stand bleibt beim Übernehmen als Sicherung und lässt sich zurückholen.</div>`);
+ rsHdr('refresh','Verbunden',[R&&R.dev?`Stand von „${esc(R.dev)}“`:'Stand gefunden',when],'',null)};
+KIA.gsFirst=(g0=>async function(el){if(el.dataset.k==='merge'){let I=null;try{I=await gsKv('imp')}catch(e){}
+  // mit geladener Datei als Ausgangspunkt echte Änderungen beider Seiten verbinden, sonst gilt bei Unterschieden der Stand der anderen Geräte
+  if(I&&I.s){await gsKvSet('base',{s:I.s,p:gsPrefs()});gsStSet({lt:Date.now()})}else gsStSet({lt:1})}
+ try{await gsKvSet('imp',null)}catch(e){}return g0.apply(this,arguments)})(KIA.gsFirst);
+gsRun=(g0=>async function(why){if(!ready()){if(why==='setup')toast('Verbunden, aber dort liegt noch keine Reise. Lade hier eine Sicherungsdatei.',7000);return}return g0.apply(this,arguments)})(gsRun);
+// ---------- Geräte in den Einstellungen ----------
+devSection=function(){const on=gsOn();if(!on)return `<div class="sec">Geräte</div><div class="card">${ready()?row({icn:'alert',t:'Dieses Gerät ist nicht verbunden',s:'Einträge bleiben nur hier, andere Geräte sehen sie nicht',a:'data-a="gsSetup"'}):''}${row({icn:'phone',t:'Weiteres Gerät verbinden',s:'Schritt für Schritt',a:'data-a="devGuide"'})}</div>`;
+ const c=gsCfg(),D=devCache(),id=devId();const L=Object.assign({},D&&D.repo===c.repo?D.L:{});if(!L[id])L[id]={n:c.dev||gsGuessDev(),os:devOs(),v:APP_VERSION,ts:gsSt().ts||0};
+ const ids=Object.keys(L).sort((a,b)=>(a===id?-1:b===id?1:(L[b].ts||0)-(L[a].ts||0)));const nv=Object.values(L).map(x=>x.v||'').sort().pop();
+ const rows=ids.map(k=>{const x=L[k],me=k===id,ts=me?(gsSt().ts||x.ts):x.ts,old=x.v&&nv&&x.v<nv;return row({icn:'phone',t:esc(x.n||'Gerät'),s:[me?'dieses Gerät':'',esc(x.os||''),`App ${esc(x.v||'?')}${old?' (ältere Version)':''}`,`${me?'abgeglichen':'zuletzt aktiv'} ${esc(devWhen(ts))}`].filter(Boolean).join(' · '),a:me?'data-a="gsNow"':`data-a="devInfo" data-k="${esc(k)}"`})}).join('');
+ return `<div class="sec">Geräte</div><div class="card">${rows}${row({icn:'plus',t:'Weiteres Gerät verbinden',s:'erscheint hier nach seinem ersten Abgleich',a:'data-a="devGuide"'})}</div>${ids.length===1?'<div class="small mut" style="margin:8px 4px 0;line-height:1.45">Fehlt ein Gerät? Eine geladene Sicherungsdatei verbindet noch nicht. Öffne dort Einstellungen › Abgleich und Geräte und tippe auf „Verbinden“.</div>':''}`};
+// Karte auf der Übersicht sagt, was ohne Verbindung fehlt
+wzHome=(w0=>function(){if(!ready())return;const r=w0.apply(this,arguments);try{const s=document.querySelector('#main .wzhome .ss');if(s&&!gsOn())s.textContent='Nicht verbunden: Einträge bleiben nur auf diesem Gerät. '+s.textContent.replace(/^.*?noch offen/,'Noch offen')}catch(e){}return r})(wzHome);
+setTimeout(()=>{let v='';try{v=sessionStorage.getItem(NW_K)||''}catch(e){}if(!v||!ready())return;nwSet('');if(v==='imp')nwConn();else toast(`Verbunden. Stand${v.length>3?` von „${esc(v.slice(3))}“`:''} geladen, Fotos und Belege folgen.`,6000)},900);
+
+// ---------- Lücken: Nächte ohne Etappe ----------
+// Eine Lücke entsteht, wenn vor einer Etappe mit festem Datum Nächte frei bleiben. „Nacht unterwegs“ (ow) gilt für genau diese Zahl von Nächten.
+function gpAll(){return stagesDated().filter(d=>d.gap&&d.nights>0)}
+function gpOw(d){return S.stages[d.i].ow===d.nights}
+function gpNb(d){let p=-1,n=-1;for(let k=d.i-1;k>=0;k--)if(!S.stages[k].gap){p=k;break}for(let k=d.i+1;k<S.stages.length;k++)if(!S.stages[k].gap){n=k;break}return {p,n}}
+function gpOpen(){return gpAll().filter(d=>!gpOw(d)&&iso(d.to)>iso(today())&&gpNb(d).p>=0&&gpNb(d).n>=0)}
+const gpT=d=>gpOw(d)?(d.nights===1?'Nacht unterwegs':`${d.nights} Nächte unterwegs`):`${nN(d.nights)} ohne Etappe`;
+const gpR=d=>`${dl(d.from)} – ${dl(d.to)}`;
+function gpCls(d){return gpOw(d)?' ow':iso(d.to)<=iso(today())?' pa':' lk'}
+function gpRow(d,s){const o=gpOw(d);return `<div class="kcr gpr">${kcRow(kcI(o?'bus':'alert',o?'':'er'),gpT(d),s||gpR(d),`data-a="gpGo" data-k="${S.stages[d.i].id}"`,null,'h')}</div>`}
+// Zeile hinter der Etappe i, wenn dort eine Lücke beginnt
+function gpAfter(i){const s=S.stages[i+1];if(!s||!s.gap||!s.nights)return '';return gpRow(stagesDated()[i+1])}
+const gpBtw=d=>{const N=gpNb(d);return `zwischen ${esc(pname(S.stages[N.p]))} und ${esc(pname(S.stages[N.n]))}`};
+rqFace=(f0=>function(i){const h=f0.apply(this,arguments);if(RBQ.flip)return h;try{return gpOpen().map(d=>{const N=gpNb(d);const s=N.p===i?`vor ${esc(pname(S.stages[N.n]))}`:N.n===i?`nach ${esc(pname(S.stages[N.p]))}`:'';return s?`<div class="card apc kcc gpc"><div class="kcrs">${gpRow(d,`${gpR(d)} · ${s}`)}</div></div>`:''}).join('')+h}catch(e){console.warn('Lücke',e);return h}})(rqFace);
+// Kopf der Route
+function gpMeta(m){const n=gpOpen().length;if(!n||rgPhase()==='nach')return m;// statt der Zahl der Etappen, damit nichts unter die Symbole läuft
+ const A=m.filter(x=>!/rqmok/.test(x)&&!/^\d+ Etappen?$/.test(x));const k=A.findIndex(x=>/rqmo/.test(x));A.splice(k<0?A.length:k,0,`<button class="gpm" data-a="gpGo">${n===1?'1 Lücke':n+' Lücken'}</button>`);return A}
+// ---------- Lücke schließen ----------
+function gpSheet(id){const i=S.stages.findIndex(s=>s.id===id&&s.gap);if(i<0){if(sheetOpen())closeSheet();return}const d=stagesDated()[i],N=gpNb(d),P=S.stages[N.p],X=S.stages[N.n];if(!P||!X)return;const n=d.nights;const bk=h=>h&&h.name&&h.status==='gebucht';const day=v=>fmtD(new Date(v+'T12:00:00'));
+ const ps=`${P.nights+n} statt ${nN(P.nights)}, bis ${dl(d.to)}${bk(P.stay)?` · Unterkunft bis ${P.stay.bkOut?day(P.stay.bkOut):fmtD(d.from)} gebucht`:''}`,ns=`ab ${dl(d.from)}, ${nN(X.nights+n)}${bk(X.stay)?` · Unterkunft ab ${X.stay.bkIn?day(X.stay.bkIn):fmtD(d.to)} gebucht`:''}`;
+ const R=(k,ic0,t,s)=>nwRow(ic0,t,s,`data-a="gpDo" data-k="${k}" data-id="${id}"`);const ow=gpOw(d);
+ sheet(`<div class="sht">${gpT(d)}</div>${kcCard(ow?'Doch eine Etappe':'Schließen','',`<div class="kcrs">${R('p','bed',`${esc(pname(P))} verlängern`,ps)}${R('n','cal',`${esc(pname(X))} früher beginnen`,ns)}${R('e','plus','Neue Etappe einfügen',`${nN(n)}, Ort wählen`)}</div>`)}${kcCard(ow?'Hinweis':'Ist keine Lücke','',`<div class="kcrs">${ow?R('l','alert','Wieder als Lücke zeigen','rot in der Route und in der Erinnerung'):R('u','bus',n===1?'Nacht unterwegs':'Nächte unterwegs','Nachtbus, Nachtzug oder Flug')}</div>`)}`);
+ rsHdr(ow?'bus':'alert',gpT(d),[gpR(d),gpBtw(d)],'',{f:'gpSheet',a:[id]})}
+Object.assign(window.KIA,{gpGo:el=>{const id=el&&el.dataset.k;if(id)return gpSheet(id);const L=gpOpen();if(L.length===1)return gpSheet(S.stages[L[0].i].id);if(!L.length)return;sheet(`<div class="sht">Nächte ohne Etappe</div>${kcCard('','',`<div class="kcrs">${L.map(d=>gpRow(d,`${gpR(d)} · ${gpBtw(d)}`)).join('')}</div>`)}`);rsHdr('alert','Nächte ohne Etappe',[`${L.length} Lücken`],'',null)},
+ gpDo:el=>{const k=el.dataset.k,id=el.dataset.id,i=S.stages.findIndex(s=>s.id===id);if(i<0)return;const d=stagesDated()[i],N=gpNb(d),P=S.stages[N.p],X=S.stages[N.n],n=d.nights;
+  if(k==='e'){UI.shBack=[];UI.sa={q:'',res:null,pid:null,after:N.p,nights:n};stageAddSheet();return}
+  const snap=JSON.stringify(S.stages);let t='';
+  if(k==='u'){S.stages[i].ow=n;t='Kein Hinweis mehr: Nacht unterwegs.'}else if(k==='l'){delete S.stages[i].ow;t='Wird wieder als Lücke gezeigt.'}
+  else{const ok=k==='p'?tryStages(A=>{const s=A.find(x=>x.id===P.id);s.nights+=n;if(s.pinTo)s.pinTo=iso(d.to)},[P.id],'Verlängern'):tryStages(A=>{const s=A.find(x=>x.id===X.id);s.nights+=n;s.pinFrom=iso(d.from)},[X.id],'Früher beginnen');if(!ok)return;
+   t=k==='p'?`${esc(pname(P))} geht jetzt bis ${dl(d.to)}.`:`${esc(pname(X))} beginnt jetzt am ${dl(d.from)}.`}
+  save();UI.shBack=[];closeSheet(true);UI.keepY=true;render();UI.undo=()=>{S.stages=JSON.parse(snap);save();UI.keepY=true;render()};toast(`${t} <button class="tb" data-a="undo">Rückgängig</button>`,7000)}});
+// Tipp auf Rot im Zeitstrahl (Ziehen wählt weiter die Etappe)
+(()=>{let D=null;document.addEventListener('pointerdown',e=>{const b=e.isPrimary&&e.target.closest&&e.target.closest('.rz .rzb');D=b?{x:e.clientX,y:e.clientY,b}:null},{passive:true,capture:true});
+ document.addEventListener('pointerup',e=>{const o=D;D=null;if(!o||Math.abs(e.clientX-o.x)>6||Math.abs(e.clientY-o.y)>10)return;const g=[...o.b.querySelectorAll('i.gp.lk,i.gp.ow')].find(x=>{const r=x.getBoundingClientRect();return e.clientX>=r.left-3&&e.clientX<=r.right+3});if(g)setTimeout(()=>{if(!sheetOpen())gpSheet(g.dataset.g)},30)},{passive:true,capture:true})})();
+// ---------- Erinnerung beim Start, Übersicht und To-dos: Lücken stehen oben ----------
+const gpKey=d=>`gap:${iso(d.from)}:${d.nights}`;
+function gpRem(){const off=remOff();return gpOpen().filter(d=>!off.includes(gpKey(d)))}
+remSheet=(r0=>function(){const G=gpRem();if(!G.length)return r0.apply(this,arguments);
+ const X=disItems().filter(x=>x.level!=='info');if(remDue().length||X.length)r0.apply(this,arguments);else{UI.remSel=new Set();sheet(`<div class="sht">Erinnerung</div>${btns(`<button class="btn p" style="flex:1" data-a="remOk">OK</button>`)}`)}
+ const hd=document.querySelector('#sheet .shhead')||document.querySelector('#sheet .sht');if(!hd||document.querySelector('#sheet .gprem'))return;
+ hd.insertAdjacentHTML('afterend',`<div class="gprem"><div class="lab" style="margin:10px 2px 8px">Route</div><div class="card" style="margin-bottom:12px">${G.map(d=>`<div class="row" style="align-items:flex-start"><button class="sp" style="text-align:left;display:flex;gap:10px" data-a="remGo" data-k="gap:${S.stages[d.i].id}"><div class="ic0" style="color:var(--err)">${ic('alert',17,2.1)}</div><div class="sp"><div class="tt w2">${gpT(d)}</div><div class="ss">${gpR(d)} · ${gpBtw(d)}</div></div></button><label class="ck" style="flex:none;margin:2px 0 0;font-size:max(8px,calc(12px - var(--fsd,0px)));line-height:1.2;max-width:84px;text-align:right;display:flex;gap:6px;align-items:center"><input type="checkbox" data-remoff="${gpKey(d)}">nicht mehr erinnern</label></div>`).join('')}</div></div>`)})(remSheet);
+remAuto=(a0=>function(){const n=document.querySelector('#sheet.on');a0.apply(this,arguments);if(n||sheetOpen()||UI.stack.length||!remPref().on||!gpRem().length)return;let last=0;try{last=+localStorage.getItem('auszeit27_v2remts')||0}catch(e){}if(Date.now()-last<3*3600e3)return;try{localStorage.setItem('auszeit27_v2remts',String(Date.now()))}catch(e){}remSheet()})(remAuto);
+KIA.remGo=(g0=>function(el){const k=el.dataset.k||'';if(!/^gap:/.test(k))return g0.apply(this,arguments);remSave();closeSheet();setTimeout(()=>gpSheet(k.slice(4)),300)})(KIA.remGo);
+const gpTop=h=>{try{if(typeof h!=='string')return h;const G=gpOpen();if(!G.length)return h;const r=G.map(d=>gpRow(d,`${gpR(d)} · ${gpBtw(d)}`)).join('');const k='<div class="kcrs tdl">',i=h.indexOf(k);return i<0?h:h.slice(0,i+k.length)+r+h.slice(i+k.length)}catch(e){return h}};
+vUebersicht=(v0=>function(){return gpTop(v0.apply(this,arguments))})(vUebersicht);
+vOffen=(v0=>function(){const h=v0.apply(this,arguments);return UI.tdTab==='w'?h:gpTop(h)})(vOffen);
 // ==== /MODUL ui99.js ====
 // ---------- Start ----------
 applyTheme();
