@@ -3490,6 +3490,15 @@ body.mston #toast{top:calc(74px + env(safe-area-inset-top,0px));bottom:auto}
 
 .adseg{padding:12px 14px 14px}
 .kcqd.ao .kcqb{margin-left:-44px}.kcqd.ao .kcap{padding:0 10px}
+
+:root{--adm:#2F6690}html.dark{--adm:#8DB8DC}
+#ezOv .row[data-k=abg],.card.ezin .row{background:color-mix(in srgb,var(--acc) 9%,var(--card))}
+#ezOv .row[data-k=abg] .ic0,.card.ezin .ic0{background:color-mix(in srgb,var(--acc) 20%,var(--card));color:var(--acc)}
+#ezOv .row[data-k=adm]{background:color-mix(in srgb,var(--adm) 10%,var(--card))}
+#ezOv .row[data-k=adm] .ic0{background:color-mix(in srgb,var(--adm) 22%,var(--card));color:var(--adm)}
+.pgic.tcin{background:color-mix(in srgb,var(--acc) 16%,var(--card))!important;color:var(--acc)!important;border-color:transparent!important}
+.pgic.tcad{background:color-mix(in srgb,var(--adm) 18%,var(--card))!important;color:var(--adm)!important;border-color:transparent!important}
+.card.ezin,.card.ezad{overflow:hidden}
 /* ==== /CSS x99.css ==== */
 </style></head><body>
 <main id="main"></main>
@@ -4393,8 +4402,9 @@ function prCands(c){const out=[];S.stages.forEach((st,i)=>{if(st.gap||st.country
    Etappen-Assistent, KI-Zentrale. Arbeitet mit denselben Reisedaten wie 0.81.
    Vor der ersten Änderung eines Tages wird eine Tagessicherung angelegt.
    ====================================================== */
-const APP_VERSION='0.94_42';
+const APP_VERSION='0.94_43';
 const CHANGELOG=[
+ {v:'0.94_43',d:'24.12.2026',items:['Farben als Wegweiser: Einladen in Petrol, API und Dienste (Admin) in Blau','QR-Code zeigt an, dass die App gleich mitkommt; der Assistent bietet das Installieren mit einem Tipp an, sobald der Browser es erlaubt']},
  {v:'0.94_42',d:'24.12.2026',items:['Nach dem Annehmen einer Einladung öffnet sich der Einrichtungsassistent jetzt zuverlässig']},
  {v:'0.94_41',d:'24.12.2026',items:['Einstellungen neu geordnet: „Geräte und Einladen“ für alle, „API und Dienste“ getrennt davon für Admins','API und Dienste: je Dienst Zustand, Ablauf und was wann zu tun ist','GitHub-Token erneuern mit fertig ausgefülltem Formular, für alle Geräte auf einmal','Fenster beim Start, bevor ein Dienst abläuft oder wenn er ausfällt, mit den genauen Schritten','Claude richtet sich immer nach dem Bereich, der unten eingestellt ist, auch wenn es vorher um eine Etappe ging','Vorschläge von Claude lassen sich aufklappen: Beschreibung, Google Maps und mehr Infos direkt im Vorschlag','Einrichtungsassistent für neue Nutzer: startet nach einer Einladung von selbst, ohne Schlüssel und Technik','„App weitergeben“ heißt jetzt „Einladen“ und zeigt, was die Person braucht']},
  {v:'0.94_40',d:'24.12.2026',items:['Zugangsdienst: Mit „Prüfwert kopieren“ lässt sich die Einrichtung bei Cloudflare abgeben, ohne den Einrichtungscode zu verraten']},
@@ -15631,9 +15641,9 @@ function ezOverview(P){const q=UI.ezQ||'';let h=P.head.map(e=>e.outerHTML).join(
  h+=`<div id="ezRes"${q?'':' hidden'}>${q?ezResH(q):''}</div><div id="ezOv"${q?' hidden':''}>`;
  const o=wzOpenL().length;h+=`<div class="card ezwz">${ezRow('spark','Einrichtungsassistent',o?ezPill(o+' offen'):ezPill('eingerichtet','ok'),'Abgleich, App-Sperre und Darstellung Schritt für Schritt','data-a="wzStart"')}</div>`;
  [['Eure Reise',0],['App',1],['Nur für Admins',2]].forEach(([t,c])=>{const L=P.G.filter(g=>g.c===c);if(!L.length)return;
-  h+=`<div class="sec">${t}</div><div class="card">${L.map(g=>{const x=ezSum(P,g);return ezRow(g.ic,g.t,x[0],x[1],`data-a="ezOpen" data-k="${g.k}"`,x[2])}).join('')}</div>`});
+  h+=`<div class="sec${c===2?' ezad':''}">${t}</div><div class="card${c===2?' ezad':''}">${L.map(g=>{const x=ezSum(P,g);return ezRow(g.ic,g.t,x[0],x[1],`data-a="ezOpen" data-k="${g.k}"`,x[2])}).join('')}</div>`});
  return h+'</div>'}
-function ezGroup(P,k){const g=P.G.find(x=>x.k===k);if(!g)return ezOverview(P);let h=ezHeadKeep(P)+ezHead(g.t,g.d?[g.d]:[],g.ic);
+function ezGroup(P,k){const g=P.G.find(x=>x.k===k);if(!g)return ezOverview(P);let h=ezHeadKeep(P)+ezHead(g.t,g.d?[g.d]:[],g.ic).replace('class="pgic','class="pgic'+(g.k==='adm'?' tcad':g.k==='abg'?' tcin':''));
  g.secs.forEach((n,i)=>{(P.sec[n]||[]).forEach((e,j)=>{if(j===0&&e.classList.contains('sec')){if(g.secs.length===1)return;if(i===0)e.style.marginTop='0'}h+=e.outerHTML})});
  return h}
 function ezResH(q){const Q=q.trim().toLowerCase();if(!Q)return '';const hit=EZ_IDX.filter(x=>(x.t+' '+x.s+' '+x.v+' '+x.gt).toLowerCase().includes(Q)).slice(0,40);
@@ -19741,7 +19751,7 @@ function zuJoinH(){const E=zuPend(),c=gsCfg(),neu=!S;const ios=apIos()&&!apSolo(
  sheet(`<div class="sht">Einladung</div>${ios?kcCard('Zuerst installieren','',`<div class="kcrs">${sfRow('ul','Teilen › „Zum Home-Bildschirm“','dann die App von dort öffnen')}${E?sfRow('copy','Link kopieren','und in der App unter „Einladung einlösen“ einfügen','','data-a="zuCopyE"'):''}</div>`):''}
  ${kcCard('','',`${E?'':zuTf('zuL','Link','','Einladungslink einfügen')}${E&&E.code?'':zuTf('zuP','Code','','z. B. Tiger 48 Lampe')}${zuTf('zuN','Name dieses Geräts',c&&c.dev||gsGuessDev(),'','maxlength="40"')}`)}<div id="sfMsg" class="zwht er" role="alert"></div>
  ${kcCard('Du bekommst','',`<div class="kcrs">${sfRow('phone','Eigenes Gerät','voller Zugang zu allen Projekten')}${sfRow('lock','Ende-zu-Ende verschlüsselt','der Schlüssel steckt nur im Link und Code')}</div>`)}<div class="zwht">${neu?'Nimm die Einladung nur an, wenn sie von einem eurer Geräte kommt.':'Auf diesem Gerät gibt es schon eine Reise, sie wird mit dem Abgleich verbunden. Nimm die Einladung nur an, wenn sie von einem eurer Geräte kommt.'}</div>${btns('<button class="btn p" style="flex:1" data-a="zuJoin">Verbinden</button>')}`);
- rsHdr('users','Einladung',['dieses Gerät verbinden'],'',{f:'zuJoinH',a:[]})}
+ rsHdr('users','Einladung',['dieses Gerät verbinden'],'tcin',{f:'zuJoinH',a:[]})}
 async function zuJoin(){const E=zuPend()||zuParse(($('#zuL')||{}).value);const code=E&&E.code||($('#zuP')||{}).value||'',dev=(($('#zuN')||{}).value||'').trim()||gsGuessDev();
  if(!E)return sfMsg('Das ist kein Einladungslink. Er enthält „#e=“.');if(zuCn(code).length<6)return sfMsg('Bitte den Code eingeben.');const old=gsCfg();const b=$('#sheet [data-a=zuJoin]');const ready0=()=>{if(b){b.disabled=false;b.textContent='Verbinden'}};if(b){b.disabled=true;b.innerHTML='<span class="spin"></span>Verbinde …'}sfMsg('');
  try{const K=await zuKeys(E.ls,code);const p=await zuApi('GET','/ping',null,E.url,'');if(p.dienst!=='auszeit-zugang')throw new Error('Unter dieser Adresse antwortet kein Zugangsdienst.');
@@ -19773,9 +19783,9 @@ async function zuNew(){if(!await SAFE.ask('Gerät hinzufügen'))return;UI.zuK=UI
 async function zuMakeQ(){const old=UI.zuQ;UI.zuQ=null;if(zuTop('Weiteres Gerät'))zuNewH();if(old)zuApi('DELETE','/invites/'+old.id,{}).catch(()=>{});try{UI.zuQ=await zuInvite(10,UI.zuK);if(zuTop('Weiteres Gerät'))zuNewH();zuWatch()}catch(e){if(zuTop('Weiteres Gerät')){zuNewH();sfMsg(e.message||e)}}}
 const zuKrow=()=>{const K=zuHasK();return K.length?sfRow('key','Schlüssel mitgeben',esc(K.map(x=>x[0]).join(', ')),sfSw(UI.zuK),'data-a="zuKt"'):''};
 function zuNewH(){const Q=UI.zuQ&&UI.zuQ.exp>Date.now()?UI.zuQ:null,kr=zuKrow();
- sheet(`<div class="sht">Weiteres Gerät</div>${kcCard('Mit der Kamera scannen','',`<div class="zuqr">${Q?`<div class="q">${qrSvg(Q.qr)}</div><small>Handy-Kamera darauf halten und den Link öffnen.<br>Einmal nutzbar, <span id="zuCd">noch ${zuCd(Q.exp)} Minuten</span></small>`:'<div class="q w"><span class="spin"></span></div><small>Code wird erstellt …</small>'}</div>`)}<div id="sfMsg" class="zwht er" role="alert"></div>
+ sheet(`<div class="sht">Weiteres Gerät</div>${kcCard('Mit der Kamera scannen','',`<div class="zuqr">${Q?`<div class="q">${qrSvg(Q.qr)}</div><small>Handy-Kamera darauf halten und den Link öffnen.<br>Die App kommt gleich mit und lässt sich dort installieren.<br>Einmal nutzbar, <span id="zuCd">noch ${zuCd(Q.exp)} Minuten</span></small>`:'<div class="q w"><span class="spin"></span></div><small>Code wird erstellt …</small>'}</div>`)}<div id="sfMsg" class="zwht er" role="alert"></div>
  ${kcCard('','',`<div class="kcrs">${sfRow('link','Link senden','mit Zusatz-Code, falls das Gerät nicht hier ist',null,'data-a="zuLink"')}${kr}</div>`)}<div class="zwht">Das neue Gerät bekommt vollen Zugang zu allen Projekten. Zeig den Code niemandem sonst.</div>`);
- rsHdr('phone','Weiteres Gerät',['voller Zugang zu allen Projekten'],'',{f:'zuNewH',a:[]})}
+ rsHdr('phone','Weiteres Gerät',['voller Zugang zu allen Projekten'],'tcin',{f:'zuNewH',a:[]})}
 const zuCd=x=>{const s=Math.max(0,Math.round((x-Date.now())/1000));return `${Math.floor(s/60)}:${String(s%60).padStart(2,'0')}`};
 // Solange das Fenster offen ist: Restzeit zeigen und merken, wenn sich das neue Gerät verbunden hat
 let ZU_T=null;
@@ -19783,7 +19793,7 @@ function zuWatch(){clearInterval(ZU_T);let n=0,known=null;ZU_T=setInterval(async
   if(++n%4||document.visibilityState==='hidden')return;try{const L=await zuLoad();const D=L.D.filter(d=>!d.off).map(d=>d.id);if(!known){known=D;return}const x=L.D.find(d=>!d.off&&!known.includes(d.id));if(x&&!L.I.some(i=>i.id===I.id)){clearInterval(ZU_T);if(q)UI.zuQ=null;else UI.zuLk=null;UI.shBack=[];zuH();toast(`„${esc(x.n||'Neues Gerät')}“ ist verbunden.`,6000)}}catch(e){}},1000)}
 async function zuLink(){sfMsg('');try{pjBusy('Einladung wird erstellt …');const q=UI.zuQ;UI.zuLk=await zuInvite(1440,UI.zuK);if(q){UI.zuQ=null;zuApi('DELETE','/invites/'+q.id,{}).catch(()=>{})}sfBusyX();zuLinkH();zuWatch()}catch(e){sfBusyX();sfMsg(e.message||e)}}
 function zuLinkH(){const I=UI.zuLk;if(!I)return zuNewH();sheet(`<div class="sht">Einladungslink</div>${kcCard('1 · Link schicken','',`<div class="kcrs">${sfRow('ul','Link teilen','WhatsApp, Mail oder Nachricht',null,'data-a="zuShare"')}</div>`)}${kcCard('2 · Code getrennt sagen','',`<div class="zucd"><b>${esc(I.code)}</b><small>Am besten am Telefon. Ohne den Code ist der Link wertlos.</small></div>`)}${kcCard('Gilt','',`<div class="kcrs">${sfRow('clock','24 Stunden, einmal','danach verfällt der Link')}${sfRow('phone','Für ein eigenes Gerät','voller Zugang zu allen Projekten')}</div>`)}`);
- rsHdr('link','Einladungslink',['für ein weiteres eigenes Gerät'],'',{f:'zuLinkH',a:[]})}
+ rsHdr('link','Einladungslink',['für ein weiteres eigenes Gerät'],'tcin',{f:'zuLinkH',a:[]})}
 async function zuShare(){const I=UI.zuLk;if(!I)return;const t=`Einladung zu unserer Reise-App:\n${I.link}\n\nAndroid: in Chrome öffnen. iPhone: in Safari öffnen.\nDer Link gilt einmal und 24 Stunden. Den Code dazu bekommst du getrennt.`;try{if(navigator.share){await navigator.share({title:'Einladung',text:t});return}}catch(e){if(e&&e.name==='AbortError')return}try{await navigator.clipboard.writeText(t);toast('Link kopiert.')}catch(e){toast('Teilen ging nicht.')}}
 
 // ---------- Abmelden ----------
@@ -19948,7 +19958,7 @@ function adSvc(k,msg){const A=AD[k];if(!A)return;const h=adHas(k),x=adIssue(k),s
  ${kcCard('Öffnen','',`<div class="kcrs">${adLinks(k).map(([a,b,u])=>adA(kcI('ext'),a,b,u)).join('')}</div>`)}
  <div id="sfMsg" class="zwht${msg&&msg.ok?'':' er'}" role="alert">${msg?esc(msg.m):''}</div>
  ${btns(`<button class="btn p" style="flex:1.3" ${act}>${h?ed:'Einrichten'}</button>`,h?`<button class="btn" style="flex:1" data-a="adChk" data-k="${k}">Prüfen</button>`:`<button class="btn" style="flex:1" data-a="close">Schließen</button>`)}`);
- rsHdr(A.i,A.t,[x?esc(x.t.replace(/^(GitHub-Token|Claude-Guthaben|Claude-Schlüssel|Zugangsdienst|Preis-Dienst:?|Tripadvisor|Google) /,'')):h?({gh:g=>g,zu:()=>'aktiv',ai:v=>/\$/.test(v)?'Guthaben '+v:v,gpl:v=>v+' Abfragen diesen Monat',px:v=>v+' Abfragen diesen Monat',ta:v=>v})[k](st[0]):'nicht eingerichtet'],'',{f:'adSvc',a:[k]})}
+ rsHdr(A.i,A.t,[x?esc(x.t.replace(/^(GitHub-Token|Claude-Guthaben|Claude-Schlüssel|Zugangsdienst|Preis-Dienst:?|Tripadvisor|Google) /,'')):h?({gh:g=>g,zu:()=>'aktiv',ai:v=>/\$/.test(v)?'Guthaben '+v:v,gpl:v=>v+' Abfragen diesen Monat',px:v=>v+' Abfragen diesen Monat',ta:v=>v})[k](st[0]):'nicht eingerichtet'],'tcad',{f:'adSvc',a:[k]})}
 async function adChk(k){const b=$('#sheet [data-a=adChk]');if(b){b.disabled=true;b.innerHTML='<span class="spin"></span>'}let r;
  try{if(k==='gh'||k==='zu'){if(zuOn()){const L=await zuLoad();if(k==='zu'){admOk('zu');r={ok:1,m:'Der Zugangsdienst antwortet.'}}else{const p=await zuApi('GET','/gh').then(()=>1,e=>{if(e.status===502||e.status===401||e.status===403||e.status===404)return 0;throw e});try{await zuLoad()}catch(e){}if(p){admOk('gh');r={ok:1,m:'GitHub nimmt den Token an.'}}else{admErr('gh','bad','GitHub nimmt ihn nicht an');r={ok:0,m:'GitHub nimmt den Token nicht an.'}}}}
    else{const e=await adGhT(adRepo(),(gsCfg()||{}).token);if(e.net)r={ok:0,m:e.m};else if(e.m){admErr('gh','bad',e.m);r={ok:0,m:e.m}}else{admOk('gh');r={ok:1,m:'GitHub nimmt den Token an.'}}}}
@@ -19968,14 +19978,14 @@ keySheet=function(k){const ai=k==='ai',has=adHas(k),b=ai?aiBal():null,K=WZ_KEY[k
  ${ai?kcCard('Modell','',`<div class="adseg">${seg('mdl',[['haiku','Haiku 5.5 · günstig'],['sonnet','Sonnet 5.5 · genauer']],aiModel())}</div>`)+(has?'':adBalC(b)):''}
  <div class="zwht">${k==='ta'?'Optional. Ohne Schlüssel holt Claude Bewertung und Anzahl per Websuche, je Lokal etwa 1–2 ct. Die ersten 1.000 Orte sind bei Tripadvisor einmalig frei.':k==='gpl'?'1.000 Abfragen im Monat sind frei. Ohne Schlüssel sucht die App über OpenStreetMap und Claude.':'Bezahlt wird direkt bei Anthropic, nur was ihr verbraucht.'} Der Schlüssel bleibt auf diesem Gerät. Auf ein weiteres geht er nur mit, wenn du ihn beim Verbinden mitgibst.</div>
  ${btns(`<button class="btn p" style="flex:1.4" ${sv}>Speichern</button>`,has?`<button class="btn gh" style="flex:1;color:var(--err)" ${dl}>Entfernen</button>`:'<button class="btn" style="flex:1" data-a="close">Abbrechen</button>')}`);
- rsHdr(AD[k].i,t,[has?(ai?(AI_MODELS[aiModel()]||{}).name:'gespeichert'):'noch keiner eingetragen'],'',{f:'keySheet',a:[k]})};
+ rsHdr(AD[k].i,t,[has?(ai?(AI_MODELS[aiModel()]||{}).name:'gespeichert'):'noch keiner eingetragen'],'tcad',{f:'keySheet',a:[k]})};
 const adBalC=b=>kcCard('Guthaben','',`<label class="pjfl"><small>Stand in Dollar</small><input id="kBal" inputmode="decimal" value="${b?String(Math.round(b.usd*100)/100).replace('.',','):''}" placeholder="nach dem Aufladen eintragen" autocomplete="off"></label><div class="kcrs">${adA(kcI('wallet'),'Guthaben aufladen','Claude Console › Billing › „Buy credits“','https://platform.claude.com/settings/billing')}${sfRow('info','Die App zieht jede Anfrage ab',esc(aiUseTxt()))}</div>`);
 pxSheet=function(msg){const c=pxCfg(),s=pxSt();
  sheet(`<div class="sht">Adresse und Token</div>${kcCard('Preis-Dienst','',zuTf('pxUrl','Worker-Adresse',c?c.u:'','https://….workers.dev','inputmode="url"')+adKey('pxTok','App-Token',c?'gespeichert, zum Ändern neu eingeben':'Wert von APP_TOKEN'))}
  <div id="pxMsg" class="zwht${msg&&msg.err?' er':''}">${msg?esc(msg.t):c?(s.ok?`Verbunden${s.serp?', Google Hotels aktiv':', nur Tripadvisor (SERPAPI_KEY fehlt im Worker)'}`:'noch nicht geprüft'):''}</div>${pxHint()}
  ${kcCard('','',`<div class="kcrs">${sfRow('list','Anleitung','den Dienst bei Cloudflare selbst einrichten, etwa 10 Minuten',null,'data-a="pxGuide"')}${c?sfRow('trash','Preis-Dienst entfernen','nur auf diesem Gerät',null,'data-a="pxDel"'):''}</div>`)}
  ${btns('<button class="btn p" style="flex:1" data-a="pxSave">Speichern und prüfen</button>')}`);
- rsHdr('wallet','Adresse und Token',['Preis-Dienst'],'',{f:'pxSheet',a:[]})};
+ rsHdr('wallet','Adresse und Token',['Preis-Dienst'],'tcad',{f:'pxSheet',a:[]})};
 
 // ---------- GitHub-Token erneuern ----------
 function zuTokH(){const rp=adRepo();if(!rp)return adSvc('gh');const g=adGh();
@@ -19983,7 +19993,7 @@ function zuTokH(){const rp=adRepo();if(!rp)return adSvc('gh');const g=adGh();
  ${kcCard('2 · Hier einfügen','',`${adKey('sfP0','Neuer Token','github_pat_…')}`)}<div id="sfMsg" class="zwht er" role="alert"></div>
  ${kcCard('3 · Alten löschen','',`<div class="kcrs">${adA(kcI('trash'),'Tokens bei GitHub','erst danach: den alten antippen, dann „Delete“','https://github.com/settings/personal-access-tokens')}</div>`)}
  <div class="zwht">${zuOn()?'Gilt sofort für alle Geräte, dort ist nichts zu tun.':'Gilt nur für dieses Gerät. Jedes weitere Gerät, das direkt mit GitHub verbunden ist, braucht ihn auch.'}</div>${btns('<button class="btn p" style="flex:1" data-a="zuTokD">Prüfen und übernehmen</button>')}`);
- rsHdr('key','GitHub-Token erneuern',[g.bad||adE('gh')?'der bisherige gilt nicht mehr':g.exp?'der bisherige gilt bis '+adD(g.exp):'etwa 2 Minuten'],'',{f:'zuTokH',a:[]})}
+ rsHdr('key','GitHub-Token erneuern',[g.bad||adE('gh')?'der bisherige gilt nicht mehr':g.exp?'der bisherige gilt bis '+adD(g.exp):'etwa 2 Minuten'],'tcad',{f:'zuTokH',a:[]})}
 zuTokD=(t0=>async function(){const v=(($('#sfP0')||{}).value||'').trim();if(v&&!/^(github_pat_|gh[a-z]_)\w{20,}$/.test(v))return sfMsg('Das ist kein GitHub-Token. Er beginnt mit „github_pat_“.');if(zuOn()||!v)return t0.apply(this,arguments);
  const b=$('#sheet [data-a=zuTokD]');if(b)b.disabled=true;sfMsg('');const c=gsCfg(),e=await adGhT(c.repo,v);if(e.m){sfMsg(e.m);if(b)b.disabled=false;return}
  try{pjLS.setItem(GS_CFG,JSON.stringify(Object.assign({},c,{token:v})))}catch(x){return sfMsg('Speichern ging nicht.')}adSv({gh:{exp:e.exp}});admOk('gh');GS.err=null;UI.shBack=[];closeSheet();sfPg();gsRun('manual');toast('Token ausgetauscht. Jetzt den alten bei GitHub löschen.',7000)})(zuTokD);
@@ -20016,12 +20026,12 @@ apShare=function(){const g=gsOn();
  sheet(`<div class="sht">Einladen</div>${kcCard('Reist mit oder gehört dir','',`<div class="kcrs">${g?sfRow('phone','Gerät verbinden',zuOn()?'per QR-Code oder Link. Sieht und ändert alles, jederzeit abmeldbar':'mit dem Abgleich, Schritt für Schritt',null,zuOn()?'data-a="zuNew"':'data-a="devGuide"'):sfRow('refresh','Zuerst den Abgleich einrichten','danach geht es per QR-Code',null,'data-a="gsSetup"')}</div>`)}
  ${kcCard('Freunde und Familie','',`<div class="kcrs">${S&&ready()?sfRow('dl','Kopie dieser Reise geben','verschlüsselte Datei, das Passwort getrennt nennen',null,'data-a="apFile"'):''}${sfRow('ul','Nur die App geben','leer, für eine eigene Reise',null,'data-a="apSend"')}${sfRow('copy','Link kopieren',esc(apUrl().replace(/^https?:\/\//,'').replace(/\/$/,'')),'',`data-a="copyTxt" data-k="${esc(apUrl())}"`)}</div>`)}
  ${kcCard('Was braucht die Person?','',`<div class="kcrs">${sfRow('check','Handy oder PC, sonst nichts','kein Konto bei GitHub, Cloudflare oder Google')}${sfRow('spark','Für Claude und Google-Suche','deine Schlüssel gehen nur auf verbundene Geräte mit, sonst sind eigene nötig')}</div>`)}`);
- rsHdr('users','Einladen',['Mitreisende, eigene Geräte, Freunde'],'',{f:'apShare',a:[]})};
+ rsHdr('users','Einladen',['Mitreisende, eigene Geräte, Freunde'],'tcin',{f:'apShare',a:[]})};
 
 // ---------- Einstellungen neu aufteilen ----------
 function adSplit(h){if(typeof h!=='string'||h.includes('data-a="adSvc"')&&h.includes('>Einladen</div>'))return h;const d=document.createElement('div');d.innerHTML=h;const sec=t=>[...d.children].find(e=>e.classList.contains('sec')&&ezTx(e)===t);
  const r=(icn,t,v,s,a,red)=>`<${a?'button':'div'} class="row" style="align-items:flex-start" ${a||''}><div class="ic0"${red?` style="color:var(--${red})"`:''}>${ic(icn,17)}</div><div class="sp"><div style="display:flex;align-items:baseline;gap:10px"><div class="tt sp">${t}</div>${v?`<span class="small" style="color:var(--${red||'ink'});font-weight:500;white-space:nowrap">${v}</span>`:''}</div>${s?`<div class="ss wrap" style="margin-top:3px">${s}</div>`:''}</div>${a?`<span class="chev" style="padding-top:2px">${ic('chev',16)}</span>`:''}</${a?'button':'div'}>`;
- const rows=q=>[...d.querySelectorAll(q)].filter(x=>x.classList.contains('row'));const S1=(t,x)=>x?`<div class="sec">${t}</div><div class="card">${x}</div>`:'';
+ const rows=q=>[...d.querySelectorAll(q)].filter(x=>x.classList.contains('row'));const S1=(t,x,c)=>x?`<div class="sec">${t}</div><div class="card${c?' '+c:''}">${x}</div>`:'';
  // KI: nur noch, was man im Alltag antippt
  const ki=sec('KI und Dienste');if(ki){ki.textContent='KI und Bewertungen';rows('[data-a="pxOpen"],[data-a="keyEdit"]').forEach(x=>x.remove());let n=ki.nextElementSibling;while(n&&!n.classList.contains('sec')){const m=n.nextElementSibling;if(n.classList.contains('mut'))n.remove();n=m}}
  // Abgleich: Technik zu den Admins
@@ -20032,7 +20042,7 @@ function adSplit(h){if(typeof h!=='string'||h.includes('data-a="adSvc"')&&h.incl
  // Geräte: nur die Liste, Einladen steht darüber
  const gv=sec('Geräte');if(gv){rows('[data-a="apShare"]').forEach(x=>{const c=x.closest('.card');x.remove();if(c&&!c.querySelector('.row'))c.remove()});if(on)rows('[data-a="devGuide"],[data-a="zuNew"]').forEach(x=>x.remove());else{const x=[...d.querySelectorAll('.dvl [data-a="devGuide"],.dvl [data-a="gsSetup"]')];x.forEach(y=>y.remove());const c=gv.nextElementSibling;if(c&&!c.querySelector('.row')){c.remove();gv.remove()}}
   if(on&&zuOn()){const c=gv.nextElementSibling;if(c)c.insertAdjacentHTML('beforeend',r('lock','Zugänge verwalten','','abmelden, verloren melden, offene Einladungen','data-a="zuOpen"'))}}
- const inv=S1('Einladen',(on?r('phone','Gerät verbinden','',zuOn()?'Mitreisende oder eigenes Gerät, per QR-Code oder Link':'Mitreisende oder eigenes Gerät, Schritt für Schritt',zuOn()?'data-a="zuNew"':'data-a="devGuide"'):'')+r('ul','App oder Kopie weitergeben','','an Freunde und Familie, ohne Zugang zu euren Daten','data-a="apShare"'));
+ const inv=S1('Einladen',(on?r('phone','Gerät verbinden','',zuOn()?'Mitreisende oder eigenes Gerät, per QR-Code oder Link':'Mitreisende oder eigenes Gerät, Schritt für Schritt',zuOn()?'data-a="zuNew"':'data-a="devGuide"'):'')+r('ul','App oder Kopie weitergeben','','an Freunde und Familie, ohne Zugang zu euren Daten','data-a="apShare"'),'ezin');
  if(ab)ab.insertAdjacentHTML('beforebegin',inv);
  // Admin-Seite
  const L=adIssues(),A=adSt(),u=!adOn();const g=adGh();const nx=gsOn()&&g.exp?`als Nächstes: GitHub-Token bis ${adD(g.exp)}`:'die App meldet sich, wenn etwas abläuft';
@@ -20053,7 +20063,7 @@ ezSum=(e0=>function(P,g){
 
 // ---------- Schlüssel in falschen Händen ----------
 function adLeak(){const T={gh:'bei GitHub löschen, dann hier erneuern',ai:'in der Claude Console löschen, neuen eintragen',gpl:'in der Google Cloud löschen, neuen eintragen',px:'APP_TOKEN in Cloudflare neu setzen',ta:'bei Tripadvisor löschen'};const L=AD_L.filter(k=>T[k]&&adHas(k));
- sheet(`<div class="sht">Schlüssel sperren</div>${kcCard('Sperren und ersetzen','',`<div class="kcrs">${L.map(k=>adR(kcI(AD[k].i),AD[k].t,T[k],k==='gh'?'data-a="zuTok"':`data-a="adSvc" data-k="${k}"`)).join('')||adR(kcI('check'),'Keine Schlüssel auf diesem Gerät','')}</div>`)}<div class="zwht">Ein gelöschter Schlüssel ist sofort wertlos. Eure Reisedaten sind zusätzlich mit dem Abgleich-Passwort verschlüsselt, der GitHub-Token allein öffnet sie nicht.</div>`);rsHdr('alert','Schlüssel sperren',['wenn einer in falsche Hände gerät'],'',{f:'adLeak',a:[]})}
+ sheet(`<div class="sht">Schlüssel sperren</div>${kcCard('Sperren und ersetzen','',`<div class="kcrs">${L.map(k=>adR(kcI(AD[k].i),AD[k].t,T[k],k==='gh'?'data-a="zuTok"':`data-a="adSvc" data-k="${k}"`)).join('')||adR(kcI('check'),'Keine Schlüssel auf diesem Gerät','')}</div>`)}<div class="zwht">Ein gelöschter Schlüssel ist sofort wertlos. Eure Reisedaten sind zusätzlich mit dem Abgleich-Passwort verschlüsselt, der GitHub-Token allein öffnet sie nicht.</div>`);rsHdr('alert','Schlüssel sperren',['wenn einer in falsche Hände gerät'],'tcad',{f:'adLeak',a:[]})}
 
 // ---------- Einrichtungsassistent: ohne Schlüssel, die stehen bei den Admins ----------
 ['ai','gpl','ta','px'].forEach(k=>{const i=WZ.findIndex(x=>x.k===k);if(i>=0)WZA.push(WZ.splice(i,1)[0])});
@@ -20076,6 +20086,8 @@ Object.assign(window.KIA,{adSvc:el=>adSvc(el.dataset.k),adChk:el=>adChk(el.datas
  adOnT:()=>{const on=!adOn();adSv({on:on?1:0});UI.keepY=true;render();toast(on?'Dieses Gerät erinnert an Abläufe.':'Dieses Gerät erinnert nicht mehr an Abläufe.')},
  adPaste:async el=>{try{const t=((await navigator.clipboard.readText())||'').trim();const e=$('#'+(el.dataset.k||'sfP0'));if(!t||!e)return toast('Die Zwischenablage ist leer.');e.value=t;sfMsg('')}catch(e){toast('Einfügen ging nicht. Lange ins Feld tippen und „Einfügen“ wählen.',5000)}}});
 adTick(6000);document.addEventListener('visibilitychange',()=>{if(document.visibilityState==='visible'){AD_N=0;adTick(5000)}});
+// Installation wird erst nach dem Öffnen möglich: Schritt dann gleich mit Knopf zeigen
+window.addEventListener('beforeinstallprompt',()=>setTimeout(()=>{if(ezTop().wz==='inst'&&!sheetOpen()){UI.keepY=true;render()}},50));
 // ==== /MODUL ui99.js ====
 // ---------- Start ----------
 applyTheme();
