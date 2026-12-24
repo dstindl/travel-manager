@@ -11,7 +11,7 @@ Die App führt durch alle Schritte: Einstellungen › Abgleich und Geräte › Z
    - Path (Root directory): `zugang`
    - Build command: leer
    - Deploy command: `npx wrangler deploy`
-2. Im Worker unter Settings › Variables and Secrets ein Secret `SETUP_CODE` anlegen. Den Wert erzeugt die App.
+2. Im Worker unter Settings › Variables and Secrets ein Secret `SETUP_CODE` anlegen. Den Wert erzeugt die App. Alternativ genügt `SETUP_HASH`, der SHA-256-Prüfwert des Codes (in der App unter „Prüfwert kopieren“).
 3. Die Adresse des Workers (`https://auszeit-zugang.….workers.dev`) in der App eintragen und verbinden.
 
 ## Was der Dienst speichert

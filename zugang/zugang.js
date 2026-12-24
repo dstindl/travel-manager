@@ -6,7 +6,8 @@
 // Der Dienst sieht nie Reisedaten im Klartext: Alles ist schon in der App verschlüsselt (AES-256-GCM). Auch der Inhalt einer
 // Einladung (der Datenschlüssel) liegt hier nur verschlüsselt; geöffnet wird er mit einem Geheimnis aus dem Link und dem Code.
 //
-// Einziges Geheimnis unter Settings › Variables and Secrets: SETUP_CODE (erzeugt die App bei der Einrichtung).
+// Einzige Einstellung unter Settings › Variables and Secrets: SETUP_CODE (erzeugt die App bei der Einrichtung).
+// Statt des Codes genügt SETUP_HASH, sein SHA-256-Prüfwert. Aus ihm lässt sich der Code (40 zufällige Zeichen) nicht errechnen.
 // Repository und GitHub-Token schickt die App beim Einrichten; sie liegen nur im Speicher des Durable Object.
 
 const GH = 'https://api.github.com/repos/';
@@ -90,6 +91,8 @@ export class Zugang {
     await this.s.put('d:' + id, { h, n: str(n, 600) ? n : '', ts: Date.now(), seen: Date.now() });
     return { id, token: id + '.' + k };
   }
+  // Prüfwert des erwarteten Einrichtungscodes, leer = noch nicht eingerichtet
+  async want() { const h = String(this.env.SETUP_HASH || '').trim().toLowerCase(), c = String(this.env.SETUP_CODE || '').trim(); return /^[0-9a-f]{64}$/.test(h) ? h : c.length >= 20 ? await sha(c) : ''; }
   async all(p) { return [...(await this.s.list({ prefix: p })).entries()]; }
   async fetch(req) {
     const u = new URL(req.url), p = u.pathname, m = req.method;
@@ -97,11 +100,11 @@ export class Zugang {
     if (m !== 'GET') { try { b = JSON.parse((await req.text()) || '{}') || {}; } catch (e) { return J({ error: 'Anfrage nicht lesbar' }, 400); } }
 
     // ---- ohne Zugang ----
-    if (p === '/ping' && m === 'GET') { const c = String(this.env.SETUP_CODE || ''); return J({ ok: true, v: 1, dienst: 'auszeit-zugang', code: c.length >= 20, bereit: !!(await this.s.get('cfg')) }); }
+    if (p === '/ping' && m === 'GET') return J({ ok: true, v: 2, dienst: 'auszeit-zugang', code: !!(await this.want()), bereit: !!(await this.s.get('cfg')) });
     if (p === '/claim' && m === 'POST') {
-      const c = String(this.env.SETUP_CODE || '');
-      if (c.length < 20) return J({ error: 'Im Zugangsdienst fehlt SETUP_CODE, oder er ist kürzer als 20 Zeichen.' }, 409);
-      if (!same(await sha(String(b.code || '').trim()), await sha(c.trim()))) return J({ error: 'Der Einrichtungscode stimmt nicht mit SETUP_CODE überein.' }, 403);
+      const w = await this.want();
+      if (!w) return J({ error: 'Im Zugangsdienst fehlt SETUP_CODE, oder er ist kürzer als 20 Zeichen.' }, 409);
+      if (!same(await sha(String(b.code || '').trim()), w)) return J({ error: 'Der Einrichtungscode stimmt nicht mit dem im Zugangsdienst überein.' }, 403);
       const cfg = await this.s.get('cfg');
       if (b.repo || b.gh || !cfg) { const e = await ghCheck(b.repo, b.gh); if (e) return J({ error: e }, 400); await this.s.put('cfg', { repo: b.repo, token: b.gh, ts: Date.now() }); }
       return J(await this.add(b.n));
