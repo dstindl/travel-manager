@@ -1,0 +1,19 @@
+# Zugangsdienst der App (Cloudflare Worker)
+# Cloudflare baut und veröffentlicht ihn bei jedem Push aus diesem Ordner (Root directory: zugang).
+# Keine Geheimnisse hier: SETUP_CODE liegt nur als Secret im Worker bei Cloudflare.
+name = "auszeit-zugang"
+main = "zugang.js"
+compatibility_date = "2026-09-01"
+workers_dev = true
+
+[vars]
+# Von diesen Adressen darf die App den Dienst aufrufen
+ORIGINS = "https://dstindl.github.io"
+
+[[durable_objects.bindings]]
+name = "ZUGANG"
+class_name = "Zugang"
+
+[[migrations]]
+tag = "v1"
+new_sqlite_classes = ["Zugang"]
