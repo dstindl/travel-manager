@@ -4393,8 +4393,9 @@ function prCands(c){const out=[];S.stages.forEach((st,i)=>{if(st.gap||st.country
    Etappen-Assistent, KI-Zentrale. Arbeitet mit denselben Reisedaten wie 0.81.
    Vor der ersten Änderung eines Tages wird eine Tagessicherung angelegt.
    ====================================================== */
-const APP_VERSION='0.94_41';
+const APP_VERSION='0.94_42';
 const CHANGELOG=[
+ {v:'0.94_42',d:'24.12.2026',items:['Nach dem Annehmen einer Einladung öffnet sich der Einrichtungsassistent jetzt zuverlässig']},
  {v:'0.94_41',d:'24.12.2026',items:['Einstellungen neu geordnet: „Geräte und Einladen“ für alle, „API und Dienste“ getrennt davon für Admins','API und Dienste: je Dienst Zustand, Ablauf und was wann zu tun ist','GitHub-Token erneuern mit fertig ausgefülltem Formular, für alle Geräte auf einmal','Fenster beim Start, bevor ein Dienst abläuft oder wenn er ausfällt, mit den genauen Schritten','Claude richtet sich immer nach dem Bereich, der unten eingestellt ist, auch wenn es vorher um eine Etappe ging','Vorschläge von Claude lassen sich aufklappen: Beschreibung, Google Maps und mehr Infos direkt im Vorschlag','Einrichtungsassistent für neue Nutzer: startet nach einer Einladung von selbst, ohne Schlüssel und Technik','„App weitergeben“ heißt jetzt „Einladen“ und zeigt, was die Person braucht']},
  {v:'0.94_40',d:'24.12.2026',items:['Zugangsdienst: Mit „Prüfwert kopieren“ lässt sich die Einrichtung bei Cloudflare abgeben, ohne den Einrichtungscode zu verraten']},
  {v:'0.94_39',d:'24.12.2026',items:['Zugangsdienst: Mit einem eigenen kostenlosen Cloudflare-Dienst kommen neue Geräte per QR-Code oder Link mit Code dazu, ohne Repository, Token und Passwort','Zugänge: alle Geräte auf einen Blick. Ein verlorenes Gerät lässt sich mit einem Tipp abmelden, auf Wunsch werden die Daten dort gelöscht','Claude-, Google- und Preis-Schlüssel gehen auf Wunsch mit auf das neue Gerät','Preise für eure Daten: Am Feld steht jetzt, wo Adresse und Token zu finden sind; vom eingerichteten Gerät lässt sich beides kopieren','Der bisherige Abgleich direkt über GitHub läuft unverändert weiter']},
@@ -20069,7 +20070,7 @@ wzBody=(w0=>function(P,x){
 function adNext(){const u=adSt().role==='u';return `<div class="sec">Und jetzt?</div><div class="card">${ezRow('home','Übersicht öffnen','','was als Nächstes ansteht','data-a="tab" data-k="home"')}${aiKey()?ezRow('spark','Claude etwas fragen','','kennt eure ganze Reise','data-a="tab" data-k="ki"'):''}${u?'':ezRow('users','Jemanden einladen','','Mitreisende oder ein weiteres Gerät','data-a="apShare"')}</div>`}
 // Neu per Einladung: Der Assistent zeigt sich einmal von selbst
 let AD_W=0;
-function adWzAuto(){try{const s=adSt(),w=wzSt();if(s.role!=='u'||!s.neu||w.auto||w.done)return;if(!ready()||sheetOpen()||(UI.stack&&UI.stack.length)||UI.tab!=='home'||GS.busy){if(++AD_W<60)setTimeout(adWzAuto,1500);return}wzSv({auto:Date.now()});adSv({neu:0});go(UI.tab,[{k:'settings',wz:'start'}])}catch(e){}}
+function adWzAuto(){try{const s=adSt(),w=wzSt();if(s.role!=='u'||!s.neu||w.done)return;if(!ready()||sheetOpen()||(UI.stack&&UI.stack.length)||UI.tab!=='home'||GS.busy){if(++AD_W<60)setTimeout(adWzAuto,1500);return}wzSv({auto:Date.now()});adSv({neu:0});go(UI.tab,[{k:'settings',wz:'start'}])}catch(e){}}
 setTimeout(adWzAuto,4000);
 Object.assign(window.KIA,{adSvc:el=>adSvc(el.dataset.k),adChk:el=>adChk(el.dataset.k),adLeak:()=>adLeak(),adWz:()=>wzGoStep('ai',WZA.map(x=>x.k)),
  adOnT:()=>{const on=!adOn();adSv({on:on?1:0});UI.keepY=true;render();toast(on?'Dieses Gerät erinnert an Abläufe.':'Dieses Gerät erinnert nicht mehr an Abläufe.')},
