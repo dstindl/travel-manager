@@ -3456,6 +3456,7 @@ body.etpg.pgpop main{padding-bottom:calc(108px + env(safe-area-inset-bottom))}
 #nav.leer{display:none!important}
 /* 0.94_34 am PC: neue Fenster und Leisten so breit wie die Seite */
 @media (min-width:700px){#ue.unw{left:50%;right:auto;width:560px;margin-left:-280px}#zk.zw .zwt,#zk.zw .zwb,#zk.zw .zwtl{width:560px;margin-left:auto;margin-right:auto}#zk.zw .zwm{width:536px;margin-left:auto;margin-right:auto}#zk.zw .zwl,.mapfull>.mst{left:50%;right:auto;width:560px;margin-left:-280px}.mapfull>.mst{width:536px;margin-left:-268px}#nav,#sgPg{padding-left:calc(50% - 280px)!important;padding-right:calc(50% - 280px)!important}#etAr button:first-child{left:calc(50% - 330px)}#etAr button:last-child{right:calc(50% - 330px)}}
+.dvl .row .ss{white-space:normal;overflow:visible;text-overflow:clip}
 /* ==== /CSS x99.css ==== */
 </style></head><body>
 <main id="main"></main>
@@ -4340,8 +4341,9 @@ function prCands(c){const out=[];S.stages.forEach((st,i)=>{if(st.gap||st.country
    Etappen-Assistent, KI-Zentrale. Arbeitet mit denselben Reisedaten wie 0.81.
    Vor der ersten Änderung eines Tages wird eine Tagessicherung angelegt.
    ====================================================== */
-const APP_VERSION='0.94_34';
+const APP_VERSION='0.94_35';
 const CHANGELOG=[
+ {v:'0.94_35',d:'24.12.2026',items:['Geräteliste: Version und letzter Abgleich sind vollständig zu lesen']},
  {v:'0.94_34',d:'24.12.2026',items:['Route: Nächte ohne Etappe sind rot im Zeitstrahl, stehen im Kopf, als Hinweis bei der Etappe davor und danach und in beiden Listen. Antippen zeigt, wie sich die Lücke schließen lässt – oder „Nacht unterwegs“','Lücken stehen auch oben in der Erinnerung beim Start, in der Übersicht und bei den To-dos','Neues Gerät: Der erste Start bietet „Mit dem Abgleich verbinden“ und „Sicherungsdatei laden“. Ein leeres Gerät übernimmt den Stand von selbst','Nach dem Laden einer Sicherungsdatei fragt die App, ob das Gerät verbunden werden soll. Eigene Einträge von dort kommen beim Zusammenführen dazu','Einstellungen: „Geräte“ steht wieder unter „Abgleich und Geräte“, dort auch „Jetzt abgleichen“']},
  {v:'0.94_33',d:'24.12.2026',items:['Zeigen: Die Satzliste öffnet oben, der gewählte Satz ist zu sehen','Heute: An Tagen ohne Etappe steht das jetzt da, statt einer leeren Ortsangabe']},
  {v:'0.94_32',d:'24.12.2026',items:['Zeigen aus Unterkunft, Ausflug, Restaurant und Notfall öffnet sofort groß und hell. Unten steht der Satz auf Deutsch, die Pfeile führen zum nächsten, Hochziehen zeigt alle Sätze, eigene Sätze und Preis','Zeigen: Der Fahrer tippt den Preis groß ein, unten steht der Betrag in Euro. Antworten erscheinen dort auf Deutsch','Übersetzen im Aufbau der übrigen Seiten: eine Karte für Eingabe und Ergebnis, Funktionen als Kacheln, unten zwei Mikrofone für Deutsch und die Landessprache','Karte aus Unterkunft, Ausflug und Restaurant: gleiche Leiste mit Pfeilen, Liste zum Hochziehen und Listen-Symbol','Übersetzen › Foto: eine Zeile je Gericht mit Preis in Euro rechts. Erklärung und Anzahl erscheinen beim Antippen']},
@@ -19155,11 +19157,11 @@ KIA.gsFirst=(g0=>async function(el){if(el.dataset.k==='merge'){let I=null;try{I=
  try{await gsKvSet('imp',null)}catch(e){}return g0.apply(this,arguments)})(KIA.gsFirst);
 gsRun=(g0=>async function(why){if(!ready()){if(why==='setup')toast('Verbunden, aber dort liegt noch keine Reise. Lade hier eine Sicherungsdatei.',7000);return}return g0.apply(this,arguments)})(gsRun);
 // ---------- Geräte in den Einstellungen ----------
-devSection=function(){const on=gsOn();if(!on)return `<div class="sec">Geräte</div><div class="card">${ready()?row({icn:'alert',t:'Dieses Gerät ist nicht verbunden',s:'Einträge bleiben nur hier, andere Geräte sehen sie nicht',a:'data-a="gsSetup"'}):''}${row({icn:'phone',t:'Weiteres Gerät verbinden',s:'Schritt für Schritt',a:'data-a="devGuide"'})}</div>`;
+devSection=function(){const on=gsOn();if(!on)return `<div class="sec">Geräte</div><div class="card dvl">${ready()?row({icn:'alert',t:'Dieses Gerät ist nicht verbunden',s:'Einträge bleiben nur hier, andere Geräte sehen sie nicht',a:'data-a="gsSetup"'}):''}${row({icn:'phone',t:'Weiteres Gerät verbinden',s:'Schritt für Schritt',a:'data-a="devGuide"'})}</div>`;
  const c=gsCfg(),D=devCache(),id=devId();const L=Object.assign({},D&&D.repo===c.repo?D.L:{});if(!L[id])L[id]={n:c.dev||gsGuessDev(),os:devOs(),v:APP_VERSION,ts:gsSt().ts||0};
  const ids=Object.keys(L).sort((a,b)=>(a===id?-1:b===id?1:(L[b].ts||0)-(L[a].ts||0)));const nv=Object.values(L).map(x=>x.v||'').sort().pop();
  const rows=ids.map(k=>{const x=L[k],me=k===id,ts=me?(gsSt().ts||x.ts):x.ts,old=x.v&&nv&&x.v<nv;return row({icn:'phone',t:esc(x.n||'Gerät'),s:[me?'dieses Gerät':'',esc(x.os||''),`App ${esc(x.v||'?')}${old?' (ältere Version)':''}`,`${me?'abgeglichen':'zuletzt aktiv'} ${esc(devWhen(ts))}`].filter(Boolean).join(' · '),a:me?'data-a="gsNow"':`data-a="devInfo" data-k="${esc(k)}"`})}).join('');
- return `<div class="sec">Geräte</div><div class="card">${rows}${row({icn:'plus',t:'Weiteres Gerät verbinden',s:'erscheint hier nach seinem ersten Abgleich',a:'data-a="devGuide"'})}</div>${ids.length===1?'<div class="small mut" style="margin:8px 4px 0;line-height:1.45">Fehlt ein Gerät? Eine geladene Sicherungsdatei verbindet noch nicht. Öffne dort Einstellungen › Abgleich und Geräte und tippe auf „Verbinden“.</div>':''}`};
+ return `<div class="sec">Geräte</div><div class="card dvl">${rows}${row({icn:'plus',t:'Weiteres Gerät verbinden',s:'erscheint hier nach seinem ersten Abgleich',a:'data-a="devGuide"'})}</div>${ids.length===1?'<div class="small mut" style="margin:8px 4px 0;line-height:1.45">Fehlt ein Gerät? Eine geladene Sicherungsdatei verbindet noch nicht. Öffne dort Einstellungen › Abgleich und Geräte und tippe auf „Verbinden“.</div>':''}`};
 // Karte auf der Übersicht sagt, was ohne Verbindung fehlt
 wzHome=(w0=>function(){if(!ready())return;const r=w0.apply(this,arguments);try{const s=document.querySelector('#main .wzhome .ss');if(s&&!gsOn())s.textContent='Nicht verbunden: Einträge bleiben nur auf diesem Gerät. '+s.textContent.replace(/^.*?noch offen/,'Noch offen')}catch(e){}return r})(wzHome);
 setTimeout(()=>{let v='';try{v=sessionStorage.getItem(NW_K)||''}catch(e){}if(!v||!ready())return;nwSet('');if(v==='imp')nwConn();else toast(`Verbunden. Stand${v.length>3?` von „${esc(v.slice(3))}“`:''} geladen, Fotos und Belege folgen.`,6000)},900);
