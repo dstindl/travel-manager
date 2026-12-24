@@ -8,10 +8,11 @@
 <link rel="manifest" href="manifest.json">
 <link rel="apple-touch-icon" href="icon-192.png">
 <meta name="referrer" content="strict-origin-when-cross-origin">
+<meta http-equiv="Content-Security-Policy" content="default-src 'self'; script-src 'self' 'unsafe-inline' 'wasm-unsafe-eval'; style-src 'self' 'unsafe-inline' https://fonts.googleapis.com; font-src 'self' data: https://fonts.gstatic.com; img-src 'self' data: blob: https:; media-src 'self' data: blob: https:; connect-src 'self' data: blob: https:; worker-src 'self' blob:; frame-src 'none'; object-src 'none'; base-uri 'none'; form-action 'self'">
 <link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&display=swap" rel="stylesheet">
-<link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/leaflet/1.9.4/leaflet.min.css">
-<script src="https://cdnjs.cloudflare.com/ajax/libs/leaflet/1.9.4/leaflet.min.js"></script>
+<link rel="stylesheet" href="lib/leaflet/leaflet.css">
+<script src="lib/leaflet/leaflet.js"></script>
 <style>
 *{box-sizing:border-box;margin:0;padding:0;-webkit-tap-highlight-color:transparent}
 :root{--bg:#F6F5F1;--card:#FFFFFF;--line:#E6E3DC;--line2:#EFEDE7;--ink:#1C1D1F;--ink2:#5F6368;--ink3:#8D9195;--acc:#1F6F6B;--accs:#E8F1EF;--acct:#FFFFFF;--ki:#6B5BD6;--kis:#F0EEFB;--kit:#FFFFFF;--ok:#3E8E5A;--warn:#C68A1E;--err:#C2453B;--nav:#FFFFFF;--chip:#EFEDE7;--sheet:#FFFFFF;--shade:rgba(20,22,23,.35)}
@@ -3470,6 +3471,19 @@ body.etpg.pgpop main{padding-bottom:calc(108px + env(safe-area-inset-bottom))}
 .mltr{flex:none;display:flex;width:18px}.mltr path{fill:none;stroke-width:2.4;stroke-linecap:round}.mltr .a{stroke:var(--ink2)}.mltr .b{stroke:var(--warn);stroke-dasharray:3.4 4}.mltx{white-space:nowrap}
 /* Hinweise auf der Karte oben, damit Legende und Leiste frei bleiben */
 body.mston #toast{top:calc(74px + env(safe-area-inset-top,0px));bottom:auto}
+/* 0.94_37 Sicherheit: Sperrbild und Einstellungen */
+#sfl{position:fixed;inset:0;z-index:2147483000;background:var(--bg);color:var(--ink);display:flex;flex-direction:column;align-items:center;padding:calc(20px + env(safe-area-inset-top)) 28px calc(28px + env(safe-area-inset-bottom));text-align:center;overflow-y:auto;font-size:max(8px,calc(13px - var(--fsd,0px)))}
+#sfl .sfi{flex:1;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:10px;width:100%;max-width:360px}#sfl .sff{width:88px;height:88px;border-radius:44px;background:color-mix(in srgb,var(--acc) 16%,var(--card));color:var(--acc);display:flex;align-items:center;justify-content:center;margin-bottom:8px}#sfl button.sff:active{opacity:.7}#sfl .sff.l{width:72px;height:72px;border-radius:36px}
+#sfl .sfi>b{font-size:max(8px,calc(19px - var(--fsd,0px)));font-weight:600}#sfl .sfi>span{font-size:max(8px,calc(14px - var(--fsd,0px)));color:var(--ink2);line-height:1.5}#sfl .sfm{font-size:max(8px,calc(14px - var(--fsd,0px)));color:var(--err);line-height:1.45;min-height:20px;max-width:300px}
+#sfl .sfp{width:100%;margin-top:12px;display:flex;flex-direction:column;gap:10px}#sfl .sfp input{width:100%;height:48px;border:1px solid var(--line);border-radius:14px;background:var(--card);color:var(--ink);font:inherit;font-size:max(8px,calc(18px - var(--fsd,0px)));padding:0 16px;outline:none;text-align:left}#sfl .sfp input:focus{border-color:var(--acc)}html.dark #sfl input{color-scheme:dark}
+#sfl .sfg{width:100%;height:46px;border-radius:14px;background:var(--bp);color:#fff;font-size:max(8px,calc(15px - var(--fsd,0px)));font-weight:600}#sfl .sfg:disabled{opacity:.6}
+#sfl .sfu{width:100%;max-width:360px;display:flex;flex-direction:column;align-items:center;gap:16px;flex:none}#sfl .sfg2{width:100%;height:44px;border-radius:14px;background:var(--chip);color:var(--ink);font-size:max(8px,calc(14px - var(--fsd,0px)));font-weight:600}#sfl .sfs{height:44px;padding:0 22px;border-radius:22px;border:1.5px solid var(--err);color:var(--err);font-size:max(8px,calc(14px - var(--fsd,0px)));font-weight:600}#sfl .sfx,#sfl .sfb{height:40px;padding:0 14px;color:var(--ink2);font-size:max(8px,calc(14px - var(--fsd,0px)));font-weight:600}
+#sfl .sfo{width:100%;max-width:400px;text-align:left;display:flex;flex-direction:column;gap:12px}#sfl .sft{display:flex;align-items:center;justify-content:space-between;min-height:44px}#sfl .sft b{font-size:max(8px,calc(19px - var(--fsd,0px)));font-weight:600}
+#sfl .sfc{background:var(--card);border:1px solid var(--line);border-radius:14px;overflow:hidden;flex:none}#sfl .sfc h2{font-size:max(8px,calc(13px - var(--fsd,0px)));font-weight:600;color:var(--ink2);padding:12px 16px 10px;margin:0}#sfl .sfc a{display:flex;align-items:center;gap:12px;min-height:50px;padding:0 16px;border-top:1px solid var(--line2);color:var(--ink);text-decoration:none}#sfl .sfc a span{flex:1;min-width:0;font-size:max(8px,calc(14px - var(--fsd,0px)));line-height:1.35}#sfl .sfc a b{font-size:max(8px,calc(15px - var(--fsd,0px)));font-weight:600;white-space:nowrap}#sfl .sfc a svg{color:var(--err);flex:none}#sfl .sfc.t{padding:14px 16px}#sfl .sfc p{font-size:max(8px,calc(14px - var(--fsd,0px)));line-height:1.5;color:var(--ink2);margin:0}#sfl .sfc p+p{margin-top:10px}
+#sfl .sfw{height:46px;border-radius:14px;border:1.5px solid var(--err);color:var(--err);font-size:max(8px,calc(14px - var(--fsd,0px)));font-weight:600;width:100%}
+.sfseg{padding:12px 14px 12px;border-top:1px solid var(--line2)}.sfseg .seg button{padding-left:2px;padding-right:2px;white-space:nowrap}.sfseg small{display:block;margin-top:8px;font-size:max(8px,calc(12px - var(--fsd,0px)));color:var(--ink2);line-height:1.4}
+.sfln{border-top:1px solid var(--line2)}.sffp{display:flex;flex-direction:column;align-items:center;gap:6px;text-align:center;padding:14px 20px 18px}.sffp>span{width:84px;height:84px;border-radius:42px;background:color-mix(in srgb,var(--acc) 16%,var(--card));color:var(--acc);display:flex;align-items:center;justify-content:center;margin-bottom:8px}.sffp b{font-size:max(8px,calc(17px - var(--fsd,0px)));font-weight:600}.sffp small{font-size:max(8px,calc(13px - var(--fsd,0px)));color:var(--ink2);line-height:1.45}
+#sfPr{font-size:max(8px,calc(13px - var(--fsd,0px)));color:var(--ink2);min-height:18px}#pjb small{font-size:max(8px,calc(12px - var(--fsd,0px)));color:var(--ink3)}#sfMsg:empty{display:none}
 /* ==== /CSS x99.css ==== */
 </style></head><body>
 <main id="main"></main>
@@ -3477,7 +3491,7 @@ body.mston #toast{top:calc(74px + env(safe-area-inset-top,0px));bottom:auto}
 <nav id="nav"></nav>
 <div class="shade" id="shade" data-a="close"></div><div class="sheet" id="sheet"></div>
 <div class="toast" id="toast"></div>
-<script>
+<script type="text/plain" id="appjs">
 const IC={"minus": "<path d=\"M5 12h14\"/>", "locate": "<circle cx=\"12\" cy=\"12\" r=\"3\"/><circle cx=\"12\" cy=\"12\" r=\"8\"/><path d=\"M12 1v3M12 20v3M1 12h3M20 12h3\"/>", "down": "<path d=\"m6 9 6 6 6-6\"/>", "up": "<path d=\"m18 15-6-6-6 6\"/>", "home": "<path d=\"M3 10.5 12 3l9 7.5V20a1 1 0 0 1-1 1h-5v-6H9v6H4a1 1 0 0 1-1-1z\"/>", "route": "<circle cx=\"6\" cy=\"19\" r=\"2.6\"/><path d=\"M9 19h8.5a3.5 3.5 0 0 0 0-7h-11a3.5 3.5 0 0 1 0-7H15\"/><circle cx=\"18\" cy=\"5\" r=\"2.6\"/>", "spark": "<path d=\"M12 3l1.9 5.1L19 10l-5.1 1.9L12 17l-1.9-5.1L5 10l5.1-1.9z M19 16l.8 2.2L22 19l-2.2.8L19 22l-.8-2.2L16 19l2.2-.8z\"/>", "pin": "<path d=\"M20 10c0 6-8 12-8 12s-8-6-8-12a8 8 0 0 1 16 0Z\"/><circle cx=\"12\" cy=\"10\" r=\"3\"/>", "wallet": "<rect x=\"3\" y=\"6\" width=\"18\" height=\"14\" rx=\"2.5\"/><path d=\"M3 10h18 M16 15h2 M6 6l9-3 1 3\"/>", "search": "<circle cx=\"11\" cy=\"11\" r=\"7.5\"/><path d=\"m21 21-4.3-4.3\"/>", "plus": "<path d=\"M12 5v14M5 12h14\"/>", "bed": "<path d=\"M2 4v16 M2 8h18a2 2 0 0 1 2 2v10 M2 17h20 M6 8v9\"/>", "car": "<path d=\"M19 17h2c.6 0 1-.4 1-1v-3c0-.9-.7-1.7-1.5-1.9C18.7 10.6 16 10 16 10s-1.3-1.4-2.2-2.3c-.5-.4-1.1-.7-1.8-.7H5c-.6 0-1.1.4-1.4.9l-1.4 2.9A3.7 3.7 0 0 0 2 12v4c0 .6.4 1 1 1h2\"/><circle cx=\"7\" cy=\"17\" r=\"2\"/><path d=\"M9 17h6\"/><circle cx=\"17\" cy=\"17\" r=\"2\"/>", "plane": "<path d=\"M17.8 19.2 16 11l3.5-3.5C21 6 21.5 4 21 3c-1-.5-3 0-4.5 1.5L13 8 4.8 6.2c-.5-.1-.9.1-1.1.5l-.3.5c-.2.5-.1 1 .3 1.3L9 12l-2 3H4l-1 1 3 2 2 3 1-1v-3l3-2 3.5 5.3c.3.4.8.5 1.3.3l.5-.2c.4-.3.6-.7.5-1.2z\"/>", "bus": "<rect x=\"4\" y=\"3\" width=\"16\" height=\"15\" rx=\"2\"/><path d=\"M4 11h16 M8 18v3 M16 18v3 M8 15h.01 M16 15h.01\"/>", "boat": "<path d=\"M2 21c.6.5 1.2 1 2.5 1 2.5 0 2.5-2 5-2 1.3 0 1.9.5 2.5 1s1.2 1 2.5 1c2.5 0 2.5-2 5-2 1.3 0 1.9.5 2.5 1 M19.4 18 22 11H2l2.6 7 M12 3v8 M12 3l6 6H12\"/>", "cal": "<rect x=\"3\" y=\"4\" width=\"18\" height=\"18\" rx=\"2\"/><path d=\"M16 2v4M8 2v4M3 10h18\"/>", "check": "<path d=\"M20 6 9 17l-5-5\"/>", "chev": "<path d=\"M9 18l6-6-6-6\"/>", "flag": "<path d=\"M5 21V4M5 4h11l-2 4 2 4H5\"/>", "alert": "<path d=\"M12 3 2 21h20z M12 10v5 M12 18h.01\"/>", "gear": "<circle cx=\"12\" cy=\"12\" r=\"3\"/><path d=\"M19.4 15a1.65 1.65 0 0 0 .33 1.82l.06.06a2 2 0 1 1-2.83 2.83l-.06-.06a1.65 1.65 0 0 0-1.82-.33 1.65 1.65 0 0 0-1 1.51V21a2 2 0 1 1-4 0v-.09A1.65 1.65 0 0 0 9 19.4a1.65 1.65 0 0 0-1.82.33l-.06.06a2 2 0 1 1-2.83-2.83l.06-.06A1.65 1.65 0 0 0 4.6 15a1.65 1.65 0 0 0-1.51-1H3a2 2 0 1 1 0-4h.09A1.65 1.65 0 0 0 4.6 9a1.65 1.65 0 0 0-.33-1.82l-.06-.06a2 2 0 1 1 2.83-2.83l.06.06A1.65 1.65 0 0 0 9 4.6a1.65 1.65 0 0 0 1-1.51V3a2 2 0 1 1 4 0v.09a1.65 1.65 0 0 0 1 1.51 1.65 1.65 0 0 0 1.82-.33l.06-.06a2 2 0 1 1 2.83 2.83l-.06.06A1.65 1.65 0 0 0 19.4 9a1.65 1.65 0 0 0 1.51 1H21a2 2 0 1 1 0 4h-.09a1.65 1.65 0 0 0-1.51 1z\"/>", "map": "<path d=\"M3 6l6-3 6 3 6-3v15l-6 3-6-3-6 3z M9 3v15 M15 6v15\"/>", "layers": "<path d=\"m12 2 10 5-10 5L2 7z M2 17l10 5 10-5 M2 12l10 5 10-5\"/>", "cam": "<path d=\"M14.5 4h-5L7 7H4a2 2 0 0 0-2 2v9a2 2 0 0 0 2 2h16a2 2 0 0 0 2-2V9a2 2 0 0 0-2-2h-3z\"/><circle cx=\"12\" cy=\"13\" r=\"3\"/>", "clock": "<circle cx=\"12\" cy=\"12\" r=\"9.5\"/><path d=\"M12 6.5v5.5l3.5 2\"/>", "sun": "<circle cx=\"12\" cy=\"12\" r=\"4\"/><path d=\"M12 2v2M12 20v2M4.93 4.93l1.41 1.41M17.66 17.66l1.41 1.41M2 12h2M20 12h2M6.34 17.66l-1.41 1.41M19.07 4.93l-1.41 1.41\"/>", "globe": "<circle cx=\"12\" cy=\"12\" r=\"9.5\"/><path d=\"M2.5 12h19 M12 2.5a14.5 14.5 0 0 1 4 9.5 14.5 14.5 0 0 1-4 9.5 14.5 14.5 0 0 1-4-9.5 14.5 14.5 0 0 1 4-9.5z\"/>", "book": "<path d=\"M4 19.5v-15A2.5 2.5 0 0 1 6.5 2H20v20H6.5a2.5 2.5 0 0 1 0-5H20\"/>", "more": "<circle cx=\"5\" cy=\"12\" r=\"1.2\"/><circle cx=\"12\" cy=\"12\" r=\"1.2\"/><circle cx=\"19\" cy=\"12\" r=\"1.2\"/>", "back": "<path d=\"M19 12H5M12 19l-7-7 7-7\"/>", "star": "<path d=\"M12 2l3 7 7 .6-5.3 4.7 1.6 7.2L12 17.8 5.7 21.5l1.6-7.2L2 9.6 9 9z\"/>", "walk": "<circle cx=\"13\" cy=\"4\" r=\"2\"/><path d=\"M9 21l3-7 3 3v4 M7 12l3-4 4 1 3 3\"/>", "food": "<path d=\"M3 2v7c0 1.1.9 2 2 2h4a2 2 0 0 0 2-2V2 M7 2v20 M21 15V2a5 5 0 0 0-5 5v6c0 1.1.9 2 2 2h3Zm0 0v7\"/>", "temple": "<path d=\"M3 22h18 M6 18v-7 M10 18v-7 M14 18v-7 M18 18v-7 M12 2l8 5H4z\"/>", "nav": "<path d=\"M3 11l19-9-9 19-2-8-8-2z\"/>", "info": "<circle cx=\"12\" cy=\"12\" r=\"9.5\"/><path d=\"M12 11v6 M12 7.5h.01\"/>", "x": "<path d=\"M18 6 6 18M6 6l12 12\"/>", "link": "<path d=\"M10 13a5 5 0 0 0 7.54.54l3-3a5 5 0 0 0-7.07-7.07l-1.72 1.71 M14 11a5 5 0 0 0-7.54-.54l-3 3a5 5 0 0 0 7.07 7.07l1.71-1.71\"/>", "trash": "<path d=\"M3 6h18 M8 6V4h8v2 M19 6l-1 14H6L5 6\"/>", "pen": "<path d=\"M12 20h9 M16.5 3.5a2.1 2.1 0 0 1 3 3L7 19l-4 1 1-4z\"/>", "dl": "<path d=\"M12 3v12 M7 10l5 5 5-5 M4 21h16\"/>", "ul": "<path d=\"M12 21V9 M7 14l5-5 5 5 M4 3h16\"/>", "img": "<rect x=\"3\" y=\"3\" width=\"18\" height=\"18\" rx=\"2\"/><circle cx=\"9\" cy=\"9\" r=\"2\"/><path d=\"M21 15l-3.1-3.1a2 2 0 0 0-2.8 0L6 21\"/>", "undo": "<path d=\"M9 14 4 9l5-5 M4 9h11a5 5 0 0 1 0 10h-3\"/>", "lock": "<rect x=\"4\" y=\"11\" width=\"16\" height=\"10\" rx=\"2\"/><path d=\"M8 11V7a4 4 0 0 1 8 0v4\"/>", "key": "<circle cx=\"7.5\" cy=\"15.5\" r=\"4.5\"/><path d=\"m10.7 12.3 9.8-9.8 M17 6l3 3 M14.5 8.5l2 2\"/>", "full": "<path d=\"M8 3H3v5 M16 3h5v5 M21 16v5h-5 M3 16v5h5\"/>", "train": "<rect x=\"5\" y=\"3\" width=\"14\" height=\"14\" rx=\"3\"/><path d=\"M5 10h14 M9 21l1.5-4 M15 21l-1.5-4 M9 13.5h.01 M15 13.5h.01\"/>"};
 /* ===================== PROJEKTE (Speicher) =====================
    Jede Reise hat einen eigenen Speicherbereich auf dem Gerät. Die erste Reise (Asien) nutzt die bisherigen
@@ -3489,7 +3503,7 @@ const PJ_ALL=new Set('pjs pja pjuse gs gsk devid devs gswifi gswday akey ause ab
 const PJ_ID=(()=>{try{const v=sessionStorage.getItem(PJ_A)||window.localStorage.getItem(PJ_A)||'';if(!v||v===PJ0)return PJ0;const p=(JSON.parse(window.localStorage.getItem(PJ_L)||'{}')||{})[v];if(p&&!p.del)return v}catch(e){}return PJ0})();
 const pjKey=(k,id)=>{id=id||PJ_ID;return id===PJ0||!/^auszeit(27|2027)_/.test(k)||PJ_ALL.has(k)?k:k+'@'+id};
 const pjDb=(n,id)=>{id=id||PJ_ID;return id===PJ0?n:n+'@'+id};
-const pjLS={getItem:k=>window.localStorage.getItem(pjKey(k)),setItem:(k,v)=>window.localStorage.setItem(pjKey(k),v),removeItem:k=>window.localStorage.removeItem(pjKey(k))};
+const pjLS={getItem:k=>SAFE.get(pjKey(k)),setItem:(k,v)=>SAFE.set(pjKey(k),v),removeItem:k=>SAFE.del(pjKey(k))};
 const pjLst=()=>{try{return JSON.parse(window.localStorage.getItem(PJ_L)||'{}')||{}}catch(e){return {}}};
 // Name der offenen Reise
 function pjNm(){try{if(S&&S.pj&&S.pj.n)return S.pj.n}catch(e){}if(PJ_ID===PJ0)return 'Asien-Auszeit 2027';return (pjLst()[PJ_ID]||{}).n||'Neue Reise'}
@@ -4373,8 +4387,9 @@ function prCands(c){const out=[];S.stages.forEach((st,i)=>{if(st.gap||st.country
    Etappen-Assistent, KI-Zentrale. Arbeitet mit denselben Reisedaten wie 0.81.
    Vor der ersten Änderung eines Tages wird eine Tagessicherung angelegt.
    ====================================================== */
-const APP_VERSION='0.94_36';
+const APP_VERSION='0.94_37';
 const CHANGELOG=[
+ {v:'0.94_37',d:'24.12.2026',items:['Neu unter Einstellungen: „Sicherheit“ zeigt, was geschützt ist und welcher Dienst welche Daten bekommt','App-Sperre: Die App öffnet sich nur mit Fingerabdruck oder Passwort. Reise, Chats, Zugänge, Dokumente und Sicherungen liegen dann verschlüsselt auf dem Gerät. Der Notruf bleibt ohne Entsperren erreichbar','Sperrt sich nach einstellbarer Zeit im Hintergrund. Reiseunterlagen fragen vor dem Öffnen noch einmal nach','Sicherungsdatei nur noch mit Passwort, auf Wunsch jetzt auch mit Pass, Visum und Versicherung. Ältere Dateien lassen sich weiter laden','App weitergeben: Link zum Installieren verschicken, unter Einstellungen › Abgleich und Geräte. Auf einem neuen Gerät führt ein Knopf durchs Installieren','Neue Repositories für den Abgleich brauchen ein Passwort statt einer kurzen PIN; bestehende laufen weiter','Die Karten-Bibliothek liegt jetzt in der App selbst statt auf einem fremden Server']},
  {v:'0.94_36',d:'24.12.2026',items:['Mehrere Projekte: Ein Tipp auf den Namen der Reise in der Übersicht zeigt alle Projekte, wechselt oder legt ein neues an','Jedes Projekt hat eigene Route, Orte, Kosten, Fotos, Dokumente, To-dos und Chats. Schlüssel, Darstellung und Geräte gelten für alle. Asien bleibt unverändert','Neues Projekt: Name, Beginn, Reisende und Land. Reiseunterlagen, Checklisten und Budget lassen sich mitnehmen, eine Sicherungsdatei lässt sich als eigenes Projekt laden','Leere Reise: erste Etappe suchen, mit Claude planen oder Buchungen einlesen','Projektseite: umbenennen, kopieren, sichern, löschen. Gelöschtes lässt sich 30 Tage zurückholen','Abgleich: Projekte erscheinen von selbst auf euren verbundenen Geräten','Karte: Das Ebenen-Symbol sitzt jetzt über dem Listen-Symbol. Die Legende zeigt auch Transfers und Unterkünfte, ein Tipp blendet die Art aus. Wieder einblenden über „Rückgängig“ oder die Ebenen']},
  {v:'0.94_35',d:'24.12.2026',items:['Geräteliste: Version und letzter Abgleich sind vollständig zu lesen']},
  {v:'0.94_34',d:'24.12.2026',items:['Route: Nächte ohne Etappe sind rot im Zeitstrahl, stehen im Kopf, als Hinweis bei der Etappe davor und danach und in beiden Listen. Antippen zeigt, wie sich die Lücke schließen lässt – oder „Nacht unterwegs“','Lücken stehen auch oben in der Erinnerung beim Start, in der Übersicht und bei den To-dos','Neues Gerät: Der erste Start bietet „Mit dem Abgleich verbinden“ und „Sicherungsdatei laden“. Ein leeres Gerät übernimmt den Stand von selbst','Nach dem Laden einer Sicherungsdatei fragt die App, ob das Gerät verbunden werden soll. Eigene Einträge von dort kommen beim Zusammenführen dazu','Einstellungen: „Geräte“ steht wieder unter „Abgleich und Geräte“, dort auch „Jetzt abgleichen“']},
@@ -4788,9 +4803,9 @@ function vSettings(){const st=S.settings;const ds=stagesDated();const end=(ds[ds
  h+=remSettings()+disSettings();
  h+=`<div class="sec">KI und Dienste</div><div class="card">${r('spark','Claude',k?'aktiv':'aus',k?`${mdl}${bal?' · Guthaben ca. '+bal.usd.toLocaleString('de-DE',{minimumFractionDigits:2,maximumFractionDigits:2})+' $':''}${aiUse().n?' · Monat '+aiUsd(aiUse().usd):''}`:'Schlüssel eintragen','data-a="keyEdit" data-k="ai"')}${r('spark','Alle Bewertungen aktualisieren',UI.ra&&UI.ra.run?UI.ra.done+'/'+UI.ra.n:(raState()&&raState().done?fmtD(new Date(raState().ts)):''),UI.ra&&UI.ra.run?'läuft · '+esc(raLine()):(typeof gpOn==='function'&&gpOn()?'alle Orte und Unterkünfte einmal über Google Maps (ohne Claude)':'alle Orte und Unterkünfte einmal über Claude (ca. 1 ct je Ort)'),'data-a="rateAll"')}${typeof tipsRow==='function'?tipsRow():''}${r('star','Bewertungen automatisch',autoRate()?'an':'aus',(typeof gpOn==='function'&&gpOn()?'Google Maps liefert Bewertung und Öffnungszeiten bei Suche und beim Hinzufügen – ohne Claude':'Claude holt die Google-Bewertung bei Suche und beim Hinzufügen (je Anfrage ca. 1–3 ct)'),'data-a="autoRate"')}${r('search','Google-Suche',g?'aktiv':'aus','Orte und Adressen','data-a="keyEdit" data-k="gpl"')}${typeof taRow==='function'?taRow(r):''}${typeof posRow==='function'?posRow(r):''}</div><div class="small mut" style="margin:8px 4px 0">Schlüssel bleiben nur auf diesem Gerät und gelten für beide Apps.</div>`;
  h+=gsSettings();
- h+=`<div class="sec">Daten</div><div class="card">${r('cal','In den Kalender','','Unterkünfte, Transfers, Ausflüge und Fristen mit Erinnerungen (.ics)','data-a="icsExport"')}${r('dl','Sichern (Export)','','alle Reisedaten als Datei – mit Buchungsbestätigungen und Anhängen','data-a="export"')}${r('ul','Wiederherstellen (Import)','','aus einer Sicherungsdatei','data-a="importAsk"')}${r('undo','Tagessicherung',bk?new Date(bk.ts).toLocaleString('de-DE',{day:'2-digit',month:'2-digit',hour:'2-digit',minute:'2-digit'}):'noch keine',bk?'Stand vor der ersten Änderung des Tages · zurückholen':'entsteht automatisch vor der ersten Änderung eines Tages',bk?'data-a="bakAsk"':'')}</div>`;
+ h+=`<div class="sec">Daten</div><div class="card">${r('cal','In den Kalender','','Unterkünfte, Transfers, Ausflüge und Fristen mit Erinnerungen (.ics)','data-a="icsExport"')}${r('dl','Sichern (Export)','','alle Reisedaten als verschlüsselte Datei, mit Buchungsbestätigungen und Anhängen','data-a="export"')}${r('ul','Wiederherstellen (Import)','','aus einer Sicherungsdatei','data-a="importAsk"')}${r('undo','Tagessicherung',bk?new Date(bk.ts).toLocaleString('de-DE',{day:'2-digit',month:'2-digit',hour:'2-digit',minute:'2-digit'}):'noch keine',bk?'Stand vor der ersten Änderung des Tages · zurückholen':'entsteht automatisch vor der ersten Änderung eines Tages',bk?'data-a="bakAsk"':'')}</div>`;
  h+=dbgSettings();
- h+=`<div class="sec">Über</div><div class="card">${r('info','Version',APP_VERSION,'Was ist neu · Updates laden automatisch','data-a="verAll"')}${r('link','Vorherige App 0.81','','gleiche Daten · für Wetter, Live-Fahrzeiten, Sicherheitslage','data-a="oldApp"')}</div>`;
+ h+=`<div class="sec">Über</div><div class="card">${r('info','Version',APP_VERSION,'Was ist neu · Updates laden automatisch','data-a="verAll"')}${SAFE.on?'':r('link','Vorherige App 0.81','','gleiche Daten · für Wetter, Live-Fahrzeiten, Sicherheitslage','data-a="oldApp"')}</div>`;
  return h}
 
 // ---------- Route ----------
@@ -5579,7 +5594,7 @@ function verBusy(){const a=document.activeElement;return sheetOpen()||(a&&/INPUT
 function verKick(){if(typeof VER_PENDING==='undefined'||!VER_PENDING)return;const v=VER_PENDING;VER_PENDING=null;setTimeout(()=>verReload(v),1500)}
 function verReload(v){let tried=null;try{tried=sessionStorage.getItem('auszeit27_reload')}catch(e){}if(tried===v){toast(`Neue Version ${esc(v)} ist da. <button class="tb" data-a="appUpdate">Jetzt laden</button>`,60000);return}
  if(verBusy()){VER_PENDING=v;return}try{sessionStorage.setItem('auszeit27_reload',v)}catch(e){}
- const go=()=>location.replace(location.pathname+'?fresh='+Date.now());if(navigator.serviceWorker&&navigator.serviceWorker.getRegistration)navigator.serviceWorker.getRegistration().then(r=>r?r.update().catch(()=>{}).then(go):go()).catch(go);else go()}
+ const go=()=>SAFE.nav(()=>location.replace(location.pathname+'?fresh='+Date.now()));if(navigator.serviceWorker&&navigator.serviceWorker.getRegistration)navigator.serviceWorker.getRegistration().then(r=>r?r.update().catch(()=>{}).then(go):go()).catch(go);else go()}
 function verSheet(list,isNew){const show=list&&list.length?list:CHANGELOG.slice(0,4);
  sheet(`<div class="sht">${isNew?'Neu in Version ':'Version '}${esc(APP_VERSION)}</div><div class="mut" style="margin:4px 0 6px">${isNew?'Die App hat sich automatisch aktualisiert.':'Neue Versionen laden automatisch.'}</div>${show.map(c=>`${lbl(`Version ${esc(c.v)} · ${esc(c.d)}${c.v===APP_VERSION?' · aktuell':''}`)}<div class="card" style="padding:4px 14px">${c.items.map(i=>`<div style="display:flex;gap:10px;align-items:flex-start;padding:8px 0;line-height:1.45;font-size:max(8px,calc(13px - var(--fsd,0px)))"><span style="color:var(--ok);padding-top:2px">${ic('check',14,2.4)}</span><span>${esc(i)}</span></div>`).join('')}</div>`).join('')}${btns(`<button class="btn p" style="flex:1" data-a="close">${isNew?'Alles klar':'Schließen'}</button>`)}`)}
 function verNews(){let seen=null;try{seen=pjLS.getItem(VER_SEEN)}catch(e){}if(seen===APP_VERSION)return;try{pjLS.setItem(VER_SEEN,APP_VERSION)}catch(e){}
@@ -5602,7 +5617,7 @@ Object.assign(window.KIA=window.KIA||{},{
   for(let k=i;k<old.length;k++){const a='cu_'+c+'_'+k,b='cu_'+c+'_'+(k+1);if(ch[b])S.chk[a]=true;else delete S.chk[a]}
   save();closeSheet();render();UI.undo=()=>{S.chkCustom[c]=old;S.chk=ch;save();render()};toast(`Punkt gelöscht. <button class="tb" data-a="undo">Rückgängig</button>`,5000)},
  chkKI:(el)=>{const c=el.dataset.k;UI.kiScope=c==='_g'?'all':c;kiTask('entry')},
- verAll:()=>verSheet(CHANGELOG.slice(0,6),false),appUpdate:()=>location.replace(location.pathname+'?fresh='+Date.now())});
+ verAll:()=>verSheet(CHANGELOG.slice(0,6),false),appUpdate:()=>SAFE.nav(()=>location.replace(location.pathname+'?fresh='+Date.now()))});
 document.addEventListener('submit',e=>{if(e.target.id==='chkF'){e.preventDefault();const v=($('#chkN')?.value||'').trim();if(!v)return;const c=UI.chkC;S.chkCustom=S.chkCustom||{};(S.chkCustom[c]=S.chkCustom[c]||[]).push(v.slice(0,200));save();UI.keepY=true;render();toast('Punkt hinzugefügt.')}});
 
 // ===================== Bewertungen über Claude (Websuche) =====================
@@ -6462,10 +6477,10 @@ function gsSetupSheet(){const c=gsCfg()||{};
  sheet(`<div class="sht">Abgleich einrichten</div><div class="mut" style="margin:4px 0 10px;line-height:1.45">Reise, Einstellungen, KI-Verlauf und die geteilten Buchungsbestätigungen liegen verschlüsselt in einem privaten GitHub-Repository. Jedes Gerät bekommt dasselbe Repository und dasselbe Passwort (oder dieselbe PIN), der Token darf je Gerät ein eigener sein.</div>
  ${fld('gsRepo','Repository (Besitzer/Name)',c.repo||'',{ph:'dstindl/auszeit-daten',attr:'autocomplete="off" autocapitalize="off" spellcheck="false"'})}
  ${fld('gsTok','Token','',{type:'password',ph:c.token?'gespeichert – zum Ändern neu eingeben':'github_pat_…',attr:'autocomplete="off"'})}
- ${fld('gsSec','Passwort oder PIN','',{type:'password',ph:'mind. 8 Zeichen oder 6 Ziffern',attr:'autocomplete="new-password"'})}
+ ${fld('gsSec','Passwort oder PIN','',{type:'password',ph:'mindestens 8 Zeichen',attr:'autocomplete="new-password"'})}
  ${fld('gsDev','Name dieses Geräts',c.dev||gsGuessDev(),{attr:'autocomplete="off"'})}
  ${gsCk('gsRem','Passwort auf diesem Gerät merken',true)}
- <div class="small mut" style="margin:6px 2px 0;line-height:1.45">Gemerkt: kein Eingeben beim Start. Nicht gemerkt: einmal pro App-Start eingeben. Eine PIN schützt weniger als ein langes Passwort; zusammen mit dem privaten Repository reicht sie für eure Reisedaten.</div>
+ <div class="small mut" style="margin:6px 2px 0;line-height:1.45">Gemerkt: kein Eingeben beim Start. Nicht gemerkt: einmal pro App-Start eingeben. Neu eingerichtet braucht der Abgleich ein Passwort. Eine schon verwendete PIN gilt weiter, schützt aber weniger.</div>
  <details style="margin-top:12px"><summary class="small" style="font-weight:600;cursor:pointer">So legst du Repository und Token an</summary><ol class="small" style="margin:8px 0 0 18px;padding:0;line-height:1.55">
  <li><a href="https://github.com/new" target="_blank" rel="noopener">github.com/new</a>: Name z. B. <b>auszeit-daten</b>, <b>Private</b> wählen, erstellen.</li>
  <li><a href="https://github.com/settings/personal-access-tokens/new" target="_blank" rel="noopener">Fine-grained Token anlegen</a>: Ablauf nach Reiseende, „Only select repositories“ → das neue Repository, unter Permissions „Contents: Read and write“.</li>
@@ -6480,7 +6495,7 @@ async function gsConnect(){const old=gsCfg()||{};const repo=($('#gsRepo').value|
  const c={repo,token:tok,dev,on:true};const b=$('#sheet [data-a=gsConnect]');const bh=b?b.innerHTML:'';if(b){b.disabled=true;b.innerHTML='<span class="spin"></span>Verbinde …'}
  try{const info=await gsApi('GET','',null,c);if(!info||info.private!==true)throw new Error('Dieses Repository ist öffentlich. Bitte ein privates Repository verwenden – sonst wären die Daten für alle sichtbar.');
   let {meta,key}=await gsCheckSecret(c,sec);
-  if(!meta){const salt=gsB64(crypto.getRandomValues(new Uint8Array(16)));key=await gsDerive(sec,salt,GS_ITER);meta={v:1,app:'Asien-Auszeit 2027',kdf:'PBKDF2-SHA256',iter:GS_ITER,salt,chk:gsB64(await gsEnc(key,gsTE.encode(GS_OK)))};
+  if(!meta){if(sec.length<8||/^\d+$/.test(sec))throw new Error('Für ein neues Repository bitte ein Passwort mit mindestens 8 Zeichen, nicht nur Ziffern. Eine kurze PIN ließe sich durchprobieren.');const salt=gsB64(crypto.getRandomValues(new Uint8Array(16)));key=await gsDerive(sec,salt,GS_ITER);meta={v:1,app:'Asien-Auszeit 2027',kdf:'PBKDF2-SHA256',iter:GS_ITER,salt,chk:gsB64(await gsEnc(key,gsTE.encode(GS_OK)))};
    await gsPut('meta.json',gsTE.encode(JSON.stringify(meta,null,1)),null,'Abgleich eingerichtet',c)}
   const same=old.repo===repo&&old.on;pjLS.setItem(GS_CFG,JSON.stringify(c));GS.key=key;GS.err=null;if(rem)await gsRemember(key,repo);else pjLS.removeItem(GS_KEY);
   if(!same){pjLS.setItem(GS_ST,JSON.stringify({lt:Date.now()}));await gsKvSet('base',null)}
@@ -17439,7 +17454,7 @@ function dcArea(v){const R=dcData();const X=dcX();const G=(v==='h'?R.H:v==='t'?R
  return h}
 function dcPapers(){const R=dcData();const U=R.U;const n=R.n.u,m=R.m.u;const meta=[n===1?'1 Dokument':n?n+' Dokumente':'noch keine Dokumente',m?`${m} ${m===1?'fehlt':'fehlen'}`:''].filter(Boolean).join(' · ');
  return gxPage('Reiseunterlagen',[meta],'pass')+gxHd('Für die ganze Reise')+`<div class="card x9dl">${U.g.map(duRow).join('')}<button class="x9add" data-a="duNew">${ic('plus',15,2.2)}Weitere Unterlage</button></div>`+(U.c.length?gxHd('Einreise je Land',gxNote('aus euren To-dos'))+`<div class="card x9dl">${U.c.map(duRow).join('')}</div>`:'')
- +`<div class="x9nt dcnt">Gespeichert auf dem Handy, Abgleich zum zweiten Gerät nur verschlüsselt. In der Sicherungsdatei sind diese Dokumente nicht enthalten, weil sie unverschlüsselt ist.</div>`}
+ +`<div class="x9nt dcnt">${SAFE.on?'Auf diesem Gerät verschlüsselt gespeichert.':'Auf diesem Gerät nur durch die Displaysperre geschützt. Mehr Schutz gibt die App-Sperre unter Einstellungen › Sicherheit.'} Der Abgleich überträgt alles verschlüsselt, in die Sicherungsdatei kommen die Unterlagen nur, wenn du es beim Sichern auswählst.</div>`}
 // Suche über alle Dokumente: Name, Hotel, Strecke, Anbieter, Buchungscode, Land
 function dcFind(q){const R=dcData();const W=q.toLowerCase().split(/\s+/).filter(Boolean);const hit=t=>{const x=t.toLowerCase();return W.every(w=>x.includes(w))};const L=[];
  R.U.all.forEach(x=>{if(!x.att.length&&!W.length)return;if(hit([x.nm,x.info||'',x.r.n||'','Reiseunterlagen Einreise',...x.att.map(a=>(atAll()[a]||{}).name||'')].join(' ')))L.push({d:'0',html:duRow(x)})});
@@ -17464,10 +17479,10 @@ vHome=(v0=>function(){const h=v0.apply(this,arguments);try{if(typeof h!=='string
  car.querySelectorAll('[data-a=preview]').forEach((x,n)=>{if(qa)x.remove()});car.classList.add('hmt');car.insertAdjacentHTML('afterbegin',dcTile());
  const a=qa||[...C.children].find(e=>e.classList.contains('card')&&/^\s*Abflug/.test(e.textContent))||C.querySelector('.hd');if(!a)return h;a.insertAdjacentElement('afterend',car);return t.innerHTML}catch(e){console.warn('Karussell',e);return h}})(vHome);
 
-// ===================== Sicherungsdatei ohne Reiseunterlagen =====================
-// Die Datei ist unverschlüsselt: Dokumente, die nur an Reiseunterlagen hängen (Pass, Visum, Versicherung), bleiben draußen.
+// ===================== Sicherungsdatei: Reiseunterlagen nur auf Wunsch =====================
+// Dokumente, die nur an Reiseunterlagen hängen (Pass, Visum, Versicherung), kommen nur mit, wenn das beim Sichern eingeschaltet ist.
 const duOnly=id=>{const K=atRefs(id);return K.length>0&&K.every(k=>k[0]==='G')};
-bkDocsAll=(f0=>async function(){const r=await f0.apply(this,arguments);try{Object.keys(r.docs||{}).forEach(k=>{const m=/^A:([^:]+)/.exec(k);if(m&&duOnly(m[1])){r.bytes-=Math.round(String(r.docs[k]).length*3/4);r.n--;delete r.docs[k]}})}catch(e){console.warn('Sicherung: Reiseunterlagen',e)}return r})(bkDocsAll);
+bkDocsAll=(f0=>async function(){const r=await f0.apply(this,arguments);if(UI.sxDu)return r;try{Object.keys(r.docs||{}).forEach(k=>{const m=/^A:([^:]+)/.exec(k);if(m&&duOnly(m[1])){r.bytes-=Math.round(String(r.docs[k]).length*3/4);r.n--;delete r.docs[k]}})}catch(e){console.warn('Sicherung: Reiseunterlagen',e)}return r})(bkDocsAll);
 
 // ===================== Bedienung =====================
 const dcRe=()=>{UI.keepY=true;render()};
@@ -19170,14 +19185,14 @@ emptyState=function(){UI.stack=[];UI.tab='home';document.body.classList.remove('
  $('#main').innerHTML=head('Asien-Auszeit 2027',['neu auf diesem Gerät'])+kcCard('Reise holen','',`<div class="kcrs">${nwRow('refresh','Mit dem Abgleich verbinden','empfohlen · aktueller Stand, Änderungen gehen in beide Richtungen','data-a="gsSetup"')}${nwRow('ul','Sicherungsdatei laden','einmalige Kopie, ohne Verbindung zu anderen Geräten','data-a="importAsk"')}</div>`)+'<div class="zwht">Für den Abgleich braucht ihr das Repository, einen Token und euer Passwort. Danach erscheint dieses Gerät auch auf den anderen.</div>';
  $('#nav').innerHTML='';$('#nav').classList.add('leer');$('#fab').hidden=true};
 // ---------- Sicherungsdatei laden ----------
-importAsk=function(){const neu=!ready(),on=gsOn();sheet(`<div class="sht">Sicherungsdatei laden</div>${kcCard('','',`<div class="kcrs"><div class="kcr"><label class="kcrt h">${kcI('ul')}<span class="sp"><b>Datei wählen</b><small>Sicherungsdatei der App (.json)</small></span><span class="chev">${ic('chev',16)}</span><input type="file" id="impF" accept=".json,application/json" hidden></label></div></div>`)}<div class="zwht">${neu?'Die Datei bekommst du auf dem anderen Gerät unter Einstellungen › Sicherung.':`Ersetzt alle Reisedaten auf diesem Gerät. Der heutige Stand bleibt als Tagessicherung erhalten.${on?' Durch den Abgleich gilt die Datei danach auch auf den anderen Geräten.':''}`}</div>`);
+importAsk=function(){const neu=!ready(),on=gsOn();sheet(`<div class="sht">Sicherungsdatei laden</div>${kcCard('','',`<div class="kcrs"><div class="kcr"><label class="kcrt h">${kcI('ul')}<span class="sp"><b>Datei wählen</b><small>Sicherungsdatei der App (.auszeit oder .json)</small></span><span class="chev">${ic('chev',16)}</span><input type="file" id="impF" hidden></label></div></div>`)}<div class="zwht">${neu?'Die Datei bekommst du auf dem anderen Gerät unter Einstellungen › Sicherung.':`Ersetzt alle Reisedaten auf diesem Gerät. Der heutige Stand bleibt als Tagessicherung erhalten.${on?' Durch den Abgleich gilt die Datei danach auch auf den anderen Geräten.':''}`}</div>`);
  rsHdr('ul','Sicherungsdatei laden',[neu?'einmalige Kopie der Reise':'ersetzt die Reise auf diesem Gerät'],'',null);const f=$('#impF');if(f)f.onchange=e=>{const x=e.target.files[0];if(x)nwImport(x)}};
 async function nwImport(f){const neu=!ready();try{const o=JSON.parse(await f.text());if(!o||!Array.isArray(o.stages)||!Array.isArray(o.places))throw new Error('Keine Reisedaten');
   const DOC=o._docs;delete o._docs;if(!neu)backupToday();if(!Array.isArray(o.chats)&&S&&Array.isArray(S.chats))o.chats=S.chats;S=o;S.settings=Object.assign(seed().settings,S.settings);S.sugg=S.sugg||{};S.rejected=S.rejected||[];S.wiki=S.wiki||{};migrate();save();
   // Geladener Stand als Ausgangspunkt: beim späteren Verbinden zählt nur, was danach dazukam
   try{await gsKvSet('imp',gsOn()?null:{ts:Date.now(),s:gsLocal().s})}catch(e){}
   if(DOC&&typeof bkRestoreDocs==='function')await bkRestoreDocs(DOC);
-  if(neu){nwSet('imp');nwSeen();try{wzSv({auto:Date.now()})}catch(e){}location.reload();return}
+  if(neu){nwSet('imp');nwSeen();try{wzSv({auto:Date.now()})}catch(e){}SAFE.nav(()=>location.reload());return}
   closeSheet();render();toast(`Wiederhergestellt: ${S.stages.length} Etappen, ${S.places.length} Orte.`);if(!gsOn())setTimeout(nwConn,700)}
  catch(err){toast('Datei nicht lesbar: '+esc(err.message),6000)}}
 // Nach dem Laden: ohne Abgleich ist das nur eine Kopie
@@ -19188,7 +19203,7 @@ function nwConn(){if(gsOn()||!ready())return;if(sheetOpen()){setTimeout(nwConn,1
 // Leeres Gerät: Stand übernehmen, ohne Rückfrage, dann sauber neu starten
 async function nwAdopt(){const c=gsCfg(),key=await gsGetKey();const d=await gsGet('data.bin',c);if(!d)throw new Error('Auf GitHub liegt noch keine Reise.');let R;try{R=await gsUnpack(await gsDec(key,d.bytes))}catch(e){throw new Error('Der Stand auf GitHub lässt sich nicht öffnen.')}
  const ver=+(/Math\.max\(S\.v\|\|0,(\d+)\)/.exec(migrate.toString())||[])[1]||1e9;if((R.sv||0)>ver)throw new Error('Das andere Gerät nutzt eine neuere App-Version. Lade diese Seite neu und verbinde dann noch einmal.');
- gsApply({s:R.s,p:R.p||{}});await gsKvSet('base',{s:R.s,p:R.p||{}});await gsKvSet('imp',null);gsStSet({sha:d.sha,mode:null,lt:R.ts||Date.now()});nwSet('ad:'+(R.dev||''));nwSeen();try{wzSv({auto:Date.now()})}catch(e){}location.reload()}
+ gsApply({s:R.s,p:R.p||{}});await gsKvSet('base',{s:R.s,p:R.p||{}});await gsKvSet('imp',null);gsStSet({sha:d.sha,mode:null,lt:R.ts||Date.now()});nwSet('ad:'+(R.dev||''));nwSeen();try{wzSv({auto:Date.now()})}catch(e){}SAFE.nav(()=>location.reload())}
 const NW_L=[['expenses','Ausgabe','Ausgaben'],['stages','Etappe','Etappen'],['places','Ort','Orte'],['food','Restaurant','Restaurants'],['media','Foto','Fotos'],['chats','Chat','Chats'],['zkOwn','gemerkter Satz','gemerkte Sätze']];
 async function nwNew(R){let I=null;try{I=await gsKv('imp')}catch(e){}const L=gsLocal().s,r=R&&R.s||{};return NW_L.map(([k,a,b])=>{const B=new Set([].concat(r[k]||[],I&&I.s&&I.s[k]||[]).map(x=>x&&String(x.id)));const n=(L[k]||[]).filter(x=>x&&x.id!=null&&!B.has(String(x.id))).length;return n?`${n} ${n===1?a:b}`:''}).filter(Boolean)}
 gsFirstSheet=async function(R){if(!ready()){try{await nwAdopt()}catch(e){const m=$('#gsMsg');if(m)m.textContent=e.message||String(e);else toast(esc(e.message||e),7000);const b=$('#sheet [data-a=gsConnect]');if(b){b.disabled=false;b.textContent='Verbinden'}try{const c=gsCfg();if(c)pjLS.setItem(GS_CFG,JSON.stringify(Object.assign(c,{on:false})))}catch(x){}}return}
@@ -19262,7 +19277,7 @@ vOffen=(v0=>function(){const h=v0.apply(this,arguments);return UI.tdTab==='w'?h:
 // Speicher und Kennung stehen ganz oben im Skript (PJ_ID, pjLS, pjDb). Hier: Liste, Wechsel, Anlegen, leere Reise, Projektseite, Abgleich.
 // Liste (für alle Projekte): auszeit27_pjs = {id:{n:Name,f:Beginn,t:Ende,e:Etappen,cs:[Länder],b,bn,m:Medien,ts, del:gelöscht am (0 = zurückgeholt),dts, gone:endgültig weg}}
 Object.assign(IC,{usr2:'<circle cx="9" cy="8" r="3.5"/><path d="M2.5 20a6.5 6.5 0 0 1 13 0M16 4.6a3.5 3.5 0 0 1 0 6.8M18.5 14.2A6.5 6.5 0 0 1 21.5 20"/>'});
-const PJ_DAYS=30,PJ_RAW=window.localStorage;
+const PJ_DAYS=30,PJ_RAW={getItem:k=>SAFE.get(k),setItem:(k,v)=>SAFE.set(k,v),removeItem:k=>SAFE.del(k)};
 // ---------- Länder außerhalb Asiens: Währung, Mitte, Sprache, Vorwahl, Zeitzone ----------
 const PJ_CC=`AT|EUR|47.6,14.1|de|43|Vienna;BE|EUR|50.6,4.6|fr|32|Brussels;BG|EUR|42.7,25.5|bg|359|Sofia;HR|EUR|45.1,15.6|hr|385|Zagreb;CY|EUR|35,33|el|357|Asia/Nicosia;CZ|CZK|49.8,15.5|cs|420|Prague;DK|DKK|56,10|da|45|Copenhagen;DE|EUR|51.1,10.4|de|49|Berlin;EE|EUR|58.7,25.5|et|372|Tallinn;FI|EUR|64.5,26|fi|358|Helsinki;FR|EUR|46.6,2.4|fr|33|Paris;GR|EUR|39,22.5|el|30|Athens;HU|HUF|47.2,19.4|hu|36|Budapest;IS|ISK|64.9,-18.6|is|354|Atlantic/Reykjavik;IE|EUR|53.2,-8|en|353|Dublin;IT|EUR|42.8,12.5|it|39|Rome;LV|EUR|56.9,24.9|lv|371|Riga;LI|CHF|47.16,9.55|de|423|Vaduz;LT|EUR|55.3,23.9|lt|370|Vilnius;LU|EUR|49.8,6.1|fr|352|Luxembourg;MT|EUR|35.9,14.4|en|356|Malta;MC|EUR|43.74,7.42|fr|377|Monaco;NL|EUR|52.2,5.5|nl|31|Amsterdam;NO|NOK|64.5,12|no|47|Oslo;PL|PLN|52.1,19.4|pl|48|Warsaw;PT|EUR|39.6,-8|pt|351|Lisbon;RO|RON|45.9,25|ro|40|Bucharest;SK|EUR|48.7,19.7|sk|421|Bratislava;SI|EUR|46.1,14.8|sl|386|Ljubljana;ES|EUR|40.2,-3.6|es|34|Madrid;SE|SEK|62.8,16.7|sv|46|Stockholm;CH|CHF|46.8,8.2|de|41|Zurich;GB|GBP|54,-2.5|en|44|London;TR|TRY|39,35|tr|90|Istanbul;AL|ALL|41.1,20|sq|355|Tirane;ME|EUR|42.7,19.3|sr|382|Podgorica;BA|BAM|44.2,17.8|bs|387|Sarajevo;RS|RSD|44,20.8|sr|381|Belgrade;MK|MKD|41.6,21.7|mk|389|Skopje;XK|EUR|42.6,20.9|sq|383|Belgrade;AD|EUR|42.55,1.57|ca|376|Andorra;GE|GEL|42.2,43.5|ka|995|Asia/Tbilisi;US|USD|39.5,-98.4|en|1|;CA|CAD|56,-96|en|1|;MX|MXN|23.6,-102.5|es|52|;CR|CRC|9.7,-84.2|es|506|America/Costa_Rica;PA|USD|8.5,-80|es|507|America/Panama;CU|CUP|21.6,-79|es|53|America/Havana;DO|DOP|18.8,-70.2|es|1|America/Santo_Domingo;BR|BRL|-10.8,-53|pt|55|America/Sao_Paulo;AR|ARS|-35,-65|es|54|America/Argentina/Buenos_Aires;CL|CLP|-33.5,-71|es|56|America/Santiago;PE|PEN|-9.2,-74.5|es|51|America/Lima;CO|COP|4,-73|es|57|America/Bogota;EC|USD|-1.4,-78.4|es|593|America/Guayaquil;MA|MAD|31.9,-6.3|ar|212|Africa/Casablanca;TN|TND|34,9.5|ar|216|Africa/Tunis;EG|EGP|26.6,30|ar|20|Africa/Cairo;ZA|ZAR|-29,25|en|27|Africa/Johannesburg;NA|NAD|-22.2,17.2|en|264|Africa/Windhoek;KE|KES|0.5,37.9|sw|254|Africa/Nairobi;TZ|TZS|-6.3,34.8|sw|255|Africa/Dar_es_Salaam;MU|MUR|-20.3,57.6|en|230|Indian/Mauritius;SC|SCR|-4.7,55.5|en|248|Indian/Mahe;CV|CVE|15.1,-23.6|pt|238|Atlantic/Cape_Verde;AE|AED|24,54|ar|971|;OM|OMR|21,57|ar|968|Asia/Muscat;JO|JOD|31.2,36.5|ar|962|Asia/Amman;IL|ILS|31.4,35|he|972|Asia/Jerusalem;QA|QAR|25.3,51.2|ar|974|`;
 const PJ_BOX={NO:[57.9,4.5,71.3,31.2],SE:[55.3,11,69.1,24.2],FI:[59.7,20.5,70.1,31.6],DK:[54.5,8,57.8,15.2],IS:[63.3,-24.6,66.6,-13.5],IT:[36.6,6.6,47.1,18.6],ES:[35.9,-9.4,43.8,4.4],PT:[36.9,-9.6,42.2,-6.2],FR:[41.3,-5.2,51.1,9.6],GB:[49.8,-8.7,60.9,1.8],IE:[51.4,-10.5,55.4,-5.9],GR:[34.8,19.3,41.8,28.3],HR:[42.4,13.4,46.6,19.5],AT:[46.3,9.5,49.1,17.2],CH:[45.8,5.9,47.8,10.5],NL:[50.7,3.3,53.6,7.3],BE:[49.5,2.5,51.6,6.4],CZ:[48.5,12,51.1,18.9],PL:[49,14.1,54.9,24.2],HU:[45.7,16.1,48.6,22.9],TR:[35.8,25.6,42.2,44.9],DE:[47.2,5.8,55.1,15.1],US:[24.5,-125,49.4,-66.9],CA:[41.7,-141,70,-52.6],MX:[14.5,-117.2,32.8,-86.7],MA:[27.6,-13.2,36,-1],EG:[22,24.7,31.7,36.9],ZA:[-34.9,16.4,-22.1,32.9],BR:[-33.8,-74,5.3,-34.7],AR:[-55.1,-73.6,-21.7,-53.6],CL:[-55.9,-75.7,-17.5,-66.4]};
@@ -19323,7 +19338,7 @@ function pjSet(id){try{sessionStorage.setItem(PJ_A,id);PJ_RAW.setItem(PJ_A,id);s
 async function pjGo(id,neu){const p=pjLst()[id];if(!p||p.del||p.gone)return;if(id===PJ_ID)return pjPage();clearTimeout(PJ_T);pjTouch();pjBusy(neu?`${p.n} wird angelegt …`:`${p.n} wird geöffnet …`);UI.shBack=[];if(sheetOpen())closeSheet(true);await new Promise(r=>setTimeout(r,260));
  // eigene Änderungen noch hochladen, höchstens kurz warten
  try{const s=gsSt();if(gsOn()&&navigator.onLine!==false&&S&&(s.lt||0)>(s.ts||0)&&await gsGetKey()){GS.again=false;await Promise.race([gsRun('switch'),new Promise(r=>setTimeout(r,6000))])}}catch(e){}
- pjSet(id);location.replace(location.pathname)}
+ pjSet(id);SAFE.nav(()=>location.replace(location.pathname))}
 
 // ---------- Neues Projekt ----------
 const pjFl2=(l,h,c)=>`<label class="pjfl${c?' '+c:''}"><small>${l}</small>${h}</label>`;
@@ -19339,7 +19354,7 @@ const PJ_HERR='Den Startort hat die Suche nicht gefunden. Bitte anders schreiben
 function pjNew(){if(!UI.pjn||UI.pjn.ed){const d=new Date(nowD());d.setMonth(d.getMonth()+6);const h0=pjHome0();UI.pjn={n:'',f:iso(d),h0,h:h0.name,cs:[],pax:S?paxN():2,du:pjDuIds().length>0,chk:true,bud:false}}pjNewH()}
 function pjNewH(){const N=UI.pjn;const von=esc(pjNm()),B=S?(S.settings.budgetMode==='total'?S.settings.budgetTotal:S.settings.dailyBudget):null;const du=S?pjDuIds().length:0,own=S&&S.chkCustom&&S.chkCustom._g?S.chkCustom._g.length:0;
  const R=[];if(du)R.push(pjSwRow('du','doc','Reiseunterlagen',`${du} ${du===1?'Eintrag':'Einträge'} mit Dokumenten`,N.du));R.push(pjSwRow('chk','check','Checkliste',`${PJ_CHK.length} allgemeine Punkte${own?` und ${own} eigene`:''}, ohne Haken`,N.chk));if(B)R.push(pjSwRow('bud','wallet','Budget',`${eur(B)}${S.settings.budgetMode==='total'?'':' am Tag'} ${paxTxt()}`,N.bud));
- sheet(`<div class="sht">Neues Projekt</div>${pjForm(N)}${kcCard(`Aus „${von}“ übernehmen`,'',`<div class="kcrs">${R.join('')}</div>`)}<div id="pjMsg" class="zwht" role="alert"></div>${btns(`<button class="btn p" style="flex:1.4" data-a="pjMake">Anlegen</button>`,`<label class="btn" style="flex:1">${ic('ul',16)}Datei laden<input type="file" id="pjFi" accept=".json,application/json" hidden></label>`)}`);
+ sheet(`<div class="sht">Neues Projekt</div>${pjForm(N)}${kcCard(`Aus „${von}“ übernehmen`,'',`<div class="kcrs">${R.join('')}</div>`)}<div id="pjMsg" class="zwht" role="alert"></div>${btns(`<button class="btn p" style="flex:1.4" data-a="pjMake">Anlegen</button>`,`<label class="btn" style="flex:1">${ic('ul',16)}Datei laden<input type="file" id="pjFi" hidden></label>`)}`);
  rsHdr('plus','Neues Projekt',['eigene Route, Orte, Kosten und Fotos'],'',{f:'pjNewH',a:[]});const f=$('#pjFi');if(f)f.onchange=e=>{const x=e.target.files[0];if(x)pjFromFile(x)}}
 function pjCtySheet(){const N=UI.pjn;if(!N)return;const q=N.q||'';sheet(`<div class="sht">Land wählen</div><label class="shq lsq">${ic('search',16,2.2)}<input id="pjQ" type="search" value="${esc(q)}" placeholder="Land suchen …" autocomplete="off" enterkeyhint="search"></label><div id="pjCl">${pjCtyL(q)}</div>${btns(`<button class="btn p" style="flex:1" data-a="pjCtyOk">Fertig</button>`)}`);
  rsHdr('globe','Land wählen',['auch mehrere'],'',null);const i=$('#pjQ');if(i)i.oninput=()=>{N.q=i.value;$('#pjCl').innerHTML=pjCtyL(i.value)}}
@@ -19364,7 +19379,7 @@ async function pjMake(){pjRead();const N=UI.pjn;const n=String(N.n||'').trim();c
  try{if(N.du){o.du={};o.att={};for(const k of pjDuIds()){const x=JSON.parse(JSON.stringify(S.du[k]));o.du[k]=x;for(const a of (Array.isArray(x.att)?x.att:[])){const m=atAll()[a];if(!m)continue;o.att[a]=m;for(const q of ['A:'+a,'A:'+a+':t']){const v=await bkGet(q);if(v)docs.push([q,v])}}}if(S.nf)o.nf=JSON.parse(JSON.stringify(S.nf))}
   if(S&&S.fx)o.fx=S.fx;await pjStore(id,o,docs)}catch(e){pjKill(id);if(bt)bt.disabled=false;return msg('Anlegen ging nicht: '+(e.message||e))}
  UI.pjn=null;pjGo(id,1)}
-const pjKill=id=>{if(id===PJ0)return;try{Object.keys(PJ_RAW).filter(k=>k.endsWith('@'+id)).forEach(k=>PJ_RAW.removeItem(k));indexedDB.deleteDatabase(pjDb('auszeit27-docs',id));indexedDB.deleteDatabase(pjDb('auszeit27-sync',id))}catch(e){}};
+const pjKill=id=>{if(id===PJ0)return;try{SAFE.kill(id);indexedDB.deleteDatabase(pjDb('auszeit27-docs',id));indexedDB.deleteDatabase(pjDb('auszeit27-sync',id))}catch(e){}};
 
 // ---------- Sicherungsdatei als eigenes Projekt ----------
 async function pjReadFile(f){const o=JSON.parse(await f.text());if(!o||!Array.isArray(o.stages)||!Array.isArray(o.places))throw new Error('Keine Reisedaten');return o}
@@ -19403,7 +19418,7 @@ const pjTrashL=()=>{const L=pjLst();return Object.keys(L).filter(id=>L[id].del&&
 function pjDelAsk(){const p=pjLst()[PJ_ID];if(!p||PJ_ID===PJ0)return;sheet(`<div class="sht">Projekt löschen?</div><div class="zwht">„${esc(p.n)}“ verschwindet ${gsOn()?'auf allen verbundenen Geräten':'von diesem Gerät'}. ${PJ_DAYS} Tage lang lässt es sich unter Projekte › Gelöscht zurückholen.</div>${btns(`<button class="btn p" style="flex:1;background:var(--err);color:#fff" data-a="pjDelDo">Löschen</button>`,`<button class="btn" data-a="close">Abbrechen</button>`)}`);rsHdr('trash','Projekt löschen?',[esc(p.n)],'',null)}
 const pjMark=(id,o)=>{const L=pjLst();if(!L[id])return;L[id]=Object.assign({},L[id],{dts:Date.now()},o);pjPut(L)};
 async function pjDelDo(){const id=PJ_ID;if(id===PJ0)return;const n=pjNm();clearTimeout(PJ_T);pjMark(id,{del:Date.now()});pjBusy(`${n} wird gelöscht …`);UI.shBack=[];closeSheet(true);await new Promise(r=>setTimeout(r,260));try{if(gsOn()&&navigator.onLine!==false&&await gsGetKey())await Promise.race([gsRun('switch'),new Promise(r=>setTimeout(r,6000))])}catch(e){}
- const L=pjLst();const to=pjHas(PJ0)||!L[PJ0]?PJ0:PJ0;pjSet(to);try{sessionStorage.setItem('auszeit27_pjm',`„${n}“ gelöscht. Zurückholen geht unter Projekte › Gelöscht.`)}catch(e){}location.replace(location.pathname)}
+ const L=pjLst();const to=pjHas(PJ0)||!L[PJ0]?PJ0:PJ0;pjSet(to);try{sessionStorage.setItem('auszeit27_pjm',`„${n}“ gelöscht. Zurückholen geht unter Projekte › Gelöscht.`)}catch(e){}SAFE.nav(()=>location.replace(location.pathname))}
 function pjTrash(){const L=pjLst(),D=pjTrashL();if(!D.length)return pjSheet();sheet(`<div class="sht">Gelöscht</div>${D.map(id=>{const p=L[id],r=Math.max(1,Math.ceil(PJ_DAYS-(Date.now()-p.del)/864e5));return kcCard(esc(p.n),`<span class="kcm">noch ${r} ${r===1?'Tag':'Tage'}</span>`,`<div class="kcrs">${nwRow('undo','Zurückholen',[pjSpan(p.f,p.t),p.e?`${p.e} ${p.e===1?'Etappe':'Etappen'}`:'ohne Etappen'].join(' · '),`data-a="pjBack" data-k="${esc(id)}"`)}${`<div class="kcr">${kcRow(kcI('trash','er'),'Endgültig löschen','auch auf GitHub, nicht umkehrbar',`data-a="pjGone" data-k="${esc(id)}"`,null,'h')}</div>`}</div>`)}).join('')}`);
  rsHdr('trash','Gelöscht',[`${D.length} ${D.length===1?'Projekt':'Projekte'}`],'',{f:'pjTrash',a:[]})}
 function pjGoneAsk(id){const p=pjLst()[id];if(!p)return;sheet(`<div class="sht">Endgültig löschen?</div><div class="zwht">Route, Fotos, Dokumente und Kosten von „${esc(p.n)}“ werden ${gsOn()?'auf allen Geräten und im Abgleich':'auf diesem Gerät'} gelöscht. Das lässt sich nicht rückgängig machen.</div>${btns(`<button class="btn p" style="flex:1;background:var(--err);color:#fff" data-a="pjGoneDo" data-k="${esc(id)}">Endgültig löschen</button>`,`<button class="btn" data-a="shBack">Abbrechen</button>`)}`);rsHdr('trash','Endgültig löschen?',[esc(p.n)],'',null)}
@@ -19430,7 +19445,7 @@ render=(r0=>function(){const r=r0.apply(this,arguments);const n=$('#nav');if(S&&
 function pjLoadPage(err){const p=pjLst()[PJ_ID]||{};document.body.classList.remove('pgpop','pgk2');const R=[];if(err)R.push(nwRow('refresh','Noch einmal laden',esc(err),'data-a="pjLoad"'));
  $('#main').innerHTML=head(esc(p.n||'Projekt'),[pjSpan(p.f,p.t),err?'nicht geladen':'wird geladen …'].filter(Boolean))+kcCard('','',`<div class="kcrs">${err?R.join(''):`<div class="kcr"><div class="kcrt h"><span class="kci"><span class="spin"></span></span><span class="sp"><b>Stand der anderen Geräte wird geholt</b><small>einmalig, danach auch ohne Netz da</small></span></div></div>`}${nwRow('globe','Anderes Projekt öffnen','alle Projekte ansehen','data-a="pjOpen"')}</div>`);
  $('#nav').innerHTML='';$('#nav').classList.add('leer');$('#fab').hidden=true;if(!err&&!UI.pjL){UI.pjL=1;pjLoad()}}
-async function pjLoad(){UI.pjL=1;try{if(!gsOn())throw new Error('Dieses Gerät ist nicht mit dem Abgleich verbunden.');const key=await gsGetKey();if(!key){gsUnlockSheet();throw new Error('Abgleich ist gesperrt, bitte Passwort eingeben.')}const ok=await pjFetch(PJ_ID,gsCfg(),key);if(!ok)throw new Error('Auf GitHub liegt dazu noch nichts.');location.reload()}catch(e){pjLoadPage(e.message||String(e))}}
+async function pjLoad(){UI.pjL=1;try{if(!gsOn())throw new Error('Dieses Gerät ist nicht mit dem Abgleich verbunden.');const key=await gsGetKey();if(!key){gsUnlockSheet();throw new Error('Abgleich ist gesperrt, bitte Passwort eingeben.')}const ok=await pjFetch(PJ_ID,gsCfg(),key);if(!ok)throw new Error('Auf GitHub liegt dazu noch nichts.');SAFE.nav(()=>location.reload())}catch(e){pjLoadPage(e.message||String(e))}}
 
 // ---------- Abgleich der Projektliste ----------
 async function pjFetch(id,c,key){const d=await gsGet((id===PJ0?'':'p/'+id+'/')+'data.bin',c);if(!d)return false;const R=await gsUnpack(await gsDec(key,d.bytes));if(pjHas(id))return true;
@@ -19443,7 +19458,7 @@ async function pjSync(c,key){pjTouch();const g=await gsGet('projekte.bin',c);let
  if(!gsEq(M,R))try{await gsPut('projekte.bin',await gsEnc(key,await gsPack({v:1,L:M})),g?g.sha:null,'Projekte',c)}catch(e){if(!e.conflict)throw e}
  if(!gsEq(M,L))pjPut(M);
  for(const id of Object.keys(M)){const p=M[id];if(id===PJ_ID||p.del||p.gone||pjHas(id)||GS.nofetch&&GS.nofetch[id]>Date.now())continue;let ok=false;try{ok=await pjFetch(id,c,key)}catch(e){console.warn('Projekt laden',e)}if(ok&&id!==PJ0)setTimeout(()=>toast(`Neues Projekt: „${esc(p.n)}“ <button class="tb" data-a="pjGo" data-k="${esc(id)}">Öffnen</button>`,8000),1200);else if(!ok){GS.nofetch=GS.nofetch||{};GS.nofetch[id]=Date.now()+10*60e3}}
- pjPurge();while(GS.wipe&&GS.wipe.length){const id=GS.wipe.shift();try{await pjWipe(c,id)}catch(e){console.warn('Projekt aufräumen',e)}}const me=M[PJ_ID];if(PJ_ID!==PJ0&&me&&(me.del||me.gone)&&!UI.pjDel){UI.pjDel=1;setTimeout(()=>{pjSet(PJ0);try{sessionStorage.setItem('auszeit27_pjm',`„${me.n}“ wurde auf einem anderen Gerät gelöscht.`)}catch(e){}location.replace(location.pathname)},400)}}
+ pjPurge();while(GS.wipe&&GS.wipe.length){const id=GS.wipe.shift();try{await pjWipe(c,id)}catch(e){console.warn('Projekt aufräumen',e)}}const me=M[PJ_ID];if(PJ_ID!==PJ0&&me&&(me.del||me.gone)&&!UI.pjDel){UI.pjDel=1;setTimeout(()=>{pjSet(PJ0);try{sessionStorage.setItem('auszeit27_pjm',`„${me.n}“ wurde auf einem anderen Gerät gelöscht.`)}catch(e){}SAFE.nav(()=>location.replace(location.pathname))},400)}}
 // Ist ein zweites Projekt offen, wenn verbunden wird: die übrigen Projekte klären beim nächsten Öffnen, was gilt
 gsConnect=(g0=>async function(){const b=gsCfg();const r=await g0.apply(this,arguments);const a=gsCfg();if(a&&a.on&&!(b&&b.on&&b.repo===a.repo))Object.keys(pjLst()).forEach(id=>{if(id!==PJ_ID&&pjHas(id))try{PJ_RAW.setItem(pjKey(GS_ST,id),JSON.stringify({ask:1,lt:Date.now()}))}catch(e){}});return r})(gsConnect);
 gsRun=(g0=>async function(why){const s=gsOn()?gsSt():{};if(!s.ask||!S)return g0.apply(this,arguments);if(navigator.onLine===false||GS.busy)return;const c=gsCfg(),key=await gsGetKey();if(!key||sheetOpen())return;
@@ -19492,9 +19507,287 @@ function pjReplace(o){backupToday();const D=o._docs;delete o._docs;if(!Array.isA
 // Offline-Karten gibt es nur für die Asien-Reise: in anderen Projekten nicht von selbst laden
 omAuto=(o0=>async function(){if(PJ_ID!==PJ0&&!pjReg().asia)return;return o0.apply(this,arguments)})(omAuto);
 setTimeout(()=>{try{pjTouch();pjPurge();const m=sessionStorage.getItem('auszeit27_pjm');if(m){sessionStorage.removeItem('auszeit27_pjm');toast(esc(m),7000)}}catch(e){}},1200);
+// ==== 0.94_37 · Sicherheit: App-Sperre, verschlüsselte Sicherungsdatei, Übersicht ====
+// Der Tresor selbst (SAFE) steckt im Startteil der Seite. Hier: Datenbanken anbinden, Bedienung, Sicherungsdatei.
+bkPut=(p0=>async function(k,v){return p0(k,await SAFE.recPut(k,v))})(bkPut);
+bkGet=(g0=>async function(k){return SAFE.recOut(await g0(k))})(bkGet);
+gsKv=(g0=>async function(k){return SAFE.recOut(await g0(k))})(gsKv);
+gsKvSet=(s0=>async function(k,v){return s0(k,await SAFE.recPut(k,v,1))})(gsKvSet);
+pjDbPut=(p0=>async function(n,st,id,L){const M=[];for(const [k,v] of L)M.push([k,await SAFE.recPut(k,v,st==='kv')]);return p0(n,st,id,M)})(pjDbPut);
+SAFE.onErr=()=>toast('Speichern fehlgeschlagen: kein Platz auf dem Gerät.',7000);
+SAFE.onChange=k=>{if(k===pjKey(STORE))syncIn()};
+SAFE.onOpen=()=>{try{applyTheme();themeSync()}catch(e){}};
+setTimeout(()=>{if(SAFE.bad.some(k=>/state_v1/.test(k)))toast('Ein Teil der gespeicherten Daten ließ sich nicht öffnen. Die letzte Tagessicherung ist geladen.',9000);sfSos()},1200);
+
+// ---------- Notrufnummern für das Sperrbild (offen gespeichert, nur Ländername und Nummern) ----------
+function sfSos(){try{if(!SAFE.on){window.localStorage.removeItem('auszeit27_safesos');return}if(!S)return;const now=zkNowStage();const c0=now>=0?S.stages[now].country:null;const C=zkRouteC().filter(c=>NF[c]).sort((a,b)=>(b===c0)-(a===c0));
+  window.localStorage.setItem('auszeit27_safesos',JSON.stringify(C.map(c=>({n:country(c).name,f:country(c).flag||'',L:NF[c].n.map(x=>[x[0],x[1]])}))))}catch(e){console.warn('SOS-Liste',e)}}
+
+// ---------- Reiseunterlagen: vor dem Öffnen bestätigen, keine Vorschaubilder ----------
+const sfDu=id=>SAFE.on&&SAFE.du&&duOnly(id);
+atOpen=(f0=>async function(id){if(sfDu(id)&&!await SAFE.ask('Reiseunterlagen'))return;return f0.apply(this,arguments)})(atOpen);
+atHydrate=(f0=>function(root){if(SAFE.on&&SAFE.du)(root||document).querySelectorAll('[data-att]:not([data-atok])').forEach(e=>{if(duOnly(e.dataset.att))e.dataset.atok='1'});return f0.apply(this,arguments)})(atHydrate);
+
+// ---------- Bausteine ----------
+const sfOk=()=>!!(window.isSecureContext&&window.crypto&&crypto.subtle);
+const sfFld=(id,l,o={})=>`<label class="pjfl"><small>${l}</small><input id="${id}" type="password" autocomplete="${o.cur?'current-password':'new-password'}" placeholder="${o.ph||''}"></label>`;
+const sfRow=(i,t,s,r,a)=>`<div class="kcr">${a?kcRow(kcI(i),t,s,a,r,'h'):`<div class="kcrt h">${kcI(i)}<span class="sp"><b>${t}</b>${s?`<small>${s}</small>`:''}</span>${r||''}</div>`}</div>`;
+const sfSw=on=>`<span class="mlsw${on?' on':''}"><i></i></span>`;
+const sfMsg=t=>{const e=$('#sfMsg');if(e)e.textContent=t||''};
+// Passwort: mindestens 8 Zeichen und nicht nur Ziffern
+const sfPw=(a,b)=>a.length<8?'Bitte mindestens 8 Zeichen.':/^\d+$/.test(a)?'Nur Ziffern sind zu leicht zu erraten. Nimm Buchstaben dazu.':/^(.)\1+$/.test(a)?'Bitte ein anderes Passwort.':a!==b?'Die beiden Eingaben sind verschieden.':'';
+const sfT=t=>t<0?'nur beim Start':t===0?'sofort':t===1?'nach 1 Minute':`nach ${t} Minuten`;
+const sfPg=()=>{const t=ezTop();if(t.k==='settings'){UI.keepY=true;render()}};
+const sfWarn=()=>gsOn()?'':' Der Abgleich ist auf diesem Gerät aus: Leg vorher eine Sicherungsdatei an.';
+
+// ---------- Einrichten ----------
+function sfNew(){if(!sfOk())return toast('Die App-Sperre geht nur über die normale Internetadresse der App.',6000);
+ sheet(`<div class="sht">App-Sperre</div>${kcCard('Passwort','',`${sfFld('sfP1','Passwort',{ph:'mindestens 8 Zeichen'})}${sfFld('sfP2','Wiederholen')}`)}<div id="sfMsg" class="zwht er" role="alert"></div>${kcCard('Was dann passiert','',`<div class="kcrs">${sfRow('lock','Daten verschlüsselt','Reise, Chats, Zugänge, Dokumente und Sicherungen')}${sfRow('clock','Sperrt sich selbst',sfT(5)+' im Hintergrund, später einstellbar')}${sfRow('alert','Notruf bleibt offen','SOS geht auch ohne Entsperren')}</div>`)}<div class="zwht">Der Fingerabdruck kommt im nächsten Schritt dazu. Das Passwort kann niemand zurücksetzen, leg es in euren Passwort-Manager.${sfWarn()}</div>${btns('<button class="btn p" style="flex:1" data-a="sfOn">Einschalten</button>')}`);
+ rsHdr('shield','App-Sperre',['nur für dieses Gerät'],'',{f:'sfNew',a:[]})}
+const sfBusy=t=>{let b=document.getElementById('pjb');if(!b){b=document.createElement('div');b.id='pjb';b.setAttribute('role','status');document.body.appendChild(b)}b.innerHTML=`<span class="spin"></span><b>${t}</b><span id="sfPr"></span><small>Bitte die App geöffnet lassen.</small>`;return (i,n)=>{const e=document.getElementById('sfPr');if(e)e.textContent=n>20?`${i} von ${n}`:''}};
+const sfBusyX=()=>{const b=document.getElementById('pjb');if(b)b.remove()};
+// Abgleich anhalten, solange umgestellt wird
+async function sfHold(fn){for(let i=0;GS.busy&&i<100;i++)await new Promise(r=>setTimeout(r,200));GS.busy=true;try{return await fn()}finally{GS.busy=false}}
+async function sfOn(){const a=($('#sfP1')||{}).value||'',b=($('#sfP2')||{}).value||'';const m=sfPw(a,b);if(m)return sfMsg(m);const pr=sfBusy('Daten werden verschlüsselt …');
+ try{save();await sfHold(()=>SAFE.enable(a,pr))}catch(e){sfBusyX();return sfMsg('Einschalten ging nicht: '+(e.message||e)+'. Es wurde nichts geändert.')}
+ AT_URL_clear();sfSos();sfBusyX();sfPg();if(await SAFE.fpHas())sfFpS(1);else{UI.shBack=[];sfMan();toast('App-Sperre ist an.')}}
+const AT_URL_clear=()=>{try{Object.keys(AT_URL).forEach(k=>{if(duOnly(k)){URL.revokeObjectURL(AT_URL[k]);delete AT_URL[k]}})}catch(e){}};
+function sfFpS(neu){UI.shBack=[];sheet(`<div class="sht">Fingerabdruck</div><div class="sffp"><span>${sfFpI(44)}</span><b>${neu?'App-Sperre ist an':'Fingerabdruck hinzufügen'}</b><small>Zum Entsperren reicht dann der Finger, sonst das Passwort.</small></div><div class="zwht">Das Handy legt dafür einen Passkey an und fragt eventuell zweimal. Wähl als Speicherort den Google Passwortmanager, manche anderen sind dafür nicht geeignet.</div><div id="sfMsg" class="zwht er" role="alert"></div>${btns('<button class="btn p" style="flex:1.4" data-a="sfFp">Hinzufügen</button>',`<button class="btn" style="flex:1" data-a="close">${neu?'Nur Passwort':'Abbrechen'}</button>`)}`);
+ rsHdr('shield','Fingerabdruck',['oder Gesicht, wie am Handy eingestellt'],'',null)}
+const sfFpI=n=>`<svg width="${n}" height="${n}" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">${IC.fing}</svg>`;
+if(!IC.mic)IC.mic='<rect x="9" y="2" width="6" height="12" rx="3"/><path d="M5 10a7 7 0 0 0 14 0M12 17v5"/>';
+IC.fing='<path d="M12 11c0 3.500-.6 6-1.800 8.500M8.500 20c1-2 1.500-4.500 1.500-8a2 2 0 0 1 4 0c0 1.500 0 3-.2 4.500M5.500 17.500C6.300 15.700 6.500 14 6.500 12a5.500 5.500 0 0 1 11 0c0 1.800-.1 3.500-.4 5M3.800 13.500c0-.5.1-1 .1-1.500a8 8 0 0 1 14.500-4.600M20 11.500c0 1.300 0 2.500-.2 3.800M13.300 20.500c.3-.8.5-1.600.7-2.400"/>';
+async function sfFp(){sfMsg('');const b=$('#sheet [data-a=sfFp]');if(b)b.disabled=true;SAFE.hold=1;try{await SAFE.fpAdd();sfPg();UI.shBack=[];sfMan();toast('Fingerabdruck ist eingerichtet.')}catch(e){sfMsg(e&&e.name==='NotAllowedError'?'Abgebrochen oder nicht erkannt. Noch einmal versuchen?':e&&e.prf?e.message:'Das ging nicht: '+(e&&e.message||e));if(b)b.disabled=false}finally{setTimeout(()=>{SAFE.hold=0},1500)}}
+
+// ---------- Verwalten ----------
+function sfMan(){if(!SAFE.on)return sfNew();const T=[[0,'Sofort'],[1,'1 Min.'],[5,'5 Min.'],[15,'15 Min.'],[-1,'Start']];
+ sheet(`<div class="sht">App-Sperre</div>${kcCard('Entsperren','',`<div class="kcrs">${sfRow('fing','Fingerabdruck',SAFE.fp?'oder Gesicht, wie am Handy eingestellt':'nicht eingerichtet',sfSw(SAFE.fp),'data-a="sfFpT"')}${sfRow('key','Passwort ändern','gilt nur für dieses Gerät',null,'data-a="sfPwS"')}</div>`)}
+ ${kcCard('Sperren','',`<div class="sfseg"><div class="seg">${T.map(([k,l])=>`<button class="${SAFE.t===k?'on':''}" data-a="sfTm" data-k="${k}">${l}</button>`).join('')}</div><small>${SAFE.t<0?'Nur wenn die App neu startet.':SAFE.t===0?'Sobald du die App verlässt.':`Wenn die App ${SAFE.t===1?'1 Minute':SAFE.t+' Minuten'} im Hintergrund war.`}</small></div><div class="kcrs sfln">${sfRow('lock','Jetzt sperren','','','data-a="sfLock"')}</div>`)}
+ ${kcCard('Besonders geschützt','',`<div class="kcrs">${sfRow('pass','Reiseunterlagen','vor dem Öffnen noch einmal bestätigen',sfSw(SAFE.du),'data-a="sfDuT"')}</div>`)}
+ ${kcCard('','',`<div class="kcrs">${sfRow('x','App-Sperre ausschalten','Daten liegen dann wieder offen auf dem Gerät',null,'data-a="sfOffS"')}</div>`)}<div class="zwht">Eine Bestätigung gilt 2 Minuten.</div>`);
+ rsHdr('shield','App-Sperre',[['an',SAFE.fp?'Fingerabdruck':'Passwort',sfT(SAFE.t)].join(' · ')],'',{f:'sfMan',a:[]})}
+function sfPwS(){sheet(`<div class="sht">Passwort ändern</div>${kcCard('','',`${sfFld('sfP0','Bisheriges Passwort',{cur:1})}${sfFld('sfP1','Neues Passwort',{ph:'mindestens 8 Zeichen'})}${sfFld('sfP2','Wiederholen')}`)}<div id="sfMsg" class="zwht er" role="alert"></div>${btns('<button class="btn p" style="flex:1" data-a="sfPwD">Ändern</button>')}`);rsHdr('key','Passwort ändern',['für die App-Sperre'],'',{f:'sfPwS',a:[]})}
+async function sfPwD(){const v=i=>($('#'+i)||{}).value||'';const m=sfPw(v('sfP1'),v('sfP2'));if(m)return sfMsg(m);const b=$('#sheet [data-a=sfPwD]');if(b)b.disabled=true;try{await SAFE.pwTest(v('sfP0'));await SAFE.pwSet(v('sfP1'));if(!shBackDo())closeSheet();toast('Passwort geändert.')}catch(e){sfMsg(e.pw?'Das bisherige Passwort stimmt nicht.':e.message||e);if(b)b.disabled=false}}
+function sfOffS(){sheet(`<div class="sht">App-Sperre ausschalten</div><div class="zwht">Reise, Chats, Zugänge und Dokumente liegen danach wieder unverschlüsselt auf diesem Gerät. Es geht nichts verloren.</div><div id="sfMsg" class="zwht er" role="alert"></div>${btns('<button class="btn p" style="flex:1.2;background:var(--err);border-color:var(--err)" data-a="sfOff">Ausschalten</button>','<button class="btn" style="flex:1" data-a="close">Abbrechen</button>')}`);rsHdr('shield','App-Sperre ausschalten',['nur auf diesem Gerät'],'',{f:'sfOffS',a:[]})}
+async function sfOff(hart){if(!await SAFE.ask('App-Sperre ausschalten',1))return;const pr=sfBusy('Daten werden entschlüsselt …');try{await sfHold(()=>SAFE.disable(pr,hart));sfSos();sfBusyX();UI.shBack=[];closeSheet();sfPg();toast('App-Sperre ist aus.')}
+ catch(e){sfBusyX();if(e.n){sfMsg(e.message+' Die Sperre ist noch an.');const b=$('#sheet [data-a=sfOff]');if(b){b.textContent='Trotzdem ausschalten';b.dataset.k='1'}}else sfMsg('Ausschalten ging nicht: '+(e.message||e))}}
+
+// ---------- Sicherungsdatei: nur mit Passwort ----------
+// Aufbau: „AUSZEIT1“ · 1 Byte gepackt · 4 Byte Runden · 16 Byte Salz · 12 Byte IV · AES-256-GCM (Kopf ist mitgeprüft)
+const SX_M='AUSZEIT1',SX_H=41;
+const sxHead=u=>u.length>SX_H&&new TextDecoder().decode(u.subarray(0,8))===SX_M;
+async function sxPack(txt,pw){let u=new TextEncoder().encode(txt),z=0;if(typeof CompressionStream!=='undefined'){u=await SAFE.pipe(u,CompressionStream);z=1}const h=new Uint8Array(SX_H);h.set(new TextEncoder().encode(SX_M));h[8]=z;new DataView(h.buffer).setUint32(9,SAFE.ITER);h.set(SAFE.rnd(28),13);
+ const k=await SAFE.kPw(pw,h.slice(13,29),SAFE.ITER);const c=await crypto.subtle.encrypt({name:'AES-GCM',iv:h.slice(29,41),additionalData:h},k,u);return new Blob([h,c],{type:'application/octet-stream'})}
+async function sxOpen(u,pw){const h=u.slice(0,SX_H),it=new DataView(h.buffer).getUint32(9);if(it<1e5||it>5e6)throw new Error('Die Datei ist beschädigt.');const k=await SAFE.kPw(pw,h.slice(13,29),it);let p;try{p=new Uint8Array(await crypto.subtle.decrypt({name:'AES-GCM',iv:h.slice(29,41),additionalData:h},k,u.subarray(SX_H)))}catch(e){throw Object.assign(new Error('Das Passwort stimmt nicht, oder die Datei ist beschädigt.'),{pw:1})}return new TextDecoder().decode(h[8]?await SAFE.pipe(p,DecompressionStream):p)}
+// alles, was in die Datei gehört, als Objekt
+async function sxObj(du){UI.sxDu=du;let D;try{D=await bkDocsAll()}finally{UI.sxDu=0}const o=Object.assign({},S,{pj:Object.assign({id:PJ_ID,n:pjNm()},S.pj||{})});if(D.n)o._docs=D.docs;return {o,D}}
+const sxDuN=()=>{try{return Object.keys(S.att||{}).filter(id=>duOnly(id)&&atKnown('A:'+id)).length}catch(e){return 0}};
+doExport=function(){if(!sfOk())return toast('Das Sichern geht nur über die normale Internetadresse der App.',6000);UI.sxI=sxDuN()>0;sxSheet()};
+function sxSheet(){const n=sxDuN(),v=i=>esc(($('#'+i)||{}).value||'');const keep=[v('sfP1'),v('sfP2')];const st=S.stages.filter(x=>!x.gap).length,at=Object.keys(S.att||{}).filter(id=>!duOnly(id)).length;
+ sheet(`<div class="sht">Reise sichern</div>${kcCard('Passwort für die Datei','',`${sfFld('sfP1','Passwort',{ph:'mindestens 8 Zeichen'})}${sfFld('sfP2','Wiederholen')}`)}<div id="sfMsg" class="zwht er" role="alert"></div>
+ ${kcCard('Inhalt','',`<div class="kcrs">${sfRow('route','Reise und Buchungen',[`${st} ${st===1?'Etappe':'Etappen'}`,`${S.places.length} Orte`,at?`${at} ${at===1?'Dokument':'Dokumente'}`:''].filter(Boolean).join(' · '),`<span class="pjok">${ic('check',17,2.6)}</span>`)}${n?sfRow('pass','Reiseunterlagen',`Pass, Versicherung, Visum · ${n} ${n===1?'Dokument':'Dokumente'}`,sfSw(UI.sxI),'data-a="sxDu"'):''}</div>`)}
+ <div class="zwht">Ohne das Passwort lässt sich die Datei nicht mehr öffnen, leg es in euren Passwort-Manager. Fotos und Videos sind nicht dabei${gsOn()?', sie liegen im Abgleich':''}.</div>${btns('<button class="btn p" style="flex:1" data-a="sxGo">Verschlüsselt sichern</button>')}`);
+ if(keep[0]||keep[1])['sfP1','sfP2'].forEach((i,k)=>{const e=$('#'+i);if(e){const t=document.createElement('textarea');t.innerHTML=keep[k];e.value=t.value}});rsHdr('dl','Reise sichern',[esc(pjNm())],'',{f:'sxSheet',a:[]})}
+async function sxGo(){const a=($('#sfP1')||{}).value||'',b=($('#sfP2')||{}).value||'';const m=sfPw(a,b);if(m)return sfMsg(m);if(!await SAFE.ask('Reise sichern'))return;sfMsg('');sfBusy('Sicherung wird erstellt …');
+ try{const {o}=await sxObj(UI.sxI);const f=await sxPack(JSON.stringify(o),a);const u=URL.createObjectURL(f);const l=document.createElement('a');l.href=u;l.download=`${PJ_ID===PJ0?'Auszeit2027':pjFn()}_Sicherung_${iso(nowD())}.auszeit`;document.body.appendChild(l);l.click();l.remove();setTimeout(()=>URL.revokeObjectURL(u),60000);
+  sfBusyX();closeSheet();toast(`Verschlüsselt gespeichert · ${(f.size/1048576).toLocaleString('de-DE',{maximumFractionDigits:1})} MB. Die Datei liegt bei den Downloads.`,6000)}
+ catch(e){sfBusyX();sfMsg('Sichern ging nicht: '+(e.message||e))}}
+// Laden: verschlüsselte Datei erst öffnen, alte .json-Dateien wie bisher
+let SX_L=null;
+async function sxIs(f){try{return !!(f&&f.slice&&sxHead(new Uint8Array(await f.slice(0,64).arrayBuffer())))}catch(e){return false}}
+function sxAsk(f,fn){SX_L={f,fn};sheet(`<div class="sht">Datei öffnen</div>${kcCard('','',sfFld('sfP0','Passwort der Datei',{cur:1}))}<div id="sfMsg" class="zwht er" role="alert"></div>${btns('<button class="btn p" style="flex:1" data-a="sxOp">Öffnen</button>')}`);rsHdr('lock','Datei öffnen',[esc(String(f.name||'Sicherungsdatei'))],'',null)}
+async function sxOp(){const L=SX_L,p=($('#sfP0')||{}).value||'';if(!L)return;if(!p)return sfMsg('Bitte das Passwort eingeben.');const b=$('#sheet [data-a=sxOp]');if(b){b.disabled=true;b.innerHTML='<span class="spin"></span>Öffne …'}
+ try{const t=await sxOpen(new Uint8Array(await L.f.arrayBuffer()),p);SX_L=null;const T={name:L.f.name,text:async()=>t};await L.fn(T)}catch(e){sfMsg(e.message||e);if(b){b.disabled=false;b.textContent='Öffnen'}}}
+const sxWrap=f0=>async function(f,...a){if(!a.length&&await sxIs(f))return sxAsk(f,T=>f0.call(this,T));return f0.apply(this,arguments)};
+nwImport=sxWrap(nwImport);pjFromFile=sxWrap(pjFromFile);
+
+// ---------- Seite „Sicherheit“ in den Einstellungen ----------
+EZG.splice(EZG.findIndex(g=>g.k==='abg'),0,{k:'sic',t:'Sicherheit',ic:'shield',secs:['Auf diesem Gerät','Unterwegs und in der Cloud','Prüfen'],c:1,d:'App-Sperre, Verschlüsselung und was wohin geht'});
+const sfDevN=()=>{try{const D=devCache();return D&&D.L?Object.keys(D.L).length:0}catch(e){return 0}};
+function sfSet(){const r=(icn,t,v,s,a)=>`<${a?'button':'div'} class="row" style="align-items:flex-start" ${a||''}><div class="ic0">${ic(icn,17)}</div><div class="sp"><div style="display:flex;align-items:baseline;gap:10px"><div class="tt sp">${t}</div>${v?`<span class="small" style="color:var(--ink);font-weight:500;white-space:nowrap">${v}</span>`:''}</div>${s?`<div class="ss wrap" style="margin-top:3px">${s}</div>`:''}</div>${a?`<span class="chev" style="padding-top:2px">${ic('chev',16)}</span>`:''}</${a?'button':'div'}>`;
+ const on=SAFE.on,g=gsOn(),n=sfDevN();
+ return `<div class="sec">Auf diesem Gerät</div><div class="card">${r('fing','App-Sperre',on?'an':'aus',on?`${SAFE.fp?'Fingerabdruck oder Passwort':'Passwort'} · ${sfT(SAFE.t)}`:'Fingerabdruck oder Passwort beim Öffnen','data-a="sfOpen"')}${r('lock','Gespeicherte Daten',on?'verschlüsselt':'offen',on?'Reise, Chats, Zugänge, Dokumente und Sicherungen. Fotos und Karten bleiben unverschlüsselt.':'nur durch die Displaysperre geschützt. Die App-Sperre verschlüsselt sie.')}${on?r('pass','Reiseunterlagen',SAFE.du?'mit Bestätigung':'offen',SAFE.du?'fragen vor dem Öffnen noch einmal nach':'öffnen ohne weitere Nachfrage','data-a="sfOpen"'):''}</div>
+ <div class="sec">Unterwegs und in der Cloud</div><div class="card">${r('refresh','Abgleich',g?'verschlüsselt':'aus',g?'Alles wird vor dem Hochladen auf diesem Gerät verschlüsselt, GitHub kann es nicht lesen':'zwischen euren Geräten, wird vor dem Hochladen verschlüsselt','data-a="ezOpen" data-k="abg"')}${g&&n?r('phone','Geräte mit Zugang',String(n),'ansehen und entfernen','data-a="ezOpen" data-k="abg"'):''}${r('dl','Sicherungsdatei','nur mit Passwort','Reise als verschlüsselte Datei speichern','data-a="export"')}</div>
+ <div class="sec">Prüfen</div><div class="card">${r('info','Was geht wohin?','','Claude, Google, Wetter, Karten und Abgleich','data-a="sfWoh"')}</div>`}
+ezExtra=(e0=>function(h){h=e0.apply(this,arguments);try{if(typeof h==='string'&&!h.includes('data-a="sfWoh"'))h=h.replace('<div class="sec">Daten</div>',sfSet()+'<div class="sec">Daten</div>')}catch(e){console.warn('Sicherheit',e)}return h})(ezExtra);
+ezSum=(e0=>function(P,g){if(g.k!=='sic')return e0.apply(this,arguments);return [SAFE.on?'Sperre an':'Sperre aus',SAFE.on?`${SAFE.fp?'Fingerabdruck':'Passwort'} · Daten verschlüsselt · Sicherungsdatei mit Passwort`:'App-Sperre einrichten · Sicherungsdatei mit Passwort']})(ezSum);
+function sfWoh(){const R=(i,t,s)=>sfRow(i,t,s);
+ sheet(`<div class="sht">Was geht wohin?</div>${kcCard('Nur für euch lesbar','',`<div class="kcrs">${R('refresh','GitHub · Abgleich','Reise, Chats, Dokumente und Fotos, vorher auf dem Gerät verschlüsselt'+(gsOn()?'':' · zurzeit aus'))}</div>`)}
+ ${kcCard('KI und Suche','',`<div class="kcrs">${R('spark','Claude','eure Fragen mit Reiseplan, Daten, Unterkünften und Preisen. Fotos und Belege nur, wenn du sie einlesen oder übersetzen lässt')}${R('search','Google Maps','Suchbegriff und Gegend, dazu lädt die App ihre Schrift von Google')}${R('star','Tripadvisor','Name und Lage des Lokals · nur mit Schlüssel')}${R('wallet','Preis-Dienst','Hotel oder Strecke, Reisedaten und Personenzahl. Er läuft in eurem Cloudflare-Konto und fragt Google über SerpApi und Tripadvisor über Xotelo')}${R('mic','Spracheingabe','die Aufnahme, an die Spracherkennung des Browsers (bei Chrome Google)')}</div>`)}
+ ${kcCard('Karten und Daten','',`<div class="kcrs">${R('map','Karten','der Ausschnitt, den du ansiehst · OpenStreetMap, Esri')}${R('trf','Adressen und Strecken','Suchbegriff, Start und Ziel · OpenStreetMap, Photon, Valhalla, Overpass')}${R('sun','Wetter','Lage der Etappen · Open-Meteo')}${R('globe','Land und Orte','Ortsname oder Land · Wikipedia, Auswärtiges Amt, Wechselkurse')}${R('link','Geteilte Links','der Link selbst, manchmal über einen fremden Lesedienst wie r.jina.ai')}</div>`)}
+ <div class="zwht">Passkopien und andere Dokumente gehen nur verschlüsselt in den Abgleich, außer du lässt sie von Claude einlesen. Alle genannten Dienste sehen technisch bedingt die Internetadresse des Handys.</div>`);
+ rsHdr('info','Was geht wohin?',['wer welche Daten bekommt'],'',{f:'sfWoh',a:[]})}
+
+// ---------- App weitergeben und installieren ----------
+const apUrl=()=>location.origin+location.pathname.replace(/index\.html$/,'');
+const apSolo=()=>{try{return matchMedia('(display-mode: standalone)').matches||navigator.standalone===true}catch(e){return false}};
+const apIos=()=>/iPhone|iPad|iPod/.test(navigator.userAgent)||/Macintosh/.test(navigator.userAgent)&&navigator.maxTouchPoints>1;
+const apTxt=()=>`Unsere Reise-App zum Installieren:\n${apUrl()}\n\nAndroid: Link in Chrome öffnen und auf „App installieren“ tippen.\niPhone: Link in Safari öffnen, dann Teilen › „Zum Home-Bildschirm“.`;
+function apShare(){sheet(`<div class="sht">App weitergeben</div>${kcCard('Link zur App','',`<div class="kcrs">${sfRow('link',esc(apUrl().replace(/^https?:\/\//,'').replace(/\/$/,'')),'antippen zum Kopieren','',`data-a="copyTxt" data-k="${esc(apUrl())}"`)}</div>`)}${kcCard('So kommt die Reise dazu','',`<div class="kcrs">${sfRow('refresh','Euer eigenes Gerät','mit dem Abgleich verbinden, Schritt für Schritt',null,'data-a="devGuide"')}${sfRow('dl','Jemand anderes','Sicherungsdatei schicken, das Passwort getrennt davon nennen',null,'data-a="apFile"')}</div>`)}<div class="zwht">Der Link öffnet eine leere App. Reisedaten und Zugänge stecken nicht darin.</div>${btns(`<button class="btn p" style="flex:1" data-a="apSend">${ic('ul',16)}Link senden</button>`)}`);
+ rsHdr('link','App weitergeben',['Link zum Installieren'],'',{f:'apShare',a:[]})}
+async function apSend(){const t=apTxt();try{if(navigator.share){await navigator.share({title:'Reise-App',text:t});return}}catch(e){if(e&&e.name==='AbortError')return}try{await navigator.clipboard.writeText(t);toast('Text mit Link kopiert.')}catch(e){toast(esc(apUrl()),8000)}}
+async function apInst(){const e=SAFE.bip;if(e){SAFE.bip=null;try{e.prompt();const r=await e.userChoice;if(r&&r.outcome==='accepted')return;}catch(x){}}
+ const L=apIos()?[['ul','Teilen antippen','das Quadrat mit Pfeil, in Safari'],['plus','„Zum Home-Bildschirm“','eventuell etwas nach unten blättern'],['check','Vom Home-Bildschirm öffnen','erst dort die Reise holen, Safari speichert getrennt']]:[['more','Menü des Browsers öffnen','die drei Punkte in Chrome'],['dl','„App installieren“','manchmal „Zum Startbildschirm hinzufügen“'],['check','Neu öffnen','über das Symbol auf dem Startbildschirm']];
+ sheet(`<div class="sht">App installieren</div>${kcCard('','',`<div class="kcrs">${L.map(x=>sfRow(...x)).join('')}</div>`)}`);rsHdr('dl','App installieren',[apIos()?'iPhone und iPad':'Android und PC'],'',null)}
+devSection=(d0=>function(){const h=d0.apply(this,arguments);return h+`<div class="card dvl" style="margin-top:12px">${row({icn:'link',t:'App weitergeben',s:'Link zum Installieren schicken',a:'data-a="apShare"'})}</div>`})(devSection);
+emptyState=(e0=>function(){const r=e0.apply(this,arguments);if(PJ_ID===PJ0&&!apSolo()){const c=document.querySelector('#main .kcc');if(c)c.insertAdjacentHTML('beforebegin',kcCard('App installieren','',`<div class="kcrs">${nwRow('dl','Auf den Startbildschirm','empfohlen · eigenes Symbol, geht auch ohne Netz','data-a="apInst"')}</div>`))}return r})(emptyState);
+window.addEventListener('appinstalled',()=>{SAFE.bip=null;if(!ready()&&PJ_ID===PJ0&&!sheetOpen())emptyState()});
+
+// ---------- Einrichtungsassistent ----------
+WZ.splice(1,0,{k:'sfl',t:'App-Sperre',ic:'shield',opt:1,s:'Fingerabdruck oder Passwort, Daten verschlüsselt',cfg:()=>SAFE.on,v:()=>SAFE.on?'an':'optional'});
+wzBody=(w0=>function(P,x){if(x.k!=='sfl')return w0.apply(this,arguments);return `<div class="mut wztx">Optional. Die App öffnet sich dann nur mit Fingerabdruck oder Passwort, und die Daten liegen verschlüsselt auf diesem Gerät. Der Notruf bleibt ohne Entsperren erreichbar.</div><div class="card">${ezRow('fing','App-Sperre',SAFE.on?'an':'aus',SAFE.on?`${SAFE.fp?'Fingerabdruck oder Passwort':'Passwort'} · ${sfT(SAFE.t)}`:'jetzt einrichten','data-a="sfOpen"')}</div>`})(wzBody);
+
+Object.assign(window.KIA,{
+ sfOpen:()=>SAFE.on?sfMan():sfNew(),sfOn:()=>sfOn(),sfFp:()=>sfFp(),
+ sfFpT:async()=>{if(!SAFE.fp){if(!await SAFE.fpHas())return toast('Auf diesem Gerät ist kein Fingerabdruck eingerichtet.',5000);return sfFpS()}if(!await SAFE.ask('Fingerabdruck entfernen'))return;await SAFE.fpDel();sfMan();sfPg();toast('Fingerabdruck entfernt. Der Passkey liegt noch im Passwortmanager und kann dort weg.',7000)},
+ sfPwS:()=>sfPwS(),sfPwD:()=>sfPwD(),sfTm:async el=>{await SAFE.cfg('t',+el.dataset.k);sfMan();sfPg()},sfLock:()=>{closeSheet();setTimeout(()=>SAFE.lock(),250)},
+ sfDuT:async()=>{if(SAFE.du&&!await SAFE.ask('Reiseunterlagen',1))return;await SAFE.cfg('du',SAFE.du?0:1);AT_URL_clear();sfMan();sfPg()},
+ sfOffS:()=>sfOffS(),sfOff:el=>sfOff(el.dataset.k==='1'),sfWoh:()=>sfWoh(),
+ apShare:()=>apShare(),apSend:()=>apSend(),apInst:()=>apInst(),apFile:()=>{if(!sfOk())return toast('Das Sichern geht nur über die normale Internetadresse der App.',6000);UI.sxI=false;sxSheet()},
+ sxDu:()=>{UI.sxI=!UI.sxI;sxSheet()},sxGo:()=>sxGo(),sxOp:()=>sxOp()});
+document.addEventListener('keydown',e=>{if(e.key!=='Enter'||!e.target||!/^sfP[012]$/.test(e.target.id))return;const L=[...document.querySelectorAll('#sheet .pjfl input')];const i=L.indexOf(e.target);e.preventDefault();if(i<L.length-1)return L[i+1].focus();const b=document.querySelector('#sheet .fbtn .btn.p');if(b)b.click()});
 // ==== /MODUL ui99.js ====
 // ---------- Start ----------
 applyTheme();
 (function start(){let raw=null;try{raw=pjLS.getItem(STORE)}catch(e){}
  if(raw){load();UI.raw=raw;render();navInit();setTimeout(()=>{loadFx().then(()=>{}).catch(()=>{})},800);setTimeout(shareIn,/[?&]shared=/.test(location.search)?30:400);verNews();setTimeout(rateAllAuto,2500);setTimeout(()=>{try{remAuto()}catch(e){}},1600);setTimeout(()=>{entryAuto().catch(()=>{})},7000)}else{S=null;emptyState()}pwaInit()})();
+</script>
+<script id="bootjs">
+/* ===================== START UND TRESOR =====================
+   Läuft vor der App. Ist die App-Sperre an, liegen Reise, Chats, Zugänge, Dokumente und Sicherungen verschlüsselt
+   auf dem Gerät (AES-256-GCM). Der Datenschlüssel ist zufällig und selbst nur verpackt gespeichert: einmal mit dem
+   Passwort (PBKDF2) und, wenn eingerichtet, mit dem Fingerabdruck (WebAuthn, Erweiterung PRF). Die App startet erst,
+   wenn er ausgepackt ist. Verschlüsselte Einträge heißen „auszeit27_x:<Schlüssel>“, damit ältere Versionen sie nie
+   lesen oder überschreiben. Fotos und Kartenkacheln bleiben unverschlüsselt.
+   ============================================================ */
+var SAFE=(()=>{
+ const LS=window.localStorage,K='auszeit27_safe',X='auszeit27_x:',ITER=600000;
+ const SENS=new Set(['auszeit2027_state_v1','auszeit2027_bak_v2'].concat('gs gsk akey gkey pxurl pxtok takey achat achats rgeo hmgeo cngeo cnhubs latc lsrec rsrec v2wx v2later nxhide devs'.split(' ').map(k=>'auszeit27_'+k)));
+ let M=null,DK=null,MEM=new Map(),okAt=0,hid=0,shown=false,runDone=false,nBad=0;const PEND=new Map(),DONE=new Map(),FAIL=new Map();
+ const te=new TextEncoder(),td=new TextDecoder(),sub=()=>crypto.subtle;
+ const b64=u=>{let s='';for(let i=0;i<u.length;i+=0x8000)s+=String.fromCharCode.apply(null,u.subarray(i,i+0x8000));return btoa(s)};
+ const un64=b=>{const s=atob(b),u=new Uint8Array(s.length);for(let i=0;i<s.length;i++)u[i]=s.charCodeAt(i);return u};
+ const rnd=n=>crypto.getRandomValues(new Uint8Array(n));
+ const pipe=async(u,T)=>new Uint8Array(await new Response(new Blob([u]).stream().pipeThrough(new T('gzip'))).arrayBuffer());
+ const base=k=>{const i=k.indexOf('@');return i<0?k:k.slice(0,i)};
+ const sens=k=>SENS.has(base(k));
+ // ---------- Schlüssel ----------
+ const kPw=async(pw,s,i)=>sub().deriveKey({name:'PBKDF2',salt:s,iterations:i,hash:'SHA-256'},await sub().importKey('raw',te.encode(String(pw).normalize('NFKC')),'PBKDF2',false,['deriveKey']),{name:'AES-GCM',length:256},false,['encrypt','decrypt']);
+ const kFp=async(prf,s)=>sub().deriveKey({name:'HKDF',salt:s,info:te.encode('auszeit27'),hash:'SHA-256'},await sub().importKey('raw',prf,'HKDF',false,['deriveKey']),{name:'AES-GCM',length:256},false,['encrypt','decrypt']);
+ const enc=async(k,u)=>{const iv=rnd(12),c=new Uint8Array(await sub().encrypt({name:'AES-GCM',iv},k,u)),o=new Uint8Array(12+c.length);o.set(iv);o.set(c,12);return o};
+ const dec=async(k,u)=>new Uint8Array(await sub().decrypt({name:'AES-GCM',iv:u.subarray(0,12)},k,u.subarray(12)));
+ const imp=raw=>sub().importKey('raw',raw,{name:'AES-GCM'},true,['encrypt','decrypt']);
+ const rawOf=async()=>new Uint8Array(await sub().exportKey('raw',DK));
+ // Inhalt: 1 Byte Kennung (1 = gepackt), dann verschlüsselt
+ async function seal(u){let f=0,b=u;if(typeof CompressionStream!=='undefined'&&u.length>400)try{const z=await pipe(u,CompressionStream);if(z.length<u.length){b=z;f=1}}catch(e){}const c=await enc(DK,b),o=new Uint8Array(c.length+1);o[0]=f;o.set(c,1);return o}
+ async function open(u){const b=await dec(DK,u.subarray(1));return u[0]===1?pipe(b,DecompressionStream):b}
+ // ---------- Einstellungen des Tresors, doppelt abgelegt ----------
+ const idb=(n,st,v)=>new Promise((res,rej)=>{const r=indexedDB.open(n,1);r.onupgradeneeded=()=>{if(!r.result.objectStoreNames.contains(st))r.result.createObjectStore(st)};r.onsuccess=()=>res(r.result);r.onerror=()=>rej(r.error)});
+ async function metaPut(){const j=JSON.stringify(M);LS.setItem(K,j);try{const db=await idb('auszeit27-safe','kv');await new Promise(res=>{const t=db.transaction('kv','readwrite');t.objectStore('kv').put(j,'m');t.oncomplete=t.onerror=()=>res()});db.close()}catch(e){}}
+ async function metaBak(){try{const db=await idb('auszeit27-safe','kv');const j=await new Promise(res=>{const r=db.transaction('kv').objectStore('kv').get('m');r.onsuccess=()=>res(r.result);r.onerror=()=>res(null)});db.close();return j?JSON.parse(j):null}catch(e){return null}}
+ async function metaDel(){LS.removeItem(K);try{indexedDB.deleteDatabase('auszeit27-safe')}catch(e){}M=null}
+ const xKeys=()=>Object.keys(LS).filter(k=>k.startsWith(X));
+ // ---------- Lesen und Schreiben ----------
+ const on=()=>!!(M&&M.on);
+ function persist(k){if(PEND.has(k))return PEND.get(k);const p=(async()=>{for(;;){const v=MEM.get(k);if(v===undefined)break;const c=b64(await seal(te.encode(v)));if(MEM.get(k)!==v)continue;
+    try{LS.setItem(X+k,c)}catch(e){// kein Platz: Tagessicherung opfern, sonst melden
+     const b=Object.keys(LS).find(x=>x.startsWith(X+'auszeit2027_bak_v2'));if(b&&k.indexOf('bak')<0){LS.removeItem(b);MEM.delete(b.slice(X.length));try{LS.setItem(X+k,c)}catch(e2){FAIL.set(k,v);if(api.onErr)api.onErr(e2);break}}else{FAIL.set(k,v);if(k.indexOf('bak')>0)MEM.delete(k);else if(api.onErr)api.onErr(e);break}}
+    if(MEM.get(k)===undefined){LS.removeItem(X+k);break}if(LS.getItem(k)!=null)LS.removeItem(k);DONE.set(k,v);if(MEM.get(k)===v)break}})().finally(()=>{PEND.delete(k);if(on()&&MEM.has(k)&&DONE.has(k)&&DONE.get(k)!==MEM.get(k)&&FAIL.get(k)!==MEM.get(k))persist(k)});PEND.set(k,p);return p}
+ const get=k=>on()&&sens(k)?(MEM.has(k)?MEM.get(k):null):LS.getItem(k);
+ const set=(k,v)=>{if(on()&&sens(k)){MEM.set(k,String(v));persist(k)}else LS.setItem(k,v)};
+ const del=k=>{if(on()&&sens(k)){MEM.delete(k);LS.removeItem(X+k);LS.removeItem(k)}else LS.removeItem(k)};
+ const has=k=>on()&&sens(k)?MEM.has(k):LS.getItem(k)!=null;
+ const flush=async()=>{for(let n=0;PEND.size&&n<50;n++)await Promise.all([...PEND.values()])};
+ const kill=id=>{Object.keys(LS).filter(k=>k.endsWith('@'+id)).forEach(k=>LS.removeItem(k));[...MEM.keys()].filter(k=>k.endsWith('@'+id)).forEach(k=>MEM.delete(k))};
+ // nach dem Entsperren alles in den Speicher holen
+ async function fill(){MEM=new Map();const bad=[];for(const x of xKeys()){const k=x.slice(X.length);try{MEM.set(k,td.decode(await open(un64(LS.getItem(x)))))}catch(e){bad.push(k)}}
+  // Rest einer unterbrochenen Umstellung; Unverschlüsseltes neben Verschlüsseltem stammt von einer alten Version und gilt nicht
+  for(const k of Object.keys(LS))if(!k.startsWith(X)&&sens(k)){if(MEM.has(k))LS.removeItem(k);else{MEM.set(k,LS.getItem(k));await persist(k)}}
+  bad.forEach(k=>{if(/state_v1/.test(k)){try{LS.setItem('auszeit27_xdef:'+k,LS.getItem(X+k))}catch(e){}try{const b=JSON.parse(MEM.get(k.replace('state_v1','bak_v2')));if(b&&b.raw){MEM.set(k,b.raw);persist(k)}}catch(e){}}});api.bad=bad}
+ // ---------- Datenbank-Einträge ----------
+ const isX=v=>!!(v&&typeof v==='object'&&v._x===1);
+ const docOk=k=>!/^M:/.test(k)&&(!/^X:/.test(k)||/^X:snap:/.test(k));
+ async function recIn(v){const o={},b={};const bin=x=>x instanceof Blob||x instanceof ArrayBuffer||x instanceof Uint8Array;if(v&&typeof v==='object'&&!Array.isArray(v)&&Object.values(v).some(bin)){for(const k of Object.keys(v)){if(bin(v[k]))b[k]=v[k];else o[k]=v[k]}}else o._v=v;const bn=Object.keys(b);const parts=[];const L=[];for(const k of bn){const y=b[k],u=y instanceof Blob?new Uint8Array(await y.arrayBuffer()):y instanceof ArrayBuffer?new Uint8Array(y):y;L.push([k,y instanceof Blob?y.type||'':y instanceof ArrayBuffer?'!ab':'!u8',u.length]);parts.push(u)}
+  const h=te.encode(JSON.stringify({o,L}));const n=4+h.length+parts.reduce((a,u)=>a+u.length,0),u=new Uint8Array(n);new DataView(u.buffer).setUint32(0,h.length);u.set(h,4);let p=4+h.length;parts.forEach(x=>{u.set(x,p);p+=x.length});return {_x:1,ts:v&&v.ts||0,b:await seal(u)}}
+ async function recOut(r){if(!isX(r))return r;if(!DK)throw new Error('gesperrt');const u=await open(r.b);const n=new DataView(u.buffer,u.byteOffset).getUint32(0);const {o,L}=JSON.parse(td.decode(u.subarray(4,4+n)));if('_v' in o)return o._v;let p=4+n;(L||[]).forEach(([k,t,l])=>{const c=u.slice(p,p+l);o[k]=t==='!u8'?c:t==='!ab'?c.buffer:new Blob([c],{type:t});p+=l});return o}
+ const recPut=async(k,v,all)=>on()&&!M.off&&v!=null&&(all||docOk(k))?recIn(v):v;
+ // alle Datenbanken aller Projekte umstellen (to: 1 verschlüsseln, 0 zurück); jederzeit unterbrechbar
+ async function dbNames(){let N=[];try{N=(await indexedDB.databases()).map(d=>d.name)}catch(e){let L={};try{L=JSON.parse(LS.getItem('auszeit27_pjs')||'{}')}catch(x){}['',...Object.keys(L).filter(i=>i!=='asien').map(i=>'@'+i)].forEach(s=>N.push('auszeit27-docs'+s,'auszeit27-sync'+s))}return N.filter(n=>/^auszeit27-(docs|sync)(@|$)/.test(n||''))}
+ async function dbMove(to,prog){const T=[];for(const n of await dbNames()){const st=/docs/.test(n)?'docs':'kv';const db=await idb(n,st);const ks=await new Promise((res,rej)=>{const r=db.transaction(st).objectStore(st).getAllKeys();r.onsuccess=()=>res(r.result);r.onerror=()=>rej(r.error)});ks.forEach(k=>{if(st==='kv'||docOk(String(k)))T.push([db,st,k])})}
+  let i=0,bad=0;for(const [db,st,k] of T){try{const v=await new Promise((res,rej)=>{const r=db.transaction(st).objectStore(st).get(k);r.onsuccess=()=>res(r.result);r.onerror=()=>rej(r.error)});
+    if(v!=null&&isX(v)!==!!to){const w=to?await recIn(v):await recOut(v);if(to)await recOut(w);await new Promise((res,rej)=>{const t=db.transaction(st,'readwrite'),o=t.objectStore(st),q=o.get(k);q.onsuccess=()=>{if(q.result!=null&&isX(q.result)!==!!to)o.put(w,k)};t.oncomplete=()=>res();t.onerror=()=>rej(t.error)})}}catch(e){bad++;console.warn('Tresor',String(k).slice(0,12),e)}
+   if(prog&&++i%5===0)prog(i,T.length)}new Set(T.map(t=>t[0])).forEach(d=>d.close());return bad}
+ // ---------- Fingerabdruck ----------
+ const rp=()=>/^[\d.]+$/.test(location.hostname)?undefined:location.hostname;
+ async function fpHas(){try{return !!(window.PublicKeyCredential&&navigator.credentials&&await PublicKeyCredential.isUserVerifyingPlatformAuthenticatorAvailable())}catch(e){return false}}
+ let AC=null;const fpStop=()=>{if(AC){try{AC.abort()}catch(e){}AC=null}};
+ async function fpAsk(f){fpStop();const a=AC=new AbortController();const c=await navigator.credentials.get({signal:a.signal,publicKey:{challenge:rnd(32),rpId:rp(),allowCredentials:[{type:'public-key',id:un64(f.id),transports:['internal']}],userVerification:'required',timeout:60000,extensions:{prf:{eval:{first:un64(f.s)}}}}});const r=c&&c.getClientExtensionResults().prf;const o=r&&r.results&&r.results.first;if(!o)throw Object.assign(new Error('Dieser Fingerabdruck liefert keinen Schlüssel.'),{prf:1});return new Uint8Array(o)}
+ async function fpAdd(){const s=rnd(32);const c=await navigator.credentials.create({publicKey:{challenge:rnd(32),rp:{name:'Asien-Auszeit',id:rp()},user:{id:rnd(16),name:'Asien-Auszeit',displayName:'Asien-Auszeit'},pubKeyCredParams:[{type:'public-key',alg:-7},{type:'public-key',alg:-257}],authenticatorSelection:{authenticatorAttachment:'platform',residentKey:'required',requireResidentKey:true,userVerification:'required'},timeout:90000,attestation:'none',extensions:{prf:{eval:{first:s}}}}});
+  const x=c.getClientExtensionResults().prf;if(!x||!x.enabled&&!(x.results&&x.results.first))throw Object.assign(new Error('Der gewählte Speicherort für Passkeys liefert keinen Schlüssel. Nimm den Google Passwortmanager.'),{prf:1});
+  const f={id:b64(new Uint8Array(c.rawId)),s:b64(s)};const o=x.results&&x.results.first?new Uint8Array(x.results.first):await fpAsk(f);f.w=b64(await enc(await kFp(o,s),await rawOf()));M.fp=f;await metaPut()}
+ const fpKey=async()=>imp(await dec(await kFp(await fpAsk(M.fp),un64(M.fp.s)),un64(M.fp.w)));
+ const pwKey=async pw=>{let r;try{r=await dec(await kPw(pw,un64(M.s),M.i),un64(M.wp))}catch(e){throw Object.assign(new Error('Das Passwort stimmt nicht.'),{pw:1})}return imp(r)};
+ async function pwSet(pw){const s=rnd(16);const raw=await rawOf();const w=await enc(await kPw(pw,s,ITER),raw);const t=await dec(await kPw(pw,s,ITER),w);if(b64(t)!==b64(raw))throw new Error('Prüfung fehlgeschlagen');Object.assign(M,{s:b64(s),i:ITER,wp:b64(w)});await metaPut()}
+ // ---------- Ein- und ausschalten ----------
+ async function enable(pw,prog){if(on())return;DK=await imp(rnd(32));M={v:1,on:0,t:5,du:1,ts:Date.now()};await pwSet(pw);const P=Object.keys(LS).filter(k=>!k.startsWith(X)&&sens(k));const V=new Map(P.map(k=>[k,LS.getItem(k)]));xKeys().forEach(k=>LS.removeItem(k));
+  // erst verschlüsselt daneben schreiben und prüfen, dann umschalten, dann Klartext entfernen
+  try{for(const [k,v] of V){const c=b64(await seal(te.encode(v)));if(td.decode(await open(un64(c)))!==v)throw new Error('Prüfung fehlgeschlagen');LS.setItem(X+k,c)}}catch(e){xKeys().forEach(k=>LS.removeItem(k));await metaDel();DK=null;throw e}
+  M.on=1;M.todo=1;MEM=new Map(V);await metaPut();P.forEach(k=>{if(LS.getItem(k)!==V.get(k)){MEM.set(k,LS.getItem(k));persist(k)}else LS.removeItem(k)});await flush();okAt=Date.now();
+  if(!await dbMove(1,prog)){M.todo=0;await metaPut()}}
+ async function disable(prog,hart){if(!on())return;await flush();M.off=1;await metaPut();const nb=await dbMove(0,prog);if(nb&&!hart){delete M.off;await metaPut();await dbMove(1);throw Object.assign(new Error(nb+(nb===1?' Dokument ließ':' Dokumente ließen')+' sich nicht umwandeln.'),{n:nb})}const V=new Map(MEM);try{for(const [k,v] of V){LS.setItem(k,v);if(LS.getItem(k)!==v)throw new Error('Kein Platz')}}catch(e){for(const [k] of V)await persist(k);delete M.off;await metaPut();throw e}
+  // was die App inzwischen geändert hat, gilt; ab hier ohne Pause
+  for(const [k,v] of MEM)if(LS.getItem(k)!==v)LS.setItem(k,v);[...V.keys()].forEach(k=>{if(!MEM.has(k))LS.removeItem(k)});LS.removeItem(K);M=null;xKeys().forEach(k=>LS.removeItem(k));DK=null;MEM=new Map();try{indexedDB.deleteDatabase('auszeit27-safe')}catch(e){}}
+ // ---------- Schlüssel über ein Neuladen reichen (nur im Arbeitsspeicher des Service Workers, 20 Sekunden) ----------
+ const swc=()=>navigator.serviceWorker&&navigator.serviceWorker.controller;
+ const swAsk=(m,ms)=>new Promise(res=>{const c=swc();if(!c)return res(null);const ch=new MessageChannel();const t=setTimeout(()=>res(null),ms);ch.port1.onmessage=e=>{clearTimeout(t);res(e.data)};try{c.postMessage(m,[ch.port2])}catch(e){clearTimeout(t);res(null)}});
+ const hand=()=>on()&&DK?swAsk({t:'safePut',k:DK},400):null;
+ async function nav(fn){try{await flush();await hand()}catch(e){}fn()}
+ window.addEventListener('pagehide',()=>{if(on()&&DK&&!shown&&swc()&&!(document.visibilityState==='hidden'&&hid&&Date.now()-hid>Math.max(300,M.t*60000)))try{swc().postMessage({t:'safePut',k:DK})}catch(e){}});
+ // ---------- App starten ----------
+ function run(){if(runDone)return;runDone=true;const s=document.createElement('script');s.textContent=document.getElementById('appjs').textContent;document.body.appendChild(s)}
+ async function opened(k){if(k)DK=k;okAt=Date.now();nBad=0;if(!runDone){await fill();if(M.off){try{await disable(null,1)}catch(e){}}hide();run();if(M&&M.todo)setTimeout(async()=>{if(!await dbMove(1)){M.todo=0;metaPut()}},4000)}else hide()}
+ // ---------- Sperrbild ----------
+ const svg=(p,s,w)=>`<svg width="${s}" height="${s}" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="${w||1.8}" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">${p}</svg>`;
+ const FP='<path d="M12 11c0 3.500-.6 6-1.800 8.500M8.500 20c1-2 1.500-4.500 1.500-8a2 2 0 0 1 4 0c0 1.500 0 3-.2 4.500M5.500 17.500C6.300 15.700 6.500 14 6.500 12a5.500 5.500 0 0 1 11 0c0 1.800-.1 3.500-.4 5M3.800 13.500c0-.5.1-1 .1-1.500a8 8 0 0 1 14.500-4.600M20 11.500c0 1.300 0 2.500-.2 3.800M13.300 20.500c.3-.8.5-1.600.7-2.400"/>',LK='<rect x="5" y="11" width="14" height="10" rx="2.500"/><path d="M8 11V7.500a4 4 0 0 1 8 0V11"/>',PH='<path d="M22 16.920v3a2 2 0 0 1-2.180 2 19.790 19.790 0 0 1-8.630-3.070 19.500 19.500 0 0 1-6-6 19.790 19.790 0 0 1-3.070-8.670A2 2 0 0 1 4.110 2h3a2 2 0 0 1 2 1.720c.127.960.361 1.903.7 2.810a2 2 0 0 1-.45 2.110L8.090 9.910a16 16 0 0 0 6 6l1.270-1.270a2 2 0 0 1 2.110-.45c.907.339 1.850.573 2.810.7A2 2 0 0 1 22 16.920z"/>';
+ const E=t=>String(t==null?'':t).replace(/[&<>"]/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;'}[c]));
+ let ASK=null,HS=null;// zusätzliche Bestätigung in der offenen App: {res,rej,t}
+ function box(){let e=document.getElementById('sfl');if(!e){e=document.createElement('div');e.id='sfl';e.setAttribute('role','dialog');e.setAttribute('aria-modal','true');document.body.appendChild(e);e.addEventListener('click',tap);e.addEventListener('submit',ev=>{ev.preventDefault();pwGo()})}return e}
+ const inert=v=>{[...document.body.children].forEach(c=>{if(c.id!=='sfl'&&c.tagName!=='SCRIPT')c.inert=v})};
+ function sos(){try{const L=JSON.parse(LS.getItem('auszeit27_safesos')||'[]');return Array.isArray(L)?L:[]}catch(e){return []}}
+ function show(v,msg){if(!shown)HS=history.state;shown=true;inert(true);const e=box(),fp=M&&M.fp,T=ASK&&ASK.t;e.className='sfl'+(ASK?' ask':'');v=v||(fp?'fp':'pw');e.dataset.v=v;
+  const er=`<div class="sfm" role="alert">${msg?E(msg):''}</div>`,ft=ASK?`<button class="sfx" data-s="no">Abbrechen</button>`:`<button class="sfs" data-s="sos">SOS · Notruf ohne Entsperren</button>`;
+  if(v==='sos')e.innerHTML=`<div class="sfo"><div class="sft"><b>Notruf</b><button class="sfb" data-s="back">Zurück</button></div>${sos().map(c=>`<div class="sfc"><h2>${E(c.f||'')} ${E(c.n)}</h2>${(c.L||[]).map(([t,n])=>`<a href="tel:${E(String(n).replace(/[^\d+]/g,''))}"><span>${E(t)}</span><b>${E(n)}</b>${svg(PH,17,2)}</a>`).join('')}</div>`).join('')||'<div class="sfc"><h2>Europa</h2><a href="tel:112"><span>Notruf</span><b>112</b>'+svg(PH,17,2)+'</a></div>'}<div class="sfc"><h2>Karten sperren</h2><a href="tel:+49116116"><span>Sperr-Notruf</span><b>+49 116 116</b>${svg(PH,17,2)}</a></div></div>`;
+  else if(v==='weg')e.innerHTML=`<div class="sfo"><div class="sft"><b>Passwort vergessen</b><button class="sfb" data-s="back">Zurück</button></div><div class="sfc t"><p>Ohne Passwort${fp?' und Fingerabdruck':''} lassen sich die Daten auf diesem Gerät nicht mehr öffnen. Das kann auch niemand für dich umgehen.</p><p>Ist der Abgleich eingerichtet, holst du den letzten gemeinsamen Stand danach wieder. Sonst hilft nur eine Sicherungsdatei.</p></div><button class="sfw" data-s="${ASK?'no':e.dataset.w?'wipe':'wipe1'}">${e.dataset.w?'Wirklich alles auf diesem Gerät löschen':'Dieses Gerät zurücksetzen'}</button></div>`;
+  else e.innerHTML=`<div class="sfi">${v==='fp'?`<button class="sff" data-s="fp" aria-label="Fingerabdruck">${svg(FP,44,1.5)}</button>`:`<div class="sff l">${svg(LK,36,1.6)}</div>`}<b>${E(T||'Asien-Auszeit')}</b><span>${v==='fp'?(T?'Mit Fingerabdruck bestätigen':'Mit Fingerabdruck entsperren'):T?'Mit Passwort bestätigen':'Mit Passwort entsperren'}</span>
+   ${v==='pw'?`<form class="sfp"><input type="text" name="username" value="Asien-Auszeit" autocomplete="username" hidden><input id="sfpw" type="password" autocomplete="current-password" placeholder="Passwort" aria-label="Passwort" enterkeyhint="go"><button class="sfg" type="submit">${T?'Bestätigen':'Entsperren'}</button></form>`:''}${er}${v==='pw'&&msg&&!ASK?'<button class="sfb" data-s="weg">Passwort vergessen?</button>':''}</div>
+   <div class="sfu">${v==='fp'?'<button class="sfg2" data-s="pw">Passwort verwenden</button>':fp?'<button class="sfg2" data-s="tofp">Fingerabdruck verwenden</button>':''}${ft}</div>`;
+  const t=document.querySelectorAll('meta[name=theme-color]');t.forEach(x=>x.setAttribute('content',document.documentElement.classList.contains('dark')?'#121314':'#F6F5F1'))}
+ function hide(){shown=false;FQ++;fpStop();const e=document.getElementById('sfl');if(e)e.remove();inert(false);if(api.onOpen)try{api.onOpen()}catch(x){}}
+ let busy=false,FQ=0;
+ async function fpGo(auto){if(busy||!M||!M.fp)return;const q=++FQ;try{const k=await fpKey();if(q!==FQ||!shown)return;if(ASK){const a=ASK;ASK=null;okAt=Date.now();hide();return a.res(true)}await opened(k)}catch(e){if(q!==FQ||!shown||e.name==='AbortError')return;if(auto&&(e.name==='NotAllowedError'||e.name==='SecurityError'))return;show('fp',e.name==='NotAllowedError'?'Nicht erkannt. Noch einmal antippen oder Passwort verwenden.':e.prf?e.message:'Der Fingerabdruck passt nicht mehr zu diesen Daten. Bitte das Passwort verwenden.')}}
+ async function pwGo(){const i=document.getElementById('sfpw');if(!i||busy)return;FQ++;fpStop();const v=i.value;if(!v)return i.focus();busy=true;const b=document.querySelector('#sfl .sfg');if(b){b.disabled=true;b.textContent='Prüfe …'}
+  if(nBad>=4)await new Promise(r=>setTimeout(r,Math.min(30000,1000*2**(nBad-4))));
+  try{const k=await pwKey(v);busy=false;if(ASK){const a=ASK;ASK=null;okAt=Date.now();hide();return a.res(true)}await opened(k)}catch(e){busy=false;nBad++;show('pw',e.pw?e.message:'Öffnen ging nicht: '+(e.message||e));const n=document.getElementById('sfpw');if(n)n.focus()}}
+ async function wipe(){try{Object.keys(LS).filter(k=>/^auszeit(27|2027)_/.test(k)).forEach(k=>LS.removeItem(k));sessionStorage.clear();for(const n of await dbNames())indexedDB.deleteDatabase(n);indexedDB.deleteDatabase('auszeit27-safe');await caches.delete('auszeit-share')}catch(e){}location.replace(location.pathname)}
+ function tap(ev){const b=ev.target.closest('[data-s]');if(!b)return;const s=b.dataset.s,e=box();if(s==='fp'||s==='tofp'){show('fp');fpGo()}else if(s==='pw'){FQ++;fpStop();show('pw');const i=document.getElementById('sfpw');if(i)i.focus()}else if(s==='sos')show('sos');else if(s==='weg'){delete e.dataset.w;show('weg')}else if(s==='wipe1'){e.dataset.w='1';show('weg')}else if(s==='wipe')wipe();else if(s==='back'){delete e.dataset.w;show()}else if(s==='no'){const a=ASK;ASK=null;hide();if(a)a.res(false)}}
+ window.addEventListener('popstate',e=>{if(!shown||!runDone)return;e.stopImmediatePropagation();try{history.pushState(HS,'')}catch(x){}const bx=document.getElementById('sfl');if(bx&&(bx.dataset.v==='sos'||bx.dataset.v==='weg'))show();else if(ASK){const a=ASK;ASK=null;hide();a.res(false)}});
+ const lock=()=>{if(!on()||shown)return;show()};
+ // vor besonders Wichtigem noch einmal fragen; innerhalb von zwei Minuten gilt die letzte Bestätigung
+ const ask=(t,frisch)=>!on()||!frisch&&Date.now()-okAt<120000?Promise.resolve(true):new Promise(res=>{ASK={t,res};show();if(M.fp)fpGo(true)});
+ document.addEventListener('visibilitychange',()=>{if(document.visibilityState==='hidden'){hid=Date.now();return}if(on()&&DK&&hid&&M.t>=0&&Date.now()-hid>Math.max(1000,M.t*60000)&&!shown&&!api.hold){lock();if(M.fp)fpGo(true)}});
+ window.addEventListener('storage',async e=>{if(!e.key)return;if(e.key===K){const n=e.newValue?JSON.parse(e.newValue):null;if(!!(n&&n.on)!==on())return location.reload();if(n)M=n;return}
+  if(on()&&DK&&e.key.startsWith(X)){const k=e.key.slice(X.length);try{if(e.newValue==null)MEM.delete(k);else{MEM.set(k,td.decode(await open(un64(e.newValue))))}if(api.onChange)api.onChange(k)}catch(x){}}});
+ const api={get on(){return on()},get fp(){return !!(M&&M.fp)},get t(){return M?M.t:5},get du(){return !!(M&&M.du)},sens,get,set,del,has,kill,flush,nav,recPut,recOut,isX,enable,disable,fpHas,fpAdd,pwSet,ask,lock,wipe,bad:[],
+  fpDel:async()=>{delete M.fp;await metaPut()},cfg:async(k,v)=>{if(!M)return;M[k]=v;await metaPut()},pwTest:async pw=>{await pwKey(pw);return true},rnd,b64,un64,pipe,kPw,ITER,_:{get M(){return M},get MEM(){return MEM},hid:t=>{hid=t},ok:t=>{okAt=t}}};
+ // Installieren-Knopf: Das Angebot des Browsers kommt oft, bevor die App läuft
+ window.addEventListener('beforeinstallprompt',e=>{e.preventDefault();api.bip=e});
+ // ---------- Los ----------
+ api.start=async()=>{try{const t=LS.getItem('auszeit27_v2theme')||'auto';document.documentElement.classList.toggle('dark',t==='dark'||t==='auto'&&matchMedia('(prefers-color-scheme: dark)').matches);const f=LS.getItem('auszeit27_fs');document.documentElement.style.setProperty('--fsd',f==='s'?'2px':f==='xs'?'3px':'0px')}catch(e){}
+  try{M=JSON.parse(LS.getItem(K)||'null')}catch(e){M=null}if(!M&&!xKeys().length)return run();
+  if(!M){M=await metaBak();if(!M)return run();LS.setItem(K,JSON.stringify(M))}if(!M.on){xKeys().forEach(k=>LS.removeItem(k));await metaDel();return run()}
+  let r=await swAsk({t:'safeGet'},700);if(r&&!r.k)r=await new Promise(z=>setTimeout(z,150)).then(()=>swAsk({t:'safeGet'},300));
+  if(r&&r.k)try{DK=r.k;await dec(DK,un64(LS.getItem(xKeys()[0])).subarray(1));return opened()}catch(e){DK=null}
+  show();if(M.fp)fpGo(true)};
+ return api})();
+SAFE.start();
 </script></body></html>

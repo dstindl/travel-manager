@@ -1,6 +1,6 @@
 // Asien-Auszeit 2027 – Service Worker (Netz zuerst, bei Offline aus dem Speicher)
-const CACHE='auszeit-0.94_36';
-const CORE=['./','index.html','manifest.json','icon-192.png','icon-512.png','lib/pdf.min.mjs','lib/pdf.worker.min.mjs','https://cdnjs.cloudflare.com/ajax/libs/leaflet/1.9.4/leaflet.min.js','https://cdnjs.cloudflare.com/ajax/libs/leaflet/1.9.4/leaflet.min.css','https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&display=swap'];
+const CACHE='auszeit-0.94_37';
+const CORE=['./','index.html','manifest.json','icon-192.png','icon-512.png','lib/pdf.min.mjs','lib/pdf.worker.min.mjs','lib/leaflet/leaflet.js','lib/leaflet/leaflet.css','https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&display=swap'];
 self.addEventListener('install',e=>{self.skipWaiting();e.waitUntil(caches.open(CACHE).then(c=>Promise.all(CORE.map(u=>c.add(new Request(u,{cache:'reload'})).catch(()=>{})))))});
 self.addEventListener('activate',e=>{e.waitUntil(caches.keys().then(k=>Promise.all(k.filter(x=>x!==CACHE&&x!=='auszeit-share'&&x!==TILE_C&&x!=='auszeit-maps').map(x=>caches.delete(x)))).then(()=>self.clients.claim()))});
 // ---------- Kartenkacheln: angesehene Ausschnitte behalten (kein Vorabladen) ----------
@@ -18,6 +18,12 @@ let SHQ=null,SHP=null;
 async function shPersist(Q){const c=await caches.open('auszeit-share');const meta=Object.assign({},Q.meta,{files:[]});
  for(let k=0;k<Q.files.length;k++){const x=Q.files[k];const key='./share-file-'+k;await c.put(key,new Response(x,{headers:{'Content-Type':x.type||'application/octet-stream'}}));meta.files.push({key,name:x.name||'datei',type:x.type||''})}
  await c.put('./share-meta',new Response(JSON.stringify(meta),{headers:{'Content-Type':'application/json'}}))}
+// ---------- App-Sperre: Schlüssel über ein Neuladen reichen ----------
+// Nur im Arbeitsspeicher, höchstens 20 Sekunden und genau einmal abholbar; nie auf die Platte.
+let SFK=null,SFT=0;
+self.addEventListener('message',e=>{const d=e.data||{};const re=m=>{try{if(e.ports&&e.ports[0])e.ports[0].postMessage(m)}catch(err){}};
+ if(d.t==='safePut'){SFK=d.k||null;const t=SFT=Date.now();re({ok:1});e.waitUntil(new Promise(r=>setTimeout(()=>{if(SFT===t)SFK=null;r()},20000)))}
+ else if(d.t==='safeGet'){const k=SFK&&Date.now()-SFT<20000?SFK:null;SFK=null;re({k})}});
 self.addEventListener('message',e=>{const d=e.data||{};if(d.t!=='shareGet')return;const src=e.source;
  e.waitUntil((async()=>{let Q=SHQ;if(!Q&&SHP){try{Q=await SHP}catch(err){Q=null}}
   if(Q&&!Q.claimed&&(!d.sid||Q.id===d.sid)){Q.claimed=true;clearTimeout(Q.tm);try{src.postMessage({t:'shareFiles',sid:Q.id,meta:Object.assign({},Q.meta,{files:[]}),files:Q.files})}catch(err){Q.claimed=false;return}if(Q.res)Q.res();if(SHQ===Q)SHQ=null;if(SHP)SHP=null}
