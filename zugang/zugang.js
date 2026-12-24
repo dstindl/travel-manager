@@ -36,13 +36,15 @@ async function github(repo, token, method, path, search, body, accept) {
   if (body) h['content-type'] = 'application/json';
   return fetch(GH + repo + path + (search || ''), { method, headers: h, body: body || undefined, redirect: 'manual' });
 }
+// Ablaufdatum des Tokens steht in jeder Antwort von GitHub; fehlt die Angabe, läuft er nicht ab (0)
+const ghExp = r => { const m = /^(\d{4}-\d\d-\d\d)[ T](\d\d:\d\d:\d\d)\s*(UTC|Z|[+-]\d\d:?\d\d)?/.exec(r.headers.get('github-authentication-token-expiration') || ''); if (!m) return 0; const z = !m[3] || m[3] === 'UTC' || m[3] === 'Z' ? 'Z' : m[3].replace(/^(...)(\d\d)$/, '$1:$2'); return Date.parse(m[1] + 'T' + m[2] + z) || 0; };
 async function ghCheck(repo, token) {
   if (!/^[\w.-]+\/[\w.-]+$/.test(repo || '') || !str(token, 400)) return 'Repository oder Token fehlt.';
   let r; try { r = await github(repo, token, 'GET', ''); } catch (e) { return 'GitHub ist gerade nicht erreichbar.'; }
   if (r.status === 401) return 'GitHub kennt diesen Token nicht, oder er ist abgelaufen.';
   if (!r.ok) return 'Der Token hat keinen Zugriff auf dieses Repository.';
   const j = await r.json().catch(() => null);
-  return j && j.private === true ? '' : 'Das Repository muss privat sein.';
+  return j && j.private === true ? { exp: ghExp(r) } : 'Das Repository muss privat sein.';
 }
 
 export default {
@@ -60,8 +62,11 @@ export default {
         if (!ghAllowed(req.method, p)) return out(J({ error: 'nicht erlaubt' }, 405));
         const a = await st.fetch('https://intern/auth', { headers: { authorization: req.headers.get('authorization') || '' } });
         if (!a.ok) return out(a);
-        const { repo, token } = await a.json();
+        const { repo, token, exp, bad } = await a.json();
         const r = await github(repo, token, req.method, p, u.search, req.method === 'GET' ? null : await req.arrayBuffer(), req.headers.get('accept'));
+        // Ablaufdatum und Zustand des Tokens nur bei Änderungen speichern
+        const neu = r.status === 401 ? (bad ? null : { bad: 1 }) : r.ok && (bad || exp !== ghExp(r)) ? { exp: ghExp(r) } : null;
+        if (neu) await st.fetch('https://intern/exp', { method: 'POST', headers: { authorization: req.headers.get('authorization') || '' }, body: JSON.stringify(neu) }).catch(() => {});
         // Ein Problem mit dem GitHub-Token ist kein Problem mit dem Zugang des Geräts
         if (r.status === 401) return out(J({ error: 'github', message: 'Der GitHub-Token im Zugangsdienst ist ungültig oder abgelaufen.' }, 502));
         return out(new Response(r.body, { status: r.status, headers: { 'content-type': r.headers.get('content-type') || 'application/json', 'cache-control': 'no-store' } }));
@@ -100,13 +105,13 @@ export class Zugang {
     if (m !== 'GET') { try { b = JSON.parse((await req.text()) || '{}') || {}; } catch (e) { return J({ error: 'Anfrage nicht lesbar' }, 400); } }
 
     // ---- ohne Zugang ----
-    if (p === '/ping' && m === 'GET') return J({ ok: true, v: 2, dienst: 'auszeit-zugang', code: !!(await this.want()), bereit: !!(await this.s.get('cfg')) });
+    if (p === '/ping' && m === 'GET') return J({ ok: true, v: 3, dienst: 'auszeit-zugang', code: !!(await this.want()), bereit: !!(await this.s.get('cfg')) });
     if (p === '/claim' && m === 'POST') {
       const w = await this.want();
       if (!w) return J({ error: 'Im Zugangsdienst fehlt SETUP_CODE, oder er ist kürzer als 20 Zeichen.' }, 409);
       if (!same(await sha(String(b.code || '').trim()), w)) return J({ error: 'Der Einrichtungscode stimmt nicht mit dem im Zugangsdienst überein.' }, 403);
       const cfg = await this.s.get('cfg');
-      if (b.repo || b.gh || !cfg) { const e = await ghCheck(b.repo, b.gh); if (e) return J({ error: e }, 400); await this.s.put('cfg', { repo: b.repo, token: b.gh, ts: Date.now() }); }
+      if (b.repo || b.gh || !cfg) { const e = await ghCheck(b.repo, b.gh); if (typeof e === 'string') return J({ error: e }, 400); await this.s.put('cfg', { repo: b.repo, token: b.gh, ts: Date.now(), exp: e.exp }); }
       return J(await this.add(b.n));
     }
     let r = /^\/invites\/([\w-]{8,40})\/redeem$/.exec(p);
@@ -131,12 +136,14 @@ export class Zugang {
       return J(x ? { error: 'Dieses Gerät wurde abgemeldet.', ab: 1, wipe: x.d.wipe ? 1 : 0 } : { error: 'Kein Zugang.' }, 401);
     }
     // Nur für den Worker selbst (Adresse „intern“); von außen kommt niemand an Repository und Token
+    if (u.host === 'intern' && p === '/exp') { const c = await this.s.get('cfg'); if (c) { if (b.bad) c.bad = c.bad || Date.now(); else { c.exp = +b.exp || 0; delete c.bad; } await this.s.put('cfg', c); } return J({ ok: 1 }); }
     if (u.host === 'intern') { const c = await this.s.get('cfg'); return c ? J(c) : J({ error: 'Der Zugangsdienst ist noch nicht eingerichtet.' }, 409); }
     if (p === '/list' && m === 'GET') {
       const now = Date.now(), D = [], I = [];
       for (const [k, d] of await this.all('d:')) { if (d.off && now - d.off > 90 * 864e5) { await this.s.delete(k); continue; } D.push({ id: k.slice(2), n: d.n, ts: d.ts, seen: d.seen, off: d.off || 0, wipe: d.wipe ? 1 : 0, got: d.got || 0 }); }
       for (const [k, i] of await this.all('i:')) { if (i.exp < now) { await this.s.delete(k); continue; } I.push({ id: k.slice(2), n: i.n, exp: i.exp }); }
-      return J({ me: me.id, D, I });
+      const c = (await this.s.get('cfg')) || {};
+      return J({ me: me.id, D, I, gh: { exp: c.exp === undefined ? null : c.exp, bad: c.bad || 0, ts: c.ts || 0 } });
     }
     if (p === '/me' && m === 'PATCH') { if (!str(b.n, 600)) return J({ error: 'Name fehlt' }, 400); me.d.n = b.n; await this.s.put('d:' + me.id, me.d); return J({ ok: 1 }); }
     if (p === '/me' && m === 'DELETE') { await this.s.delete('d:' + me.id); return J({ ok: 1 }); }
@@ -155,7 +162,7 @@ export class Zugang {
       if (d.off && b.forget) await this.s.delete('d:' + r[1]); else { d.off = Date.now(); d.wipe = b.wipe ? 1 : 0; await this.s.put('d:' + r[1], d); }
       return J({ ok: 1 });
     }
-    if (p === '/github' && m === 'PUT') { const c = await this.s.get('cfg'); const repo = c && c.repo; const e = await ghCheck(repo, b.gh); if (e) return J({ error: e }, 400); await this.s.put('cfg', { repo, token: b.gh, ts: Date.now() }); return J({ ok: 1 }); }
+    if (p === '/github' && m === 'PUT') { const c = await this.s.get('cfg'); const repo = c && c.repo; const e = await ghCheck(repo, b.gh); if (typeof e === 'string') return J({ error: e }, 400); await this.s.put('cfg', { repo, token: b.gh, ts: Date.now(), exp: e.exp }); return J({ ok: 1, exp: e.exp }); }
     return J({ error: 'unbekannt' }, 404);
   }
 }

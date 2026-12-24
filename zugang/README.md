@@ -27,3 +27,7 @@ Reisedaten sind schon in der App verschlüsselt (AES-256-GCM). Weder Cloudflare 
 ## Adressen
 
 Aufrufen darf den Dienst nur die App von den Adressen in `ORIGINS` (`wrangler.toml`).
+
+## Ablaufdatum des GitHub-Tokens
+
+GitHub nennt das Ablaufdatum in jeder Antwort. Der Dienst (ab v3) merkt es sich und gibt es verbundenen Geräten mit der Geräteliste. Die App erinnert 30, 14, 7, 3 und 1 Tag vorher und führt durch das Erneuern (Einstellungen › API und Dienste › GitHub-Token). Der Token selbst wird nie an ein Gerät ausgegeben.
