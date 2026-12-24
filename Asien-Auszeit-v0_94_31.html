@@ -3397,6 +3397,19 @@ body.etpg.pgpop main{padding-bottom:calc(108px + env(safe-area-inset-bottom))}
 .orsg{margin:0 0 14px}.orsg .shtabs{display:grid;grid-template-columns:repeat(4,1fr);margin:0}.orsg .shtabs button{padding:0}
 .orck{width:18px;display:inline-flex;justify-content:flex-end;color:var(--acc);flex:none}
 #main>.orsg+.sec{margin-top:0}
+/* 0.94_31 Karte: Liste zum Hochziehen, ruhige Gesamtansicht */
+.mapfull>.mst.mklb:before{content:'';position:absolute;top:5px;left:50%;width:34px;height:4px;margin-left:-17px;border-radius:2px;background:var(--ink3);opacity:.6;pointer-events:none}.mapfull>.mst.mklb .mstm{padding-top:13px}.mapfull>.mst.mklb,.mapfull>.mst.mklb button{touch-action:none}
+.mklfl{font-size:max(8px,calc(18px - var(--fsd,0px)));line-height:1}
+.mklow .bb.log,.mklow .bb.exc,.mklow .bb.idea,.mklow .bb.rst,.mklow .bb .bdg{display:none!important}
+#map.mkldim .bb.stg{opacity:.45}#map.mkldim .bb.stg .bdg{display:none!important}
+#map.mklow~.mleg,.mapfull.mklf>.mleg{display:none!important}
+.mklch{position:absolute;left:12px;bottom:calc(98px + env(safe-area-inset-bottom,0px));z-index:600;display:inline-flex;align-items:center;gap:8px;max-width:calc(100% - 84px);height:36px;padding:0 12px;border-radius:12px;border:1px solid var(--line);background:var(--card);color:var(--ink);font-size:max(8px,calc(12px - var(--fsd,0px)));font-weight:500;box-shadow:0 4px 14px rgba(0,0,0,.2)}.mklch span{overflow:hidden;text-overflow:ellipsis;white-space:nowrap}.mklch svg{flex:none;color:var(--ink2)}
+.sheet.mklsh{display:flex;flex-direction:column;overflow:hidden!important;min-height:50vh;min-height:50dvh;padding-bottom:0!important}
+.sheet.mklsh>.shhead{display:block!important;position:relative!important;top:0!important;flex:none;height:24px;min-height:0!important;padding:0!important;margin:0!important;background:none!important;border:0!important;box-shadow:none!important}.sheet.mklsh>.shhead>:not(.grab){display:none!important}.sheet.mklsh>.shhead>.grab{margin:9px auto 0!important;background:var(--ink3)!important;opacity:.6}
+.mklhd{flex:none}.mklhd .orq2{margin:0 0 10px}.mklhd .orsg{margin:0 0 10px}
+.mklls{flex:1;min-height:0;overflow-y:auto;overscroll-behavior:contain;-webkit-overflow-scrolling:touch;padding-bottom:calc(14px + env(safe-area-inset-bottom))}.mklls .kcc{margin-bottom:10px}
+.mklr{display:flex;align-items:stretch}.mklr>.kcrt{flex:1;min-width:0}.mklx{flex:none;width:50px;display:flex;align-items:center;justify-content:center;background:none;border:0;color:var(--ink3)}.mklx:active{background:var(--chip)}
+.mklsub .kcrt{padding-left:30px}
 /* ==== /CSS x99.css ==== */
 </style></head><body>
 <main id="main"></main>
@@ -4281,8 +4294,9 @@ function prCands(c){const out=[];S.stages.forEach((st,i)=>{if(st.gap||st.country
    Etappen-Assistent, KI-Zentrale. Arbeitet mit denselben Reisedaten wie 0.81.
    Vor der ersten Änderung eines Tages wird eine Tagessicherung angelegt.
    ====================================================== */
-const APP_VERSION='0.94_30';
+const APP_VERSION='0.94_31';
 const CHANGELOG=[
+ {v:'0.94_31',d:'24.12.2026',items:['Karte aus der Route: startet bei der gewählten Etappe. Das Routen-Symbol zeigt die ganze Reise, ruhig nur mit Etappen und Linien – Ausflüge und Unterkünfte erscheinen beim Hineinzoomen','Karte: Liste zum Hochziehen mit allen Etappen, Ausflügen und Ideen. Öffnen per Tipp oder Wisch auf die Leiste oder über das Listen-Symbol; Suche und Auswahl gelten für Liste und Karte','Karte: Ist ein Ausflug gewählt, blättern die Pfeile durch die Ausflüge']},
  {v:'0.94_30',d:'23.12.2026',items:['Orte aufgeräumt: Neben dem Suchfeld sitzt ein Filter-Symbol für Länder und den Import aus Google Maps. Ist ein Land gewählt, zeigt es dessen Flagge','Orte: Alle, Etappen, Eingeplant und Ideen sind jetzt eine Leiste wie auf der Etappen-Seite']},
  {v:'0.94_29',d:'23.12.2026',items:['Orte: Etappennummern, Ausflüge und Ideen stehen in neutralen Kacheln wie in „Alle Etappen“','Orte: Die zweite Zeile ist kürzer und wird nicht mehr abgeschnitten']},
  {v:'0.94_28',d:'23.12.2026',items:['Route: „Alle Etappen“ ersetzt das Menü ••• und die alte Liste. Hinzufügen, Sortieren und Löschen liegen oben, ein Tipp auf eine Zeile wählt die Etappe','Das Kartensymbol in der Route öffnet die Karte direkt im Vollbild','Im Kopf der Route steht kurz „13 offen“ und läuft nicht mehr unter die Symbole','Etappen-Seite: unten jetzt auch Etappe davor und danach, der gewählte Reiter bleibt beim Blättern','Beim Öffnen der Route zeigen zwei Pfeile 3 Sekunden lang, dass ihr seitlich wischen könnt. Antippen blättert','Übersicht, Route, Orte, Geld und Etappen-Seite enden unten mit demselben Abstand zur Leiste','Behoben: Beim Wischen rutschte die Menüleiste nach unten','Mehrere Etappen löschen geht wieder, auch aus der Etappe heraus']},
@@ -18741,7 +18755,7 @@ closeSheet=(c0=>function(){const r=c0.apply(this,arguments);if(!sheetOpen()){UI.
 // Reise ohne Etappen: nur der Weg zur ersten Etappe
 rqView=(v0=>function(){if(etList().length)return v0.apply(this,arguments);return head('Route',['noch keine Etappen'],'')+kcCard('','',`<div class="kcrs"><div class="kcr">${kcRow(kcI('plus'),'Etappe hinzufügen','erster Ort eurer Reise','data-a="stageAdd"')}</div></div>`)})(rqView);
 vRoute=(v0=>function(){if(!sortOn())UI.view='band';return v0.apply(this,arguments)})(vRoute);
-const rgMap=()=>{closeSheet(true);UI.rc=RBQ.z||'all';UI.mst=null;UI.mapView=null;go('route',[{k:'map'}])};
+const rgMap=()=>KIA.rgMap();
 KIA.rqView=(k0=>function(el){const k=el.dataset.k;if(k==='karte')return rgMap();if(k==='liste')return etAllN();return k0.apply(this,arguments)})(KIA.rqView);
 // ---------- Etappen-Seite: Etappe davor und danach, gleiche Leiste wie in den Pop-ups ----------
 const sgPgOn=()=>{const t=UI.stack[UI.stack.length-1];return t&&t.k==='stage'&&!t.tab?S.stages.findIndex(s=>s.id===t.id):-1};
@@ -18779,6 +18793,141 @@ function orFilSheet(){const f=UI.of||'alle',l=UI.oc||'';const all=S.places.filte
  sheet(`<div class="sht">Orte filtern</div>${kcCard('Land','',`<div class="kcrs">${row(kcI('globe'),'Alle Länder','',L.length)}${cs.map(c=>row(flag(c)?`<span class="kci kcfl">${flag(c)}</span>`:kcI('pin'),country(c).name,c,n(c))).join('')}</div>`)}${kcCard('Mehr','',`<div class="kcrs"><div class="kcr">${kcRow(kcI('ul'),'Aus Google Maps importieren','als Idee, Ausflug oder Etappe übernehmen','data-a="giOpen"','','h').replace('</button>',`<span class="chev">${ic('chev',16)}</span></button>`)}</div></div>`)}`);
  rsHdr('filt','Orte filtern',[f==='alle'?'alle Orte':`nur ${lab}`,l?esc(country(l).name):'alle Länder'],'',{f:'orFilSheet',a:[]})}
 Object.assign(window.KIA,{orFil:()=>orFilSheet(),orLand:el=>{const k=el.dataset.k||'';UI.shBack=[];closeSheet();KIA.oc({dataset:{k}})}});
+// ===================== 0.94_31 · Karte: Einstieg bei der gewählten Etappe, ruhige Gesamtansicht, Liste zum Hochziehen =====================
+// MKL.t = Art (alle, Etappe, ex, idea) · MKL.q = Suchtext · beides gilt für Liste und Karte. UI.mx = gewähltes Ziel, das keine Etappe ist: {k,id}
+const MKL={t:'alle',q:'',op:{},dy:0,tm:0,dr:null};
+const MKL_T=[['alle','Alle'],['Etappe','Etappen'],['ex','Ausflüge'],['idea','Ideen']];
+const mklReset=()=>{MKL.fv=null;MKL.t='alle';MKL.q='';MKL.op={};MKL.dy=0;UI.mx=null};
+const mklOn=()=>{const t=mstTop();return t.k==='map'&&!t.f&&mstOk()};
+const mklIn=c=>!UI.rc||UI.rc==='all'||c===UI.rc;
+const mklScope=()=>etList().filter(d=>mklIn(S.stages[d.i].country));
+const mklLL=o=>o&&o.lat!=null&&isFinite(+o.lat)&&isFinite(+o.lon)?[+o.lat,+o.lon]:null;
+// Treffer zu Art und Suchtext; ohne Suche alles im gewählten Land
+function mklHits(){const W=norm(MKL.q).split(/\s+/).filter(Boolean),q=W.length>0,T=MKL.t,min=mapPref().min||0;const m=(...a)=>{const s=norm(a.filter(Boolean).join(' '));return W.every(w=>s.includes(w))};const rOk=x=>!min||x.gRating!=null&&x.gRating>=min;
+ const H={q,G:[],stay:[],rs:[],idea:[]};const D=mklScope();
+ if(T!=='idea')D.forEach(d=>{const st=S.stages[d.i],hit=T!=='ex'&&m(pname(st),country(st.country).name);const E=T==='Etappe'?[]:exOf(d.i).filter(rOk).slice().sort((a,b)=>((a.planned||'9')+(a.time||'')).localeCompare((b.planned||'9')+(b.time||'')));
+  const X=!q||hit?E:E.filter(x=>m(x.name)||T==='ex'&&m(x.name,pname(st)));if(!q||hit||X.length)H.G.push({d,st,X,hit:!q||hit})});
+ if(T==='alle'&&q){D.forEach(d=>{const h=S.stages[d.i].stay;if(d.nights&&h&&h.name&&m(h.name))H.stay.push({i:d.i,h})});rsL().forEach(f=>{const st=S.stages[rsStI(f)];if(st&&mklIn(st.country)&&m(f.name,f.cu))H.rs.push(f)})}
+ if(T==='idea'||T==='alle'&&q){const O=orteOrder();H.idea=S.places.filter(x=>pState(x)==='Idee'&&x.country!=='_ext'&&mklIn(x.country)&&rOk(x)&&m(x.name,T==='idea'?country(x.country).name:'')).sort((a,b)=>O.nearK(a)-O.nearK(b))}
+ return H}
+// Welche Ebenen die Karte zeigt: sonst die eigene Einstellung unter „Ebenen“
+function mklWant(){const P=mapPref();const W={ex:P.ex,idea:P.idea,stay:P.stay,rs:P.rs,tr:P.tr,trm:P.tr};if(!mklOn())return W;const T=MKL.t;
+ if(MKL.q){const H=mklHits();return {ex:true,idea:H.idea.length>0,stay:H.stay.length>0,rs:H.rs.length>0,tr:false,trm:false}}
+ if(T!=='alle')W.trm=false;
+ if(T==='Etappe')Object.assign(W,{ex:false,idea:false,stay:false,rs:false});else if(T==='ex')Object.assign(W,{ex:true,idea:false,stay:false,rs:false});else if(T==='idea')Object.assign(W,{idea:true,ex:false,stay:false,rs:false});
+ if(UI.mx)W[UI.mx.k]=true;return W}
+let MKL_P=null;
+mapPref=(m0=>function(){const o=m0.apply(this,arguments);return MKL_P?Object.assign(o,MKL_P):o})(mapPref);
+// Zeichnen, was gebraucht wird (auch Ebenen, die sonst aus sind); mklPaint blendet danach den Rest aus
+drawMap=(d0=>function(){const el=$('#map');const on=!!(el&&el.classList.contains('full')&&mklOn());if(!on){MKL.dr=null;return d0.apply(this,arguments)}
+ const P=mapPref(),W=mklWant();const F={ex:P.ex||W.ex,idea:P.idea||W.idea,stay:P.stay||W.stay,rs:P.rs||W.rs,tr:P.tr||W.tr};if(UI.mx&&P.min)F.min=0;MKL.dr=F;if(mklAt())UI.mapView=null;const whole=UI.mst==null&&!UI.mx&&!(UI.mapView&&UI.mapView.key===mklVk());
+ let r;MKL_P=F;try{r=d0.apply(this,arguments)}finally{MKL_P=null}
+ try{if(window.L&&MAP){mklPaint();if(MAP.on)MAP.on('zoomend',mklPaint);if(whole)setTimeout(()=>mklFit(false),110);else if(UI.mx)setTimeout(()=>mxFocus(false),110)}mklChip()}catch(e){console.warn('Kartenliste',e)}return r})(drawMap);
+bbOverlap=(b0=>function(){const r=b0.apply(this,arguments);if(MKL.dr)mklPaint();if(UI.mx)mxHi();return r})(bbOverlap);
+// Ausschnitt gleich merken: ein späteres Neuzeichnen (Wetter, Abgleich) darf nicht zurückspringen
+const mklVk=()=>'f|'+UI.rc;
+const mklKeep=()=>{try{const c=MAP.getCenter();return UI.mapView={key:mklVk(),lat:c.lat,lng:c.lng,z:MAP.getZoom()}}catch(e){return null}};
+mstFocus=(m0=>function(anim){const r=m0.apply(this,arguments);if(!anim&&mklOn()&&MAP)mklKeep();return r})(mstFocus);
+// Steht die Karte noch auf dem zuletzt eingepassten Ausschnitt?
+const mklAt=()=>{const V=UI.mapView,f=MKL.fv;return !!(V&&f&&V.key===f.key&&Math.abs(V.z-f.z)<.01&&Math.abs(V.lat-f.lat)+Math.abs(V.lng-f.lng)<.02)};
+const mklHtml=l=>{const o=l.options&&l.options.icon&&l.options.icon.options;return o&&typeof o.html==='string'?o.html:''};
+const mklKind=h=>/bb exc/.test(h)?'ex':/bb idea/.test(h)?'idea':/bb rst/.test(h)?'rs':/bb log mtr/.test(h)?'tr':/bb log/.test(h)?'stay':/bb stg/.test(h)?'stage':'';
+const mklKey=a=>(+a[0]).toFixed(5)+','+(+a[1]).toFixed(5);
+function mklPaint(){if(!MAP||!MAP.eachLayer||!MKL.dr||!window.L)return;const W=mklWant(),q=!!MKL.q;let K=null,SI=null;
+ if(q){const H=mklHits();K={ex:new Set(),idea:new Set(),rs:new Set(),stay:new Set()};SI=new Set();H.G.forEach(g=>{SI.add(g.d.i);g.X.forEach(x=>{const a=mklLL(x);if(a)K.ex.add(mklKey(a))})});H.idea.forEach(x=>{const a=mklLL(x);if(a)K.idea.add(mklKey(a))});H.rs.forEach(f=>{SI.add(rsStI(f));const a=mklLL(f);if(a)K.rs.add(mklKey(a))});H.stay.forEach(o=>{SI.add(o.i);const a=stageLL(o.i);if(a)K.stay.add(mklKey(a))})}
+ const show=(l,v)=>{const e=l.getElement&&l.getElement();if(e)e.style.display=v?'':'none'};const SG=new Map((MAP.__stg||[]).map(o=>[o.m,o.is||[o.i]]));
+ MAP.eachLayer(l=>{if(l instanceof L.Marker){if(SG.has(l)){show(l,!q||SG.get(l).some(i=>SI.has(i)));return}let k=mklKind(mklHtml(l));if(!k||k==='stage')return;if(k==='tr')k='trm';const p=l.getLatLng();show(l,W[k]&&(!q||!K[k]||K[k].has(mklKey([p.lat,p.lng]))));if(l.setZIndexOffset){if(l._mz==null)l._mz=l.options.zIndexOffset||0;const z=q||k===MKL.t?(k==='idea'?4000:4400):l._mz;if((l.options.zIndexOffset||0)!==z&&l!==MAP_ON)l.setZIndexOffset(z)}}
+  else if(L.Polyline&&l instanceof L.Polyline&&!(L.CircleMarker&&l instanceof L.CircleMarker))show(l,W.tr)});
+ // Gesamtansicht ruhig: nur Nummern und Linien, Einzelheiten beim Hineinzoomen
+ const c=MAP.getContainer&&MAP.getContainer();if(c){c.classList.toggle('mklow',!q&&!UI.mx&&(MKL.t==='Etappe'||MKL.t==='alle'&&MAP.getZoom()<(UI.rc&&UI.rc!=='all'?6.5:7.5)));c.classList.toggle('mkldim',!q&&(MKL.t==='ex'||MKL.t==='idea'))}}
+// Ausschnitt: Treffer der Suche, sonst die Etappen im gewählten Land. Der Zoom darf hier in Vierteln stehen, damit die Reise den Bildschirm füllt
+const mklPad=()=>{const s=$('#sheet');const sh=sheetOpen()&&s?Math.min(s.offsetHeight,innerHeight*.5):0;return {paddingTopLeft:[40,sh?84:108],paddingBottomRight:[sh?40:62,sh?sh+26:128]}};
+function mklFit(anim){if(!MAP||!MAP.fitBounds||!window.L)return;const P=[];const add=a=>{if(okLL(a))P.push(a)};if(MKL.q){const H=mklHits();H.G.forEach(g=>{if(g.hit||!g.X.length)add(stageLL(g.d.i));g.X.forEach(x=>add(mklLL(x)))});H.idea.forEach(x=>add(mklLL(x)));H.rs.forEach(f=>add(mklLL(f)));H.stay.forEach(o=>add(stageLL(o.i)))}
+ else{const D=mklScope();D.forEach(d=>add(stageLL(d.i)));if(D.length<3)D.forEach(d=>exOf(d.i).forEach(x=>add(mklLL(x))))}if(!P.length)return;
+ const o=MAP.options||{},z=o.zoomSnap;o.zoomSnap=.25;try{MAP.fitBounds(L.latLngBounds(P),Object.assign(mklPad(),{maxZoom:MKL.q?13:11,animate:!!anim}))}catch(e){console.warn(e)}o.zoomSnap=z==null?1:z;if(!anim)MKL.fv=mklKeep();else{const M=MAP,f=()=>setTimeout(()=>{if(MAP===M)MKL.fv=mklKeep()},0);M.once('moveend',f);setTimeout(()=>M.off('moveend',f),900)}mklPaint()}
+// Neu zeichnen nur, wenn eine Ebene fehlt; sonst reicht Ein- und Ausblenden
+function mklApply(fit){if(!mklOn()||!MAP)return;const W=mklWant();if(!MKL.dr||['ex','idea','stay','rs','tr'].some(k=>W[k]&&!MKL.dr[k])){mklKeep();drawMap()}else mklPaint();mklChip();if(fit)setTimeout(()=>mklFit(true),130)}
+// Aktiver Filter steht bei geschlossener Liste über der Leiste und lässt sich dort lösen
+function mklChip(){const b=document.querySelector('#main .mapfull');if(!b)return;let c=b.querySelector('.mklch');const on=mklOn()&&(MKL.t!=='alle'||MKL.q);b.classList.toggle('mklf',!!on);if(!on){if(c)c.remove();return}
+ if(!c){c=document.createElement('button');c.className='mklch';c.dataset.a='mklClr';b.appendChild(c)}const t=MKL.t==='alle'?'':`nur ${MKL_T.find(x=>x[0]===MKL.t)[1]}`;c.innerHTML=`<span>${esc([t,MKL.q?`„${MKL.q}“`:''].filter(Boolean).join(' · '))}</span>${ic('x',14,2.4)}`;c.setAttribute('aria-label','Filter der Karte lösen')}
+// ---------- Gewähltes Ziel: Ausflug, Idee, Unterkunft oder Restaurant ----------
+const mxObj=x=>!x?null:x.k==='rs'?rsById(x.id):x.k==='stay'?(S.stages.find(s=>s.id===x.id)||{}).stay:byId(x.id);
+const mxLL=x=>{if(!x)return null;if(x.k==='stay'){const i=S.stages.findIndex(s=>s.id===x.id);return i<0?null:stageLL(i)}return mklLL(mxObj(x))};
+const mxSt=x=>x.k==='rs'?rsStI(rsById(x.id)):x.k==='stay'?S.stages.findIndex(s=>s.id===x.id):x.k==='ex'?exStageIdx(byId(x.id)):-1;
+function mxSeq(k){const D=mklScope();if(k==='ex'){const L=[],Z=new Set();D.forEach(d=>exOf(d.i).slice().sort((a,b)=>((a.planned||'9')+(a.time||'')).localeCompare((b.planned||'9')+(b.time||''))).forEach(x=>{if(mklLL(x)&&!Z.has(x.id)){Z.add(x.id);L.push(x.id)}}));return L}
+ if(k==='stay')return D.filter(d=>{const h=S.stages[d.i].stay;return d.nights&&h&&h.name&&okLL(stageLL(d.i))}).map(d=>S.stages[d.i].id);
+ if(k==='rs')return rsL().filter(f=>mklLL(f)&&S.stages[rsStI(f)]&&mklIn(S.stages[rsStI(f)].country)).sort((a,b)=>rsStI(a)-rsStI(b)).map(f=>f.id);
+ const O=orteOrder();return S.places.filter(x=>pState(x)==='Idee'&&mklLL(x)&&mklIn(x.country)).sort((a,b)=>O.nearK(a)-O.nearK(b)).map(x=>x.id)}
+function mxHi(){if(!UI.mx||!MAP||!MAP.eachLayer||sheetOpen())return;const a=mxLL(UI.mx);if(!a)return;const K=mklKey(a);let hit=null;MAP.eachLayer(l=>{if(hit||!(l instanceof L.Marker))return;const p=l.getLatLng();if(mklKind(mklHtml(l))===UI.mx.k&&mklKey([p.lat,p.lng])===K)hit=l});if(hit&&hit!==MAP_ON)mapHi(hit)}
+function mxFocus(anim){const a=mxLL(UI.mx);if(!a||!MAP)return;try{MAP.setView(a,Math.max(13,Math.min(15,Math.round(MAP.getZoom()))),{animate:!!anim})}catch(e){}if(!anim)mklKeep();mklPaint();mxHi();setTimeout(mxHi,420)}
+function mxTo(k,id,anim){const x={k,id},a=mxLL(x);if(!a)return toast('Dafür gibt es noch keine Position.');UI.mst=null;UI.mapCur=null;try{mapHiOff()}catch(e){}UI.mx=x;UI.mapView={key:mklVk(),lat:a[0],lng:a[1],z:13};const W=mklWant();if(!MKL.dr||W[k]&&!MKL.dr[k]||!MAP)drawMap();else{mstBar();mxFocus(anim!==false)}mklChip()}
+// ---------- Leiste ----------
+mstH=(h0=>function(i,hm){if(hm||!mklOn())return h0.apply(this,arguments);const b=(d,on,l)=>`<button class="mstb" data-a="mstGo" data-d="${d}" aria-label="${l}"${on?'':' disabled'}>${ic(d<0?'chevl':'chev',18,2.3)}</button>`;
+ let tile,t,s,p=false,n=true;if(MKL.q){const H=mklHits(),c=H.G.reduce((a,g)=>a+(g.hit?1:0)+(g.hit?0:g.X.length),0)+H.idea.length+H.rs.length+H.stay.length;n=false;tile=mpNo(ic('search',16,2.2));t=c?`${c} Treffer`:'Nichts gefunden';s=[`Suche „${MKL.q}“`]}
+ else if(UI.mx&&mxObj(UI.mx)){const x=UI.mx,o=mxObj(x),k=mxSt(x),L=mxSeq(x.k),q=L.indexOf(x.id);p=q>0;n=q<L.length-1;const st=S.stages[k];tile=mpNo(ic({ex:'pin',idea:'bulb',stay:'bed',rs:'food'}[x.k],16,2.1),'on');t=o.name;
+   s=x.k==='ex'?[`Ausflug ${excNo(o)||''}`.trim(),o.planned?dl(pd(o.planned)):'',st?pname(st):'']:x.k==='idea'?['Idee',country(o.country).name,o.gRating!=null?`★ ${r1(o.gRating)}`:'']:[x.k==='stay'?'Unterkunft':'Restaurant',st?pname(st):'']}
+ else if(i!=null&&S.stages[i]){const L=mstL(),k=L.findIndex(d=>d.i===i),d=L[k]||stagesDated()[i],e=exOf(i).length;p=k>0;n=k<L.length-1;tile=mpNo(stageNo()[S.stages[i].id],'on');t=pname(S.stages[i]);s=[mpDt(d),e?`${e} ${e===1?'Ausflug':'Ausflüge'}`:nN(d.nights)]}
+ else{const D=mklScope(),e=mxSeq('ex').length,all=!UI.rc||UI.rc==='all';tile=mpNo(all?ic('route',16,2):`<span class="mklfl">${flag(UI.rc)}</span>`);t=all?'Ganze Reise':country(UI.rc).name;s=[`${D.length} ${D.length===1?'Etappe':'Etappen'}`,e?`${e} ${e===1?'Ausflug':'Ausflüge'}`:'']}
+ return b(-1,p,'Vorheriges Ziel')+`<button class="mstm" data-a="mstInfo" aria-label="Liste öffnen: ${esc(t)}">${tile}<span class="sp"><b>${esc(t)}</b><small>${esc(s.filter(Boolean).join(' · '))}</small></span></button>`+b(1,n,'Nächstes Ziel')})(mstH);
+mstBar=(b0=>function(){const r=b0.apply(this,arguments);const b=document.querySelector('#main .mapfull>.mst.mm');if(b)b.classList.toggle('mklb',mklOn());return r})(mstBar);
+mstTo=(t0=>function(i){UI.mx=null;const r=t0.apply(this,arguments);if(mklOn()){mklPaint();mklChip()}return r})(mstTo);
+mapInfo=(m0=>function(kind,ref){const on=mklOn();if(on){if(kind==='stage')UI.mx=null;else if(kind==='ex'||kind==='idea'||kind==='rs'){UI.mx={k:kind,id:ref};UI.mst=null}else if(kind==='stay'&&S.stages[ref]){UI.mx={k:'stay',id:S.stages[ref].id};UI.mst=null}}const r=m0.apply(this,arguments);if(on)try{mstBar()}catch(e){}return r})(mapInfo);
+KIA.mstGo=(k0=>function(el){if(el.dataset.h||!mklOn())return k0.apply(this,arguments);const d=+el.dataset.d;if(UI.mx){const L=mxSeq(UI.mx.k),n=L[L.indexOf(UI.mx.id)+d];if(n!=null)mxTo(UI.mx.k,n);return}
+ if(UI.mst==null&&(MKL.t==='ex'||MKL.t==='idea')){const n=mxSeq(MKL.t)[0];if(n!=null)mxTo(MKL.t,n);return}return k0.apply(this,arguments)})(KIA.mstGo);
+KIA.mstInfo=(k0=>function(el){return !el.dataset.h&&mklOn()?mklSheet():k0.apply(this,arguments)})(KIA.mstInfo);
+// ---------- Liste ----------
+function mklBody(){const H=mklHits(),T=MKL.t,no=stageNo(),q=H.q;const cur=UI.mst!=null?UI.mst:UI.mx?mxSt(UI.mx):-1;const C=(t,r,L)=>kcCard(t,tdNum(r),`<div class="kcrs">${L}</div>`);const cty=c=>`<span class="rgfl">${flag(c)}</span>${esc(country(c).name)}`;
+ const on=(k,id)=>UI.mx&&UI.mx.k===k&&UI.mx.id===id;const lit=(h,o)=>o?h.replace(/class="kci/,'class="kci rgcu'):h;
+ const ex=(x,st,sub)=>`<div class="kcr${sub?' mklsub':''}">${kcRow(lit(x.planned?rgDay(x.planned):kcI('pin'),on('ex',x.id)),esc(x.name),[sub?'':`Etappe ${no[st.id]} · ${esc(pname(st))}`,x.planned?'':'noch ohne Tag',mklLL(x)?'':'ohne Position'].filter(Boolean).join(' · '),`data-a="mklGo" data-k="ex" data-id="${x.id}"`,'','h')}</div>`;
+ let h='';const byC=(L,f)=>{const G=[];L.forEach(x=>{const c=f(x);let g=G[G.length-1];if(!g||g.c!==c)G.push(g={c,L:[]});g.L.push(x)});return G};
+ if(T==='ex')byC(H.G.filter(g=>g.X.length),g=>g.st.country).forEach(g=>{const n=g.L.reduce((a,x)=>a+x.X.length,0);h+=C(cty(g.c),n,g.L.map(x=>x.X.map(e=>ex(e,x.st)).join('')).join(''))});
+ else if(T!=='idea')byC(H.G,g=>g.st.country).forEach(g=>{h+=C(cty(g.c),nN(g.L.reduce((a,x)=>a+x.d.nights,0)),g.L.map(x=>{const i=x.d.i,n=x.X.length,id=x.st.id,op=n&&(q?!x.hit||MKL.op[id]:MKL.op[id]!=null?MKL.op[id]:i===cur);
+   return `<div class="kcr mklr">${kcRow(`<span class="kci no${i===cur?' rgcu':''}">${no[id]}</span>`,esc(pname(x.st)),[`${fmtD(x.d.from)} – ${fmtD(x.d.to)}`,n?`${n} ${n===1?'Ausflug':'Ausflüge'}`:x.d.nights?nN(x.d.nights):'Durchreise'].join(' · '),`data-a="mklGo" data-k="stage" data-id="${id}"`,'','h')}${n?`<button class="mklx" data-a="mklTg" data-id="${id}" aria-expanded="${!!op}" aria-label="Ausflüge ${op?'zuklappen':'zeigen'}">${tdCh(op)}</button>`:''}</div>${op?x.X.map(e=>ex(e,x.st,1)).join(''):''}`}).join(''))});
+ if(H.stay.length)h+=C('Unterkünfte',H.stay.length,H.stay.map(o=>`<div class="kcr">${kcRow(lit(kcI('bed'),on('stay',S.stages[o.i].id)),esc(o.h.name),`Etappe ${no[S.stages[o.i].id]} · ${esc(pname(S.stages[o.i]))}`,`data-a="mklGo" data-k="stay" data-id="${S.stages[o.i].id}"`,'','h')}</div>`).join(''));
+ if(H.rs.length)h+=C('Restaurants',H.rs.length,H.rs.map(f=>`<div class="kcr">${kcRow(lit(kcI('food'),on('rs',f.id)),esc(f.name),`Etappe ${no[S.stages[rsStI(f)].id]} · ${esc(pname(S.stages[rsStI(f)]))}`,`data-a="mklGo" data-k="rs" data-id="${f.id}"`,'','h')}</div>`).join(''));
+ const idr=x=>`<div class="kcr">${kcRow(lit(kcI('bulb'),on('idea',x.id)),esc(x.name),[T==='idea'?'':esc(country(x.country).name),x.gRating!=null?rateTxt(x):'',mklLL(x)?'':'ohne Position'].filter(Boolean).join(' · '),`data-a="mklGo" data-k="idea" data-id="${x.id}"`,'','h')}</div>`;
+ if(H.idea.length){if(T==='idea'){const G={},O=[];H.idea.forEach(x=>{if(!G[x.country]){G[x.country]=[];O.push(x.country)}G[x.country].push(x)});O.forEach(c=>{h+=C(cty(c),G[c].length,G[c].map(idr).join(''))})}else h+=C('Ideen',H.idea.length,H.idea.map(idr).join(''))}
+ return h||kcCard('','',`<div class="kcrs"><div class="kcr">${kcRow(kcI('search'),'Nichts gefunden',q?`„${esc(MKL.q)}“ kommt hier nicht vor`:'in dieser Auswahl gibt es noch nichts','data-a="none"','','h')}</div></div>`)}
+const mklPh=()=>{const l=UI.rc&&UI.rc!=='all'?UI.rc:'';return l?`In ${country(l).name} suchen …`:({alle:'Etappe oder Ausflug suchen …',Etappe:'Etappe suchen …',ex:'Ausflug suchen …',idea:'Idee suchen …'})[MKL.t]};
+function mklSheet(){if(!mklOn())return;const l=UI.rc&&UI.rc!=='all'?UI.rc:'',was=sheetOpen(),big=was&&$('#sheet').classList.contains('mklsh')&&$('#sheet').classList.contains('shmapx');
+ sheet(`<div class="sht">Karte: Liste</div><div class="mklhd"><div class="card orq orq2"><div class="orin"><label class="shq lsq">${ic('search',16,2.2)}<input id="mklq" type="search" placeholder="${esc(mklPh())}" autocomplete="off" enterkeyhint="search" value="${esc(MKL.q)}"><button class="lsx" data-a="mklX"${MKL.q?'':' hidden'} aria-label="Leeren">${ic('x',14,2.4)}</button></label></div><button class="orfb" data-a="mklFil" aria-label="${l?`Filter: ${esc(country(l).name)}`:'Nach Land filtern, Ebenen'}">${l&&flag(l)?`<span>${flag(l)}</span>`:ic('filt',19,2)}</button></div><div class="sgtabw orsg"><div class="shtabs sgtabs">${MKL_T.map(([a,b])=>`<button class="${MKL.t===a?'on':''}" data-a="mklT" data-k="${a}" aria-pressed="${MKL.t===a}">${b}</button>`).join('')}</div></div></div><div class="mklls rgall">${mklBody()}</div>`);
+ const s=$('#sheet');s.classList.add('mklsh');s.classList.toggle('shmapx',!!big||MKL.big===1);MKL.big=0;UI.shRe={f:'mklSheet',a:[]};UI.mapCur=null;
+ if(!was)mklShift(1);requestAnimationFrame(()=>mklShow())}
+// Karte rückt mit, damit die Auswahl über der Liste sichtbar bleibt
+function mklShift(on){if(!MAP||!MAP.panBy)return;if(UI.mst==null&&!UI.mx&&mklAt()&&!MKL.dy)return mklFit(true);const y=on?Math.round(innerHeight*.19):-MKL.dy;MKL.dy=on?y:0;if(y)try{MAP.panBy([0,y],{animate:true,duration:.25})}catch(e){}}
+// Beim Öffnen steht die gewählte Zeile im Blick
+function mklShow(){const b=document.querySelector('#sheet .mklls'),r=b&&(b.querySelector('.kci.rgcu:not(.no)')||b.querySelector('.kci.rgcu'));if(!r||MKL.q)return;const c=r.closest('.kcr'),k=c.closest('.kcc');const y=(c===k.querySelector('.kcr')?k:c).getBoundingClientRect().top-b.getBoundingClientRect().top;b.scrollTop+=y-2}
+function mklList(top){const b=document.querySelector('#sheet .mklls');if(!b)return;const y=b.scrollTop;b.innerHTML=mklBody();b.scrollTop=top?0:y;const x=document.querySelector('#sheet .mklhd .lsx');if(x)x.hidden=!MKL.q}
+sheet=(s0=>function(){try{$('#sheet').classList.remove('mklsh')}catch(e){}return s0.apply(this,arguments)})(sheet);
+closeSheet=(c0=>function(){const s=$('#sheet'),was=sheetOpen()&&s&&s.classList.contains('mklsh');const r=c0.apply(this,arguments);if(was&&!sheetOpen()){s.classList.remove('mklsh','shmapx');if(mklOn()){if(MKL.pick)MKL.dy=0;else if(MKL.q){MKL.dy=0;setTimeout(()=>mklFit(true),60)}else mklShift(0);mklChip()}}if(!sheetOpen()){MKL.pick=0;if(UI.mx&&mklOn())setTimeout(mxHi,80)}return r})(closeSheet);
+document.addEventListener('input',e=>{if(!e.target||e.target.id!=='mklq')return;const v=e.target.value;MKL.q=v.trim()?v:'';mklList(1);clearTimeout(MKL.tm);MKL.tm=setTimeout(()=>{if(MKL.q){UI.mst=null;UI.mx=null;try{mapHiOff()}catch(e){}}mklApply(!!MKL.q);mstBar()},350)});
+document.addEventListener('focusin',e=>{if(e.target&&e.target.id==='mklq')$('#sheet').classList.add('shmapx')});
+document.addEventListener('keydown',e=>{if(e.key==='Enter'&&e.target&&e.target.id==='mklq'){e.target.blur();$('#sheet').classList.remove('shmapx')}});
+// Leiste nach oben wischen öffnet die Liste
+(()=>{let y=null,x=0;document.addEventListener('pointerdown',e=>{y=e.isPrimary&&e.target.closest&&e.target.closest('.mst.mklb')?e.clientY:null;x=e.clientX},{passive:true,capture:true});
+ document.addEventListener('pointermove',e=>{if(y!=null&&y-e.clientY>22&&Math.abs(e.clientX-x)<y-e.clientY){y=null;UI.mklSw=Date.now();mklSheet()}},{passive:true,capture:true});['pointerup','pointercancel'].forEach(n=>document.addEventListener(n,()=>{y=null},{passive:true,capture:true}));
+ document.addEventListener('click',e=>{if(UI.mklSw&&Date.now()-UI.mklSw<400){UI.mklSw=0;e.preventDefault();e.stopPropagation()}},true)})();
+// Länder und Ebenen, passend zur gewählten Art
+function mklFilSheet(){const l=UI.rc&&UI.rc!=='all'?UI.rc:'',cs=[...new Set(etList().map(d=>S.stages[d.i].country))];const n=c=>{const o=UI.rc;UI.rc=c||'all';try{const H=mklHits();return MKL.t==='idea'?H.idea.length:MKL.t==='Etappe'?H.G.length:MKL.t==='ex'?H.G.reduce((a,g)=>a+g.X.length,0):H.G.length+H.G.reduce((a,g)=>a+g.X.length,0)}finally{UI.rc=o}};
+ const row=(g,t,c)=>`<div class="kcr">${kcRow(g,esc(t),'',`data-a="mklLand" data-k="${c}" aria-pressed="${c===l}"`,`<span class="kcm num">${n(c)}</span><span class="orck">${c===l?ic('check',17,2.6):''}</span>`)}</div>`;
+ sheet(`<div class="sht">Karte filtern</div>${kcCard('Land','',`<div class="kcrs">${row(kcI('globe'),'Ganze Reise','')}${cs.map(c=>row(`<span class="kci kcfl">${flag(c)}</span>`,country(c).name,c)).join('')}</div>`)}${kcCard('Mehr','',`<div class="kcrs"><div class="kcr">${kcRow(kcI('layers'),'Ebenen und Kartenstil','Unterkünfte, Transfers, Bewertungen','data-a="mapFilter"',undefined,'h')}</div></div>`)}`);
+ rsHdr('filt','Karte filtern',[MKL.t==='alle'?'Etappen und Ausflüge':`nur ${MKL_T.find(x=>x[0]===MKL.t)[1]}`,l?esc(country(l).name):'ganze Reise'],'',{f:'mklFilSheet',a:[]})}
+mapFilterSheet=(f0=>function(){const r=f0.apply(this,arguments);try{const h=[...document.querySelectorAll('#sheet .small.mut')].pop();if(h&&mklOn()&&!h.dataset.mk){h.dataset.mk=1;h.insertAdjacentHTML('afterbegin','In der Gesamtansicht zeigt die Karte nur Etappen und Linien, alles andere erscheint beim Hineinzoomen. ')}}catch(e){}return r})(mapFilterSheet);
+// ---------- Einstieg ----------
+// Aus der Route öffnet die Karte bei der gewählten Etappe; das Routen-Symbol führt zur ganzen Reise
+KIA.rgMap=()=>{closeSheet(true);const i=rqIdx();mklReset();UI.rc='all';UI.mapView=null;if(mstL().some(d=>d.i===i)){UI.mst=i;UI.mstKeep=1}else UI.mst=null;go('route',[{k:'map'}])};
+KIA.rqView=(k0=>function(el){return el.dataset.k==='karte'?KIA.rgMap():k0.apply(this,arguments)})(KIA.rqView);
+go=(g0=>function(tab,stack){const t=(stack&&stack[stack.length-1])||{};if(t.k==='map'&&mstTop().k!=='map')mklReset();return g0.apply(this,arguments)})(go);
+vMapFull=(v0=>function(){const h=v0.apply(this,arguments);return typeof h==='string'&&mklOn()?h.replace('<div class="mtools bot">',`<div class="mtools bot"><button class="mtb" data-a="mklOpen" aria-label="Liste der Etappen und Ausflüge">${ic('list',18)}</button>`).replace('aria-label="Ausschnitt zurücksetzen"','aria-label="Ganze Reise zeigen"'):h})(vMapFull);
+document.addEventListener('click',e=>{const b=e.target.closest&&e.target.closest('#main [data-a=rc],#main .mapfull [data-a=mapFit]');if(b&&UI.mx)UI.mx=null},true);
+Object.assign(window.KIA,{mklOpen:()=>mklSheet(),mklFil:()=>mklFilSheet(),
+ mklT:el=>{MKL.t=el.dataset.k;document.querySelectorAll('#sheet .mklhd .shtabs button').forEach(b=>{const on=b.dataset.k===MKL.t;b.classList.toggle('on',on);b.setAttribute('aria-pressed',on)});const i=document.getElementById('mklq');if(i)i.placeholder=mklPh();mklList(1);mklShow();mklApply(!!MKL.q||UI.mst==null&&!UI.mx&&mklAt())},
+ mklX:()=>{MKL.q='';const i=document.getElementById('mklq');if(i){i.value='';i.focus()}mklList(1);mklApply(false);mstBar()},
+ mklTg:el=>{const id=el.dataset.id;MKL.op[id]=el.getAttribute('aria-expanded')!=='true';mklList()},
+ mklClr:()=>{MKL.t='alle';MKL.q='';mklApply(false);mstBar()},
+ mklLand:el=>{UI.rc=el.dataset.k||'all';UI.mst=null;UI.mx=null;UI.mapView=null;UI.keepY=true;render();if(!shBackDo())mklSheet();setTimeout(()=>mklFit(false),180)},
+ mklGo:el=>{const k=el.dataset.k,id=el.dataset.id;if(k==='stage'){const i=S.stages.findIndex(s=>s.id===id);if(!okLL(stageLL(i)))return toast('Dafür gibt es noch keine Position.');MKL.pick=1;MKL.q='';UI.shBack=[];closeSheet();UI.mx=null;if(MKL.t==='ex'||MKL.t==='idea')MKL.t='alle';mstTo(i);mklApply(false);return}
+  if(!mxLL({k,id}))return toast('Dafür gibt es noch keine Position.');MKL.pick=1;MKL.q='';UI.shBack=[];closeSheet();mxTo(k,id)}});
 // ==== /MODUL ui99.js ====
 // ---------- Start ----------
 applyTheme();
