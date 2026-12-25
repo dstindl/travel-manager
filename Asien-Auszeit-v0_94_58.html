@@ -4555,8 +4555,9 @@ function prCands(c){const out=[];S.stages.forEach((st,i)=>{if(st.gap||st.country
    Etappen-Assistent, KI-Zentrale. Arbeitet mit denselben Reisedaten wie 0.81.
    Vor der ersten Änderung eines Tages wird eine Tagessicherung angelegt.
    ====================================================== */
-const APP_VERSION='0.94_57';
+const APP_VERSION='0.94_58';
 const CHANGELOG=[
+ {v:'0.94_58',d:'25.12.2026',items:['Status in der Route: Änderungen im Pop-up eines Ausflugs, z. B. von „gebucht“ auf „ohne“, stehen nach dem Schließen sofort auch auf der Seite dahinter. Bisher blieb dort der alte Stand, bis die Seite neu aufgebaut wurde']},
  {v:'0.94_57',d:'25.12.2026',items:['Dateien an die App senden: Vor dem Einlesen fragt die App jetzt, ob die Datei nur angehängt oder von Claude eingelesen werden soll. Bisher wurden PDFs sofort eingelesen','Dokumente umbenennen: Stift neben jedem Dokument, im Dokumentencenter und bei Unterkunft, Transfer und Ausflug. Auch eingelesene Bestätigungen lassen sich umbenennen','Beim Anhängen steht ein Namensvorschlag aus Etappe, Art und Dokument da, z. B. „E12 Unterkunft · Rechnung · Hotelname“. Er lässt sich ändern oder gegen den Dateinamen tauschen','Steht Hotelname, Flugnummer oder Buchungscode im Dateinamen, ist das passende Ziel schon ausgewählt','„Übernehmen“ und „Speichern“ sind grau, solange sich im Pop-up nichts geändert hat']},
  {v:'0.94_56',d:'25.12.2026',items:['Verlauf: Start und Ziel liegen immer frei im sichtbaren Teil der Karte, auch bei der Anreise von zu Hause','Die Unterkunft ist das Ziel des Fahrtags, mit Namen und eigener Marke','Marken des Tages liegen oben und tragen ihren Namen, alle anderen werden kleiner. Im Überblick werden übereinanderliegende Nummern zusammengefasst','Straßen werden erst geladen und dann gezeichnet, solange dreht sich oben die Anzeige','Verkehrsmittel zeigen wieder in Fahrtrichtung','Bei Ausflügen erscheint der Weg nur, wenn eine Anfahrt eingetragen ist, sonst Unterkunft und Ausflug']},
  {v:'0.94_55',d:'25.12.2026',items:['Fahrten: „Angaben ergänzen“ zählt nur noch, was wirklich fehlt. Von und Nach stehen an ihrem Platz, auch wenn sie aus der Route kommen','Ergänzte Angaben rücken sofort an die richtige Stelle, die Zahl stimmt mit','Ohne Buchung: Buchungscode und Link werden nicht mehr als fehlend gezeigt']},
@@ -21205,6 +21206,14 @@ sheet=(s0=>function(){if(!sheetOpen())GD.m={};const r=s0.apply(this,arguments);t
  const later=()=>{if(!sheetOpen())return;[0,120,500].forEach(t=>setTimeout(()=>{try{gdPaint()}catch(e){}},t))};['input','change','click'].forEach(t=>document.addEventListener(t,later));
  document.addEventListener('click',e=>{const b=e.target.closest&&e.target.closest('#sheet button[data-a]');if(!b||b!==gdBtn())return;gdPaint();if(b.classList.contains('nochg')){e.preventDefault();e.stopImmediatePropagation();toast('Noch nichts geändert.',1600);return}
   const k=gdKey(b);setTimeout(()=>{if(!b.isConnected||!sheetOpen())delete GD.m[k]},700)},true)}
+// ===================== 0.94_58 · Seite hinter einem Pop-up bleibt aktuell =====================
+// Viele Pop-ups speichern sofort und zeichnen nur sich selbst neu. Schließt das letzte Pop-up und wurde seitdem gespeichert,
+// wird die Seite dahinter einmal neu gezeichnet – sonst zeigt sie z. B. noch „noch zu zahlen“, obwohl schon „ohne Buchung“ gilt.
+const SV={n:0,r:0,t:0};
+save=(f0=>function(){SV.n++;return f0.apply(this,arguments)})(save);
+render=(f0=>function(){const r=f0.apply(this,arguments);SV.r=SV.n;return r})(render);
+function svSoon(){if(SV.n===SV.r)return;clearTimeout(SV.t);SV.t=setTimeout(()=>{if(SV.n===SV.r||sheetOpen())return;const a=document.activeElement;if(a&&/^(INPUT|TEXTAREA)$/.test(a.tagName)&&a.closest('#main'))return;UI.keepY=true;render()},40)}
+closeSheet=(f0=>function(){const was=sheetOpen();const r=f0.apply(this,arguments);if(was&&!sheetOpen())svSoon();return r})(closeSheet);
 // ==== /MODUL ui99.js ====
 // ---------- Start ----------
 applyTheme();
