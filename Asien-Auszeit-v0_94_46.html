@@ -3548,6 +3548,10 @@ body.mston #toast{top:calc(74px + env(safe-area-inset-top,0px));bottom:auto}
 .card.dsb{display:grid;grid-template-columns:1.12fr 1.12fr 1fr;padding:0;overflow:hidden;margin:0 0 12px}.dsb button{min-width:0;padding:11px 6px 12px 14px;text-align:left;border:0;border-left:1px solid var(--line2);background:none;color:var(--ink);font-family:inherit}.dsb button:first-child{border-left:0}.dsb button:active{background:var(--chip)}
 .dsb span{display:flex;align-items:center;gap:5px;font-size:max(8px,calc(12px - var(--fsd,0px)));color:var(--ink2);line-height:1.35}.dsb b{display:block;font-size:max(8px,calc(14px - var(--fsd,0px)));font-weight:600;margin-top:3px;white-space:nowrap}.dsb em{display:block;font-style:normal;font-size:max(8px,calc(12px - var(--fsd,0px)));color:var(--ink2);margin-top:2px;line-height:1.35}.dsb .mv b{font-weight:500;color:var(--ink2)}.dsb .mv em{text-decoration:underline dashed 1px;text-decoration-color:var(--ink3);text-underline-offset:3px}
 .mst small:has(.dmv){padding-bottom:3px;margin-bottom:-3px}
+
+/* 0.94_46 Übersetzung: Deutsch immer ganz, Original gekürzt bis zum Antippen */
+.unfl .kcrt.h .sp>b{display:block;-webkit-line-clamp:unset;overflow:visible}
+.unfl .kcr:not(.on) .kcrt .sp>small{display:-webkit-box;-webkit-line-clamp:2;-webkit-box-orient:vertical;overflow:hidden}
 /* ==== /CSS x99.css ==== */
 </style></head><body>
 <main id="main"></main>
@@ -4451,8 +4455,9 @@ function prCands(c){const out=[];S.stages.forEach((st,i)=>{if(st.gap||st.country
    Etappen-Assistent, KI-Zentrale. Arbeitet mit denselben Reisedaten wie 0.81.
    Vor der ersten Änderung eines Tages wird eine Tagessicherung angelegt.
    ====================================================== */
-const APP_VERSION='0.94_45';
+const APP_VERSION='0.94_46';
 const CHANGELOG=[
+ {v:'0.94_46',d:'25.12.2026',items:['Abgleich: Bei geöffneter App schaut sie alle 30 Sekunden nach Änderungen der anderen Geräte','Foto übersetzen: Der deutsche Text steht immer ganz da, der Originaltext ist gekürzt und klappt beim Antippen auf']},
  {v:'0.94_45',d:'25.12.2026',items:['Menü in kurzer Ansicht: Etappe, Karte, Claude und SOS fest oben, darunter vier eigene Favoriten. Das Symbol rechts wechselt zur ganzen Ansicht und zurück','Etappe: Leiste mit Anreise, Abreise und Dauer zeigt, was fest und was verschiebbar ist','Route, Etappenliste und Karte: Gestrichelte Daten können sich noch verschieben']},
  {v:'0.94_44',d:'25.12.2026',items:['Orte: Ideen und Eingeplant als zwei Listen. Ideen stehen nach Etappe mit Fahrzeit und Kilometern, der Schieberegler legt fest, was noch passt; weiter Entferntes steht am Ende mit Warndreieck','Eingeplant zeigt Ausflüge und Restaurants unter ihrer Etappe, mit den Farben der Karte','Aufräumen schlägt doppelte Ideen zum Entfernen vor; beim Hinzufügen kommt ein Hinweis, wenn es den Ort schon gibt','Karte: Strecke zwischen zwei Punkten mit Zeit und Kilometern für Auto, Roller und zu Fuß, mit Zwischenstopps und Übergabe an Google Maps','Übersicht: „Jetzt dran“ zeigt nur Fälliges, das Fenster beim Start entfällt']},
  {v:'0.94_43',d:'24.12.2026',items:['Farben als Wegweiser: Einladen in Petrol, API und Dienste (Admin) in Blau','QR-Code zeigt an, dass die App gleich mitkommt; der Assistent bietet das Installieren mit einem Tipp an, sobald der Browser es erlaubt']},
@@ -6598,7 +6603,7 @@ function gsSettings(){const c=gsCfg();const st=gsSt();
  ${row('key','Passwort auf diesem Gerät',remd?'gemerkt':'nicht gemerkt',remd?'Antippen, um es hier zu vergessen – dann einmal pro App-Start eingeben':'Antippen, um es hier zu merken','data-a="gsRemTog"')}
  ${st.pre?row('undo','Stand vor dem ersten Abgleich','',fmt(st.pre)+' · zurückholen','data-a="gsPreAsk"'):''}
  ${row('x','Abgleich trennen','','Daten auf diesem Gerät bleiben, GitHub bleibt unverändert','data-a="gsOffAsk"',true)}</div>
- <div class="small mut" style="margin:8px 4px 0">Gleicht beim Start, beim Zurückkehren in die App und 15 Sekunden nach jeder Änderung ab. Token und Passwort bleiben nur auf diesem Gerät.</div>`+devSection()}
+ <div class="small mut" style="margin:8px 4px 0">Gleicht beim Start, beim Zurückkehren in die App und 15 Sekunden nach jeder Änderung ab. Ist die App offen, schaut sie alle 30 Sekunden nach Neuem. Token und Passwort bleiben nur auf diesem Gerät.</div>`+devSection()}
 Object.assign(window.KIA=window.KIA||{},{
  gsSetup:()=>gsSetupSheet(),gsConnect:()=>gsConnect(),gsNow:()=>gsRun('manual'),gsUnlockOpen:()=>gsUnlockSheet(),gsUnlock:()=>gsUnlock(),
  gsFirst:(el)=>{gsStSet({mode:el.dataset.k==='adopt'?'adopt':'merge'});closeSheet();GS.pend=false;toast(el.dataset.k==='adopt'?'Übernehme den Stand von GitHub …':'Führe zusammen …');setTimeout(()=>gsRun('setup'),300)},
@@ -15551,9 +15556,9 @@ document.addEventListener('change',e=>{const r=e.target;if(!r||r.id!=='bglR')ret
 // Die Ordner-Abfrage von GitHub liefert höchstens 1.000 Dateien – je Foto sind es zwei (Bild + Vorschau). Ab ca. 500 Fotos hätte das andere Handy
 // die übrigen nicht mehr gesehen. Jetzt: Liste über den Git-Baum (ohne diese Grenze) und Herunterladen direkt über die Datei-Kennung (eine Abfrage je Datei).
 let GS_DSHA={};
-async function gsDocsList(c){const root=await gsApi('GET','/contents/'+(PJ_ID===PJ0?'':'p/'+PJ_ID),null,c);const d=Array.isArray(root)?root.find(x=>x&&x.name==='docs'&&x.type==='dir'):null;if(!d){GS_DSHA={};return {dir:[]}}
+async function gsDocsList(c){const root=await gsApi('GET','/contents/'+(PJ_ID===PJ0?'':'p/'+PJ_ID),null,c);const d=Array.isArray(root)?root.find(x=>x&&x.name==='docs'&&x.type==='dir'):null;if(!d){GS.dsh='';GS_DSHA={};return {dir:[]}}
  const t=await gsApi('GET','/git/trees/'+d.sha,null,c);if(!t||!Array.isArray(t.tree)||t.truncated)return null;const dir=t.tree.filter(e=>e.type==='blob').map(e=>({type:'file',name:e.path,sha:e.sha,size:e.size}));
- GS_DSHA={};dir.forEach(x=>{GS_DSHA[x.name]=x.sha});return {dir}}
+ GS.dsh=d.sha;GS_DSHA={};dir.forEach(x=>{GS_DSHA[x.name]=x.sha});return {dir}}
 gsGet=(f0=>async function(path,c){try{if(path==='docs'){const r=await gsDocsList(c);if(r)return r}
  else if(typeof path==='string'&&path.startsWith('docs/')&&GS_DSHA[path.slice(5)]){const sha=GS_DSHA[path.slice(5)];const bl=await gsApi('GET','/git/blobs/'+sha,null,c);if(bl&&bl.content!=null)return {sha,bytes:gsUnB64(bl.content)}}}
  catch(e){if(e&&e.status===404)return null;if(e&&(e.net||e.status===401||e.status===403))throw e;console.warn('Abgleich: Git-Baum',e)}return f0.apply(this,arguments)})(gsGet);
@@ -19256,8 +19261,8 @@ ueFotoH=function(){const U=UI.ue,F=U.foto;const its=F&&F.res?F.res.items:[],cur=
  let h=unHdr('Übersetzen',meta,'ueX',F?`<button class="pgx" data-a="ueFile" data-k="cam" aria-label="Neues Foto">${ic('cam',18,2)}</button>`:'')+`<div class="unb">${unSeg('foto')}`;
  if(!F){h+=kcCard('','',`<div class="kcrs"><div class="kcr">${kcRow(kcI('cam'),'Foto aufnehmen','Speisekarte, Schild, Zettel oder Fahrplan','data-a="ueFile" data-k="cam"',null,'h')}</div><div class="kcr">${kcRow(kcI('img'),'Aus der Galerie','vorhandenes Bild wählen','data-a="ueFile" data-k="gal"',null,'h')}</div></div>`)+`<div class="zwht">${ueOn()?`Claude übersetzt den Text, erklärt Gerichte und rechnet Preise in Euro um. Das kostet etwa ${aiCent(0.01)} je Foto.`:'Ohne Netz geht das nicht.'}</div>`;return h+'</div>'}
  h+=uefPic(F);if(F.st==='err')h+=`<div class="zwht er">${esc(F.err||'Ging nicht.')}</div>`;if(F.st==='ok'&&!its.length)h+=`<div class="zwht">Kein lesbarer Text gefunden. Näher heran oder mit mehr Licht noch einmal.</div>`;
- if(its.length){h+=kcCard(menu?'Gerichte':'Einträge',tdNum(its.length),`<div class="kcrs">${its.map((x,k)=>{const n=F.q[k]||0,p=uePrTx(x,cur),on=F.sel===k,more=menu||x.info;const s=[n?`${n} ×`:'',x.orig&&x.orig!==x.de?esc(x.orig):'',(x.tags||[]).slice(0,5).map(esc).join(', ')].filter(Boolean).join(' · ');
-   return `<div class="kcr">${kcRow(`<span class="kci no${on||n?' rgcu':''}">${k+1}</span>`,esc(x.de||x.orig||''),s,`data-a="ueSel" data-k="${k}"${more?` aria-expanded="${on}"`:''}`,p?`<span class="uneu"><b>${p.eur||esc(p.loc)}</b>${p.eur?`<small>${esc(p.loc)}</small>`:''}</span>`:more?tdCh(on):'','h')}</div>${on&&more?`<div class="kcr unx"><span class="sp">${esc(x.info||'')}</span>${menu?`<span class="unst"><button data-a="ueQ" data-k="${k}" data-d="-1" aria-label="weniger"${n?'':' disabled'}>${ic('minus',15,2.4)}</button><b>${n}</b><button data-a="ueQ" data-k="${k}" data-d="1" aria-label="mehr">${ic('plus',15,2.4)}</button></span>`:''}</div>`:''}`}).join('')}</div>`);
+ if(its.length){h+=kcCard(menu?'Gerichte':'Einträge',tdNum(its.length),`<div class="kcrs unfl">${its.map((x,k)=>{const n=F.q[k]||0,p=uePrTx(x,cur),on=F.sel===k,lang=!!x.orig&&x.orig!==x.de&&String(x.orig).length>80,info=menu||x.info,more=info||lang;const s=[n?`${n} ×`:'',x.orig&&x.orig!==x.de?esc(x.orig):'',(x.tags||[]).slice(0,5).map(esc).join(', ')].filter(Boolean).join(' · ');
+   return `<div class="kcr${on?' on':''}">${kcRow(`<span class="kci no${on||n?' rgcu':''}">${k+1}</span>`,esc(x.de||x.orig||''),s,`data-a="ueSel" data-k="${k}"${more?` aria-expanded="${on}"`:''}`,p?`<span class="uneu"><b>${p.eur||esc(p.loc)}</b>${p.eur?`<small>${esc(p.loc)}</small>`:''}</span>`:more?tdCh(on):'','h')}</div>${on&&info?`<div class="kcr unx"><span class="sp">${esc(x.info||'')}</span>${menu?`<span class="unst"><button data-a="ueQ" data-k="${k}" data-d="-1" aria-label="weniger"${n?'':' disabled'}>${ic('minus',15,2.4)}</button><b>${n}</b><button data-a="ueQ" data-k="${k}" data-d="1" aria-label="mehr">${ic('plus',15,2.4)}</button></span>`:''}</div>`:''}`}).join('')}</div>`);
   if(F.usd!=null)h+=`<div class="zwht">Von Claude gelesen · ${aiCent(F.usd)}. Preise und Erklärungen ohne Gewähr.${its.some(x=>x.price!=null)?ueRateTx(cur):''}</div>`}
  h+='</div>';const N=Object.values(F.q||{}).reduce((a,b)=>a+b,0);if(N)h+=`<div class="unp"><button data-a="ueExp">${ic('wallet',17,2)}<span>Als Ausgabe</span></button><button class="p" data-a="ueOrder">${ic('zexp',17,2.2)}<span>Bestellung zeigen · ${N}</span></button></div>`;return h};
 // ---------- Anzeige ----------
@@ -20069,7 +20074,7 @@ function adSplit(h){if(typeof h!=='string'||h.includes('data-a="adSvc"')&&h.incl
  // Abgleich: Technik zu den Admins
  const ab=sec('Abgleich'),on=gsOn();let tech='';if(ab&&on){const mv=(q,f)=>rows(q).forEach(x=>{if(f)f(x);tech+=x.outerHTML;x.remove()});
   mv('[data-a="gsSetup"]',x=>{const y=x.querySelector('.ss');if(y)y.textContent=zuOn()?'privates GitHub-Repository · AES-256 verschlüsselt':y.textContent;if(zuOn()){x.dataset.a='adSvc';x.dataset.k='gh'}});mv('[data-a="gsRemTog"]');mv('[data-a="gsPreAsk"]');mv('[data-a="gsOffAsk"]');
-  let n=ab.nextElementSibling;while(n&&!n.classList.contains('sec')){if(n.classList.contains('mut'))n.textContent='Gleicht beim Start, beim Zurückkehren und kurz nach jeder Änderung ab. Alles wird vorher auf dem Gerät verschlüsselt.';n=n.nextElementSibling}}
+  let n=ab.nextElementSibling;while(n&&!n.classList.contains('sec')){if(n.classList.contains('mut'))n.textContent='Gleicht beim Start, beim Zurückkehren und kurz nach jeder Änderung ab. Ist die App offen, schaut sie alle 30 Sekunden nach Neuem. Alles wird vorher auf dem Gerät verschlüsselt.';n=n.nextElementSibling}}
  else if(ab){const x=rows('[data-a="gsSetup"]')[0];if(x){x.querySelector('.tt').textContent='Selbst einrichten';const v=x.querySelector('span.small');if(v)v.remove();x.querySelector('.ss').textContent='einmalig, mit eigenem GitHub-Repository';x.insertAdjacentHTML('beforebegin',r('users','Einladung einlösen','','Link oder QR-Code von einem Gerät, das schon verbunden ist','data-a="zuJoinO"'));const c=x.closest('.card');if(c&&ready())c.insertAdjacentHTML('afterend','<div class="small mut" style="margin:8px 4px 0">Dieses Gerät ist nicht verbunden: Einträge bleiben nur hier, andere Geräte sehen sie nicht.</div>')}}
  // Geräte: nur die Liste, Einladen steht darüber
  const gv=sec('Geräte');if(gv){rows('[data-a="apShare"]').forEach(x=>{const c=x.closest('.card');x.remove();if(c&&!c.querySelector('.row'))c.remove()});if(on)rows('[data-a="devGuide"],[data-a="zuNew"]').forEach(x=>x.remove());else{const x=[...d.querySelectorAll('.dvl [data-a="devGuide"],.dvl [data-a="gsSetup"]')];x.forEach(y=>y.remove());const c=gv.nextElementSibling;if(c&&!c.querySelector('.row')){c.remove();gv.remove()}}
@@ -20383,6 +20388,23 @@ sgQv=function(i){const d=stagesDated()[i],st=S.stages[i];if(!d||!st||st.gap)retu
 sgFns=(f0=>function(){return f0.apply(this,arguments).filter(x=>x&&x.t!=='Zeitraum')})(sgFns);
 // Fenster auf der Karte: Zeitraum der Etappe mit derselben Kennzeichnung
 mapInfo=(m0=>function(kind,ref){const r=m0.apply(this,arguments);if(kind==='stage'&&sheetOpen())try{const d=stagesDated()[ref],a=`${fmtD(d.from)}–${fmtD(d.to)}`;if(dHasPin()&&(dMov(d,'f')||dMov(d,'t'))){const w=document.createTreeWalker($('#sheet .shhead')||$('#sheet'),4);while(w.nextNode()){const n=w.currentNode;if(n.data.includes(a)){const s=document.createElement('span');s.style.cssText='display:inline;font:inherit;color:inherit';s.innerHTML=esc(n.data).replace(esc(a),dRgH(d));n.replaceWith(s);break}}}}catch(e){}return r})(mapInfo);
+// ===================== 0.94_46 · Abgleich bei geöffneter App, Übersetzung ungekürzt =====================
+// Alle 30 Sekunden eine einzige kleine Anfrage: Hat sich auf GitHub etwas geändert? Nur dann läuft der ganze Abgleich.
+const GL_MS=30000;let GL_T=0,GL_N=0,GL_P;
+// Nicht stören: offene Fenster, Eingaben, Menü, Auswahl, Übersetzer, Taxi, Film, laufende KI-Antwort, Strecke auf der Karte
+const glStop=()=>document.hidden||navigator.onLine===false||GS.busy||sheetOpen()||gsTyping()||UI.zm||UI.osel||UI.aiBusy||UI.aiChkBusy||UI.kcSr||!!document.querySelector('#ue,#uez,#zk')||!!(UI.film&&UI.film.run)||mstTop().k==='film'||mrOn();
+function glNext(ms){clearTimeout(GL_T);GL_T=0;if(document.hidden)return;GL_T=setTimeout(async()=>{await glLook();glNext(Math.min(GL_MS*Math.pow(2,GL_N),300000))},ms)}
+async function glLook(){if(!gsOn()||glStop())return;const st=gsSt(),t0=Date.now();if(!st.sha||st.ask||GS.err==='locked')return;
+ // eigene Änderung wartet noch: Der Abgleich danach kommt von selbst, hängt er fest, hier noch einmal
+ if((st.lt||0)>(st.ts||0)){if(t0-st.lt>45000)await gsRun('poll');return}
+ try{if(!await gsGetKey())return;const L=await gsApi('GET','/contents/'+(PJ_ID===PJ0?'':'p/'+PJ_ID),null,gsCfg());GL_N=0;if(!Array.isArray(L)||glStop())return;
+  const f=(n,t)=>(L.find(x=>x&&x.name===n&&x.type===t)||{}).sha||'';const d=f('data.bin','file'),k=f('docs','dir'),p=f('projekte.bin','file');
+  const neu=d&&d!==gsSt().sha||GS.dsh!==undefined&&k!==GS.dsh||GL_P!==undefined&&p!==GL_P;GL_P=p;
+  if(neu||GS.err)await gsRun('poll');else if(!((gsSt().lt||0)>(gsSt().ts||0)))gsStSet({ts:t0})}
+ catch(e){GL_N=Math.min(GL_N+1,4);if((e.status===401||e.status===403||e.status===502)&&!GS.err)try{await gsRun('poll')}catch(x){}}}
+document.addEventListener('visibilitychange',()=>{if(document.hidden){clearTimeout(GL_T);GL_T=0}else{GL_N=0;glNext(1500)}});
+window.addEventListener('online',()=>{GL_N=0;glNext(3000)});
+glNext(GL_MS);
 // ==== /MODUL ui99.js ====
 // ---------- Start ----------
 applyTheme();
