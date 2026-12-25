@@ -3640,6 +3640,18 @@ body.cndet #sheet .mapnav .mnc{display:none}body.cndet .cnstrip,body.cndet .cnlg
 .mapfull.vlx .bb.vlnl .xl{display:none!important}
 
 .mapfull.vlx .bb.vlho.to.dn .xl{position:relative;top:33px;left:-29px}.mapfull.vlx .bb.vlho.to.dn.lf .xl{left:29px}
+
+/* 0.94_57 · Dokumente umbenennen, Knöpfe ohne Änderung grau */
+.dnr{position:relative}.dnr:not(:first-child){border-top:1px solid var(--line2)}.dnr>.y1i,.dnr>.sggr{border-top:0!important}.dnr>.y1i>.sp,.dnr>.sggr>.sp{padding-right:34px}
+.dnp{position:absolute;right:36px;top:0;bottom:0;width:44px;display:flex;align-items:center;justify-content:center;color:var(--ink2);background:none;border:0}
+.dcm.dnc{display:block;padding:12px 14px 14px}.dnh{display:flex;gap:12px;align-items:center}.dnc .pv{width:44px;height:44px;border-radius:10px}.dnc .k2{font-size:max(8px,calc(13px - var(--fsd,0px)));font-weight:500;line-height:1.35}.dnc .s2{font-size:max(8px,calc(12px - var(--fsd,0px)))}.dnc .fl0{margin:12px 0 0}
+.dnm{display:flex;flex-direction:column;gap:5px;margin-top:12px;font-size:max(8px,calc(12px - var(--fsd,0px)));line-height:1.4;color:var(--ink)}
+.dnv{display:flex;align-items:flex-start;gap:7px;width:100%;text-align:left;margin:10px 2px 0;font-size:max(8px,calc(12px - var(--fsd,0px)));line-height:1.4;font-weight:500;color:var(--acc);background:none;border:0;padding:0}.dnv svg{flex:none;margin-top:1px}.dnv.n{color:var(--ink2);font-weight:400}.dnv span{min-width:0;overflow-wrap:anywhere}
+.dvw .dnv{color:#8fcfc6;margin:0 2px}.dvw .tt.dnt b{white-space:normal;display:-webkit-box;-webkit-line-clamp:2;-webkit-box-orient:vertical;font-size:max(8px,calc(14px - var(--fsd,0px)));line-height:1.3}
+.btn.nochg,.btn.p:disabled:not(.busy):not(:has(.spin)){background:color-mix(in srgb,var(--acc) 13%,var(--card))!important;border-color:transparent!important;color:var(--ink3)!important;box-shadow:none!important;cursor:default}
+.btn:disabled:not(.p):not(.busy):not(:has(.spin)){opacity:.45}
+#sheet .fld.dnta{resize:none;overflow:hidden;line-height:1.4;padding-top:11px;padding-bottom:11px;min-height:0!important;display:block}
+.dnb{padding:2px 0 12px}.sdg>*{min-width:0}.sdg .fld{min-width:0;width:100%}
 /* ==== /CSS x99.css ==== */
 </style></head><body>
 <main id="main"></main>
@@ -4543,8 +4555,9 @@ function prCands(c){const out=[];S.stages.forEach((st,i)=>{if(st.gap||st.country
    Etappen-Assistent, KI-Zentrale. Arbeitet mit denselben Reisedaten wie 0.81.
    Vor der ersten Änderung eines Tages wird eine Tagessicherung angelegt.
    ====================================================== */
-const APP_VERSION='0.94_56';
+const APP_VERSION='0.94_57';
 const CHANGELOG=[
+ {v:'0.94_57',d:'25.12.2026',items:['Dateien an die App senden: Vor dem Einlesen fragt die App jetzt, ob die Datei nur angehängt oder von Claude eingelesen werden soll. Bisher wurden PDFs sofort eingelesen','Dokumente umbenennen: Stift neben jedem Dokument, im Dokumentencenter und bei Unterkunft, Transfer und Ausflug. Auch eingelesene Bestätigungen lassen sich umbenennen','Beim Anhängen steht ein Namensvorschlag aus Etappe, Art und Dokument da, z. B. „E12 Unterkunft · Rechnung · Hotelname“. Er lässt sich ändern oder gegen den Dateinamen tauschen','Steht Hotelname, Flugnummer oder Buchungscode im Dateinamen, ist das passende Ziel schon ausgewählt','„Übernehmen“ und „Speichern“ sind grau, solange sich im Pop-up nichts geändert hat']},
  {v:'0.94_56',d:'25.12.2026',items:['Verlauf: Start und Ziel liegen immer frei im sichtbaren Teil der Karte, auch bei der Anreise von zu Hause','Die Unterkunft ist das Ziel des Fahrtags, mit Namen und eigener Marke','Marken des Tages liegen oben und tragen ihren Namen, alle anderen werden kleiner. Im Überblick werden übereinanderliegende Nummern zusammengefasst','Straßen werden erst geladen und dann gezeichnet, solange dreht sich oben die Anzeige','Verkehrsmittel zeigen wieder in Fahrtrichtung','Bei Ausflügen erscheint der Weg nur, wenn eine Anfahrt eingetragen ist, sonst Unterkunft und Ausflug']},
  {v:'0.94_55',d:'25.12.2026',items:['Fahrten: „Angaben ergänzen“ zählt nur noch, was wirklich fehlt. Von und Nach stehen an ihrem Platz, auch wenn sie aus der Route kommen','Ergänzte Angaben rücken sofort an die richtige Stelle, die Zahl stimmt mit','Ohne Buchung: Buchungscode und Link werden nicht mehr als fehlend gezeigt']},
  {v:'0.94_54',d:'25.12.2026',items:['Karte: neue Ansicht „Verlauf“. Der oberste Knopf rechts öffnet sie: oben die Karte, unten wischst du Tag für Tag durch die Reise','Die Karte fliegt mit und zeichnet die Strecke des Tages. Gefahren ist dünn, jetzt dick, später gepunktet','Jeder Tag zeigt Fahrten, Einreise, Unterkunft, Ausflüge und Restaurants mit Status, freie Tage zeigen Ideen in der Nähe','Abspielen läuft von allein durch die Reise, der Griff macht die Karte groß','Die normale Karte bleibt unverändert, mit Ebenen, Liste, Ideen und Transfers']},
@@ -9894,7 +9907,7 @@ async function shStart(files,o){o=o||{};const L=[...files];if(!L.length)return;c
  for(let n=0;n<L.length;n++){let f=L[n];if(L.length>1&&(n%2===0||n===L.length-1))shProgSet('Fotos werden gelesen …',n/L.length,`${n+1} von ${L.length}`);let kind=mdKind(f);if(!kind){const sn=await mdSniff(f);if(sn){kind=sn.k;try{f=new File([f],(f.name||'datei')+(MD_EXV.test(f.name||'')||MD_EXI.test(f.name||'')?'':sn.ext),{type:sn.type,lastModified:f.lastModified})}catch(e){}}}const F2=f;const M=kind==='v'?await mdMp4Meta(f):kind==='i'?await mdExif(f):{};if(kind==='i'&&!o.film&&!M.cam&&M.lat==null)M.dim=await mdDims(f);
   const it={f:F2,kind,ts:M.ts||null,lat:M.lat??null,lon:M.lon??null,cls:o.film?(kind?'film':'beleg'):shClass(f,M)};it.g0=it.cls;items.push(it)}
  UI.shr={items,film:items.filter(i=>i.cls==='film'),bk:items.filter(i=>i.cls==='beleg')};
- const R=UI.shr;if(!R.film.length&&!R.bk.some(i=>i.kind)){const bk=R.bk.map(i=>i.f);UI.shr=null;if(!bk.length){if(sheetOpen()&&$('#shPg'))closeSheet();return toast('Keine Fotos oder Videos gefunden.')}UI.bkPre=null;return bkRun({files:bk})}
+ const R=UI.shr;if(!R.film.length&&!R.bk.some(i=>i.kind)){const bk=R.bk.map(i=>i.f);if(bk.length&&!o.film)return shWahl();UI.shr=null;if(!bk.length){if(sheetOpen()&&$('#shPg'))closeSheet();return toast('Keine Fotos oder Videos gefunden.')}UI.bkPre=null;return bkRun({files:bk})}
  if(R.bk.length)return shSortSheet();shPrep()}
 // Schritt 1: Film oder Beleg (nur bei gemischter Freigabe)
 function shThumbs(a,n){n=n||6;const L=a.slice(0,n);const more=a.length-L.length;return `<div class="shstrip">${L.map(i=>{if(i.kind&&!i.url)i.url=URL.createObjectURL(i.f);return i.kind==='i'?`<span style="background-image:url('${i.url}')"></span>`:i.kind==='v'?`<span><video src="${i.url}#t=0.5" muted playsinline preload="metadata"></video><b>${ic('play',9,2.6)}</b></span>`:`<span class="doc">${ic('note',16,2)}</span>`}).join('')}${more>0?`<span class="more">+${more}</span>`:''}</div>`}
@@ -14405,7 +14418,7 @@ const atGo=key=>{const k=key[0],id=key.slice(2);closeSheet(true);if(k==='P'){pla
 // ---------- Karte „Dokumente“ ----------
 function atRow(id,key){const m=atAll()[id];if(!m)return '';const o=atRefs(id).filter(k=>k!==key);const f=o.length?atLab(o[0]):null;
  return `<button class="sggr aprw atr" data-a="atOpen" data-k="${esc(id)}" data-t="${esc(key)}"><span class="apti" data-att="${esc(id)}">${ic(atIsImg(m.type)?'img':'doc',16)}</span><span class="sp"><span class="k2">${esc(m.name||'Dokument')}</span><span class="s2">${atTy(m.type)} · ${atDd(m.ts)}${f?` · auch an <b>${f.sh}</b>${o.length>1?' +'+(o.length-1):''}`:''}</span></span><span class="chev">${ic('chev',15)}</span></button>`}
-function atConf(key){const k=key[0],id=key.slice(2);const R=[];const row=(t,s,dk)=>`<button class="sggr aprw" data-a="docOpen" data-k="${esc(dk)}"><span class="apti">${ic('book',16)}</span><span class="sp"><span class="k2">${t}</span><span class="s2">${s}</span></span><span class="chev">${ic('chev',15)}</span></button>`;
+function atConf(key){const k=key[0],id=key.slice(2);const R=[];const row=(t,s,dk)=>dnWrap(`<button class="sggr aprw" data-a="docOpen" data-k="${esc(dk)}"><span class="apti">${ic('book',16)}</span><span class="sp"><span class="k2">${esc(dnConfN(dk))||t}</span><span class="s2">${s}</span></span><span class="chev">${ic('chev',15)}</span></button>`,dk);
  const sub=o=>['eingelesen',o.doc&&o.doc.type?atTy(o.doc.type):'',o.portal||''].filter(Boolean).map(esc).join(' · ');
  if(k==='H'){const st=S.stages[atSt(id)];if(st&&st.stay&&st.stay.doc)R.push(row('Buchungsbestätigung',sub(st.stay),st.id))}
  else if(k==='T'){const st=S.stages[atSt(id)];if(st){const L=legsOf(st);L.forEach((l,j)=>{if(l.doc)R.push(row(L.length>1?'Bestätigung '+esc(trLabel(st,j)):'Buchungsbestätigung',sub(l),st.id+':L'+j))})}}
@@ -14483,8 +14496,8 @@ async function atSave(){const P=UI.atp;if(!P)return;const A=atAll();const keys=[
   toast(`${left?'Gespeichert':'Dokument gelöscht'}. <button class="tb" data-a="undo">Rückgängig</button>`,7000);if(!left)setTimeout(()=>{if(!atAll()[id])atBlobDel(id)},9000);return}
  if(!keys.length)return;const fs=P.files||[];sheet(`<div class="sht">Dokument anhängen</div><div class="card kb" style="margin-top:12px"><div class="small mut"><span class="spin"></span>Wird gespeichert …</div></div>`);
  let ok=0;for(const f of fs){try{const X=await atPrep(f);const id='a'+Date.now().toString(36)+Math.random().toString(36).slice(2,6);
-   await bkPut('A:'+id,{ts:Date.now(),type:X.type,name:(fs.length>1?atNameOf(f):P.name)||'Dokument',blob:X.blob});if(X.thumb)await bkPut('A:'+id+':t',{ts:Date.now(),type:'image/jpeg',name:id+'-t',blob:X.thumb});
-   A[id]={id,name:((fs.length>1?atNameOf(f):P.name)||'Dokument').slice(0,80),type:X.type,size:X.blob.size||f.size||0,ts:Date.now()};keys.forEach(k=>{const a=atArr(k,true);if(a&&!a.includes(id))a.push(id)});ok++}catch(e){console.warn('Dokument',e)}}
+   await bkPut('A:'+id,{ts:Date.now(),type:X.type,name:dnOf(f,P)||'Dokument',blob:X.blob});if(X.thumb)await bkPut('A:'+id+':t',{ts:Date.now(),type:'image/jpeg',name:id+'-t',blob:X.thumb});
+   A[id]={id,name:(dnOf(f,P)||'Dokument').slice(0,80),type:X.type,size:X.blob.size||f.size||0,ts:Date.now()};keys.forEach(k=>{const a=atArr(k,true);if(a&&!a.includes(id))a.push(id)});ok++}catch(e){console.warn('Dokument',e)}}
  try{if(P.pv)URL.revokeObjectURL(P.pv)}catch(e){}save();UI.atp=null;atDone(P);
  toast(ok?`${ok===1?'Dokument':ok+' Dokumente'} an ${keys.length===1?atLab(keys[0]).sh:keys.length+' Stellen'} angehängt.`:'Speichern nicht möglich – genug Platz auf dem Handy?',4000);if(P.cont)setTimeout(P.cont,350)}
 function atDone(P){const k=P.key;closeSheet(true);if(k&&k[0]==='P'){placeSheet(k.slice(2));return}if(UI.atView)atViewRefresh();UI.keepY=true;render()}
@@ -17574,8 +17587,8 @@ function dcWhere(id,skip){const K=atRefs(id).filter(k=>k!==skip);const tr=[...ne
  const o=K.filter(k=>k[0]!=='T').map(k=>{const L=atLab(k);return L?L.sh.replace(/^(Unterkunft|Ausflug) /,''):''}).filter(Boolean);return {tr,o,all:[...(tr.length?[tr.join(', ')]:[]),...o]}}
 function dcAttRow(id,key,own){const m=atAll()[id];if(!m)return '';const w=dcWhere(id,own?key:null);const W=w.all.slice(0,2).join(' · ')+(w.all.length>2?' +'+(w.all.length-2):'');const nm=dcGen(m.name)?(atIsImg(m.type)?'Screenshot':atTy(m.type))+(!own&&w.tr.length?' '+w.tr.join(', '):''):m.name;
  const sub=[own?(W?'auch an '+W:''):dcGen(m.name)&&w.tr.length?w.o.slice(0,1).join(''):W,atTy(m.type),atDd(m.ts)].filter(Boolean).join(' · ');
- return `<button class="y1i" ${dcAct('atOpen',{k:id,t:key})}><span class="x9i" data-att="${esc(id)}">${ic(atIsImg(m.type)?'img':'doc',16)}</span><span class="sp"><b>${esc(nm)}</b><small>${sub}</small></span>${gxCh()}</button>`}
-const dcConfRow=(x,sub)=>`<button class="y1i" ${dcAct('docOpen',{k:x.k})}>${gxI(x.icn)}<span class="sp"><b>${esc(x.t)}</b><small>${esc(sub!=null?sub:x.s)}</small></span>${gxCh()}</button>`;
+ return dnWrap(`<button class="y1i" ${dcAct('atOpen',{k:id,t:key})}><span class="x9i" data-att="${esc(id)}">${ic(atIsImg(m.type)?'img':'doc',16)}</span><span class="sp"><b>${esc(nm)}</b><small>${sub}</small></span>${gxCh()}</button>`,id,key)}
+const dcConfRow=(x,sub)=>dnWrap(`<button class="y1i" ${dcAct('docOpen',{k:x.k})}>${gxI(x.icn)}<span class="sp"><b>${esc(dnConfN(x.k)||x.t)}</b><small>${esc(sub!=null?sub:x.s)}</small></span>${gxCh()}</button>`,x.k);
 const dcMissRow=(x,o={})=>`<button class="y1i" ${dcAct('dcMiss',{t:x.key,i:x.i,j:x.j})}>${gxI(x.icn)}<span class="sp"><b>${esc(x.t)}</b><small${o.w?' class="wn"':''}>${o.w?'gebucht, Dokument fehlt':esc([x.ob==='T'?dl(pd(x.d)):'',x.s].filter(Boolean).join(' · '))}</small></span>${gxCh()}</button>`;
 // Eine Zeile je Unterkunft, Transfer oder Ausflug – ein Klick öffnet alle Dokumente dazu
 const dcN=g=>new Set(g.docs.map(x=>x.a||x.k)).size;
@@ -21101,6 +21114,97 @@ drawMap=(d0=>function(){const on=vlOn();if(on)vlClear();VL.vm=null;VL.dr=on?1:0;
 Object.assign(window.KIA,{vlOpen:()=>vlOpen(),vlNav:el=>{vlStop();vlTo((UI.vl.k||0)+ +el.dataset.d)},vlSt:el=>{vlStop();vlStage(srIx(el.dataset.k))},vlMin:()=>{if(Date.now()-(VL.ck||0)<400)return;vlMin(!VL.min)},vlId:el=>{const k=+el.dataset.k;VL.id=VL.id===k?null:k;VL.usr=0;vlFill();vlFit(true)},
  vlPlay:()=>{if(VL.play)return vlStop();if(UI.vl.k>=VL.S.length-1)vlTo(0);else if(UI.vl.k===0)vlTo(1);else vlTo(UI.vl.k);VL.play=1;const n=document.querySelector('#main .vln');if(n)n.innerHTML=vlNavH();vlTick()}});
 document.addEventListener('visibilitychange',()=>{if(document.hidden)vlStop()});
+// ===================== 0.94_57 · Dokumente umbenennen mit Vorschlag · Teilen mit Auswahl · „Übernehmen“ nur bei Änderung =====================
+// ---------- Namensvorschlag: Etappe bzw. Transfer, Art, Name, Dokumentart ----------
+const DN_T=[[/boarding|bordkarte/,'Bordkarte'],[/voucher|gutschein/,'Voucher'],[/invoice|rechnung|receipt|quittung/,'Rechnung'],[/\bbeleg/,'Beleg'],[/e.?visa|visum|\bvisa\b/,'Visum'],[/versicher|insurance|polic[ey]/,'Versicherung'],[/ticket|fahrkarte|fahrschein/,'Ticket'],[/itinerary|reiseplan/,'Reiseplan'],[/bestätig|bestaetig|confirm|booking|buchung|reserv/,'Bestätigung'],[/chat|nachricht/,'Chat'],[/screen.?shot|bildschirmfoto/,'Screenshot']];
+const dnClean=n=>String(n||'').replace(/\.[a-z0-9]{2,5}$/i,'').replace(/[_+()\[\]]+/g,' ').replace(/\s-\s|-/g,' ').split(/\s+/).filter(w=>w&&(w.match(/\d/g)||[]).length<4&&!/^\d$/.test(w)).join(' ').trim();
+// Art des Dokuments aus dem Dateinamen; ohne Treffer ein kurzer, sprechender Dateiname
+function dnKind(n,img,base){const l=String(n||'').toLowerCase();if(/whatsapp (image|bild)/.test(l))return '';const t=DN_T.find(x=>x[0].test(l));if(t)return base&&base.includes(t[1])?'':t[1];
+ if(!n||dcGen(atNameOf({name:n})))return '';const c=dnClean(n).split(' ').filter(w=>!/^(scan|scans|dokument|document|doc|datei|file|image|img|bild|foto|photo|download|kopie|copy|neu|final|pdf|unbenannt|untitled)$/i.test(w)).join(' ');if((c.match(/[a-zäöüß]/gi)||[]).length<4||c.length>32||/·/.test(n))return '';const nb=shNorm(base||'');return c.split(' ').every(w=>nb.includes(shNorm(w)))?'':c}
+const dnCut=(t,n)=>{t=String(t||'').trim();if(t.length<=n)return t;const c=t.slice(0,n+1),p=c.lastIndexOf(' ');return (p>n*.5?c.slice(0,p):t.slice(0,n)).replace(/[\s,&\-–]+$/,'')};
+function dnBase(key,j){const k=key&&key[0],id=key?key.slice(2):'';if(!k)return '';
+ if(k==='G'){const x=duGet(id);return x?dnCut(x.nm,60):''}
+ if(k==='P'){const p=byId(id);if(!p)return '';const i=exStageIdx(p);return (i>=0?`E${stageNo()[S.stages[i].id]||i+1} Ausflug`:'Ort')+' · '+dnCut(dcTx(esc(p.name)),44)}
+ const i=atSt(id),st=S.stages[i];if(!st)return '';
+ if(k==='H')return `E${stageNo()[st.id]||i+1} Unterkunft · ${dnCut(dcTx(esc(st.stay&&st.stay.name||pname(st))),44)}`;
+ const L=legsOf(st),l=j!=null&&L[j]?L[j]:L.find(x=>x.mode==='flight')||L.find(x=>x.mode==='boat'||x.mode==='train')||L[0];const no=j!=null&&L.length>1?trLabel(st,j):String(trLabel(st,0)||'').replace(/\.\d+$/,'');
+ let rt=j!=null?dcRoute(stagesDated()[i],j):'';if(!rt){const h=dcHead(key);rt=h?h.t.replace(/^T\d+ · /,''):''}
+ return [`${no} ${l?(MODES[l.mode]||MODES.car)[1]:'Transfer'}`.trim(),dnCut(dcTx(esc(rt)).replace(/ → /g,' – '),46)].filter(Boolean).join(' · ')}
+// doppelte Namen durchzählen
+const dnUniq=(n,self,taken)=>{const T=new Set([...Object.values(atAll()).filter(m=>m.id!==self).map(m=>m.name),...(taken||[])]);if(!T.has(n))return n;let k=2;while(T.has(`${n} ${k}`))k++;return `${n} ${k}`};
+function dnSug(key,name,o={}){const b=dnBase(key,o.j);if(!b)return '';const t=o.kind!=null?o.kind:dnKind(name,o.img,b);const p=b.split(' · ');return dnUniq([p[0],t,...p.slice(1)].filter(Boolean).join(' · ').replace(/[\u200b\u200c\ufeff]/g,'').slice(0,78),o.self,o.taken)}
+// Namensfeld: wächst mit, damit der ganze Name zu lesen ist; Eingabetaste schließt die Tastatur
+const dnTa=(id,v)=>`<textarea class="fld dnta" id="${id}" rows="1" maxlength="80" autocomplete="off" enterkeyhint="done">${esc(v||'')}</textarea>`;
+const dnFit=()=>document.querySelectorAll('textarea.dnta').forEach(e=>{e.style.height='auto';e.style.height=(e.scrollHeight+2)+'px'});
+document.addEventListener('keydown',e=>{if(e.key==='Enter'&&e.target&&e.target.classList&&e.target.classList.contains('dnta')){e.preventDefault();e.target.blur()}});
+document.addEventListener('input',e=>{const t=e.target;if(t&&t.classList&&t.classList.contains('dnta')){if(/\n/.test(t.value))t.value=t.value.replace(/\s*\n\s*/g,' ');dnFit()}});
+// ---------- Anhängen: Name steht gleich als Vorschlag da ----------
+const dnKey=P=>P.key&&P.sel.has(P.key)?P.key:[...P.sel][0]||null;
+function dnNames(P){const key=dnKey(P),taken=[];return P.files.map(f=>{let n=P.nm!=='file'&&key?dnSug(key,f.name,{taken}):atNameOf(f);if(P.nm==='file'||!key)n=dnUniq(n,null,taken);taken.push(n);return n})}
+function dnPre(P){if(!P)return;if(P.nm==null)P.nm=P.id?'own':'sug';P.nl=null;const key=dnKey(P);if(P.id){const m=atAll()[P.id]||{};if(P.nm==='sug'){const s=key&&dnSug(key,m.name,{self:P.id});if(s)P.name=s}else if(P.nm==='old')P.name=m.name}
+ else if(P.nm!=='own'){P.nl=dnNames(P);P.name=P.nl[0]}}
+const dnOf=(f,P)=>{if(!P.files||P.files.length<2)return (P.name||'').trim()||atNameOf(f);if(!P.nl)P.nl=dnNames(P);return P.nl[P.files.indexOf(f)]||atNameOf(f)};
+function dnLink(P){const key=dnKey(P);if(P.id){const m=atAll()[P.id]||{};if(P.nm==='sug')return ['old','Bisherigen Namen behalten'];const s=key&&dnSug(key,m.name,{self:P.id});return s&&s!==P.name?['sug',`Vorschlag: ${s}`]:null}
+ const many=P.files.length>1;if(!key)return ['','Mit dem Ziel kommt ein Namensvorschlag'];if(P.nm==='sug')return ['file',many?'Dateinamen verwenden':'Dateinamen verwenden'];return ['sug',many?'Vorschläge verwenden':`Vorschlag: ${dnSug(key,P.files[0].name)}`]}
+const dnLinkH=P=>{const l=dnLink(P);return !l?'':l[0]?`<button type="button" class="dnv" data-a="dnSet" data-v="${l[0]}">${ic(l[0]==='sug'?'pen':'undo',13,2)}<span>${esc(l[1])}</span></button>`:`<span class="dnv n">${esc(l[1])}</span>`};
+const dnListH=P=>(P.nl||[]).slice(0,4).map(n=>`<span>${esc(n)}</span>`).join('')+((P.nl||[]).length>4?`<span class="mut">+${P.nl.length-4} weitere</span>`:'');
+function dnPaint(keep){const P=UI.atp;if(!P)return;const i=$('#dnN');if(i&&!keep){i.value=P.name||'';dnFit()}const l=$('#dnL');if(l)l.innerHTML=dnLinkH(P);const n=$('#dnM');if(n)n.innerHTML=dnListH(P)}
+atPickRender=(f0=>function(){dnPre(UI.atp);const r=f0.apply(this,arguments);try{const P=UI.atp,c=$('#sheet .dcm');if(P&&c&&!c.classList.contains('dnc')){const many=P.files&&P.files.length>1;const s2=c.querySelector('.s2');const nm=P.id?(atAll()[P.id]||{}).name||'Dokument':(P.files[0].name||'Datei')+(many?` +${P.files.length-1}`:'');c.classList.add('dnc');
+  c.innerHTML=`<div class="dnh">${c.querySelector('.pv').outerHTML}<span class="sp"><span class="k2">${esc(nm)}</span><span class="s2">${s2?s2.textContent:''}</span></span></div>${many?`<div class="dnm" id="dnM">${dnListH(P)}</div>`:`<label class="fl0"><span>Name</span>${dnTa('dnN',P.name)}</label>`}<div id="dnL">${dnLinkH(P)}</div>`;
+  if(P.gs){const t=[...document.querySelectorAll('#sheet .atg .apt')].find(e=>e.textContent==='Ausgewählt');if(t)t.textContent='Passt zum Dateinamen'}atHydrate($('#sheet'));dnFit();try{shSize()}catch(e){}}}catch(e){console.warn('Name',e)}return r})(atPickRender);
+atTg=(f0=>function(){const r=f0.apply(this,arguments);try{dnPre(UI.atp);dnPaint()}catch(e){}return r})(atTg);
+document.addEventListener('input',e=>{const t=e.target;if(!t)return;if(t.id==='dnN'&&UI.atp){UI.atp.nm='own';UI.atp.name=t.value.slice(0,80);dnPaint(1)}else if(t.id==='atRn')dnVBtn()});
+// ---------- Ziel aus dem Dateinamen: Buchungscode, Flugnummer oder Hotelname ----------
+const DN_STOP=/^(hotel|hotels|resort|villa|villas|beach|apartments?|suites?|booking|voucher|confirmation|invoice|ticket|travel|boutique|house|lodge|homestay|bungalows?|spa|and|the|tour|tours|screenshot|image|document|dokument|buchung|bestatigung|rechnung|download|flight|flug|trip|asia|asien)$/;
+function dnGuess(n){const raw=shNorm(String(n||'').replace(/\.[a-z0-9]{2,5}$/i,''));const sq=raw.replace(/[^a-z0-9]/g,''),W=new Set(raw.split(/[^a-z0-9]+/));if(sq.length<4)return null;const C=[];const code=c=>{const x=shNorm(c||'').replace(/[^a-z0-9]/g,'');return x.length>=5&&sq.includes(x)?10:0};
+ const words=t=>[...new Set(shNorm(t||'').split(/[^a-z0-9]+/))].filter(w=>w.length>=4&&!DN_STOP.test(w)&&W.has(w)).reduce((a,w)=>a+(w.length>=7?2:1.5),0);
+ S.stages.forEach((st,i)=>{if(st.gap)return;if(st.stay&&st.stay.name)C.push(['H:'+st.id,code(st.stay.code)+words(dcTx(esc(st.stay.name)))]);const L=legsOf(st);if(L.length)C.push(['T:'+st.id,L.reduce((a,l)=>a+code(l.code)+(l.no&&shNorm(l.no).replace(/[^a-z0-9]/g,'').length>=4&&sq.includes(shNorm(l.no).replace(/[^a-z0-9]/g,''))?8:0),0)]);exOf(i).forEach(p=>C.push(['P:'+p.id,code((p.ex||{}).code||(p.tt||{}).code)+words(dcTx(esc(p.name)))]))});
+ C.sort((a,b)=>b[1]-a[1]);return C.length&&C[0][1]>=2&&(C.length<2||C[1][1]<C[0][1])?C[0][0]:null}
+atPickFiles=(f0=>function(files,key,cont){const r=f0.apply(this,arguments);try{const P=UI.atp;if(P&&!key&&P.files){const g=dnGuess(P.files[0].name);if(g&&atLab(g)){P.sel.add(g);P.gs=1;P.focus=atFocus(g);atPickRender()}}}catch(e){console.warn('Ziel',e)}return r})(atPickFiles);
+// ---------- Umbenennen: aus jeder Dokumentliste, im Dokumentencenter und in der Ansicht ----------
+const dnConf=k=>{k=String(k||'');if(k.slice(0,2)==='P:')return (byId(k.slice(2))||{}).tt||null;const m=/^(.*):L(\d+)$/.exec(k);const st=S.stages[atSt(m?m[1]:k)];return !st?null:m?legsOf(st)[+m[2]]||null:st.stay||null};
+const dnConfN=k=>{const o=dnConf(k);return o&&o.doc&&o.doc.nm||''};
+function dnObj(k){const m=atAll()[k];if(m){const key=atRefs(k)[0]||null;return {n:m.name||'Dokument',s:t=>dnSug(t||key,m.name,{self:k,img:atIsImg(m.type)}),set:v=>{m.name=v},keys:atRefs(k)}}
+ const o=dnConf(k);if(!o||!o.doc)return null;const lm=/^(.*):L(\d+)$/.exec(k);const key=k.slice(0,2)==='P:'?k:lm?'T:'+lm[1]:'H:'+k;return {n:o.doc.nm||'Buchungsbestätigung',s:()=>dnSug(key,'',{kind:'Bestätigung',j:lm?+lm[2]:null}),set:v=>{if(typeof o.doc!=='object')o.doc={name:'Buchungsmail',ts:Date.now()};if(v&&v!=='Buchungsbestätigung')o.doc.nm=v;else delete o.doc.nm},keys:[key]}}
+const dnPen=(k,key)=>`<button class="dnp" data-a="dnRen" data-k="${esc(k)}" data-t="${esc(key||'')}" aria-label="Umbenennen">${ic('pen',14,2)}</button>`;
+const dnWrap=(h,k,key)=>h?`<div class="dnr">${h}${dnPen(k,key)}</div>`:h;
+atRow=(f0=>function(id,key){return dnWrap(f0.apply(this,arguments),id,key)})(atRow);
+function dnRen(k,key){const o=dnObj(k);if(!o)return;const s=o.s(key&&o.keys.includes(key)?key:null);UI.dnr={k,s,open:sheetOpen()};
+ const lb=o.keys.map(atLab).filter(Boolean);
+ sheet(`<div class="sht">Dokument umbenennen</div>${lb.length?`<div class="mut" style="margin:4px 0 12px">${lb[0].t}${lb.length>1?' +'+(lb.length-1):''}</div>`:''}<div class="dnb"><label class="fl0"><span>Name</span>${dnTa('fpA',o.n)}</label>${s&&s!==o.n?`<button type="button" class="dnv" data-a="dnUse">${ic('pen',13,2)}<span>Vorschlag: ${esc(s)}</span></button>`:''}</div>${btns(`<button class="btn p" style="flex:1" data-a="dnOk" data-k="${esc(k)}">Übernehmen</button>`,'<button class="btn" data-a="shBack">Abbrechen</button>')}`);try{$('#sheet').classList.add('fpsh');dnFit();shSize();shStack()}catch(e){}}
+function dnOk(){const R=UI.dnr,o=R&&dnObj(R.k);if(!o){closeSheet();return}const v=(fv('fpA')||'').trim().slice(0,80);if(!v)return toast('Bitte einen Namen eingeben.');const old=o.n;UI.dnr=null;o.set(v);save();
+ const back=()=>{UI.keepY=true;render()};back();if(!shBackDo())closeSheet();UI.undo=()=>{const x=dnObj(R.k);if(x)x.set(old);save();if(sheetOpen())atRefresh();else back()};toast('Name geändert. <button class="tb" data-a="undo">Rückgängig</button>',5000)}
+// Ansicht: Tipp auf den Namen benennt um, mit Vorschlag
+function dnVBtn(){const i=$('#atRn'),V=UI.atView,m=V&&atAll()[V.id],b=document.querySelector('#atView [data-a=atVRenOk]');if(i&&m&&b)b.disabled=!i.value.trim()||i.value.trim()===m.name}
+atVRen=(f0=>function(){const r=f0.apply(this,arguments);try{const V=UI.atView,o=V&&dnObj(V.id),i=$('#atRn');if(o&&i){const s=o.s(V.key&&o.keys.includes(V.key)?V.key:null);if(s&&s!==o.n)i.insertAdjacentHTML('afterend',`<button type="button" class="dnv" data-a="dnVUse" data-v="${esc(s)}">${ic('pen',13,2)}<span>Vorschlag: ${esc(s)}</span></button>`);dnVBtn()}}catch(e){}return r})(atVRen);
+atOpen=(f0=>function(){const r=f0.apply(this,arguments);try{const t=document.querySelector('#atView .tt');if(t){t.dataset.a='atVRen';t.setAttribute('role','button');t.classList.add('dnt')}}catch(e){}return r})(atOpen);
+// ---------- Datei an die App geteilt: einlesen oder nur anhängen ----------
+function shWahl(){const R=UI.shr;if(!R){closeSheet();return}const a=R.items,n=a.length,img=a.every(i=>i.kind);const nm=a.slice(0,2).map(i=>i.f.name||'Datei').join(', ')+(n>2?` und ${n-2} weitere`:'');
+ const rw=(icn,t,s,v,c)=>`<button class="y1i" data-a="shW" data-v="${v}">${gxI(icn,c)}<span class="sp"><b>${t}</b><small>${s}</small></span>${gxCh()}</button>`;
+ sheet(`<div class="sht">${n===1?'1 Datei erhalten':n+' Dateien erhalten'}</div><div class="mut" style="margin:4px 0 12px;line-height:1.45;overflow-wrap:anywhere">${esc(nm)}</div>${a.some(i=>i.kind)?shThumbs(a):''}<div class="card x9dl">${rw('clip','Nur anhängen','ohne KI, an Unterkunft, Transfer, Ausflug oder Reiseunterlage','dok','acc')}${rw('spark','Einlesen',aiKey()?'Claude liest Buchung, Zeiten und Preis aus und legt die Datei mit ab':'Buchung, Zeiten und Preis auslesen, Datei wird mit abgelegt','beleg','ki')}${img?rw('img','Zu den Fotos','als Foto oder Video der Reise zuordnen','film'):''}</div>`);UI.shRe={f:'shWahl',a:[]}}
+shSortSheet=(f0=>function(){const R=UI.shr;if(R&&R.items.length&&R.items.every(i=>i.g0==='beleg'))return shWahl();const r=f0.apply(this,arguments);try{document.querySelectorAll('#sheet [data-a=shCls][data-v=dok]').forEach(b=>{b.innerHTML=`${ic('clip',14,2)} Anhängen`})}catch(e){}return r})(shSortSheet);
+bkStart=(f0=>function(pre){const r=f0.apply(this,arguments);try{const l=$('#sheet label.btn.p');if(l&&!atKeyPre(pre)&&!$('#sheet .atonly'))l.insertAdjacentHTML('afterend',`<div class="card apc atonly" style="margin-top:10px"><div class="apr">${apRow('clip','Nur anhängen – ohne KI','Voucher, Ticket, Chatverlauf … wird nicht ausgelesen','data-a="atAdd" data-t=""')}</div></div>`)}catch(e){}return r})(bkStart);
+Object.assign(window.KIA=window.KIA||{},{
+ dnSet:el=>{const P=UI.atp;if(!P)return;P.nm=el.dataset.v;dnPre(P);dnPaint()},dnRen:el=>dnRen(el.dataset.k,el.dataset.t||null),dnOk:()=>dnOk(),
+ dnUse:el=>{const R=UI.dnr,i=$('#fpA');if(R&&i){i.value=R.s;el.remove();dnFit();try{shSize()}catch(e){}}},dnVUse:el=>{const i=$('#atRn');if(i){i.value=el.dataset.v;el.remove();dnVBtn()}},
+ shW:el=>{const R=UI.shr;if(!R)return;const v=el.dataset.v;if(v==='dok')return atPickFiles(R.items.map(i=>i.f),null);R.items.forEach(i=>{i.cls=v});KIA.shSortGo(el)}});
+// ---------- „Übernehmen“ und „Speichern“ erst aktiv, wenn sich im Pop-up etwas geändert hat ----------
+// Wert 1: immer prüfen · Text: nur, wenn es den Eintrag schon gibt (dann steht dort auch „Löschen“) · Funktion: eigene Bedingung
+const GD={m:{}};
+const GD_A={fpSave:1,dnOk:1,exFldOk:1,plRenOk:1,atRenOk:1,budgetSave:1,startSave:1,hpSave:1,nfSave:1,noteSave:1,paxSave:1,rsNoteSave:1,ftxSave:1,pjSave:1,kcWisS:1,mpAlbS:1,mdAlbSave:1,filmTplDo:1,legSave:'legDel',staySave:'stayDel',ttSave:'ttDel',expSave:'expDel',exPrOk:()=>{const p=UI.exPr&&byId(UI.exPr.id);return !!(p&&p.ex&&!p.ex.est)}};
+function gdBtn(){const s=$('#sheet');if(!s||!sheetOpen())return null;for(const b of s.querySelectorAll('button[data-a]')){const v=GD_A[b.dataset.a];if(!v)continue;if(typeof v==='function'?!v():v!==1&&!s.querySelector(`[data-a=${v}]`))return null;if(/KI-Schätzung/.test(s.textContent)&&b.dataset.a!=='fpSave')return null;return b}return null}
+const gdKey=b=>[b.dataset.a,b.dataset.k,b.dataset.f,b.dataset.x,shTitle()].join('|');
+function gdSig(){const s=$('#sheet'),R=[];s.querySelectorAll('input,select,textarea').forEach(e=>{if(e.type==='file')return;let v=e.type==='checkbox'||e.type==='radio'?String(e.checked):String(e.value||'');v=e.inputMode==='decimal'||e.inputMode==='numeric'?v.replace(/[.\s\u00a0]/g,'').replace(/,0*$/,''):v.trim();R.push((e.id||'')+'='+v)});
+ s.querySelectorAll('[data-g] .on').forEach(b=>R.push(b.closest('[data-g]').dataset.g+':'+(b.dataset.k||b.textContent.trim())));if(UI.pjn&&s.querySelector('[data-a=pjSave]'))try{R.push(JSON.stringify(UI.pjn))}catch(e){}return R.join('\u0001')}
+function gdPaint(){const b=gdBtn();if(!b)return;const k=gdKey(b);const G=GD.m[k]||(GD.m[k]={base:gdSig(),hot:0});const c=gdSig()===G.base;b.classList.toggle('nochg',c);if(c)b.setAttribute('aria-disabled','true');else b.removeAttribute('aria-disabled')}
+// Ausgangswert: Stand kurz nach dem Öffnen, spätestens vor der ersten Eingabe
+function gdBase(){const b=gdBtn();if(!b)return;const k=gdKey(b),G=GD.m[k];if(!G)GD.m[k]={base:gdSig(),hot:0};else if(!G.hot)G.base=gdSig();gdPaint()}
+sheet=(s0=>function(){if(!sheetOpen())GD.m={};const r=s0.apply(this,arguments);try{gdBase();setTimeout(()=>{try{gdBase()}catch(e){}},260)}catch(e){console.warn(e)}return r})(sheet);
+{const hot=e=>{const s=$('#sheet');if(!s||!e.target||!s.contains(e.target))return;const b=gdBtn();if(!b)return;const G=GD.m[gdKey(b)];if(G&&!G.hot){if(e.type!=='input')G.base=gdSig();G.hot=1}};
+ ['pointerdown','keydown','beforeinput','input'].forEach(t=>document.addEventListener(t,hot,true));
+ const later=()=>{if(!sheetOpen())return;[0,120,500].forEach(t=>setTimeout(()=>{try{gdPaint()}catch(e){}},t))};['input','change','click'].forEach(t=>document.addEventListener(t,later));
+ document.addEventListener('click',e=>{const b=e.target.closest&&e.target.closest('#sheet button[data-a]');if(!b||b!==gdBtn())return;gdPaint();if(b.classList.contains('nochg')){e.preventDefault();e.stopImmediatePropagation();toast('Noch nichts geändert.',1600);return}
+  const k=gdKey(b);setTimeout(()=>{if(!b.isConnected||!sheetOpen())delete GD.m[k]},700)},true)}
 // ==== /MODUL ui99.js ====
 // ---------- Start ----------
 applyTheme();
