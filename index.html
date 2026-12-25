@@ -4535,8 +4535,9 @@ function prCands(c){const out=[];S.stages.forEach((st,i)=>{if(st.gap||st.country
    Etappen-Assistent, KI-Zentrale. Arbeitet mit denselben Reisedaten wie 0.81.
    Vor der ersten Änderung eines Tages wird eine Tagessicherung angelegt.
    ====================================================== */
-const APP_VERSION='0.94_54';
+const APP_VERSION='0.94_55';
 const CHANGELOG=[
+ {v:'0.94_55',d:'25.12.2026',items:['Fahrten: „Angaben ergänzen“ zählt nur noch, was wirklich fehlt. Von und Nach stehen an ihrem Platz, auch wenn sie aus der Route kommen','Ergänzte Angaben rücken sofort an die richtige Stelle, die Zahl stimmt mit','Ohne Buchung: Buchungscode und Link werden nicht mehr als fehlend gezeigt']},
  {v:'0.94_54',d:'25.12.2026',items:['Karte: neue Ansicht „Verlauf“. Der oberste Knopf rechts öffnet sie: oben die Karte, unten wischst du Tag für Tag durch die Reise','Die Karte fliegt mit und zeichnet die Strecke des Tages. Gefahren ist dünn, jetzt dick, später gepunktet','Jeder Tag zeigt Fahrten, Einreise, Unterkunft, Ausflüge und Restaurants mit Status, freie Tage zeigen Ideen in der Nähe','Abspielen läuft von allein durch die Reise, der Griff macht die Karte groß','Die normale Karte bleibt unverändert, mit Ebenen, Liste, Ideen und Transfers']},
  {v:'0.94_53',d:'25.12.2026',items:['Ausflüge: Tag und Buchung sind jetzt getrennt. Fehlt der Tag, bleibt der Ring gelb, auch wenn schon gebucht ist','Ausflüge ohne Tag gelten nicht mehr als „noch buchen“, sondern als „noch ohne Tag“. Den Tag wählst du direkt in der Status-Übersicht','Bei Ausflügen gibt es jetzt auch „ohne“ neben offen und gebucht, wie bei den Fahrten','Zeitstrahl in der Route: kurze Etappen sind breiter und leichter zu treffen']},
  {v:'0.94_52',d:'25.12.2026',items:['Taxi, Grab und Tuk-Tuk gelten als „ohne Buchung“: grauer Bogen im Status-Ring, kein To-do und nicht mehr offen','Bei jeder Fahrt umstellbar: ohne, offen oder gebucht','Haltestellen aus früher übernommenen Verbindungen werden geprüft. Liegt eine Position falsch, wird sie berichtigt, mit Rückgängig. Dann stimmen auch die Kilometer wieder','Status-Übersicht: bei gebuchten Fahrten steht die Uhrzeit schon da, darunter der offene Betrag']},
@@ -13065,8 +13066,8 @@ function legRows(i,j){const d=stagesDated()[i];const st=S.stages[i];const L=legs
    (l.mode==='flight'||l.mode==='train'||l.mode==='bus'||l.no)?sgGr(l.mode==='flight'?'Flugnummer':'Nummer',l.no?esc(l.no):'–',K('no'),!l.no):''],
   buchung:[nbRow(a,l),
    l.status==='gebucht'||!multi&&!legNb(l)?`<div class="sggr tg"><span class="k">Bezahlt</span>${sgTg2(a,'paid',sgPaid(l),'bezahlt')}</div>`:'',
-   sgGr('Anbieter',l.op||l.airline?esc([l.op,l.airline].filter(Boolean).join(' · ')):'–',K('op'),!(l.op||l.airline)),apCode(l.code,`l:${i}:${j}:code`),
-   sgGr('Preis gesamt',pv,K('cost'),pm),sgGr('Link zur Buchung',l.link?'hinterlegt':'–',K('link'),!l.link)],
+   sgGr('Anbieter',l.op||l.airline?esc([l.op,l.airline].filter(Boolean).join(' · ')):'–',K('op'),!(l.op||l.airline)),legNb(l)&&!l.code?'':apCode(l.code,`l:${i}:${j}:code`),
+   sgGr('Preis gesamt',pv,K('cost'),pm),legNb(l)&&!l.link?'':sgGr('Link zur Buchung',l.link?'hinterlegt':'–',K('link'),!l.link)],
   note:`<button class="sggr nt" ${K('note')}><span class="k ${l.note?'':'mut'}">${l.note?esc(l.note):'Noch keine Notiz'}</span><span class="chev">${ic('chev',15)}</span></button>`}}
 function trBoxes(i){const d=stagesDated()[i];const st=S.stages[i];const L=legsOf(st);const first=sgPrev(i)<0;
  if(!L.length)return st.noTr?apBox('Kein Transfer nötig',[apInfo('Gleicher Ort oder zu Fuß erreichbar.'),apRow('plus','Doch einen Transfer einplanen','',`data-a="trNeed" data-k="${i}"`)])
@@ -19021,10 +19022,11 @@ exDays=function(i){const d=stagesDated()[i];if(!d)return '';const E=exOf(i);cons
  return h||kcCard('','',`<div class="kcrs"><div class="kcr">${kcRow(kcI('pin'),'Noch keine Ausflüge','oben suchen oder vorschlagen lassen','data-a="none"','')}</div></div>`)};
 // ---------- Transfer und Unterkunft: Leeres in eine Zeile ----------
 const RG_S={'Preis gesamt':'Preis','Link zur Buchung':'Link','Buchungscode':'Code'};
-function rgTidy(h,key,multi){if(typeof h!=='string'||!h.includes('sggr'))return h;try{const t=document.createElement('template');t.innerHTML=h;let n=0;
+// Fehlend ist nur, was leer ist. Von und Nach aus der Nachbarfahrt sind schon bekannt und stehen an ihrem Platz
+function rgTidy(h,key){if(typeof h!=='string'||!h.includes('sggr'))return h;try{const t=document.createElement('template');t.innerHTML=h;let n=0;
  t.content.querySelectorAll('.apleg>.apf,.apleg>.apfs').forEach(f=>{const b=f.parentElement.querySelector(':scope>.apr');if(!b)return;[...f.children].forEach(e=>{const l=e.textContent.trim();const ki=e.classList.contains('ki');const T={Einlesen:['Buchung einlesen','Bestätigung als Foto, PDF oder Text','spark'],'Bestätigung':['Bestätigung','eingelesen','book'],Buchung:['Buchung öffnen','Link zum Portal','link']}[l];if(!T)return;e.className='sggr aprw';e.innerHTML=`<span class="apti${ki?' ki':''}">${ic(T[2],16,ki?2.1:1.9)}</span><span class="sp"><span class="k2">${T[0]}</span><span class="s2">${T[1]}</span></span><span class="chev">${ic('chev',15)}</span>`;b.appendChild(e)});if(!f.children.length)f.remove()});
  t.content.querySelectorAll('.card.apc>.apr').forEach(b=>{const k=key+':'+n++;const R=[...b.children].filter(e=>e.classList.contains('sggr'));const nm=e=>((e.querySelector('.k')||{}).textContent||'').trim();
-  const em=R.filter(e=>{const v=e.querySelector('.v');if(v)return v.textContent.trim()==='–'||multi&&v.classList.contains('mut')&&/^(Von|Nach)$/.test(nm(e));return e.classList.contains('nt')&&!!e.querySelector('.k.mut')&&R.length>2});if(em.length<2||em.length===R.length)return;
+  const em=R.filter(e=>{const v=e.querySelector('.v');if(v)return v.textContent.trim()==='–';return e.classList.contains('nt')&&!!e.querySelector('.k.mut')&&R.length>2});if(em.length<2||em.length===R.length)return;
   const on=UI.rgO[k];const N=em.map(e=>e.classList.contains('nt')?'Notiz':RG_S[nm(e)]||nm(e));const z=document.createElement('button');z.className='sggr aprw rgz';z.dataset.a='rgFold';z.dataset.k=k;z.setAttribute('aria-expanded',String(!!on));z.innerHTML=`<span class="apti warn">${ic('plus',16,1.9)}</span><span class="sp"><span class="k2">${em.length} Angaben ergänzen</span><span class="s2">${esc(N.join(', '))}</span></span>${tdCh(on)}`;
   const at=b.querySelector(':scope>.aprw');if(at)at.before(z);else b.appendChild(z);em.forEach(e=>{if(on)z.parentElement.insertBefore(e,z.nextSibling);else e.remove()});if(on){let r=z;em.forEach(e=>{r.after(e);r=e})}});
  return t.innerHTML}catch(e){console.warn('Aufräumen',e);return h}}
