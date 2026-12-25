@@ -3675,6 +3675,17 @@ body.cndet #sheet .mapnav .mnc{display:none}body.cndet .cnstrip,body.cndet .cnlg
 .apti.zhi,.kci.zhi{background:color-mix(in srgb,var(--acc) 18%,var(--card))!important;color:var(--acc)!important}.apti.zhi.on,.kci.zhi.on{background:var(--acc)!important;color:var(--acct)!important}
 .zhp{width:22px;height:22px;border-radius:50%;box-sizing:border-box;display:flex;align-items:center;justify-content:center;background:var(--card);border:2.5px solid var(--acc);color:var(--acc);box-shadow:0 1px 5px rgba(0,0,0,.4)}.zhp.h{border-color:var(--zhh);color:var(--zhh)}
 .zhort{margin:0 0 4px}
+
+/* 0.94_64 · Halt und Station */
+.zhr.ht .zhd{width:18px;height:18px;left:23px;margin-top:-9px;background:var(--acc);border:4px solid var(--card);box-shadow:0 0 0 2.5px var(--acc)}.zhr.ht.h .zhd{background:var(--zhh);box-shadow:0 0 0 2.5px var(--zhh)}
+.zhv button.zhr{min-height:40px;padding-right:14px}.zhv button.zhr:active{background:var(--card2,rgba(127,127,127,.12))}
+.zhp.ht{width:28px;height:28px;background:var(--acc);color:var(--acct);border:3px solid var(--card)}.zhp.ht.h{background:var(--zhh);border-color:var(--card);color:var(--card)}.zhm.r{white-space:nowrap}
+.zhm.ht{font-weight:600}.zhm.r.ht{left:18px}.zhm.l.ht{right:18px}.zhm.b.ht{top:16px}.zhm.t.ht{bottom:16px}
+.htbs .tgs2{min-width:0;flex:none}.htbs .tgs2 button{padding-left:10px;padding-right:10px;white-space:nowrap}
+.htcp{margin-top:0}
+/* Orte · Ideen: je Land eine Karte, Etappennummern wie in der Route */
+.oihd{display:flex;align-items:center;justify-content:space-between;margin:18px 0 8px;padding:0 14px 0 17px;color:var(--ink3);font-size:max(8px,calc(11px - var(--fsd,0px)));font-weight:600;letter-spacing:.06em;text-transform:uppercase}.oihd .selh{background:none;border:0;padding:8px 0 8px 12px;margin:-8px 0;font-family:inherit;font-weight:500;font-size:max(8px,calc(12px - var(--fsd,0px)));color:var(--ink2);letter-spacing:0;text-transform:none}
+.oiall>.card{margin:0 0 14px}.kci.no.oi2{font-size:max(8px,calc(11.5px - var(--fsd,0px)));letter-spacing:-.03em}
 /* ==== /CSS x99.css ==== */
 </style></head><body>
 <main id="main"></main>
@@ -3820,7 +3831,7 @@ function exStageIdx(x){const aid=x.attached&&x.anchorId?x.anchorId:(()=>{const a
  if(x.planned){const ds=stagesDated();const k=ks.find(k=>x.planned>=iso(ds[k].from)&&x.planned<iso(ds[k].to));if(k!=null)return k;const k2=ks.find(k=>x.planned===iso(ds[k].to));if(k2!=null)return k2}
  return ks[0]}
 function excursionsSt(i){const st=S.stages[i];if(!st||st.gap)return [];return excursions(st.placeId).filter(o=>exStageIdx(o.p)===i)}
-function excNoMap(){if(EXC_CACHE)return EXC_CACHE;const m={};const no=stageNo();[...new Set(S.stages.filter(s=>!s.gap).map(s=>s.placeId))].forEach(aid=>{const l=excursions(aid);const by={};l.forEach(x=>{if(!x.p.excNo)return;const k=exStageIdx(x.p);(by[k]=by[k]||[]).push(x.p)});Object.keys(by).forEach(k=>{const st=S.stages[+k];const n=st?no[st.id]:no[aid];if(!n)return;by[k].sort((a,b)=>a.excNo-b.excNo).forEach((q,r)=>{m[q.id]=n+'.'+(r+1)})})});EXC_CACHE=m;return m}
+function excNoMap(){if(EXC_CACHE)return EXC_CACHE;const m={};const no=stageNo();[...new Set(S.stages.filter(s=>!s.gap).map(s=>s.placeId))].forEach(aid=>{const l=excursions(aid);const by={};l.forEach(x=>{if(!x.p.excNo||isHt(x.p))return;const k=exStageIdx(x.p);(by[k]=by[k]||[]).push(x.p)});Object.keys(by).forEach(k=>{const st=S.stages[+k];const n=st?no[st.id]:no[aid];if(!n)return;by[k].sort((a,b)=>a.excNo-b.excNo).forEach((q,r)=>{m[q.id]=n+'.'+(r+1)})})});EXC_CACHE=m;return m}
 function travel(p,a){
  if(p.manualMin!=null&&p.anchorId===a.id)return{min:p.manualMin,src:'manuell'};
  const t=p.travel&&p.travel[a.id];if(t&&t.min!=null)return{min:t.min,km:t.km,walk:t.walk,src:'live'};
@@ -3954,7 +3965,7 @@ function links(p){const l={};
  l.OpenStreetMap=`https://www.openstreetmap.org/?mlat=${p.lat}&mlon=${p.lon}#map=14/${p.lat}/${p.lon}`;
  Object.assign(l,p.links||{});return l}
 function stayDays(s){const r=[];for(let d=new Date(s.from);d<s.to;d=addDays(d,1))r.push(new Date(d));return r}
-function excNo(p){return excNoMap()[p.id]||''}
+function excNo(p){return isHt(p)?'Halt':excNoMap()[p.id]||''}
 function legsOf(s){if(!s.legs){s.legs=s.noTr?[]:[Object.assign({mode:s.mode||'car'},s.tr||{})];delete s.tr}return s.legs}
 function syncMode(s){const l=legsOf(s);if(l.length)s.mode=l.some(x=>x.mode==='flight')?'flight':l[0].mode}
 function trInfo(s,form,j=0){const i=S.stages.findIndex(x=>x.id===s.id);const prev=i>0?byId(S.stages[i-1].placeId):null;const cur=byId(s.placeId);const L=legsOf(S.stages[i]);const leg=L[j]||{};const t=Object.assign({},leg,form||{});
@@ -4494,7 +4505,7 @@ function aiTripFull(scope){scope=scope&&scope!=='all'?scope:null;const ds=stages
   L.push(`\n${near(i)?'[Kontext] ':''}E${no[st.id]} (stage=${i}) ${p?p.name:''}, ${country(st.country).name} · ${D(d.from)}–${D(d.to)} · ${d.nights} Nächte${st.pinFrom||st.pinTo?' · Datum fixiert':''}`);
   if(d.nights)L.push(`  Unterkunft: ${h&&h.name?h.name+' ('+(h.status||'offen')+(eurOf(h)?', '+Math.round(eurOf(h))+' €':'')+(h.cinT?', Check-in '+h.cinT:'')+(h.coutT?', Check-out '+h.coutT:'')+')':'keine eingetragen'}`);
   legsOf(st).forEach((l,j)=>{let I={};try{I=trInfo(d,null,j)}catch(e){}L.push(`  Anreise ${trLabel(st,j)}: ${(MODES[l.mode||I.m]||MODES.car)[1]} ${I.from||''} → ${I.to||''}${I.km?' (~'+I.km+' km'+(I.min?', ~'+fmtMin(I.min):'')+')':''} · ${l.status||'offen'}${l.date?' · '+l.date:''}${l.dep?' ab '+l.dep:''}${l.arr?' an '+l.arr:''}${l.no?' · '+l.no:''}`)});
-  excursionsSt(i).forEach(o=>{const x=o.p;L.push(`  Ausflug [ex=${x.id}] ${x.name}${x.planned?' · '+x.planned:' · ohne Datum'}${x.tt?' · Transfer '+(x.tt.status||'offen'):''}`)})});
+  excursionsSt(i).forEach(o=>{const x=o.p;L.push(`  ${isHt(x)?'Halt auf der Anreise':'Ausflug'} [ex=${x.id}] ${x.name}${x.planned?' · '+x.planned:' · ohne Datum'}${x.tt?' · Transfer '+(x.tt.status||'offen'):''}`)})});
  L.push('\nEinreise und Checklisten (die App geht von deutschen Reisepässen aus; Visa-Angaben in der App entsprechend):');
  const chkTxt=c=>{return tdTxt(c);const l=chkList(c);const dn=l.filter(x=>S.chk?.[x.id]).length;const en=c==='_g'?{date:D0()}:entryOf(c);return `${l.length?` Checkliste ${dn}/${l.length} erledigt:`:''}${l.map(x=>`\n  [${S.chk?.[x.id]?'x':' '}] ${String(x.t).slice(0,110)}${x.due!=null&&en?' (fällig '+D(addDays(en.date,x.due))+')':''}`).join('')}`};
  if(!scope)L.push(`- Allgemein (vor Abflug):${chkTxt('_g')}`);
@@ -4578,8 +4589,9 @@ function prCands(c){const out=[];S.stages.forEach((st,i)=>{if(st.gap||st.country
    Etappen-Assistent, KI-Zentrale. Arbeitet mit denselben Reisedaten wie 0.81.
    Vor der ersten Änderung eines Tages wird eine Tagessicherung angelegt.
    ====================================================== */
-const APP_VERSION='0.94_63';
+const APP_VERSION='0.94_64';
 const CHANGELOG=[
+ {v:'0.94_64',d:'25.12.2026',items:['Neu: Halt. Ein Ort, den ihr auf der Fahrt zur nächsten Etappe besucht, mit eigener Seite, Fotos, Eintritt und Dokumenten wie ein Ausflug','Klare Regel: Etappe = ihr übernachtet dort, Halt = Besuch auf der Fahrt, Ausflug = ab Unterkunft hin und zurück, Teiltransfer = Fahrzeug oder Buchung wechselt, Station = nur ein Punkt auf der Strecke','Durchreise ohne Nacht: „In einen Halt umwandeln“ macht aus zwei Fahrten eine, mit Vorschau und Rückgängig. Fotos, Dokumente, Preis und Notizen wandern mit','Auf der Seite eines Orts schaltet „Besuch“ zwischen „unterwegs“ und „ab Unterkunft“ um','Route: Halte stehen unter der Ankunft zum Aufklappen und zählen nicht mehr als Ausflug vor Ort','Fahrt: „Unterwegs hinzufügen“ fragt nach Halt, Umstieg oder Station','Fotos: Halte sind beim Zuordnen ein eigenes Ziel. Fotos vom Fahrtag werden automatisch dem passenden Halt vorgeschlagen','Verlauf: Halte stehen beim Fahrtag und lassen sich in Liste und Karte antippen','Reisefilm: Das Fahrzeug hält an jedem Halt und zeigt dort dessen Fotos','Claude-Chat kennt Halte und kann sie vorschlagen','Orte: Ideen und Eingeplantes stehen je Land in einer Karte, mit denselben Etappennummern wie in der Route-Liste']},
  {v:'0.94_63',d:'25.12.2026',items:['Zwischenhalt: Unter „Ort suchen“ steht bei euren eigenen Orten wieder das Land und nicht mehr der Programmtext der Flagge','Dokumente: dieselbe Korrektur bei Orten, die noch zu keiner Etappe gehören']},
  {v:'0.94_62',d:'25.12.2026',items:['Verlauf: Ist bei einem Ausflug eine Anfahrt eingetragen, fährt das Verkehrsmittel hin, hält kurz und fährt zurück. Bei „nur hin“ oder „nur zurück“ entsprechend nur einmal','Danach steht das Verkehrsmittel auf dem Weg, mit einem Pfeil je Richtung. Antippen öffnet die Anfahrt','Im Tagesplan steht beim Ausflug das Verkehrsmittel, z. B. „Zug, hin und zurück · ab 09:23“, statt nur der Autofahrzeit','Zwischenhalte: Ein neuer Halt beginnt jetzt mit der Ortssuche. Ohne Eingabe stehen dort eure Orte an der Strecke, sonst Treffer mit dem Abstand zur Strecke','Zwischenhalte sind farbig hervorgehoben, auf der Karte haben sie ein eigenes Symbol','Beschreibungen, die von etwas Gleichnamigem handeln, z. B. einem Fluss statt dem Bahnhof, werden verworfen und neu geladen']},
  {v:'0.94_61',d:'25.12.2026',items:['Verlauf: Wird eine Straße genau während des Kartenflugs fertig geladen, erscheint die Strecke jetzt sicher. Bisher blieb sie in seltenen Fällen gepunktet']},
@@ -4994,7 +5006,7 @@ function vUebersicht(){const ds=stagesDated();const end=ds[ds.length-1].to;const
  h+=`<div class="car hmore">${cards.join('')}</div>`;
  return h}
 function dayItems(t){const out=[];const ds=stagesDated();ds.forEach(d=>{if(d.gap)return;const st=S.stages[d.i];legsOf(st).forEach((l,j)=>{const ld=l.date||iso(d.from);if(ld===t){const I=trInfo(d,null,j);out.push({time:l.dep||'',icn:(MODES[l.mode]||MODES.car)[0],t:`${I.from} → ${I.to}`,s:`${trLabel(st,j)} · ${(MODES[l.mode]||MODES.car)[1]} · ${l.status==='gebucht'?'gebucht':'offen'}`,dot:l.status==='gebucht'?'g':'',a:`data-a="leg" data-k="${d.i}" data-j="${j}"`,nav:I.to})}})});
- S.places.forEach(p=>{if(p.planned===t&&p.role!=='anchor')out.push({time:p.time||'',icn:'pin',t:p.name,s:`Ausflug ${excNo(p)}${p.tt?.status==='gebucht'?' · gebucht':''}${(k=>k>=0&&typeof lvTxt==='function'&&lvTxt(p,k)?' · '+lvTxt(p,k)+' ab Unterkunft':'')(exStageIdx(p))}`,dot:p.tt?.status==='gebucht'?'g':'n',a:`data-a="place" data-k="${p.id}"`,ll:p})});
+ S.places.forEach(p=>{if(p.planned===t&&p.role!=='anchor')out.push({time:p.time||'',icn:'pin',t:p.name,s:`${isHt(p)?'Halt':'Ausflug '+excNo(p)}${p.tt?.status==='gebucht'?' · gebucht':''}${(k=>k>=0&&typeof lvTxt==='function'&&lvTxt(p,k)?' · '+lvTxt(p,k)+' ab Unterkunft':'')(exStageIdx(p))}`,dot:p.tt?.status==='gebucht'?'g':'n',a:`data-a="place" data-k="${p.id}"`,ll:p})});
  return out.sort((a,b)=>(a.time||'99').localeCompare(b.time||'99'))}
 function vHeute(){const T=today();const t=iso(T);const cur=stageAt(t);const p=cur?byId(cur.placeId):null;const dayN=Math.round((T-D0())/864e5)+1;const items=dayItems(t);const nx=items[0];const b=budget();
  let h=head(UI.preview?'Heute <span class="ki" style="vertical-align:middle;font-size:max(8px,calc(11px - var(--fsd,0px)))">Vorschau</span>':'Heute',`Tag ${dayN} von ${totalN()+1} · ${dl(T)}${p?' · '+esc(p.name):''}`,(UI.preview?`<button class="chip" data-a="preview">Ende</button>`:'')+`<button class="ib" data-a="page" data-k="settings" aria-label="Einstellungen">${ic('gear',21)}</button>`);
@@ -5751,7 +5763,7 @@ function mapDetail(M,ds,P){P=P||mapPref();const css=getComputedStyle(document.bo
  if(P.tr)ds.forEach(d=>{const st=S.stages[d.i];const LG=legsOf(st);if(!LG.length)return;const pv=d.i>0?S.stages[d.i-1]:null;const pp=pv?byId(pv.placeId):null;const p=byId(st.placeId);if(!p)return;
   if(!inSel(st.country)&&!(pv&&inSel(pv.country)))return;
   const A=pv?stageLL(d.i-1):null;const B=stageLL(d.i);if(!okLL(A)||!okLL(B))return;
-  trSegs(d.i).forEach(g=>{const l=g.l,j=g.j;const f=g.a,t=g.b;const PP=rdPath(f,t,l.mode,g.guess);const RI=PP?rdInfo(f,t,l.mode,g.guess):null;
+  trSegs(d.i).forEach(g=>{const l=g.l,j=g.j;const f=g.a,t=g.b;const HV=htVia(d.i,g),PP=HV?HV.p:rdPath(f,t,l.mode,g.guess);const RI=HV?HV.I:PP?rdInfo(f,t,l.mode,g.guess):null;
    const bk=legDone(l);const fl=l.mode==='flight';const pl=L.polyline(PP||[f,t],{color:bk?ink:warn,weight:fl?1.4:2.6,opacity:fl?.5:.9,dashArray:bk?null:'6 6'}).addTo(M);
    if(pl.bindTooltip)pl.bindTooltip(`${trLabel(st,j)} ${(MODES[l.mode]||MODES.car)[1]} · ${bk?'gebucht':'offen'}${RI?' · '+rdTxt(RI):''}`,{sticky:true});if(pl.on)pl.on('click',()=>mapInfo('leg',[d.i,j]));
    {const a=f,b=t;const lb=trLabel(st,j);if(lb&&okLL(a)&&okLL(b)){const mid=PP?rdAt(PP,.5):[(a[0]+b[0])/2,(a[1]+b[1])/2];const lm=L.marker(mid,{icon:L.divIcon({className:(typeof cnTop==='function'&&cnTop()&&cnIdx(cnTop().cn)===d.i)?'lgmc':'',html:bbH('log mtr',trDirIc(l.mode,a,b),lb,bk?'g':'o'),iconSize:[0,0],iconAnchor:[12,12]}),zIndexOffset:300}).addTo(M);if(lm.on)lm.on('click',()=>mapInfo('leg',[d.i,j]))}}})});
@@ -6563,7 +6575,7 @@ function icsBuild(){const L=['BEGIN:VCALENDAR','VERSION:2.0','PRODID:-//Asien-Au
    if(hmMin(l.dep)!=null){const t0=hmMin(l.dep);let t1=hmMin(l.arr);let d2=date;if(t1==null){const m=durMin(l.dur);t1=t0+(m||60)}else if(t1<=t0)t1+=1440;if(t1>=1440){d2=iso(addDays(pd(date),Math.floor(t1/1440)))}
     ev({uid:'leg-'+st.id+'-'+j,d1:date,t1:fmtHM(t0),d2,t2:fmtHM(t1),sum,loc:I.from,desc,alarms:l.mode==='flight'?['-PT3H','-P1D']:['-PT2H']})}
    else ev({uid:'leg-'+st.id+'-'+j,allDay:1,d1:date,sum,loc:I.from,desc:desc+(desc?' · ':'')+'Abfahrtszeit noch offen',alarms:legDone(l)?['-P1D']:['-P'+P.days+'D']})});
-  exOf(d.i).forEach(e=>{if(!e.planned)return;ev({uid:'ex-'+e.id,allDay:1,d1:e.planned,sum:`Ausflug: ${e.name}`,loc:e.lat!=null?`${e.name} (${(+e.lat).toFixed(5)}, ${(+e.lon).toFixed(5)})`:e.name,url:e.lat!=null?`https://www.google.com/maps/search/?api=1&query=${e.lat},${e.lon}`:'',desc:[e.note,e.gRating!=null?'Google ★ '+r1(e.gRating):''].filter(Boolean).join(' · ')})})});
+  exOf(d.i).forEach(e=>{if(!e.planned)return;ev({uid:'ex-'+e.id,allDay:1,d1:e.planned,sum:`${exW(e)}: ${e.name}`,loc:e.lat!=null?`${e.name} (${(+e.lat).toFixed(5)}, ${(+e.lon).toFixed(5)})`:e.name,url:e.lat!=null?`https://www.google.com/maps/search/?api=1&query=${e.lat},${e.lon}`:'',desc:[e.note,e.gRating!=null?'Google ★ '+r1(e.gRating):''].filter(Boolean).join(' · ')})})});
  chkCountries().forEach(c=>tdTasks().filter(o=>o.c===c&&!o.done&&!o.nodate&&!o.past).forEach(o=>{const x=Object.assign({},o.x,{t:o.t}),due=o.date;ev({uid:'chk-'+x.id,allDay:1,d1:iso(due),sum:`Frist: ${x.t}`,desc:[c==='_g'?'Vor der Reise':'Einreise '+country(c).name,x.h,x.l].filter(Boolean).join(' · '),url:x.l&&/^https?:/.test(x.l)?x.l:'',alarms:['-P'+P.days+'D','-P1D']})}));
  L.push('END:VCALENDAR');return {text:L.join('\r\n')+'\r\n',n}}
 async function icsExport(){const {text,n}=icsBuild();const name=pjFn()+'.ics';const blob=new Blob([text],{type:'text/calendar;charset=utf-8'});
@@ -7321,7 +7333,7 @@ function mapInfo(kind,ref,ctx){ctx=ctx||{};const no=stageNo();const ds=stagesDat
  const dayTxt=t=>{if(!t)return '';const d=pd(t);const dd=Math.round((d-new Date(iso(today())+'T12:00:00'))/864e5);return dd===0?'heute':dd===1?'morgen':dl(d)};
  let title='',sub='',info='',rows=[],nav=null,open='Öffnen',kOpen=kind;
  if(kind==='ex'||kind==='idea'){const p=byId(ref);if(!p)return;const k=exStageIdx(p);const s=k>=0?S.stages[k]:null;title=p.name;
-  sub=[k>=0?`Ausflug ${excNo(p)||''}`.trim():pState(p),p.planned?dayTxt(p.planned)+(p.time?' '+p.time:''):'',s?pname(s):country(p.country).name].filter(Boolean).join(' · ');
+  sub=[k>=0?(isHt(p)?'Halt':`Ausflug ${excNo(p)||''}`.trim()):pState(p),p.planned?dayTxt(p.planned)+(p.time?' '+p.time:''):'',s?pname(s):country(p.country).name].filter(Boolean).join(' · ');
   info=piHtml(p);if(!(p.info&&p.info.t))setTimeout(()=>placeInfoLoad(p),0);
   rows.push(['Bewertung',p.gRating!=null?rateTxt(p,true).replace(' · über Claude','')+(!p.gSrc||/google/i.test(p.gSrc)?' · Google':''):'–']);
   if(k>=0&&typeof lvTxt==='function'&&lvTxt(p,k))rows.push(['Fahrzeit ab '+(lvBase(k)&&lvBase(k).stay?'Unterkunft':pname(s)),lvTxt(p,k)]);
@@ -8636,7 +8648,7 @@ function mdItemSheet(id){const m=mdAll().find(x=>x.id===id);if(!m)return;const i
   <div class="small mut" style="margin:6px 2px 0;line-height:1.45">Griffe ziehen zum Kürzen, Mitte ziehen zum Verschieben – innerhalb des gespeicherten Videos (${String(Math.round(D*10)/10).replace('.',',')} s).</div>
   ${lbl('Ton im Film')}${seg('mdVol2',[['orig','Original'],['low','leise unter Musik'],['mute','stumm']],m.vol||'low')}`:''}
  ${lbl('Im Reise-Film')}${seg('mdFilm',[['1','ja'],['0','nein']],m.film===false?'0':'1')}
- ${st?lbl('Gehört zu')+`<select class="fld" id="mdTo"><option value="">Etappe ${esc(pname(st))}</option>${hasTr?`<option value="${MD_TR}" ${m.xid===MD_TR?'selected':''}>Transfer nach ${esc(pname(st))}</option>`:''}${ex.map(x=>`<option value="${x.id}" ${m.xid===x.id?'selected':''}>Ausflug · ${esc(x.name)}</option>`).join('')}<option value="__mv">Andere Etappe oder Ausflug …</option></select>`:''}
+ ${st?lbl('Gehört zu')+`<select class="fld" id="mdTo"><option value="">Etappe ${esc(pname(st))}</option>${hasTr?`<option value="${MD_TR}" ${m.xid===MD_TR?'selected':''}>Transfer nach ${esc(pname(st))}</option>`:''}${ex.map(x=>`<option value="${x.id}" ${m.xid===x.id?'selected':''}>${exW(x)} · ${esc(x.name)}</option>`).join('')}<option value="__mv">Andere Etappe oder Ausflug …</option></select>`:''}
  ${fld('mdCap','Bildunterschrift (optional)',m.cap||'',{ph:'z. B. Sonnenuntergang an Bord'})}
  <div class="fbtn" style="margin-top:10px"><button class="btn sm" data-a="mdMv" data-k="${id}" data-d="-1" ${k<=0?'disabled':''}>${ic('up',15)}Früher</button><button class="btn sm" data-a="mdMv" data-k="${id}" data-d="1" ${k>=L.length-1?'disabled':''}>${ic('down',15)}Später</button><button class="btn gh sm" style="color:var(--err);margin-left:auto" data-a="mdDel" data-k="${id}">${ic('trash',15)}Entfernen</button></div>
  ${btns(`<button class="btn p" style="flex:1" data-a="mdSave" data-k="${id}">Speichern</button>`,`<button class="btn" data-a="mdBackTo" data-k="${id}">Zurück</button>`)}`);
@@ -8785,10 +8797,10 @@ function filmPlan(){const F=filmCfg();const d3=!!F.d3;const ds=filmStages();cons
   if(hm0){if(BN){hm0.bn=BN;const tb=filmTbOf(c);if(tb){hm0.tb=tb;hm0.tbT=1.7}filmTrFin(hm0)}T.push(...HMI)}
   const tv=FILM_TV[+F.tv||2]||FILM_TV[2],pin=FILM_PV[+F.pv||2]||1.7;
   L.forEach((d,j)=>{const st=S.stages[d.i];const dates=d.nights?`${dl(d.from)} – ${dl(d.to)}`:dl(d.from);const leg=prevI!=null?filmLeg(st):null;const trOn=!!(leg&&(filmTrOn(st)||(j===0&&BN)));
-   if(trOn){const ph=filmTrMedia(st);const a=LLo(prevI),b=LLo(d.i);const km=a&&b?hav(a,b):0;const mv=FILM_TV[2][1]*filmKmF(km)*(FILM_TSP[+F.tsp||3]||1);const o={t:'tr',i:d.i,prev:prevI,c,leg,ph,km,cap:`${pname(S.stages[prevI])} → ${pname(st)}`,sub:[leg.lab,leg.min?fmtMin(leg.min):'',trDatesTxt(d.i)||dl(d.from)].filter(Boolean).join(' · '),mv,hold:+F.tdur||2,lead:1.3,tail:ph.length?2.6:1.1};if(j===0&&BN){o.bn=BN;const tb=filmTbOf(c);if(tb){o.tb=tb;o.tbT=1.7}}{const pc=S.stages[prevI]&&S.stages[prevI].country;if(pc&&pc!==c)o.ccA=pc}filmTrFin(o);T.push(o);}
+   if(trOn){const ph=filmTrMedia(st).concat(htFlat(st));const a=LLo(prevI),b=LLo(d.i);const km=a&&b?hav(a,b):0;const mv=FILM_TV[2][1]*filmKmF(km)*(FILM_TSP[+F.tsp||3]||1);const o={t:'tr',i:d.i,prev:prevI,c,leg,ph,km,cap:`${pname(S.stages[prevI])} → ${pname(st)}`,sub:[leg.lab,leg.min?fmtMin(leg.min):'',trDatesTxt(d.i)||dl(d.from)].filter(Boolean).join(' · '),mv,hold:+F.tdur||2,lead:1.3,tail:ph.length?2.6:1.1};if(j===0&&BN){o.bn=BN;const tb=filmTbOf(c);if(tb){o.tb=tb;o.tbT=1.7}}{const pc=S.stages[prevI]&&S.stages[prevI].country;if(pc&&pc!==c)o.ccA=pc}filmTrFin(o);T.push(o);}
    if(F.map){const hmA=j===0&&!!hm0;const drop=d3&&j===0&&!trOn&&!hmA;const arr=trOn||hmA;const mv=prevI!=null&&!trOn&&!drop?tv[0]:0;const lead=drop?1.5:mv?0:.9;const nh=FILM_NH[+F.nh||2]||0;T.push({t:'map',i:d.i,prev:prevI,c,cap:pname(st),sub:dates,mode:leg?leg.lab:'',leg,drop,arr,mv,pin,lead,nh,dur:lead+mv+pin+nh,txk:F.txt&&F.txt!=='off'?'st:'+st.id:null})}prevI=d.i;
    const items=mdOf(st.id,null).filter(m=>m.film!==false).map(m=>({m,g:'st',cap:m.cap||pname(st),sub:m.cap?pname(st):dates,chip:'📍 '+pname(st)}));
-   exOf(d.i).slice().sort((a,b)=>String(a.planned||'9').localeCompare(String(b.planned||'9'))).forEach(x=>mdOf(st.id,x.id).filter(m=>m.film!==false).forEach(m=>items.push({m,g:x.id,cap:m.cap||x.name,sub:'Ausflug'+(x.planned?' · '+dl(pd(x.planned)):''),chip:'📍 '+pname(st)})));
+   exOf(d.i).filter(x=>!(trOn&&isHt(x))).sort((a,b)=>String(a.planned||'9').localeCompare(String(b.planned||'9'))).forEach(x=>mdOf(st.id,x.id).filter(m=>m.film!==false).forEach(m=>items.push({m,g:x.id,cap:m.cap||x.name,sub:exW(x)+(x.planned?' · '+dl(pd(x.planned)):''),chip:'📍 '+pname(st)})));
    if(F.txt&&F.txt!=='off'){const seen=new Set();items.forEach(o=>{const k=o.g==='st'?'st:'+st.id:'ex:'+o.g;if(!seen.has(k)){seen.add(k);o.txk=k}})}
    const E=d3&&F.exr?filmExList(d,st,F):null;let ek=0;const pushEx=up=>{for(;E&&ek<=up;ek++){const o=filmExItem(E,ek,F,c);const pv=T[T.length-1];if(pv&&pv.ex&&pv.E===E){o.lead=.3;o.dur=o.lead+o.mv+o.tail}T.push(o)}};
    filmCol(items.map(o=>Object.assign(o,{t:o.m.k==='v'?'vid':'img',c,dur:o.m.k==='v'?Math.max(1,mdLen(o.m)):F.dur})),F).forEach(o=>{if(E&&o.g&&o.g!=='st'){const k=E.list.findIndex(e=>e.id===o.g);if(k>=ek)pushEx(k)}T.push(o)});pushEx(E?E.list.length-1:-1)})});
@@ -8902,7 +8914,7 @@ function fMapTxt(g,W,H,x,C,has){const F=filmCfg();if(has)fAttr(g,W,H);if(!F.cap)
 const fCtyN=c=>{if(c==='DE')return 'Deutschland';const n=country(c).name;if(n===c&&/^[A-Z]{2}$/.test(c)){try{return new Intl.DisplayNames(['de'],{type:'region'}).of(c)||c}catch(e){}}return n};
 const fPhN=L=>{if(!L||!L.length)return '';const v=L.filter(m=>m.k==='v').length,i=L.length-v;return (i?` · ${i} ${i===1?'Foto':'Fotos'}`:'')+(v?` · ${v} ${v===1?'Video':'Videos'}`:'')};
 function fTrTxt(g,W,H,x,C,has){const F=filmCfg();if(has)fAttr(g,W,H);if(!F.cap)return;const ba=x.bn||x.hb?FCAP.bnA||0:0;if(ba<1){g.save();g.globalAlpha*=1-ba;const cc=x.tArr!=null&&FCAP.trT!=null?(FCAP.trT<x.tArr-.6?x.ccA:x.ccB):undefined;const c1=cc===undefined?x.c:cc;if(c1)fChip(g,W,(flag(c1)?flag(c1)+' ':'')+fCtyN(c1),W*0.05,H*0.05);
- fChipI(g,W,x.leg.icons,(x.hm?(x.hm==='in'?'Anreise':'Rückreise'):x.ex?`Ausflug ${x.k+1} von ${x.E.list.length}`:'Transfer')+fPhN(x.ph),W*0.05,H*0.05+(H>W?W*0.075:H*0.075));g.restore()}fCaption(g,W,H,x.cap,x.sub)}
+ fChipI(g,W,x.leg.icons,(x.hm?(x.hm==='in'?'Anreise':'Rückreise'):x.ex?`Ausflug ${x.k+1} von ${x.E.list.length}`:'Transfer')+fPhN(x.ph),W*0.05,H*0.05+(H>W?W*0.075:H*0.075));g.restore()}{const hc=htCapt(x);fCaption(g,W,H,hc?hc[0]:x.cap,hc?hc[1]:x.sub)}}
 function f2Tr(g,W,H,x,p,C){const V=C.v2t&&C.v2t[x.i];if(!V)return false;const R=C.route;const ci=R.indexOf(x.i),pi=R.indexOf(x.prev);if(ci<0||pi<0)return false;const K=filmTrQ(x);const Tm=K[K.length-1][0];const t=p*x.dur-(x.lead||.7);const q=fTrQ(K,Math.min(Math.max(t,0),Tm));
  const sc=1+.05*p;g.save();g.translate(W/2,H/2);g.scale(sc,sc);g.translate(-W/2,-H/2);g.drawImage(V.bg,0,0);const RL=R.map(i=>stageLL(i));fRoute(g,V,RL,pi,Math.max(q,.0001),ci,C.rm,1-f01((t-Tm-.1)/.45));
  const a=V.P(RL[pi][0],RL[pi][1]),b=V.P(RL[ci][0],RL[ci][1]);const c=C.rm[ci]==='flight'?fCtl(a,b):null;g.restore();const T=(X,Y)=>[W/2+(X-W/2)*sc,H/2+(Y-H/2)*sc];
@@ -9924,7 +9936,7 @@ function shNear(it){if(it.lat==null)return '';let best=null;stagesDated().filter
 function shTgtInfo(T){if(!T)return {t:'Nicht zuzuordnen',s:'',sh:'–'};const i=S.stages.findIndex(s=>s.id===T.sid);const st=S.stages[i];if(!st)return {t:'?',s:'',sh:'?'};const d=stagesDated()[i];const no=stageNo()[st.id];
  if(T.xid===MD_RET||(T.xid===MD_TR&&!filmTrList().some(o=>o.st.id===st.id))){const h=mlHomeE(T.xid===MD_RET?'out':'in');if(h)return {t:h.t,s:h.s,sh:T.xid===MD_RET?'Rückreise':'Anreise',icn:'plane'}}
  if(T.xid===MD_TR){const o=filmTrList().find(o=>o.st.id===st.id);return {t:`Transfer ${o?o.lab:''} · ${o?pname(o.pv)+' → ':''}${pname(st)}`,s:`${dl(d.from)} · unterwegs`,sh:`Transfer ${o?o.lab:''}`,icn:o&&o.leg?(o.leg.main==='flight'?'plane':o.leg.icons[0]):'car'}}
- if(T.xid){const x=byId(T.xid);return {t:`Ausflug · ${x?x.name:''}`,s:x&&x.planned?dl(pd(x.planned)):`Etappe ${no} · ${pname(st)}`,sh:'Ausflug',icn:'pin'}}
+ if(T.xid){const x=byId(T.xid);return {t:`${exW(x)} · ${x?x.name:''}`,s:x&&x.planned?dl(pd(x.planned)):`Etappe ${no} · ${pname(st)}`,sh:exW(x),icn:'pin'}}
  return {t:`Etappe ${no} · ${pname(st)}`,s:`${dl(d.from)}${d.nights?' – '+dl(d.to):''}`,sh:`Etappe ${no}`,icn:'bed'}}
 // Dateityp aus dem Dateikopf, falls das Teilen keinen Typ und keine Endung mitliefert
 async function mdSniff(f){try{const b=new Uint8Array(await f.slice(0,32).arrayBuffer());const s=(a,n)=>String.fromCharCode(...b.slice(a,a+n));
@@ -9956,7 +9968,7 @@ function shPrep(){const R=UI.shr;R.list=R.items.filter(i=>i.cls==='film'&&i.kind
 function shTgtCard(T){if(!T)return {t:'Noch nicht zugeordnet',s:'',icn:'alert'};const i=S.stages.findIndex(s=>s.id===T.sid);const st=S.stages[i];if(!st)return {t:'?',s:'',icn:'alert'};const d=stagesDated()[i];const no=stageNo()[st.id];
  if(T.xid===MD_RET||(T.xid===MD_TR&&!filmTrList().some(o=>o.st.id===st.id))){const h=mlHomeE(T.xid===MD_RET?'out':'in');if(h)return {t:h.t,s:h.s,sh:T.xid===MD_RET?'Rückreise':'Anreise',icn:'plane'}}
  if(T.xid===MD_TR){const o=filmTrList().find(o=>o.st.id===st.id);return {t:`${o?pname(o.pv)+' → ':''}${pname(st)}`,s:`Transfer ${o?o.lab:''} · ${dl(d.from)} · unterwegs`,icn:o&&o.leg?(o.leg.main==='flight'?'plane':o.leg.icons[0]):'car'}}
- if(T.xid){const x=byId(T.xid);return {t:x?x.name:'Ausflug',s:`Ausflug · Etappe ${no} ${pname(st)}${x&&x.planned?' · '+dl(pd(x.planned)):''}`,icn:'pin'}}
+ if(T.xid){const x=byId(T.xid);return {t:x?x.name:'Ausflug',s:`${exW(x)} · Etappe ${no} ${pname(st)}${x&&x.planned?' · '+dl(pd(x.planned)):''}`,icn:'pin'}}
  return {t:pname(st),s:`Etappe ${no} · ${dl(d.from)}${d.nights?' – '+dl(d.to):''}`,icn:'bed'}}
 // Schritt 2: Zuordnung als Vorschlag, gruppiert – eine Karte je Ziel
 function shAssignSheet(keepY){const R=UI.shr;if(!R)return;const y=keepY&&sheetOpen()?$('#sheet').scrollTop:0;const G=new Map();R.list.forEach((it,k)=>{if(it.skip)return;const key=shKey(it.tgt);if(!G.has(key))G.set(key,[]);G.get(key).push(k)});
@@ -10163,7 +10175,7 @@ function filmTxH(F,P){const m=F.txt||'off';let h=fgR('Texte im Film',fgSeg('fmTx
  if(m!=='off'){const L=ftxKeys(P);const miss=L.filter(k=>!ftxGet(k,m)).length;if(miss)h+=`<div class="fgr"><div class="shnote" style="margin:0">${ic('info',15,2)}<span>${miss===L.length?'Noch keine Texte':`${miss} von ${L.length} Etappen und Ausflügen noch ohne Text`} – ${m==='ki'?'unten je Land „mit KI erstellen“ tippen oder eine Zeile antippen und selbst schreiben.':'dort steht keine Notiz. Zeile antippen und selbst schreiben.'} Ohne Text erscheint im Film nur Ort und Datum.</span></div></div>`}
  if(m!=='off')P.cs.forEach(c=>{const ds=P.ds.filter(d=>S.stages[d.i].country===c);const has=ds.some(d=>(ftxAll()['st:'+S.stages[d.i].id]||{}).ki);
   h+=`<div class="fgr"><div class="fgl" style="display:flex;align-items:center;gap:8px"><span class="sp">${flag(c)} ${esc(country(c).name)}</span>${m==='ki'?(UI.ftxBusy===c?`<span class="small" style="color:var(--ki)">KI schreibt …</span>`:`<button class="lnk ftxk" data-a="ftxKi" data-c="${c}">${ic('spark',12,2.3)} ${has?'neu erstellen':'mit KI erstellen'}</button>`):''}</div>
-   ${ds.map(d=>{const st=S.stages[d.i];return ftxRow('st:'+st.id,stageNo()[st.id],pname(st),m)+exOf(d.i).map(x=>ftxRow('ex:'+x.id,null,'Ausflug · '+x.name,m)).join('')}).join('')}</div>`});
+   ${ds.map(d=>{const st=S.stages[d.i];return ftxRow('st:'+st.id,stageNo()[st.id],pname(st),m)+exOf(d.i).map(x=>ftxRow('ex:'+x.id,null,exW(x)+' · '+x.name,m)).join('')}).join('')}</div>`});
  return h}
 function ftxSheet(k){const F=filmCfg();const m=F.txt==='ki'?'ki':'own';const p=ftxPlace(k);const r=ftxAll()[k]||{};const t=ftxGet(k,m);
  sheet(`<div class="sht">Text im Film</div><div class="mut" style="margin:4px 0 12px">${esc((k.startsWith('ex:')?'Ausflug · ':'')+(p?p.name:''))}</div>
@@ -10513,7 +10525,7 @@ const mlCountries=()=>[...new Set(stagesDated().filter(d=>!d.gap).map(d=>S.stage
 const mlAct=(a,e)=>`data-a="${a}" data-k="${e.i}"${e.key.xid?` data-x="${e.key.xid}"`:''}`;
 function mlTrE(o,film){return {kind:'tr',icn:mlTrIc(o),o,t:`${o.lab} · ${o.leg?o.leg.lab:'Transfer'} · ${pname(o.pv)} → ${pname(o.st)}`,s:`${dl(o.d.from)} · unterwegs`,L:mdOf(o.st.id,MD_TR),film,key:{sid:o.st.id,xid:MD_TR},i:o.d.i}}
 function mlStE(d,film){const st=S.stages[d.i];return {kind:'st',no:stageNo()[st.id],d,st,t:pname(st),s:`${dl(d.from)}${d.nights?' – '+dl(d.to):''} · ${nN(d.nights)}`,L:mdOf(st.id,null),film,key:{sid:st.id,xid:null},i:d.i}}
-function mlExE(d,x,film){const st=S.stages[d.i];return {kind:'ex',x,t:x.name,s:`Ausflug${x.planned?' · '+dl(pd(x.planned)):''}`,L:mdOf(st.id,x.id),film,key:{sid:st.id,xid:x.id},i:d.i}}
+function mlExE(d,x,film){const st=S.stages[d.i];return {kind:'ex',x,t:x.name,s:`${exW(x)}${x.planned?' · '+dl(pd(x.planned)):''}`,L:mdOf(st.id,x.id),film,key:{sid:st.id,xid:x.id},i:d.i}}
 // alle Einträge eines Landes in Listen-Reihenfolge
 function mlEntries(c,film){const ds=stagesDated().filter(d=>!d.gap&&S.stages[d.i].country===c);const TR=filmTrList();const out=[];const dAll=stagesDated().filter(d=>!d.gap);const fi=dAll[0],la=dAll[dAll.length-1];
  ds.forEach((d,j)=>{const st=S.stages[d.i];if(j===0){const o=TR.find(x=>x.st.id===st.id);if(o)out.push(mlTrE(o,film));else if(fi&&d.i===fi.i){const h=mlHomeE('in',film);if(h)out.push(h)}}
@@ -10818,7 +10830,7 @@ Object.assign(window.KIA=window.KIA||{},{
 
 // ---------- Etappe mit 0 Nächten (Durchreise) ----------
 Object.assign(window.KIA,{saN:(el)=>{UI.sa.after=+($('#saAfter')?.value??UI.sa.after);UI.sa.nights=Math.max(0,UI.sa.nights+(+el.dataset.d));stageAddSheet()}});
-stageAddSheet=(s0=>function(){const r=s0.apply(this,arguments);const A=UI.sa;if(A&&A.pid){const v=$('#saNv');if(v&&A.nights===0)v.innerHTML='0 <span class="small mut" style="font-weight:500">· Durchreise</span>';const t=v&&v.closest('.card')?.nextElementSibling;if(t&&A.nights===0)t.textContent='Durchreise ohne Übernachtung: Ort, Transfers und Ausflüge am selben Tag – die Reise wird nicht länger.'}return r})(stageAddSheet);
+stageAddSheet=(s0=>function(){const r=s0.apply(this,arguments);const A=UI.sa;if(A&&A.pid){const v=$('#saNv');if(v&&A.nights===0)v.innerHTML='0 <span class="small mut" style="font-weight:500">· Halt</span>';const t=v&&v.closest('.card')?.nextElementSibling;if(t&&A.nights===0)t.textContent='Ohne Übernachtung wird der Ort ein Halt auf der Fahrt. Die Reise wird nicht länger.'}return r})(stageAddSheet);
 
 // ---------- Zeitraum: Anreise bzw. Abreise fixieren ----------
 // UI.sdPin hält die Auswahl im Blatt, übernommen wird sie mit „Übernehmen“ (auch ohne Datumsänderung)
@@ -13083,7 +13095,7 @@ function stFns(i){const d=stagesDated()[i];const st=S.stages[i];const h=st.stay|
  if(d.nights)F.push({a:`data-a="hoOpen" data-k="${i}"`,icn:'spark',t:'Vorschläge',ki:1});
  return F}
 function stBoxes(i){const d=stagesDated()[i];const st=S.stages[i];const p=byId(st.placeId);const h=st.stay||{};const K=f=>fpA(`s:${i}:${f}`);
- if(!d.nights)return apBox('Durchreise',[apInfo('Keine Übernachtung – Anreise und Abreise am selben Tag.'),sgGr('Zeitraum',dl(d.from),`data-a="stDates" data-k="${i}"`)]);
+ if(!d.nights)return apBox('Durchreise',[apInfo('Keine Übernachtung, Ankunft und Weiterfahrt am selben Tag.'),apRow('pin','In einen Halt umwandeln','eine Fahrt statt zwei, mit eigener Seite',`data-a="htCv" data-k="${i}"`,'zhi'),sgGr('Zeitraum',dl(d.from),`data-a="stDates" data-k="${i}"`)]);
  if(!h.name){const q=encodeURIComponent((p?.name||'')+', '+country(st.country).name);
   const bk=`https://www.booking.com/searchresults.de.html?ss=${q}&checkin=${iso(d.from)}&checkout=${iso(d.to)}&group_adults=${paxN()}&no_rooms=${paxRooms()}&group_children=0&selected_currency=EUR`;
   return apBox('Noch keine Unterkunft',[apInfo(`${nN(d.nights)} · ${dl(d.from)} – ${dl(d.to)} · ${paxTxt()}`),apRow('pen','Name eintragen','Name und Adresse',K('nm')),apRow('spark','Buchung einlesen','Bestätigung als Foto, PDF oder Text',`data-a="bkStart" data-kind="stay" data-i="${i}"`,'ki'),apRowA(bk,'search','Auf Booking.com suchen','mit Zeitraum und Personen')])}
@@ -13385,7 +13397,7 @@ sdPlan=(f0=>function(i,fI,tI){const st=S.stages[i];if(!st||(!st.pinFrom&&!st.pin
  if(a)st.pinFrom=fI;if(b)st.pinTo=tI;try{return f0.apply(this,arguments)}finally{if(a)st.pinFrom=a;else delete st.pinFrom;if(b)st.pinTo=b;else delete st.pinTo}})(sdPlan);
 // Schnellwahl im Zeitraum: „Durchreise“ (Abreise = Anreise) bzw. zurück auf eine Nacht
 stDatesSheet=(f0=>function(i){const r=f0.apply(this,arguments);try{const Q=UI.sd;const g=$('#sheet .sdg');if(Q&&g&&!$('#sheet .sddr')){const z=dDiff(Q.tI,Q.fI)===0;const b=document.createElement('div');b.className='sddr';
-  b.innerHTML=`<button type="button" class="chip${z?' on':''}" data-a="sdZero">${ic('route',13,2.2)}Durchreise · 0 Nächte</button>${z?`<button type="button" class="chip" data-a="sdOne">${ic('bed',13,2.2)}1 Nacht</button>`:''}`;g.after(b)}}catch(e){}return r})(stDatesSheet);
+  b.innerHTML=`<button type="button" class="chip${z?' on':''}" data-a="htCv" data-k="${i}">${ic('pin',13,2.2)}Halt statt Etappe</button>${z?`<button type="button" class="chip" data-a="sdOne">${ic('bed',13,2.2)}1 Nacht</button>`:''}`;g.after(b)}}catch(e){}return r})(stDatesSheet);
 Object.assign(window.KIA,{sdZero:()=>{const Q=UI.sd;if(Q)stDatesSheet(Q.i,Q.fI,Q.fI)},sdOne:()=>{const Q=UI.sd;if(Q)stDatesSheet(Q.i,Q.fI,iso(addDays(pd(Q.fI),1)))}});
 
 // ---------- Transfer: kurzes Menü, Teilstrecken mit eigenem ••• (oder Karte nach links wischen) ----------
@@ -13409,11 +13421,11 @@ trBoxes=(f0=>function(i){let h=f0.apply(this,arguments);let j=0;
 // ---------- Ausflugsziel (Ort-Blatt) im Standard: Kopf mit Kachel, Funktionskarte, Inhaltskarten, kurzes ••• ----------
 function plMenu(id){const p=byId(id);if(!p)return;const st=pState(p);const k=exStageIdx(p);const R=[];
  if(st==='Eingeplant'){R.push(row({icn:'pin',t:'Andere Etappe …',s:'Ausflug von einer anderen Etappe aus',a:`data-a="planPick" data-k="${id}"`}));
-  R.push(row({icn:'route',t:'Als eigene Etappe einplanen',s:'mit Nächten in der Route – der Ausflug entfällt',a:`data-a="stageAddFor" data-k="${id}"`}));
+  R.push(row({icn:'route',t:'Als eigene Etappe einplanen',s:`mit Nächten in der Route, der ${exW(p)} entfällt`,a:`data-a="stageAddFor" data-k="${id}"`}));
   R.push(row({icn:'minus',t:'<span style="color:var(--err)">Nicht mehr einplanen</span>',s:'bleibt als Idee unter Orte',a:`data-a="detach" data-k="${id}"`}))}
  else if(st==='Etappe'){const si=S.stages.findIndex(s=>s.placeId===id);if(si>=0)R.push(row({icn:'route',t:'Etappe öffnen',a:`data-a="stage" data-k="${si}"`}))}
  else{R.push(row({icn:'pin',t:'Als Ausflug einplanen',s:'von einer Etappe aus',a:`data-a="planPick" data-k="${id}"`}),row({icn:'route',t:'Als Etappe einplanen',s:'mit eigenen Nächten',a:`data-a="stageAddFor" data-k="${id}"`}),row({icn:'trash',t:'<span style="color:var(--err)">Löschen</span>',a:`data-a="placeDel" data-k="${id}"`}))}
- sheet(`<div class="sht">${st==='Eingeplant'?'Ausflug':st} · ${esc(p.name)}</div><div class="mut" style="margin:4px 0 14px">${st==='Eingeplant'&&k>=0?'von '+esc(pname(S.stages[k]))+(p.planned?' · '+dl(pd(p.planned)):''):cname(p.country)}</div><div class="card">${R.join('')}</div>`)}
+ sheet(`<div class="sht">${st==='Eingeplant'?exW(p):st} · ${esc(p.name)}</div><div class="mut" style="margin:4px 0 14px">${st==='Eingeplant'&&k>=0?'von '+esc(pname(S.stages[k]))+(p.planned?' · '+dl(pd(p.planned)):''):cname(p.country)}</div><div class="card">${R.join('')}</div>`)}
 function plStd(id){const p=byId(id);const sh=$('#sheet');if(!p||!sh||!sheetOpen())return;const hd=sh.querySelector('.shhead');const t0=hd&&hd.querySelector('.sht');if(!hd||!t0||hd.querySelector('.pgh'))return;
  const st=pState(p);const k=exStageIdx(p);const ex=st==='Eingeplant'&&k>=0;
  // Kopf: Kachel + Titel + eine Zeile
@@ -13508,14 +13520,14 @@ function saStep2(){const A=UI.sa;const p=byId(A.pid);if(!p)return;const ds=stage
  const kmOf=d=>{const q=byId(S.stages[d.i].placeId);return q&&q.lat!=null&&p.lat!=null?hav(p,q):null};
  let best=null;ds.forEach(d=>{const k=kmOf(d);if(k!=null&&(best==null||k<best.k))best={i:d.i,k}});
  const z=A.nights===0;
- const prev=`<div class="sanew"><span class="sanno">${ic('plus',14,2.4)}</span><div class="sp"><div class="tt">${esc(p.name)}</div><div class="ss">${z?'Durchreise · ohne Übernachtung':nN(A.nights)} · neu</div></div></div>`;
+ const prev=`<div class="sanew"><span class="sanno">${ic('plus',14,2.4)}</span><div class="sp"><div class="tt">${esc(p.name)}</div><div class="ss">${z?'Halt auf der Fahrt':nN(A.nights)} · neu</div></div></div>`;
  const rowH=d=>{const k=kmOf(d);const on=A.after===d.i;return `<button class="row sar${on?' on':''}" data-a="saAt" data-k="${d.i}"><span class="sarno">${no[S.stages[d.i].id]}</span><div class="sp"><div class="tt">${esc(pname(S.stages[d.i]))}${best&&best.i===d.i?' <span class="sanear">am nächsten</span>':''}</div><div class="ss">${fmtD(d.from)}–${fmtD(d.to)} · ${d.nights?nN(d.nights):'Durchreise'}${k!=null?` · ${Math.round(k).toLocaleString('de-DE')} km`:''}</div></div><span class="sarck">${ic('check',16,2.6)}</span></button>${on?prev:''}`};
  let L='';let pc=null;
  L+=`<div class="card sarl"><button class="row sar${A.after===-1?' on':''}" data-a="saAt" data-k="-1"><span class="sarno">${ic('flag',14,2.2)}</span><div class="sp"><div class="tt">Ganz an den Anfang</div><div class="ss">vor Etappe 1</div></div><span class="sarck">${ic('check',16,2.6)}</span></button>${A.after===-1?prev:''}</div>`;
  ds.forEach(d=>{const c=S.stages[d.i].country;if(c!==pc){if(pc)L+='</div>';L+=`<div class="lab sarlab">${flag(c)} ${esc(country(c).name)}</div><div class="card sarl">`;pc=c}L+=rowH(d)});if(pc)L+='</div>';
  sheet(`<div class="sht">${esc(p.name)}</div><div class="mut" style="margin:4px 0 12px">Schritt 2 von 2 · Nächte und Stelle</div>
  <div class="card stp sanights"><span class="sp">Nächte</span><button class="sb" data-a="saN" data-d="-1" ${z?'disabled':''}>${ic('minus',18,2.2)}</button><b class="num" id="saNv">${A.nights}</b><button class="sb" data-a="saN" data-d="1">${ic('plus',18,2.2)}</button></div>
- <div class="small mut" style="margin:8px 2px 0;line-height:1.45">${z?'Durchreise (Transit): Ort, Transfers und Ausflüge am selben Tag – ohne Übernachtung, die Reise wird nicht länger.':`Die Reise wird dadurch ${nN(A.nights)} länger, außer ein fixiertes Datum begrenzt das. Mit 0 Nächten wird es eine Durchreise (Transit).`}</div>
+ <div class="small mut" style="margin:8px 2px 0;line-height:1.45">${z?'Ohne Übernachtung wird der Ort ein Halt auf der Fahrt zur nächsten Etappe, mit eigener Seite und Fotos. Die Reise wird nicht länger.':`Die Reise wird dadurch ${nN(A.nights)} länger, außer ein fixiertes Datum begrenzt das. Mit 0 Nächten wird es ein Halt auf der Fahrt.`}</div>
  <div class="lab sarlab" style="margin-top:18px">Einfügen nach</div>${L}
  ${btns(`<button class="btn p" style="flex:1" data-a="saDo">Einfügen</button>`,`<button class="btn" data-a="saBack">Zurück</button>`)}`);
  {const y=UI.saY;UI.saY=null;const sh=$('#sheet');if(sh&&y!=null){sh.scrollTop=y;setTimeout(()=>{const s2=$('#sheet');if(s2)s2.scrollTop=y},0);setTimeout(()=>{const s2=$('#sheet');if(s2)s2.scrollTop=y},80)}else if(A.scr!==A.pid){A.scr=A.pid;setTimeout(()=>{const sh=$('#sheet');const e=sh&&(sh.querySelector('.sanew')||sh.querySelector('.sar.on'));if(!e)return;const r=e.getBoundingClientRect(),R=sh.getBoundingClientRect();sh.scrollTop+=r.top-R.top-R.height*.45},320)}}}
@@ -14442,7 +14454,7 @@ function atLab(key){const k=key[0],id=key.slice(2);const ds=stagesDated();
  if(k==='H'||k==='T'){const i=atSt(id);const st=S.stages[i];if(!st)return null;const d=ds[i];
   if(k==='H')return {icn:'bed',t:'Unterkunft '+esc(st.stay&&st.stay.name||pname(st)),s:d?`${dl(d.from)} – ${dl(d.to)}`:'',sh:'Unterkunft '+esc(st.stay&&st.stay.name||pname(st)),i};
   let H=null;try{H=trHead(i)}catch(e){}return {icn:'trf',t:H?H.t:'Transfer nach '+esc(pname(st)),s:H?H.s:'',sh:H?H.t:'Transfer',i}}
- const p=byId(id);if(!p)return null;const i=exStageIdx(p);return {icn:'pin',t:(i>=0?'Ausflug ':'')+esc(p.name),s:i>=0?(p.planned?dl(pd(p.planned)):'ohne Tag'):esc(country(p.country).name||''),sh:(i>=0?'Ausflug ':'')+esc(p.name),i}}
+ const p=byId(id);if(!p)return null;const i=exStageIdx(p);return {icn:'pin',t:(i>=0?exW(p)+' ':'')+esc(p.name),s:i>=0?(p.planned?dl(pd(p.planned)):'ohne Tag'):esc(country(p.country).name||''),sh:(i>=0?exW(p)+' ':'')+esc(p.name),i}}
 const atGo=key=>{const k=key[0],id=key.slice(2);closeSheet(true);if(k==='P'){placeSheet(id);return}if(k==='G'){duSheet(id);return}go('route',[{k:'stage',id,tab:k==='H'?'u':'t'}]);window.scrollTo(0,0)};
 // ---------- Karte „Dokumente“ ----------
 function atRow(id,key){const m=atAll()[id];if(!m)return '';const o=atRefs(id).filter(k=>k!==key);const f=o.length?atLab(o[0]):null;
@@ -14770,7 +14782,7 @@ function fsWrap(f0){return function(g,W,H,x,p,C){const ci=C&&C.route?C.route.ind
 f2Tr=fsWrap(f2Tr);f3Tr=fsWrap(f3Tr);
 fMiniPos=(f0=>function(x,p,C){const ci=C&&C.route&&x&&x.t==='tr'?C.route.indexOf(x.i):-1;const S0=FSEG&&ci>0?FSEG[ci]:null;if(!S0||x.hm||x.ex)return f0.apply(this,arguments);FW=q=>fsWarp(S0,q);try{return f0.apply(this,arguments)}finally{FW=null}})(fMiniPos);
 // mehr Zeit für Transfers mit Teilstrecken: je Teilstrecke mindestens ~1,4 s Fahrt
-filmTrFin=(f0=>function(o){try{if(o&&o.t==='tr'&&!o.hm&&!o.ex&&o.prev!=null){const st=S.stages[o.i];const L=st?legsOf(st):[];const lg=filmLeg(st);if(L.length>1&&lg&&o.prev===o.i-1&&fsSegs(o.i,o.prev)){const sp=FILM_TSP[+filmCfg().tsp||3]||1;o.mv=fsPlanT(o.i,o.mv,sp);o.qk=null}}}catch(e){}return f0.apply(this,arguments)})(filmTrFin);
+filmTrFin=(f0=>function(o){try{if(o&&o.t==='tr'&&!o.hm&&!o.ex&&o.prev!=null){const st=S.stages[o.i];const L=st?legsOf(st):[];const lg=filmLeg(st);if((L.length>1||htSeg(st))&&lg&&o.prev===o.i-1&&fsSegs(o.i,o.prev)){const sp=FILM_TSP[+filmCfg().tsp||3]||1;o.mv=fsPlanT(o.i,o.mv,sp);o.qk=null}}}catch(e){}return f0.apply(this,arguments)})(filmTrFin);
 // Fahrt auf der Länderkarte (2D und 3D): Weg verzerren und das Fahrzeug der aktuellen Teilstrecke nehmen
 // (in der eigenen Transfer-Szene ist der Weg schon verzerrt – dann nur das Fahrzeug)
 fRoute=(f0=>function(g,V,R,upto,frac,cur,rm,va){const k=upto+1;const S0=FSEG&&FSEG[k];if(!S0||!(frac>0)||!rm)return f0.apply(this,arguments);
@@ -14779,7 +14791,7 @@ f3Route=(f0=>function(g,cam,Pw,rm,ci,pi,q,o){const S0=FSEG&&FSEG[ci];if(!S0||!(c
  const s=FW?q:fsWarp(S0,q);const r2=rm.slice();r2[ci]=fsModeAt(S0,Math.max(s,.0001));return f0.call(this,g,cam,Pw,r2,ci,pi,s,o)})(f3Route);
 // auch auf der Länderkarte: mehr Zeit, wenn ein Transfer aus mehreren Teilstrecken besteht
 filmFx=(f0=>function(T,F){try{const sp=FILM_TSP[+F.tsp||3]||1;T.forEach(x=>{if(x.t!=='map'||!(x.mv>0)||x.prev==null||x.prev!==x.i-1)return;const st=S.stages[x.i];const L=st?legsOf(st):[];const lg=filmLeg(st);
- if(L.length<2||!lg||!fsSegs(x.i,x.prev))return;const nmv=fsPlanT(x.i,x.mv,x.mv/3);x.dur=(x.dur||0)+(nmv-x.mv);x.mv=nmv})}catch(e){}return f0.apply(this,arguments)})(filmFx);
+ if(L.length<2&&!htSeg(st)||!lg||!fsSegs(x.i,x.prev))return;const nmv=fsPlanT(x.i,x.mv,x.mv/3);x.dur=(x.dur||0)+(nmv-x.mv);x.mv=nmv})}catch(e){}return f0.apply(this,arguments)})(filmFx);
 
 // Flug als Teilstrecke: Bogen nach Norden gewölbt (wie die Flugbögen im Film), am Boden als Linie, das Flugzeug fliegt in Höhe
 function fsArc(a,b){const cs=Math.cos((a[0]+b[0])/2*Math.PI/180)||1;const dx=(b[1]-a[1])*cs,dy=b[0]-a[0];const L=Math.hypot(dx,dy);if(L<1e-6)return [a,b];let nx=-dy/L,ny=dx/L;if(ny<0){nx=-nx;ny=-ny}
@@ -14933,7 +14945,7 @@ function ddGroups(i){const st=S.stages[i];if(!st)return [];const G=[];
  const add=(lab,sub,key)=>{const C=atConf(key),A=atOn(key);if(C.length+A.length)G.push({lab,sub,key,C,A})};
  if(rqPrev(i)<0&&legsOf(st).length)add('Anreise',`nach ${pname(st)}`,'T:'+st.id);
  if(st.stay&&st.stay.name)add('Unterkunft',st.stay.name,'H:'+st.id);
- let E=[];try{E=rqInfo(i).E.map(e=>e.x)}catch(e){E=exOf(i)}E.forEach(p=>add('Ausflug',p.name,'P:'+p.id));
+ let E=[];try{E=rqInfo(i).E.map(e=>e.x)}catch(e){E=exOf(i)}E.concat(htIn(i).map(o=>o.p)).forEach(p=>add(exW(p),p.name,'P:'+p.id));
  const nx=rqNext(i);if(nx>=0){const ns=S.stages[nx];add(`Weiterreise ${String(trLabel(ns,0)).replace(/\.\d+$/,'')}`,`${pname(st)} → ${pname(ns)}`,'T:'+ns.id)}
  return G}
 const ddCount=G=>new Set(G.flatMap(g=>g.A)).size+G.reduce((a,g)=>a+g.C.length,0);
@@ -16695,7 +16707,7 @@ KIA.zkFullX=(f0=>function(){const Z=UI.zk;if(Z&&Z.fromUe&&Z.full){KIA.zkX();retu
 dayItems=function(t){const out=[];const ds=stagesDated();ds.forEach(d=>{if(d.gap)return;const st=S.stages[d.i];const L=[];legsOf(st).forEach((l,j)=>{const ld=l.date||iso(d.from);if(ld===t){const I=trInfo(d,null,j);L.push({time:l.dep||'',icn:(MODES[l.mode]||MODES.car)[0],t:`${I.from} → ${I.to}`,s:`${trLabel(st,j)} · ${(MODES[l.mode]||MODES.car)[1]} · ${l.status==='gebucht'?'gebucht':'offen'}`,dot:l.status==='gebucht'?'g':'',a:`data-a="leg" data-k="${d.i}" data-j="${j}"`,nav:I.to,_c:d.i,_j:j})}});
   // Teilstrecke ohne Uhrzeit: direkt hinter die vorherige mit Uhrzeit, sonst direkt vor die nächste
   L.forEach((x,k)=>{if(x.time){x._k=x.time;return}const pv=L.slice(0,k).reverse().find(y=>y.time);const nx=L.slice(k+1).find(y=>y.time);x._k=pv?pv.time:nx?nx.time:'99'});out.push(...L)});
- S.places.forEach(p=>{if(p.planned===t&&p.role!=='anchor')out.push({time:p.time||'',icn:'pin',t:p.name,s:`Ausflug ${excNo(p)}${p.tt?.status==='gebucht'?' · gebucht':''}${(k=>k>=0&&typeof lvTxt==='function'&&lvTxt(p,k)?' · '+lvTxt(p,k)+' ab Unterkunft':'')(exStageIdx(p))}`,dot:p.tt?.status==='gebucht'?'g':'n',a:`data-a="place" data-k="${p.id}"`,ll:p})});
+ S.places.forEach(p=>{if(p.planned===t&&p.role!=='anchor')out.push({time:p.time||'',icn:'pin',t:p.name,s:`${isHt(p)?'Halt':'Ausflug '+excNo(p)}${p.tt?.status==='gebucht'?' · gebucht':''}${(k=>k>=0&&typeof lvTxt==='function'&&lvTxt(p,k)?' · '+lvTxt(p,k)+' ab Unterkunft':'')(exStageIdx(p))}`,dot:p.tt?.status==='gebucht'?'g':'n',a:`data-a="place" data-k="${p.id}"`,ll:p})});
  return out.sort((a,b)=>(a._k||a.time||'99').localeCompare(b._k||b.time||'99')||((a._c!=null?a._c:1e9)-(b._c!=null?b._c:1e9))||((a._j||0)-(b._j||0)))};
 
 // ==== 0.93_72 · Live-Übersetzung: drei Ansichten per Knopf (Liste · Etiketten · Über dem Text), Sprache wird erkannt, knappe Übersetzungen ====
@@ -16764,7 +16776,7 @@ hmDraw=function(){const el=$('#hmap');if(!el)return;if(HMAP){try{HMAP.remove()}c
  L.tileLayer(T.url(dark),{maxZoom:19,maxNativeZoom:T.max,attribution:T.attr}).addTo(HMAP);if(T.lab)L.tileLayer(T.lab(dark),{maxZoom:19,maxNativeZoom:T.max,pane:'overlayPane'}).addTo(HMAP);
  const Tt=today();const pts=[];const css=getComputedStyle(document.body);const ink=css.getPropertyValue('--ink2').trim()||'#5F6368',warn=css.getPropertyValue('--warn').trim()||'#C68A1E';
  // Transfers: Linie von → nach, gebucht durchgezogen, offen gestrichelt, Flug dünn; Folgetage blasser
- HM_LB=[];hmSegs().forEach(g=>{const bk=legDone(g.l);const fl=g.mode==='flight';let PP=null;try{PP=rdPath(g.a,g.b,g.mode,g.guess)}catch(e){}const op=g.day===0?1:.45;
+ HM_LB=[];hmSegs().forEach(g=>{const bk=legDone(g.l);const fl=g.mode==='flight';let PP=null;try{const HV=htVia(g.i,g);PP=HV?HV.p:rdPath(g.a,g.b,g.mode,g.guess)}catch(e){}const op=g.day===0?1:.45;
   const pl=L.polyline(PP||[g.a,g.b],{color:bk?ink:warn,weight:fl?1.6:3,opacity:(fl?.6:.9)*op,dashArray:bk?null:'6 6'}).addTo(HMAP);if(pl.on)pl.on('click',()=>mapInfo('leg',[g.i,g.j]));
   if(g.day===0){try{L.circleMarker(g.a,{radius:4,color:'#fff',weight:2,fillColor:bk?ink:warn,fillOpacity:1}).addTo(HMAP)}catch(e){}}
   const lb=trLabel(g.st,g.j);if(lb){const mid=PP?rdAt(PP,.5):[(g.a[0]+g.b[0])/2,(g.a[1]+g.b[1])/2];const lm=L.marker(mid,{icon:L.divIcon({className:g.day===0?'':'hmdim',html:bbH('log mtr',trDirIc(g.mode,g.a,g.b),lb,bk?'g':'o'),iconSize:[0,0],iconAnchor:[12,12]}),zIndexOffset:300}).addTo(HMAP);HM_LB.push({m:lm,a:g.a,b:g.b,pp:PP});if(lm.on)lm.on('click',()=>mapInfo('leg',[g.i,g.j]))}
@@ -17601,7 +17613,7 @@ function dcData(){if(dcData.c&&dcData.r===UI.dcR)return dcData.c;const ds=stages
    A.forEach(a=>docs.push({a,d:iso(d.from)}));if(docs.length||miss.length)T.push({key,i,d:docs.concat(miss).map(x=>x.d).sort()[0],docs,miss})}
   {const h=st.stay;if(h&&h.name){const key='H:'+st.id;const A=atOn(key);const docs=[],miss=[];const sp=`${dl(d.from)} – ${dl(d.to)}`;if(h.doc)docs.push({c:1,k:st.id,t:h.name,s:sp,d:iso(d.from),icn:'bed',q:[q0,h.portal,h.code,'Buchungsbestätigung Hotel Unterkunft'].filter(Boolean).join(' ')});
    A.forEach(a=>docs.push({a,d:iso(d.from)}));if(!docs.length&&dcBooked(h)&&(h.nd||iso(d.to)>t0))(h.nd?nd:miss).push({key,t:h.name,s:sp,d:iso(d.from),icn:'bed',ob:'H',i});if(docs.length||miss.length)H.push({key,i,d:iso(d.from),docs,miss})}}
-  exOf(i).forEach(p=>{const key='P:'+p.id;const A=atOn(key);const docs=[],miss=[];const dt=p.planned||iso(d.from),sb=p.planned?dl(pd(p.planned)):'ohne Tag · '+pn;if(p.tt&&p.tt.doc)docs.push({c:1,k:'P:'+p.id,t:p.name,s:sb,d:dt,icn:'pin',q:[q0,p.tt.portal,p.tt.code,'Bestätigung Ausflug'].filter(Boolean).join(' ')});
+  exOf(i).forEach(p=>{const key='P:'+p.id;const A=atOn(key);const docs=[],miss=[];const dt=p.planned||iso(d.from),sb=p.planned?dl(pd(p.planned)):'ohne Tag · '+pn;if(p.tt&&p.tt.doc)docs.push({c:1,k:'P:'+p.id,t:p.name,s:sb,d:dt,icn:'pin',q:[q0,p.tt.portal,p.tt.code,'Bestätigung '+exW(p)].filter(Boolean).join(' ')});
    A.forEach(a=>docs.push({a,d:dt}));if(!docs.length&&p.tt&&dcBooked(p.tt)&&(p.tt.nd||dt>=t0))(p.tt.nd?nd:miss).push({key,t:p.name,s:sb,d:dt,icn:'pin',ob:'P',i});if(docs.length||miss.length)P.push({key,i,d:dt,docs,miss})})});
  const cnt=L=>L.reduce((a,g)=>a+g.docs.filter(x=>x.c).length,0)+new Set(L.flatMap(g=>g.docs.filter(x=>x.a).map(x=>x.a))).size;const ms=L=>L.flatMap(g=>g.miss);
  const U=duList();const ust=U.all.map(x=>duSt(x));const uDoc=new Set(U.all.flatMap(x=>x.att));
@@ -17624,7 +17636,7 @@ const dcN=g=>new Set(g.docs.map(x=>x.a||x.k)).size;
 const dcNT=n=>n===1?'1 Dokument':n+' Dokumente';
 // Klartext ohne HTML-Zeichen und ohne den zweiten Namen in Landesschrift („The Boutique Khanom / …“)
 const dcTx=h=>{const t=document.createElement('textarea');t.innerHTML=h;return t.value.replace(/\s*\/\s*(?:[^\u0000-\u024F\u1E00-\u1EFF\u2190-\u21FF]+\s*)+/g,' ').replace(/\s+/g,' ').trim()};
-function dcHead(key){const k=key[0],id=key.slice(2);if(k==='P'){const p=byId(id);if(!p)return null;const i=exStageIdx(p);return {icn:'pin',t:p.name,s:p.planned?dl(pd(p.planned)):'ohne Tag',w:i>=0?dcTx(pname(S.stages[i])):cname(p.country)||'',i,go:'Ausflug öffnen'}}
+function dcHead(key){const k=key[0],id=key.slice(2);if(k==='P'){const p=byId(id);if(!p)return null;const i=exStageIdx(p);return {icn:'pin',t:p.name,s:p.planned?dl(pd(p.planned)):'ohne Tag',w:i>=0?dcTx(pname(S.stages[i])):cname(p.country)||'',i,go:exW(p)+' öffnen'}}
  const i=atSt(id),st=S.stages[i],d=stagesDated()[i];if(!st||!d)return null;if(k==='H')return {icn:'bed',t:st.stay&&st.stay.name||pname(st),s:`${dl(d.from)} – ${dl(d.to)}`,w:dcTx(pname(st)),i,go:'Unterkunft öffnen'};
  const L=legsOf(st);const fl=L.find(l=>l.mode==='flight')||L.find(l=>l.mode==='boat'||l.mode==='train')||L[0];const M=MODES[fl&&fl.mode]||MODES.car;const lb=atLab(key);const rt=dcTx(String(lb&&lb.s||'').split(' · ')[0]);const no=String(trLabel(st,0)||'').replace(/\.\d+$/,'');const dt=L.map((l,j)=>l.date||iso(d.from)).sort();
  return {icn:M[0],t:[no,/→/.test(rt)?rt:'nach '+dcTx(pname(st))].filter(Boolean).join(' · '),s:dt.length&&dt[0]!==dt[dt.length-1]?`${dl(pd(dt[0]))} – ${dl(pd(dt[dt.length-1]))}`:dl(dt.length?pd(dt[0]):d.from),w:[...new Set(L.map(l=>(MODES[l.mode]||MODES.car)[1]))].join(', '),i,go:'Transfer öffnen'}}
@@ -17764,7 +17776,7 @@ function mpFilm(){let P=null;const s=new Set();try{P=filmPlan();const ad=m=>{con
 let MPFS=null;const mpInF=m=>{if(!MPFS||Date.now()-MPFS.t>3000)MPFS={t:Date.now(),s:mpFilm().s};return MPFS.s.has(m.id)};
 mdThumb=function(m){const v=m.k==='v',f=mpInF(m);return `<button class="mdth${v?' vid':''}" data-a="mdTap" data-k="${m.id}" data-mdt="${m.id}" aria-label="${v?'Video':'Foto'} öffnen${f?', im Reise-Film':''}">${v?`<span class="mdv">${ic('play',10,2.4)} ${fmtSec(mdLen(m))}</span>`:''}${f?`<span class="mpf">${ic('film',11,2.2)}</span>`:''}</button>`};
 // Teile einer Etappe: Etappe, Ausflüge nach Datum, Anreise (letzte Etappe: Rückreise)
-const MP_O={st:0,ex:1,tr:2};const mpParts=g=>g.E.map((e,n)=>[e,n]).sort((a,b)=>MP_O[a[0].kind]-MP_O[b[0].kind]||a[1]-b[1]).map(x=>x[0]);
+const MP_O={st:0,ex:1,tr:2};const mpParts=g=>htOrd(g.E.map((e,n)=>[e,n]).sort((a,b)=>MP_O[a[0].kind]-MP_O[b[0].kind]||a[1]-b[1]).map(x=>x[0]));
 const mpStL=i=>{const g=mpGroups().G.find(x=>x.i===i);return g?mpParts(g).flatMap(e=>e.L):[]};
 const mpDt=d=>`${fmtD(d.from)}${d.nights?' – '+fmtD(d.to):''}`;
 const mpTrT=t=>dcTx(t).replace(/^(\S+) · .* · /,'$1 · ').replace(/\u200b/g,'');
@@ -17775,7 +17787,7 @@ const mpAt=(sid,xid)=>{const st=S.stages.find(s=>s.id===sid);if(!st)return '';if
 function mpSecs(i,R){R=R||mpGroups();const g=R.G.find(x=>x.i===i);if(!g)return null;const nx=R.E.find(e=>e.kind==='tr'&&e.i>i&&!R.E.some(x=>x.kind==='st'&&x.i>i&&x.i<e.i))||null;return {g,nx,L:[...mpParts(g),...(nx?[nx]:[])]}}
 const mpSk=e=>e.key.sid+'|'+(e.key.xid||'');
 const mpKind=(e,i)=>e.kind==='ex'?'Ausflug':e.key.xid===MD_RET?'Rückreise':e.i>i?'Weiterreise':'Anreise';
-const mpSub=(e,i,ds)=>e.kind==='st'?'Etappe · '+mpDt(ds||e.d):e.kind==='ex'?'Ausflug · '+(e.x&&e.x.planned?dl(pd(e.x.planned)):'ohne Tag'):mpKind(e,i)+' · '+String(e.s||'').split(' · ')[0];
+const mpSub=(e,i,ds)=>e.kind==='st'?'Etappe · '+mpDt(ds||e.d):e.kind==='ex'?exW(e.x)+' · '+(e.x&&e.x.planned?dl(pd(e.x.planned)):'ohne Tag'):mpKind(e,i)+' · '+String(e.s||'').split(' · ')[0];
 const mpNo=(x,k)=>`<span class="mpno${k?' '+k:''}">${x}</span>`;
 const mpIc=(e,on)=>e.kind==='st'?mpNo(e.no,on?'on':''):e.kind==='ex'?mpNo(ic('pin',15,2),'ex'):mpNo(ic(e.icn||'trf',15,2),'tf');
 // die eine Zeile für alles: Symbol, Name, Art und Datum, Anzahl, Pfeil (bzw. Auswahlkreis, Schalter)
@@ -18347,6 +18359,7 @@ GLEICH ANBIETEN STATT NACHFRAGEN
 - Brauchst du wirklich eine Entscheidung oder liegen nächste Schritte nahe, hänge einen Dialog mit 2 bis 4 Antworten zum Antippen an. Jede Antwort ist ein kurzer, vollständiger Auftrag aus Sicht der Reisenden, z. B. „Zeig mir Restaurants für Etappe 14“.
 
 WAS DIE APP KENNT
+- Etappe heißt: Sie übernachten dort, also mindestens eine Nacht. Halt heißt: ein Ort, den sie auf der Fahrt zu einer Etappe besuchen, ohne Übernachtung (addEx mit "halt":true und der Etappe, zu der gefahren wird). Ausflug heißt: von der Unterkunft hin und zurück. Lohnt sich ein Ort auf dem Weg, schlag ihn als Halt vor, nie als Etappe ohne Nacht.
 - Etappen mit Nächten und Datum. „Datum fixiert“ heißt: Nächte und Reihenfolge lassen sich erst nach dem Lösen der Fixierung ändern. Sag das im Text und biete dafür keine Aktion an, sondern open etappe.
 - Unterkünfte je Etappe → search hotel. Gebuchtes einlesen → open einlesen.
 - Zwei Arten von Transfer, bitte nie verwechseln: (1) Anreise von einer Etappe zur nächsten und (2) Fahrt von der Unterkunft zu einem Ausflug und zurück. Nennt der Nutzer ein Ausflugsziel aus dem Plan (auch nur einen Teil des Namens, z. B. „Koh Ker“ für „Prasat Pram (Koh Ker)“), geht es um (2): search mit was "fahrt" und der ex-ID. Sag dabei kurz, was üblich ist (Taxi, Fahrer für den Tag, Tour).
@@ -18363,7 +18376,7 @@ TYPISCHE WÜNSCHE
 
 AKTIONEN
 Ganz am Ende genau ein Block, höchstens 8 Einträge (bei Listen über die ganze Reise bis 16), etappe = Nummer aus E…, ex = ID aus „ex=“:
-<aktionen>[{"type":"addEx","etappe":14,"name":"Eigenname","note":"Beschreibung","lat":ZAHL,"lon":ZAHL,"date":"YYYY-MM-DD","time":"HH:MM"},
+<aktionen>[{"type":"addEx","etappe":14,"name":"Eigenname","note":"Beschreibung","lat":ZAHL,"lon":ZAHL,"date":"YYYY-MM-DD","time":"HH:MM"},{"type":"addEx","halt":true,"etappe":14,"name":"Ort auf der Fahrt zu Etappe 14","note":"Beschreibung","lat":ZAHL,"lon":ZAHL},
 {"type":"addFood","etappe":14,"name":"Eigenname","kueche":"Seafood","note":"Beschreibung","lat":ZAHL,"lon":ZAHL,"date":"YYYY-MM-DD"},
 {"type":"exDate","ex":"ID","date":"YYYY-MM-DD"},{"type":"exTime","ex":"ID","time":"HH:MM"},{"type":"exDel","ex":"ID"},
 {"type":"nights","etappe":14,"nights":ZAHL},{"type":"addStage","nach":14,"name":"Ort","country":"TH","lat":ZAHL,"lon":ZAHL,"nights":ZAHL,"note":"Beschreibung"},{"type":"moveStage","etappe":14,"nach":12},{"type":"delStage","etappe":14},
@@ -18444,7 +18457,7 @@ function kcWhy(a){kcFix(a);if(!a)return 'passt nicht mehr';const st=S.stages[a.s
  if(a.type==='exTime')return !x?'Ausflug gibt es nicht mehr':!/^([01]\d|2[0-3]):[0-5]\d$/.test(a.time||'')?'Uhrzeit fehlt':x.time===a.time?'steht schon so im Plan':'';
  if(a.type==='exDel')return !x||x.role==='anchor'||!x.attached?'ist nicht im Plan':x.tt&&x.tt.status==='gebucht'?'Transfer ist gebucht':'';
  if(a.type==='addStage'){const n=+a.nights;const cOk=/^[A-Z]{2}$/.test(a.country||'')&&(S.countries.some(c=>c.id===a.country)||(typeof CTRY_CAT!=='undefined'&&CTRY_CAT[a.country]));const pv=af&&byId(af.placeId);
-  return !af&&!(a.tail&&!S.stages.length)||!a.name||!cOk||typeof a.lat!=='number'||typeof a.lon!=='number'||!(Number.isInteger(n)&&n>=0&&n<=30)?'Angaben unvollständig':pv&&hav(pv,a)>3000?'liegt zu weit weg':[af,S.stages[a.after+1]].some(s=>s&&plNorm(pname(s))===plNorm(a.name))?'ist schon in der Route':kcTry(c=>c.splice(a.after+1,0,{id:'_',placeId:'_',country:a.country,nights:n}))}
+  return !af&&!(a.tail&&!S.stages.length)||!a.name||!cOk||typeof a.lat!=='number'||typeof a.lon!=='number'||!(Number.isInteger(n)&&n>=1&&n<=30)?'Angaben unvollständig':pv&&hav(pv,a)>3000?'liegt zu weit weg':[af,S.stages[a.after+1]].some(s=>s&&plNorm(pname(s))===plNorm(a.name))?'ist schon in der Route':kcTry(c=>c.splice(a.after+1,0,{id:'_',placeId:'_',country:a.country,nights:n}))}
  if(a.type==='moveStage')return !st||!af||a.sid===a.aid?'passt nicht mehr':st.country!==af.country?'nur innerhalb eines Landes':a.stage===a.after+1?'steht schon dort':kcTry(c=>{const [x]=c.splice(a.stage,1);c.splice(a.after<a.stage?a.after+1:a.after,0,x)});
  if(a.type==='delStage')return !st||st.gap?'gibt es nicht mehr':kcBk(st)?'ist gebucht, bitte in der Etappe entfernen':kcTry(c=>c.splice(a.stage,1));
  if(a.type==='nights'&&st&&kcOk0(a))return st.pinFrom&&st.pinTo?'An- und Abreise sind fixiert':st.pinTo?'':kcTry(c=>{c[a.stage].nights=a.nights});
@@ -18455,7 +18468,7 @@ const kcOk0=aiActOk;aiActOk=a=>!!a&&!kcWhy(a);
 function kcInfo(a){kcFix(a);const no=stageNo();const st=S.stages[a.stage],af=S.stages[a.after],x=a.ex?byId(a.ex):null;const E=s=>s?`Etappe ${no[s.id]||''} ${pname(s)}`:'';const dt=d=>{try{return d?dl(pd(d)):''}catch(e){return ''}};
  const R=(icn,t,...s)=>({ic:icn,t:String(t||''),s:s.filter(Boolean)});
  const km=()=>{const k=kcKm(a);return k==null||k<1?'':`${k<10?k.toLocaleString('de-DE',{maximumFractionDigits:1}):Math.round(k)}\u00a0km`};const wt=a.time?a.time+'\u00a0Uhr':'';
- switch(a.type){case 'addEx':return R('pin',a.name,'Ausflug',E(st),km(),[dt(a.date),wt].filter(Boolean).join(' '));
+ switch(a.type){case 'addEx':return R('pin',a.name,a.halt?'Halt auf der Fahrt':'Ausflug',E(st),km(),[dt(a.date),wt].filter(Boolean).join(' '));
   case 'addFood':return R('food',a.name,a.cu||'Restaurant',E(st),km(),[dt(a.date),a.meal&&RS_MEAL[a.meal]?RS_MEAL[a.meal][1]:wt].filter(Boolean).join(' '));
   case 'chkDone':return R('check',(kcChkI(a)||{}).t||a.text,'To-do','als erledigt abhaken');case 'know':return R('spark',a.text,'merken','gilt für alle Chats');
   case 'search':{const D=KC_SR[a.was];const kc=kcCost(a.was).t,bk=kcBooked(a.was,st)?'schon gebucht':'';if(a.was==='fahrt')return R(D.ic,`Fahrt zu ${(x||{}).name||'Ausflug'} suchen`,E(st),kc);return R(D.ic,`${D.n} ${a.was==='transfer'?'vergleichen':'suchen'}`,E(st),a.wunsch,+a.max>0?`bis ${Math.round(+a.max)}\u00a0€`:'',bk,kc)}
@@ -19000,7 +19013,7 @@ function rgZoom(sel,c){const ds=stagesDated().filter(d=>!d.gap&&S.stages[d.i].co
 // Zeile der gewählten Etappe: Flagge in der Symbolspalte, die Nummer steht als Text
 function rgSub(i){const d=stagesDated()[i],st=S.stages[i];const no=stageNo()[st.id];const ph=rgPhase();
  if(ph==='unter'&&i===rgNow()&&d.nights){const n=Math.floor((today()-new Date(new Date(d.from).setHours(0,0,0,0)))/864e5)+1,r=d.nights-n;return `Etappe ${no} · Nacht ${n} von ${d.nights}${r>0?` · noch ${nN(r)}`:' · morgen geht es weiter'}`}
- if(ph==='nach'){let f=0;try{f=mpAll().filter(m=>m.sid===st.id).length}catch(e){}const e=exOf(i).length;const x=f?`${f} ${f===1?'Foto':'Fotos'}`:e?`${e} ${e===1?'Ausflug':'Ausflüge'}`:'';if(x)return `Etappe ${no} · ${fmtD(d.from)} – ${fmtD(d.to)} · ${x}`}
+ if(ph==='nach'){let f=0;try{f=mpAll().filter(m=>m.sid===st.id).length}catch(e){}const e=exOf(i);const x=f?`${f} ${f===1?'Foto':'Fotos'}`:e.length?exCnt(e):'';if(x)return `Etappe ${no} · ${fmtD(d.from)} – ${fmtD(d.to)} · ${x}`}
  return `Etappe ${no} · ${dRgH(d)} · ${d.nights?nN(d.nights):'Durchreise'}`}
 const rgRow=i=>kcRow(`<span class="kci kcfl rzfl">${flag(S.stages[i].country)}</span>`,esc(pname(S.stages[i])),rgSub(i),`data-a="stage" data-k="${i}"`,undefined,'h');
 rqTop=function(){const i=rqIdx();return `<div class="card apc kcc rz${RBQ.z?' zo':RZ.op?' op':''}${rgPhase()==='nach'?' rzp':''}"><div class="rzt">${RBQ.z?rgZoom(i,RBQ.z):rgFull(i)}</div><div class="kcrs"><div class="kcr" id="rgrow">${rgRow(i)}</div></div></div>`};
@@ -19048,7 +19061,7 @@ function rgEx(i){const I=rqInfo(i),n=I.E.length,past=rgPast(i),fr=past?0:I.free.
 function rgCards(i){const I=rqInfo(i),{d,st}=I;const c=st.country,pv=rqPrev(i);const A=[],V=[],W=[];
  if(pv>=0||legsOf(st).length)A.push(rgTr(i,'von',pv>=0?rgPg(pv,'t'):rgPg(i,'ta')));
  if(I.EN)A.push(rgR('flag',`Einreise ${esc(country(c).name)}`,I.EN.n?`${I.EN.dn} von ${I.EN.n} erledigt`:'nichts zu erledigen',rgPg(i,'e'),'E:'+st.id));
- if(d.nights){const y=st.stay||{},v=y.name?eurOf(y):null;V.push(rgR('bed',y.name?esc(y.name):'Unterkunft',y.name?[nN(d.nights),srPay('U:'+st.id)||(v!=null?eur(v):'')].filter(Boolean).join(' · '):rgPast(i)?'keine eingetragen':'noch keine, Vorschläge holen',rgPg(i,'u'),'U:'+st.id))}else V.push(rgR('bed','Durchreise','keine Übernachtung',`data-a="stDates" data-k="${i}"`));
+ if(d.nights){const y=st.stay||{},v=y.name?eurOf(y):null;V.push(rgR('bed',y.name?esc(y.name):'Unterkunft',y.name?[nN(d.nights),srPay('U:'+st.id)||(v!=null?eur(v):'')].filter(Boolean).join(' · '):rgPast(i)?'keine eingetragen':'noch keine, Vorschläge holen',rgPg(i,'u'),'U:'+st.id))}else V.push(htRow(i));
  V.push(rgEx(i));let rn=0,dn=0;try{rn=rsN(i)}catch(e){}let dt='';try{dn=ddN(i);dt=[...new Set(ddGroups(i).filter(g=>g.C.length+g.A.length).map(g=>g.lab.replace(/^Ausflug$/,'Ausflüge')))].join(', ')}catch(e){}
  V.push(rgR('food',rn?`${rn} ${rn===1?'Restaurant':'Restaurants'}`:'Restaurants',rn?rsCntTxt(i):rgPast(i)?'keine gemerkt':'noch keine gemerkt',rgPg(i,'r')));
  V.push(rgR('clip',dn?`${dn} ${dn===1?'Dokument':'Dokumente'}`:'Dokumente',dn?esc(dt):rgPast(i)?'keine angehängt':'noch keine angehängt',dn?rgPg(i,'d'):`data-a="ddAdd" data-k="${i}"`));
@@ -19217,8 +19230,8 @@ function mxTo(k,id,anim){const x={k,id},a=mxLL(x);if(!a)return toast('Dafür gib
 mstH=(h0=>function(i,hm){if(hm||!mklOn())return h0.apply(this,arguments);const b=(d,on,l)=>`<button class="mstb" data-a="mstGo" data-d="${d}" aria-label="${l}"${on?'':' disabled'}>${ic(d<0?'chevl':'chev',18,2.3)}</button>`;
  let tile,t,s,p=false,n=true;if(MKL.q){const H=mklHits(),c=H.G.reduce((a,g)=>a+(g.hit?1:0)+(g.hit?0:g.X.length),0)+H.idea.length+H.rs.length+H.stay.length;n=false;tile=mpNo(ic('search',16,2.2));t=c?`${c} Treffer`:'Nichts gefunden';s=[`Suche „${MKL.q}“`]}
  else if(UI.mx&&mxObj(UI.mx)){const x=UI.mx,o=mxObj(x),k=mxSt(x),L=mxSeq(x.k),q=L.indexOf(x.id);p=q>0;n=q<L.length-1;const st=S.stages[k];tile=mpNo(ic({ex:'pin',idea:'bulb',stay:'bed',rs:'food'}[x.k],16,2.1),'on');t=o.name;
-   s=x.k==='ex'?[`Ausflug ${excNo(o)||''}`.trim(),o.planned?dl(pd(o.planned)):'',st?pname(st):'']:x.k==='idea'?['Idee',country(o.country).name,o.gRating!=null?`★ ${r1(o.gRating)}`:'']:[x.k==='stay'?'Unterkunft':'Restaurant',st?pname(st):'']}
- else if(i!=null&&S.stages[i]){const L=mstL(),k=L.findIndex(d=>d.i===i),d=L[k]||stagesDated()[i],e=exOf(i).length;p=k>0;n=k<L.length-1;tile=mpNo(stageNo()[S.stages[i].id],'on');t=pname(S.stages[i]);s=[{h:d.nights?dRgH(d):mpDt(d)},e?`${e} ${e===1?'Ausflug':'Ausflüge'}`:nN(d.nights)]}
+   s=x.k==='ex'?[isHt(o)?'Halt':`Ausflug ${excNo(o)||''}`.trim(),o.planned?dl(pd(o.planned)):'',st?pname(st):'']:x.k==='idea'?['Idee',country(o.country).name,o.gRating!=null?`★ ${r1(o.gRating)}`:'']:[x.k==='stay'?'Unterkunft':'Restaurant',st?pname(st):'']}
+ else if(i!=null&&S.stages[i]){const L=mstL(),k=L.findIndex(d=>d.i===i),d=L[k]||stagesDated()[i],e=exCnt(exOf(i));p=k>0;n=k<L.length-1;tile=mpNo(stageNo()[S.stages[i].id],'on');t=pname(S.stages[i]);s=[{h:d.nights?dRgH(d):mpDt(d)},e||nN(d.nights)]}
  else if(mstTop().f&&mstTop().f.n){tile=mpNo(ic('pin',16,2.1),'on');t=mstTop().f.n;s=['noch nicht gespeichert']}
  else{const D=mklScope(),e=mxSeq('ex').length,all=!UI.rc||UI.rc==='all';tile=mpNo(all?ic('route',16,2):`<span class="mklfl">${flag(UI.rc)}</span>`);t=all?'Ganze Reise':country(UI.rc).name;s=[`${D.length} ${D.length===1?'Etappe':'Etappen'}`,e?`${e} ${e===1?'Ausflug':'Ausflüge'}`:'']}
  return b(-1,p,'Vorheriges Ziel')+`<button class="mstm" data-a="mstInfo" aria-label="Liste öffnen: ${esc(t)}">${tile}<span class="sp"><b>${esc(t)}</b><small>${s.filter(Boolean).map(x=>x.h!=null?x.h:esc(x)).join(' · ')}</small></span></button>`+b(1,n,'Nächstes Ziel')})(mstH);
@@ -19235,7 +19248,7 @@ function mklBody(){const H=mklHits(),T=MKL.t,no=stageNo(),q=H.q;const cur=UI.mst
  let h='';const byC=(L,f)=>{const G=[];L.forEach(x=>{const c=f(x);let g=G[G.length-1];if(!g||g.c!==c)G.push(g={c,L:[]});g.L.push(x)});return G};
  if(T==='ex')byC(H.G.filter(g=>g.X.length),g=>g.st.country).forEach(g=>{const n=g.L.reduce((a,x)=>a+x.X.length,0);h+=C(cty(g.c),n,g.L.map(x=>x.X.map(e=>ex(e,x.st)).join('')).join(''))});
  else if(T!=='idea')byC(H.G,g=>g.st.country).forEach(g=>{h+=C(cty(g.c),nN(g.L.reduce((a,x)=>a+x.d.nights,0)),g.L.map(x=>{const i=x.d.i,n=x.X.length,id=x.st.id,op=n&&(q?!x.hit||MKL.op[id]:MKL.op[id]!=null?MKL.op[id]:i===cur);
-   return `<div class="kcr mklr">${kcRow(`<span class="kci no${i===cur?' rgcu':''}">${no[id]}</span>`,esc(pname(x.st)),[dRgH(x.d),n?`${n} ${n===1?'Ausflug':'Ausflüge'}`:x.d.nights?nN(x.d.nights):'Durchreise'].join(' · '),`data-a="mklGo" data-k="stage" data-id="${id}"`,'','h')}${n?`<button class="mklx" data-a="mklTg" data-id="${id}" aria-expanded="${!!op}" aria-label="Ausflüge ${op?'zuklappen':'zeigen'}">${tdCh(op)}</button>`:''}</div>${op?x.X.map(e=>ex(e,x.st,1)).join(''):''}${q?'':gpAfter(i)}`}).join(''))});
+   return `<div class="kcr mklr">${kcRow(`<span class="kci no${i===cur?' rgcu':''}">${no[id]}</span>`,esc(pname(x.st)),[dRgH(x.d),n?exCnt(x.X):x.d.nights?nN(x.d.nights):'Durchreise'].join(' · '),`data-a="mklGo" data-k="stage" data-id="${id}"`,'','h')}${n?`<button class="mklx" data-a="mklTg" data-id="${id}" aria-expanded="${!!op}" aria-label="Ausflüge ${op?'zuklappen':'zeigen'}">${tdCh(op)}</button>`:''}</div>${op?x.X.map(e=>ex(e,x.st,1)).join(''):''}${q?'':gpAfter(i)}`}).join(''))});
  if(H.stay.length)h+=C('Unterkünfte',H.stay.length,H.stay.map(o=>`<div class="kcr">${kcRow(lit(kcI('bed'),on('stay',S.stages[o.i].id)),esc(o.h.name),`Etappe ${no[S.stages[o.i].id]} · ${esc(pname(S.stages[o.i]))}`,`data-a="mklGo" data-k="stay" data-id="${S.stages[o.i].id}"`,'','h')}</div>`).join(''));
  if(H.rs.length)h+=C('Restaurants',H.rs.length,H.rs.map(f=>`<div class="kcr">${kcRow(lit(kcI('food'),on('rs',f.id)),esc(f.name),`Etappe ${no[S.stages[rsStI(f)].id]} · ${esc(pname(S.stages[rsStI(f)]))}`,`data-a="mklGo" data-k="rs" data-id="${f.id}"`,'','h')}</div>`).join(''));
  const idr=x=>`<div class="kcr">${kcRow(lit(kcI('bulb'),on('idea',x.id)),esc(x.name),[T==='idea'?'':esc(country(x.country).name),x.gRating!=null?rateTxt(x):'',mklLL(x)?'':'ohne Position'].filter(Boolean).join(' · '),`data-a="mklGo" data-k="idea" data-id="${x.id}"`,'','h')}</div>`;
@@ -20356,7 +20369,9 @@ function oiD(){const no=stageNo(),l=UI.oc||'';const B=S.stages.map((s,i)=>({s,i,
   let via=null;for(let j=0;j+1<B.length;j++){if(B[j+1].i!==B[j].i+1||!ground(B[j+1]))continue;const d=hav(B[j].b,p)+hav(p,B[j+1].b)-hav(B[j].b,B[j+1].b);if(estMin(d)<=30&&(!via||d<via.d))via={d,b:no[B[j+1].s.id]}}
   const k=key(q),g=G.get(k)||{x:k,L:[]};g.L.push(Object.assign({p,x:q,air:qk,via},oiGo(p,q.b,qk)));G.set(k,g)});
  const gs=[...G.values()].sort((a,b)=>a.x.i-b.x.i);gs.forEach(g=>{g.L.sort((a,b)=>a.m-b.m||a.p.name.localeCompare(b.p.name,'de'));g.nos=B.filter(z=>key(z)===g.x).map(z=>no[z.s.id])});off.sort((a,b)=>String(a.country).localeCompare(String(b.country))||a.name.localeCompare(b.name,'de'));return {gs,off,B}}
-const oiNo=a=>`<span class="kci oin${a.length>1?' w':''}">${a.length>2?a[0]+'…'+a[a.length-1]:a.join('·')}</span>`;
+const oiNo=a=>`<span class="kci no${a.length>1?' oi2':''}">${a.length>2?a[0]+'…'+a[a.length-1]:a.join('·')}</span>`;
+// je Land eine Karte, wie „Alle Etappen“ in der Route
+function oiLand(t,sb,R,num){const C=[];R.forEach(x=>{let q=C[C.length-1];if(!q||q.c!==x.c)C.push(q={c:x.c,n:0,h:''});q.n+=x.n;q.h+=x.h});return `<div class="oihd"><span>${t}</span>${sb}</div><div class="rgall oiall">${C.map(q=>kcCard(`<span class="rgfl">${flag(q.c)}</span>${esc(country(q.c).name)}`,tdNum(num(q.n)),`<div class="kcrs tdl">${q.h}</div>`).replace('card apc kcc','card apc kcc orl oic')).join('')}</div>`}
 const oiCN=c=>(c&&country(c)||{}).name||'ohne Land';
 const oiN=(n,a,b)=>n?`${n} ${n===1?a:b}`:'';
 function oiSel(id){const s=UI.osel;return s?`<span class="selck${s.has(id)?' on':''}">${ic('check',13,3)}</span>`:''}
@@ -20366,8 +20381,8 @@ function oiRow(o,far){const p=o.p;const s=[`${oiFt(o.m,o.ca)}\u00a0· ${o.km}\u0
 function oiCnt(D,mx){let a=0,b=0;D.gs.forEach(g=>g.L.forEach(o=>o.m<=mx?a++:b++));return `<span><b class="num">${a}</b> passen</span><span><b class="num">${b}</b> weiter weg</span><span><b class="num">${D.off.length}</b> abseits</span>`}
 function oiList(D){const mx=oiMax(),sel=UI.osel;UI.oiO=UI.oiO||{};const all=sel&&!Object.values(UI.oiO).some(Boolean);const ids=D.gs.flatMap(g=>g.L.map(o=>o.p.id)).concat(D.off.map(p=>p.id));OSEL_G.Idee=ids;const allOn=sel&&ids.length&&ids.every(i=>sel.has(i));
  const sb=`<button class="selh" data-a="oselGo" data-k="Idee">${!sel?'Auswählen':allOn?'Keine':'Alle'}</button>`;let h='';
- if(D.gs.length)h+=kcCard('Nach Etappe',sb,`<div class="kcrs tdl">${D.gs.map(g=>{const A=g.L.filter(o=>o.m<=mx),F=g.L.filter(o=>o.m>mx),k=g.x.s.id,on=all||!!UI.oiO[k];const nf=F.filter(o=>!o.via);
-   return `<div class="kcr">${kcRow(oiNo(g.nos),esc(pname(g.x.s)),[oiN(A.length,'Idee','Ideen'),F.length?`${F.length} weiter weg`:''].filter(Boolean).join(' · '),`data-a="oiO" data-k="${esc(k)}" aria-expanded="${on}"`,tdCh(on),'h')}</div>${on?`<div class="tdsub oisub">${A.map(o=>oiRow(o)).join('')}${F.length?`<div class="oifar">Weiter weg als ${fmtMin(mx)}</div>${F.map(o=>oiRow(o,1)).join('')}`:''}${nf.length>=4&&!sel?`<button class="kcall p" data-a="oiSt" data-k="${esc(k)}">Daraus eine eigene Etappe planen</button>`:''}</div>`:''}`}).join('')}</div>`).replace('card apc kcc','card apc kcc orl oic');
+ if(D.gs.length){const row=g=>{const A=g.L.filter(o=>o.m<=mx),F=g.L.filter(o=>o.m>mx),k=g.x.s.id,on=all||!!UI.oiO[k];const nf=F.filter(o=>!o.via);
+   return `<div class="kcr">${kcRow(oiNo(g.nos),esc(pname(g.x.s)),[oiN(A.length,'Idee','Ideen'),F.length?`${F.length} weiter weg`:''].filter(Boolean).join(' · '),`data-a="oiO" data-k="${esc(k)}" aria-expanded="${on}"`,tdCh(on),'h')}</div>${on?`<div class="tdsub oisub">${A.map(o=>oiRow(o)).join('')}${F.length?`<div class="oifar">Weiter weg als ${fmtMin(mx)}</div>${F.map(o=>oiRow(o,1)).join('')}`:''}${nf.length>=4&&!sel?`<button class="kcall p" data-a="oiSt" data-k="${esc(k)}">Daraus eine eigene Etappe planen</button>`:''}</div>`:''}`};h+=oiLand('Nach Etappe',sb,D.gs.map(g=>({c:g.x.s.country,n:g.L.length,h:row(g)})),n=>oiN(n,'Idee','Ideen'))}
  if(D.off.length){const L=UI.oiX||sel||D.off.length<=6?D.off:D.off.slice(0,5);h+=kcCard(D.B.length?'Abseits der Route':'Ideen',D.gs.length?`<span class="kcm num">${D.off.length}</span>`:sb,`<div class="kcrs tdl">${L.map(p=>`<div class="kcr">${kcRow(oiSel(p.id)+(sel?'':kcI('bulb')),esc(p.name),[esc(oiCN(p.country)),oiRt(p)].filter(Boolean).join(' · '),oiAt(p.id,1),sel?'':undefined,'h')}</div>`).join('')}</div>${L.length<D.off.length?`<button class="kcall p" data-a="oiX">Alle ${D.off.length} zeigen</button>`:''}`).replace('card apc kcc','card apc kcc orl oic')}
  if(!h)h=`<div class="card"><div class="empty">${UI.oc?`Keine Ideen in ${esc(country(UI.oc).name)}.`:'Noch keine Ideen. Oben suchen und als Idee merken.'}</div></div>`;return h}
 const oiPc=v=>`calc(11px + (100% - 22px) * ${((v-OI_LO)/(OI_HI-OI_LO)).toFixed(4)})`;
@@ -20405,8 +20420,9 @@ function oeH(){const D=oeD(),sel=UI.osel;let f=UI.oef||'a';if(sel)f='e';if(f==='
  const W=(g)=>`Etappe\u00a0${g.no} ${esc(pname(g.s))}`;const lt=(p,i)=>String(lvTxt(p,i)||'').split(' · zu Fuß')[0].replace(/ /g,'\u00a0').replace('\u00a0·\u00a0','\u00a0· ');let h;
  if(f==='e')h=kcCard('Ausflüge',sb,`<div class="kcrs tdl">${D.G.flatMap(g=>g.ex.map(p=>oeEx(p,g.i,`${oeDay(p)} · ${W(g)}`))).join('')}</div>`);
  else if(f==='r')h=kcCard('Restaurants',`<span class="kcm num">${D.nr}</span>`,`<div class="kcrs tdl">${D.G.flatMap(g=>g.rs.map(x=>oeRs(x,[W(g),oeSt(x)].filter(Boolean).join(' · ')))).join('')}${D.lone.map(x=>oeRs(x,['ohne Etappe',oeSt(x)].filter(Boolean).join(' · '))).join('')}</div>`);
- else h=kcCard('In Reisereihenfolge',sb,`<div class="kcrs tdl">${D.G.map(g=>{const k=g.s.id,on=!!UI.oeO[k];return `<div class="kcr">${kcRow(`<span class="kci oin">${g.no}</span>`,esc(pname(g.s)),[oiN(g.ex.length,'Ausflug','Ausflüge'),oiN(g.rs.length,'Restaurant','Restaurants')].filter(Boolean).join(' · '),`data-a="oeO" data-k="${esc(k)}" aria-expanded="${on}"`,tdCh(on),'h')}</div>${on?`<div class="tdsub oisub">${g.ex.map(p=>oeEx(p,g.i,[oeDay(p),lt(p,g.i)].filter(Boolean).join(' · '))).join('')}${g.rs.map(x=>oeRs(x,oeSt(x))).join('')}</div>`:''}`}).join('')}${D.lone.length?`<div class="kcr">${kcRow(kcI('food'),'Ohne Etappe',oiN(D.lone.length,'Restaurant','Restaurants'),`data-a="oeO" data-k="_l" aria-expanded="${!!UI.oeO._l}"`,tdCh(!!UI.oeO._l),'h')}</div>${UI.oeO._l?`<div class="tdsub oisub">${D.lone.map(x=>oeRs(x,oeSt(x))).join('')}</div>`:''}`:''}</div>`);
- return seg+h.replace('card apc kcc','card apc kcc orl oic')}
+ else{const row=g=>{const k=g.s.id,on=!!UI.oeO[k],nh=g.ex.filter(isHt).length;return `<div class="kcr">${kcRow(oiNo([g.no]),esc(pname(g.s)),[nh?htN(nh):'',oiN(g.ex.length-nh,'Ausflug','Ausflüge'),oiN(g.rs.length,'Restaurant','Restaurants')].filter(Boolean).join(' · '),`data-a="oeO" data-k="${esc(k)}" aria-expanded="${on}"`,tdCh(on),'h')}</div>${on?`<div class="tdsub oisub">${g.ex.map(p=>oeEx(p,g.i,[isHt(p)?'Halt':'',oeDay(p),lt(p,g.i)].filter(Boolean).join(' · '))).join('')}${g.rs.map(x=>oeRs(x,oeSt(x))).join('')}</div>`:''}`};
+  h=oiLand('In Reisereihenfolge',sb,D.G.map(g=>({c:g.s.country,n:g.ex.length+g.rs.length,h:row(g)})),n=>oiN(n,'Ort','Orte'))+(D.lone.length?kcCard('Ohne Etappe','',`<div class="kcrs tdl"><div class="kcr">${kcRow(kcI('food'),'Ohne Etappe',oiN(D.lone.length,'Restaurant','Restaurants'),`data-a="oeO" data-k="_l" aria-expanded="${!!UI.oeO._l}"`,tdCh(!!UI.oeO._l),'h')}</div>${UI.oeO._l?`<div class="tdsub oisub">${D.lone.map(x=>oeRs(x,oeSt(x))).join('')}</div>`:''}</div>`):'')}
+ return seg+(f==='a'?h:h.replace('card apc kcc','card apc kcc orl oic'))}
 Object.assign(window.KIA,{oeF:el=>{UI.oef=el.dataset.k;UI.keepY=true;render()},oeO:el=>{UI.oeO=UI.oeO||{};UI.oeO[el.dataset.k]=!UI.oeO[el.dataset.k];UI.keepY=true;render()}});
 
 // ---------- Seite „Orte“ ----------
@@ -20886,17 +20902,17 @@ function srEx(p){const E=exE(p),e1=!!E&&E.status==='gebucht'&&E.paid!==true,t1=!
 const srTask=o=>({id:'C:'+o.id,icn:'flag',t:esc(o.t),s:'',st:o.done?'b':'o',v:null,one:1});
 // ---------- Alles zu einem Schlüssel ----------
 function srGet(key){const m=/^([A-Z]):(.*)$/.exec(key||'');if(!m)return null;const k=m[1];let id=m[2],j=0;if(k==='L'){const q=id.lastIndexOf(':');j=+id.slice(q+1);id=id.slice(0,q)}
- if(k==='P'){const p=byId(id);if(!p)return null;const i=exStageIdx(p),r=srEx(p);return srEnd({k,i,t:r.t,m:[r.od&&!(i>=0&&rgPast(i))?srY('noch ohne Tag'):r.s],G:[{t:'Ausflug',R:[r]}]})}
+ if(k==='P'){const p=byId(id);if(!p)return null;const i=exStageIdx(p),r=srEx(p);return srEnd({k,i,t:r.t,m:[r.od&&!(i>=0&&rgPast(i))?srY('noch ohne Tag'):r.s],G:[{t:exW(p),R:[r]}]})}
  const i=srIx(id);if(i<0)return null;const st=S.stages[i],d=stagesDated()[i];
- const legs=x=>legsOf(S.stages[x]).map((l,n)=>srLeg(x,n)),lab=x=>String(trLabel(S.stages[x],0)||'').replace(/\.\d+$/,''),ex=()=>exOf(i).slice().sort((a,b)=>((a.planned||'9')+(a.time||'')).localeCompare((b.planned||'9')+(b.time||''))).map(srEx);
- if(k==='T'||k==='W'){const R=legs(i),L=legsOf(st),pv=rqPrev(i);if(!R.length)return null;let I={};try{I=trInfo(d,null,0)}catch(e){}return srEnd({k,i,t:`${rgModes(L)} ${k==='W'?'nach '+esc(pname(st)):'von '+esc(pv>=0?pname(S.stages[pv]):I.from||'zu Hause')}`,m:[esc(lab(i))],G:[{t:R.length>1?'Teiltransfers':'Transfer',R}]})}
+ const legs=x=>legsOf(S.stages[x]).map((l,n)=>srLeg(x,n)),lab=x=>String(trLabel(S.stages[x],0)||'').replace(/\.\d+$/,''),ex=()=>exOf(i).filter(p=>!isHt(p)).sort((a,b)=>((a.planned||'9')+(a.time||'')).localeCompare((b.planned||'9')+(b.time||''))).map(srEx),hts=x=>{const R=htIn(x).filter(o=>exSt(o.p)!=='ohne').map(o=>srEx(o.p));return R.length?[{t:'Halte',R}]:[]};
+ if(k==='T'||k==='W'){const R=legs(i),L=legsOf(st),pv=rqPrev(i);if(!R.length)return null;let I={};try{I=trInfo(d,null,0)}catch(e){}return srEnd({k,i,t:`${rgModes(L)} ${k==='W'?'nach '+esc(pname(st)):'von '+esc(pv>=0?pname(S.stages[pv]):I.from||'zu Hause')}`,m:[esc(lab(i))],G:[{t:R.length>1?'Teiltransfers':'Transfer',R},...hts(i)]})}
  if(k==='L'){if(!legsOf(st)[j])return null;const r=srLeg(i,j);return srEnd({k,i,t:r.t,m:[esc(pname(st))],G:[{t:'Transfer',R:[r]}]})}
  if(k==='U'){if(!d.nights)return null;const r=srStay(i);return srEnd({k,i,t:r.no?'Unterkunft':r.t,m:[r.no?esc(pname(st)):nN(d.nights)],G:[{t:'Unterkunft',R:[r]}]})}
  if(k==='X'){const R=ex();return R.length?srEnd({k,i,t:`${R.length} ${R.length===1?'Ausflug':'Ausflüge'}`,m:[esc(pname(st))],G:[{t:'Ausflüge',R}]}):null}
  const task=()=>tdTasks().filter(o=>o.c===st.country).map(srTask);
  if(k==='E'){const R=task();return srEnd({k,i,t:`Einreise ${esc(country(st.country).name)}`,m:[],one:1,G:[{t:'Vor der Einreise',one:1,R}]})}
- if(k==='S'){const G=[],nx=rqNext(i);if(rgPast(i))return null;if(rqPrev(i)<0){const R=legs(i);if(R.length)G.push({t:'Anreise',R})}let en=null;try{en=rqInfo(i).EN}catch(e){}if(en){const R=task();if(R.length)G.push({t:'Einreise',one:1,R})}
-  if(d.nights)G.push({t:'Unterkunft',R:[srStay(i)]});const X=ex();if(X.length)G.push({t:'Ausflüge',R:X});if(nx>=0){const R=legs(nx);if(R.length)G.push({t:'Weiter nach '+esc(pname(S.stages[nx])),R})}
+ if(k==='S'){const G=[],nx=rqNext(i);if(rgPast(i))return null;if(rqPrev(i)<0){const R=legs(i);if(R.length)G.push({t:'Anreise',R},...hts(i))}let en=null;try{en=rqInfo(i).EN}catch(e){}if(en){const R=task();if(R.length)G.push({t:'Einreise',one:1,R})}
+  if(d.nights)G.push({t:'Unterkunft',R:[srStay(i)]});const X=ex();if(X.length)G.push({t:'Ausflüge',R:X});if(nx>=0){const R=legs(nx);if(R.length)G.push({t:'Weiter nach '+esc(pname(S.stages[nx])),R},...hts(nx))}
   return srEnd({k,i,t:esc(pname(st)),m:['Etappe '+stageNo()[st.id]],sum:1,G})}
  return null}
 // Vergangenes ist nie offen. Bei der ganzen Etappe zählt nur, was gebucht oder erledigt werden kann
@@ -20987,12 +21003,12 @@ const vlCur=()=>VL.S[(UI.vl&&UI.vl.k)||0]||null;
 const vlDif=(a,b)=>Math.round((pd(iso(b))-pd(iso(a)))/864e5);
 const vlIc=(s=18)=>`<svg width="${s}" height="${s}" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M4 19c4 0 3-6 7-6"/><circle cx="4" cy="19" r="1.6" fill="currentColor" stroke="none"/><path d="M14 6.2v8.6l6.6-4.300z" fill="currentColor" stroke-width="1.6"/></svg>`;
 // ---------- Schritte aus Etappen, Transfers und Ausflügen ----------
-function vlMkS(){const D=mklScope(),R=[{t:'o',i:-1}];const byT=(a,b)=>(a.time||'99').localeCompare(b.time||'99');D.forEach(d=>{const i=d.i,E=exOf(i),un=E.filter(p=>!p.planned),rs=rsOf(i).filter(f=>rsDayOk(f));const n=d.nights,on=t=>E.filter(p=>p.planned===t).sort(byT),ro=t=>rs.filter(f=>f.day===t);
+function vlMkS(){const D=mklScope(),R=[{t:'o',i:-1}];const byT=(a,b)=>(a.time||'99').localeCompare(b.time||'99');D.forEach(d=>{const i=d.i,E=exOf(i).filter(p=>!isHt(p)),un=E.filter(p=>!p.planned),rs=rsOf(i).filter(f=>rsDayOk(f));const n=d.nights,on=t=>E.filter(p=>p.planned===t).sort(byT),ro=t=>rs.filter(f=>f.day===t);
   const t0=iso(d.from),T={t:'t',i,a:d.from,b:d.from,ex:on(t0),rs:ro(t0),un:[]};R.push(T);let F=null,had=false;
   for(let q=1;q<n;q++){const x=addDays(d.from,q),t=iso(x),e=on(t),r=ro(t);if(e.length||r.length){R.push({t:'d',i,a:x,b:x,ex:e,rs:r});F=null}else if(F)F.b=x;else{F={t:'f',i,a:x,b:x,ex:[],rs:[],un:had?[]:un};had=true;R.push(F)}}
   if(!had)T.un=un});
  // Programm am Abreisetag gehört zum nächsten Fahrtag
- R.forEach((s,k)=>{if(s.t!=='t')return;const pv=rqPrev(s.i);if(pv<0)return;const t=iso(s.a);s.pre=exOf(pv).filter(p=>p.planned===t&&!R.some(z=>(z.ex||[]).includes(p))).sort(byT)});return R}
+ R.forEach((s,k)=>{if(s.t!=='t')return;const pv=rqPrev(s.i);if(pv<0)return;const t=iso(s.a);s.pre=exOf(pv).filter(p=>p.planned===t&&!isHt(p)&&!R.some(z=>(z.ex||[]).includes(p))).sort(byT)});return R}
 const vlDays=()=>{const D=mklScope();return D.length?[D[0].from,vlDif(D[0].from,D[D.length-1].to)+1]:[today(),1]};
 function vlStart(i){const t=iso(today()),S0=VL.S;if(onTrip()){const k=S0.findIndex(s=>s.t!=='o'&&iso(s.a)<=t&&iso(s.b)>=t);if(k>0&&(i==null||S0[k].i===i))return k}if(i!=null){const k=S0.findIndex(s=>s.i===i);if(k>0)return k}return 0}
 // ---------- Inhalt einer Karte ----------
@@ -21273,30 +21289,34 @@ async function zhPos(i,j,s,hint){const g=zhSeg(i,j);if(!g)return false;const c={
  if(s._ll&&okLL(s._ll)&&zhFit(g,s._ll)){s.lat=s._ll[0];s.lon=s._ll[1];s.ca=1;return true}return false}
 // ---------- Bausteine ----------
 const zhCol='<i class="zhd"></i>';
-const zhSub=(A,n,to,ed)=>{const s=A[n],nx=A[n+1];return [s.d?`${s.d} Min. Halt`:'',s.h?`<em>schönster Abschnitt bis ${esc(nx?nx.n:to)}</em>`:'',ed&&s.s?esc(s.s):''].filter(Boolean).join(' · ')};
-function zhRows(i,j,o){o=o||{};const l=zhLeg(i,j),A=zhL(l),I=zhInfo(i,j),to=lgShort(I.to||''),fr=lgShort(I.from||'');const R=(t,n,s,a,c)=>o.ed?`<button class="zhr ${c||''}" ${a}>${zhCol}<span class="t">${t||''}</span><span class="sp"><b>${n}</b>${s?`<small>${s}</small>`:''}</span><span class="chev">${ic('chev',15)}</span></button>`:`<span class="zhr ${c||''}">${zhCol}<span class="t">${t||''}</span><span class="sp"><b>${n}</b>${s?`<small>${s}</small>`:''}</span></span>`;
- return `<div class="zht${o.ed?' ed':''}${l.dep||l.arr||A.some(s=>s.t)?'':' nt'}">${R(esc(l.dep||''),esc(fr||'Start'),'',i==='P'?'data-a="shBack"':fpA(`l:${i}:${j}:dep`),'e')}${A.map((s,n)=>R(esc(s.t||''),esc(s.n),zhSub(A,n,to,o.ed),`data-a="zhEd" data-i="${i}" data-j="${j}" data-n="${n}"`,s.h?'h':'')).join('')}${R(esc(l.arr||''),esc(to||'Ziel'),'',i==='P'?'data-a="shBack"':fpA(`l:${i}:${j}:arr`),'e')}</div>`}
+const zhSub=(A,n,to,ed)=>{const s=A[n],nx=A[n+1];return [s.d?`${s.d} Min.${s.pid?'':' Halt'}`:ed&&!s.pid?'Station':'',s.h?`<em>schönster Abschnitt bis ${esc(nx?nx.n:to)}</em>`:'',ed&&s.s?esc(s.s):''].filter(Boolean).join(' · ')};
+function zhRows(i,j,o){o=o||{};const l=zhLeg(i,j),A=zhL(l),I=zhInfo(i,j),to=lgShort(I.to||''),fr=lgShort(I.from||'');const R=(t,n,s,a,c)=>o.ed||c==='ht'||c==='ht h'?`<button class="zhr ${c||''}" ${a}>${zhCol}<span class="t">${t||''}</span><span class="sp"><b>${n}</b>${s?`<small>${s}</small>`:''}</span><span class="chev">${ic('chev',15)}</span></button>`:`<span class="zhr ${c||''}">${zhCol}<span class="t">${t||''}</span><span class="sp"><b>${n}</b>${s?`<small>${s}</small>`:''}</span></span>`;
+ return `<div class="zht${o.ed?' ed':''}${l.dep||l.arr||A.some(s=>s.t)?'':' nt'}">${R(esc(l.dep||''),esc(fr||'Start'),'',i==='P'?'data-a="shBack"':fpA(`l:${i}:${j}:dep`),'e')}${A.map((s,n)=>R(esc(s.t||''),esc(s.n),zhSub(A,n,to,o.ed),s.pid?`data-a="place" data-k="${esc(s.pid)}"`:`data-a="zhEd" data-i="${i}" data-j="${j}" data-n="${n}"`,(s.pid?'ht':'')+(s.h?(s.pid?' h':'h'):''))).join('')}${R(esc(l.arr||''),esc(to||'Ziel'),'',i==='P'?'data-a="shBack"':fpA(`l:${i}:${j}:arr`),'e')}</div>`}
 const zhTxt=l=>zhL(l).map(s=>s.n).join(', ');
+const zhCnt=A=>{const h=A.filter(s=>s.pid).length,t=A.length-h;return [h?htN(h):'',t?`${t} ${t===1?'Station':'Stationen'}`:''].filter(Boolean).join(' · ')};
 // ---------- Seite „Zwischenhalte“ ----------
 function zhPage(i,j){[i,j]=zhIJ(i,j);const st=zhSt(i,j),l=zhLeg(i,j);if(!l||!st){closeSheet();return}const I=zhInfo(i,j),M=zhM(i,l),k=zhK(i,j),A=zhL(l),V=l.zv,b=ZH.b[k],er=ZH.er[k];
  const noLL=A.filter(s=>s.lat==null).length;
  const vs=V&&V.L?V.L.map((s,n)=>({s,n})).filter(o=>!o.s.ok):[];
- const vr=vs.map(({s,n})=>{const op=ZH.op[k+n];return `<div class="kcr${op?' op':''}">${kcRow(kcI(s.a==='bahnhof'?'train':s.a==='pause'?'food':'pin','ki'),esc(s.n),[s.t?esc(s.t):'',s.d?`${s.d} Min.`:'',s.h?'schönster Abschnitt beginnt':ZH_A[s.a]||''].filter(Boolean).join(' · '),`data-a="zhVo" data-i="${i}" data-j="${j}" data-n="${n}" aria-expanded="${!!op}"`,gxCh(1,op))}</div>${op?`<div class="kcqd ao"><p>${esc(s.s||'Dazu gibt es noch keine Beschreibung.')}</p><div class="kcqb"><button class="kcap" data-a="zhTk" data-i="${i}" data-j="${j}" data-n="${n}">Übernehmen</button>${kcL1(kcMapU(s.n,country(st.country).name),'Google Maps')}${kcL1(s.web||'https://www.google.com/search?q='+encodeURIComponent([s.n,country(st.country).name].join(' ')),'Mehr Infos')}</div></div>`:''}`}).join('');
+ const vr=vs.map(({s,n})=>{const op=ZH.op[k+n],hh=zhIsH(s);return `<div class="kcr${op?' op':''}">${kcRow(kcI(s.a==='bahnhof'?'train':s.a==='pause'?'food':'pin','ki'),esc(s.n),[s.t?esc(s.t):'',s.d?`${s.d} Min.`:'',s.h?'schönster Abschnitt beginnt':'',hh?'Halt':'Station'].filter(Boolean).join(' · '),`data-a="zhVo" data-i="${i}" data-j="${j}" data-n="${n}" aria-expanded="${!!op}"`,gxCh(1,op))}</div>${op?`<div class="kcqd ao"><p>${esc(s.s||'Dazu gibt es noch keine Beschreibung.')}</p><div class="kcqb"><button class="kcap" data-a="zhTk" data-i="${i}" data-j="${j}" data-n="${n}">Übernehmen</button>${kcL1(kcMapU(s.n,country(st.country).name),'Google Maps')}${kcL1(s.web||'https://www.google.com/search?q='+encodeURIComponent([s.n,country(st.country).name].join(' ')),'Mehr Infos')}</div></div>`:''}`}).join('');
  const ki=b?`<div class="kcr zhb"><span class="spin"></span><span class="sp"><b>Claude sucht Halte</b><small>Fahrplan und Orte an der Strecke, bis zu einer Minute</small></span><button class="kcap gh" data-a="zhStop">Anhalten</button></div>`
   :(er?`<div class="kcqd zher"><p>${esc(er)}</p></div>`:'')+(vr||'')+(V&&V.tip&&vs.length?`<div class="kcqd zhtp"><p>${esc(V.tip)}</p></div>`:'')+(vs.length>1?`<div class="act zhal"><button class="btn ki" style="flex:1" data-a="zhAll" data-i="${i}" data-j="${j}">Alle ${vs.length} übernehmen</button></div>`:'')
   +(vs.length?`<div class="kcr">${kcRow(kcI('refresh'),'Neu suchen','ca. 2–5 ct',`data-a="zhFind" data-i="${i}" data-j="${j}"`,undefined,'h')}</div>`:`<div class="kcr">${kcRow(kcI('spark','ki'),'Halte vorschlagen',V?'Alles übernommen, noch einmal suchen · ca. 2–5 ct':l.mode==='train'?'Bahnhöfe mit Uhrzeit und schönster Abschnitt · ca. 2–5 ct':'Pausen und schöne Orte an der Strecke · ca. 2–5 ct',`data-a="zhFind" data-i="${i}" data-j="${j}"`,undefined,'h')}</div>`);
- sheet(`<div class="sht">Zwischenhalte</div><i class="zhpg" data-i="${i}" data-j="${j}" hidden></i>${kcCard('Strecke',A.length?`<span class="kcm">${A.length===1?'1 Halt':A.length+' Halte'}</span>`:'',zhRows(i,j,{ed:1})+`<div class="kcrs zhad"><div class="kcr">${kcRow(kcI('plus'),'Halt hinzufügen',noLL?`${noLL===1?'1 Halt':noLL+' Halte'} ohne Lage, fehlt auf der Karte`:'Name reicht, die Lage sucht die App',`data-a="zhEd" data-i="${i}" data-j="${j}" data-n="new"`)}</div></div>`)}${kcCard('Vorschläge',vs.length&&V.usd?`<span class="kcm">${zhCt(V.usd)}</span>`:'',`<div class="kcrs">${ki}</div>`)}`);
- rsHdr('route','Zwischenhalte',[esc([i==='P'?'Anfahrt':trLabel(st,j),M[1]].filter(Boolean).join(' · ')),esc(`${lgShort(I.from||'')} → ${lgShort(I.to||'')}`)],'',{f:'zhPage',a:[i,j]})}
+ sheet(`<div class="sht">Halte</div><i class="zhpg" data-i="${i}" data-j="${j}" hidden></i>${kcCard('Strecke',A.length?`<span class="kcm">${zhCnt(A)}</span>`:'',zhRows(i,j,{ed:1})+`<div class="kcrs zhad"><div class="kcr">${kcRow(kcI('plus'),'Unterwegs hinzufügen',noLL?`${noLL===1?'1 Eintrag':noLL+' Einträge'} ohne Lage, fehlt auf der Karte`:i==='P'?'Halt oder Station':'Halt, Umstieg oder Station',`data-a="zhEd" data-i="${i}" data-j="${j}" data-n="new"`)}</div></div>`)}${kcCard('Vorschläge',vs.length&&V.usd?`<span class="kcm">${zhCt(V.usd)}</span>`:'',`<div class="kcrs">${ki}</div>`)}`);
+ rsHdr('route','Halte',[esc([i==='P'?'Anfahrt':trLabel(st,j),M[1]].filter(Boolean).join(' · ')),esc(`${lgShort(I.from||'')} → ${lgShort(I.to||'')}`)],'',{f:'zhPage',a:[i,j]})}
 const ZH_A={bahnhof:'Bahnhof',pause:'Pause',sehenswert:'sehenswert'};
+// Vorschlag wird ein Halt, wenn es dort etwas zu sehen gibt, sonst eine Station
+function zhIsH(v){return !v.a||v.a==='sehenswert'}
 const zhRe=(i,j)=>{if(sheetOpen()&&document.querySelector('#sheet .zhpg'))rsReopen('zhPage',[i,j])};
 // ---------- Halt eintragen oder ändern: kleines Pop-up ----------
 // d = Entwurf (aus der Ortssuche oder beim Wechsel dorthin), sonst der gespeicherte Halt
-function zhEd(i,j,n,d){const l=zhLeg(i,j);if(!l)return;const nu=n==='new'||n==null;if(nu&&!d)return zhSuche(i,j,'new');const s=d||Object.assign({},zhL(l)[+n]||{});UI.zh={i,j,n:nu?null:+n,d:s,ch:!!d};const I=zhInfo(i,j),g=zhSeg(i,j),p=zhPathOf(g);
+function zhEd(i,j,n,d){const l=zhLeg(i,j);if(!l)return;const nu=n==='new'||n==null;if(nu&&!d)return zhNeu(i,j);const s=d||Object.assign({},zhL(l)[+n]||{});if(!d&&s.pid)s.ht=1;UI.zh={i,j,n:nu?null:+n,d:s,ch:!!d};const g=zhSeg(i,j),p=zhPathOf(g),own=s.pid&&byId(s.pid),w=s.ht?'Halt':'Station';
  const lg=s.lat!=null?[zhWo(s.wo)||'Lage gesetzt',p?zhNeben(p,[+s.lat,+s.lon]):''].filter(Boolean).join(' · '):'noch ohne Lage, antippen zum Suchen';
- sheet(`<div class="sht">${nu?'Halt hinzufügen':'Halt bearbeiten'}</div><div class="mut" style="margin:4px 0 12px">${esc(`${lgShort(I.from||'')} → ${lgShort(I.to||'')}`)}</div><div class="zhf"><div class="card apc kcc zhort"><div class="kcrs"><div class="kcr">${kcRow(kcI('search','zhi'),'Ort suchen',esc(lg),'data-a="zhSu"',undefined,'h')}</div></div></div>${fld('zhN','Name',s.n||'',{ph:l.mode==='train'?'z. B. Haputale':'z. B. Ravana-Wasserfall',attr:'maxlength="60" autocomplete="off"'})}<div class="frow">${fld('zhT','Uhrzeit',s.t||'',{type:'time',half:1})}${fld('zhD','Halt in Minuten',s.d||'',{half:1,ph:'z. B. 20',attr:'inputmode="numeric"'})}</div>${fld('zhS','Notiz',s.s||'',{ph:'z. B. links aussteigen',attr:'maxlength="160"'})}<div class="lab" style="margin-top:12px">Schönster Abschnitt ab hier</div>${seg('zhH',[['0','nein'],['1','ja']],s.h?'1':'0')}</div>
- ${btns(`<button class="btn p" style="flex:1" data-a="zhOk" data-k="${zhK(i,j)}:${n}">${nu?'Hinzufügen':'Übernehmen'}</button>`,nu?'<button class="btn" data-a="shBack">Abbrechen</button>':'<button class="btn" style="color:var(--err)" data-a="zhDel">Löschen</button>')}`);try{$('#sheet').classList.add('fpsh');shSize();shStack()}catch(e){}}
+ const su=!own||nu?`<div class="card apc kcc zhort"><div class="kcrs"><div class="kcr">${kcRow(kcI('search','zhi'),own?esc(own.name):'Ort suchen',esc(lg),'data-a="zhSu"',undefined,'h')}</div></div></div>`:'';
+ sheet(`<div class="sht">${w} ${nu?'hinzufügen':'bearbeiten'}</div><div class="mut" style="margin:4px 0 12px">${own&&!nu?esc(own.name)+' · ':''}${esc(htLab({i,j}))}</div><div class="zhf">${su}${own?'':fld('zhN','Name',s.n||'',{ph:s.ht?'z. B. Ravana-Wasserfall':'z. B. Haputale',attr:'maxlength="60" autocomplete="off"'})}<div class="frow">${fld('zhT',s.ht?'Ankunft':'Uhrzeit',s.t||'',{type:'time',half:1})}${fld('zhD',s.ht?'Dauer in Minuten':'Halt in Minuten',s.d||'',{half:1,ph:s.ht?'z. B. 60':'z. B. 5',attr:'inputmode="numeric"'})}</div>${fld('zhS','Hinweis',s.s||'',{ph:'z. B. links aussteigen',attr:'maxlength="160"'})}${s.ht||nu?'':`<div class="lab" style="margin-top:12px">Art</div>${seg('zhX',[['s','Station'],['h','Halt mit eigener Seite']],'s')}`}<div class="lab" style="margin-top:12px">Schönster Abschnitt ab hier</div>${seg('zhH',[['0','nein'],['1','ja']],s.h?'1':'0')}</div>
+ ${btns(`<button class="btn p" style="flex:1" data-a="zhOk" data-k="${zhK(i,j)}:${n}">${nu?'Hinzufügen':'Übernehmen'}</button>`,nu?'<button class="btn" data-a="shBack">Abbrechen</button>':`<button class="btn" style="color:var(--err)" data-a="zhDel">${s.ht?'Entfernen':'Löschen'}</button>`)}`);try{$('#sheet').classList.add('fpsh');shSize();shStack()}catch(e){}}
 // Eingaben merken, wenn es zur Ortssuche und zurück geht
-const zhForm=()=>{const m=parseInt(fv('zhD'),10);return {n:(fv('zhN')||'').trim().slice(0,60),t:fv('zhT')||null,d:m>0?Math.min(m,1440):null,s:(fv('zhS')||'').trim()||null,h:gv('zhH')==='1'?1:null}};
+const zhForm=()=>{const m=parseInt(fv('zhD'),10);const o=UI.zh&&UI.zh.d&&UI.zh.d.pid&&byId(UI.zh.d.pid);return {n:(o?o.name:fv('zhN')||'').trim().slice(0,60),t:fv('zhT')||null,d:m>0?Math.min(m,1440):null,s:(fv('zhS')||'').trim()||null,h:gv('zhH')==='1'?1:null}};
 function zhEdR(){const Z=UI.zh;if(Z)zhEd(Z.i,Z.j,Z.n==null?'new':Z.n,Z.d||{})}
 // ---------- Ortssuche: dieselbe wie bei Von und Nach, sortiert nach der Lage an der Strecke ----------
 const zhKmT=k=>k<1?'an der Strecke':`${k<10?String(Math.round(k*10)/10).replace('.',','):Math.round(k).toLocaleString('de-DE')} km neben der Strecke`;
@@ -21305,14 +21325,14 @@ const zhNeben=(p,q)=>zhKmT(zhOn(p,q).km);
 // in 0.94_62 gespeicherte Orte trugen die Flagge als HTML mit sich
 const zhWo=t=>String(t||'').replace(/<[^>]*>/g,'').replace(/^[\u{1F1E6}-\u{1F1FF}\s]+/u,'').trim();
 const zhArt=t=>String(t||'').replace(/\s*·\s*(ca\. |≈ ?)?[\d.,]+ (km|m)\b.*$/,'').trim();
-function zhSuche(i,j,n){LS.zhs={q:'',i,j,n,open:true};const I=zhInfo(i,j);sheet(`<div class="sht">Halt suchen</div><div class="mut" style="margin:4px 0 12px">${esc(`${lgShort(I.from||'')} → ${lgShort(I.to||'')}`)}</div>${lsBox('zhs','Ort, Sehenswürdigkeit, Bahnhof …')}`);try{$('#sheet').classList.add('lgfsh');shSize();shStack()}catch(e){}lsPaint('zhs')}
+function zhSuche(i,j,n,v){LS.zhs={q:'',i,j,n,ht:v==='h',open:true};sheet(`<div class="sht">${v==='h'?'Halt':'Station'} suchen</div><div class="mut" style="margin:4px 0 12px">${esc(htLab({i,j}))}</div>${lsBox('zhs','Ort, Sehenswürdigkeit, Bahnhof …')}`);try{$('#sheet').classList.add('lgfsh');shSize();shStack()}catch(e){}lsPaint('zhs')}
 LSC.zhs={sync:()=>{},
  ctx(){const S0=LS.zhs;if(!S0)return null;const g=zhSeg(S0.i,S0.j),st=zhSt(S0.i,S0.j);if(!g||!st)return null;const T=new Set(S.stages.filter(s=>!s.gap).map(s=>s.country));return {g,p:zhPathOf(g),cc:st.country,T,ref:{lat:(g.a[0]+g.b[0])/2,lon:(g.a[1]+g.b[1])/2},len:cnKm(g.a,g.b)}},
  // 0 an der Strecke · 1 mit Umweg · 2 weiter weg
  tier(x,c){if(x.lat==null)return 2;const q=[+x.lat,+x.lon],k=zhOn(c.p,q).km;return k<=Math.max(3,c.len*.08)?0:zhFit(c.g,q)?1:2},
  paint(S0){const c=this.ctx();if(!c)return '<div class="lsbusy">Zu dieser Strecke fehlt die Lage von Start oder Ziel.</div>';const q=(S0.q||'').trim(),n=norm(q);const have=new Set(zhL(zhLeg(S0.i,S0.j)).map(s=>norm(s.n)));const ends=x=>Math.min(cnKm(c.g.a,[+x.lat,+x.lon]),cnKm(c.g.b,[+x.lat,+x.lon]))<.6;
   const pr=p=>{const k=c.p&&p.lat!=null?zhOn(c.p,[+p.lat,+p.lon]):null;return {p,k:k?k.km:1e9,n:k?k.n:0}};const ico=p=>/bahnhof|railway|station/i.test(p.name)?'train':'pin';
-  const pRow=o=>row({icn:ico(o.p),t:esc(o.p.name),s:[esc(pState(o.p)),o.k<1e9?zhKmT(o.k):''].filter(Boolean).join(' · '),a:`data-a="zhPk" data-s="p" data-k="${esc(o.p.id)}"`});
+  const pRow=o=>row({icn:ico(o.p),t:esc(o.p.name),s:[pState(o.p)==='Eingeplant'?exW(o.p):esc(pState(o.p)),o.k<1e9?zhKmT(o.k):''].filter(Boolean).join(' · '),a:`data-a="zhPk" data-s="p" data-k="${esc(o.p.id)}"`});
   const own=S.places.filter(p=>p.country!=='_ext'&&p.lat!=null&&p.role!=='anchor'&&!have.has(norm(p.name)));
   if(!n){const L=own.filter(p=>!ends(p)).map(pr).filter(o=>o.k<=Math.max(3,Math.min(15,c.len*.12))).sort((a,b)=>a.n-b.n).slice(0,12);return L.length?lsGroups(L.map(o=>({_t:0,_h:pRow(o)})),['Eure Orte an der Strecke']):'<div class="lsbusy">Tippe einen Namen ein, z. B. einen Wasserfall, ein Café oder einen Bahnhof.</div>'}
   const pM=own.filter(p=>norm(p.name+' '+(p.region||'')).includes(n)).map(pr).sort((a,b)=>a.k-b.k).slice(0,6);
@@ -21320,19 +21340,22 @@ LSC.zhs={sync:()=>{},
   const web=W.map((o,k)=>({_t:o._t,_h:row({icn:o.x.google?'star':/Bahnhof/.test(o.x.type||'')?'train':'globe',t:esc(o.x.name),s:[esc(zhArt(o.x.type)),zhKmT(o.k)].filter(Boolean).join(' · '),a:`data-a="zhPk" data-s="w" data-n="${k}"`})}));
   return (pM.length?lsGroups(pM.map(o=>({_t:0,_h:pRow(o)})),['Gespeichert']):'')+(web.length?lsGroups(web,['An der Strecke','Mit Umweg','Weiter weg']):'')+lsWebState(S0)+lbl('Ohne Kartenpunkt')+`<div class="card">${row({icn:'pen',t:`„${esc(q)}“ übernehmen`,s:'als Text, die Lage sucht die App danach',a:'data-a="zhPk" data-s="t"'})}</div>`+(!S0.busy&&S0.wq&&!S0.full?`<div class="lsbusy">Tipp: „Suchen“ auf der Tastatur sucht gründlicher${gplKey()?' (mit Google)':''}.</div>`:'')},
  web(q,full){const c=this.ctx();LS.zhs.full=!!full;return liveFind(q,c?c.ref:null,80,{noG:!full})},pick(){}};
-function zhPick(el){const S0=LS.zhs;if(!S0)return;const k=el.dataset.s;let v=null;if(k==='p'){const p=byId(el.dataset.k);if(p)v={n:p.name,lat:+p.lat,lon:+p.lon,wo:country(p.country).name}}else if(k==='w'){const x=(UI.zhW||[])[+el.dataset.n];if(x)v={n:x.name,lat:+x.lat,lon:+x.lon,wo:zhArt(x.type).slice(0,60)}}else{const q=(S0.q||'').trim();if(q)v={n:q}}if(!v)return;
- const Z=S0.n==='new'?null:UI.zh,o=Z&&Z.d||{};const d=Object.assign({},o,{n:String(v.n).slice(0,60)});['lat','lon','wo','ca','web'].forEach(q=>delete d[q]);if(v.lat!=null){d.lat=+v.lat.toFixed(5);d.lon=+v.lon.toFixed(5);if(v.wo)d.wo=v.wo}
+function zhPick(el){const S0=LS.zhs;if(!S0)return;const k=el.dataset.s;let v=null;if(k==='p'){const p=byId(el.dataset.k);if(p)v={n:p.name,lat:+p.lat,lon:+p.lon,wo:country(p.country).name,pid:S0.ht?p.id:null}}else if(k==='w'){const x=(UI.zhW||[])[+el.dataset.n];if(x)v={n:x.name,lat:+x.lat,lon:+x.lon,wo:zhArt(x.type).slice(0,60),nx:S0.ht?x:null}}else{const q=(S0.q||'').trim();if(q)v={n:q}}if(!v)return;
+ const Z=S0.n==='new'?null:UI.zh,o=Z&&Z.d||{};const d=Object.assign({},o,{n:String(v.n).slice(0,60)});['lat','lon','wo','ca','web','pid','nx'].forEach(q=>delete d[q]);if(S0.ht)d.ht=1;if(v.pid)d.pid=v.pid;if(v.nx)d.nx=v.nx;if(v.lat!=null){d.lat=+v.lat.toFixed(5);d.lon=+v.lon.toFixed(5);if(v.wo)d.wo=v.wo}
  if(Z){Z.d=d;if(shBackDo())return}zhEd(S0.i,S0.j,Z&&Z.n!=null?Z.n:'new',d)}
 GD_A.zhOk=()=>!!(UI.zh&&UI.zh.n!=null&&!UI.zh.ch);
-const zhBack=(i,j)=>{UI.zh=null;UI.keepY=true;render();if(!shBackDo())zhPage(i,j)};
-const zhKeep=l=>JSON.stringify([l.stops||null,l.zv||null]);
-const zhUndo=(i,j,snap)=>{const rf=zhRf(i,j);return ()=>{const [q]=rf(),l=zhLeg(q,j);if(!l)return;const [a,v]=JSON.parse(snap);if(a)l.stops=a;else delete l.stops;if(v)l.zv=v;else delete l.zv;save();UI.keepY=true;render();zhRe(q,j)}};
+
+const zhBack=(i,j)=>{UI.zh=null;UI.keepY=true;render();const B=UI.shBack;while(B.length&&B[B.length-1].re.f==='zhNeu')B.pop();if(!shBackDo())zhPage(i,j)};
 async function zhLoc(i,j,L){let n=0;const rf=zhRf(i,j);for(const [s,h] of L){try{if(await zhPos(i,j,s,h))n++}catch(e){}delete s._ll}const [q]=rf();if(q===-1||!zhLeg(q,j))return;zhSort(q,j);save();UI.keepY=true;if(!sheetOpen())render();zhRe(q,j);return n}
-function zhOk(){const Z=UI.zh;if(!Z)return;const {i,j,n}=Z,l=zhLeg(i,j);if(!l)return;const F=zhForm(),D=Z.d||{};if(!F.n)return toast('Bitte einen Namen eingeben.');const snap=zhKeep(l);const A=l.stops=zhL(l),o=n!=null&&A[n]?A[n]:null,s=o||{};
- // die Lage gehört zum gesuchten Ort; ein anderer Name allein ändert sie nicht
- Object.assign(s,F,{lat:D.lat??null,lon:D.lon??null,wo:D.lat!=null?zhWo(D.wo)||null:null});if(s.lat==null||o&&Z.ch)['ca','web','ki'].forEach(k=>delete s[k]);Object.keys(s).forEach(k=>{if(s[k]==null)delete s[k]});if(!o)A.push(s);
- zhSort(i,j);save();zhBack(i,j);UI.undo=zhUndo(i,j,snap);toast(`${o?'Halt geändert':'Halt hinzugefügt'}. <button class="tb" data-a="undo">Rückgängig</button>`,5000);if(s.lat==null)zhLoc(i,j,[[s]])}
-function zhDel(){const Z=UI.zh;if(!Z||Z.n==null)return;const {i,j,n}=Z,l=zhLeg(i,j);if(!l||!zhL(l)[n])return;const snap=zhKeep(l);const [x]=l.stops.splice(n,1);if(!l.stops.length)delete l.stops;save();zhBack(i,j);UI.undo=zhUndo(i,j,snap);toast(`${esc(x.n)} gelöscht. <button class="tb" data-a="undo">Rückgängig</button>`,6000)}
+function zhOk(){const Z=UI.zh;if(!Z)return;const {i,j,n}=Z,l=zhLeg(i,j);if(!l)return;const F=zhForm(),D=Z.d||{};if(!F.n)return toast('Bitte einen Namen eingeben.');const u=htSnap(),A=l.stops=zhL(l),o=n!=null&&A[n]?A[n]:null,toH=!!D.ht||!!o&&!o.pid&&gv('zhX')==='h',v={t:F.t,d:F.d,s:F.s,h:F.h};let s;
+ if(o&&o.pid){s=o;Object.assign(s,v)}
+ else if(toH){if(o)A.splice(n,1);const p=D.pid&&byId(D.pid)||htNew({n:F.n,lat:D.lat,lon:D.lon,nx:D.nx,web:D.web,ki:D.ki},i,j);s=htPut(p.id,i,j,v)}
+ else{s=o||{};Object.assign(s,F,{lat:D.lat??null,lon:D.lon??null,wo:D.lat!=null?zhWo(D.wo)||null:null});if(s.lat==null||o&&Z.ch)['ca','web','ki'].forEach(k=>delete s[k]);if(!o)A.push(s)}
+ if(s.h)zhL(l).forEach(x=>{if(x!==s)delete x.h});Object.keys(s).forEach(k=>{if(s[k]==null)delete s[k]});if(!zhL(l).length)delete l.stops;
+ zhSort(i,j);save();zhBack(i,j);htUndo(u,`${esc(s.n)} ${o?'geändert':'hinzugefügt'}.`,5000);if(s.lat==null)zhLoc(i,j,[[s]])}
+// Station löschen; ein Halt bleibt als Idee gespeichert
+function zhDel(){const Z=UI.zh;if(!Z||Z.n==null)return;const {i,j,n}=Z,l=zhLeg(i,j),x=l&&zhL(l)[n];if(!x)return;const u=htSnap(),id=x.pid;if(id){htDrop(id);const p=byId(id);if(p){p.attached=false;p.anchorId=null;['stageId','planned','excAnchor','excNo'].forEach(k=>delete p[k])}}else{l.stops.splice(n,1);if(!l.stops.length)delete l.stops}save();
+ const B=UI.shBack;while(id&&B.length&&B[B.length-1].re.f==='placeSheet')B.pop();UI.zh=null;UI.keepY=true;render();if(!shBackDo())id&&!B.length?closeSheet():zhPage(i,j);htUndo(u,id?`${esc(x.n)} ist kein Halt mehr und bleibt als Idee gespeichert.`:`${esc(x.n)} gelöscht.`)}
 // ---------- Vorschläge von Claude, nur auf Tipp ----------
 const ZH_SYS=`Du findest Zwischenhalte für eine einzelne Fahrt auf einer Reise. Antworte nur mit JSON, ohne Text davor oder danach:
 {"halte":[{"name":"kurzer Ortsname","suche":"Name für die Kartensuche mit Ort","zeit":"HH:MM oder null","minuten":Zahl oder null,"art":"bahnhof|pause|sehenswert","schoen":true oder false,"text":"1–2 Sätze auf Deutsch","lat":Zahl oder null,"lon":Zahl oder null,"web":"https-Adresse oder null"}],"hinweis":"ein Satz oder leer"}
@@ -21353,13 +21376,13 @@ async function zhFind(i,j){[i,j]=zhIJ(i,j);const st=zhSt(i,j),l=zhLeg(i,j);if(!l
   const [q]=rf(),l2=zhLeg(q,j);if(l2){if(L.length){l2.zv={ts:Date.now(),usd:r.usd||0,L};if(J.hinweis)l2.zv.tip=String(J.hinweis).slice(0,240);save()}else ZH.er[k]=J.hinweis?String(J.hinweis).slice(0,240):'Zu dieser Strecke hat Claude nichts Verlässliches gefunden.'}}
  catch(e){ZH.er[k]=e&&e.cancel||/abgebrochen|angehalten/i.test(e&&e.message||'')?'Suche angehalten.':'Hat nicht geklappt: '+(e&&e.message||'unbekannter Fehler')}
  delete ZH.b[k];const [q]=rf();if(q!==-1)zhRe(q,j)}
-function zhTake(i,j,N){const l=zhLeg(i,j),V=l&&l.zv;if(!V)return;const snap=zhKeep(l);const L=[];N.forEach(n=>{const v=V.L[n];if(!v||v.ok)return;v.ok=1;const s={n:v.n,ki:1};['t','d','s','h','web','a'].forEach(q=>{if(v[q])s[q]=v[q]});if(v.ll)s._ll=v.ll;if(s.h)zhL(l).forEach(x=>delete x.h);L.push([s,v.q])});if(!L.length)return;l.stops=zhL(l).concat(L.map(x=>x[0]));zhSort(i,j);if(V.L.every(v=>v.ok))V.L=[];
- save();UI.keepY=true;zhRe(i,j);UI.undo=zhUndo(i,j,snap);toast(`${L.length===1?esc(L[0][0].n)+' übernommen':L.length+' Halte übernommen'}. <button class="tb" data-a="undo">Rückgängig</button>`,6000);zhLoc(i,j,L)}
+function zhTake(i,j,N){const l=zhLeg(i,j),V=l&&l.zv;if(!V)return;const u=htSnap();const L=[];N.forEach(n=>{const v=V.L[n];if(!v||v.ok)return;v.ok=1;const s={n:v.n,ki:1};['t','d','s','h','web','a'].forEach(q=>{if(v[q])s[q]=v[q]});if(s.h)zhL(l).forEach(x=>delete x.h);if(zhIsH(v)){const p=htNew({n:v.n,ki:1,tx:v.s,web:v.web},i,j);const h=htPut(p.id,i,j,{t:v.t,d:v.d,h:v.h});if(v.ll&&h.lat==null)h._ll=v.ll;L.push([h,v.q]);return}if(v.ll)s._ll=v.ll;l.stops=zhL(l).concat(s);L.push([s,v.q])});if(!L.length)return;zhSort(i,j);if(V.L.every(v=>v.ok))V.L=[];
+ save();UI.keepY=true;zhRe(i,j);htUndo(u,`${L.length===1?esc(L[0][0].n)+' übernommen':zhCnt(L.map(x=>x[0]))+' übernommen'}.`);zhLoc(i,j,L.filter(x=>x[0].lat==null))}
 // ---------- Einstieg: Zeile in der Karte „Fahrt“, Google Maps mit Zwischenzielen ----------
-legRows=(f0=>function(i,j){const R=f0.apply(this,arguments);try{const l=zhLeg(i,j);if(l&&l.mode!=='flight'&&R&&Array.isArray(R.fahrt)){const A=zhL(l);const g=A.length&&zhSeg(i,j),V=g&&zhVia(i,j,{a:g.a,b:g.b,mode:g.mode,guess:g.guess},zhPathOf(g));if(V&&V.ok){const k=R.fahrt.findIndex(x=>typeof x==='string'&&x.includes('rdrow'));if(k>=0)R.fahrt[k]=`<div class="sggr rdrow"><span class="k">Strecke über Halte</span><span class="v">${rdTxt(V.I)}${V.I.t?' Fahrzeit':''}</span></div>`}R.fahrt.push(apRow('route','Zwischenhalte',A.length?esc(zhTxt(l)):l.mode==='train'||l.mode==='bus'||l.mode==='boat'?'Haltestellen und Pausen unterwegs':'Pausen und schöne Orte unterwegs',`data-a="zhOpen" data-i="${i}" data-j="${j}"`,A.length?'zhi on':'zhi'))}}catch(e){console.warn('Halte',e)}return R})(legRows);
+legRows=(f0=>function(i,j){const R=f0.apply(this,arguments);try{const l=zhLeg(i,j);if(l&&l.mode!=='flight'&&R&&Array.isArray(R.fahrt)){const A=zhL(l);const g=A.length&&zhSeg(i,j),V=g&&zhVia(i,j,{a:g.a,b:g.b,mode:g.mode,guess:g.guess},zhPathOf(g));if(V&&V.ok){const k=R.fahrt.findIndex(x=>typeof x==='string'&&x.includes('rdrow'));if(k>=0)R.fahrt[k]=`<div class="sggr rdrow"><span class="k">Strecke über Halte</span><span class="v">${rdTxt(V.I)}${V.I.t?' Fahrzeit':''}</span></div>`}R.fahrt.push(apRow('route','Halte',A.length?esc(zhTxt(l)):l.mode==='train'||l.mode==='bus'||l.mode==='boat'?'Haltestellen und Pausen unterwegs':'Pausen und schöne Orte unterwegs',`data-a="zhOpen" data-i="${i}" data-j="${j}"`,A.length?'zhi on':'zhi'))}}catch(e){console.warn('Halte',e)}return R})(legRows);
 lgFns=(f0=>function(st,i,j,l){const F=f0.apply(this,arguments);try{const A=zhL(l).filter(s=>s.lat!=null);if(A.length&&(!l.mode||l.mode==='car')){const m=F.find(x=>x&&x.href&&/maps\/dir/.test(x.href));if(m)m.href+='&travelmode=driving&waypoints='+encodeURIComponent(A.slice(0,9).map(s=>s.lat+','+s.lon).join('|'))}}catch(e){}return F})(lgFns);
 // ---------- Verlauf: Halte im Fahrtag und auf der Karte ----------
-vlCard=(f0=>function(k){let h=f0.apply(this,arguments);try{const s=VL.S[k];if(s){const Z=(s.t==='t'?legsOf(S.stages[s.i]).map((l,j)=>[s.i,j,l,`data-a="leg" data-k="${s.i}" data-j="${j}"`]):[]).concat([...(s.pre||[]),...(s.ex||[])].filter(p=>p.tt).map(p=>['P',p.id,p.tt,`data-a="place" data-k="${p.id}"`]));Z.forEach(([i,j,l,a])=>{if(!zhL(l).length)return;const p=h.indexOf(a);if(p<0)return;const e=h.indexOf('</button></div>',p);if(e<0)return;const at=e+15;h=h.slice(0,at)+`<button class="kcr zhv" data-a="zhOpen" data-i="${i}" data-j="${j}" aria-label="Zwischenhalte öffnen">${zhRows(i,j)}</button>`+h.slice(at)})}}catch(e){console.warn('Halte',e)}return h})(vlCard);
+vlCard=(f0=>function(k){let h=f0.apply(this,arguments);try{const s=VL.S[k];if(s){const Z=(s.t==='t'?legsOf(S.stages[s.i]).map((l,j)=>[s.i,j,l,`data-a="leg" data-k="${s.i}" data-j="${j}"`]):[]).concat([...(s.pre||[]),...(s.ex||[])].filter(p=>p.tt).map(p=>['P',p.id,p.tt,`data-a="place" data-k="${p.id}"`]));Z.forEach(([i,j,l,a])=>{if(!zhL(l).length)return;const p=h.indexOf(a);if(p<0)return;const e=h.indexOf('</button></div>',p);if(e<0)return;const at=e+15;h=h.slice(0,at)+`<div class="kcr zhv" role="button" data-a="zhOpen" data-i="${i}" data-j="${j}" aria-label="Halte öffnen">${zhRows(i,j)}</div>`+h.slice(at)})}}catch(e){console.warn('Halte',e)}return h})(vlCard);
 // Liegt ein Halt neben der direkten Straße, führt die Strecke über die Halte: Stück für Stück geladen, wie jede andere Straße auch
 function zhVia(i,j,g,base){const A=zhL(zhLeg(i,j)).filter(s=>s.lat!=null);if(!A.length||!RD_GROUND(g.mode)||g.guess)return null;if(base&&A.every(s=>zhOn(base,[s.lat,s.lon]).km<3))return null;
  const Q=[g.a,...A.map(s=>[s.lat,s.lon]),g.b],K=[];let p=[g.a],w=false,miss=false,km=0,t=0;for(let n=1;n<Q.length;n++){const a=Q[n-1],b=Q[n];if(cnKm(a,b)<1.5){p.push(b);km+=cnKm(a,b);continue}const h=rdPath(a,b,g.mode),I=rdInfo(a,b,g.mode);if(!h){K.push(rgKey(a,b));if(vlQ(a,b))w=true;else miss=true;p.push(b);continue}p=p.concat(h);if(I){km+=I.km||0;t+=I.t||0}}
@@ -21376,9 +21399,9 @@ function zhMap(){(VL.zh||[]).forEach(m=>{try{m.remove()}catch(e){}});VL.zh=[];co
  const RT=ZL.flatMap(({g})=>{const o=[];for(let t=0;t<=1;t+=.012)o.push(rdAt(g.p,t));return o}).filter(okLL).map(a=>{const p=MAP.latLngToContainerPoint(a);return [mb.left+p.x,mb.top+p.y]});
  ZL.forEach(({g,l})=>{const A=zhL(l).filter(x=>x.lat!=null);if(!A.length)return;A.forEach((x,n)=>{const q=[x.lat,x.lon];
    if(x.h){const nx=A[n+1]?[A[n+1].lat,A[n+1].lon]:g.b,a=zhOn(g.p,q),b=zhOn(g.p,nx);const P=a.km<12&&b.km<12&&b.n>a.n?[q,...g.p.slice(Math.ceil(a.n),Math.floor(b.n)+1),nx]:[q,nx];VL.zh.push(L.polyline(P,{color:v('--zhh'),weight:5,opacity:1,lineCap:'round',lineJoin:'round',interactive:false}).addTo(MAP))}
-   VL.zh.push(L.marker(q,{interactive:false,zIndexOffset:5600,icon:L.divIcon({className:'',html:`<span class="zhp${x.h?' h':''}">${ic(zhIcn(x,g.mode),12,2.3)}</span>`,iconSize:[22,22],iconAnchor:[11,11]})}).addTo(MAP));
-   const p=MAP.latLngToContainerPoint(q),w=Math.min(130,x.n.length*6.4+4),X=mb.left+p.x,Y=mb.top+p.y;const cand=[['r',X+15,Y-8],['l',X-15-w,Y-8],['b',X-w/2,Y+13],['t',X-w/2,Y-29]].map(([k,x0,y0])=>({k,r:{left:x0,right:x0+w,top:y0,bottom:y0+16}})).filter(o=>o.r.left>mb.left+6&&o.r.right<mb.left+(innerWidth>=860?innerWidth-440:innerWidth-62)&&!box.some(z=>o.r.left<z.right&&z.left<o.r.right&&o.r.top<z.bottom&&z.top<o.r.bottom)).map((o,n)=>({o,v:n*.6+RT.filter(q=>q[0]>o.r.left-2&&q[0]<o.r.right+2&&q[1]>o.r.top-2&&q[1]<o.r.bottom+2).length})).sort((a,b)=>a.v-b.v).map(x=>x.o)[0];
-   if(cand){box.push(cand.r);VL.zh.push(L.marker(q,{interactive:false,zIndexOffset:5200,icon:L.divIcon({className:'',html:`<span class="zhm ${cand.k}${x.h?' h':''}">${esc(x.n)}</span>`,iconSize:[0,0]})}).addTo(MAP))}})})}
+   const mk=L.marker(q,{interactive:!!x.pid,zIndexOffset:x.pid?5700:5600,icon:L.divIcon({className:'',html:`<span class="zhp${x.pid?' ht':''}${x.h?' h':''}"${x.pid?` role="button" aria-label="Halt ${esc(x.n)}"`:''}>${ic(x.pid?'pin':zhIcn(x,g.mode),x.pid?14:12,2.3)}</span>`,iconSize:x.pid?[28,28]:[22,22],iconAnchor:x.pid?[14,14]:[11,11]})}).addTo(MAP);if(x.pid&&mk.on)mk.on('click',()=>{vlStop();placeSheet(x.pid)});VL.zh.push(mk);
+   const p=MAP.latLngToContainerPoint(q),w=Math.min(130,x.n.length*6.4+4),X=mb.left+p.x,Y=mb.top+p.y;const cand=[['r',X+(x.pid?18:15),Y-8],['l',X-(x.pid?18:15)-w,Y-8],['b',X-w/2,Y+(x.pid?16:13)],['t',X-w/2,Y-(x.pid?32:29)]].map(([k,x0,y0])=>({k,r:{left:x0,right:x0+w,top:y0,bottom:y0+16}})).filter(o=>o.r.left>mb.left+6&&o.r.right<mb.left+(innerWidth>=860?innerWidth-440:innerWidth-62)&&!box.some(z=>o.r.left<z.right&&z.left<o.r.right&&o.r.top<z.bottom&&z.top<o.r.bottom)).map((o,n)=>({o,v:n*.6+RT.filter(q=>q[0]>o.r.left-2&&q[0]<o.r.right+2&&q[1]>o.r.top-2&&q[1]<o.r.bottom+2).length})).sort((a,b)=>a.v-b.v).map(x=>x.o)[0];
+   if(cand){box.push(cand.r);VL.zh.push(L.marker(q,{interactive:false,zIndexOffset:5200,icon:L.divIcon({className:'',html:`<span class="zhm ${cand.k}${x.pid?' ht':''}${x.h?' h':''}">${esc(x.n)}</span>`,iconSize:[0,0]})}).addTo(MAP))}})})}
 vlMids=(f0=>function(on){const r=f0.apply(this,arguments);try{if(on||(vlCur()||{}).t!=='t')zhMap();else{(VL.zh||[]).forEach(m=>m.remove());VL.zh=[]}}catch(e){console.warn('Halte',e)}return r})(vlMids);
 vlMark=(f0=>function(){const r=f0.apply(this,arguments);try{const s=vlCur();if(vlOn()&&s&&s.t!=='t')zhMap()}catch(e){}return r})(vlMark);
 vlPts=(f0=>function(){const P=f0.apply(this,arguments);try{const s=vlCur();if(s)zhList(s).forEach(({l})=>zhL(l).forEach(x=>{if(x.lat!=null)P.push([x.lat,x.lon])}))}catch(e){}return P})(vlPts);
@@ -21417,14 +21440,14 @@ ttSheet=(f0=>function(id){const p=byId(id);if(p&&ttFix(p))save();const r=f0.appl
   const g=sh.querySelector('[data-g=ttSt]');if(g&&!g.querySelector('[data-k=ohne]')){g.insertAdjacentHTML('afterbegin','<button type="button" class="" data-a="seg" data-k="ohne">ohne</button>');g.classList.add('tt3');if(p.tt?rqBk(t)==='ohne':legNbAuto({mode:gv('ttMode')}))g.querySelectorAll('button').forEach(b=>b.classList.toggle('on',b.dataset.k==='ohne'));
    const row=g.closest('.dcr')||g.parentElement;const w=document.createTreeWalker(row,NodeFilter.SHOW_TEXT);let n;while((n=w.nextNode()))if(/^\s*(Gebucht|Status)\s*$/.test(n.nodeValue)&&!g.contains(n)){n.nodeValue='Buchung';break}
    g.addEventListener('click',()=>{g.dataset.tch='1'});const m=sh.querySelector('[data-g=ttMode]');if(m)m.addEventListener('click',()=>setTimeout(()=>{if(g.dataset.tch||gv('ttSt')==='gebucht')return;const a=legNbAuto({mode:gv('ttMode')})?'ohne':'offen';g.querySelectorAll('button').forEach(b=>b.classList.toggle('on',b.dataset.k===a))},0))}
-  const fr=sh.querySelector('#ttFrom'),fc=fr&&fr.closest('.dcard');if(fc&&p.tt&&t.mode!=='tour'&&t.mode!=='walk'&&!fc.querySelector('[data-a=zhOpen]')){const A=zhL(t);fc.insertAdjacentHTML('beforeend',`<div class="kcrs ttzh"><div class="kcr">${kcRow(kcI('route',A.length?'zhi on':'zhi'),'Zwischenhalte',A.length?esc(zhTxt(t)):t.mode==='train'||t.mode==='bus'||t.mode==='boat'?'Haltestellen und Uhrzeiten unterwegs':'Pausen und schöne Orte unterwegs',`data-a="zhOpen" data-i="P" data-j="${esc(id)}"`,undefined,'h')}</div></div>`)}
+  const fr=sh.querySelector('#ttFrom'),fc=fr&&fr.closest('.dcard');if(fc&&p.tt&&t.mode!=='tour'&&t.mode!=='walk'&&!fc.querySelector('[data-a=zhOpen]')){const A=zhL(t);fc.insertAdjacentHTML('beforeend',`<div class="kcrs ttzh"><div class="kcr">${kcRow(kcI('route',A.length?'zhi on':'zhi'),'Halte',A.length?esc(zhTxt(t)):t.mode==='train'||t.mode==='bus'||t.mode==='boat'?'Haltestellen und Uhrzeiten unterwegs':'Pausen und schöne Orte unterwegs',`data-a="zhOpen" data-i="P" data-j="${esc(id)}"`,undefined,'h')}</div></div>`)}
   ttNoteFit();shSize()}catch(e){console.warn('Anfahrt',e)}return r})(ttSheet);
 // Notiz ganz zeigen, ohne im Feld scrollen zu müssen
 function ttNoteFit(){const n=$('#ttNote');if(!n||!n.offsetWidth)return;n.style.height='auto';n.style.height=Math.min(420,n.scrollHeight+4)+'px';n.style.overflow='hidden';n.style.resize='none'}
 document.addEventListener('input',e=>{if(e.target&&e.target.id==='ttNote')ttNoteFit()});document.addEventListener('click',()=>{if($('#ttNote'))setTimeout(ttNoteFit,30)});
 ttTiles=(f0=>function(p){const T=f0.apply(this,arguments);if(T&&T.A&&T.A.lab==='Euer Transfer')T.A.lab='Eure Anfahrt';return T})(ttTiles);
 // Karte „Anfahrt“ auf der Ausflugsseite: Halte zeigen
-exPage=(f0=>function(id){const r=f0.apply(this,arguments);try{const p=byId(id),t=p&&p.tt;if(t&&zhL(t).length){const c=[...document.querySelectorAll('#sheet .card.apc')].find(e=>(e.querySelector('.apt')||{}).textContent==='Anfahrt'),b=c&&c.querySelector('.apr'),at=b&&b.querySelector('.aprw');if(at&&!b.querySelector('[data-a=zhOpen]'))at.insertAdjacentHTML('beforebegin',apRow('route','Zwischenhalte',esc(zhTxt(t)),`data-a="zhOpen" data-i="P" data-j="${esc(id)}"`,'zhi on'))}}catch(e){}return r})(exPage);
+exPage=(f0=>function(id){const r=f0.apply(this,arguments);try{const p=byId(id),t=p&&p.tt;if(t&&zhL(t).length){const c=[...document.querySelectorAll('#sheet .card.apc')].find(e=>(e.querySelector('.apt')||{}).textContent==='Anfahrt'),b=c&&c.querySelector('.apr'),at=b&&b.querySelector('.aprw');if(at&&!b.querySelector('[data-a=zhOpen]'))at.insertAdjacentHTML('beforebegin',apRow('route','Halte',esc(zhTxt(t)),`data-a="zhOpen" data-i="P" data-j="${esc(id)}"`,'zhi on'))}}catch(e){}return r})(exPage);
 // ---------- Vorschlagslisten: Zeile antippen klappt alles auf ----------
 const kxLab=h=>[...String(h||'').matchAll(/<span class="(kx\w+)[^"]*">(?:<svg[\s\S]*?<\/svg>)?([^<]*)<\/span>/g)].map(m=>({c:m[1],t:m[2]}));
 kxRow=function(o){const L=kxLab(o.lab);const rec=L.some(x=>x.c==='kxki'),ok=L.find(x=>x.c==='kxok'),est=L.some(x=>x.t==='Geschätzt'),real=L.some(x=>x.t==='Echter Preis');const rest=L.filter(x=>x.c==='kxm').map(x=>x.t.toLowerCase());
@@ -21473,6 +21496,149 @@ vlMark=(f0=>function(){const r=f0.apply(this,arguments);try{if(vlOn()&&(vlCur()|
 const PI_BAD=/Wikipedia-(Text|Artikel)|(gleichnamig\S* (Fluss|Ort|Stadt|Film|Dorf|See|Berg)[^.]*\.[^.]*\b(Text|Artikel)\b)|im (vorliegenden|gegebenen|bereitgestellten) Text/i;
 const piJac=(a,b)=>{const A=new Set(piNorm(a)),B=new Set(piNorm(b));if(!A.size||!B.size)return 0;let n=0;A.forEach(w=>{if(B.has(w))n++});return n/(A.size+B.size-n)};
 setTimeout(()=>{try{let n=0;(S&&S.places||[]).forEach(p=>{if(p.info&&/Claude/.test(p.info.src||'')&&PI_BAD.test(p.info.t||'')){delete p.info;delete p.infoNone;n++}});if(n)save()}catch(e){}},3600);
+// ===================== 0.94_64 · Halt = Ort, den ihr auf der Fahrt besucht =====================
+// Etappe: Übernachtung · Halt: Besuch auf der Fahrt zur nächsten Etappe · Ausflug: ab Unterkunft hin und zurück
+// Teiltransfer: Fahrzeug oder Buchung wechselt · Station: nur ein Punkt auf der Strecke
+// Daten: ein Halt steht in leg.stops mit pid = Ort. Name und Lage kommen vom Ort, Uhrzeit (t), Minuten (d), Notiz (s) und h
+// gehören zur Fahrt. Der Ort hängt an der Etappe, zu der gefahren wird, und liegt auf dem Fahrtag (htSync bei jedem Sichern).
+function htEach(f){if(!S||!Array.isArray(S.stages))return;S.stages.forEach((st,i)=>{if(st.gap||!Array.isArray(st.legs))return;st.legs.forEach((l,j)=>{if(l&&Array.isArray(l.stops))l.stops.forEach((s,n)=>{if(s&&s.pid)f({i,j,n,s,l,st})})})});(S.places||[]).forEach(x=>{if(x.tt&&Array.isArray(x.tt.stops))x.tt.stops.forEach((s,n)=>{if(s&&s.pid)f({i:'P',j:x.id,n,s,l:x.tt,x})})})}
+function htOf(id){let r=null;htEach(o=>{if(!r&&o.s.pid===id)r=o});return r}
+function isHt(p){return !!(p&&p.id&&htOf(p.id))}
+function exW(p){return isHt(p)?'Halt':'Ausflug'}
+// Halte einer Etappe in Fahrtreihenfolge
+function htIn(i){const R=[];const st=S.stages[i];if(!st||!Array.isArray(st.legs))return R;st.legs.forEach((l,j)=>zhL(l).forEach((s,n)=>{const p=s.pid&&byId(s.pid);if(p)R.push({i,j,n,s,l,p})}));return R}
+const htN=n=>`${n} ${n===1?'Halt':'Halte'}`;
+function htLab(o){if(!o)return '';const I=zhInfo(o.i,o.j),r=`${lgShort(I.from||'')} → ${lgShort(I.to||'')}`;if(o.i==='P')return r;const v=rqPrev(o.i);const a=v>=0&&legsOf(S.stages[o.i]).length===1?pname(S.stages[v]):lgShort(I.from||''),b=legsOf(S.stages[o.i]).length===1?pname(S.stages[o.i]):lgShort(I.to||'');return `${trLabel(S.stages[o.i],o.j)||''} ${a} → ${b}`.trim()}
+// ein Ort, eine Wahrheit: beim Sichern Halt und Ort abgleichen. Wird der Ort anderswo umgeplant, ist er kein Halt mehr
+function htSync(){if(!S||!Array.isArray(S.stages)||!Array.isArray(S.places))return;let ds=null;const seen=new Set(),rm=[];
+ htEach(o=>{const s=o.s,p=byId(s.pid);let st=o.st,day=null;if(o.i==='P'){const k=exStageIdx(o.x);st=S.stages[k];day=o.x.planned||null}else{ds=ds||stagesDated();day=o.l.date||(ds[o.i]&&ds[o.i].from?iso(ds[o.i].from):null)}
+  if(!p||!st||seen.has(p.id)||p===o.x||S.stages.some(z=>z.placeId===p.id)||s.sg&&(p.attached===false||p.anchorId!==st.placeId||p.stageId&&p.stageId!==st.id||p.planned&&p.planned!==s.pd&&p.planned!==day)){rm.push(o);return}
+  seen.add(p.id);if(p.role==='inbox')p.role='wei';p.attached=true;p.stageId=st.id;p.anchorId=st.placeId;if(day)p.planned=day;if(s.t)p.time=s.t;else delete p.time;s.sg=1;s.pd=day;s.n=String(p.name||'').slice(0,60);
+  if(p.lat!=null){s.lat=+(+p.lat).toFixed(5);s.lon=+(+p.lon).toFixed(5);delete s.ca}else if(s.lat!=null){p.lat=s.lat;p.lon=s.lon}});
+ rm.forEach(o=>{const A=o.l.stops,k=A.indexOf(o.s);if(k>=0)A.splice(k,1);if(!A.length)delete o.l.stops})}
+save=(f0=>function(){try{htSync()}catch(e){console.warn('Halt',e)}return f0.apply(this,arguments)})(save);
+const htSnap=()=>{const d=JSON.stringify([S.stages,S.places,S.media||null,S.food||null,S.filmTx||null]);return ()=>{const [a,b,c,f,x]=JSON.parse(d);S.stages=a;S.places=b;if(c)S.media=c;if(f)S.food=f;if(x)S.filmTx=x;save();UI.keepY=true;const e=sheetOpen()&&document.querySelector('#sheet .zhpg'),y=sheetOpen()&&document.querySelector('#sheet button[data-a=htBs]'),k=y&&y.dataset.k;if(!e&&!(k&&byId(k)&&exStageIdx(byId(k))>=0))closeSheet();render();if(e)rsReopen('zhPage',zhIJ(e.dataset.i,e.dataset.j));else if(sheetOpen())htShow(k)}};
+const htUndo=(u,t,ms)=>{UI.undo=u;toast(`${t} <button class="tb" data-a="undo">Rückgängig</button>`,ms||6000)};
+// von der Fahrt nehmen; gibt den Eintrag zurück
+function htDrop(id){const o=htOf(id);if(!o)return null;const A=o.l.stops,k=A.indexOf(o.s);A.splice(k,1);if(!A.length)delete o.l.stops;const p=byId(id);if(p){delete p.time;if(p.ttH&&!p.tt)p.tt=p.ttH;delete p.ttH}return o.s}
+// Ort als Halt auf die Fahrt (i, j) setzen; eine gleichnamige Station geht darin auf
+function htPut(id,i,j,v){const p=byId(id),st=zhSt(i,j);if(!p||!st)return null;const old=htDrop(id)||{};const l=zhLeg(i,j);if(!l)return null;let A=zhL(l).slice();const k=A.findIndex(x=>!x.pid&&(norm(x.n)===norm(p.name)||p.lat!=null&&x.lat!=null&&cnKm([+x.lat,+x.lon],[+p.lat,+p.lon])<.3));const s={pid:id,n:p.name};
+ [k>=0?A[k]:{},old,v||{}].forEach(q=>['t','d','s','h'].forEach(f=>{if(q[f]!=null&&q[f]!=='')s[f]=q[f]}));if(k>=0)A.splice(k,1);if(p.lat!=null){s.lat=+p.lat;s.lon=+p.lon}
+ if(p.role==='inbox')p.role='wei';if(p.role==='anchor')unAnchor(p);p.attached=true;p.stageId=st.id;p.anchorId=st.placeId;p.manualMin=null;delete p.detachedFrom;p.attachedAt=p.attachedAt||Date.now();delete p.planned;if(p.tt){p.ttH=p.tt;delete p.tt}
+ l.stops=A.concat(s);zhSort(i,j);return s}
+// neuer Ort für einen Halt: gespeicherten nehmen, wenn es ihn schon gibt
+function htNew(v,i,j){const st=zhSt(i,j);const q=v.lat!=null?{lat:+v.lat,lon:+v.lon}:null;const ex=S.places.find(p=>p.role!=='anchor'&&plNorm(p.name)===plNorm(v.n)&&(!q||p.lat==null||hav(p,q)<5));if(ex)return ex;
+ if(v.nx&&v.nx.lat!=null){const p=newPlace(Object.assign({},v.nx,{name:v.n||v.nx.name}),'wei');if(p.country==='_ext')p.country=st.country;return p}
+ const p={id:uid(),name:String(v.n).slice(0,80),country:st.country,lat:q?q.lat:null,lon:q?q.lon:null,role:'wei',cats:[],note:'',links:{},added:Date.now()};if(v.ki)p.ai=1;if(v.tx)p.info={t:v.tx,src:'Claude',ts:Date.now()};if(v.web)p.links={'Website':v.web};S.places.push(p);return p}
+// ---------- Fahrten, auf denen ein Ort liegen kann ----------
+function htRides(id){const p=byId(id),k=p?exStageIdx(p):-1;if(k<0||p.lat==null)return [];const R=[],q=[+p.lat,+p.lon];const add=i=>{const st=S.stages[i];if(!st||st.gap)return;legsOf(st).forEach((l,j)=>{if(l.mode==='flight')return;const g=zhSeg(i,j),w=g&&zhPathOf(g);if(!w)return;const km=zhOn(w,q).km;if(km<=Math.max(30,cnKm(g.a,g.b)*.6))R.push({i,j,km})})};
+ add(k);const nx=rqNext(k);if(nx>=0)add(nx);return R.sort((a,b)=>a.km-b.km)}
+function htRide(id){const p=byId(id);if(!p)return;const R=htRides(id);if(!R.length)return toast('Zu dieser Etappe gibt es keine Fahrt, auf der der Ort liegt.');if(R.length===1)return htTo(id,R[0].i,R[0].j);UI.htR={id,R};
+ sheet(`<div class="sht">Auf welcher Fahrt?</div><div class="mut" style="margin:4px 0 12px">${esc(p.name)}</div><div class="card apc kcc"><div class="kcrs">${R.map((r,n)=>{const l=zhLeg(r.i,r.j),d=l.date?pd(l.date):stagesDated()[r.i].from;return `<div class="kcr">${kcRow(kcI(zhM(r.i,l)[0]),esc(htLab(r)),`${dl(d)} · ${zhKmT(r.km)}`,`data-a="htRd" data-n="${n}"`,undefined,'h')}</div>`}).join('')}</div></div>`);try{$('#sheet').classList.add('fpsh');shSize();shStack()}catch(e){}}
+function htTo(id,i,j){const u=htSnap(),p=byId(id),t=p.tt;if(!htPut(id,i,j))return;save();UI.keepY=true;render();htShow(id);htUndo(u,`${esc(p.name)} ist jetzt ein Halt auf ${esc(htLab(htOf(id)))}.${t&&t.status==='gebucht'?' Die gebuchte Anfahrt ruht.':''}`)}
+// wieder ein Ausflug ab Unterkunft
+function htEx(id){const p=byId(id),o=htOf(id);if(!p||!o)return;const u=htSnap();htDrop(id);save();UI.keepY=true;render();htShow(id);htUndo(u,`${esc(p.name)} ist jetzt ein Ausflug ab Unterkunft.`)}
+const htShow=id=>{const B=UI.shBack;while(B.length&&B[B.length-1].re.f==='placeSheet'&&B[B.length-1].re.a[0]===id)B.pop();rsReopen('placeSheet',[id])};
+// ---------- Seite eines Orts: Besuch unterwegs oder ab Unterkunft ----------
+function htPage(id){const p=byId(id),sh=$('#sheet'),k=p?exStageIdx(p):-1;if(!p||!sh||k<0||pState(p)!=='Eingeplant'||sh.querySelector('.htbs'))return;const o=htOf(id);const box=n=>[...sh.querySelectorAll(':scope .card.apc')].find(c=>((c.querySelector('.apt')||{}).textContent||'').trim()===n);
+ const pl=box('Planung')||box('Angaben');if(!pl)return;const at=pl.querySelector('.apr')||pl;const R=o?[1]:htRides(id);
+ const B=(v,t,on)=>`<button class="${on?'on n':''}" data-a="htBs" data-k="${esc(id)}" data-v="${v}" aria-pressed="${on}">${t}</button>`;const bs=R.length?`<div class="sggr tg htbs"><span class="k">Besuch</span><span class="tgs2">${B('h','unterwegs',!!o)}${B('a','ab Unterkunft',!o)}</span></div>`:'<i class="htbs" hidden></i>';
+ let nf=0;try{nf=mpAll().filter(m=>m.xid===id).length}catch(e){}const ft=sgGr('Fotos',nf?String(nf):'–',`data-a="mdOpen" data-k="${k}" data-x="${esc(id)}"`,!nf);
+ if(o){const s=o.s,e=`data-a="htEd" data-k="${esc(id)}"`;[...at.children].forEach(c=>{const t=((c.querySelector('.k')||c.querySelector('span')||c).textContent||'').trim();if(/^(Etappe|Tag|Uhrzeit)$/.test(t)||c.querySelector('[data-a=planDay]'))c.remove()});
+  at.insertAdjacentHTML('afterbegin',bs+sgGr('Fahrt',esc(htLab(o)),o.i==='P'?`data-a="place" data-k="${esc(o.j)}"`:`data-a="leg" data-k="${o.i}" data-j="${o.j}"`)+sgGr('Ankunft',s.t?esc(s.t):'–',e,!s.t)+sgGr('Dauer',s.d?`${s.d} Min.`:'–',e,!s.d)+(s.s?sgGr('Hinweis',esc(s.s),e):'')+ft);
+  const an=box('Anfahrt');if(an)an.remove();const hd=sh.querySelector('.shhead .pgh');if(hd){const w=document.createTreeWalker(hd,NodeFilter.SHOW_TEXT);let n,a=0;const L=[];while((n=w.nextNode()))L.push(n);L.forEach(n=>{if(n.nodeValue.trim()==='Ausflug'){n.nodeValue='Halt';a=1}else if(a===1&&/^\s*\d+ /.test(n.nodeValue)){n.nodeValue=htLab(o);a=2}})}}
+ else at.insertAdjacentHTML('afterbegin',bs),at.insertAdjacentHTML('beforeend',ft)}
+exPage=(f0=>function(id){const r=f0.apply(this,arguments);try{htPage(id)}catch(e){console.warn('Halt',e)}return r})(exPage);
+// Fahrzeit ab Unterkunft gilt nur für Ausflüge
+lvTxt=(f0=>function(p){return isHt(p)?'':f0.apply(this,arguments)})(lvTxt);
+// ---------- Unterwegs hinzufügen: Halt, Umstieg oder Station ----------
+function zhNeu(i,j){[i,j]=zhIJ(i,j);const r=(ic0,t,s,a,c)=>`<div class="kcr">${kcRow(kcI(ic0,c),t,s,a,undefined,'h')}</div>`,a=v=>`data-a="zhNw" data-i="${i}" data-j="${j}" data-v="${v}"`;
+ sheet(`<div class="sht">Unterwegs hinzufügen</div><div class="mut" style="margin:4px 0 12px">${esc(htLab({i,j}))}</div><div class="card apc kcc"><div class="kcrs">${r('pin','Halt','Ihr steigt aus und seht euch etwas an, mit eigener Seite und Fotos',a('h'),'zhi')}${i==='P'?'':r('refresh','Umstieg','Anderes Fahrzeug oder eigene Buchung, ergibt einen Teiltransfer',`data-a="legAdd" data-k="${i}"`)}${r('route','Station','Nur ein Punkt auf der Strecke, z. B. ein Bahnhof',a('s'))}</div></div>`);try{$('#sheet').classList.add('fpsh');shSize();shStack()}catch(e){}UI.shRe={f:'zhNeu',a:[i,j]}}
+// ---------- Route: Halte unter der Ankunft, zugeklappt ----------
+rgTr=(f0=>function(j,dir,a){const H=htIn(j);if(!H.length)return f0.apply(this,arguments);const h=f0.apply(this,arguments);const st=S.stages[j],L=legsOf(st),d=stagesDated()[j],l0=L[0],lab=String(trLabel(st,0)||'').replace(/\.\d+$/,''),pv=rqPrev(j);
+ const sk=(dir==='von'?'T:':'W:')+st.id,sub=[`${dl(l0.date?pd(l0.date):d.from)}${l0.dep?' '+esc(l0.dep):''}`,lab,htN(H.length),srPay(sk)].filter(Boolean).join(' · ');const h1=h.replace(/<small>[\s\S]*?<\/small>/,`<small>${sub}</small>`);if(dir!=='von')return h1;
+ const k='h:'+st.id,on=UI.rgO[k];const t=/<b>([\s\S]*?)<\/b>/.exec(h),nm=t?t[1]:rgModes(L);const pr=L.reduce((x,l)=>x+(eurOf(l)||0),0);
+ return `<div class="kcr">${kcRow(kcI(rgIcn(L)),nm,sub,`data-a="rgDd" data-k="${k}" aria-expanded="${!!on}"`,`${srB(sk)}${tdCh(on)}`,'h')}</div>${on?`<div class="tdsub">${H.map(({s,p})=>{let nf=0;try{nf=mpAll().filter(m=>m.xid===p.id).length}catch(e){}return `<div class="kcr">${kcRow(kcI('pin','zhi'),esc(p.name),[s.t?esc(s.t):'',s.d?`${s.d} Min.`:'',nf?`${nf} ${nf===1?'Foto':'Fotos'}`:'',srPay('P:'+p.id)].filter(Boolean).join(' · ')||'Halt',`data-a="place" data-k="${p.id}"`,`${exSt(p)==='ohne'?'':srB('P:'+p.id)}<span class="chev">${ic('chev',16)}</span>`,'h')}</div>`}).join('')}<div class="kcr">${kcRow(kcI(rgIcn(L)),'Fahrt',[esc(l0.op||l0.airline||''),pr>.5?eur(pr):''].filter(Boolean).join(' · ')||'Buchung, Preis und Dokumente',a||'data-a="none"',undefined,'h')}</div></div>`:''}`})(rgTr);
+// Zahlen und Listen „Ausflüge“: ohne Halte, die stehen bei der Fahrt
+rqInfo=(f0=>function(i){const r=f0.apply(this,arguments);try{const H=r.E.filter(e=>isHt(e.x));if(H.length){const O=htIn(i).map(o=>o.p.id);r.HT=H.sort((a,b)=>O.indexOf(a.x.id)-O.indexOf(b.x.id));r.E=r.E.filter(e=>!H.includes(e))}}catch(e){}return r})(rqInfo);
+// ---------- Fotos: Halte zuerst, in Fahrtreihenfolge ----------
+function htOrd(L){try{const x=L.find(e=>e.kind==='ex'&&isHt(e.x));if(!x)return L;const O=htIn(x.i).map(o=>o.p.id),v=e=>{const k=e.kind==='ex'?O.indexOf(e.x.id):-1;return k<0?999:k};const H=L.filter(e=>v(e)<999).sort((a,b)=>v(a)-v(b));return H.concat(L.filter(e=>v(e)===999))}catch(e){return L}}
+const htCap=()=>{try{document.querySelectorAll('#sheet .mpsc, #sheet .mpgs').forEach(c=>{const B=[...c.children].filter(e=>e.dataset&&e.dataset.x||e.querySelector&&e.querySelector(':scope>[data-x]')),id=e=>e.dataset.x||e.querySelector('[data-x]').dataset.x;const H=B.filter(e=>isHt(byId(id(e))));if(!H.length||c.querySelector(':scope>.htcp'))return;const st=S.stages[exStageIdx(byId(id(H[0])))];const cap=t=>{const d=document.createElement('div');d.className='mpcap htcp';d.textContent=t;return d};const old=c.querySelector(':scope>.mpcap');if(old&&old.nextElementSibling===H[0])old.remove();H[0].before(cap('Unterwegs nach '+pname(st)));H[H.length-1].after(cap('Vor Ort'))})}catch(e){}};
+['mvSheet'].forEach(n=>{const f0=window[n];if(typeof f0==='function')window[n]=function(){const r=f0.apply(this,arguments);htCap();return r}});
+// Foto vom Fahrtag: Halt in der Nähe, ohne Ort der Halt zur passenden Uhrzeit
+shSuggest=(f0=>function(it){const r=f0.apply(this,arguments);try{if(!it||!it.ts&&it.lat==null)return r;const dt=it.ts?new Date(it.ts):null,D=dt?iso(dt):null,mi=dt?dt.getHours()*60+dt.getMinutes():0;let b=null;
+  htEach(o=>{const p=byId(o.s.pid);if(!p||D&&o.s.pd!==D)return;if(it.lat!=null){if(p.lat==null)return;const km=hav({lat:it.lat,lon:it.lon},p);if(km<=(D?5:2)&&(!b||km<b.km))b={p,km,why:D?'Zeit + Ort':'Ort'}}else{const t=zhMin(o.s.t);if(t==null)return;if(mi>=t-10&&mi<=t+(o.s.d||30)+15&&!b)b={p,km:null,why:'Zeit'}}});
+  if(b&&!(r&&r.tgt&&r.tgt.xid&&r.tgt.xid!=='_tr'&&r.km!=null&&b.km!=null&&r.km<b.km))return {tgt:{sid:b.p.stageId,xid:b.p.id},why:b.why,km:b.km}}catch(e){}return r})(shSuggest);
+// ---------- Durchreise (Etappe ohne Nacht) in einen Halt umwandeln ----------
+const htGr=l=>l&&l.mode!=='flight';
+// zwei Fahrten zu einer: gleiches Verkehrsmittel, je eine Teilstrecke
+function htJoin(a,b){const o=Object.assign({},a),J=(x,y,s)=>[...new Set([x,y].map(v=>String(v||'').trim()).filter(Boolean))].join(s);const ea=eurOf(a),eb=eurOf(b),za=ea==null||ea<.05,zb=eb==null||eb<.05;
+ if(!zb&&za)['cost','cur','fxRate','costEst'].forEach(k=>{if(b[k]!=null)o[k]=b[k];else delete o[k]});else if(!za&&!zb){const same=(a.cur||'EUR')===(b.cur||'EUR');const n=same?numOf(a.cost)+numOf(b.cost):ea+eb;o.cost=(Math.round(n*100)/100).toLocaleString('de-DE');o.cur=same?a.cur:'EUR';if(!same)delete o.fxRate;if(a.costEst||b.costEst)o.costEst=1}else if(za)['cost','costEst'].forEach(k=>delete o[k]);
+ o.status=a.status==='gebucht'&&b.status==='gebucht'?'gebucht':legNb(a)&&legNb(b)?a.status:a.status==='gebucht'||b.status==='gebucht'?(legNb(a)||legNb(b)?'gebucht':'offen'):a.status||'offen';o.paid=(a.status!=='gebucht'||a.paid===true)&&(b.status!=='gebucht'||b.paid===true)&&o.status==='gebucht';
+ o.op=J(a.op,b.op,' / ')||null;o.code=J(a.code,b.code,', ')||null;o.note=J(a.note,b.note,'\n')||null;o.dep=a.dep||null;o.arr=b.arr||null;['to','toLL'].forEach(k=>{if(b[k]!=null)o[k]=b[k];else delete o[k]});['dur','conn','connSel','kts','prh','ki','zv','src'].forEach(k=>delete o[k]);const st=zhL(a).concat(zhL(b));if(st.length)o.stops=st;else delete o.stops;Object.keys(o).forEach(k=>{if(o[k]==null)delete o[k]});return o}
+function htPlan(i){const P=S.stages[i],nx=rqNext(i);if(!P||P.gap||nx<0)return null;const H=S.stages[nx],A=legsOf(P),B=legsOf(H),pl=byId(P.placeId);if(!pl)return null;const one=A.length===1&&B.length===1&&A[0].mode===B[0].mode&&htGr(A[0]);const ok=one||A.some(htGr)||B.some(htGr);if(!ok)return null;
+ return {P,H,nx,pl,one,A,B,X:exOf(i).filter(p=>!isHt(p)),l:one?htJoin(A[0],B[0]):null}}
+function htConv(i){const Q=htPlan(i);if(!Q)return toast('Nach dieser Etappe kommt keine Fahrt, auf der sie ein Halt sein könnte.');const no=stageNo(),pv=rqPrev(i),st=Q.P,n=st.nights||0;const bk=st.stay&&st.stay.status==='gebucht'&&n>0;
+ const r=(ic0,t,s,c)=>`<div class="kcr">${kcRow(kcI(ic0,c),t,s,'data-a="none"','','h')}</div>`,C=(t,h)=>kcCard(t,'',`<div class="kcrs">${h}</div>`);const lb=String(trLabel(st,0)||'').replace(/\.\d+$/,''),fr=pv>=0?pname(S.stages[pv]):'zu Hause';
+ const X=htSeq(Q),l=Q.l;UI.htC=st.id;const W=[pv>=0?stageLL(pv):null,...X.map(p=>p.lat!=null?[+p.lat,+p.lon]:null),stageLL(Q.nx)],wy=n=>{const a=W[n],q=W[n+1],b=W[n+2];if(!okLL(a)||!okLL(q)||!okLL(b))return '';const u=cnKm(a,q)+cnKm(q,b)-cnKm(a,b);return u>20?`rund ${Math.round(u/5)*5} km Umweg in Luftlinie`:''};
+ sheet(`<div class="sht">In einen Halt umwandeln</div><div class="mut" style="margin:4px 0 12px">${esc(Q.pl.name)} · Etappe ${no[st.id]} · ${n?nN(n):'ohne Übernachtung'}</div>${C(Q.one?'Eine Fahrt statt zwei':'Fahrt',r(zhM(0,Q.one?l:Q.B[0])[0],`${esc(fr)} → ${esc(pname(Q.H))}`,Q.one?[lb,l.cost?esc(cost$(l)):'',l.status==='gebucht'?'gebucht':'',esc(l.op||'')].filter(Boolean).join(' · '):`${lb} · ${Q.A.length+Q.B.length} Teiltransfers, weil Fahrzeug oder Buchung wechselt`))}${C('Halte in dieser Reihenfolge',X.map((p,n)=>r('pin',esc(p.name),[p===Q.pl?`bisher Etappe ${no[st.id]}`:`bisher Ausflug ${excNo(p)}`,wy(n)].filter(Boolean).join(' · '),'zhi')).join(''))}${C('Das ändert sich',(n?r('bed',`${nN(n)} ${n===1?'entfällt':'entfallen'}`,bk?'Die Unterkunft ist gebucht, bitte zuerst dort entfernen':'Die Reise wird kürzer'):'')+r('route',`${esc(pname(Q.H))} wird Etappe ${no[st.id]}`,'Alle Etappen danach rücken eine Nummer auf')+r('img','Fotos, Dokumente, Kosten','wandern mit zum Halt oder zur Fahrt'))}${btns(`<button class="btn p" style="flex:1" data-a="htGo"${bk?' disabled':''}>Umwandeln</button>`,'<button class="btn" data-a="shBack">Abbrechen</button>')}`)}
+function htSeq(Q){const pv=rqPrev(S.stages.indexOf(Q.P)),a=pv>=0?stageLL(pv):null,b=stageLL(Q.nx),L=[Q.pl].concat(Q.X);if(!okLL(a)||!okLL(b)||L.some(p=>p.lat==null))return L;const v=new Map(L.map((p,n)=>[p,zhOn([a,[+Q.pl.lat,+Q.pl.lon],b],[+p.lat,+p.lon]).n+n*1e-6]));return L.sort((x,y)=>v.get(x)-v.get(y))}
+function htConvDo(){const i=srIx(UI.htC),Q=htPlan(i);if(!Q){closeSheet();return}const u=htSnap(),P=Q.P,hid=Q.H.id,seq=htSeq(Q).map(p=>p.id),l=Q.l,A=Q.A,B=Q.B;let pl=Q.pl;
+ const h0=UI.trHold;UI.trHold=true;let ok;try{ok=tryStages(c=>{c.splice(i,1)},[],'Umwandeln in einen Halt')}finally{UI.trHold=h0}if(!ok){closeSheet();return}
+ const H=S.stages.find(s=>s.id===hid),nx=S.stages.indexOf(H);
+ if(S.stages.some(s=>s.placeId===pl.id)){const c=Object.assign(JSON.parse(JSON.stringify(pl)),{id:uid(),role:'wei'});delete c.pid;delete c.prio;delete c.baseAnchor;S.places.push(c);seq[seq.indexOf(pl.id)]=c.id;pl=c}else unAnchor(pl);
+ let j=0;if(Q.one)H.legs=[l];else{const a=A[A.length-1],b=B[0],ll=pl.lat!=null?{lat:+pl.lat,lon:+pl.lon}:null;if(a){a.to=a.to||pl.name;if(!a.toLL&&ll)a.toLL=ll}if(b){b.from=b.from||pl.name;if(!b.fromLL&&ll)b.fromLL=ll}H.legs=A.concat(B);j=htGr(B[0])?A.length:H.legs.findIndex(htGr)}syncMode(H);
+ // alles, was an der Etappe hing
+ (S.media||[]).forEach(m=>{if(m.sid!==P.id)return;m.sid=hid;if(!m.xid)m.xid=pl.id});rsL().forEach(f=>{if(f.sid===P.id)f.sid=hid});const add=(o,k,v)=>{if(Array.isArray(v)&&v.length)o[k]=[...new Set([...(o[k]||[]),...v])]};add(H,'trAtt',P.trAtt);add(pl,'att',P.stay&&P.stay.att);if(P.album){if(!H.album)H.album=P.album}
+ if(S.filmTx&&S.filmTx['st:'+P.id]&&!S.filmTx['ex:'+pl.id]){S.filmTx['ex:'+pl.id]=S.filmTx['st:'+P.id]}
+ seq.forEach(id=>htPut(id,nx,j));
+ // Reihenfolge aus der Vorschau, außer alle haben eine Uhrzeit
+ const L=H.legs[j],S1=zhL(L);if(!S1.every(s=>zhMin(s.t)!=null)&&S1.every(s=>s.pid))L.stops=seq.map(id=>S1.find(s=>s.pid===id)).filter(Boolean);
+ save();UI.htC=null;closeSheet();UI.stack=UI.stack.filter(x=>x.k!=='stage'||S.stages.some(s=>s.id===x.id));if(typeof RBQ!=='undefined'&&RBQ.id===P.id)RBQ.id=hid;UI.rgO['h:'+hid]=1;UI.keepY=true;render();navFix();const n=zhL(H.legs[j]).length;htUndo(u,`${esc(pl.name)} ist jetzt ein Halt auf ${esc(htLab({i:nx,j}))}.`,9000)}
+// ---------- Etappe hinzufügen mit 0 Nächten: gleich als Halt auf der Fahrt ----------
+stageAddDo=(f0=>function(){const Z=UI.sa;if(!Z||!Z.pid||Z.nights!==0)return f0.apply(this,arguments);const p=byId(Z.pid),af=+($('#saAfter')?.value??Z.after);let nx=-1;for(let k=af+1;k<S.stages.length;k++)if(!S.stages[k].gap){nx=k;break}const G=nx<0?[]:legsOf(S.stages[nx]).map((l,j)=>({l,j})).filter(o=>htGr(o.l)).map(o=>{const g=zhSeg(nx,o.j),w=g&&zhPathOf(g);return {j:o.j,km:w&&p.lat!=null?zhOn(w,[+p.lat,+p.lon]).km:1e9}}).sort((a,b)=>a.km-b.km);
+ if(!G.length)return toast('Ein Halt braucht eine Fahrt zur nächsten Etappe, die gibt es an dieser Stelle nicht. Mit mindestens einer Nacht wird es eine Etappe.',7000);const u=htSnap();htPut(p.id,nx,G[0].j);UI.sa=null;save();closeSheet();if(typeof RBQ!=='undefined')RBQ.id=S.stages[nx].id;UI.rgO['h:'+S.stages[nx].id]=1;render();htUndo(u,`${esc(p.name)} ist jetzt ein Halt auf ${esc(htLab({i:nx,j:G[0].j}))}.`,7000)})(stageAddDo);
+const htRow=i=>rgR('pin','In einen Halt umwandeln','Durchreise ohne Übernachtung',htPlan(i)?`data-a="htCv" data-k="${i}"`:`data-a="stDates" data-k="${i}"`).replace(kcI('pin'),kcI('pin','zhi'));
+Object.assign(window.KIA=window.KIA||{},{htBs:el=>{const o=htOf(el.dataset.k);if(el.dataset.v==='h'&&!o)htRide(el.dataset.k);else if(el.dataset.v==='a'&&o)htEx(el.dataset.k)},htRd:el=>{const R=UI.htR,r=R&&R.R[+el.dataset.n];if(r)htTo(R.id,r.i,r.j)},htEd:el=>{const o=htOf(el.dataset.k);if(o)zhEd(o.i,o.j,o.n)},htCv:el=>htConv(+el.dataset.k),htGo:()=>htConvDo(),
+ zhNw:el=>zhSuche(...zhIJ(el.dataset.i,el.dataset.j),'new',el.dataset.v)});
+// ---------- Reisefilm: Die Fahrt führt über die Halte, dort hält das Fahrzeug und zeigt die Fotos des Halts ----------
+function htSeg(st){try{const i=S.stages.indexOf(st);return !!st&&legsOf(st).length===1&&legsOf(st)[0].mode!=='flight'&&htIn(i).some(o=>o.p.lat!=null)}catch(e){return false}}
+const htMd=(st,id)=>mdOf(st.id,id).filter(m=>m.film!==false);
+const htPh=st=>{const i=S.stages.indexOf(st);return i<0?[]:htIn(i).map(o=>({id:o.p.id,n:o.p.name,M:htMd(st,o.p.id)}))};
+fsSegs=(f0=>function(i,pi){const r=f0.apply(this,arguments);try{const st=S.stages[i];if(!st||pi!==i-1||fmMain()&&!htSeg(st))return r;const H=htIn(i).filter(o=>o.p.lat!=null);if(!H.length)return r;let G=r;if(!G){if(!htSeg(st))return r;G=trSegs(i).map(g=>({a:g.a,b:g.b,m:fsMode(g.mode),guess:g.guess}))}if(G.length!==legsOf(st).length)return r;
+ const R=[];G.forEach((g,j)=>{let a=g.a;H.filter(o=>o.j===j).forEach(o=>{const q=[+o.p.lat,+o.p.lon];if(cnKm(a,q)<.3||cnKm(q,g.b)<.3)return;R.push({a,b:q,m:g.m,guess:false,ht:o.p.id});a=q});R.push({a,b:g.b,m:g.m,guess:g.guess})});return R.length>1?R:r}catch(e){console.warn('Film-Halte',e);return r}})(fsSegs);
+// Zeitanteile fest aus der Planung, damit Halt im Zeitplan und Halt auf der Karte zusammenpassen
+fsPlanT=(f0=>function(i,mv0){const r=f0.apply(this,arguments);try{const T=FTIME[i],G=fsSegs(i,i-1);if(T&&G&&G.some(g=>g.ht)){if(htSeg(S.stages[i])){const w=G.map(g=>cnKm(g.a,g.b)),q=w.reduce((a,b)=>a+b,0)||1,v=w.map(x=>Math.max(x/q,.14)),z=v.reduce((a,b)=>a+b,0);T.hs=v.map(x=>x/z);T.mv=mv0*1.1+(G.length-1)*(T.pz||0);return T.mv}const d=G.map(g=>okLL(g.a)&&okLL(g.b)?cnKm(g.a,g.b)*(rgGround(g.m)?1.3:1):0),tot=d.reduce((a,b)=>a+b,0)||1,L=d.map(x=>x/tot),sh=L.map(x=>x<.3),mv=T.mv-(G.length-1)*(T.pz||0),lt=Math.max(mv-sh.filter(Boolean).length*T.ts,mv*.3),ll=L.reduce((a,x,j)=>a+(sh[j]?0:x),0)||1,t=L.map((x,j)=>sh[j]?T.ts:lt*x/ll),tt=t.reduce((a,b)=>a+b,0)||1;T.hs=t.map(x=>x/tt)}else if(T)delete T.hs}catch(e){}return r})(fsPlanT);
+fsShares=(f0=>function(S0){const T=FTIME&&S0&&S0.i!=null?FTIME[S0.i]:null;return T&&T.hs&&T.hs.length===S0.length?T.hs.slice():f0.apply(this,arguments)})(fsShares);
+filmTrOn=(f0=>function(st){if(f0.apply(this,arguments))return true;if(!st||filmCfg().tr[st.id]===0)return false;return htPh(st).some(h=>h.M.length>0)})(filmTrOn);
+// ohne eigene Abschnitte (nur Hauptstrecke, Lücke davor): Fotos der Halte laufen mit den Fahrtfotos
+function htFlat(st){const i=S.stages.indexOf(st);let G=null;try{G=fsSegs(i,i-1)}catch(e){}return htPh(st).filter(h=>!(G&&G.some(g=>g.ht===h.id))).flatMap(h=>h.M)}
+filmTrFin=(f0=>function(o){try{if(o&&o.t==='tr'&&!o.hm&&!o.ex&&o.prev===o.i-1){const G=fsSegs(o.i,o.prev);if(G&&G.some(g=>g.ht)){o.htp=htPh(S.stages[o.i]);o.qk=null}}}catch(e){}return f0.apply(this,arguments)})(filmTrFin);
+filmTrQ=(f0=>function(x){if(x.qk||!x.htp)return f0.apply(this,arguments);const T=FTIME[x.i],G=fsSegs(x.i,x.i-1);if(!T||!T.hs||!G||G.length!==T.hs.length){if(!x.phr){x.phr=x.ph;x.ph=x.ph.concat(x.htp.flatMap(h=>h.M).filter(m=>!x.ph.includes(m)))}return f0.apply(this,arguments)}
+ const n=G.length,mv=x.mv,hold=x.hold||2,pf=Math.min(.3/(n-1),(T.pz||0)/Math.max(1e-6,T.mv)),run=1-(n-1)*pf,K=[[0,0,'l']],ps=x.ps=[],own=x.phr||x.ph,N=own.length,sOf=k=>N===1?.5:.12+.76*k/(N-1),dOf=m=>m.k==='v'?mdLen(m)+1.1:hold;x.hh=[];let t=0,q=0,acc=0,k0=0;
+ const put=(m,s,c,i,nn,hj)=>{const d=dOf(m),P={m,s,t0:c,t1:c+d,i,n:nn};if(hj!=null)P.hj=hj;if(m.k==='v'){P.v=1;P.va=c+.5;P.vb=P.va+mdLen(m)}ps.push(P);return c+d};
+ for(let j=0;j<n;j++){acc+=T.hs[j]*run;const to=j===n-1?1:acc,M=[];while(k0<N&&(sOf(k0)<=to||j===n-1)){M.push([own[k0],sOf(k0)]);k0++}
+  const need=M.reduce((a,m)=>a+dOf(m[0]),0),T0=Math.max(mv*(to-q),.4,need?need+.4:0);let c=t+.1;M.forEach(([m,s])=>{c=put(m,s,c,0,1)});t+=T0;K.push([t,to,'e']);q=to;
+  if(j<n-1){const h=G[j].ht?x.htp.find(o=>o.id===G[j].ht):null,t0=t;if(h&&h.M.length){let u=t+.12;h.M.forEach((m,i)=>{u=put(m,to,u,i,h.M.length,j)});t=u+.15}else t+=Math.max(T.pz||0,h?1.2:0);acc+=pf;K.push([t,acc,'l']);q=acc;if(h)x.hh.push({n:h.n,t0:t0-.35,t1:t})}}
+ // alle Fotos der Szene in x.ph, damit der Film sie vorlädt und zählt
+ x.phr=own;x.ph=own.concat(x.htp.flatMap(h=>h.M).filter(m=>!own.includes(m)));return x.qk=K})(filmTrQ);
+// Fotos stehen genau am Halt: Lage auf dem Weg aus der gezeichneten Strecke
+fTrPhotos=(f0=>function(g,W,H,x,K,t,an,C){try{const S0=x&&x.hh&&x.ps&&FSEG&&C&&C.route&&FSEG[C.route.indexOf(x.i)];if(S0)x.ps.forEach(P=>{if(P.hj!=null&&S0[P.hj])P.s=S0[P.hj].s1})}catch(e){}return f0.apply(this,arguments)})(fTrPhotos);
+// Bildunterschrift während des Halts
+let HTC=null;const htWr=f0=>function(g,W,H,x,p){HTC=x&&x.hh?{x,t:p*x.dur-(x.lead||.7)}:null;return f0.apply(this,arguments)};f2Tr=htWr(f2Tr);f3Tr=htWr(f3Tr);
+function htCapt(x){if(!HTC||HTC.x!==x||!x.hh)return null;const h=x.hh.find(o=>HTC.t>=o.t0&&HTC.t<o.t1);return h?[h.n,'Halt'+(x.sub?' · '+String(x.sub).split(' · ').pop():'')]:null}
+filmExList=(f0=>function(d,st){const r=f0.apply(this,arguments);if(!r||!filmTrOn(st))return r;const L=r.list.filter(e=>!htOf(e.id));return L.length===r.list.length?r:L.length?Object.assign(r,{list:L,pts:[r.pts[0]].concat(L.map(e=>e.ll))}):null})(filmExList);
+// ---------- Claude-Chat: Vorschlag als Halt übernehmen ----------
+aiDoAct=(f0=>async function(a){const ok=await f0.apply(this,arguments);try{if(ok&&a&&a.type==='addEx'&&a.halt){const st=S.stages[a.stage];const p=S.places.filter(p=>plNorm(p.name)===plNorm(a.name)&&(!st||p.stageId===st.id)).sort((x,y)=>(y.added||0)-(x.added||0))[0];if(p){const i=exStageIdx(p),R=htRides(p.id).filter(r=>r.i===i);const L=i>=0?legsOf(S.stages[i]):[],j=R.length?R[0].j:L.findIndex(l=>l.mode!=='flight');if(i>=0&&j>=0){htPut(p.id,i,j,a.time?{t:a.time}:{});save();UI.keepY=true;render()}}}}catch(e){console.warn('Halt',e)}return ok})(aiDoAct);
+// Seite „Ausflüge“ einer Etappe: nur Ausflüge, die Halte stehen bei „Ankommen“
+let HT_NO=0;const htNo=f0=>function(){HT_NO++;try{return f0.apply(this,arguments)}finally{HT_NO--}};exDays=htNo(exDays);exHead=htNo(exHead);
+excursionsSt=(f0=>function(i){const R=f0.apply(this,arguments);if(HT_NO)return R.filter(o=>!isHt(o.p));if(!R.some(o=>isHt(o.p)))return R;const O=htIn(i).map(o=>o.p.id),v=o=>{const k=O.indexOf(o.p.id);return k<0?999:k};return R.map((o,n)=>[o,n]).sort((a,b)=>v(a[0])-v(b[0])||a[1]-b[1]).map(x=>x[0])})(excursionsSt);
+// Tage einer Etappe: Halte am Ankunftstag, gleich nach der Fahrt
+sgDayPlan=(f0=>function(i){const h=f0.apply(this,arguments);try{const H=htIn(i);if(!H.length)return h;const t=document.createElement('template');t.innerHTML=h;const z=t.content.querySelector('.sgdz .rqsec0'),r=z&&(z.querySelector(':scope>[data-t=t]')||null);if(!z)return h;const d=document.createElement('div');d.innerHTML=H.map(({s,p})=>rqRow({icn:'pin',t:esc(p.name),s:['Halt',s.t?esc(s.t):'',s.d?`${s.d} Min.`:''].filter(Boolean).join(' · '),a:`data-a="place" data-k="${p.id}"`})).join('');const L=[...d.children];if(r)r.after(...L);else z.prepend(...L);return t.innerHTML}catch(e){console.warn('Halt',e);return h}})(sgDayPlan);
+// Karten: Weg über die Halte, sobald alle Stücke geladen sind; ohne Straße (Boot, Zug ohne Weg) gerade von Halt zu Halt
+function htVia(i,g){try{if(i==null||!g||g.mode==='flight'||g.guess)return null;const A=zhL(zhLeg(i,g.j)).filter(s=>s.lat!=null);if(!A.length)return null;let b=null;try{b=rdPath(g.a,g.b,g.mode,g.guess)}catch(e){}const V=zhVia(i,g.j,{a:g.a,b:g.b,mode:g.mode},b);if(V&&V.ok)return {p:V.p,I:V.I};if(!V||V.w)return null;return b?null:{p:[g.a,...A.map(s=>[+s.lat,+s.lon]),g.b],I:null}}catch(e){return null}}
+// „3 Halte · 5 Ausflüge“
+function exCnt(L){const h=L.filter(isHt).length,e=L.length-h;return [h?htN(h):'',e?`${e} ${e===1?'Ausflug':'Ausflüge'}`:''].filter(Boolean).join(' · ')}
 // ==== /MODUL ui99.js ====
 // ---------- Start ----------
 applyTheme();
