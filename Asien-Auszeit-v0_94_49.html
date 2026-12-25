@@ -3581,6 +3581,16 @@ body.cndet #sheet .mapnav .mnc{display:none}body.cndet .cnstrip,body.cndet .cnlg
 .cdl{display:flex;align-items:center;gap:9px;width:100%;min-height:42px;border:0;border-top:1px solid var(--line2);background:none;font-family:inherit;font-size:max(8px,calc(13px - var(--fsd,0px)));font-weight:500;color:var(--ink);text-decoration:none;text-align:left;padding:0}.cdl span{flex:1;min-width:0;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}.cdl svg{flex:none;color:var(--ink2)}.cdx>.cdf+.cdl,.cdx>.cdo+.cdl{margin-top:6px}.cdl:last-child{margin-bottom:-4px}
 .cdh{padding:2px 16px 13px}.cdh>div{display:flex;gap:10px;font-size:max(8px,calc(13px - var(--fsd,0px)));line-height:1.45;padding:6px 0;color:var(--ink)}.cdh svg{flex:none;margin-top:2px;color:var(--ink2)}.cdh .wn svg,.cdh .wn{color:var(--warn)}.cdh .ki svg{color:var(--ki)}
 .cdok{flex:1;display:inline-flex;align-items:center;justify-content:center;gap:7px;font-size:max(8px,calc(13px - var(--fsd,0px)));font-weight:600;color:var(--ok)}
+
+/* 0.94_49 Teilstrecken durchklicken */
+.cngh{display:none!important}.cnlg[hidden]{display:none}
+.cnst{display:flex;align-items:stretch;margin:9px -14px 0;border-top:1px solid var(--line2)}.cnst+.cnf{margin-top:0}.cnst button{border:0;background:none;font-family:inherit;color:var(--ink2);display:flex;align-items:center;justify-content:center;flex:none;width:46px;min-height:50px;padding:0}.cnst button.m{flex:1;min-width:0;width:auto;gap:9px;text-align:center;color:var(--ink);border:solid var(--line2);border-width:0 1px;padding:0 8px}
+.cnst .m>span{min-width:0;display:block}.cnst b,.cnst small{display:block;white-space:nowrap;overflow:hidden;text-overflow:ellipsis;font-size:max(8px,calc(12px - var(--fsd,0px)));line-height:1.4}.cnst b{font-weight:600}.cnst small{color:var(--ink2)}.cnst .m i{flex:none;width:24px;height:24px;border-radius:50%;background:var(--cc);color:var(--ct);display:flex;align-items:center;justify-content:center}
+
+/* 0.94_49 To-dos: Buchungen nach Art */
+.tdbk{display:flex;gap:3px;margin:12px 14px;padding:3px;border-radius:12px;background:var(--fbg);overflow-x:auto;scrollbar-width:none}.tdbk::-webkit-scrollbar{display:none}
+.tdbk button{flex:1 0 auto;min-width:44px;display:flex;flex-direction:column;align-items:center;gap:2px;padding:7px 7px 6px;border:0;border-radius:9px;background:none;font-family:inherit;font-size:max(8px,calc(12px - var(--fsd,0px)));font-weight:500;line-height:1.25;color:var(--ink2);white-space:nowrap}.tdbk button>span{display:inline-flex;align-items:center;gap:4px}.tdbk b{font-size:max(8px,calc(13px - var(--fsd,0px)));font-weight:600}.tdbk button.on{background:var(--fon);color:var(--ink);box-shadow:0 1px 2px rgba(0,0,0,.16)}
+.kcc>.apl+.tdbk+.kcrs{border-top:1px solid var(--line2)}
 /* ==== /CSS x99.css ==== */
 </style></head><body>
 <main id="main"></main>
@@ -4484,8 +4494,9 @@ function prCands(c){const out=[];S.stages.forEach((st,i)=>{if(st.gap||st.country
    Etappen-Assistent, KI-Zentrale. Arbeitet mit denselben Reisedaten wie 0.81.
    Vor der ersten Änderung eines Tages wird eine Tagessicherung angelegt.
    ====================================================== */
-const APP_VERSION='0.94_48';
+const APP_VERSION='0.94_49';
 const CHANGELOG=[
+ {v:'0.94_49',d:'25.12.2026',items:['Transfer auf der Karte: jede Teilstrecke hat eine eigene Farbstufe. Teilen sich zwei Teilstrecken eine Straße, laufen die Linien nebeneinander','Teilstrecken durchklicken: Mit den Pfeilen in der Karte unten geht es von der ganzen Strecke zu T14.1, T14.2 und so weiter, die Karte zoomt mit','Umstiegsorte werden richtig zugeordnet. Bisher konnte statt „Hat Yai Busbahnhof“ ein anderer Bahnhof an der Strecke genommen werden, dadurch erschien eine gepunktete Lücke','Die Legende erscheint nur noch, wenn Boot, Flug oder eine fehlende Verbindung dabei ist','To-dos: Buchungen lassen sich mit Reitern nach Art zeigen (Alle, Unterkunft, Auto, Bus, Boot …)','„Angaben ergänzen“ ist gelb wie alles, was noch offen ist']},
  {v:'0.94_48',d:'25.12.2026',items:['Transfer auf der Karte: jede Teilstrecke ist einzeln zu sehen, mit Nummer und Symbol (T14.1, T14.2 …), bei eurem Transfer und bei jedem Vorschlag','Umstiegsorte werden auch bei Fahrten über eine Grenze gefunden. Bisher fielen Orte im Startland weg und der Zubringer fehlte','Karussell auf der Karte: „Details“ öffnet Teilstrecken mit Preis, Zeit, Angeboten, Links und Hinweisen. Antippen einer Teilstrecke zeigt sie groß auf der Karte','Der Straßenverlauf folgt beim Heranzoomen den Straßen, auch auf kurzen Wegen in der Stadt']},
  {v:'0.94_47',d:'25.12.2026',items:['Foto übersetzen: „Neues Foto“, „Galerie“ und „Nochmal lesen“ stehen direkt unter den Reitern. Nochmal lesen nimmt nur den Teil mit Text, dafür größer','Das Bild sitzt in einem Rahmen mit Platz für die Nummern. Antippen einer Nummer oder des Texts markiert die übersetzte Stelle und zeigt die Übersetzung darunter','Positionen sind genauer: Claude nennt sie in Bildpunkten, danach rückt die App sie auf die wirklichen Textzeilen']},
  {v:'0.94_46',d:'25.12.2026',items:['Abgleich: Bei geöffneter App schaut sie alle 30 Sekunden nach Änderungen der anderen Geräte','Foto übersetzen: Der deutsche Text steht immer ganz da, der Originaltext ist gekürzt und klappt beim Antippen auf']},
@@ -14257,9 +14268,9 @@ function rdSum(list){let km=0,t=0,ok=true,ferry=false;list.forEach(x=>{if(!x){ok
 let RD_GAP=1100;const RDQ=new Map();let RD_RUN=false,RD_BACK=0,RD_N=0,RD_ALL=0,RD_T=null;
 function rdWant(a,b,mode){const key=rgKey(a,b);if(RDQ.has(key))return;RDQ.set(key,{a,b,m:mode==='bus'?'bus':'car',key});RD_ALL++;clearTimeout(RD_T);RD_T=setTimeout(rdPump,400)}
 async function rdPump(){if(RD_RUN||!RDQ.size)return;if(Date.now()<RD_BACK||navigator.onLine===false){clearTimeout(RD_T);RD_T=setTimeout(rdPump,Math.max(5000,RD_BACK-Date.now()));return}
- if(UI.mrB||UI.rgBusy||(UI.film&&UI.film.run)||document.hidden){clearTimeout(RD_T);RD_T=setTimeout(rdPump,4000);return}
+ if(UI.mrB||CNFQ.size||UI.rgBusy||(UI.film&&UI.film.run)||document.hidden){clearTimeout(RD_T);RD_T=setTimeout(rdPump,4000);return}
  RD_RUN=true;let err=0,since=0;rdChip();
- try{while(RDQ.size){if(UI.mrB||UI.rgBusy||(UI.film&&UI.film.run))break;const [key,L]=RDQ.entries().next().value;
+ try{while(RDQ.size){if(UI.mrB||CNFQ.size||UI.rgBusy||(UI.film&&UI.film.run))break;const [key,L]=RDQ.entries().next().value;
    try{await rgFetch(L);const r=rgAll()[key];if(r&&((r.p&&r.t==null)||(r.v||0)<3)){r.tq=3;rgSave()}RDQ.delete(key);RD_N++;since++;err=0}
    catch(e){err++;if(err>=3||navigator.onLine===false){RD_BACK=Date.now()+120000;break}}
    rdChip();if(since>=8){since=0;rdRedraw(false)}await new Promise(r=>setTimeout(r,RD_GAP))}}
@@ -18752,11 +18763,17 @@ function tdRow(x){let h;if(x.k==='chk'){const o=x.o;const s=tdSub(o);const lo=o.
 const tdAiRow=x=>{const no=stageNo();const st=x.sid?S.stages.find(s=>s.id===x.sid):null;const lv=KC_LV[x.level]||KC_LV.warnung;return `<div class="row tdr">${kcRow(kcI(lv[1],lv[2]),esc(x.title),[lv[0],st?`Etappe ${no[st.id]} ${esc(pname(st))}`:''].filter(Boolean).join(' · '),`data-a="tdAi" data-k="${x.k}"`,undefined,'h')}</div>`};
 // Karte mit den ersten Zeilen, der Rest auf Antippen
 function tdCard(t,L,k,lim,row,r){if(!L.length)return '';const all=(UI.tdX||{})[k]||L.length<=lim+1;return kcCard(t,r||tdNum(L.length),`<div class="kcrs tdl">${(all?L:L.slice(0,lim)).map(row||tdRow).join('')}</div>${all?'':`<button class="kcall p" data-a="tdMore" data-k="${k}">Alle ${L.length} zeigen</button>`}`)}
+// Buchungen: Reiter je Art (nur was offen ist), Standard ist „Alle“
+const TD_BK=[['stay','Unterkunft','bed'],['car','Auto'],['bus','Bus'],['train','Zug'],['flight','Flug'],['boat','Boot']];
+const tdBkOf=x=>{if(x.k==='stay')return 'stay';const st=S.stages[x.i],l=st&&legsOf(st)[x.j],m=l&&l.mode||'car';return TD_BK.some(t=>t[0]===m)?m:'car'};
+function tdBook(t,L){const N={};L.forEach(x=>{const k=tdBkOf(x);N[k]=(N[k]||0)+1});const T=TD_BK.filter(b=>N[b[0]]);const on=T.some(b=>b[0]===UI.tdBk)?UI.tdBk:'';if(T.length<2)return tdCard(t,L,'book',2);
+ const b=(k,l,icn,n)=>`<button class="${on===k?'on':''}" data-a="tdBk" data-k="${k}" role="tab" aria-selected="${on===k}"><span>${ic(icn,16,2)}<b class="num">${n}</b></span>${l}</button>`;
+ const h=tdCard(t,on?L.filter(x=>tdBkOf(x)===on):L,'book',2);return h.replace('<div class="kcrs tdl">',`<div class="tdbk" role="tablist">${b('','Alle','list',L.length)}${T.map(([k,l,i])=>b(k,l,i||(MODES[k]||MODES.car)[0],N[k])).join('')}</div><div class="kcrs tdl">`)}
 const tdSeg=()=>`<div class="shtabs sgtabs tdtabs"><button class="${UI.tdTab==='w'?'':'on'}" data-a="tdTab" data-k="a">Zu tun</button><button class="${UI.tdTab==='w'?'on':''}" data-a="tdTab" data-k="w">Gut zu wissen</button></div>`;
 vOffen=function(){const st=tdStat(),n=tdN0(),w=UI.tdTab==='w';UI.tdO=UI.tdO||{};
  let h=backBtn()+head('To-dos',w?['Regeln und Meldungen','nichts zum Abhaken']:[`${n} offen`,`${st.d} von ${st.n} Aufgaben erledigt`])+apFn([{a:'data-a="tdNew"',icn:'plus',t:'Eigener Punkt'},{a:'data-a="tdPr"',icn:'spark',t:'Prüfen',ki:1},{a:'data-a="tdDone"',icn:'check',t:'Erledigt'}])+tdSeg();
  if(w)return h+tdWis();const G=tdGroups(),trip=iso(today())>=iso(D0());
- h+=tdCard('Jetzt dran',G.now,'now',8);h+=tdCard('Aus der Prüfung',G.ai,'ai',3,tdAiRow);h+=tdCard('Bis zum Abflug',G.pre,'pre',3);h+=tdCard(trip?'Weitere Buchungen':'Buchungen',G.book,'book',2);
+ h+=tdCard('Jetzt dran',G.now,'now',8);h+=tdCard('Aus der Prüfung',G.ai,'ai',3,tdAiRow);h+=tdCard('Bis zum Abflug',G.pre,'pre',3);h+=tdBook(trip?'Weitere Buchungen':'Buchungen',G.book);
  const W=chkCountries().filter(c=>(G.way[c]||[]).length);if(W.length)h+=kcCard(trip?'Nächste Länder':'Unterwegs',tdNum(W.reduce((a,c)=>a+G.way[c].length,0)),`<div class="kcrs tdl">${W.map(c=>{const L=G.way[c],on=UI.tdO['l:'+c];const nm=[...new Set(L.map(x=>x.o.sh||x.o.t))].join(', ');return `<div class="kcr">${kcRow(tdFl(c),esc(country(c).name),esc(nm)+` · ab\u00a0${dl(L[0].date).replace(/ /g,'\u00a0')}`,`data-a="tdDd" data-k="l:${c}" aria-expanded="${!!on}"`,tdNum(L.length)+tdCh(on),'h')}</div>${on?`<div class="tdsub">${L.map(tdRow).join('')}</div>`:''}`}).join('')}</div>`);
  if(G.old.length){const on=UI.tdO.old;h+=kcCard('Von vorher',tdNum(G.old.length),`<div class="kcrs tdl"><div class="kcr">${kcRow(kcI('clock'),'Offen geblieben','Frist ist vorbei, meist erledigt',`data-a="tdDd" data-k="old" aria-expanded="${!!on}"`,tdCh(on))}</div>${on?`<div class="tdsub">${G.old.map(o=>`<div class="row tdr">${tdCk(o)}${kcRow('',esc(o.t),esc(tdWho(o.c)),`data-a="tdSh" data-k="${esc(o.id)}"`,undefined,'h')}</div>`).join('')}</div>`:''}</div>`)}
  if(!n&&!G.old.length)h+=`<div class="card"><div class="empty">Alles erledigt.</div></div>`;return h};
@@ -18793,7 +18810,7 @@ entRefresh=(e0=>function(){if(sheetOpen()&&document.querySelector('#sheet .tdpr'
 function tdSet(id,sh){const o=tdAll().find(y=>y.id===id);if(!o)return;const old=JSON.stringify(S.chk||{});S.chk=S.chk||{};const was=o.done;if(was){delete S.chk[id];o.dup.forEach(d=>delete S.chk[d.id])}else S.chk[id]=true;save();const in2=sheetOpen()&&!sh;if(sh)closeSheet();UI.keepY=true;render();if(in2&&UI.shRe&&UI.shRe.f==='tdDoneS')rsReopen('tdDoneS',[]);
  UI.undo=()=>{S.chk=JSON.parse(old);save();UI.keepY=true;render()};toast(`${was?'Wieder offen':'Erledigt'}: ${esc(o.t.length>40?o.t.slice(0,38)+' …':o.t)}. <button class="tb" data-a="undo">Rückgängig</button>`,5000)}
 Object.assign(window.KIA,{tdT:el=>tdSet(el.dataset.k,!!el.dataset.s),tdSh:el=>tdSheet(el.dataset.k),
- tdTab:el=>{UI.tdTab=el.dataset.k;UI.keepY=false;render();window.scrollTo(0,0)},tdMore:el=>{(UI.tdX=UI.tdX||{})[el.dataset.k]=1;UI.keepY=true;render()},tdDd:el=>{const k=el.dataset.k;UI.tdO=UI.tdO||{};UI.tdO[k]=!UI.tdO[k];UI.keepY=true;render()},
+ tdTab:el=>{UI.tdTab=el.dataset.k;UI.keepY=false;render();window.scrollTo(0,0)},tdBk:el=>{const e=document.querySelector('.tdbk'),x=e?e.scrollLeft:0;UI.tdBk=el.dataset.k;UI.keepY=true;render();const n=document.querySelector('.tdbk');if(n)n.scrollLeft=x},tdMore:el=>{(UI.tdX=UI.tdX||{})[el.dataset.k]=1;UI.keepY=true;render()},tdDd:el=>{const k=el.dataset.k;UI.tdO=UI.tdO||{};UI.tdO[k]=!UI.tdO[k];UI.keepY=true;render()},
  tdMv:el=>{const id=el.dataset.k,v=el.dataset.v;const p=JSON.stringify(S.tdArt||{});S.tdArt=S.tdArt||{};S.tdArt[id]=v;save();closeSheet();UI.keepY=true;render();UI.undo=()=>{S.tdArt=JSON.parse(p);save();UI.keepY=true;render()};toast(`${v==='a'?'Steht jetzt unter „Zu tun“':'Steht jetzt unter „Gut zu wissen“'}. <button class="tb" data-a="undo">Rückgängig</button>`,5000)},
  tdNew:()=>tdNewS(),tdNc:el=>{UI.tdNc=el.dataset.k;document.querySelectorAll('#sheet .tdnc .chip').forEach(b=>b.classList.toggle('on',b===el))},tdNs:()=>{const t=(fv('tdNt')||'').trim();if(!t)return toast('Bitte zuerst den Punkt eintragen.');const c=UI.tdNc||'_g';S.chkCustom=S.chkCustom||{};(S.chkCustom[c]=S.chkCustom[c]||[]).push(t.slice(0,200));save();closeSheet();UI.tdTab='a';render();toast('Hinzugefügt.')},
  tdPr:()=>tdPrS(),tdDone:()=>tdDoneS(),tdHid:()=>tdHidS(),tdSec:el=>sheet(`<div class="sht">Sicherheitslage ${esc(country(el.dataset.k).name)}</div>${secBox(el.dataset.k)}`),
@@ -18801,7 +18818,7 @@ Object.assign(window.KIA,{tdT:el=>tdSet(el.dataset.k,!!el.dataset.s),tdSh:el=>td
  tdPrA:()=>{if(!aiKey())return kiNoKey();closeSheet();UI.kiScope='all';setTimeout(()=>{go('ki',[]);kiTask('check',null)},260)},tdPrD:()=>{if(!aiKey())return kiNoKey();closeSheet();UI.tdTab='w';setTimeout(()=>{UI.keepY=true;render();disRun(true)},260)},tdPrE:el=>{entryRefresh(el.dataset.k,false);rsReopen('tdPrS',[])},
  tdBak:()=>{closeSheet();setTimeout(()=>zmRun('page','settings'),260)},tdAll:()=>zmRun('page','offen')});
 // Seite öffnen: Reiter und Aufklapper frisch
-go=(g0=>function(tab,stack){const k=s=>(s&&s.length?s[s.length-1]:{}).k;const n=k(stack),a=k(UI.stack);if((n==='offen'||n==='chk')&&n!==a){UI.tdTab=n==='chk'?'w':'a';UI.tdX={};UI.tdO={};if(n==='chk'&&UI.chkC&&UI.chkC!=='_g')UI.tdO['w:'+UI.chkC]=true;UI.chkC=null}return g0.apply(this,arguments)})(go);
+go=(g0=>function(tab,stack){const k=s=>(s&&s.length?s[s.length-1]:{}).k;const n=k(stack),a=k(UI.stack);if((n==='offen'||n==='chk')&&n!==a){UI.tdTab=n==='chk'?'w':'a';UI.tdX={};UI.tdO={};UI.tdBk='';if(n==='chk'&&UI.chkC&&UI.chkC!=='_g')UI.tdO['w:'+UI.chkC]=true;UI.chkC=null}return g0.apply(this,arguments)})(go);
 PG_IC['To-dos']='list';
 locLabel=(l0=>function(l){const t=l&&l.stack&&l.stack[l.stack.length-1];return t&&(t.k==='offen'||t.k==='chk')?'To-dos':l0.apply(this,arguments)})(locLabel);
 // ---------- Einreise einer Etappe: Aufgaben zum Abhaken, Regeln zum Nachlesen ----------
@@ -18960,7 +18977,7 @@ function rgTidy(h,key,multi){if(typeof h!=='string'||!h.includes('sggr'))return 
  t.content.querySelectorAll('.apleg>.apf,.apleg>.apfs').forEach(f=>{const b=f.parentElement.querySelector(':scope>.apr');if(!b)return;[...f.children].forEach(e=>{const l=e.textContent.trim();const ki=e.classList.contains('ki');const T={Einlesen:['Buchung einlesen','Bestätigung als Foto, PDF oder Text','spark'],'Bestätigung':['Bestätigung','eingelesen','book'],Buchung:['Buchung öffnen','Link zum Portal','link']}[l];if(!T)return;e.className='sggr aprw';e.innerHTML=`<span class="apti${ki?' ki':''}">${ic(T[2],16,ki?2.1:1.9)}</span><span class="sp"><span class="k2">${T[0]}</span><span class="s2">${T[1]}</span></span><span class="chev">${ic('chev',15)}</span>`;b.appendChild(e)});if(!f.children.length)f.remove()});
  t.content.querySelectorAll('.card.apc>.apr').forEach(b=>{const k=key+':'+n++;const R=[...b.children].filter(e=>e.classList.contains('sggr'));const nm=e=>((e.querySelector('.k')||{}).textContent||'').trim();
   const em=R.filter(e=>{const v=e.querySelector('.v');if(v)return v.textContent.trim()==='–'||multi&&v.classList.contains('mut')&&/^(Von|Nach)$/.test(nm(e));return e.classList.contains('nt')&&!!e.querySelector('.k.mut')&&R.length>2});if(em.length<2||em.length===R.length)return;
-  const on=UI.rgO[k];const N=em.map(e=>e.classList.contains('nt')?'Notiz':RG_S[nm(e)]||nm(e));const z=document.createElement('button');z.className='sggr aprw rgz';z.dataset.a='rgFold';z.dataset.k=k;z.setAttribute('aria-expanded',String(!!on));z.innerHTML=`<span class="apti">${ic('plus',16,1.9)}</span><span class="sp"><span class="k2">${em.length} Angaben ergänzen</span><span class="s2">${esc(N.join(', '))}</span></span>${tdCh(on)}`;
+  const on=UI.rgO[k];const N=em.map(e=>e.classList.contains('nt')?'Notiz':RG_S[nm(e)]||nm(e));const z=document.createElement('button');z.className='sggr aprw rgz';z.dataset.a='rgFold';z.dataset.k=k;z.setAttribute('aria-expanded',String(!!on));z.innerHTML=`<span class="apti warn">${ic('plus',16,1.9)}</span><span class="sp"><span class="k2">${em.length} Angaben ergänzen</span><span class="s2">${esc(N.join(', '))}</span></span>${tdCh(on)}`;
   const at=b.querySelector(':scope>.aprw');if(at)at.before(z);else b.appendChild(z);em.forEach(e=>{if(on)z.parentElement.insertBefore(e,z.nextSibling);else e.remove()});if(on){let r=z;em.forEach(e=>{r.after(e);r=e})}});
  return t.innerHTML}catch(e){console.warn('Aufräumen',e);return h}}
 trBoxes=(f0=>function(i){return rgTidy(f0.apply(this,arguments),'T:'+S.stages[i].id,legsOf(S.stages[i]).length>1)})(trBoxes);
@@ -20546,8 +20563,8 @@ const cnCc=i=>[...new Set([(S.stages[sgPrev(i)]||{}).country,(S.stages[i]||{}).c
 // Umweg über diesen Punkt; Orte weit abseits der Strecke fallen weg
 const cnUm=(E,p)=>E.A&&E.B?cnKm(E.A,p)+cnKm(p,E.B)-cnKm(E.A,E.B):cnKm(E.A||E.B,p);
 const cnOnWay=(E,p)=>!E.A&&!E.B||cnUm(E,p)<=(E.A&&E.B?Math.max(60,cnKm(E.A,E.B)*.5):150);
-const cnGk=(i,n)=>'v3|'+norm(n)+'|'+cnCc(i).join('>');
-function cnFind(i,n){const E=cnEnds(i),v=CNG[cnGk(i,n)];if(v!==undefined)return Array.isArray(v)?v:0;for(const c of cnCc(i)){const o=CNG[cngK(n,c)];if(Array.isArray(o)&&cnOnWay(E,o))return o}return undefined}
+const cnGk=(i,n)=>'v4|'+norm(n)+'|'+cnCc(i).join('>');
+function cnFind(i,n){const v=CNG[cnGk(i,n)];return v===undefined?undefined:Array.isArray(v)?v:0}
 const CN_IATA=n=>{const m=String(n||'').match(/\b([A-Z]{3})\b/),A=m&&AIRPORTS.find(a=>a[0]===m[1]);return A?[A[3],A[4]]:null};
 // Ort eines Umstiegs: Flughafen-Kürzel, dann Haltestelle aus OpenStreetMap in der Nähe von Start oder Ziel, dann die Suche, zuletzt Claudes Angabe
 function cnWhere(i,name,cl,modes,quiet){const E=cnEnds(i);if(name){const a=CN_IATA(name);if(a&&cnOnWay(E,a))return a;
@@ -20567,8 +20584,8 @@ function cnQs(n){const Q=[],add=(q,k,ap)=>{q=String(q).replace(/\s+/g,' ').trim(
  if(K&&city){if(K.test('Busbahnhof'))add(city+' bus terminal',K);if(K.test('Bahnhof'))add(city+' railway station',K);if(K.test('Pier'))add(city+' pier',K);if(K.test('Flughafen'))add(city+' airport',K)}
  if(city)add(city,null,1);cnTok(city).length>1&&P.length===1&&!K&&add(cnTok(city)[0],null);return Q.slice(0,7)}
 async function cnSeekRun(){let hit=0,n=0;try{while(CN3.size){const [k,o]=CN3.entries().next().value;if(navigator.onLine===false||n++>40)break;let r=0,err=0;const E=o.E,mid=E.A&&E.B?{lat:(E.A[0]+E.B[0])/2,lon:(E.A[1]+E.B[1])/2}:E.B?{lat:E.B[0],lon:E.B[1]}:null;
-   for(const q of cnQs(o.n)){try{const L=await Promise.race([photon(q.q,mid),new Promise((_,rj)=>setTimeout(()=>rj(new Error('t')),9000))]);const T=cnTok(q.q);
-     const c=(L||[]).filter(x=>x.lat!=null&&(!o.cc.length||!x.cc||o.cc.includes(x.cc))&&cnOnWay(E,[x.lat,x.lon])&&(!q.k||q.k.test(String(x.type||'').split(',')[0]))).map(x=>{const N=cnTok(x.name+' '+(x.orig||''));return {x,s:T.filter(w=>N.includes(w)).length*10+(q.ap&&/^(Stadt|Ort)/.test(x.type||'')?6:0)-Math.min(5,Math.max(0,cnUm(E,[x.lat,x.lon]))/20)}}).filter(z=>q.k||z.s>=5).sort((a,b)=>b.s-a.s)[0];
+   for(const q of cnQs(o.n)){try{const L=await Promise.race([photon(q.q,mid),new Promise((_,rj)=>setTimeout(()=>rj(new Error('t')),9000))]);const T=cnTok(q.q),TJ=T.join('');
+     const c=(L||[]).filter(x=>x.lat!=null&&(!o.cc.length||!x.cc||o.cc.includes(x.cc))&&cnOnWay(E,[x.lat,x.lon])&&(!q.k||q.k.test(String(x.type||'').split(',')[0]))).map(x=>{const N=cnTok(x.name+' '+(x.orig||''));const NJ=N.join(''),all=T.length&&(T.every(w=>N.includes(w))||NJ.includes(TJ)||(x.orig&&norm(x.orig).replace(/\s/g,'').includes(TJ))),t=String(x.type||'');return {x,s:!T.length?-9:q.k?all?20:-9:(all?20:T.filter(w=>N.includes(w)).length*20/T.length)+(/^(Stadt|Ort)(,|$)/.test(t)?8:/^(Stadtteil|Viertel)/.test(t)?3:/^(district|administrative|county|state|province|municipality|Bezirk|Region)/i.test(t)?-6:0)-(NJ===TJ?0:1)-Math.min(5,Math.max(0,cnUm(E,[x.lat,x.lon]))/20)}}).filter(z=>z.s>=(q.k?10:9)).sort((a,b)=>b.s-a.s)[0];
      if(c){r=[+c.x.lat.toFixed(5),+c.x.lon.toFixed(5)];if(q.ap&&cnNameKinds(o.n))r.push(1);break}}catch(e){err++}await new Promise(z=>setTimeout(z,350))}
    if(r||!err){CNG[k]=r;if(r)hit++}else CNG[k]=CNG[k]===undefined?undefined:CNG[k];CN3.delete(k);if(CNG[k]===undefined)delete CNG[k];
    if(cnTop()){r?cnRedraw():cnStripInfo()}await new Promise(z=>setTimeout(z,350))}}finally{CN3.clear();CN3_R=false}
@@ -20576,9 +20593,12 @@ async function cnSeekRun(){let hit=0,n=0;try{while(CN3.size){const [k,o]=CN3.ent
  if(hit){if(cnTop()){cnRedraw();if(!UI.cnLeg&&!UI.cnTch)cnFitSel(true);cnDetRe()}else if(UI.cnAdj&&!cnvTop())cnReRender()}}
 // ---------- Kette der Teilstrecken: ein Umstieg ist ein Punkt ----------
 // Punkt: {ll, name, mode, js:[Teilstrecken, die hier ankommen], miss:[Orte ohne Position]}
+// Position der Haltestelle gewinnt vor der Ortsmitte; liegen beide weit auseinander, ist die Haltestelle falsch zugeordnet
+function cnJoin(E,l,fx,s,pr){const d=cnKm(l.ll,fx),kl=!!cnNameKinds(l.name),kf=!!cnNameKinds(s.from);if(s.mode==='flight'||CN_IATA(s.from)){l.ll=fx;return}if(pr&&pr.mode==='flight'||CN_IATA(l.name))return;
+ if(d<=15){if(kf&&!kl){l.ll=fx;l.name=s.from}return}if(kl&&!kf||kl===kf&&cnUm(E,fx)<cnUm(E,l.ll))l.ll=fx}
 cnChain=function(i,G,get){const E=cnEnds(i),P=[],last=()=>P[P.length-1];const same=(a,b)=>a&&b&&cnKm(a,b)<.15;
  G.forEach((s,n)=>{if(n===0){P.push({ll:E.A,name:''});const fx=get.first&&get.first(s);if(fx&&cnFar(fx,E.A))P.push({ll:fx,name:s.from||'',mode:'gap',gap:'start'})}
-  else{const fx=get.from(s),l=last();if(!l.name&&s.from)l.name=s.from;if(fx&&!l.ll)l.ll=fx;else if(fx&&!same(fx,l.ll)&&!(cnKm(fx,l.ll)<4&&cnAlike(l.name,s.from)))P.push({ll:fx,name:s.from||'',mode:'gap'})}
+  else{const fx=get.from(s),l=last();if(!l.name&&s.from)l.name=s.from;if(fx&&!l.ll)l.ll=fx;else if(fx&&!same(fx,l.ll)){if(cnAlike(l.name,s.from))cnJoin(E,l,fx,s,G[n-1]);else if(cnFar(fx,l.ll))P.push({ll:fx,name:s.from||'',mode:'gap'})}}
   if(n===G.length-1){const tx=get.last&&get.last(s);if(tx&&cnFar(tx,E.B)){P.push({ll:tx,name:s.to||'',mode:s.mode,js:[n]});P.push({ll:E.B,name:'',mode:'gap',gap:'end'})}else P.push({ll:E.B,name:'',mode:s.mode,js:[n]})}
   else P.push({ll:get.to(s),name:s.to||'',mode:s.mode,js:[n]})});
  // ohne Position: die Linie geht zum nächsten bekannten Punkt und zählt für beide Teilstrecken
@@ -20598,7 +20618,7 @@ async function cnFineRun(){try{while(CNFQ.size){if(!cnTop()||UI.mrB||navigator.o
      CNF.set(k,bad?{x:1}:{p:[o.a].concat(Q,[o.b]),km,t:tm,f:T.summary&&T.summary.has_ferry});
      // grobe Fassung für die übrigen Karten gleich mitnehmen
      const rk=rgKey(o.a,o.b),r0=rgAll()[rk];if(d>=1.5&&!(r0&&r0.p&&r0.t!=null&&(r0.v||0)>=3)){let u=Math.max(.00015,deg*.0012),q=plSimp(R,u);while(q.length>320){u*=1.5;q=plSimp(R,u)}rgAll()[rk]={p:q.map(p=>[+p[0].toFixed(5),+p[1].toFixed(5)]),km,t:tm,f:T.summary&&T.summary.has_ferry?1:0,fx:fx?1:0,v:3,ts:Date.now()};rgSave()}RDQ.delete(rk)}
-   catch(e){if(/HTTP 400/.test(e.message||''))CNF.set(k,{x:1});else{CNF_B=Date.now()+60000;CNFQ.clear();break}}
+   catch(e){if(/HTTP 400/.test(e.message||''))CNF.set(k,{x:1});else{CNF_B=Date.now()+20000;CNFQ.clear();setTimeout(()=>{if(cnTop())cnRedraw()},20500);break}}
    CNFQ.delete(k);if(cnTop())cnRedraw();await new Promise(z=>setTimeout(z,1100))}}finally{CNF_R=false;if(cnTop()){cnRedraw();cnDetRe()}}}
 function cnPath(a,b,m){const F=cnFine(a,b,m);if(F)return F.p;const k=cnFk(a,b,m);if(CNFQ.has(k)&&!rdRec(a,b))return null;return m!=='gap'&&rdPath(a,b,m)||null}
 function cnRI(a,b,m){if(m==='gap'||!RD_GROUND(m)||!a||!b)return null;const e=CNF.get(cnFk(a,b,m));return e&&e.p&&e.km!=null?{km:e.km,t:e.t,ferry:!!e.f}:rdInfo(a,b,m)}
@@ -20651,10 +20671,10 @@ const cnGm=(a,b,m)=>a&&b?`https://www.google.com/maps/dir/?api=1&origin=${a.join
 const cnLk=(u,t,icn)=>u?`<a class="cdl" href="${esc(u)}" target="_blank" rel="noopener">${ic(icn,15,2)}<span>${esc(t)}</span>${ic('chev',14)}</a>`:'';
 function cnLegs(i,k){const st=S.stages[i],Q=cnQ(i,k),N=cnN(i,k),E=connEnds(i),seg=j=>{const n=Q.findIndex((p,x)=>x>0&&(p.js||[]).includes(j));if(n<1)return {};const a=Q[n-1].ll,b=Q[n].ll,one=(Q[n].js||[]).length===1;return {a,b,I:one?cnRI(a,b,Q[n].mode):null,one}};
  const road=I=>I?[cnKmT(I.km),I.t?rdTime(I.t)+' Fahrzeit':''].filter(Boolean).join(' · '):'';
- if(k==='p'){const d=stagesDated()[i];return legsOf(st).map((l,j)=>{const T=trInfo(d,null,j),g=seg(j),m=l.mode||'car',bk=l.status==='gebucht'||l.paid;return {mode:m,from:T.from,to:T.to,lab:cnLab(st,[j],N),sub:[l.dep?l.dep+(l.arr?'–'+l.arr:''):'',l.dur,l.airline||l.op,bk?'gebucht':'offen'],price:eurOf(l)!=null?eur(eurOf(l)):'',est:l.costEst&&!bk,
+ if(k==='p'){const d=stagesDated()[i];return legsOf(st).map((l,j)=>{const T=trInfo(d,null,j),g=seg(j),m=l.mode||'car',bk=l.status==='gebucht'||l.paid;return {mode:m,from:T.from,to:T.to,lab:cnLab(st,[j],N),dur:l.dur,sub:[l.dep?l.dep+(l.arr?'–'+l.arr:''):'',l.dur,l.airline||l.op,bk?'gebucht':'offen'],price:eurOf(l)!=null?eur(eurOf(l)):'',est:l.costEst&&!bk,
    more:cnFact('Datum',dl(l.date?pd(l.date):d.from))+cnFact('Laut Karte',road(g.I))+cnFact('Nummer',esc(l.no||''))+`<button class="cdl" data-a="cnLegE" data-k="${i}" data-j="${j}">${ic('doc',15,2)}<span>Teilstrecke öffnen</span>${ic('chev',14)}</button>`+cnLk(cnGm(g.a,g.b,m),'In Google Maps öffnen','nav')}})}
  const o=cnOpts(st)[k];let sd=null;try{const B=connBuild(i,k);if(B)sd=B.legs.map(x=>x.date||B.def)}catch(e){}const G=o.segs&&o.segs.length?o.segs:[{mode:o.mode,from:'',to:'',dur:o.dur,dep:o.dep,ops:o.ops}];
- return G.map((s,j)=>{const e=segEur(s),g=seg(j),q=segQ(s),Lk=segLink(s,o,i,sd&&sd[j]),of=s.offers||[];return {mode:s.mode,from:s.from||(j?G[j-1].to:E.fromT)||'',to:s.to||(j<G.length-1?G[j+1].from:E.toT)||'',lab:cnLab(st,[j],N),sub:[s.dep?'ab '+s.dep:'',s.dur,s.ops],price:e?'≈ '+eur(e[2]):'',est:q==='schaetzung',
+ return G.map((s,j)=>{const e=segEur(s),g=seg(j),q=segQ(s),Lk=segLink(s,o,i,sd&&sd[j]),of=s.offers||[];return {mode:s.mode,from:s.from||(j?G[j-1].to:E.fromT)||'',to:s.to||(j<G.length-1?G[j+1].from:E.toT)||'',lab:cnLab(st,[j],N),dur:s.dur,sub:[s.dep?'ab '+s.dep:'',s.dur,s.ops],price:e?'≈ '+eur(e[2]):'',est:q==='schaetzung',
   more:cnFact('Preis',esc(s.gf?eur(s.gf.price)+' laut Google Flights':segPr(s)))+cnFact('Fahrzeug',esc(s.veh||''))+cnFact('Laut Karte',road(g.I))+(of.length?`<div class="cdo">${of.map(offRow).join('')}</div>`:'')+(Lk&&Lk.u?cnLk(Lk.u,Lk.t+' öffnen','link'):'')+cnLk(cnGm(g.a,g.b,s.mode),'In Google Maps öffnen','nav')}})}
 // alte, bei 200 Zeichen abgeschnittene Hinweise enden am letzten ganzen Satzteil
 const cnNote=t=>{t=String(t||'').trim();const ab=/(^|[\s(])(ca|bzw|z\.\s?B|inkl|exkl|max|min|Std|Nr|u\.\s?a|d\.\s?h|evtl|ggf|usw)\.$/i;if(t.length<198||/[.!?)]$/.test(t)&&!ab.test(t))return t;let c=0;const r=/[.;!?]\s/g;let m;while((m=r.exec(t)))if(!ab.test(t.slice(0,m.index+1)))c=m.index;return c>60?t.slice(0,c)+'.':t.replace(/[\s,;:–-]+\S*$/,'')+' …'};
@@ -20685,6 +20705,60 @@ Object.assign(window.KIA,{cnDetO:el=>{const k=el.dataset.o==='p'?'p':+el.dataset
 (()=>{let D=null;document.addEventListener('pointerdown',e=>{const c=e.isPrimary&&e.target.closest&&e.target.closest('.cnstrip .cnc[data-o]');D=c?{x:e.clientX,y:e.clientY,k:c.dataset.o}:null},{passive:true,capture:true});
  document.addEventListener('pointermove',e=>{if(D&&D.y-e.clientY>24&&Math.abs(e.clientX-D.x)<D.y-e.clientY){const k=D.k;D=null;UI.cnSw=Date.now();if(cnTop())cnDetOpen(k==='p'?'p':+k)}},{passive:true,capture:true});['pointerup','pointercancel'].forEach(n=>document.addEventListener(n,()=>{D=null},{passive:true,capture:true}));
  document.addEventListener('click',e=>{if(UI.cnSw&&Date.now()-UI.cnSw<400){UI.cnSw=0;e.preventDefault();e.stopPropagation()}},true)})();
+// ==== 0.94_49 · Teilstrecken unterscheiden: Farbstufen, Linien nebeneinander, durchklicken ====
+// ---------- Farbstufen je Teilstrecke, im Ton des Vorschlags ----------
+function cnHsl(c){const m=String(c).match(/^#(..)(..)(..)$/);if(!m)return [0,0,.5];const [r,g,b]=m.slice(1).map(x=>parseInt(x,16)/255),M=Math.max(r,g,b),n=Math.min(r,g,b),l=(M+n)/2,d=M-n;if(!d)return [0,0,l];const h=M===r?((g-b)/d+6)%6:M===g?(b-r)/d+2:(r-g)/d+4;return [h*60,d/(1-Math.abs(2*l-1)),l]}
+function cnHex(h,s,l){h=(h+360)%360;const a=s*Math.min(l,1-l),f=n=>{const k=(n+h/30)%12;return Math.round(255*(l-a*Math.max(-1,Math.min(k-3,9-k,1)))).toString(16).padStart(2,'0')};return '#'+f(0)+f(8)+f(4)}
+const CN_OWN={d:['#F4F5F6','#8FA9B8','#D3DDE3','#6F8FA1','#B4C6D0'],l:['#1C2022','#5F7F90','#33444E','#87A2B0','#48606D']};
+function cnShade(k,j,N){if(k==='p'&&N>1)return CN_OWN[isDark()?'d':'l'][j%5];const c=cnCol(k);if(N<2||!j)return c;const [h,s,l]=cnHsl(c),d=isDark(),H=[0,7,-7,13,-13][j%5],D=(d?[0,.18,-.14,.1,-.06]:[0,-.2,.12,-.1,.06])[j%5];return cnHex(h+H,D<0?s*.78:s,Math.max(d?.36:.24,Math.min(d?.9:.7,l+D)))}
+const cnInkOn=c=>{const m=String(c).match(/^#(..)(..)(..)$/);if(!m)return '#fff';const [r,g,b]=m.slice(1).map(x=>parseInt(x,16));return r*.299+g*.587+b*.114>158?'#15181A':'#fff'};
+// ---------- Gemeinsame Abschnitte: Linien nebeneinander ----------
+// gerechnet in Bildpunkten für den sichtbaren Ausschnitt, deshalb nach jedem Zoomen und Schieben neu
+let CN_LN=[],CN_LT=0;const CN_SP=6.5;
+function cnSamp(P,z,b){const X=[],Y=[],V=[];let a=null;P.forEach(p=>{const q=MAP.project(p,z);if(a){const dx=q.x-a.x,dy=q.y-a.y,L=Math.hypot(dx,dy);const vis=Math.max(a.x,q.x)>=b.x0&&Math.min(a.x,q.x)<=b.x1&&Math.max(a.y,q.y)>=b.y0&&Math.min(a.y,q.y)<=b.y1;const n=vis?Math.min(600,Math.max(1,Math.ceil(L/5))):1;if(L<1.2&&vis)return;for(let i=1;i<=n;i++){X.push(a.x+dx*i/n);Y.push(a.y+dy*i/n);V.push(vis?1:0)}}else{X.push(q.x);Y.push(q.y);V.push(1)}a=q});
+ const N=X.length,U=new Float64Array(N),W=new Float64Array(N);for(let i=0;i<N;i++){const p=Math.max(0,i-2),q=Math.min(N-1,i+2),L=Math.hypot(X[q]-X[p],Y[q]-Y[p])||1;U[i]=(X[q]-X[p])/L;W[i]=(Y[q]-Y[p])/L}return {X,Y,V,U,W,N}}
+function cnLanes(){if(!MAP||!cnTop()||!CN_LN.length)return;const z=MAP.getZoom(),B=MAP.getPixelBounds(),px=(B.max.x-B.min.x)*.35,py=(B.max.y-B.min.y)*.35,o0=MAP.getPixelOrigin?0:0,b={x0:B.min.x-px,x1:B.max.x+px,y0:B.min.y-py,y1:B.max.y+py};
+ const S=CN_LN.map(o=>cnSamp(o.P,z,b)),G=new Map(),C=8,key=(x,y)=>Math.floor(x/C)*1e7+Math.floor(y/C);S.forEach((s,a)=>{for(let i=0;i<s.N;i++)if(s.V[i]){const k=key(s.X[i],s.Y[i]);let g=G.get(k);if(!g)G.set(k,g=[]);g.push(a,i)}});
+ S.forEach((s,a)=>{const O=new Float64Array(s.N);let any=0;for(let i=0;i<s.N;i++){if(!s.V[i])continue;const best={};for(let gx=-1;gx<2;gx++)for(let gy=-1;gy<2;gy++){const g=G.get(key(s.X[i]+gx*C,s.Y[i]+gy*C));if(!g)continue;for(let t=0;t<g.length;t+=2){const c=g[t];if(c===a)continue;const j=g[t+1],q=S[c],d=(q.X[j]-s.X[i])**2+(q.Y[j]-s.Y[i])**2;if(d>30)continue;const dot=q.U[j]*s.U[i]+q.W[j]*s.W[i];if(Math.abs(dot)<.7)continue;if(!best[c]||d<best[c].d)best[c]={d,dot}}}
+   const M=Object.keys(best).map(Number);if(!M.length)continue;any=1;M.push(a);M.sort((x,y)=>x-y);const sg=M[0]===a?1:best[M[0]].dot<0?-1:1;O[i]=(M.indexOf(a)-(M.length-1)/2)*CN_SP*sg}
+  const L=CN_LN[a];if(!any){if(L.off){L.off=0;L.pl.setLatLngs(L.P);if(L.cs)L.cs.setLatLngs(L.P)}return}
+  // weich ein- und ausfädeln, kurze Zufallstreffer (Kreuzungen) verschwinden dabei
+  let Q=O;for(let r=0;r<2;r++){const T=new Float64Array(s.N);let sum=0,w=4;for(let i=-w;i<s.N;i++){if(i+w<s.N)sum+=Q[i+w];if(i-w-1>=0)sum-=Q[i-w-1];if(i>=0)T[i]=sum/(Math.min(s.N-1,i+w)-Math.max(0,i-w)+1)}Q=T}
+  const R=[];for(let i=0;i<s.N;i++){const f=Q[i];R.push(MAP.unproject(L_pt(s.X[i]-s.W[i]*f,s.Y[i]+s.U[i]*f),z))}L.off=1;L.pl.setLatLngs(R);if(L.cs)L.cs.setLatLngs(R)})}
+const L_pt=(x,y)=>L.point(x,y);
+const cnLanesLater=()=>{clearTimeout(CN_LT);CN_LT=setTimeout(()=>{try{cnLanes()}catch(e){console.warn('Linien',e)}},40)};
+// ---------- Zeichnen ----------
+cnDrawLines=function(f){const i=cnIdx(f.cn),st=S.stages[i];if(!st)return;const O=cnOpts(st);CN_PL.length=0;CN_LY.length=0;CN_LN=[];CN_BB=[];const E=cnEnds(i),no=stageNo();const k=f.sel==null||f.sel!=='p'&&!O[f.sel]?'p':f.sel;const Q=cnQ(i,k),N=cnN(i,k),pick=UI.cnLeg;
+ const add=x=>{x._mc=1;CN_LY.push(x);return x},ps=cnPaneO(),card=getComputedStyle(document.documentElement).getPropertyValue('--card').trim()||'#fff';UI.cnBB={};const hubs=[],D=[],kinds={};
+ for(let n=1;n<Q.length;n++){const a=Q[n-1].ll,b=Q[n].ll,mode=Q[n].mode,js=Q[n].js||[];if(!a||!b)continue;const P=cnPath(a,b,mode)||[a,b];kinds[mode]=1;js.forEach(j=>{UI.cnBB[j]=P});P.forEach(p=>CN_BB.push(p));D.push({a,b,mode,js,P,hot:pick==null||js.includes(pick),col:js.length?cnShade(k,js[0],N):cnCol(k)});if(n<Q.length-1&&Q[n].name&&!hubs.some(h=>cnKm(h.ll,b)<.15))hubs.push({ll:b,name:Q[n].name})}
+ const solid=d=>!/gap|boat|flight/.test(d.mode);const cs=D.map(d=>solid(d)&&d.hot?add(L.polyline(d.P,Object.assign({interactive:false},ps,{color:card,weight:8,opacity:.6,lineCap:'round'})).addTo(MAP)):null);
+ D.map((d,x)=>[d,x]).sort((p,q)=>p[0].hot-q[0].hot).forEach(([d,x])=>{const sty=Object.assign({interactive:false},ps,cnStyle(k,d.mode),{color:d.col});if(solid(d))sty.weight=5;if(!d.hot)Object.assign(sty,{opacity:.4,weight:sty.weight-1.5});const pl=add(L.polyline(d.P,sty).addTo(MAP));CN_PL.push({pl,k,mode:d.mode});d.pl=pl;if(d.mode!=='gap')CN_LN.push({pl,cs:cs[x],P:d.P,x})});CN_LN.sort((a,b)=>a.x-b.x);
+ D.forEach(d=>{if(!d.js.length)return;const m=d.P.length>2?rdAt(d.P,.5):[(d.a[0]+d.b[0])/2,(d.a[1]+d.b[1])/2];const M=add(L.marker(m,{icon:L.divIcon({className:`imk cnl cnk-${k}${d.hot?'':' low'}${pick!=null&&d.hot?' on':''}`,html:`<span class="cnlw" style="--cc:${d.col};--ct:${cnInkOn(d.col)}">${bbH('log mtr',trDirIc(d.mode,d.a,d.b),cnLab(st,d.js,N))}</span>`,iconSize:[0,0],iconAnchor:[13,13]}),zIndexOffset:3300}).addTo(MAP));if(M.on)M.on('click',()=>cnLegTap(d.js[0]))});
+ hubs.forEach(p=>add(L.marker(p.ll,{icon:L.divIcon({className:'imk cnh',html:`<span class="cnpt"><span class="pierd"></span><span class="pierl">${esc(p.name)}</span></span>`,iconSize:[0,0],iconAnchor:[7,9]}),zIndexOffset:3000,interactive:false}).addTo(MAP)));
+ const pv=sgPrev(i);UI.cnGh=[];[[pv,E.A],[i,E.B]].forEach(([x,ll])=>{if(x<0||!ll)return;CN_BB.push(ll);const pp=okLL(stagePinLL(x))?stagePinLL(x):ll,s=S.stages[x],hs=s.stay&&s.stay.name,off=cnKm(ll,pp)>.3;UI.cnGh.push(String(no[s.id]||''));
+  add(L.marker(pp,{icon:L.divIcon({className:'imk',html:bbH('stg',no[s.id]||'',esc(pname(s))),iconSize:[0,0],iconAnchor:[14,14]}),zIndexOffset:3100,interactive:false}).addTo(MAP));
+  if(hs&&off)add(L.marker(ll,{icon:L.divIcon({className:'imk cnh',html:`<span class="cnpt"><span class="pierd bed">${ic('bed',9,2.6)}</span><span class="pierl">${esc(s.stay.name)}</span></span>`,iconSize:[0,0],iconAnchor:[9,9]}),zIndexOffset:3050,interactive:false}).addTo(MAP))});
+ try{if(MAP.on&&!MAP._cnDc){MAP._cnDc=1;MAP.on('zoomend',cnDcLater);MAP.on('resize',cnDcLater);MAP.on('zoomend moveend',cnLanesLater);const t=()=>{UI.cnTch=1};MAP.on('dragstart',t);const c=MAP.getContainer();c&&c.addEventListener('touchstart',e=>{if(e.touches&&e.touches.length>1)t()},{passive:true})}}catch(e){}
+ cnLegend(kinds);try{cnLanes()}catch(e){console.warn('Linien',e)}cnDcLater();setTimeout(cnDcLater,450)};
+// Legende nur, wenn es etwas zu erklären gibt
+function cnLegend(kinds){const b=document.querySelector('.mapfull>.cnlg');UI.cnKd=kinds||UI.cnKd||{};if(!b)return;const K=UI.cnKd,H=[K.boat?'<span><i class="d"></i>Boot</span>':'',K.flight?'<span><i class="g"></i>Flug</span>':'',K.gap?'<span><i class="g"></i>Verbindung fehlt</span>':''].join('');b.hidden=!H;b.innerHTML=H?'<span><i></i>Fahrt</span>'+H:''}
+cnDraw=(d0=>function(){const r=d0.apply(this,arguments);cnLegend();return r})(cnDraw);
+// dieselbe Etappe liegt blass schon auf der großen Karte: nicht doppelt zeigen
+cnDeclut=(d0=>function(){if(cnTop())document.querySelectorAll('#map .leaflet-marker-pane>:not(.imk)').forEach(e=>{const c=e.querySelector('.bb.stg>.c');if(c)e.classList.toggle('cngh',(UI.cnGh||[]).includes(c.firstChild&&c.firstChild.nodeType===3?c.firstChild.data.trim():c.textContent.trim()))});return d0.apply(this,arguments)})(cnDeclut);
+// ---------- Durchklicken: ‹ ganze Strecke · T14.1 · T14.2 … › in der Karte unten ----------
+function cnStepH(i,k){const N=cnN(i,k);if(N<2)return '';const st=S.stages[i],f=cnTop(),j=f&&String(f.sel)===String(k)&&UI.cnLeg!=null&&UI.cnLeg<N?UI.cnLeg:null,I=cnRoadI(cnQ(i,k));let a=`Ganze Strecke${I?` · ${N} Teile`:''}`,b=[I?cnKmT(I.km):N+' Teilstrecken',I&&I.t?rdTime(I.t)+' Fahrzeit':''].filter(Boolean).join(' · '),dot='';
+ if(j!=null){const x=cnLegs(i,k)[j],n=cnQ(i,k).findIndex((p,z)=>z>0&&(p.js||[]).includes(j)),Q=cnQ(i,k),g=n>0&&(Q[n].js||[]).length===1?cnRI(Q[n-1].ll,Q[n].ll,Q[n].mode):null,c=cnShade(k,j,N);dot=`<i style="--cc:${c};--ct:${cnInkOn(c)}">${ic((MODES[x.mode]||MODES.car)[0],12,2.4)}</i>`;a=`${x.lab} → ${esc(x.to)}`;b=[esc(x.dur||''),g?cnKmT(g.km):'',x.price].filter(Boolean).join(' · ')}
+ return `<div class="cnst"><button data-a="cnStep" data-o="${k}" data-d="-1" aria-label="Vorherige Teilstrecke">${ic('chevl',18,2.2)}</button><button class="m" data-a="cnStepO" data-o="${k}">${dot}<span><b>${a}</b><small>${b}</small></span></button><button data-a="cnStep" data-o="${k}" data-d="1" aria-label="Nächste Teilstrecke">${ic('chev',18,2.2)}</button></div>`}
+const cnInfoH=(i,k,Q)=>(cnN(i,k)>1?'':cnRoadH(cnRoadI(Q)))+cnGapH(Q)+cnMissH(Q,i)+cnStepH(i,k);
+cnStrip=(s0=>function(i){const d=document.createElement('div');d.innerHTML=s0.apply(this,arguments);d.querySelectorAll('.cnc[data-o]').forEach(c=>cnCardInfo(i,c));return d.innerHTML})(cnStrip);
+function cnCardInfo(i,c){const k=c.dataset.o==='p'?'p':+c.dataset.o,st=S.stages[i];if(k!=='p'&&!cnOpts(st)[k])return;const Q=cnQ(i,k);c.querySelectorAll(':scope > .rdk2, :scope > .cngap, :scope > .cnst').forEach(e=>e.remove());const g=c.querySelector(':scope > .cnf');if(g)g.insertAdjacentHTML('beforebegin',cnInfoH(i,k,Q));if(cnN(i,k)>1){const s=c.querySelector(':scope > .s');if(s)s.innerHTML=s.innerHTML.replace(/(^| · )\d+ Teilstrecken/,'').replace(/^ · /,'')}}
+cnStripInfo=function(){const f=cnTop();if(!f)return;const i=cnIdx(f.cn);if(!S.stages[i])return;document.querySelectorAll('.cnstrip .cnc[data-o]').forEach(c=>cnCardInfo(i,c));cnStripH()};
+function cnStepTo(k,d){const f=cnTop();if(!f)return;const i=cnIdx(f.cn),N=cnN(i,k);if(String(f.sel)!==String(k))cnSel(k);const at=UI.cnLeg==null?0:UI.cnLeg+1,n=(at+d+N+1)%(N+1);UI.cnLeg=n?n-1:null;cnRedraw();cnFitSel(true)}
+Object.assign(window.KIA,{cnStep:el=>cnStepTo(el.dataset.o==='p'?'p':+el.dataset.o,+el.dataset.d),cnStepO:el=>{const k=el.dataset.o==='p'?'p':+el.dataset.o,f=cnTop();cnDetOpen(k,f&&String(f.sel)===String(k)&&UI.cnLeg!=null?UI.cnLeg:undefined)}});
+// Details: Symbole in der Farbe der Teilstrecke
+cnLegRow=(l0=>function(i,k,j){const N=cnN(i,k),c=cnShade(k,j,N);return l0.apply(this,arguments).replace(/style="--cc:[^"]*"/,`style="--cc:${c};--ct:${cnInkOn(c)}"`)})(cnLegRow);
+// Karte wird mitten in einer Zoom-Bewegung geschlossen: Bewegung sauber beenden, sonst meldet Leaflet einen Fehler
+drawMap=(d0=>function(){if(window.L&&L.Map&&!L._rmF){L._rmF=1;const r0=L.Map.prototype.remove;L.Map.prototype.remove=function(){try{this.stop&&this.stop()}catch(e){}this._animatingZoom=false;return r0.apply(this,arguments)}}return d0.apply(this,arguments)})(drawMap);
 // ==== /MODUL ui99.js ====
 // ---------- Start ----------
 applyTheme();
