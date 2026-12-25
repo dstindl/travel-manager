@@ -3686,6 +3686,8 @@ body.cndet #sheet .mapnav .mnc{display:none}body.cndet .cnstrip,body.cndet .cnlg
 /* Orte · Ideen: je Land eine Karte, Etappennummern wie in der Route */
 .oihd{display:flex;align-items:center;justify-content:space-between;margin:18px 0 8px;padding:0 14px 0 17px;color:var(--ink3);font-size:max(8px,calc(11px - var(--fsd,0px)));font-weight:600;letter-spacing:.06em;text-transform:uppercase}.oihd .selh{background:none;border:0;padding:8px 0 8px 12px;margin:-8px 0;font-family:inherit;font-weight:500;font-size:max(8px,calc(12px - var(--fsd,0px)));color:var(--ink2);letter-spacing:0;text-transform:none}
 .oiall>.card{margin:0 0 14px}.kci.no.oi2{font-size:max(8px,calc(11.5px - var(--fsd,0px)));letter-spacing:-.03em}
+/* 0.94_65 · Suchtreffer: ganze Zeile lesbar */
+.lsres .row .ss{display:block;white-space:normal;overflow:visible;text-overflow:clip;line-height:1.4}.lsres .row .ss .fl{margin:0 5px 0 2px}
 /* ==== /CSS x99.css ==== */
 </style></head><body>
 <main id="main"></main>
@@ -4589,8 +4591,9 @@ function prCands(c){const out=[];S.stages.forEach((st,i)=>{if(st.gap||st.country
    Etappen-Assistent, KI-Zentrale. Arbeitet mit denselben Reisedaten wie 0.81.
    Vor der ersten Änderung eines Tages wird eine Tagessicherung angelegt.
    ====================================================== */
-const APP_VERSION='0.94_64';
+const APP_VERSION='0.94_65';
 const CHANGELOG=[
+ {v:'0.94_65',d:'26.12.2026',items:['Orte: Die Suche zeigt Halte als „Als Halt eingeplant“ mit ihrer Fahrt und nicht mehr als Ausflug','Orte: Lange Angaben bei Suchtreffern brechen um statt am Rand abgeschnitten zu werden']},
  {v:'0.94_64',d:'25.12.2026',items:['Neu: Halt. Ein Ort, den ihr auf der Fahrt zur nächsten Etappe besucht, mit eigener Seite, Fotos, Eintritt und Dokumenten wie ein Ausflug','Klare Regel: Etappe = ihr übernachtet dort, Halt = Besuch auf der Fahrt, Ausflug = ab Unterkunft hin und zurück, Teiltransfer = Fahrzeug oder Buchung wechselt, Station = nur ein Punkt auf der Strecke','Durchreise ohne Nacht: „In einen Halt umwandeln“ macht aus zwei Fahrten eine, mit Vorschau und Rückgängig. Fotos, Dokumente, Preis und Notizen wandern mit','Auf der Seite eines Orts schaltet „Besuch“ zwischen „unterwegs“ und „ab Unterkunft“ um','Route: Halte stehen unter der Ankunft zum Aufklappen und zählen nicht mehr als Ausflug vor Ort','Fahrt: „Unterwegs hinzufügen“ fragt nach Halt, Umstieg oder Station','Fotos: Halte sind beim Zuordnen ein eigenes Ziel. Fotos vom Fahrtag werden automatisch dem passenden Halt vorgeschlagen','Verlauf: Halte stehen beim Fahrtag und lassen sich in Liste und Karte antippen','Reisefilm: Das Fahrzeug hält an jedem Halt und zeigt dort dessen Fotos','Claude-Chat kennt Halte und kann sie vorschlagen','Orte: Ideen und Eingeplantes stehen je Land in einer Karte, mit denselben Etappennummern wie in der Route-Liste']},
  {v:'0.94_63',d:'25.12.2026',items:['Zwischenhalt: Unter „Ort suchen“ steht bei euren eigenen Orten wieder das Land und nicht mehr der Programmtext der Flagge','Dokumente: dieselbe Korrektur bei Orten, die noch zu keiner Etappe gehören']},
  {v:'0.94_62',d:'25.12.2026',items:['Verlauf: Ist bei einem Ausflug eine Anfahrt eingetragen, fährt das Verkehrsmittel hin, hält kurz und fährt zurück. Bei „nur hin“ oder „nur zurück“ entsprechend nur einmal','Danach steht das Verkehrsmittel auf dem Weg, mit einem Pfeil je Richtung. Antippen öffnet die Anfahrt','Im Tagesplan steht beim Ausflug das Verkehrsmittel, z. B. „Zug, hin und zurück · ab 09:23“, statt nur der Autofahrzeit','Zwischenhalte: Ein neuer Halt beginnt jetzt mit der Ortssuche. Ohne Eingabe stehen dort eure Orte an der Strecke, sonst Treffer mit dem Abstand zur Strecke','Zwischenhalte sind farbig hervorgehoben, auf der Karte haben sie ein eigenes Symbol','Beschreibungen, die von etwas Gleichnamigem handeln, z. B. einem Fluss statt dem Bahnhof, werden verworfen und neu geladen']},
@@ -12145,7 +12148,7 @@ LSC.add={sync:()=>{},
  tier:LSC.sa.tier,
  paint(S0){const R=saRef();const n=norm(S0.q.trim());const lab=[R.rc?`In ${esc(country(R.rc).name)}`:'In der Nähe','In euren Reiseländern','Weltweit'];
   const loc=S.places.filter(p=>p.country!=='_ext'&&(!n||norm(p.name+' '+(p.region||'')).includes(n))).map(p=>({p,t:this.tier(p,R),km:R.c?hav(R.c,p):null})).sort((a,b)=>(a.t-b.t)||((a.km??1e9)-(b.km??1e9)));
-  const st=p=>{const s=pState(p);return s==='Eingeplant'?'Ausflug':s};
+  const st=p=>{const s=pState(p);return s==='Eingeplant'?exW(p):s};
   const L=loc.slice(0,n?12:6).map(({p,t})=>({_t:t,_h:row({icn:pState(p)==='Etappe'?'route':'pin',t:esc(p.name),s:`Gespeichert · ${esc(st(p))} · ${cname(p.country)}`,a:`data-a="place" data-k="${p.id}"`})}));
   if(!n)return L.length?lsGroups(L,[`Eure Orte · ${lab[0].replace('In ','')}`,'Eure Orte · andere Reiseländer','Eure Orte · weltweit']):'';
   const W=(S0.wq?lsNoDup(S0.web,loc.map(o=>o.p)):[]).map((x,k)=>({x,k,_t:this.tier(x,R)})).sort((a,b)=>a._t-b._t).slice(0,12).map(o=>({_t:o._t,_h:row({icn:o.x.google?'star':'globe',t:esc(o.x.name),s:esc(o.x.type||''),a:`data-a="lsAdd" data-k="add" data-n="${o.k}"`})}));
@@ -12164,12 +12167,12 @@ window.addPlaceSheet=addPlaceSheet;
 // ===================== Suche mit klaren Kategorien · Herkunft jedes gespeicherten Orts =====================
 // Gespeicherte Orte = alles, was schon in der App ist. Sie werden nach Art gezeigt, nicht als „Eure Orte“:
 //  Gespeicherte Ideen · Aus Listen importiert · Als Ausflug eingeplant · Etappen eurer Route – danach „Neu“ aus dem Netz.
-const PL_CAT=[['idee','Gespeicherte Ideen'],['imp','Aus Listen importiert'],['aus','Als Ausflug eingeplant'],['etappe','Etappen eurer Route']];
+const PL_CAT=[['idee','Gespeicherte Ideen'],['imp','Aus Listen importiert'],['aus','Als Ausflug eingeplant'],['halt','Als Halt eingeplant'],['etappe','Etappen eurer Route']];
 function plImp(p){return !!(p.src&&p.src.k==='gm')||/^gm:/.test(String(p.osm||''))}
-function plCat(p){const s=pState(p);if(s==='Etappe')return 3;if(s==='Eingeplant')return 2;return plImp(p)?1:0}
+function plCat(p){const s=pState(p);if(s==='Etappe')return 4;if(s==='Eingeplant')return isHt(p)?3:2;return plImp(p)?1:0}
 function plSrcTxt(p){if(p.src&&p.src.k==='gm')return p.src.l?`aus Liste „${p.src.l}“`:'aus Google Maps';if(/^gm:/.test(String(p.osm||'')))return 'aus Google Maps';if(p.ki||p.ai)return 'KI-Vorschlag';return ''}
 function plSubT(p,km){const s=pState(p);const k=exStageIdx(p);const parts=[];
- if(s==='Eingeplant'&&k>=0)parts.push(esc(`Ausflug von ${pname(S.stages[k])}${p.planned?' · '+dl(pd(p.planned)):''}`));
+ if(s==='Eingeplant'&&k>=0)parts.push(esc(`${isHt(p)?'auf '+htLab(htOf(p.id)):'Ausflug von '+pname(S.stages[k])}${p.planned?' · '+dl(pd(p.planned)):''}`));
  else if(s==='Etappe'){const st=S.stages.find(x=>x.placeId===p.id);if(st)parts.push(`Etappe ${stageNo()[st.id]}`)}
  const src=plSrcTxt(p);if(src&&s!=='Etappe')parts.push(esc(src));parts.push(cname(p.country));if(km!=null)parts.push(`${Math.round(km).toLocaleString('de-DE')} km`);return parts.join(' · ')}
 // gespeicherte Orte nach Kategorie, innerhalb nach Land und Nähe
@@ -15453,11 +15456,11 @@ function plRs(id){const p=byId(id);if(!p)return;const k=exStageIdx(p);const i=k>
 // Ausflug/Idee, die nach Restaurant aussieht: eigene Zeile unter der Funktionskarte
 function rsPlHint(id){const p=byId(id);const sh=$('#sheet');if(!p||!sh||!sheetOpen()||sh.querySelector('.rsplh'))return;const s=pState(p);if(s==='Etappe'||!rsLooksP(p))return;
  const at=sh.querySelector(':scope > .apf');if(!at)return;
- at.insertAdjacentHTML('afterend',`<div class="card apc rsplh"><div class="apr">${apRow('food','Als Restaurant merken',`sieht nach einem Restaurant aus – dann unter Restaurants statt ${s==='Eingeplant'?'als Ausflug':'als Idee'}`,`data-a="plRs" data-k="${esc(id)}"`)}</div></div>`)}
+ at.insertAdjacentHTML('afterend',`<div class="card apc rsplh"><div class="apr">${apRow('food','Als Restaurant merken',`sieht nach einem Restaurant aus – dann unter Restaurants statt ${s==='Eingeplant'?'als '+exW(p):'als Idee'}`,`data-a="plRs" data-k="${esc(id)}"`)}</div></div>`)}
 placeSheet=(f0=>function(id){const r=f0.apply(this,arguments);try{rsPlHint(id)}catch(e){console.warn('Restaurant-Hinweis',e)}return r})(placeSheet);
 // „Mehr“: immer anbieten (außer bei Etappen)
 plMenu=(f0=>function(id){const r=f0.apply(this,arguments);try{const p=byId(id);const c=$('#sheet .card');if(!p||!c||pState(p)==='Etappe'||c.querySelector('[data-a=plRs]'))return r;
- const rw=row({icn:'food',t:'Als Restaurant merken',s:pState(p)==='Eingeplant'?'unter Restaurants der Etappe – der Ausflug entfällt':'unter Restaurants – die Idee entfällt',a:`data-a="plRs" data-k="${esc(id)}"`});
+ const rw=row({icn:'food',t:'Als Restaurant merken',s:pState(p)==='Eingeplant'?`unter Restaurants der Etappe, der ${exW(p)} entfällt`:'unter Restaurants – die Idee entfällt',a:`data-a="plRs" data-k="${esc(id)}"`});
  const del=[...c.querySelectorAll('.row')].find(x=>/^(detach|placeDel|plDel)$/.test(x.dataset.a||''));if(del)del.insertAdjacentHTML('beforebegin',rw);else c.insertAdjacentHTML('beforeend',rw)}catch(e){console.warn(e)}return r})(plMenu);
 Object.assign(window.KIA,{plRs:(el)=>plRs(el.dataset.k)});
 // ==== 0.93_53: Karte – Ebene „Restaurants“ ====
