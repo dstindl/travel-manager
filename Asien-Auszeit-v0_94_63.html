@@ -4578,8 +4578,9 @@ function prCands(c){const out=[];S.stages.forEach((st,i)=>{if(st.gap||st.country
    Etappen-Assistent, KI-Zentrale. Arbeitet mit denselben Reisedaten wie 0.81.
    Vor der ersten Änderung eines Tages wird eine Tagessicherung angelegt.
    ====================================================== */
-const APP_VERSION='0.94_62';
+const APP_VERSION='0.94_63';
 const CHANGELOG=[
+ {v:'0.94_63',d:'25.12.2026',items:['Zwischenhalt: Unter „Ort suchen“ steht bei euren eigenen Orten wieder das Land und nicht mehr der Programmtext der Flagge','Dokumente: dieselbe Korrektur bei Orten, die noch zu keiner Etappe gehören']},
  {v:'0.94_62',d:'25.12.2026',items:['Verlauf: Ist bei einem Ausflug eine Anfahrt eingetragen, fährt das Verkehrsmittel hin, hält kurz und fährt zurück. Bei „nur hin“ oder „nur zurück“ entsprechend nur einmal','Danach steht das Verkehrsmittel auf dem Weg, mit einem Pfeil je Richtung. Antippen öffnet die Anfahrt','Im Tagesplan steht beim Ausflug das Verkehrsmittel, z. B. „Zug, hin und zurück · ab 09:23“, statt nur der Autofahrzeit','Zwischenhalte: Ein neuer Halt beginnt jetzt mit der Ortssuche. Ohne Eingabe stehen dort eure Orte an der Strecke, sonst Treffer mit dem Abstand zur Strecke','Zwischenhalte sind farbig hervorgehoben, auf der Karte haben sie ein eigenes Symbol','Beschreibungen, die von etwas Gleichnamigem handeln, z. B. einem Fluss statt dem Bahnhof, werden verworfen und neu geladen']},
  {v:'0.94_61',d:'25.12.2026',items:['Verlauf: Wird eine Straße genau während des Kartenflugs fertig geladen, erscheint die Strecke jetzt sicher. Bisher blieb sie in seltenen Fällen gepunktet']},
  {v:'0.94_60',d:'25.12.2026',items:['Anfahrt zum Ausflug: „Zug“ gibt es jetzt als Verkehrsmittel. Bereits übernommene Zugvorschläge, die als „Bus“ gespeichert waren, stellt die App selbst richtig','Beim Übernehmen kommen auch Anbieter, Abfahrtsort, Uhrzeit und der ganze Hinweis mit. Danach seht ihr gleich das ausgefüllte Formular, mit Rückgängig','Vorschläge zu Anfahrt, Unterkunft, Verbindung und Ausflug: Zeile antippen zeigt alles ungekürzt, dazu Google Maps, mehr Infos und Übernehmen','Buchung der Anfahrt: „ohne“ ist wählbar, z. B. für Taxi oder Fahrkarte am Schalter','Zwischenhalte gibt es auch für die Anfahrt zum Ausflug, z. B. für die Zugfahrt nach Ella']},
@@ -14441,7 +14442,7 @@ function atLab(key){const k=key[0],id=key.slice(2);const ds=stagesDated();
  if(k==='H'||k==='T'){const i=atSt(id);const st=S.stages[i];if(!st)return null;const d=ds[i];
   if(k==='H')return {icn:'bed',t:'Unterkunft '+esc(st.stay&&st.stay.name||pname(st)),s:d?`${dl(d.from)} – ${dl(d.to)}`:'',sh:'Unterkunft '+esc(st.stay&&st.stay.name||pname(st)),i};
   let H=null;try{H=trHead(i)}catch(e){}return {icn:'trf',t:H?H.t:'Transfer nach '+esc(pname(st)),s:H?H.s:'',sh:H?H.t:'Transfer',i}}
- const p=byId(id);if(!p)return null;const i=exStageIdx(p);return {icn:'pin',t:(i>=0?'Ausflug ':'')+esc(p.name),s:i>=0?(p.planned?dl(pd(p.planned)):'ohne Tag'):esc(cname(p.country)||''),sh:(i>=0?'Ausflug ':'')+esc(p.name),i}}
+ const p=byId(id);if(!p)return null;const i=exStageIdx(p);return {icn:'pin',t:(i>=0?'Ausflug ':'')+esc(p.name),s:i>=0?(p.planned?dl(pd(p.planned)):'ohne Tag'):esc(country(p.country).name||''),sh:(i>=0?'Ausflug ':'')+esc(p.name),i}}
 const atGo=key=>{const k=key[0],id=key.slice(2);closeSheet(true);if(k==='P'){placeSheet(id);return}if(k==='G'){duSheet(id);return}go('route',[{k:'stage',id,tab:k==='H'?'u':'t'}]);window.scrollTo(0,0)};
 // ---------- Karte „Dokumente“ ----------
 function atRow(id,key){const m=atAll()[id];if(!m)return '';const o=atRefs(id).filter(k=>k!==key);const f=o.length?atLab(o[0]):null;
@@ -21291,7 +21292,7 @@ const zhRe=(i,j)=>{if(sheetOpen()&&document.querySelector('#sheet .zhpg'))rsReop
 // ---------- Halt eintragen oder ändern: kleines Pop-up ----------
 // d = Entwurf (aus der Ortssuche oder beim Wechsel dorthin), sonst der gespeicherte Halt
 function zhEd(i,j,n,d){const l=zhLeg(i,j);if(!l)return;const nu=n==='new'||n==null;if(nu&&!d)return zhSuche(i,j,'new');const s=d||Object.assign({},zhL(l)[+n]||{});UI.zh={i,j,n:nu?null:+n,d:s,ch:!!d};const I=zhInfo(i,j),g=zhSeg(i,j),p=zhPathOf(g);
- const lg=s.lat!=null?[s.wo||'Lage gesetzt',p?zhNeben(p,[+s.lat,+s.lon]):''].filter(Boolean).join(' · '):'noch ohne Lage, antippen zum Suchen';
+ const lg=s.lat!=null?[zhWo(s.wo)||'Lage gesetzt',p?zhNeben(p,[+s.lat,+s.lon]):''].filter(Boolean).join(' · '):'noch ohne Lage, antippen zum Suchen';
  sheet(`<div class="sht">${nu?'Halt hinzufügen':'Halt bearbeiten'}</div><div class="mut" style="margin:4px 0 12px">${esc(`${lgShort(I.from||'')} → ${lgShort(I.to||'')}`)}</div><div class="zhf"><div class="card apc kcc zhort"><div class="kcrs"><div class="kcr">${kcRow(kcI('search','zhi'),'Ort suchen',esc(lg),'data-a="zhSu"',undefined,'h')}</div></div></div>${fld('zhN','Name',s.n||'',{ph:l.mode==='train'?'z. B. Haputale':'z. B. Ravana-Wasserfall',attr:'maxlength="60" autocomplete="off"'})}<div class="frow">${fld('zhT','Uhrzeit',s.t||'',{type:'time',half:1})}${fld('zhD','Halt in Minuten',s.d||'',{half:1,ph:'z. B. 20',attr:'inputmode="numeric"'})}</div>${fld('zhS','Notiz',s.s||'',{ph:'z. B. links aussteigen',attr:'maxlength="160"'})}<div class="lab" style="margin-top:12px">Schönster Abschnitt ab hier</div>${seg('zhH',[['0','nein'],['1','ja']],s.h?'1':'0')}</div>
  ${btns(`<button class="btn p" style="flex:1" data-a="zhOk" data-k="${zhK(i,j)}:${n}">${nu?'Hinzufügen':'Übernehmen'}</button>`,nu?'<button class="btn" data-a="shBack">Abbrechen</button>':'<button class="btn" style="color:var(--err)" data-a="zhDel">Löschen</button>')}`);try{$('#sheet').classList.add('fpsh');shSize();shStack()}catch(e){}}
 // Eingaben merken, wenn es zur Ortssuche und zurück geht
@@ -21301,6 +21302,8 @@ function zhEdR(){const Z=UI.zh;if(Z)zhEd(Z.i,Z.j,Z.n==null?'new':Z.n,Z.d||{})}
 const zhKmT=k=>k<1?'an der Strecke':`${k<10?String(Math.round(k*10)/10).replace('.',','):Math.round(k).toLocaleString('de-DE')} km neben der Strecke`;
 const zhNeben=(p,q)=>zhKmT(zhOn(p,q).km);
 // die Suche hängt die Entfernung zur Streckenmitte an, hier zählt nur der Abstand zur Strecke
+// in 0.94_62 gespeicherte Orte trugen die Flagge als HTML mit sich
+const zhWo=t=>String(t||'').replace(/<[^>]*>/g,'').replace(/^[\u{1F1E6}-\u{1F1FF}\s]+/u,'').trim();
 const zhArt=t=>String(t||'').replace(/\s*·\s*(ca\. |≈ ?)?[\d.,]+ (km|m)\b.*$/,'').trim();
 function zhSuche(i,j,n){LS.zhs={q:'',i,j,n,open:true};const I=zhInfo(i,j);sheet(`<div class="sht">Halt suchen</div><div class="mut" style="margin:4px 0 12px">${esc(`${lgShort(I.from||'')} → ${lgShort(I.to||'')}`)}</div>${lsBox('zhs','Ort, Sehenswürdigkeit, Bahnhof …')}`);try{$('#sheet').classList.add('lgfsh');shSize();shStack()}catch(e){}lsPaint('zhs')}
 LSC.zhs={sync:()=>{},
@@ -21317,7 +21320,7 @@ LSC.zhs={sync:()=>{},
   const web=W.map((o,k)=>({_t:o._t,_h:row({icn:o.x.google?'star':/Bahnhof/.test(o.x.type||'')?'train':'globe',t:esc(o.x.name),s:[esc(zhArt(o.x.type)),zhKmT(o.k)].filter(Boolean).join(' · '),a:`data-a="zhPk" data-s="w" data-n="${k}"`})}));
   return (pM.length?lsGroups(pM.map(o=>({_t:0,_h:pRow(o)})),['Gespeichert']):'')+(web.length?lsGroups(web,['An der Strecke','Mit Umweg','Weiter weg']):'')+lsWebState(S0)+lbl('Ohne Kartenpunkt')+`<div class="card">${row({icn:'pen',t:`„${esc(q)}“ übernehmen`,s:'als Text, die Lage sucht die App danach',a:'data-a="zhPk" data-s="t"'})}</div>`+(!S0.busy&&S0.wq&&!S0.full?`<div class="lsbusy">Tipp: „Suchen“ auf der Tastatur sucht gründlicher${gplKey()?' (mit Google)':''}.</div>`:'')},
  web(q,full){const c=this.ctx();LS.zhs.full=!!full;return liveFind(q,c?c.ref:null,80,{noG:!full})},pick(){}};
-function zhPick(el){const S0=LS.zhs;if(!S0)return;const k=el.dataset.s;let v=null;if(k==='p'){const p=byId(el.dataset.k);if(p)v={n:p.name,lat:+p.lat,lon:+p.lon,wo:cname(p.country)}}else if(k==='w'){const x=(UI.zhW||[])[+el.dataset.n];if(x)v={n:x.name,lat:+x.lat,lon:+x.lon,wo:zhArt(x.type).slice(0,60)}}else{const q=(S0.q||'').trim();if(q)v={n:q}}if(!v)return;
+function zhPick(el){const S0=LS.zhs;if(!S0)return;const k=el.dataset.s;let v=null;if(k==='p'){const p=byId(el.dataset.k);if(p)v={n:p.name,lat:+p.lat,lon:+p.lon,wo:country(p.country).name}}else if(k==='w'){const x=(UI.zhW||[])[+el.dataset.n];if(x)v={n:x.name,lat:+x.lat,lon:+x.lon,wo:zhArt(x.type).slice(0,60)}}else{const q=(S0.q||'').trim();if(q)v={n:q}}if(!v)return;
  const Z=S0.n==='new'?null:UI.zh,o=Z&&Z.d||{};const d=Object.assign({},o,{n:String(v.n).slice(0,60)});['lat','lon','wo','ca','web'].forEach(q=>delete d[q]);if(v.lat!=null){d.lat=+v.lat.toFixed(5);d.lon=+v.lon.toFixed(5);if(v.wo)d.wo=v.wo}
  if(Z){Z.d=d;if(shBackDo())return}zhEd(S0.i,S0.j,Z&&Z.n!=null?Z.n:'new',d)}
 GD_A.zhOk=()=>!!(UI.zh&&UI.zh.n!=null&&!UI.zh.ch);
@@ -21327,7 +21330,7 @@ const zhUndo=(i,j,snap)=>{const rf=zhRf(i,j);return ()=>{const [q]=rf(),l=zhLeg(
 async function zhLoc(i,j,L){let n=0;const rf=zhRf(i,j);for(const [s,h] of L){try{if(await zhPos(i,j,s,h))n++}catch(e){}delete s._ll}const [q]=rf();if(q===-1||!zhLeg(q,j))return;zhSort(q,j);save();UI.keepY=true;if(!sheetOpen())render();zhRe(q,j);return n}
 function zhOk(){const Z=UI.zh;if(!Z)return;const {i,j,n}=Z,l=zhLeg(i,j);if(!l)return;const F=zhForm(),D=Z.d||{};if(!F.n)return toast('Bitte einen Namen eingeben.');const snap=zhKeep(l);const A=l.stops=zhL(l),o=n!=null&&A[n]?A[n]:null,s=o||{};
  // die Lage gehört zum gesuchten Ort; ein anderer Name allein ändert sie nicht
- Object.assign(s,F,{lat:D.lat??null,lon:D.lon??null,wo:D.lat!=null?D.wo||null:null});if(s.lat==null||o&&Z.ch)['ca','web','ki'].forEach(k=>delete s[k]);Object.keys(s).forEach(k=>{if(s[k]==null)delete s[k]});if(!o)A.push(s);
+ Object.assign(s,F,{lat:D.lat??null,lon:D.lon??null,wo:D.lat!=null?zhWo(D.wo)||null:null});if(s.lat==null||o&&Z.ch)['ca','web','ki'].forEach(k=>delete s[k]);Object.keys(s).forEach(k=>{if(s[k]==null)delete s[k]});if(!o)A.push(s);
  zhSort(i,j);save();zhBack(i,j);UI.undo=zhUndo(i,j,snap);toast(`${o?'Halt geändert':'Halt hinzugefügt'}. <button class="tb" data-a="undo">Rückgängig</button>`,5000);if(s.lat==null)zhLoc(i,j,[[s]])}
 function zhDel(){const Z=UI.zh;if(!Z||Z.n==null)return;const {i,j,n}=Z,l=zhLeg(i,j);if(!l||!zhL(l)[n])return;const snap=zhKeep(l);const [x]=l.stops.splice(n,1);if(!l.stops.length)delete l.stops;save();zhBack(i,j);UI.undo=zhUndo(i,j,snap);toast(`${esc(x.n)} gelöscht. <button class="tb" data-a="undo">Rückgängig</button>`,6000)}
 // ---------- Vorschläge von Claude, nur auf Tipp ----------
