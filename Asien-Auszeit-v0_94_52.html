@@ -3603,6 +3603,10 @@ body.cndet #sheet .mapnav .mnc{display:none}body.cndet .cnstrip,body.cndet .cnlg
 .kcrt.srr{padding-right:6px;gap:12px}.srcl{flex:0 0 58px;width:58px;align-self:stretch;margin:-10px 0;min-height:52px;display:flex;align-items:center;justify-content:center;border-radius:14px;cursor:pointer}.srcl+.srcl,.srcl.no+.srcl{margin-left:-12px}.srcl.no{color:var(--ink3);font-size:max(8px,calc(14px - var(--fsd,0px)));cursor:inherit}.srcl:not(.no):active{background:color-mix(in srgb,var(--ink) 9%,transparent)}.kcrt.srr:has(.srcl:not(.no):active):active{background:none}
 .srlg{display:grid;grid-template-columns:1fr 1fr;gap:12px 10px;padding:13px 16px 15px;font-size:max(8px,calc(12px - var(--fsd,0px)));line-height:1.35;color:var(--ink)}.srlg>div{display:flex;gap:10px;align-items:center;min-width:0}
 .pgic.srpi{background:var(--chip)!important}
+
+/* 0.94_52 Fahrten ohne Buchung */
+.tgs2.nb3>button{padding:0 11px}.tgs2>button.on.n{background:color-mix(in srgb,var(--ink3) 26%,var(--card));color:var(--ink)}
+.srr small .srp{display:block}
 /* ==== /CSS x99.css ==== */
 </style></head><body>
 <main id="main"></main>
@@ -3938,7 +3942,7 @@ function openItems(){const out=[];const ds=stagesDated();const today=nowD();toda
  S.stages.forEach((st,i)=>{const d=ds[i];const p=byId(st.placeId);if(!p||st.gap)return;
   if(!d.nights){}else if(st.stay?.status!=='gebucht')out.push({kind:'unterkunft',grp:country(st.country).name,c:st.country,t:'Unterkunft '+p.name,s:`${fmtD(d.from)}–${fmtD(d.to)}, ${d.nights} N${st.stay?.name?', '+st.stay.name:''}`,date:d.from,a:`data-a="hotelOpen" data-i="${i}"`,icn:'bed'});
   else out.push({kind:'unterkunft',booked:true});
-  legsOf(st).forEach((l,j)=>{if(l.status==='gebucht'){out.push({kind:'transfer',booked:true});return}const I=trInfo(d,null,j);out.push({kind:'transfer',grp:country(st.country).name,c:st.country,t:`${trLabel(st,j)} ${I.from} → ${I.to}`,s:`${(MODES[I.m]||MODES.car)[1]}, ${fmtDL(l.date?new Date(l.date+'T12:00:00'):d.from).slice(0,9)}`,date:l.date?new Date(l.date+'T12:00:00'):d.from,a:`data-a="trEdit" data-i="${i}" data-j="${j}"`,icn:(MODES[I.m]||MODES.car)[0]})})});
+  legsOf(st).forEach((l,j)=>{if(legNb(l))return;if(l.status==='gebucht'){out.push({kind:'transfer',booked:true});return}const I=trInfo(d,null,j);out.push({kind:'transfer',grp:country(st.country).name,c:st.country,t:`${trLabel(st,j)} ${I.from} → ${I.to}`,s:`${(MODES[I.m]||MODES.car)[1]}, ${fmtDL(l.date?new Date(l.date+'T12:00:00'):d.from).slice(0,9)}`,date:l.date?new Date(l.date+'T12:00:00'):d.from,a:`data-a="trEdit" data-i="${i}" data-j="${j}"`,icn:(MODES[I.m]||MODES.car)[0]})})});
  S.places.filter(x=>x.tt&&x.planned).forEach(x=>{if(x.tt.status==='gebucht'){out.push({kind:'transport',booked:true});return}const a=dayAnchor(x.planned);out.push({kind:'transport',grp:a?country(a.country).name:'',c:a?.country,t:`Transport zu ${excNo(x)?excNo(x)+' ':''}${x.name}`,s:`${(TOUR_MODES[x.tt.mode]||TOUR_MODES.car)[1]}, ${fmtDL(new Date(x.planned+'T12:00:00')).slice(0,9)}`,date:new Date(x.planned+'T12:00:00'),onsite:['taxi','moto','walk'].includes(x.tt.mode),a:`data-a="ttEdit" data-id="${x.id}"`,icn:'car'})});
  return out}
 function dueTxt(it){const today=nowD();today.setHours(0,0,0,0);const d=Math.round((it.date-today)/864e5);
@@ -4506,8 +4510,9 @@ function prCands(c){const out=[];S.stages.forEach((st,i)=>{if(st.gap||st.country
    Etappen-Assistent, KI-Zentrale. Arbeitet mit denselben Reisedaten wie 0.81.
    Vor der ersten Änderung eines Tages wird eine Tagessicherung angelegt.
    ====================================================== */
-const APP_VERSION='0.94_51';
+const APP_VERSION='0.94_52';
 const CHANGELOG=[
+ {v:'0.94_52',d:'25.12.2026',items:['Taxi, Grab und Tuk-Tuk gelten als „ohne Buchung“: grauer Bogen im Status-Ring, kein To-do und nicht mehr offen','Bei jeder Fahrt umstellbar: ohne, offen oder gebucht','Haltestellen aus früher übernommenen Verbindungen werden geprüft. Liegt eine Position falsch, wird sie berichtigt, mit Rückgängig. Dann stimmen auch die Kilometer wieder','Status-Übersicht: bei gebuchten Fahrten steht die Uhrzeit schon da, darunter der offene Betrag']},
  {v:'0.94_51',d:'25.12.2026',items:['Status-Ring in der ganzen App: ein Bogen je Teil (Teiltransfer, Ausflug, Einreise-Punkt), grün ist gebucht oder erledigt, gelb fehlt noch','Offene Beträge stehen als gelber Text in der Zeile, zum Beispiel „noch 500 €“','Tipp auf den Ring öffnet unten eine Übersicht mit allen Teilen: gebucht und bezahlt lassen sich dort direkt antippen, mit Rückgängig und Legende','Alle Etappen: der Ring zeigt je Etappe, was noch fehlt']},
  {v:'0.94_50',d:'25.12.2026',items:['Karussell auf der Transfer-Karte: alle Karten sind gleich hoch, auch bei Fahrten ohne Umstieg']},
  {v:'0.94_49',d:'25.12.2026',items:['Transfer auf der Karte: jede Teilstrecke hat eine eigene Farbstufe. Teilen sich zwei Teilstrecken eine Straße, laufen die Linien nebeneinander','Teilstrecken durchklicken: Mit den Pfeilen in der Karte unten geht es von der ganzen Strecke zu T14.1, T14.2 und so weiter, die Karte zoomt mit','Umstiegsorte werden richtig zugeordnet. Bisher konnte statt „Hat Yai Busbahnhof“ ein anderer Bahnhof an der Strecke genommen werden, dadurch erschien eine gepunktete Lücke','Die Legende erscheint nur noch, wenn Boot, Flug oder eine fehlende Verbindung dabei ist','To-dos: Buchungen lassen sich mit Reitern nach Art zeigen (Alle, Unterkunft, Auto, Bus, Boot …)','„Angaben ergänzen“ ist gelb wie alles, was noch offen ist']},
@@ -4849,13 +4854,13 @@ const exOf=i=>excursionsSt(i).map(o=>o.p);
 const curList=c=>{const l=tripCurs();if(c&&!l.includes(c))l.unshift(c);return l};
 const cost$=o=>{const v=eurOf(o);if(v==null)return null;return o.cur&&o.cur!=='EUR'?`${fmtCur(numOf(o.cost),o.cur)} · ${eur(v)}`:eur(v)};
 // Status je Etappe: fünf Schritte
-function legDone(l){return l.status==='gebucht'}
+function legDone(l){return l.status==='gebucht'||legNb(l)}
 function steps(i){const d=stagesDated()[i];const st=S.stages[i];const L=legsOf(st);const ex=exOf(i);const days=[];for(let k=1;k<d.nights;k++)days.push(iso(addDays(d.from,k)));
  const free=days.filter(x=>!ex.some(e=>e.planned===x));
  const miss=[];if(d.nights&&st.stay&&st.stay.status==='gebucht'&&eurOf(st.stay)==null)miss.push('Unterkunft');L.forEach((l,j)=>{if(l.status==='gebucht'&&eurOf(l)==null)miss.push(trLabel(st,j)||'Transport')});ex.forEach(x=>{if(x.tt&&x.tt.status==='gebucht'&&eurOf(x.tt)==null)miss.push(x.name)});
  return [
   {k:'ort',t:'Ort und Nächte',ok:true,sub:`${pname(st)} · ${d.nights?nN(d.nights):'Durchreise'}${st.pinFrom||st.pinTo?' · Datum fixiert':''}`},
-  {k:'anreise',t:'Transport',ok:!L.length||L.every(legDone),sub:L.length?L.map((l,j)=>`${trLabel(st,j)} ${(MODES[l.mode]||MODES.car)[1]}${l.status==='gebucht'?'':' · offen'}`).join(' · '):'kein Transport nötig'},
+  {k:'anreise',t:'Transport',ok:!L.length||L.every(legDone),sub:L.length?L.map((l,j)=>`${trLabel(st,j)} ${(MODES[l.mode]||MODES.car)[1]}${legDone(l)?'':' · offen'}`).join(' · '):'kein Transport nötig'},
   {k:'unterkunft',t:'Unterkunft',ok:!d.nights||st.stay?.status==='gebucht',sub:!d.nights?'Durchreise, keine Übernachtung':st.stay?.name?`${st.stay.name} · ${st.stay.status==='gebucht'?'gebucht':'offen'}${st.stay.paid?' · bezahlt':''}`:'noch nicht eingetragen'},
   {k:'ausfluege',t:'Ausflüge',ok:d.nights<=1||free.length===0,sub:`${ex.length} ${ex.length===1?'Ausflug':'Ausflüge'}${free.length?` · ${free.length} ${free.length===1?'Tag':'Tage'} frei`:''}`,free},
   {k:'kosten',t:'Kosten',ok:miss.length===0,sub:miss.length?`${miss.length} Posten ohne Betrag`:'alle Beträge erfasst',miss}]}
@@ -4867,9 +4872,9 @@ function openList(){const out=[];const ds=stagesDated();const no=stageNo();
  chk('_g',D0());(S.countries||[]).forEach(c=>{const s=ds.find(x=>!x.gap&&x.country===c.id);if(s)chk(c.id,s.from)});
  ds.forEach(d=>{if(d.gap)return;const st=S.stages[d.i];
   if(d.nights&&st.stay?.status!=='gebucht')out.push({k:'stay',id:st.id,icn:'bed',t:'Unterkunft '+pname(st)+' buchen',s:`E${no[st.id]} · ${fmtD(d.from)}–${fmtD(d.to)} · ${d.nights} N`,date:d.from,i:d.i});
-  legsOf(st).forEach((l,j)=>{if(l.status==='gebucht')return;const I=trInfo(d,null,j);const dt=l.date?pd(l.date):d.from;out.push({k:'tr',id:st.id+':'+j,icn:(MODES[l.mode]||MODES.car)[0],t:`${I.from} → ${I.to}`,s:`${trLabel(st,j)} · ${(MODES[l.mode]||MODES.car)[1]} · ${dl(dt)}`,date:dt,i:d.i,j,price:!eurOf(l)&&l.mode!=='flight'})})});
+  legsOf(st).forEach((l,j)=>{if(legDone(l))return;const I=trInfo(d,null,j);const dt=l.date?pd(l.date):d.from;out.push({k:'tr',id:st.id+':'+j,icn:(MODES[l.mode]||MODES.car)[0],t:`${I.from} → ${I.to}`,s:`${trLabel(st,j)} · ${(MODES[l.mode]||MODES.car)[1]} · ${dl(dt)}`,date:dt,i:d.i,j,price:!eurOf(l)&&l.mode!=='flight'})})});
  out.forEach(x=>x.key=x.k+':'+x.id);const L=out.sort((a,b)=>a.date-b.date);return L.filter(x=>!UI.later.includes(x.key)).concat(UI.later.map(k=>L.find(x=>x.key===k)).filter(Boolean))}
-const bookedStats=()=>{let n=0,b=0;stagesDated().forEach(d=>{if(d.gap)return;const st=S.stages[d.i];if(d.nights){n++;if(st.stay?.status==='gebucht')b++}legsOf(st).forEach(l=>{n++;if(l.status==='gebucht')b++})});return{n,b}};
+const bookedStats=()=>{let n=0,b=0;stagesDated().forEach(d=>{if(d.gap)return;const st=S.stages[d.i];if(d.nights){n++;if(st.stay?.status==='gebucht')b++}legsOf(st).forEach(l=>{if(legNb(l))return;n++;if(l.status==='gebucht')b++})});return{n,b}};
 function dueIn(d){const t=new Date(nowD());t.setHours(12,0,0,0);const n=Math.round((d-t)/864e5);return n<0?'überfällig':n===0?'heute':n===1?'morgen':n<14?`in ${n} Tagen`:`bis ${dl(d)}`}
 function budget(){const b=budgetState();if(!b)return null;return{B:b.B,fix:b.fix,past:b.varPast,tod:b.varToday,daily:b.daily,rest:b.B-b.fix-b.varPast-b.varToday}}
 
@@ -5668,7 +5673,7 @@ function mapDetail(M,ds,P){P=P||mapPref();const css=getComputedStyle(document.bo
   if(!inSel(st.country)&&!(pv&&inSel(pv.country)))return;
   const A=pv?stageLL(d.i-1):null;const B=stageLL(d.i);if(!okLL(A)||!okLL(B))return;
   trSegs(d.i).forEach(g=>{const l=g.l,j=g.j;const f=g.a,t=g.b;const PP=rdPath(f,t,l.mode,g.guess);const RI=PP?rdInfo(f,t,l.mode,g.guess):null;
-   const bk=l.status==='gebucht';const fl=l.mode==='flight';const pl=L.polyline(PP||[f,t],{color:bk?ink:warn,weight:fl?1.4:2.6,opacity:fl?.5:.9,dashArray:bk?null:'6 6'}).addTo(M);
+   const bk=legDone(l);const fl=l.mode==='flight';const pl=L.polyline(PP||[f,t],{color:bk?ink:warn,weight:fl?1.4:2.6,opacity:fl?.5:.9,dashArray:bk?null:'6 6'}).addTo(M);
    if(pl.bindTooltip)pl.bindTooltip(`${trLabel(st,j)} ${(MODES[l.mode]||MODES.car)[1]} · ${bk?'gebucht':'offen'}${RI?' · '+rdTxt(RI):''}`,{sticky:true});if(pl.on)pl.on('click',()=>mapInfo('leg',[d.i,j]));
    {const a=f,b=t;const lb=trLabel(st,j);if(lb&&okLL(a)&&okLL(b)){const mid=PP?rdAt(PP,.5):[(a[0]+b[0])/2,(a[1]+b[1])/2];const lm=L.marker(mid,{icon:L.divIcon({className:(typeof cnTop==='function'&&cnTop()&&cnIdx(cnTop().cn)===d.i)?'lgmc':'',html:bbH('log mtr',trDirIc(l.mode,a,b),lb,bk?'g':'o'),iconSize:[0,0],iconAnchor:[12,12]}),zIndexOffset:300}).addTo(M);if(lm.on)lm.on('click',()=>mapInfo('leg',[d.i,j]))}}})});
  // Unterkünfte: gleiche Position zusammengefasst, ohne Position geschätzt (gestrichelt, „?“)
@@ -6475,10 +6480,10 @@ function icsBuild(){const L=['BEGIN:VCALENDAR','VERSION:2.0','PRODID:-//Asien-Au
  ds.forEach(d=>{if(d.gap)return;const st=S.stages[d.i];const h=st.stay;
   if(d.nights&&h&&h.name)ev({uid:'stay-'+st.id,allDay:1,d1:iso(d.from),d2:iso(d.to),sum:`Unterkunft: ${h.name}`,loc:h.addr||pname(st),url:h.link&&/^https?:/.test(h.link)?h.link:'',desc:[h.status==='gebucht'?'gebucht':'noch offen',h.code?'Buchungscode '+h.code:'',h.cin?'Check-in ab '+h.cin:'',h.cout?'Check-out bis '+h.cout:'',h.cost?'Kosten '+cost$(h):'',h.paid?'bezahlt':''].filter(Boolean).join(' · '),alarms:h.status==='gebucht'?['-P1D']:['-P'+P.days+'D']});
   legsOf(st).forEach((l,j)=>{const I=trInfo(d,null,j);const date=l.date||I.defDate;const M=(MODES[l.mode]||MODES.car)[1];const sum=`${trLabel(st,j)||'Transport'} ${M}: ${I.from} → ${I.to}`;
-   const desc=[l.status==='gebucht'?'gebucht':'noch offen',l.airline||l.op,l.no?'Nr. '+l.no:'',l.code?'Buchungscode '+l.code:'',l.dur?'Dauer '+l.dur:'',l.cost?'Kosten '+cost$(l):'',l.note].filter(Boolean).join(' · ');
+   const desc=[l.status==='gebucht'?'gebucht':legNb(l)?'ohne Buchung':'noch offen',l.airline||l.op,l.no?'Nr. '+l.no:'',l.code?'Buchungscode '+l.code:'',l.dur?'Dauer '+l.dur:'',l.cost?'Kosten '+cost$(l):'',l.note].filter(Boolean).join(' · ');
    if(hmMin(l.dep)!=null){const t0=hmMin(l.dep);let t1=hmMin(l.arr);let d2=date;if(t1==null){const m=durMin(l.dur);t1=t0+(m||60)}else if(t1<=t0)t1+=1440;if(t1>=1440){d2=iso(addDays(pd(date),Math.floor(t1/1440)))}
     ev({uid:'leg-'+st.id+'-'+j,d1:date,t1:fmtHM(t0),d2,t2:fmtHM(t1),sum,loc:I.from,desc,alarms:l.mode==='flight'?['-PT3H','-P1D']:['-PT2H']})}
-   else ev({uid:'leg-'+st.id+'-'+j,allDay:1,d1:date,sum,loc:I.from,desc:desc+(desc?' · ':'')+'Abfahrtszeit noch offen',alarms:l.status==='gebucht'?['-P1D']:['-P'+P.days+'D']})});
+   else ev({uid:'leg-'+st.id+'-'+j,allDay:1,d1:date,sum,loc:I.from,desc:desc+(desc?' · ':'')+'Abfahrtszeit noch offen',alarms:legDone(l)?['-P1D']:['-P'+P.days+'D']})});
   exOf(d.i).forEach(e=>{if(!e.planned)return;ev({uid:'ex-'+e.id,allDay:1,d1:e.planned,sum:`Ausflug: ${e.name}`,loc:e.lat!=null?`${e.name} (${(+e.lat).toFixed(5)}, ${(+e.lon).toFixed(5)})`:e.name,url:e.lat!=null?`https://www.google.com/maps/search/?api=1&query=${e.lat},${e.lon}`:'',desc:[e.note,e.gRating!=null?'Google ★ '+r1(e.gRating):''].filter(Boolean).join(' · ')})})});
  chkCountries().forEach(c=>tdTasks().filter(o=>o.c===c&&!o.done&&!o.nodate&&!o.past).forEach(o=>{const x=Object.assign({},o.x,{t:o.t}),due=o.date;ev({uid:'chk-'+x.id,allDay:1,d1:iso(due),sum:`Frist: ${x.t}`,desc:[c==='_g'?'Vor der Reise':'Einreise '+country(c).name,x.h,x.l].filter(Boolean).join(' · '),url:x.l&&/^https?:/.test(x.l)?x.l:'',alarms:['-P'+P.days+'D','-P1D']})}));
  L.push('END:VCALENDAR');return {text:L.join('\r\n')+'\r\n',n}}
@@ -6786,7 +6791,7 @@ const disSet=o=>{try{pjLS.setItem('auszeit27_v2dis',JSON.stringify(Object.assign
 let DIS_RUN=false;
 function disTargets(){const P=disPref();const t0=new Date(nowD());t0.setHours(0,0,0,0);const lim=addDays(t0,P.days+1);const out=[];const ds=stagesDated();
  ds.forEach(d=>{if(d.gap)return;const st=S.stages[d.i];legsOf(st).forEach((l,j)=>{const I=trInfo(d,null,j);const date=l.date?pd(l.date):d.from;if(date<t0||date>=lim)return;const M=(MODES[l.mode]||MODES.car)[1];
-  out.push({ref:`L:${st.id}:${j}`,date:iso(date),i:d.i,j,lab:`${trLabel(st,j)||'Transfer'} ${I.from} → ${I.to}`,line:`Transfer am ${dl(date)} ${date.getFullYear()}${l.dep?' ab '+l.dep:''} | ${M} ${I.from} → ${I.to}${l.airline||l.op?' | '+(l.airline||l.op):''}${l.no?' | Nr. '+l.no:''} | ${l.status==='gebucht'?'gebucht':'noch nicht gebucht'}`})});
+  out.push({ref:`L:${st.id}:${j}`,date:iso(date),i:d.i,j,lab:`${trLabel(st,j)||'Transfer'} ${I.from} → ${I.to}`,line:`Transfer am ${dl(date)} ${date.getFullYear()}${l.dep?' ab '+l.dep:''} | ${M} ${I.from} → ${I.to}${l.airline||l.op?' | '+(l.airline||l.op):''}${l.no?' | Nr. '+l.no:''} | ${l.status==='gebucht'?'gebucht':legNb(l)?'ohne Buchung, wird vor Ort bestellt':'noch nicht gebucht'}`})});
   const p=byId(st.placeId);if(p&&d.nights&&d.from<lim&&d.to>t0)out.push({ref:`S:${st.id}`,date:iso(d.from<t0?t0:d.from),i:d.i,lab:`Aufenthalt ${pname(st)}`,line:`Aufenthalt ${dl(d.from)}–${dl(d.to)} in ${pname(st)}${p.region?', '+p.region:''}, ${country(st.country).name}`})});
  return out}
 function disItems(all){const D=S.dis;if(!D||!Array.isArray(D.items))return [];const t=iso(addDays(nowD(),-1));const off=remOff();return D.items.filter(x=>(x.date||'')>=t&&(all||!off.includes('dis:'+x.id)))}
@@ -7254,7 +7259,7 @@ function mapInfo(kind,ref,ctx){ctx=ctx||{};const no=stageNo();const ds=stagesDat
   rows=[['Unterkunft',st.stay&&st.stay.name?st.stay.name+(st.stay.status==='gebucht'?' · gebucht':' · offen'):'offen'],['Ausflüge',String(exOf(i).length)],['Vollständig',doneN(i)+' von 5']];kOpen='stage'}
  else if(kind==='leg'){const [i,j]=ref;const st=S.stages[i];const l=legsOf(st)[j];if(!l)return;const I=trInfo(ds[i],null,j);title=`${trLabel(st,j)} · ${I.from} → ${I.to}`;
   sub=[(MODES[l.mode]||MODES.car)[1],dl(l.date?pd(l.date):ds[i].from)+(l.dep?' '+l.dep:'')].join(' · ');
-  rows=[['Status',l.status==='gebucht'?'gebucht':'offen'],['Preis',cost$(l)||'–']];if(l.op)rows.push(['Anbieter',l.op])}
+  rows=[['Status',l.status==='gebucht'?'gebucht':legNb(l)?'ohne Buchung':'offen'],['Preis',cost$(l)||'–']];if(l.op)rows.push(['Anbieter',l.op])}
  const H=`<div class="sht">${esc(title)}</div><div class="mut" style="margin:4px 0 12px;display:flex;align-items:center;gap:6px">${dot}<span>${esc(sub)}</span></div>${info}${kv(rows)}
  <div class="fbtn" style="margin-top:12px"><button class="btn p" style="flex:1" data-a="miOpen" data-k="${esc(kOpen)}" data-r="${esc(JSON.stringify(ref))}">${open} ${ic('chev',14)}</button>${nav?`<a class="btn" href="${esc(nav)}" target="_blank" rel="noopener">${ic('nav',16,2)}Navigieren</a>`:''}</div>
  <div class="small mut" style="margin:8px 2px 0">${kOpen==='idea'||(kind==='ex'&&exStageIdx(byId(ref))<0)?'Öffnet den Ort mit allen Angaben.':'„Öffnen“ springt in die Route. Zurück führt wieder hierher.'}</div>`;
@@ -12702,12 +12707,12 @@ function rqSt(k,s=18){const a=`width="${s}" height="${s}" viewBox="0 0 20 20" ro
  if(k==='bezahlt')return `<svg ${a}><title>${RBQ_L[k]}</title><circle cx="10" cy="10" r="8.6" fill="var(--okf)"/><path d="m6.6 10.2 2.4 2.4 4.4-4.8" fill="none" stroke="var(--card)" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"/></svg>`;
  return `<svg ${a}><title>${RBQ_L.ohne}</title><circle cx="10" cy="10" r="7.6" fill="none" stroke="var(--ink3)" stroke-width="2"/><path d="M6.8 10h6.4" stroke="var(--ink3)" stroke-width="2" stroke-linecap="round"/></svg>`}
 // Gleiche Regel wie die bisherigen Etiketten: gebucht ohne Angabe zur Zahlung gilt als bezahlt
-const rqBk=o=>!o||o.status!=='gebucht'?'offen':o.paid===true?'bezahlt':'gebucht';
+const rqBk=o=>!o?'offen':o.status!=='gebucht'?(legNb(o)?'ohne':'offen'):o.paid===true?'bezahlt':'gebucht';
 const rqIdx=()=>S.stages.findIndex(s=>s.id===RBQ.id);
 function rqNext(i){for(let k=i+1;k<S.stages.length;k++)if(!S.stages[k].gap)return k;return -1}
 function rqPrev(i){for(let k=i-1;k>=0;k--)if(!S.stages[k].gap)return k;return -1}
 const rqMin=m=>m==null?'':m<60?`${m} min`:`${Math.floor(m/60)} h${m%60?' '+(m%60):''}`;
-function rqTrSt(j){const s2=S.stages[j];const L=legsOf(s2);if(!L.length)return 'ohne';if(!L.every(l=>l.status==='gebucht'))return 'offen';return L.every(l=>rqBk(l)==='bezahlt')?'bezahlt':'gebucht'}
+function rqTrSt(j){const s2=S.stages[j];const L=legsOf(s2).filter(l=>!legNb(l));if(!L.length)return 'ohne';if(!L.every(l=>l.status==='gebucht'))return 'offen';return L.every(l=>rqBk(l)==='bezahlt')?'bezahlt':'gebucht'}
 // Stand einer Etappe: Unterkunft, Weiterreise, Ausflüge
 function rqInfo(i){const d=stagesDated()[i];const st=S.stages[i];
  const U=d.nights?(st.stay&&st.stay.name?rqBk(st.stay):'offen'):null;
@@ -13031,8 +13036,8 @@ function legRows(i,j){const d=stagesDated()[i];const st=S.stages[i];const L=legs
    sgGr('Abfahrt',`${dl(day)}${l.dep?' · '+esc(l.dep):' · Zeit offen'}`,K('dep'),!l.dep),sgGr('Ankunft',l.arr||l.arrDate?`${dl(l.arrDate?pd(l.arrDate):day)}${l.arr?' · '+esc(l.arr):' · Zeit offen'}`:'–',K('arr'),!l.arr),
    sgGr('Dauer',l.dur?esc(l.dur):rqEstOk(l,I.est)?'≈ '+rqMin(I.est):'–',K('dur'),!l.dur),
    (l.mode==='flight'||l.mode==='train'||l.mode==='bus'||l.no)?sgGr(l.mode==='flight'?'Flugnummer':'Nummer',l.no?esc(l.no):'–',K('no'),!l.no):''],
-  buchung:[`<div class="sggr tg"><span class="k">Gebucht</span>${sgTg2(a,'status',l.status==='gebucht','gebucht')}</div>`,
-   l.status==='gebucht'||!multi?`<div class="sggr tg"><span class="k">Bezahlt</span>${sgTg2(a,'paid',sgPaid(l),'bezahlt')}</div>`:'',
+  buchung:[nbRow(a,l),
+   l.status==='gebucht'||!multi&&!legNb(l)?`<div class="sggr tg"><span class="k">Bezahlt</span>${sgTg2(a,'paid',sgPaid(l),'bezahlt')}</div>`:'',
    sgGr('Anbieter',l.op||l.airline?esc([l.op,l.airline].filter(Boolean).join(' · ')):'–',K('op'),!(l.op||l.airline)),apCode(l.code,`l:${i}:${j}:code`),
    sgGr('Preis gesamt',pv,K('cost'),pm),sgGr('Link zur Buchung',l.link?'hinterlegt':'–',K('link'),!l.link)],
   note:`<button class="sggr nt" ${K('note')}><span class="k ${l.note?'':'mut'}">${l.note?esc(l.note):'Noch keine Notiz'}</span><span class="chev">${ic('chev',15)}</span></button>`}}
@@ -16680,7 +16685,7 @@ hmDraw=function(){const el=$('#hmap');if(!el)return;if(HMAP){try{HMAP.remove()}c
  L.tileLayer(T.url(dark),{maxZoom:19,maxNativeZoom:T.max,attribution:T.attr}).addTo(HMAP);if(T.lab)L.tileLayer(T.lab(dark),{maxZoom:19,maxNativeZoom:T.max,pane:'overlayPane'}).addTo(HMAP);
  const Tt=today();const pts=[];const css=getComputedStyle(document.body);const ink=css.getPropertyValue('--ink2').trim()||'#5F6368',warn=css.getPropertyValue('--warn').trim()||'#C68A1E';
  // Transfers: Linie von → nach, gebucht durchgezogen, offen gestrichelt, Flug dünn; Folgetage blasser
- HM_LB=[];hmSegs().forEach(g=>{const bk=g.l.status==='gebucht';const fl=g.mode==='flight';let PP=null;try{PP=rdPath(g.a,g.b,g.mode,g.guess)}catch(e){}const op=g.day===0?1:.45;
+ HM_LB=[];hmSegs().forEach(g=>{const bk=legDone(g.l);const fl=g.mode==='flight';let PP=null;try{PP=rdPath(g.a,g.b,g.mode,g.guess)}catch(e){}const op=g.day===0?1:.45;
   const pl=L.polyline(PP||[g.a,g.b],{color:bk?ink:warn,weight:fl?1.6:3,opacity:(fl?.6:.9)*op,dashArray:bk?null:'6 6'}).addTo(HMAP);if(pl.on)pl.on('click',()=>mapInfo('leg',[g.i,g.j]));
   if(g.day===0){try{L.circleMarker(g.a,{radius:4,color:'#fff',weight:2,fillColor:bk?ink:warn,fillOpacity:1}).addTo(HMAP)}catch(e){}}
   const lb=trLabel(g.st,g.j);if(lb){const mid=PP?rdAt(PP,.5):[(g.a[0]+g.b[0])/2,(g.a[1]+g.b[1])/2];const lm=L.marker(mid,{icon:L.divIcon({className:g.day===0?'':'hmdim',html:bbH('log mtr',trDirIc(g.mode,g.a,g.b),lb,bk?'g':'o'),iconSize:[0,0],iconAnchor:[12,12]}),zIndexOffset:300}).addTo(HMAP);HM_LB.push({m:lm,a:g.a,b:g.b,pp:PP});if(lm.on)lm.on('click',()=>mapInfo('leg',[g.i,g.j]))}
@@ -16982,7 +16987,7 @@ rqBack=(f0=>function(i,k){const h=f0.apply(this,arguments);if(k!=='d')return h;
 
 
 // ==== 0.93_80 · Heute: Status-Symbole wie in der Route (offen = gestrichelter Kreis, gebucht = Kreis mit Haken, bezahlt = gefüllter Kreis mit Haken, ohne Buchung = Kreis mit Strich)
-dayItems=(f0=>function(){const L=f0.apply(this,arguments);try{L.forEach(x=>{if(x._c!=null&&x._j!=null){const st=S.stages[x._c];const l=st?legsOf(st)[x._j]:null;if(l){const k=rqBk(l);x.dot=`st-${k}|L:${st.id}:${x._j}`;x.s=String(x.s||'').replace(/· (gebucht|offen)$/,'· '+k)}}
+dayItems=(f0=>function(){const L=f0.apply(this,arguments);try{L.forEach(x=>{if(x._c!=null&&x._j!=null){const st=S.stages[x._c];const l=st?legsOf(st)[x._j]:null;if(l){const k=rqBk(l);x.dot=`st-${k}|L:${st.id}:${x._j}`;x.s=String(x.s||'').replace(/· (gebucht|offen)$/,'· '+(k==='ohne'?'ohne Buchung':k))}}
  else if(x.ll&&x.ll.id&&/data-a="place"/.test(x.a||'')){const p=x.ll;x.dot=`st-${exSt(p)}|P:${p.id}`}})}catch(e){}return L})(dayItems);
 row=(r0=>function(o){if(o&&typeof o.dot==='string'&&o.dot.startsWith('st-')){const [k,sk]=o.dot.slice(3).split('|');o=Object.assign({},o,{dot:null,right:(o.right||'')+`<span class="rqsti">${sk&&srB(sk)||rqSt(k,20)}</span>`})}return r0.call(this,o)})(row);
 
@@ -17170,7 +17175,7 @@ function gxFrame(d){const fr=d.rate-d.al;return d.rate>0?`<div class="x9pg"><i s
 const gxPl=d=>d.i!=null&&S.stages[d.i]?esc(pname(S.stages[d.i]).replace(/\s*\/.*$/,'')):'Abreisetag';
 function gxHero(l,v,rl,rv,rc){return `<div class="x9top"><div class="sp"><div class="x9l el">${l}</div><div class="x9big num">${v}</div></div>${rl?`<div class="x9rt"><span class="x9l">${rl}</span><b class="num ${rc||''}">${rv}</b></div>`:''}</div>`}
 const gxBk=M=>M.items.filter(x=>x.k!=='d'&&(x.st!=='pr'||x.nb));
-const gxNx=Q=>Q.M.items.filter(x=>x.st==='pr'&&x.k!=='d'&&!x.nb&&!x.past&&x.v>0.005).length;
+const gxNx=Q=>Q.M.items.filter(x=>x.st==='pr'&&!(x.k==='t'&&S.stages[x.di]&&legNb(legsOf(S.stages[x.di])[+String(x.id).split(':')[1]]))&&x.k!=='d'&&!x.nb&&!x.past&&x.v>0.005).length;
 function gxEntry(){const Q=gxDays();const {S5}=Q;const R=S5.R,P=S5.P,T=S5.cat.d;const B=gxBk(Q.M);const bp=B.filter(x=>x.st==='pd'),bt=B.filter(x=>x.st==='tp'),bn=B.filter(x=>x.nb);const d=Q.pre||Q.post?null:Q.D[Q.t0];const n=(S.expenses||[]).length;const fr=d?d.rate-d.al:0;const V=P.pd+P.tp;
  const bb=[bp.length?bp.length+' bezahlt':B.length?'':'noch keine',bt.length?gE(gxSum(bt))+' offen':'',bn.length?bn.length+' ohne Betrag':''];
  const tb=[...(d?['heute '+gE(d.exv),d.rate>0?gxEr(`${gE(Math.abs(fr))} ${fr>=0?'frei':'über Rahmen'}`,fr<0):'']:[n?g5Pl(n,'Ausgabe','Ausgaben'):'noch keine']),T.tp>0.5?gE(T.tp)+' offen':''];
@@ -18615,7 +18620,7 @@ const KC_MAX=10;// ab hier fragt der Chat vorher
 // brauchbare Treffer schon da? Dann kostet das Anzeigen nichts
 const kcHas=(k,i,pid)=>{const st=S.stages[i],D=KC_SR[k];if(!st)return false;const R=D.get(st,pid),d=stagesDated()[i];return !!(R&&R.opts&&R.opts.length&&Date.now()-R.ts<14*864e5&&(!R.from||R.from===iso(d.from)&&R.to===iso(d.to)))};
 const kcHintC=k=>`Mit ${AI_MODELS[kcSrM(k)].name}, ${kcCost(k).t} je Suche.`;
-const kcBooked=(k,st)=>!!st&&(k==='hotel'?!!(st.stay&&st.stay.status==='gebucht'):k==='transfer'?(L=>L.length>0&&L.every(l=>l.status==='gebucht')||L.some(l=>l.status==='gebucht'&&l.mode==='flight'))(legsOf(st)):false);
+const kcBooked=(k,st)=>!!st&&(k==='hotel'?!!(st.stay&&st.stay.status==='gebucht'):k==='transfer'?(L=>L.length>0&&L.every(legDone)||L.some(l=>l.status==='gebucht'&&l.mode==='flight'))(legsOf(st)):false);
 // Nennt die Frage einen eingeplanten Ausflug („nach Koh Ker“)? Auch der Teil in Klammern zählt.
 function kcExIn(t){const n=' '+plNorm(t)+' ';let b=null,bl=0;S.places.forEach(p=>{if(!p.attached||p.role==='anchor')return;const V=[p.name,p.name.replace(/\([^)]*\)/g,''),...(p.name.match(/\(([^)]*)\)/g)||[]).map(x=>x.slice(1,-1))];V.forEach(v=>{const w=plNorm(v);if(w.length>=5&&w.length>bl&&n.includes(w)){b=p;bl=w.length}})});return b}
 const kcSrK=k=>{k=String(k||'').toLowerCase();if(/fahrt/.test(k))return 'fahrt';return KC_SR[k]?k:/hotel|unterk/.test(k)?'hotel':/transf|verbind/.test(k)?'transfer':/ausfl/.test(k)?'ausflug':/rest|essen/.test(k)?'restaurant':null};
@@ -18676,8 +18681,8 @@ function kcIdGo(x){if(!x)return;const run=()=>{if(x.task)return kiTask(x.task);i
 // ---------- Etappe für eine Suche wählen ----------
 function kcPick(k){const D=KC_SR[k];if(UI.kiScope==='s'){const i=kiFocusStage();if(S.stages[i])return kcHas(k,i)?kcFind(k,i):kcAskC(k,()=>kcFind(k,i),kcBooked(k,S.stages[i]))}const ds=stagesDated(),no=stageNo(),t=iso(today()),sc=aiScope();
  const L=S.stages.map((st,i)=>({st,i,d:ds[i]})).filter(o=>!o.st.gap&&(sc==='all'||o.st.country===sc)&&iso(o.d.to)>=t&&(k==='transfer'?legsOf(o.st).length:o.d.nights));
- const op=o=>k==='hotel'?!(o.st.stay&&o.st.stay.name):k==='transfer'?!legsOf(o.st).some(l=>l.status==='gebucht'):k==='ausflug'?o.d.nights>1&&freeDays(o.i,o.d).length>0:!rsN(o.i);
- const s=o=>k==='hotel'?(o.st.stay&&o.st.stay.name)||'noch keine':k==='transfer'?(op(o)?'offen':'gebucht'):k==='ausflug'?(n=>n===1?'1 freier Tag':n?n+' freie Tage':'kein freier Tag')(o.d.nights>1?freeDays(o.i,o.d).length:0):rsN(o.i)?rsN(o.i)+' gemerkt':'noch keine gemerkt';
+ const op=o=>k==='hotel'?!(o.st.stay&&o.st.stay.name):k==='transfer'?!legsOf(o.st).some(l=>l.status==='gebucht')&&!legsOf(o.st).every(legDone):k==='ausflug'?o.d.nights>1&&freeDays(o.i,o.d).length>0:!rsN(o.i);
+ const s=o=>k==='hotel'?(o.st.stay&&o.st.stay.name)||'noch keine':k==='transfer'?(op(o)?'offen':legsOf(o.st).some(l=>l.status==='gebucht')?'gebucht':'ohne Buchung'):k==='ausflug'?(n=>n===1?'1 freier Tag':n?n+' freie Tage':'kein freier Tag')(o.d.nights>1?freeDays(o.i,o.d).length:0):rsN(o.i)?rsN(o.i)+' gemerkt':'noch keine gemerkt';
  const R=o=>`<div class="kcr">${kcRow(`<span class="kci no">${no[o.st.id]}</span>`,esc(pname(o.st)),`${dl(o.d.from)} · ${esc(s(o))}`,`data-a="kcPk" data-k="${k}" data-i="${o.i}"`)}</div>`;const A=L.filter(op),B=L.filter(o=>!op(o));
  sheet(`<div class="sht">${{hotel:'Unterkunft suchen',transfer:'Verbindungen vergleichen',ausflug:'Ausflüge suchen',restaurant:'Restaurants suchen'}[k]}</div>${k==='transfer'?'':`<div class="card" style="padding:4px 14px;margin-bottom:14px"><input id="kcWu" class="kcwu" placeholder="Wunsch, z. B. ${{hotel:'ruhig, Pool, nahe Zentrum',ausflug:'Natur, wenig Fahrt',restaurant:'Fisch, einfach, lokal'}[k]}" autocomplete="off"></div>`}${A.length?kcCard(k==='transfer'||k==='hotel'?'Offen':'Noch Platz','',`<div class="kcrs">${A.map(R).join('')}</div>`):''}${B.length?kcCard('Weitere Etappen','',`<div class="kcrs">${B.map(R).join('')}</div>`):''}<div class="card kcmo" data-k="${k}" style="padding:0 14px 14px">${kmodSeg({hotel:'hotels',transfer:'conn',ausflug:'ex',restaurant:'rs'}[k])}</div>`)}
 Object.assign(window.KIA=window.KIA||{},{kcIdGo:el=>kcIdGo((UI.kcIL||[])[+el.dataset.k]),kcIdS:()=>kcIdS(),
@@ -20685,7 +20690,7 @@ const cnGm=(a,b,m)=>a&&b?`https://www.google.com/maps/dir/?api=1&origin=${a.join
 const cnLk=(u,t,icn)=>u?`<a class="cdl" href="${esc(u)}" target="_blank" rel="noopener">${ic(icn,15,2)}<span>${esc(t)}</span>${ic('chev',14)}</a>`:'';
 function cnLegs(i,k){const st=S.stages[i],Q=cnQ(i,k),N=cnN(i,k),E=connEnds(i),seg=j=>{const n=Q.findIndex((p,x)=>x>0&&(p.js||[]).includes(j));if(n<1)return {};const a=Q[n-1].ll,b=Q[n].ll,one=(Q[n].js||[]).length===1;return {a,b,I:one?cnRI(a,b,Q[n].mode):null,one}};
  const road=I=>I?[cnKmT(I.km),I.t?rdTime(I.t)+' Fahrzeit':''].filter(Boolean).join(' · '):'';
- if(k==='p'){const d=stagesDated()[i];return legsOf(st).map((l,j)=>{const T=trInfo(d,null,j),g=seg(j),m=l.mode||'car',bk=l.status==='gebucht'||l.paid;return {mode:m,from:T.from,to:T.to,lab:cnLab(st,[j],N),dur:l.dur,sub:[l.dep?l.dep+(l.arr?'–'+l.arr:''):'',l.dur,l.airline||l.op,bk?'gebucht':'offen'],price:eurOf(l)!=null?eur(eurOf(l)):'',est:l.costEst&&!bk,
+ if(k==='p'){const d=stagesDated()[i];return legsOf(st).map((l,j)=>{const T=trInfo(d,null,j),g=seg(j),m=l.mode||'car',bk=l.status==='gebucht'||l.paid;return {mode:m,from:T.from,to:T.to,lab:cnLab(st,[j],N),dur:l.dur,sub:[l.dep?l.dep+(l.arr?'–'+l.arr:''):'',l.dur,l.airline||l.op,bk?'gebucht':legNb(l)?'ohne Buchung':'offen'],price:eurOf(l)!=null?eur(eurOf(l)):'',est:l.costEst&&!bk,
    more:cnFact('Datum',dl(l.date?pd(l.date):d.from))+cnFact('Laut Karte',road(g.I))+cnFact('Nummer',esc(l.no||''))+`<button class="cdl" data-a="cnLegE" data-k="${i}" data-j="${j}">${ic('doc',15,2)}<span>Teilstrecke öffnen</span>${ic('chev',14)}</button>`+cnLk(cnGm(g.a,g.b,m),'In Google Maps öffnen','nav')}})}
  const o=cnOpts(st)[k];let sd=null;try{const B=connBuild(i,k);if(B)sd=B.legs.map(x=>x.date||B.def)}catch(e){}const G=o.segs&&o.segs.length?o.segs:[{mode:o.mode,from:'',to:'',dur:o.dur,dep:o.dep,ops:o.ops}];
  return G.map((s,j)=>{const e=segEur(s),g=seg(j),q=segQ(s),Lk=segLink(s,o,i,sd&&sd[j]),of=s.offers||[];return {mode:s.mode,from:s.from||(j?G[j-1].to:E.fromT)||'',to:s.to||(j<G.length-1?G[j+1].from:E.toT)||'',lab:cnLab(st,[j],N),dur:s.dur,sub:[s.dep?'ab '+s.dep:'',s.dur,s.ops],price:e?'≈ '+eur(e[2]):'',est:q==='schaetzung',
@@ -20789,7 +20794,7 @@ function srRing(L,s){const G='var(--okf)',Y='var(--warnf)',N='var(--ink3)',n=L.l
 const srNb=t=>String(t).replace(/ /g,'\u00a0');
 const srIx=id=>S.stages.findIndex(s=>s.id===id);
 // ---------- Teile ----------
-function srLeg(i,j){const st=S.stages[i],l=legsOf(st)[j],M=MODES[l.mode]||MODES.car;const q=SR_K[rqBk(l)];return {id:`L:${st.id}:${j}`,icn:M[0],t:`${esc(trLabel(st,j)||'Transfer')} · ${M[1]}${l.no?' '+esc(l.no):''}`,s:[l.airline||l.op?esc(l.airline||l.op):'',l.dep?esc(l.dep):'',l.dur?esc(l.dur):''].filter(Boolean).join(' · '),
+function srLeg(i,j){const st=S.stages[i],l=legsOf(st)[j],M=MODES[l.mode]||MODES.car;const q=SR_K[rqBk(l)];return {id:`L:${st.id}:${j}`,icn:M[0],t:`${esc(trLabel(st,j)||'Transfer')} · ${M[1]}${l.no?' '+esc(l.no):''}`,s:[l.dep?esc(l.dep)+(l.arr?' – '+esc(l.arr):''):l.arr?'an '+esc(l.arr):'',l.dur?esc(l.dur):''].filter(Boolean).join(' · ')||esc(l.airline||l.op||''),op:esc(l.op||l.airline||''),
  st:q,v:q==='g'?eurOf(l):null,est:!!l.costEst,a:`data-a="leg" data-k="${i}" data-j="${j}"`}}
 function srStay(i){const st=S.stages[i],h=st.stay||{},d=stagesDated()[i],q=h.name?SR_K[rqBk(h)]:'o';return {id:'U:'+st.id,icn:'bed',t:h.name?esc(h.name):'Noch keine Unterkunft',s:`${fmtD(d.from)} – ${fmtD(d.to)}`,st:q,v:q==='g'?eurOf(h):null,est:!!h.costEst,no:!h.name,a:`data-a="tdPg" data-k="${i}" data-p="u"`}}
 // Ausflug: Eintritt oder Tour zählt zuerst, eine gebuchte, noch unbezahlte Anfahrt bleibt als offener Betrag sichtbar
@@ -20830,7 +20835,7 @@ function srExS(p,i){const s=rgExS(p,i);let r;try{if(rgPast(i))return esc(s);r=sr
 const srCk=(q,dis)=>`<svg class="srv" width="26" height="26" viewBox="0 0 24 24" aria-hidden="true">${q?`<circle cx="12" cy="12" r="10.3" fill="var(--okf)"/><path d="m8 12.3 2.8 2.8 5.2-5.7" fill="none" stroke="var(--card)" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"/>`:dis?`<circle cx="12" cy="12" r="9.3" fill="none" stroke="var(--ink3)" stroke-width="1.6" opacity=".45"/>`:`<circle cx="12" cy="12" r="9.3" fill="none" stroke="var(--warnf)" stroke-width="2.1"/>`}</svg>`;
 function srRow(r){const T=UI.srTch||{},b=r.st==='g'||r.st==='b';const cell=(f,on,dis)=>`<span class="srcl" role="checkbox" aria-checked="${!!on}" aria-label="${f==='status'?r.one?'erledigt':'gebucht':'bezahlt'}" data-a="${dis?'srN':'srT'}" data-k="${esc(r.id)}" data-f="${f}">${srCk(on,dis)}</span>`,no='<span class="srcl no">–</span>';
  const right=r.one?cell('status',b):r.no||r.st==='x'&&!T[r.id]?no+no:cell('status',b)+cell('paid',r.st==='b',!b);
- const u=r.st==='g'?srDue([r]):'';const s=r.one?r.s:r.st==='g'?srY(u)||r.s:r.st==='o'?srY(r.od?'noch ohne Tag':'noch buchen'):r.st==='x'?[r.s,'ohne Buchung'].filter(Boolean).join(' · '):r.s||'gebucht und bezahlt';
+ const u=r.st==='g'?srDue([r]):'';const s=r.one?r.s:r.st==='g'?r.s+srY(u):r.st==='o'?srY(r.od?'noch ohne Tag':'noch buchen'):r.st==='x'?[r.op||r.s,'ohne Buchung'].filter(Boolean).join(' · '):r.s||'gebucht und bezahlt';
  return `<div class="kcr">${kcRow(kcI(r.icn),r.t,s,r.one?`data-a="srT" data-k="${esc(r.id)}" data-f="status"`:r.a,right,'srr')}</div>`}
 const srLgd=()=>kcCard('Legende','',`<div class="srlg">${[[['o'],'offen'],[['b','b','o'],'teilweise gebucht, ein Bogen je Teil'],[['g'],'gebucht, noch zu zahlen'],[['b'],'gebucht und bezahlt'],[['x'],'ohne Buchung']].map(([L,t])=>`<div>${srRing(L,20)}<span>${t}</span></div>`).join('')}</div>`);
 function srOpen(key){const D=srGet(key);if(!D){if(sheetOpen()&&!UI.shBacking)closeSheet();return}if(!UI.shBacking)UI.srTch={};
@@ -20857,6 +20862,30 @@ function srTog(id,f){const k=id[0];let q=id.slice(2),j=0;if(k==='L'){const z=q.l
 Object.assign(window.KIA,{srO:el=>srOpen(el.dataset.k),srT:el=>srTog(el.dataset.k,el.dataset.f),srN:()=>toast('Erst als gebucht markieren, dann als bezahlt.',2500)});
 // Tage: dieselben Ringe in den Zeilen der einzelnen Tage
 sgDayPlan=(f0=>function(i){const h=f0.apply(this,arguments);try{const t=document.createElement('template');t.innerHTML=h;t.content.querySelectorAll('.rqr>.rqsi').forEach(e=>{const D=e.parentElement.dataset;const k=D.a==='place'?'P:'+D.k:D.a==='sgGo'&&D.t==='u'?'U:'+D.k:D.a==='sgGo'&&D.t==='t'?'T:'+D.k:'';if(!k)return;const n=srB(k);if(n)e.outerHTML=n;else e.remove()});return t.innerHTML}catch(e){console.warn('Tage',e);return h}})(sgDayPlan);
+// ===================== 0.94_52 · Fahrten ohne Buchung (Taxi, Grab, Tuk-Tuk) · alte Haltestellen-Positionen berichtigen =====================
+// nb: true = ohne Buchung, false = soll gebucht werden, leer = nach dem Anbieter
+const NB_OP=/\b(taxi|grab|tuk[\s-]?tuks?|bolt|uber|gojek|go-?jek|indrive|in-?driver|pickme|songthaew|rikscha|rickshaw|zu fu(ß|ss))\b/i,NB_NO=/privat|shuttle|hotel-?transfer|vorab|reserviert|vorbestell/i;
+function legNbAuto(o){if(!o)return false;if(o.mode==='taxi'||o.mode==='walk')return true;const t=[o.op,o.airline].filter(Boolean).join(' ');return o.mode==='car'&&!!t&&NB_OP.test(t)&&!NB_NO.test(t)}
+function legNb(o){if(!o||!o.mode||o.mode==='flight'||o.status==='gebucht')return false;return o.nb!=null?!!o.nb:legNbAuto(o)}
+// Schalter auf der Seite der Fahrt: ohne · offen · gebucht
+function nbTg(a,l){const nb=legNb(l),bk=l.status==='gebucht',B=(v,t,on,c)=>`<button class="${on?'on '+c:''}" ${a} data-f="status" data-v="${v}" aria-pressed="${on}">${v==='gebucht'&&on?ic('check',12,2.8):''}${t}</button>`;return `<span class="tgs2 nb3">${B('ohne','ohne',nb,'n')}${B('offen','offen',!nb&&!bk,'o')}${B('gebucht','gebucht',bk,'g')}</span>`}
+const nbRow=(a,l)=>l.mode==='flight'?`<div class="sggr tg"><span class="k">Gebucht</span>${sgTg2(a,'status',l.status==='gebucht','gebucht')}</div>`:`<div class="sggr tg"><span class="k">Buchung</span>${nbTg(a,l)}</div>`;
+{const t0=KIA.sgLegTg;KIA.sgLegTg=function(el){const st=S.stages[+el.dataset.i],l=st&&legsOf(st)[+el.dataset.j],v=el.dataset.v;if(!l||el.dataset.f!=='status')return t0.apply(this,arguments);
+ if(v==='ohne'){l.nb=true;l.paid=false}else if(v==='offen'){if(legNbAuto(l))l.nb=false;else delete l.nb}
+ el.dataset.v=v==='ohne'?'offen':v;const r=t0.apply(this,arguments);el.dataset.v=v;if(v==='ohne')toast('Ohne Buchung, zählt nicht mehr als offen.',2500);return r}}
+// ---------- Haltestellen: Positionen aus früher übernommenen Verbindungen prüfen ----------
+// Früher konnte ein falscher Bahnhof gespeichert werden. Liegt der Ort laut heutiger Suche (kostenlos, Photon) mehr als 25 km daneben, zählt die neue Position
+const TPF={on:0,done:{}};
+const tpLegs=i=>{const st=S.stages[i];if(!st||st.gap||i<1)return [];const L=st.legs||[],R=[];L.forEach((l,j)=>{if(l.mode==='flight'||l.llk||!(l.ki||l.conn||l.cg||l.connSel!=null))return;[['from','fromLL',-1,'A',0],['to','toLL',1,'B',L.length-1]].forEach(([n,q,d,sd,e])=>{const v=l[q],a=v&&rdLL(v);if(!l[n]||!okLL(a)||j===e&&cnIsStay(i,l[n],sd))return;R.push({id:st.id,i,j,n:l[n],q,a,m:[l.mode,(L[j+d]||{}).mode].filter(Boolean)})})});return R};
+async function tpFix(only){if(TPF.on||navigator.onLine===false||!S||!S.stages)return 0;const I=(only!=null?[+only]:S.stages.map((s,i)=>i)).filter(i=>S.stages[i]&&!TPF.done[S.stages[i].id]);const Q=I.flatMap(tpLegs);I.forEach(i=>{TPF.done[S.stages[i].id]=1});if(!Q.length)return 0;TPF.on=1;
+ try{Q.forEach(o=>cnWhere(o.i,o.n,null,o.m));for(let k=0;k<240&&CN3_R;k++)await new Promise(r=>setTimeout(r,500));
+  const F=[];Q.forEach(o=>{const i=srIx(o.id),st=S.stages[i],l=st&&(st.legs||[])[o.j];if(!l||l[o.q==='toLL'?'to':'from']!==o.n||!l[o.q])return;const w=cnWhere(i,o.n,null,o.m,1);if(w&&okLL(w)&&cnKm(w,rdLL(l[o.q]))>25)F.push({id:o.id,j:o.j,q:o.q,n:o.n,old:l[o.q],neu:{lat:+w[0],lon:+w[1]}})});
+  if(!F.length)return 0;const put=(k,keep)=>{F.forEach(f=>{const i=srIx(f.id),l=i<0?null:(S.stages[i].legs||[])[f.j];if(!l)return;l[f.q]=Object.assign({},f[k]);if(keep)l.llk=1});save();tpShow()};put('neu');
+  const N=[...new Set(F.map(f=>f.n))];UI.undo=()=>put('old',1);toast(`${N.length===1?`Position von „${esc(N[0])}“ korrigiert.`:`${N.length} Haltestellen in Transfers korrigiert.`} <button class="tb" data-a="undo">Rückgängig</button>`,7000);return F.length}catch(e){console.warn('Haltestellen',e);return 0}finally{TPF.on=0}}
+// Neu zeichnen, ohne jemanden beim Tippen oder auf der Karte zu stören
+function tpShow(){const a=document.activeElement;if(a&&/^(INPUT|TEXTAREA|SELECT)$/.test(a.tagName))return;if(cnTop()){cnRedraw();return}if(document.getElementById('zk')||UI.stack.some(x=>x.k==='map'))return;srRef()}
+setTimeout(()=>{try{tpFix()}catch(e){}},9000);
+rqPage=(p0=>function(i,k){const r=p0.apply(this,arguments);if(k==='t'||k==='ta'){const j=k==='t'?rqNext(+i):+i;if(j>=0)setTimeout(()=>{try{tpFix(j)}catch(e){}},400)}return r})(rqPage);
 // ==== /MODUL ui99.js ====
 // ---------- Start ----------
 applyTheme();
