@@ -3714,6 +3714,11 @@ body.cndet #sheet .mapnav .mnc{display:none}body.cndet .cnstrip,body.cndet .cnlg
 #map .bb .xl.lbx{visibility:hidden}
 
 #map .bb .xl.lbn .nm{display:none}#map .bb .xl.lbn .n{margin-right:0}
+.mt-osm .mltr .a{stroke:#1b5bd0}.mt-osm .mltr .b{stroke:#c4510a}.mt-sat .mltr .a{stroke:#fff}.mt-sat .mltr .b{stroke:#ffc233}html:not(.dark) .mt-sat .mltr path{filter:drop-shadow(0 0 .7px #000) drop-shadow(0 0 .7px #000)}html.dark .mt-osm .mltr .a{stroke:#5b93ff}html.dark .mt-osm .mltr .b{stroke:#ec8038}
+.zlow .exln{display:none}
+.mt-osm .mapfull.vlx .bb.vll .xl,.mt-osm .mapfull.vlx .bb.vll.bbon .xl{color:#14171a!important;text-shadow:0 0 3px #fff,0 0 3px #fff,0 0 5px #fff,0 0 7px #fff}.mt-osm .mapfull.vlx .bb.vll .xl small{color:#3f464c}
+.mt-sat .mapfull.vlx .bb.vll .xl,.mt-sat .mapfull.vlx .bb.vll.bbon .xl{color:#fff!important;text-shadow:0 0 3px #000,0 0 3px #000,0 0 5px #000,0 0 7px #000}.mt-sat .mapfull.vlx .bb.vll .xl small{color:#d9dde0}
+.mt-osm .zhm{color:#14171a;text-shadow:0 0 3px #fff,0 0 3px #fff,0 0 5px #fff,0 0 7px #fff}.mt-sat .zhm{color:#fff;text-shadow:0 0 3px #000,0 0 3px #000,0 0 5px #000}
 /* ==== /CSS x99.css ==== */
 </style></head><body>
 <main id="main"></main>
@@ -4617,8 +4622,9 @@ function prCands(c){const out=[];S.stages.forEach((st,i)=>{if(st.gap||st.country
    Etappen-Assistent, KI-Zentrale. Arbeitet mit denselben Reisedaten wie 0.81.
    Vor der ersten Änderung eines Tages wird eine Tagessicherung angelegt.
    ====================================================== */
-const APP_VERSION='0.94_72';
+const APP_VERSION='0.94_73';
 const CHANGELOG=[
+ {v:'0.94_73',d:'26.12.2026',items:['Positionen: Neue Orte prüft die App nach wenigen Sekunden, unsichere und nicht gefundene jeden Tag wieder, immer im Hintergrund und kostenlos','Die Suche nutzt auch den Namen in Klammern, lässt Straßen außen vor und erkennt nur geschätzte Stellen','Transfers haben auf „Straßen“ und „Satellit“ eigene, kräftige Farben mit Rand','Im Verlauf sind offene Transfers und Anfahrten gelb gestrichelt']},
  {v:'0.94_72',d:'26.12.2026',items:['Ausflüge zeigen nur noch, was ihr eingetragen habt: Ort und Tag als Punkt, ohne erfundene Wege und ohne Zeichen','Mit eingetragener Anfahrt gibt es Linie, Preis und Status, auf allen Karten, in Heute, Route und Verlauf','Gemeinsame Fahrt: In der Anfahrt lassen sich Ausflüge vom selben Tag koppeln. Ein Fahrzeug, ein Preis, ein Status','Weg in Google Maps öffnet alle Ziele eines Tages, Start ist euer Standort']},
  {v:'0.94_71',d:'26.12.2026',items:['Karte: „Relief“ ist jetzt ein eigener Kartenstil. Berge und Täler sind in Hell und Dunkel klar zu erkennen','Halte zeigen die Nummer ihres Transfers, zum Beispiel T6, auf der Karte und in den Listen']},
  {v:'0.94_70',d:'26.12.2026',items:['Karte: Namen überdecken sich nicht mehr. Wichtiges steht zuerst, der Rest erscheint beim Hineinzoomen']},
@@ -5792,7 +5798,7 @@ function chkSheet2(id){const x=chkFind(id);if(!x)return;if(!x.custom&&x.custom!=
  sheet(`<div class="sht" style="line-height:1.3">${esc(x.t)}</div><div class="mut" style="margin:6px 0 12px">Eigener Punkt · ${x.c==='_g'?'Allgemein':cname(x.c)}${done?' · erledigt':''}</div>${btns(done?`<button class="btn" style="flex:1" data-a="chkUndo" data-k="${esc(id)}">Wieder offen</button>`:`<button class="btn p" style="flex:1" data-a="chkDone" data-k="${esc(id)}">Erledigt</button>`,`<button class="btn gh" style="color:var(--err)" data-a="chkDel" data-k="${esc(x.c)}" data-i="${x.custom}">${ic('trash',15)}Löschen</button>`)}`)}
 
 // ---------- Karte: Unterkünfte, Transfers, Ausflüge (große Karte) ----------
-function mapDetail(M,ds,P){P=P||mapPref();const css=getComputedStyle(document.body);const ink=css.getPropertyValue('--ink2').trim()||'#5F6368',warn=css.getPropertyValue('--warn').trim()||'#C68A1E',ok=css.getPropertyValue('--ok').trim()||'#3E8E5A',card=css.getPropertyValue('--card').trim()||'#fff';
+function mapDetail(M,ds,P){P=P||mapPref();const css=getComputedStyle(document.body),mc=mcol(),ink=mc.tr,warn=mc.op,ok=css.getPropertyValue('--ok').trim()||'#3E8E5A',card=css.getPropertyValue('--card').trim()||'#fff';
  const inSel=c=>!UI.rc||UI.rc==='all'||c===UI.rc;const pts=[];const no=stageNo();const rOk=x=>!P.min||(x.gRating!=null&&x.gRating>=P.min);
  const rl=o=>P.rate&&o.gRating!=null?` · ★ ${r1(o.gRating)}`:'';
  // Transfers: gebucht durchgezogen, offen gestrichelt; Antippen öffnet den Transfer
@@ -5800,7 +5806,7 @@ function mapDetail(M,ds,P){P=P||mapPref();const css=getComputedStyle(document.bo
   if(!inSel(st.country)&&!(pv&&inSel(pv.country)))return;
   const A=pv?stageLL(d.i-1):null;const B=stageLL(d.i);if(!okLL(A)||!okLL(B))return;
   trSegs(d.i).forEach(g=>{const l=g.l,j=g.j;const f=g.a,t=g.b;const HV=htVia(d.i,g),PP=HV?HV.p:rdPath(f,t,l.mode,g.guess);const RI=HV?HV.I:PP?rdInfo(f,t,l.mode,g.guess):null;
-   const bk=legDone(l);const fl=l.mode==='flight';const pl=L.polyline(PP||[f,t],{color:bk?ink:warn,weight:fl?1.4:2.6,opacity:fl?.5:.9,dashArray:bk?null:'6 6'}).addTo(M);
+   const bk=legDone(l);const fl=l.mode==='flight';mrim(M,PP||[f,t],fl?1.8:3.2,fl?.45:.8);const pl=L.polyline(PP||[f,t],{color:bk?ink:warn,weight:mc.own?fl?1.8:3.2:fl?1.4:2.6,opacity:fl?.5:.9,dashArray:bk?null:'6 6'}).addTo(M);
    if(pl.bindTooltip)pl.bindTooltip(`${trLabel(st,j)} ${(MODES[l.mode]||MODES.car)[1]} · ${bk?'gebucht':'offen'}${RI?' · '+rdTxt(RI):''}`,{sticky:true});if(pl.on)pl.on('click',()=>mapInfo('leg',[d.i,j]));
    {const a=f,b=t;const lb=trLabel(st,j);if(lb&&okLL(a)&&okLL(b)){const mid=PP?rdAt(PP,.5):[(a[0]+b[0])/2,(a[1]+b[1])/2];const lm=L.marker(mid,{icon:L.divIcon({className:(typeof cnTop==='function'&&cnTop()&&cnIdx(cnTop().cn)===d.i)?'lgmc':'',html:bbH('log mtr',trDirIc(l.mode,a,b),lb,bk?'g':'o'),iconSize:[0,0],iconAnchor:[12,12]}),zIndexOffset:300}).addTo(M);if(lm.on)lm.on('click',()=>mapInfo('leg',[d.i,j]))}}})});
  // Unterkünfte: gleiche Position zusammengefasst, ohne Position geschätzt (gestrichelt, „?“)
@@ -14066,7 +14072,7 @@ const latApply=x=>{if(latName(x))x.type=(x.type?x.type+' · ':'')+x.orig;return 
 function phItem(f,fe){const p=f.properties||{};const e=fe&&fe.properties||{};const pick=(a,b)=>nonLat(a)&&b&&!nonLat(b)?b:a;
  let name=p.name||p.street||'';const en=e.name||e.street||'';let orig;if(nonLat(name)&&en&&!nonLat(en)){orig=name;name=en}
  const t={};if(p.osm_key)t[p.osm_key]=p.osm_value;const reg=pick(p.state||p.city,e.state||e.city);
- const x={name,type:[phType(p.osm_value),reg,pick(p.country,e.country)].filter(Boolean).join(', '),lat:f.geometry.coordinates[1],lon:f.geometry.coordinates[0],cats:catFromTags(t),osm:(p.osm_type==='N'?'node':p.osm_type==='W'?'way':'relation')+'/'+p.osm_id,region:pick(p.state||'',e.state||''),cc:(p.countrycode||'').toUpperCase()};
+ const x={name,type:[phType(p.osm_value),reg,pick(p.country,e.country)].filter(Boolean).join(', '),lat:f.geometry.coordinates[1],lon:f.geometry.coordinates[0],cats:catFromTags(t),osm:(p.osm_type==='N'?'node':p.osm_type==='W'?'way':'relation')+'/'+p.osm_id,region:pick(p.state||'',e.state||''),cc:(p.countrycode||'').toUpperCase(),kv:[p.osm_key||'',p.osm_value||'']};
  if(orig)x.orig=orig;return x}
 photon=async function(q,c){let u=`https://photon.komoot.io/api/?q=${encodeURIComponent(q)}&limit=15`;if(c)u+=`&lat=${c.lat}&lon=${c.lon}&location_bias_scale=0.3`;const j=await getJSON(u,{},15000);const F=j.features||[];
  const E={};if(F.some(f=>{const p=f.properties||{};return nonLat(p.name||p.street)||nonLat(p.state||p.city)})){try{const je=await getJSON(u+'&lang=en',{},12000);(je.features||[]).forEach(f=>{const p=f.properties||{};E[(p.osm_type||'')+p.osm_id]=f})}catch(e){}}
@@ -14257,7 +14263,7 @@ const cnDash=m=>m==='boat'?'8 7':m==='flight'?'2 7':null;
 // Nur der gewählte Weg wird gezeichnet (kräftig, in seiner Farbe) – durch die anderen wischt man unten
 function cnStyle(k,mode){const c=k==='p'?cnInk():CN_COL[k%8];if(mode==='gap')return {color:c,weight:3.5,opacity:.95,dashArray:'1 8',lineCap:'round'};
  return {color:c,weight:k==='p'?6:5.5,opacity:1,dashArray:mode==='boat'?'9 8':mode==='flight'?'2 8':null,lineCap:'round'}}
-const cnInk=()=>{try{return getComputedStyle(document.documentElement).getPropertyValue('--ink').trim()||'#222'}catch(e){return '#222'}};
+let cnInk=()=>{try{return getComputedStyle(document.documentElement).getPropertyValue('--ink').trim()||'#222'}catch(e){return '#222'}};
 let CN_BB=[];
 // eigene Ebene über den blassen Linien der übrigen Reise – sonst wird der gewählte Weg mit ausgeblasst
 function cnPaneO(){try{if(MAP&&MAP.createPane){let p=MAP.getPane&&MAP.getPane('cnPane');if(!p){p=MAP.createPane('cnPane');if(p&&p.style){p.style.zIndex=450;p.style.pointerEvents='none'}}return {pane:'cnPane'}}}catch(e){}return {}}
@@ -15595,45 +15601,6 @@ placeSheet=(f0=>function(id){const r=f0.apply(this,arguments);try{const p=byId(i
 plMenu=(f0=>function(id){const r=f0.apply(this,arguments);try{const p=byId(id);const c=$('#sheet .card');if(!p||!c||pState(p)==='Etappe'||c.querySelector('[data-a=posChk]'))return r;
  const rw=row({icn:'pin',t:'Position prüfen',s:gplKey()?'mit Google Maps abgleichen – eine Abfrage':'mit OpenStreetMap abgleichen',a:`data-a="posChk" data-k="${esc(id)}"`});const del=[...c.querySelectorAll('.row')].find(x=>/^(detach|placeDel|plDel|plRs)$/.test(x.dataset.a||''));if(del)del.insertAdjacentHTML('beforebegin',rw);else c.insertAdjacentHTML('beforeend',rw)}catch(e){console.warn(e)}return r})(plMenu);
 Object.assign(window.KIA,{posChk:(el)=>posChk(el.dataset.k),posSet:(el)=>posSet(el.dataset.n)});
-// ==== 0.93_55 · Positionen automatisch prüfen: beim App-Start, je Ort nur einmal (danach nur neue) ====
-// Kostenlos über OpenStreetMap. Geprüft werden Ausflüge und Ideen ohne verlässliche Herkunft (nicht von Google/Ortssuche, nicht schon geprüft).
-// Eindeutiger Treffer (gleicher Name, bestimmter Name, gleiches Land, ≤ 60 km) → Position wird korrigiert (mit Zurück); sonst „unsicher“.
-const POS_GEN=new Set('market markt night beach strand temple tempel cave höhle waterfall falls wasserfall viewpoint view aussicht point restaurant cafe café coffee bar street food park island insel bay bucht lake river mountain hill pagoda shrine church kirche museum tour trip tours center centre city town old national garden house walking street night boat pier station airport hotel resort the and with from'.split(' '));
-const posSpecific=n=>String(n||'').toLowerCase().split(/[\s,.\/()\-–:;'’&+]+/).some(t=>t.length>=4&&!POS_GEN.has(t));
-const posTrust=p=>!!(p&&(p.osm||p.gid||p.posSrc));
-const posNeed=p=>p&&p.lat!=null&&isFinite(+p.lat)&&!p.pchk&&!posTrust(p)&&pState(p)!=='Etappe';
-async function posOsmX(name,ort,c,cc){let last=null;for(const q of posParts(name)){const r=await Promise.race([photon([q,ort].filter(Boolean).join(' '),c),new Promise((_,rj)=>setTimeout(()=>rj(new Error('Zeitüberschreitung')),9000))]);
-  const H=(r||[]).filter(h=>h.lat!=null&&(!cc||!h.cc||h.cc===cc)).map(h=>Object.assign(h,{sim:Math.max(...posParts(name).map(x=>piSim(x,h.name))),km:hav(c,h)})).filter(h=>h.sim>=.5&&h.km<100).sort((a,b)=>a.km-b.km);if(H.length)return H[0]}return last}
-async function posAuto(force){if(!S||UI.posAutoRun||!navigator.onLine||UI.film)return;const C=S.places.filter(posNeed);if(!C.length)return;UI.posAutoRun=1;const res={fix:[],q:[]};let ch=0,fail=0;
- try{for(const p0 of C.slice(0,80)){if(UI.film)break;const id=p0.id;const c={lat:+p0.lat,lon:+p0.lon};let h=null;
-  try{h=await posOsmX(p0.name,p0.region||'',c,p0.cc)}catch(e){if(++fail>=3)break;continue}
-  const p=byId(id);if(!p||p.lat==null||+p.lat!==c.lat||+p.lon!==c.lon||p.pchk)continue;
-  if(h&&h.km<=1.5)p.pchk='ok';
-  else if(h&&h.sim>=.7&&h.km<=60&&posSpecific(p.name)){p.pOld={lat:p.lat,lon:p.lon};p.lat=+h.lat;p.lon=+h.lon;p.pchk='fix';p.pKm=Math.round(h.km*10)/10;p.pName=h.name;delete p.posEst;res.fix.push(id)}
-  else if(h){p.pchk='?';p.pSug={lat:+h.lat,lon:+h.lon,name:h.name,km:Math.round(h.km*10)/10};if(p.src&&p.src.k==='imp')p.posEst=1;res.q.push(id)}
-  else{p.pchk='-';if(p.src&&p.src.k==='imp')p.posEst=1}
-  ch++;await new Promise(r=>setTimeout(r,300))}}finally{UI.posAutoRun=0}
- if(ch){save();UI.keepY=true;if(!sheetOpen())render()}
- if(res.fix.length||res.q.length)toast(`Positionen geprüft: ${[res.fix.length?res.fix.length+' korrigiert':'',res.q.length?res.q.length+' unsicher':''].filter(Boolean).join(', ')}. <button class="tb" data-a="posList">Anzeigen</button>`,9000)}
-setTimeout(()=>{try{posAuto()}catch(e){}},9000);
-// Übersicht „Positionen“ (aus dem Hinweis und den Einstellungen)
-function posCnt(){const P=S.places.filter(p=>p&&p.lat!=null&&pState(p)!=='Etappe');const n=k=>P.filter(p=>p.pchk===k).length;return {all:P.length,ok:n('ok')+P.filter(p=>!p.pchk&&posTrust(p)).length,fix:n('fix'),q:n('?'),none:n('-'),open:P.filter(posNeed).length}}
-function posList(){const K=posCnt();const P=S.places.filter(p=>p&&p.lat!=null&&pState(p)!=='Etappe');const kmT=km=>km==null?'':km<1?`${Math.round(km*1000)} m`:`${rsNum(km)} km`;
- const rowP=(p,sub,btn)=>`<div class="sggr posh"><div class="sp" data-a="posOpen" data-k="${esc(p.id)}"><div class="k2">${esc(p.name)}</div><div class="s2">${sub}</div></div>${btn}</div>`;
- const F=P.filter(p=>p.pchk==='fix'),Q=P.filter(p=>p.pchk==='?'),N=P.filter(p=>p.pchk==='-');
- const sum=`<div class="card apc"><div class="apr"><div class="sggr apinfo">${K.all} Ausflüge und Ideen · ${K.ok} passen${K.fix?` · ${K.fix} korrigiert`:''}${K.q?` · ${K.q} unsicher`:''}${K.none?` · ${K.none} nicht gefunden`:''}${K.open?` · ${K.open} noch offen`:''}</div></div></div>`;
- const fn=`<div class="card apc apf"><div class="apr">${apRow('refresh',UI.posAutoRun?'Prüfung läuft …':'Jetzt prüfen',K.open?`${K.open} neue oder noch nicht geprüfte Orte – kostenlos über OpenStreetMap`:'alle Orte sind geprüft – neue werden beim nächsten Start geprüft','data-a="posRun"')}</div></div>`;
- sheet(`<div class="sht">Positionen</div>${rsRe('posList',[])}<span class="posls" hidden></span>${fn}${sum}`
-  +(F.length?apBox('Korrigiert',F.map(p=>rowP(p,`um ${kmT(p.pKm)} verschoben${p.pName?` · laut OpenStreetMap „${esc(p.pName)}“`:''}`,`<button class="btn sm" data-a="posBack" data-k="${esc(p.id)}">Zurück</button>`))):'')
-  +(Q.length?apBox('Unsicher',Q.map(p=>rowP(p,p.pSug?`Treffer „${esc(p.pSug.name)}“ ${kmT(p.pSug.km)} entfernt – gleicher Ort?`:'nicht eindeutig',`<button class="btn sm" data-a="posChk" data-k="${esc(p.id)}">Prüfen</button>`))):'')
-  +(N.length?apBox('Nicht gefunden',N.map(p=>rowP(p,p.posEst?'Position von Claude geschätzt':'nicht in OpenStreetMap',`<button class="btn sm" data-a="posChk" data-k="${esc(p.id)}">Prüfen</button>`))):'')
-  +`<div class="small mut" style="margin:10px 4px 0;line-height:1.45">Beim Start prüft die App neue Ausflüge und Ideen einmal über OpenStreetMap (kostenlos). Orte aus Google Maps oder der Ortssuche gelten als richtig. „Prüfen“ fragt bei Google Maps nach – eine Abfrage je Ort.</div>`);
- rsHdr('pin','Positionen',['Ausflüge und Ideen auf der Karte',`${K.ok} passen${K.fix?' · '+K.fix+' korrigiert':''}${K.q?' · '+K.q+' unsicher':''}`],'',{f:'posList',a:[]})}
-function posBack(id){const p=byId(id);if(!p||!p.pOld)return;const cur={lat:p.lat,lon:p.lon};p.lat=p.pOld.lat;p.lon=p.pOld.lon;p.pchk='-';const o=p.pOld;delete p.pOld;save();UI.keepY=true;render();rsReopen('posList',[]);
- UI.undo=()=>{p.pOld=o;p.lat=cur.lat;p.lon=cur.lon;p.pchk='fix';save();render();if($('#sheet .posls'))rsReopen('posList',[])};toast(`Alte Position wiederhergestellt. <button class="tb" data-a="undo">Rückgängig</button>`,5000)}
-async function posRun(){if(UI.posAutoRun)return toast('Prüfung läuft schon.');const n=S.places.filter(posNeed).length;if(!n)return toast('Alle Orte sind schon geprüft.');toast(`Prüfe ${n} Orte …`,3000);const t=setInterval(()=>{if($('#sheet .posls'))rsReopen('posList',[])},2500);try{await posAuto(true)}finally{clearInterval(t);if($('#sheet .posls'))rsReopen('posList',[])}}
-function posRow(r){const K=posCnt();return r('pin','Positionen prüfen',K.q?K.q+' unsicher':K.open?K.open+' offen':'aktiv',`Ausflüge und Ideen einmal über OpenStreetMap abgleichen – beim Start nur neue${K.fix?` · ${K.fix} korrigiert`:''}`,'data-a="posList"')}
-Object.assign(window.KIA,{posList:()=>posList(),posBack:(el)=>posBack(el.dataset.k),posRun:()=>posRun(),posOpen:(el)=>placeSheet(el.dataset.k)});
 // ==== 0.93_55 · Film-Option „Teilstrecken“: alle oder nur die Hauptstrecke ====
 // Hauptstrecke = der Flug, sonst die längste Fahrt (wie bisher das Haupt-Verkehrsmittel). Gilt für Transfers und die Anreise.
 const fmMain=()=>{try{return filmCfg().tseg==='main'}catch(e){return false}};
@@ -16383,7 +16350,7 @@ async function omAuto(why){if(!omAutoOn()||OM.busy||!omNetOk())return;if(OM.last
  const need=OM.man.files.filter(f=>!OM.have.has(omFileUrl(f))||omBuild()!==nb).reduce((a,f)=>a+(f.size||0),0)*1.2;OM.space=null;
  try{const e=await navigator.storage.estimate();if(e&&e.quota&&e.quota-e.usage<need){OM.space={free:e.quota-e.usage,need};omHomeRe();return}}catch(e){}
  if(!omNetOk())return;omLoad(null,true)}
-function omHomeRe(){try{if(UI.tab==='home'&&!(UI.stack||[]).length&&!sheetOpen()&&document.querySelector('#main')){UI.keepY=true;render()}}catch(e){}}
+function omHomeRe(){try{if(S&&UI.tab==='home'&&!(UI.stack||[]).length&&!sheetOpen()&&document.querySelector('#main')){UI.keepY=true;render()}}catch(e){}}
 function omHintState(){if(typeof stagesDated!=='function')return null;const C=omCover();if(!C.n)return null;
  let st=null;if(OM.busy)st={k:'busy',t:'Offline-Karten werden geladen',d:OM.busy.t||'Lade …'};
  else if(!omReady()){const tot=OM.man?ofMB(omTot()/1048576):'';const net=gsNet();
@@ -16812,9 +16779,9 @@ hmDraw=function(){const el=$('#hmap');if(!el)return;if(HMAP){try{HMAP.remove()}c
  const L0=hmTargets();const dark=isDark();const P=mapPref();const T=TILES2[P.tiles]||TILES2.plain;
  HMAP=L.map(el,{zoomControl:false,attributionControl:true,tap:true});if(HMAP.attributionControl)HMAP.attributionControl.setPrefix('');
  L.tileLayer(T.url(dark),{maxZoom:19,maxNativeZoom:T.max,attribution:T.attr}).addTo(HMAP);mapRelief(HMAP);if(T.lab)L.tileLayer(T.lab(dark),{maxZoom:19,maxNativeZoom:T.max,pane:'overlayPane'}).addTo(HMAP);
- const Tt=today();const pts=[];const css=getComputedStyle(document.body);const ink=css.getPropertyValue('--ink2').trim()||'#5F6368',warn=css.getPropertyValue('--warn').trim()||'#C68A1E';
+ const Tt=today();const pts=[];const css=getComputedStyle(document.body);const {tr:ink,op:warn}=mcol();
  // Transfers: Linie von → nach, gebucht durchgezogen, offen gestrichelt, Flug dünn; Folgetage blasser
- HM_LB=[];hmSegs().forEach(g=>{const bk=legDone(g.l);const fl=g.mode==='flight';let PP=null;try{const HV=htVia(g.i,g);PP=HV?HV.p:rdPath(g.a,g.b,g.mode,g.guess)}catch(e){}const op=g.day===0?1:.45;
+ HM_LB=[];hmSegs().forEach(g=>{const bk=legDone(g.l);const fl=g.mode==='flight';let PP=null;try{const HV=htVia(g.i,g);PP=HV?HV.p:rdPath(g.a,g.b,g.mode,g.guess)}catch(e){}const op=g.day===0?1:.45;mrim(HMAP,PP||[g.a,g.b],fl?1.6:3,.8*op);
   const pl=L.polyline(PP||[g.a,g.b],{color:bk?ink:warn,weight:fl?1.6:3,opacity:(fl?.6:.9)*op,dashArray:bk?null:'6 6'}).addTo(HMAP);if(pl.on)pl.on('click',()=>mapInfo('leg',[g.i,g.j]));
   if(g.day===0){try{L.circleMarker(g.a,{radius:4,color:'#fff',weight:2,fillColor:bk?ink:warn,fillOpacity:1}).addTo(HMAP)}catch(e){}}
   const lb=trLabel(g.st,g.j);if(lb){const mid=PP?rdAt(PP,.5):[(g.a[0]+g.b[0])/2,(g.a[1]+g.b[1])/2];const lm=L.marker(mid,{icon:L.divIcon({className:g.day===0?'':'hmdim',html:bbH('log mtr',trDirIc(g.mode,g.a,g.b),lb,bk?'g':'o'),iconSize:[0,0],iconAnchor:[12,12]}),zIndexOffset:300}).addTo(HMAP);HM_LB.push({m:lm,a:g.a,b:g.b,pp:PP});if(lm.on)lm.on('click',()=>mapInfo('leg',[g.i,g.j]))}
@@ -21116,11 +21083,11 @@ function vlFirst(){const K=vlNeed().map(g=>rgKey(g.a,g.b)).filter(k=>RDQ.has(k))
 function vlWays(s){return dwWays(s)}
 function vlClear(){cancelAnimationFrame(VL.an);VL.an=0;vlMids(0);VL.lg.forEach(x=>{try{x.remove()}catch(e){}});VL.lg=[];VL.dx=[];VL.now=null}
 // Gefahren: dünn und durchgezogen · jetzt: kräftig mit Rand · später oder noch nicht geladen: gepunktet
-function vlPaint(f){if(!vlOn()||!window.L||!MAP)return;vlClear();VL.pend=!!vlNeed().length;const c=getComputedStyle(document.body),v=(n,d)=>c.getPropertyValue(n).trim()||d,dk=isDark();const acc=(dk?v('--acc',''):v('--accd','')||v('--acc',''))||'#227A6E',rim=dk?'#0B1211':'#fff',rest=v('--ink3','#8a8f8f');const s=vlCur(),ov=!s||s.t==='o';
+function vlPaint(f){if(!vlOn()||!window.L||!MAP)return;vlClear();VL.pend=!!vlNeed().length;const {act:acc,op,rim,rest}=mcol(),opn=(i,j)=>{const l=(S.stages[i].legs||[])[j];return !!l&&!legDone(l)};const s=vlCur(),ov=!s||s.t==='o';
  const add=(p,o,ref)=>{const x=L.polyline(p,Object.assign({lineCap:'round',lineJoin:'round',interactive:!!ref},o)).addTo(MAP);if(ref&&x.on)x.on('click',e=>{try{L.DomEvent.stop(e)}catch(_){}vlStop();mapInfo('leg',ref)});VL.lg.push(x);return x};
- mklScope().forEach(d=>{const i=d.i,now=!ov&&s.t==='t'&&s.i===i;if(rqPrev(i)<0&&!now)return;const G=vlGeo(i),done=ov||i<s.i||i===s.i&&s.t!=='t',far=!ov&&!now;G.forEach(g=>{const fl=g.mode==='flight';if(done&&!now&&!g.w){if(!far)add(g.p,{color:rim,weight:fl?4:5.500,opacity:.55});add(g.p,{color:acc,weight:fl?1.800:2.800,opacity:far?.55:.85,dashArray:fl?'6 6':g.air?'1 7':null},[i,g.j])}else add(g.p,{color:done&&!now?acc:rest,weight:2.200,opacity:done&&!now?.5:.75,dashArray:'1 6'},now?null:[i,g.j])});
-  if(now&&!G.some(g=>g.w)){VL.now={i,G:G.map(g=>{const q=Math.cos((g.p[0]||[0])[0]*Math.PI/180),C=[0];for(let n=1;n<g.p.length;n++)C.push(C[n-1]+Math.hypot(g.p[n][0]-g.p[n-1][0],(g.p[n][1]-g.p[n-1][1])*q));return Object.assign({C,len:C[C.length-1]},g)})};const W=VL.now.G,sum=W.reduce((a,g)=>a+g.len,0)||1;W.forEach(g=>{g.wt=Math.max(g.len,sum*.12);const fl=g.mode==='flight';g.l1=add([],{color:rim,weight:fl?7:9.500,opacity:.9});g.l2=add([],{color:acc,weight:fl?3.200:g.air?4:5.500,opacity:1,dashArray:fl?'9 8':g.air?'1 9':g.mode==='boat'?'12 8':null},[i,g.j]);if(g.mode==='train')g.l3=add([],{color:rim,weight:1.800,opacity:1,dashArray:'6 7',lineCap:'butt'})});vlProg(f==null?1:f)}});
- if(!ov&&s.t==='d')vlWays(s).forEach(g=>{const a=g.w?null:add(g.p,{color:rim,weight:g.real?7.500:6,opacity:.85});const x=add(g.p,{color:acc,weight:g.w?2.200:g.real?4:3,opacity:g.w?.5:1,dashArray:g.w?'1 6':g.real?g.op?'11 10':null:'1 8',interactive:true});if(x.on)x.on('click',()=>{vlStop();mapInfo('ex',g.id)});if(!g.w)VL.dx.push({g,L:[a,x,g.mode==='train'?add(g.p,{color:rim,weight:1.500,opacity:1,dashArray:'6 7',lineCap:'butt'}):null].filter(Boolean)})});
+ mklScope().forEach(d=>{const i=d.i,now=!ov&&s.t==='t'&&s.i===i;if(rqPrev(i)<0&&!now)return;const G=vlGeo(i),done=ov||i<s.i||i===s.i&&s.t!=='t',far=!ov&&!now;G.forEach(g=>{const fl=g.mode==='flight',o=opn(i,g.j),col=o?op:acc;if(done&&!now&&!g.w){if(!far)add(g.p,{color:rim,weight:fl?4:5.500,opacity:.55});add(g.p,{color:col,weight:fl?1.800:2.800,opacity:far?.6:.9,dashArray:fl?'6 6':g.air?'1 7':o?'8 8':null},[i,g.j])}else add(g.p,{color:done&&!now?col:o&&!now?op:rest,weight:2.200,opacity:done&&!now?.5:.75,dashArray:'1 6'},now?null:[i,g.j])});
+  if(now&&!G.some(g=>g.w)){VL.now={i,G:G.map(g=>{const q=Math.cos((g.p[0]||[0])[0]*Math.PI/180),C=[0];for(let n=1;n<g.p.length;n++)C.push(C[n-1]+Math.hypot(g.p[n][0]-g.p[n-1][0],(g.p[n][1]-g.p[n-1][1])*q));return Object.assign({C,len:C[C.length-1]},g)})};const W=VL.now.G,sum=W.reduce((a,g)=>a+g.len,0)||1;W.forEach(g=>{g.wt=Math.max(g.len,sum*.12);const fl=g.mode==='flight';g.l1=add([],{color:rim,weight:fl?7:9.500,opacity:.9});const o=opn(i,g.j);g.l2=add([],{color:o?op:acc,weight:fl?3.200:g.air?4:5.500,opacity:1,dashArray:fl?'9 8':g.air?'1 9':o?'13 10':g.mode==='boat'?'12 8':null},[i,g.j]);if(g.mode==='train')g.l3=add([],{color:rim,weight:1.800,opacity:1,dashArray:'6 7',lineCap:'butt'})});vlProg(f==null?1:f)}});
+ if(!ov&&s.t==='d')vlWays(s).forEach(g=>{const a=g.w?null:add(g.p,{color:rim,weight:g.real?7.500:6,opacity:.85});const x=add(g.p,{color:g.op?op:acc,weight:g.w?2.200:g.real?4:3,opacity:g.w?.5:1,dashArray:g.w?'1 6':g.real?g.op?'11 10':null:'1 8',interactive:true});if(x.on)x.on('click',()=>{vlStop();mapInfo('ex',g.id)});if(!g.w)VL.dx.push({g,L:[a,x,g.mode==='train'?add(g.p,{color:rim,weight:1.500,opacity:1,dashArray:'6 7',lineCap:'butt'}):null].filter(Boolean)})});
  vlPins();vlShow()}
 // Richtung wie auf der normalen Karte: Flugzeug gedreht, Auto und Boot gespiegelt, kleiner Pfeil am Rand
 function vlDir(m,a,b,n){let t=0;try{t=trAng(a,b)}catch(e){}if(!isFinite(t))t=0;const tf=m==='flight'?`rotate(${Math.round(t+45)}deg)`:DIR_FLIP.has(m||'car')&&Math.abs(t)>90?'scaleX(-1)':'';return `<span class="mic"${tf?` style="transform:${tf}"`:''}>${ic((MODES[m]||TOUR_MODES[m]||MODES.car)[0],n||16,2.2)}</span><i class="dirp" style="transform:rotate(${Math.round(t)}deg)"></i>`}
@@ -21782,8 +21749,8 @@ function dwGm(sid,day){const i=srIx(sid),u=i<0?'':dwGmU(dwList(i,day));if(!u)ret
 function dwPath(i,G){return G.filter(g=>cnKm(g.a,g.b)>=.05).map(g=>{const m=g.mode==='boat'?'boat':g.walk?'walk':'car',km=cnKm(g.a,g.b);let q=null;if(m==='car'&&km>=1.5)try{q=rdPath(g.a,g.b,'car')}catch(e){}return {a:g.a,b:g.b,mode:g.mode,id:g.id,p:q||[g.a,g.b],real:!!q,w:!q&&m==='car'&&km>=1.5&&vlQ(g.a,g.b),dir:g.k==='rt'?null:'to',k:g.k,first:g.first,op:rqBk(g.t)==='offen',veh:1}})}
 function dwWays(s){const L=s.ex.filter(p=>p.planned);return L.length?dwPath(s.i,dwPlan(s.i,L[0].planned,L).G):[]}
 // Normale Karte, Heute und Etappe: Linie und Verkehrsmittel jeder eingetragenen Anfahrt. In der Übersicht (weit weg) ausgeblendet
-function fzDraw(M,Rs){if(!M||!window.L||!M.addLayer)return;const c=getComputedStyle(document.body),v=n=>c.getPropertyValue(n).trim(),acc=v('--acc')||'#227A6E',rim=isDark()?'#0B1211':'#fff';
- Rs.forEach(({i,R})=>{const k=rqBk(R.t),W=dwPath(i,dwLegs(i,R));W.forEach(g=>{const o={lineCap:'round',lineJoin:'round',className:'exln'};L.polyline(g.p,Object.assign({color:rim,weight:5.500,opacity:.7,interactive:false},o)).addTo(M);const x=L.polyline(g.p,Object.assign({color:acc,weight:3,opacity:.95,dashArray:g.mode==='walk'?'1 7':g.op?'9 8':g.real?null:'1 8'},o)).addTo(M);if(x.on)x.on('click',()=>fzOpen(R.l.id));
+function fzDraw(M,Rs){if(!M||!window.L||!M.addLayer)return;const {act:acc,op,rim}=mcol();
+ Rs.forEach(({i,R})=>{const k=rqBk(R.t),W=dwPath(i,dwLegs(i,R));W.forEach(g=>{const o={lineCap:'round',lineJoin:'round',className:'exln'};L.polyline(g.p,Object.assign({color:rim,weight:5.500,opacity:.7,interactive:false},o)).addTo(M);const x=L.polyline(g.p,Object.assign({color:g.op?op:acc,weight:3,opacity:.95,dashArray:g.mode==='walk'?'1 7':g.op?'9 8':g.real?null:'1 8'},o)).addTo(M);if(x.on)x.on('click',()=>fzOpen(R.l.id));
    if(!g.first||g.mode==='walk')return;const z=M.latLngToContainerPoint?Math.hypot(...['x','y'].map(q=>M.latLngToContainerPoint(g.a)[q]-M.latLngToContainerPoint(g.b)[q])):99;const at=rdAt(g.p,.5),f=rdAt(g.p,.47),t=rdAt(g.p,.53);const m=L.marker(at,{zIndexOffset:250,icon:L.divIcon({className:'exln'+(z<64?' exsm':''),html:bbH('log mtr',trDirIc(g.mode==='tuktuk'||g.mode==='moto'?g.mode:g.mode,f,t),'',k==='ohne'?'':k==='offen'?'o':'g'),iconSize:[0,0],iconAnchor:[12,12]})}).addTo(M);if(m.on)m.on('click',()=>fzOpen(R.l.id))})})}
 function fzOpen(id){if(vlOn())vlStop();UI.ttRet={k:'close'};UI.tileSel={k:'tt:'+(fzOf(byId(id))||{l:{id}}).l.id,t:'own'};ttSheet(id);if(mapViewOn())$('#sheet').classList.add('shmapx')}
 drawMap=(f0=>function(){const r=f0.apply(this,arguments);try{const P=mapPref();if(MAP&&P.tr&&P.ex&&!vlOn()&&!(typeof cnTop==='function'&&cnTop())){const Rs=[];stagesDated().forEach(d=>{if(d.gap)return;const c=S.stages[d.i].country;if(UI.rc&&UI.rc!=='all'&&UI.rc!==c)return;fzList(d.i).forEach(R=>Rs.push({i:d.i,R}))});fzDraw(MAP,Rs)}}catch(e){console.warn('Anfahrten',e)}return r})(drawMap);
@@ -21977,6 +21944,102 @@ hmTargets=(f0=>function(){const L=f0.apply(this,arguments);L.forEach(x=>{if(x.k!
 mlDecl=(f0=>function(){document.querySelectorAll('#map .xl.lbn').forEach(x=>x.classList.remove('lbn'));f0.apply(this,arguments);const m=document.getElementById('map');if(!m)return;const H=[...m.querySelectorAll('.bb.ht .xl.lbx')];if(!H.length)return;
  const K=[...m.querySelectorAll('.bb .xl')].filter(x=>!x.classList.contains('lbx')).map(x=>x.getBoundingClientRect()).filter(r=>r.width),C=[...m.querySelectorAll('.bb .c')].map(c=>({b:c.closest('.bb'),r:c.getBoundingClientRect()})).filter(o=>o.r.width),ov=(a,b)=>a.left<b.right-1&&b.left<a.right-1&&a.top<b.bottom-1&&b.top<a.bottom-1;
  H.forEach(x=>{if(!x.querySelector('.n'))return;x.classList.add('lbn');const r=x.getBoundingClientRect();if(K.some(k=>ov(r,k))||C.some(c=>c.b!==x.closest('.bb')&&ov(r,c.r)))x.classList.remove('lbn');else{x.classList.remove('lbx');K.push(r)}})})(mlDecl);
+
+// ===================== 0.94_73 · Positionen: neue Orte sofort, alles Offene einmal am Tag =====================
+// Kostenlos über OpenStreetMap, immer im Hintergrund. Geprüft werden Ausflüge, Halte und Ideen ohne verlässliche Herkunft.
+// Neu oder geändert (Name, Stelle): wenige Sekunden später. Unsicher oder nicht gefunden: jeden Tag wieder. Bestätigt: reihum, jeder etwa alle zwei Wochen.
+// p.pchk ok = passt · fix = korrigiert · ? = unsicher · - = nicht gefunden. p.pSig = Name und Stelle beim letzten Prüfen, p.pAt = Tag.
+const POS_GEN=new Set('market markt night beach strand temple tempel cave höhle hoehle waterfall falls wasserfall viewpoint view aussicht aussichtspunkt point restaurant cafe coffee bar street food park island insel bay bucht lake see river fluss mountain berg hill hügel pagoda pagode shrine church kirche museum tour trip tours center centre zentrum city stadt town altstadt old national nationalpark garden garten house haus walking night nacht boat boot bootsfahrt pier station bahnhof airport hotel resort grabmal grab mausoleum tomb brücke bridge tower turm palast palace festung zentralmarkt jungle dschungeltrail the and with from der die das und von'.split(' '));
+const POS_STOP=new Set('the and der die das und von of de la le am im an in zu zum zur bei mit with from by'.split(' '));
+const posTok=n=>[...new Set(String(n||'').normalize('NFD').replace(/[\u0300-\u036f]/g,'').replace(/đ/gi,'d').toLowerCase().replace(/[^\p{L}\p{N} ]+/gu,' ').split(/\s+/).filter(w=>w.length>1&&!POS_STOP.has(w)))];
+const POS_G2=new Set([...POS_GEN].map(w=>posTok(w)[0]).filter(Boolean)),posW=w=>POS_G2.has(w)?.35:1;
+const posSpecific=n=>posTok(n).some(w=>w.length>=3&&!POS_G2.has(w));
+// Wie gut passt ein Name? Eigennamen zählen voll, allgemeine Wörter (Tempel, Markt …) nur etwas
+function posSim(a,b){const A=posTok(a),B=posTok(b);if(!A.length||!B.length)return 0;const w=L=>L.reduce((s,x)=>s+posW(x),0),n=w(A.filter(x=>B.includes(x)));return .55*n/Math.min(w(A),w(B))+.45*n/Math.max(w(A),w(B))}
+// Art des Treffers: Straßen nie, Hotels und Läden nur, wenn der Ort selbst so heißt
+function posKind(h,n){const [k,v]=h.kv||['',''],T=x=>x.test(n);if(k==='highway')return T(/stra(ß|ss)e|street|road|đường|jalan|soi|phố|lane|gasse|platz/i)?0:-1;
+ if(k==='tourism'&&/hotel|guest_house|hostel|motel|apartment|chalet/.test(v))return T(/hotel|resort|homestay|hostel|bungalow|villa|lodge/i)?.05:-.3;
+ if(k==='amenity'&&/restaurant|cafe|bar|pub|fast_food|food_court/.test(v))return T(/restaurant|caf|food|essen|küche|kitchen|house|bar\b/i)?.05:-.2;
+ if(['tourism','historic','natural','leisure'].includes(k)||k==='amenity'&&/worship|market|theatre|arts|grave|ferry/.test(v)||k==='place'&&/island|islet|square|locality/.test(v))return .08;
+ if(k==='waterway'||k==='boundary'||k==='place')return -.03;if(k==='railway'||k==='aeroway'||k==='public_transport')return T(/bahnhof|station|flughafen|airport|pier/i)?.05:-.2;return ['shop','office','building','craft','healthcare','amenity'].includes(k)?-.15:0}
+// Flüsse und Gebiete haben nur eine ungefähre Mitte
+const posLine=h=>/^(waterway|boundary)$/.test((h.kv||[''])[0])||(h.kv||[])[0]==='natural'&&/water|bay|coastline|strait/.test(h.kv[1]);
+const posTourN=p=>dwTour(p)||/tour\b|cruise|kreuzfahrt|trek|bootsfahrt|kochkurs|cooking|class|workshop|safari|schnorchel|snorkel/i.test(p.name);
+// Notbehelf „neben dem Etappenort“: so legt die App einen Ausflug an, wenn zunächst keine Stelle bekannt ist
+function posHold(p){if(!p||p.lat==null||p.posSrc)return false;if(p.posGuess===true&&p.pchk!=='fix')return true;return S.stages.some(s=>{const a=!s.gap&&byId(s.placeId);return a&&a.lat!=null&&Math.abs(p.lat-a.lat-.004)<2e-5&&Math.abs(p.lon-a.lon-.004)<2e-5})}
+const posTrust=p=>!!(p&&(p.posSrc||(p.osm||p.gid)&&!posHold(p)));
+const posOn=p=>p&&p.lat!=null&&isFinite(+p.lat)&&p.country!=='_ext'&&pState(p)!=='Etappe'&&!posTrust(p);
+const posSig=p=>`${plNorm(p.name)}|${(+p.lat).toFixed(4)}|${(+p.lon).toFixed(4)}`;
+const posNew=p=>posOn(p)&&p.pSig!==posSig(p),posOpen=p=>posOn(p)&&(p.pchk==='?'||p.pchk==='-');
+const posNeed=p=>posNew(p)||posOpen(p);
+const posDay=()=>iso(new Date()),posOld=p=>posOn(p)&&!posOpen(p)&&(!p.pAt||vlDif(pd(p.pAt),pd(posDay()))>=14);
+// Suche: alle Namen des Ortes (auch der in Klammern), beste Übereinstimmung zuerst, bei Gleichstand der nächste
+async function posFind(name,ort,ref,cc,near){const P=posParts(name),Q=P.length>1?P.slice(1):P,H=new Map();let ok=0,err=null;const ask=async q=>{let r;try{r=await Promise.race([photon(q,ref),new Promise((_,j)=>setTimeout(()=>j(new Error('Zeitüberschreitung')),9000))]);ok++}catch(e){err=e;return}
+  (r||[]).forEach(h=>{if(h.lat==null||cc&&h.cc&&h.cc!==cc)return;const g=posKind(h,name);if(g<=-1)return;const s=Math.max(...P.map(x=>Math.max(posSim(x,h.name),h.orig?posSim(x,h.orig):0)));if(s<.4)return;const kr=ref?hav(ref,h):0;if(kr>120)return;const k=h.osm||h.lat+','+h.lon,o=Object.assign({},h,{s:s+g-kr/1500,sim:s,kr,km:near?hav(near,h):kr});if(!H.has(k)||H.get(k).s<o.s)H.set(k,o)})};
+ for(const q of Q){await ask(q);if([...H.values()].some(h=>h.sim>=.95&&h.s>=.95))break}
+ if(ort&&![...H.values()].some(h=>h.s>=.8))await ask(Q[Q.length-1]+' '+ort);if(!ok)throw err||new Error('Keine Antwort');
+ const L=[...H.values()].sort((a,b)=>Math.abs(b.s-a.s)>.06?b.s-a.s:a.km-b.km);const b=L[0]||null;return {b,uniq:!!b&&!L.some(h=>h!==b&&h.s>=b.s-.08&&hav(h,b)>3)}}
+// auch beim Einlesen von Orten: gleicher Maßstab
+posOsm=async function(name,ort,c,cc){try{const F=await posFind(name,ort,c,cc,c);return F.b&&F.b.s>=.6?Object.assign(F.b,{km:c?hav(c,F.b):0}):null}catch(e){return null}};
+// Stelle setzen: Fahrzeiten ab Unterkunft gelten dann nicht mehr und werden neu geholt
+function posMove(p,ll){p.pOld={lat:p.lat,lon:p.lon};p.lat=+ll.lat;p.lon=+ll.lon;delete p.travel;delete p.posEst;delete p.posGuess;delete p.pSug}
+async function posCheck(id){const p0=byId(id);if(!posOn(p0))return null;const c={lat:+p0.lat,lon:+p0.lon},hold=posHold(p0),R=posRef(p0),ref=R?{lat:+R[0],lon:+R[1]}:c,i=exStageIdx(p0),n0=p0.name,was=p0.pchk;
+ const F=await posFind(p0.name,i>=0?pname(S.stages[i]):p0.region||'',ref,p0.country,hold?ref:c);const p=byId(id);if(!p||p.name!==n0||+p.lat!==c.lat||+p.lon!==c.lon)return null;const b=F.b,km=b?hav(c,b):null;let r='';
+ if(!b||b.s<.5){p.pchk='-';delete p.pSug;if(hold)p.posEst=1}
+ else if(!hold&&km<=1.5){p.pchk='ok';delete p.pSug;delete p.posEst}
+ else if(b.s>=.8&&F.uniq&&posSpecific(p.name)&&!posLine(b)&&(hold||!posTourN(p))&&km<=(hold?150:60)){posMove(p,b);p.pchk='fix';p.pKm=Math.round(km*10)/10;p.pName=b.name;r='fix'}
+ else{p.pchk='?';p.pSug={lat:+b.lat,lon:+b.lon,name:b.name,km:Math.round(km*10)/10};if(hold||p.src&&p.src.k==='imp')p.posEst=1;if(was!=='?')r='q'}
+ p.pSig=posSig(p);p.pAt=posDay();return {r,i}}
+// Unterkünfte ohne Position: Name und Ort, höchstens 40 km vom Etappenort
+async function posStays(){let n=0;for(const st of S.stages){const h=st.stay,a=!st.gap&&byId(st.placeId);if(!h||!h.name||h.ll||!a||a.lat==null||n>=12)continue;n++;try{const F=await posFind(h.name,pname(st),{lat:+a.lat,lon:+a.lon},a.country,{lat:+a.lat,lon:+a.lon});if(F.b&&F.b.sim>=.75&&F.b.kr<40&&st.stay===h&&!h.ll){h.ll={lat:+F.b.lat,lon:+F.b.lon};UI.posCh=1}}catch(e){break}await new Promise(r=>setTimeout(r,400))}}
+const POS_K='auszeit27_posday',posLog=()=>{try{return JSON.parse(pjLS.getItem(POS_K)||'{}')}catch(e){return {}}};
+// all: Tageslauf · sonst nur neue Orte. man: auf Knopfdruck
+async function posAuto(all,man){if(!S||UI.posAutoRun||navigator.onLine===false||UI.film)return;const P=S.places.filter(posOn),N=P.filter(posNew),L=(all?[...N,...P.filter(p=>!posNew(p)&&posOpen(p)),...P.filter(p=>!posNew(p)&&posOld(p)).slice(0,20)]:N).slice(0,90);if(!L.length&&!all)return;
+ UI.posAutoRun=1;UI.posCh=0;const fix=[],q=[],I=new Set();let n=0,bad=0;
+ try{for(const x of L){if(UI.film||bad>=3)break;try{const r=await posCheck(x.id);if(r){n++;UI.posCh=1;if(r.r==='fix'){fix.push(x.id);if(r.i>=0)I.add(r.i)}else if(r.r==='q')q.push(x.id)}}catch(e){bad++}if(n&&n%15===0){save();UI.posCh=0}await new Promise(r=>setTimeout(r,400))}if(all&&bad<3)await posStays()}finally{UI.posAutoRun=0}
+ if(all&&bad<3)try{pjLS.setItem(POS_K,JSON.stringify({d:posDay(),t:Date.now()}))}catch(e){}
+ if(UI.posCh)save();if(fix.length){if(!sheetOpen()&&!mapViewOn()){UI.keepY=true;render()}I.forEach(i=>{try{const b=lvBase(i);if(b)delete LV.done[S.stages[i].id+':'+b.lat.toFixed(3)+','+b.lon.toFixed(3)];lvRun(i)}catch(e){}})}
+ if(fix.length||q.length||man)toast(fix.length||q.length?`Positionen: ${[fix.length?`${fix.length===1?esc(DW_NAME(byId(fix[0]).name))+' korrigiert':fix.length+' korrigiert'}`:'',q.length?q.length+' unsicher':''].filter(Boolean).join(', ')}. <button class="tb" data-a="posList">Anzeigen</button>`:'Positionen geprüft, nichts zu ändern.',fix.length||q.length?9000:3000)}
+// Takt: beim Start, beim Zurückkommen, stündlich – der Tageslauf nur einmal je Tag. Neue Orte kurz nach dem Sichern
+const posTick=()=>{try{if(!document.hidden)posAuto(posLog().d!==posDay())}catch(e){console.warn('Positionen',e)}};
+let POS_T=0;save=(f0=>function(){const r=f0.apply(this,arguments);if(!UI.posAutoRun){clearTimeout(POS_T);POS_T=setTimeout(()=>{try{if(S&&S.places.some(posNew))posAuto()}catch(e){}},5000)}return r})(save);
+setTimeout(posTick,9000);setInterval(posTick,36e5);document.addEventListener('visibilitychange',()=>{if(!document.hidden)setTimeout(posTick,3000)});window.addEventListener('online',()=>setTimeout(posTick,4000));
+// Kommt über eine Google-Abfrage ohnehin die genaue Stelle mit, wird eine geschätzte oder unsichere damit ersetzt
+gpApply=(f0=>function(p,g){const need=p&&p.id&&p.lat!=null&&g&&g.ll&&g.ll.lat!=null&&byId(p.id)===p&&(posHold(p)||p.posEst||p.pchk==='?'||p.pchk==='-');const r=f0.apply(this,arguments);if(need&&posSim(posParts(p.name).slice(-1)[0],g.name||p.name)>=.4){const km=hav({lat:+p.lat,lon:+p.lon},g.ll);if(km>.05&&km<150){posMove(p,g.ll);p.pKm=Math.round(km*10)/10;p.pName=g.name}p.pchk='ok';p.posSrc='google'}return r})(gpApply);
+posSet=(f0=>function(n){const P=UI.posC,p=P&&byId(P.id),o=p&&{travel:p.travel,posGuess:p.posGuess,posSrc:p.posSrc,pSig:p.pSig},r=f0.apply(this,arguments);if(p&&p.pchk==='ok'&&P.hits&&P.hits[+n]){delete p.travel;delete p.posGuess;save();const u=UI.undo;UI.undo=()=>{Object.assign(p,o);Object.keys(o).forEach(k=>{if(o[k]===undefined)delete p[k]});u()}}return r})(posSet);
+// ---------- Übersicht „Positionen“ ----------
+function posCnt(){const P=S.places.filter(p=>p&&p.lat!=null&&p.country!=='_ext'&&pState(p)!=='Etappe'),T=P.filter(posTrust),O=P.filter(p=>!posTrust(p)),n=k=>O.filter(p=>p.pchk===k&&!posNew(p)).length;return {all:P.length,ok:T.length+n('ok'),fix:n('fix'),q:n('?'),none:n('-'),open:O.filter(posNew).length}}
+const posWhen=()=>{const L=posLog();return L.t?`zuletzt ${L.d===posDay()?'heute':fmtD(new Date(L.t))} ${new Date(L.t).toLocaleTimeString('de-DE',{hour:'2-digit',minute:'2-digit'})}`:'noch nicht gelaufen'};
+function posList(){const K=posCnt(),P=S.places.filter(posOn),kmT=km=>km==null?'':km<1?`${Math.round(km*1000)} m`:`${rsNum(km)} km`,ch=`<span class="chev">${ic('chev',16)}</span>`;
+ const rw=(p,sub,btn)=>`<div class="sggr posh"><div class="sp" data-a="posOpen" data-k="${esc(p.id)}"><div class="k2">${esc(p.name)}</div><div class="s2">${sub}</div></div>${btn}</div>`,chk=p=>`<button class="btn sm" data-a="posChk" data-k="${esc(p.id)}">Prüfen</button>`;
+ const F=P.filter(p=>p.pchk==='fix'&&p.pOld),Q=P.filter(p=>p.pchk==='?'),N=P.filter(p=>p.pchk==='-');
+ sheet(`<div class="sht">Positionen</div>${rsRe('posList',[])}<span class="posls" hidden></span><div class="card apc apf"><div class="apr">${apRow('refresh',UI.posAutoRun?'Prüfung läuft …':'Jetzt prüfen',`${posWhen()} · kostenlos über OpenStreetMap`,'data-a="posRun"')}</div></div>
+ <div class="card apc"><div class="apr"><div class="sggr apinfo">${K.all} Ausflüge und Ideen · ${K.ok} passen${K.fix?` · ${K.fix} korrigiert`:''}${K.q?` · ${K.q} unsicher`:''}${K.none?` · ${K.none} nicht gefunden`:''}${K.open?` · ${K.open} noch offen`:''}</div></div></div>`
+  +(Q.length?apBox('Unsicher',Q.map(p=>rw(p,p.pSug?`Treffer „${esc(p.pSug.name)}“ ${kmT(p.pSug.km)} entfernt, gleicher Ort?`:'nicht eindeutig',chk(p)))):'')
+  +(N.length?apBox('Nicht gefunden',N.map(p=>rw(p,posHold(p)||p.posEst?'liegt nur ungefähr beim Etappenort':'nicht in OpenStreetMap',chk(p)))):'')
+  +(F.length?apBox('Korrigiert',F.map(p=>rw(p,`um ${kmT(p.pKm)} verschoben${p.pName?` · laut OpenStreetMap „${esc(p.pName)}“`:''}`,`<button class="btn sm" data-a="posBack" data-k="${esc(p.id)}">Zurück</button>`))):'')
+  +`<div class="small mut" style="margin:10px 4px 0;line-height:1.45">Neue Orte prüft die App nach wenigen Sekunden, unsichere und nicht gefundene jeden Tag wieder. Orte aus Google Maps oder der Ortssuche gelten als richtig. „Prüfen“ fragt ${gplKey()?'bei Google Maps nach, eine Abfrage je Ort':'noch einmal bei OpenStreetMap nach'}.</div>`);
+ rsHdr('pin','Positionen',['Ausflüge und Ideen auf der Karte',`${K.ok} passen${K.fix?' · '+K.fix+' korrigiert':''}${K.q?' · '+K.q+' unsicher':''}`],'',{f:'posList',a:[]})}
+// „Zurück“ gilt als eure Entscheidung: der Ort wird danach nicht mehr automatisch verschoben
+function posBack(id){const p=byId(id);if(!p||!p.pOld)return;const o={lat:p.lat,lon:p.lon,pOld:p.pOld,pchk:p.pchk,pSig:p.pSig};p.lat=p.pOld.lat;p.lon=p.pOld.lon;p.pchk='ok';p.posSrc='eigene';delete p.pOld;delete p.travel;save();UI.keepY=true;render();rsReopen('posList',[]);
+ UI.undo=()=>{const q=byId(id);if(!q)return;Object.assign(q,o);delete q.posSrc;delete q.travel;save();render();if($('#sheet .posls'))rsReopen('posList',[])};toast(`Alte Position wiederhergestellt. <button class="tb" data-a="undo">Rückgängig</button>`,5000)}
+async function posRun(){if(UI.posAutoRun)return toast('Prüfung läuft schon.');if(navigator.onLine===false)return toast('Dafür braucht die App Internet.');const t=setInterval(()=>{if($('#sheet .posls'))rsReopen('posList',[])},2500),r=posAuto(true,true);if($('#sheet .posls'))rsReopen('posList',[]);try{await r}finally{clearInterval(t);if($('#sheet .posls'))rsReopen('posList',[])}}
+function posRow(r){const K=posCnt();return r('pin','Positionen prüfen',K.q+K.none?K.q+K.none+' unsicher':K.open?K.open+' offen':'aktiv',`täglich und bei neuen Orten, ${posWhen()}`,'data-a="posList"')}
+Object.assign(window.KIA,{posList:()=>posList(),posBack:el=>posBack(el.dataset.k),posRun:()=>posRun(),posOpen:el=>placeSheet(el.dataset.k),posSet:el=>posSet(el.dataset.n)});
+
+// ===================== 0.94_73 · Linienfarben je Kartenstil =====================
+// Schlicht und Relief: Transfers grau. Straßen und Satellit sind selbst bunt, dort sind die Linien kräftiger und haben einen Rand.
+// tr = gebucht oder ohne Buchung · op = offen (immer gestrichelt) · act = Türkis im Verlauf und bei Ausflügen · rim = Rand · rest = noch nicht gefahren
+function mcol(){const t=mapPref().tiles,D=isDark(),c=getComputedStyle(document.body),v=(n,d)=>c.getPropertyValue(n).trim()||d;
+ if(t==='sat')return {tr:'#ffffff',op:'#ffc233',act:'#35e6cc',rim:'#0b1211',rest:'#ffffff',own:1};
+ if(t==='osm')return {tr:'#1b5bd0',op:'#c4510a',act:'#07917f',rim:'#ffffff',rest:'#4b5563',own:1};
+ return {tr:v('--ink2','#5F6368'),op:v('--warn','#C68A1E'),act:(D?v('--acc',''):v('--accd','')||v('--acc',''))||'#227A6E',rim:D?'#0B1211':'#fff',rest:v('--ink3','#8a8f8f'),own:0}}
+// Rand unter einer Linie, nur auf Straßen und Satellit
+function mrim(M,p,w,o){const c=mcol();if(c.own)L.polyline(p,{color:c.rim,weight:w+3.400,opacity:o==null?.8:o,lineCap:'round',lineJoin:'round',interactive:false}).addTo(M)}
+const mtSet=()=>{const t=mapPref().tiles;document.body.classList.toggle('mt-sat',t==='sat');document.body.classList.toggle('mt-osm',t==='osm')};
+drawMap=(f0=>function(){try{mtSet()}catch(e){}return f0.apply(this,arguments)})(drawMap);
+hmDraw=(f0=>function(){try{mtSet()}catch(e){}return f0.apply(this,arguments)})(hmDraw);
+cnInk=(f0=>()=>{try{const c=mcol();if(c.own)return c.tr}catch(e){}return f0()})(cnInk);
 // ==== /MODUL ui99.js ====
 // ---------- Start ----------
 applyTheme();
