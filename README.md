@@ -8,9 +8,9 @@ Reiseplanungs-App (PWA). Live: https://dstindl.github.io/travel-manager/
 - als eigene Datei in `releases/` (z. B. `releases/Asien-Auszeit-v0_81.html`) – wird nie gelöscht oder überschrieben,
 - optional zusätzlich als Git-Tag/GitHub-Release (`v0.81`, …), angelegt auf github.com unter Releases → „Draft a new release“.
 
-Eine Vollversion lässt sich jederzeit wiederherstellen: Datei aus `releases/` öffnen oder als `index.html` einsetzen.
+Eine Vollversion lässt sich jederzeit wiederherstellen: Datei aus `releases/` öffnen oder als `index.html` einsetzen. Ab 0.95 liegt zusätzlich ein ZIP mit allen Begleitdateien dabei (Bibliotheken, Service Worker, Symbole, Dienste); entpackt läuft es auf jedem Webserver.
 
-**Arbeitsversionen** (z. B. 0.93_01, 0.93_02, …) bauen auf der letzten Vollversion auf und werden laufend gepusht. Im Hauptordner liegt nur die jeweils aktuelle Kopie (derzeit `Asien-Auszeit-v0_93_XX.html`).
+**Arbeitsversionen** (z. B. 0.95_01, 0.95_02, …) bauen auf der letzten Vollversion auf und werden laufend gepusht. Im Hauptordner liegt nur die jeweils aktuelle Kopie (derzeit `Asien-Auszeit-v0_95_XX.html`).
 
 | Vollversion | Datum | Datei | Tag |
 |---|---|---|---|
@@ -19,6 +19,7 @@ Eine Vollversion lässt sich jederzeit wiederherstellen: Datei aus `releases/` �
 | 0.91 | 26.11.2026 | releases/Asien-Auszeit-v0_91.html | Commit 9405024 · Verbindungen mit echten Angeboten, Unterkunft/Ausflüge finden (KI), Einreise-Karten, Erinnerungen, Kalender, verschlüsselter Abgleich, Reisehinweise, Wetter, Fahrzeiten, Sicherheitslage, Google-Maps-Import, Testmodus |
 | 0.92 | 29.11.2026 | releases/Asien-Auszeit-v0_92.html | Commit 7a0698e · Reise-Film (Globus/3D-Karten, Nur 3D mit Länder-Banner, 3D-Fahrzeuge, echte Strecken, Musik inkl. eigener Titel, Texte, Vorlagen), Fotos/Videos teilen und zuordnen, Kostenanalyse und Geld neu, Suchen mit echten Preisen (Preis-Dienst), Verbindungen über alle Verkehrsmittel, Route umsortieren |
 | 0.93 | 07.12.2026 | releases/Asien-Auszeit-v0_93.html | Commit da70e35 · Reise-Film (neue 3D-Modelle, Ausflüge als Fahrt, Vorlagen, echte Straßenverläufe, Anreise/Rückreise als 3D-Flug), Fotos und schnellerer Start, Route in Blöcken mit Status-Etiketten, eigene Seiten für Etappe/Transfer/Unterkunft, Geld und Prognose nach Methode, Ausflugspreise, einheitliche Pop-up-Ebenen, Karte mit einheitlichen Markierungen, Schriftsystem und Kontrast |
+| 0.95 | 26.12.2026 | releases/Asien-Auszeit-v0_95.html und .zip | Route mit Reiseband, Status-Ring und Halten, Karte mit Verlauf Tag für Tag, Relief und Offline-Karten, Heute und To-dos, Claude als Chat mit Suche, zentrales Menü, Übersetzen und Zeigen, Restaurants, Prognose mit Rechenweg, Medien und Dokumentencenter, mehrere Projekte, App-Sperre, Einladen und Abgleich, Einrichtungsassistent |
 
 ## Aufbau der App (ab 0.90)
 
