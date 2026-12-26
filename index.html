@@ -3743,6 +3743,15 @@ body.cndet #sheet .mapnav .mnc{display:none}body.cndet .cnstrip,body.cndet .cnlg
 .cwall{flex:1 0 100%;font-size:max(8px,calc(12px - var(--fsd,0px)));line-height:1.35;color:var(--ink2);text-align:center}
 .shbar .fbtn:has(.cwall){flex-wrap:wrap}
 .y1k .x9cl{flex:none;white-space:nowrap}
+
+/* 0.95_03 · Fixieren und Verschieben */
+.sanew .ss.er{color:var(--err)}
+.toast .tber{color:#ffb9ae;font-weight:600}html.dark .toast .tber{color:#b3261e}
+.apti.er{color:var(--err);background:color-mix(in srgb,var(--err) 16%,var(--card))}
+.sdno{display:flex;gap:8px;align-items:flex-start;margin:14px 2px 0;color:var(--err);font-weight:600;line-height:1.45;font-size:max(8px,calc(13px - var(--fsd,0px)))}.sdno svg{flex:none;margin-top:2px}
+.sdwy{margin:12px 0 0!important}.wyer{display:block;color:var(--err)}
+.card.sdcd{padding:10px 14px;margin:12px 0 0}.card.sdcd.er{border-color:var(--err)}.sdhd{color:var(--err);font-weight:600;display:flex;align-items:center;gap:6px;margin-bottom:2px}
+.sdli{display:flex;gap:8px;margin:5px 0;line-height:1.45}.sdli i{font-style:normal;font-weight:700}
 /* ==== /CSS x99.css ==== */
 </style></head><body>
 <main id="main"></main>
@@ -4042,19 +4051,19 @@ function fillGaps(order){for(let n=0;n<8;n++){const v=pinCheck(order);if(!v)retu
   if(diff>0){if(k===0)return {fail:v};if(prev.gap)prev.nights+=diff;else order.splice(k,0,{id:uid(),placeId:prev.placeId,country:prev.country,nights:diff,gap:true,legs:[]});continue}
   if(prev&&prev.gap&&prev.nights>-diff){prev.nights+=diff;continue}if(prev&&prev.gap&&prev.nights===-diff){order.splice(k-1,1);continue}return {fail:v}}return {fail:pinCheck(order)}}
 function tryStages(mut,changed,label){
- const copy=S.stages.map(x=>({...x}));mut(copy);{const g=fillGaps(copy);if(g.order){const had=S.stages.filter(x=>x.gap).length,now=g.order.filter(x=>x.gap).length;S.stages=g.order;if(now>had)setTimeout(()=>toast('Fixiertes Datum bleibt: davor ist jetzt eine Lücke mit freien Nächten.',5000),50);return true}}const v=pinCheck(copy);
+ const copy=S.stages.map(x=>({...x}));mut(copy);{const g=fillGaps(copy);if(g.order){const had=S.stages.filter(x=>x.gap).length,now=g.order.filter(x=>x.gap).length;S.stages=g.order;if(now>had){UI.gpMv={t:Date.now()};mvSay()}return true}}const v=pinCheck(copy);
  if(!v){S.stages=copy;return true}
  const diff=dDiff(v.act,v.exp);const lo=Math.max(0,...pinBounds(copy).filter(x=>x<v.b));
  let best=null;for(let j=lo;j<v.b;j++){const c=copy[j];if((changed||[]).includes(c.id))continue;if(c.nights-diff<1)continue;
   const test=copy.map(x=>({...x}));test[j].nights-=diff;if(!pinCheck(test)&&(!best||c.nights>best.n))best={j,n:c.nights,test}}
  const pn=byId(v.s.placeId)?.name||'';
  UI.pinFix=best?best.test:null;
- toast(`${ic('pin',14,'#d2b479')} <b>Nicht möglich:</b> ${esc(label||'Änderung')} würde das Fixdatum ${fmtD(new Date(v.exp+'T12:00:00'))} verschieben (${v.which==='from'?'Anreise':'Abreise'} ${esc(pn)}).<br><span class="click b" style="color:#a9d6cf" data-a="unpinOne" data-i="${S.stages.findIndex(x=>x.id===v.s.id)}" data-w="${v.which}">🔒 Fixierung von ${esc(pn)} lösen</span>${best?` · <span class="click b" style="color:var(--pet2)" data-a="pinFix">Ausgleich: ${diff>0?diff+' '+(diff===1?'Nacht':'Nächte')+' weniger':(-diff)+' '+(-diff===1?'Nacht':'Nächte')+' mehr'} bei ${esc(byId(copy[best.j].placeId)?.name||'')}</span>`:' Erst den Pin lösen oder vorher im Abschnitt umverteilen.'}`,9000);
+ toast(`${ic('pin',14,'#d2b479')} <b>Nicht möglich:</b> ${esc(label||'Änderung')} würde das Fixdatum ${fmtD(new Date(v.exp+'T12:00:00'))} verschieben (${v.which==='from'?'Anreise':'Abreise'} ${esc(pn)}).<br><span class="click b" style="color:#a9d6cf" data-a="unpinOne" data-i="${S.stages.findIndex(x=>x.id===v.s.id)}" data-w="${v.which}">🔒 Fixierung von ${esc(pn)} lösen</span>${best?` · <span class="click b" style="color:var(--pet2)" data-a="pinFix">Ausgleich: ${diff>0?diff+' '+(diff===1?'Nacht':'Nächte')+' weniger':(-diff)+' '+(-diff===1?'Nacht':'Nächte')+' mehr'} bei ${esc(byId(copy[best.j].placeId)?.name||'')}</span>`:''}`,9000);
  return false}
 const VISA={VN:[45,'visumfrei'],KH:[30,'Visum'],TH:[30,'visumfrei'],LK:[30,'ETA'],MY:[90,'visumfrei'],PH:[30,'visumfrei'],ID:[30,'e-VOA']};
 function stayDaysOf(c){const r=countryRange(c);return r?r.nights+1:0}
 function addStageAt(id,after,nights){const p=byId(id);const st={id:uid(),placeId:id,country:p.country,nights:Math.max(0,nights==null?1:+nights||0),mode:'car'};
- const ok=tryStages(c=>{c.splice(Math.min(after+1,c.length),0,st)},[st.id],`${p.name} als Etappe einfügen`);if(!ok)return false;
+ const ok=tryStages(c=>stIns(c,after,st,UI.saW?{p:UI.saW[0]==='1',t:UI.saW.slice(2)}:null),[st.id],`${p.name} als Etappe einfügen`);if(!ok)return false;
  makeAnchor(p);save();return true}
 function ccOfLL(x){if(x.cc)return x.cc.toUpperCase();let best=null,bd=1e9;S.stages.forEach(s=>{const q=byId(s.placeId);if(!q)return;const d=hav(q,x);if(d<bd){bd=d;best=s.country}});return bd<250?best:null}
 function cName(cc){try{return new Intl.DisplayNames(['de'],{type:'region'}).of(cc)}catch(e){return cc}}
@@ -4648,8 +4657,9 @@ function prCands(c){const out=[];S.stages.forEach((st,i)=>{if(st.gap||st.country
    Etappen-Assistent, KI-Zentrale. Arbeitet mit denselben Reisedaten wie 0.81.
    Vor der ersten Änderung eines Tages wird eine Tagessicherung angelegt.
    ====================================================== */
-const APP_VERSION='0.95_02';
+const APP_VERSION='0.95_03';
 const CHANGELOG=[
+ {v:'0.95_03',d:'26.12.2026',items:['Verschieben ohne Sackgasse: Ist ein Tag fixiert, zeigt „Zeitraum“ jetzt, was möglich ist, zum Beispiel die nächste Etappe kürzen oder alles Weitere mitverschieben. Fixierte Tage wandern dann mit. Das gilt auch für „Eine Nacht mehr“, den Reisebeginn und beim Einfügen einer Etappe','Betroffene Buchungen stehen schon vorher im Fenster und danach rot in den To-dos, bis sie geklärt sind: „Ist umgebucht“, „Etappe anpassen“ oder „Passt so“','Reisebeginn und „Etappe einfügen“ haben eine Vorschau und „Rückgängig“','Behoben: Eine Fixierung konnte auf einem Tag landen, den es nicht gab. Lücken konnten am Anfang der Reise oder doppelt stehen. Der Hinweis an gebuchten Fahrten blieb stehen, auch wenn die Etappe wieder am alten Tag lag. Eine fixierte Abreise blockierte Änderungen davor. „Rückgängig“ verschwand, sobald eine andere Meldung kam']},
  {v:'0.95_02',d:'26.12.2026',items:['Abgleich: Was ihr eintragt, während er gerade läuft, geht nicht mehr verloren. Ist ein Fenster offen, wartet die App mit dem Übernehmen','Abgleich: Fehlt auf einem Gerät plötzlich mehr als die Hälfte der Etappen oder Orte, hält er an und fragt','Lässt sich die gespeicherte Reise nicht lesen, zeigt die App eure Sicherungen zum Zurückholen, statt mit alten Startdaten weiterzumachen','SOS zeigt beim Öffnen immer das Land, in dem ihr gerade seid']},
  {v:'0.95_01',d:'26.12.2026',items:['Neue Arbeitsversion auf Basis der Vollversion 0.95 (inhaltlich identisch)']},
  {v:'0.95',d:'26.12.2026',items:['Vollversion 0.95 – dauerhaft gesichert unter releases/Asien-Auszeit-v0_95.html. Neu seit 0.93:','Route: Reiseband mit Zeitstrahl, „Alle Etappen“, Status-Ring für Einreise, Unterkunft, Transfers und Ausflüge, Halte auf der Fahrt, Tagesplan mit Reihenfolge und verbundenen Anfahrten','Karte: Verlauf Tag für Tag mit fahrenden Verkehrsmitteln, Teilstrecken einzeln erkennbar, Kartenstil Relief, Karten für die ganze Reise ohne Netz','Heute und Übersicht: To-dos auf einer Seite, Tagesablauf mit Wetter und Unterkunft, Rückblick nach der Reise','Claude als Chat: sucht Unterkünfte, Transfers, Ausflüge und Restaurants und schlägt Änderungen zum Übernehmen vor','Unterwegs: zentrales Menü mit Favoriten, Übersetzen mit Text, Foto und Kamera, Zeigen für Taxi und Notfall, Restaurants','Geld: Prognose mit offenem Rechenweg, Preise in einem Schritt aktualisieren, Sammeltickets, Seite „So rechnet die App“','Medien und Dokumente: Fotos, Videos und Reisefilm unter Medien, alle Belege im Dokumentencenter','Reisen und Geräte: mehrere Projekte, App-Sperre, Einladen per QR-Code, Abgleich alle 30 Sekunden, Einrichtungsassistent','Geprüft: Buchungsstand, Kosten und Prognose mit über 7.000 erzeugten Fällen nachgerechnet']},
@@ -5448,7 +5458,7 @@ function sheet(h){const s=$('#sheet');const was=sheetOpen();if(!was)UI.shRe=null
 const openSheet=sheet;
 function closeSheet(how){UI.sheetCtx=null;UI.shRe=null;if(!sheetOpen())return;$('#sheet').classList.remove('on');$('#shade').classList.remove('on');if(typeof VER_PENDING!=='undefined'&&VER_PENDING){const v=VER_PENDING;VER_PENDING=null;setTimeout(()=>verReload(v),500)}
  if(how===true||how==='pop')return;if(history.state&&history.state.sheet){clearTimeout(NAV.pend);NAV.pend=setTimeout(()=>{NAV.pend=null;NAV.ignore++;history.back()},0)}}
-let tT=null;function toast(t,ms){const e=$('#toast');e.innerHTML=t;e.classList.add('on');e.classList.toggle('act',/data-a=/.test(t));clearTimeout(tT);tT=setTimeout(()=>e.classList.remove('on'),ms||3400)}
+let tT=null;function toast(t,ms){const e=$('#toast');if(tWait(e,t,ms))return;e.innerHTML=t;tbEnd(e);e.classList.add('on');e.classList.toggle('act',/data-a=/.test(t));clearTimeout(tT);tT=setTimeout(()=>e.classList.remove('on'),ms||3400)}
 function hideToast(){$('#toast').classList.remove('on')}
 function openStage(i){const st=S.stages[i];if(!st)return;go('route',UI.tab==='route'?[...UI.stack,{k:'stage',id:st.id}]:[{k:'stage',id:st.id}])}
 function rerenderPage(){render()}
@@ -5500,7 +5510,7 @@ document.addEventListener('click',e=>{const el=e.target.closest('[data-a]');if(!
   // Etappen
   stmenu:()=>stMenu(+k),
   mv:()=>{closeSheet();moveStage(+k,+k+(+D.d));render()},
-  nt:()=>{const i=+k;const ok=nightsChange(i,+D.d);if(ok){render();if(UI.sheetCtx&&UI.sheetCtx.k==='ort')stepSheet(i,'ort');else closeSheet()}},
+  nt:()=>{const i=+k;const ok=ntGo(i,+D.d);if(ok){render();if(UI.sheetCtx&&UI.sheetCtx.k==='ort')stepSheet(i,'ort');else closeSheet()}},
   rmAsk:()=>rmAsk(+k),rmStage:()=>rmStage(+k),
   unpinOne:()=>{const st=S.stages[+D.i];if(!st)return;if(D.w==='from')delete st.pinFrom;else delete st.pinTo;save();hideToast();render();toast('Fixierung gelöst. Die Änderung jetzt bitte erneut ausführen.')},
   unpinBoth:()=>{const st=S.stages[+D.i];delete st.pinFrom;delete st.pinTo;save();hideToast();render();if(UI.sheetCtx)stepSheet(UI.sheetCtx.i,UI.sheetCtx.k);toast('Fixierung gelöst. Die Nächte lassen sich jetzt ändern.')},
@@ -5540,7 +5550,7 @@ document.addEventListener('click',e=>{const el=e.target.closest('[data-a]');if(!
   fxLoad:()=>{toast('Lade aktuelle Kurse …');loadFx(true).then(()=>{render();toast(S.fx?.ts&&Date.now()-S.fx.ts<60000?'Kurse aktualisiert.':'Kurse nicht erreichbar, es gelten die letzten Werte.')})},
   // Einstellungen und Daten
   startEdit:()=>startSheet(),
-  startSave:()=>{const v=fv('tStart');if(!v)return;const old=S.settings.tripStart;S.settings.tripStart=v;if(pinCheck(S.stages)){S.settings.tripStart=old;toast('Nicht möglich: ein fixiertes Datum würde sich verschieben. Erst die Fixierung lösen.',6000);return}save();closeSheet();render();toast('Reisebeginn jetzt '+dl(pd(v))+D0().getFullYear())},
+  startSave:()=>startDo(),
   keyEdit:()=>keySheet(k),
   keySave:()=>{const v=fv('kKey');const ai=k==='ai';try{if(v)pjLS.setItem(ai?AI_LS:GPL_LS,v);if(ai){const m=gv('mdl');if(m)pjLS.setItem(AI_MOD,m);const b=numOf(fv('kBal'));if(b!=null){const o=aiBal()||{};aiBalSet(Object.assign(o,{usd:b,ts:Date.now()}))}}}catch(x){}closeSheet();render();toast('Gespeichert.')},
   keyDel:()=>{try{pjLS.removeItem(k==='ai'?AI_LS:GPL_LS)}catch(x){}closeSheet();render();toast('Schlüssel entfernt.')},
@@ -7835,12 +7845,12 @@ function trImpact(A,B){const p0=stPrevMap(A),p1=stPrevMap(B),f0=stFromMap(A),f1=
   if(delta&&stayBooked(s.stay))out.push({id:s.id,stay:true,delta,f0:f0[s.id],f1:f1[s.id]})});return out}
 function trGuessMode(st,prev,old){const a=prev?byId(prev.placeId):pjHm();const b=byId(st.placeId);const km=a&&b&&a.lat!=null&&b.lat!=null?hav(a,b):9999;if(!prev||km>450)return 'flight';return old&&old!=='flight'?old:'car'}
 function trApply(A){const B=S.stages;const I=trImpact(A,B);const res={redo:[],warn:[]};
- I.forEach(x=>{const st=B.find(s=>s.id===x.id);if(!st)return;if(x.stay){res.warn.push({t:`Unterkunft ${st.stay.name} (gebucht): Etappe beginnt jetzt ${dl(pd(x.f1))} statt ${dl(pd(x.f0))}`,id:st.id,k:'stay'});return}
+ I.forEach(x=>{const st=B.find(s=>s.id===x.id);if(!st)return;if(x.stay)return;/* Gebuchtes: siehe bkMiss */
   const L=legsOf(st);
   if(x.route&&!x.booked){const prev=B.find(s=>s.id===x.p1)||null;st.legs=[{mode:trGuessMode(st,prev,L[0]&&L[0].mode),status:'offen',redo:{from:x.n0,ts:Date.now()}}];syncMode(st);res.redo.push({id:st.id,t:`${pname(st)}: Start jetzt ${x.n1} statt ${x.n0}`});return}
-  L.forEach((l,j)=>{if(x.route){if(trBooked(l)){if(l.rw&&l.rw.prev===x.p1)delete l.rw;else if(!l.rw)l.rw={prev:x.p0,from:x.n0,ts:Date.now()}}}
-   if(x.delta){if(trBooked(l)){if(!l.date)l.date=x.f0;if(l.date===x.f1)delete l.rwD;else l.rwD={date:l.date,ts:Date.now()}}else if(l.date){l.date=iso(addDays(pd(l.date),x.delta))}}});
-  L.forEach((l,j)=>{if(l.rw||l.rwD)res.warn.push({t:`${trLabel(st,j)||'Transfer'} nach ${pname(st)} (gebucht): ${l.rw?`ab ${l.rw.from} gebucht, Start jetzt ${x.n1||stNm(B,stPrevMap(B)[st.id])}`:`gebucht für ${dl(pd(l.rwD.date))}, Etappe beginnt ${dl(pd(x.f1))}`}`,id:st.id,j,k:'leg'})})});
+  L.forEach(l=>{
+   if(x.delta&&!trBooked(l)&&l.date)l.date=iso(addDays(pd(l.date),x.delta))});
+  });
  UI.trLast=res;return res}
 {const t0=tryStages;tryStages=function(){const A=S.stages.map(s=>({...s}));const ok=t0.apply(this,arguments);if(ok&&!UI.trHold)trApply(A);return ok}}
 // Hinweis nach dem Verschieben (mit Rückgängig)
@@ -7863,7 +7873,7 @@ rmAsk=(r0=>function(i){const r=r0.apply(this,arguments);const b=$('#sheet .fbtn'
  const li=(L,c)=>L.map(t=>`<div style="display:flex;gap:8px;margin:5px 0;line-height:1.45"><span style="color:${c};font-weight:700">•</span><span>${esc(t)}</span></div>`).join('');
  let h='';if(X.bk.length)h+=`<div class="card" style="border-color:var(--err);padding:12px 14px;margin:0 0 12px"><div style="color:var(--err);font-weight:600;display:flex;align-items:center;gap:6px">${ic('alert',15,2.3)}Achtung: Buchungen betroffen</div>${li(X.bk,'var(--err)')}</div>`;
  if(X.info.length)h+=`<div style="margin:0 2px 12px">${li(X.info,'var(--warn)')}</div>`;if(h)b.insertAdjacentHTML('beforebegin',h);return r})(rmAsk);
-legSheet=(l0=>function(i,j){const r=l0.apply(this,arguments);const st=S.stages[i];const l=st&&legsOf(st)[j];if(l&&(l.rw||l.rwD||l.redo)&&sheetOpen()&&!$('#sheet .trw')){const a=$('#sheet .sht');const sub=a&&a.nextElementSibling;(sub||a).insertAdjacentHTML('afterend',`<div class="card trw" style="border-color:var(${l.redo?'--warn':'--err'});padding:10px 14px;margin:0 0 12px">${trFlagLine(l)}<button class="small" style="color:var(--ki);font-weight:600;margin-top:6px" data-a="trOk" data-k="${i}" data-j="${j}">Passt so – Hinweis ausblenden</button></div>`)}return r})(legSheet);
+legSheet=(l0=>function(i,j){const r=l0.apply(this,arguments);const st=S.stages[i];const l=st&&legsOf(st)[j];if(l&&l.redo&&sheetOpen()&&!$('#sheet .trw')){const a=$('#sheet .sht');const sub=a&&a.nextElementSibling;(sub||a).insertAdjacentHTML('afterend',`<div class="card trw" style="border-color:var(${l.redo?'--warn':'--err'});padding:10px 14px;margin:0 0 12px">${trFlagLine(l)}<button class="small" style="color:var(--ki);font-weight:600;margin-top:6px" data-a="trOk" data-k="${i}" data-j="${j}">Passt so – Hinweis ausblenden</button></div>`)}return r})(legSheet);
 Object.assign(window.KIA,{trOk:(el)=>{const st=S.stages[+el.dataset.k];const l=st&&legsOf(st)[+el.dataset.j];if(l){delete l.redo;delete l.rw;delete l.rwD;save()}const c=el.closest('.trw');if(c)c.remove();UI.keepY=true;toast('Hinweis ausgeblendet.')}});
 
 // ===== Reihenfolge ändern: eigener Modus, erst bei „Fertig“ wird angewendet =====
@@ -7896,10 +7906,7 @@ function sortPlan(){const ids=UI.sort.order;const copy=S.stages.filter(s=>!s.gap
  if(g.order)return {B:g.order};const v=pinCheck(c);return v?{fail:v}:{B:c}}
 function sortSummary(){const P=sortPlan();const mv=sortMoved();const li=(L,c)=>L.map(t=>`<div style="display:flex;gap:8px;margin:5px 0;line-height:1.45"><span style="color:${c};font-weight:700">•</span><span>${esc(t)}</span></div>`).join('');
  if(P.fail){const pn=byId(P.fail.s.placeId)?.name||'';return sheet(`<div class="sht">So nicht möglich</div><div class="card" style="border-color:var(--err);padding:12px 14px;margin:8px 0 12px;line-height:1.5">${ic('lock',14,2.2).replace('display:block','display:inline-block;vertical-align:-2px;margin-right:4px')}Die neue Reihenfolge würde das fixierte Datum ${esc(fmtD(new Date(P.fail.exp+'T12:00:00')))} (${P.fail.which==='from'?'Anreise':'Abreise'} ${esc(pn)}) verschieben. Erst die Fixierung lösen oder Nächte umverteilen.</div>${btns('<button class="btn p" style="flex:1" data-a="close">Weiter sortieren</button>')}`)}
- const bk=[],info=[];trImpact(S.stages,P.B).forEach(x=>{const st=S.stages.find(z=>z.id===x.id);if(!st)return;
-  if(x.stay)bk.push(`Unterkunft ${st.stay.name} (${pname(st)}, gebucht): neu ${dl(pd(x.f1))} statt ${dl(pd(x.f0))}`);
-  else if(x.route)(x.booked?bk:info).push(x.booked?`Transfer nach ${pname(st)} ist ab ${x.n0} gebucht – startet dann in ${x.n1}: umbuchen oder stornieren`:`Transfer nach ${pname(st)} wird neu geplant: Start ${x.n1} statt ${x.n0}`);
-  else if(x.booked)bk.push(`Gebuchter Transfer nach ${pname(st)}: Etappe beginnt dann ${dl(pd(x.f1))} statt ${dl(pd(x.f0))}`)});
+ const bk=[],info=[];mvList(P.B).forEach(x=>bk.push(mvTx(x)));trImpact(S.stages,P.B).forEach(x=>{const st=S.stages.find(z=>z.id===x.id);if(st&&x.route&&!x.booked)info.push(`Transfer nach ${pname(st)} wird neu geplant: Start ${x.n1} statt ${x.n0}`)});
  exImp(P.B).forEach(t=>bk.push(t));const nd=P.B.filter(s=>!s.gap&&stFromMap(P.B)[s.id]!==stFromMap(S.stages)[s.id]).length;const cs=[...new Set(P.B.filter(s=>mv.has(s.id)).map(s=>s.country))];
  const path=cs.map(c=>P.B.filter(s=>!s.gap&&s.country===c).map(s=>mv.has(s.id)?`<span style="color:var(--ki)">${esc(pname(s))}</span>`:esc(pname(s))).join(' → ')).join('<br>');
  sheet(`<div class="sht">Neue Reihenfolge übernehmen?</div><div class="mut" style="margin:4px 0 12px">${mv.size} ${mv.size===1?'Etappe':'Etappen'} verschoben · ${cs.map(c=>esc(country(c).name)).join(', ')}</div>
@@ -10148,17 +10155,15 @@ function sdPlan(i,fI,tI){const ds=stagesDated();const d=ds[i];const st=S.stages[
  if(dF){if(i===0)ts=iso(addDays(pd(ts),dF));else{c[i-1].nights+=dF;if(c[i-1].nights<0)return {err:`Früher als ${dl(ds[i-1].from)} geht die Anreise nicht – ${esc(pname(S.stages[i-1])||'die vorige Etappe')} wäre sonst kürzer als eine Durchreise.`}}c[i].nights-=dF}
  c[i].nights+=dT;if(c[i].nights<0)return {err:'Die Abreise liegt vor der Anreise.'};
  const t0=S.settings.tripStart;S.settings.tripStart=ts;let out;try{let B=c.filter(x=>!(x.gap&&x.nights===0));const g=fillGaps(B.map(x=>({...x})));if(g.order)B=g.order;else{const v=g.fail||pinCheck(B);if(v){const pn=byId(v.s.placeId)?.name||'';out={err:`Nicht möglich: ${v.which==='from'?'Anreise':'Abreise'} ${esc(pn)} ist fest auf ${dl(pd(v.exp))} fixiert.`,pin:S.stages.findIndex(s=>s.id===v.s.id)}}}
-  if(!out){const imp=trImpact(S.stages.map(x=>({...x})),B);const f1=stFromMap(B);out={B,ts,dF,dT,imp,f1,xi:exImp(B)}}}finally{S.settings.tripStart=t0}
+  if(!out){const imp=trImpact(Object.assign(S.stages.map(x=>({...x})),{_ts:t0}),B);const f1=stFromMap(B);out={B,ts,dF,dT,imp,f1,xi:[]}}}finally{S.settings.tripStart=t0}
  if(out.B){S.settings.tripStart=ts;out.f1=stFromMap(out.B);S.settings.tripStart=t0;const f0=stFromMap(S.stages);out.shift=out.B.filter(s=>!s.gap&&s.id!==st.id&&s.id in f0&&f0[s.id]!==out.f1[s.id]).length}
  return out}
 function stDatesSheet(i,fI,tI){const ds=stagesDated();const d=ds[i];const st=S.stages[i];if(!st)return;fI=fI||iso(d.from);tI=tI||iso(d.to);const P=sdPlan(i,fI,tI);const ch=fI!==iso(d.from)||tI!==iso(d.to);UI.sd={i,fI,tI};
  const nights=Math.max(0,dDiff(tI,fI));const prev=i>0?S.stages[i-1]:null;const li=(L,c)=>L.map(t=>`<div style="display:flex;gap:8px;margin:5px 0;line-height:1.45"><span style="color:${c};font-weight:700">•</span><span>${t}</span></div>`).join('');
  let info='';if(ch&&P.B){const L=[];const bk=[];
   if(P.dF){if(i===0)L.push(`Die Reise beginnt dann ${dl(pd(P.ts))} statt ${dl(D0())}`);else L.push(`${esc(pname(prev))}: ${nN(P.B.find(s=>s.id===prev.id)?.nights??0)} statt ${nN(prev.nights)}`)}
-  if(P.dF&&i===0&&legsOf(st).some(trBooked))bk.push('Gebuchte Anreise: Abflug ändert sich – umbuchen oder stornieren');if(P.dF&&i===0&&stayBooked(st.stay))bk.push(`Unterkunft ${esc(st.stay.name)} (gebucht): Anreise ändert sich`);
-  if(P.dF&&prev&&stayBooked(prev.stay))bk.push(`Unterkunft ${esc(prev.stay.name)} (${esc(pname(prev))}, gebucht): Abreise ändert sich`);if(P.dT&&stayBooked(st.stay))bk.push(`Unterkunft ${esc(st.stay.name)} (gebucht): Abreise ändert sich`);
+  {const V=mvList(P.B,P.ts);V.slice(0,V.length>7?6:7).forEach(x=>bk.push(esc(mvTx(x))));if(V.length>7)bk.push(`und ${V.length-6} weitere`)}
   if(P.shift)L.push(`${P.shift} ${P.shift===1?'folgende Etappe verschiebt':'folgende Etappen verschieben'} sich um ${Math.abs(P.dT)} ${Math.abs(P.dT)===1?'Tag':'Tage'} ${P.dT>0?'nach hinten':'nach vorne'}`);
-  (P.xi||[]).forEach(t=>bk.push(esc(t)));(P.imp||[]).forEach(x=>{const s2=S.stages.find(z=>z.id===x.id);if(!s2)return;if(x.stay)bk.push(`Unterkunft ${esc(s2.stay.name)} (${esc(pname(s2))}, gebucht): neu ${dl(pd(x.f1))} statt ${dl(pd(x.f0))}`);else if(x.booked)bk.push(`Gebuchter Transfer nach ${esc(pname(s2))}: dann ${dl(pd(x.f1))} statt ${dl(pd(x.f0))}`)});
   info=`<div class="card" style="padding:10px 14px;margin:12px 0 0">${li(L.length?L:['Nur diese Etappe ändert sich.'],'var(--ki)')}</div>${bk.length?`<div class="card" style="border-color:var(--err);padding:12px 14px;margin:12px 0 0"><div style="color:var(--err);font-weight:600;display:flex;align-items:center;gap:6px">${ic('alert',15,2.3)}Achtung: Buchungen betroffen</div>${li(bk,'var(--err)')}</div>`:''}`}
  else if(ch&&P.err)info=`<div class="card" style="border-color:var(--err);padding:12px 14px;margin:12px 0 0;line-height:1.5"><b style="color:var(--err)">${P.err}</b>${P.pin!=null&&P.pin>=0?`<div class="act"><button class="btn sm" data-a="unpinBoth" data-i="${P.pin}">Fixierung von ${esc(pname(S.stages[P.pin]))} lösen</button></div>`:''}</div>`;
  const minF=i>0?iso(ds[i-1].from):'';
@@ -10170,9 +10175,9 @@ document.addEventListener('change',e=>{const id=e.target&&e.target.id;if((id==='
 Object.assign(window.KIA=window.KIA||{},{
  stDates:(el)=>stDatesSheet(+el.dataset.k),
  sdApply:()=>{const Q=UI.sd;if(!Q)return;const P=sdPlan(Q.i,Q.fI,Q.tI);if(!P.B)return toast(P.err||'Nicht möglich.');const st=S.stages[Q.i];const snap=JSON.stringify({stages:S.stages,ts:S.settings.tripStart});
-  S.settings.tripStart=P.ts;S.stages=P.B;save();closeSheet();UI.keepY=true;render();const d=stagesDated()[S.stages.findIndex(s=>s.id===st.id)];
+  stSet(P.B,P.ts);save();closeSheet();UI.keepY=true;render();const d=stagesDated()[S.stages.findIndex(s=>s.id===st.id)];
   UI.undo=()=>{const o=JSON.parse(snap);S.stages=o.stages;S.settings.tripStart=o.ts;save();UI.keepY=true;render()};
-  toast(`${esc(pname(st))}: ${d?dl(d.from)+' – '+dl(d.to)+' · '+nN(d.nights):''}${P.shift?` · ${P.shift} ${P.shift===1?'Etappe':'Etappen'} verschoben`:''}${P.imp&&(P.imp.some(x=>x.stay||x.booked)||(P.xi||[]).length)?' · <b style="color:var(--err)">Buchungen prüfen</b>':''} <button class="tb" data-a="undo">Rückgängig</button>`,7000)}});
+  toast(`${esc(pname(st))}: ${d?dl(d.from)+' – '+dl(d.to)+' · '+nN(d.nights):''}${P.shift?` · ${P.shift} ${P.shift===1?'Etappe':'Etappen'} verschoben`:''}${''} <button class="tb" data-a="undo">Rückgängig</button>`,7000)}});
 
 // ---------- Mehrere Etappen auswählen und auf einmal aus der Route nehmen ----------
 function rselOn(i){UI.rsel={ids:new Set(i!=null&&S.stages[i]?[S.stages[i].id]:[])};closeSheet();if(UI.tab!=='route'||UI.stack.length)go('route',[]);else{UI.keepY=true;render()}}
@@ -13095,7 +13100,7 @@ function stSecs(i){const d=stagesDated()[i];const st=S.stages[i];const p=byId(st
   apSec('Unterkunft',[mapBtn('H:'+i,'apch'),gmBtn(maps,'apch')],[nm,
    sgGr('Check-in',`${dl(d.from)} · ${h.cin?'ab '+esc(h.cin):'Zeit offen'}`,ed,!h.cin),
    sgGr('Check-out',`${dl(d.to)} · ${h.cout?'bis '+esc(h.cout):'Zeit offen'}`,ed,!h.cout),
-   cov?apInfo(`<span style="color:var(--${cov.lvl==='err'?'err':'warn'})">${esc(cov.t)}.</span>`):'']),
+   cov?bmHintS(i,cov):'']),
   apSec('Buchung',A,[`<div class="sggr tg"><span class="k">Gebucht</span>${tg('status',ok,'gebucht')}</div>`,`<div class="sggr tg"><span class="k">Bezahlt</span>${tg('paid',pd2,'bezahlt')}</div>`,
    sgGr('Portal',h.portal?esc(h.portal):'–',ed,!h.portal),h.code?sgGr('Buchungscode',esc(h.code),`data-a="sgCopy" data-v="${esc(h.code)}"`,false,'copy'):sgGr('Buchungscode','–',ed,true),
    sgGr('Gebucht für',h.bkIn||h.bkOut?`${h.bkIn?dl(pd(h.bkIn)):'?'} – ${h.bkOut?dl(pd(h.bkOut)):'?'}`:'ganzer Aufenthalt',ed,!(h.bkIn||h.bkOut))]),
@@ -13190,7 +13195,7 @@ function stBoxes(i){const d=stagesDated()[i];const st=S.stages[i];const p=byId(s
  const nm=`<button class="sggr apnm" ${K('nm')}><span class="sp"><span class="k2">${esc(h.name)}${h.ki?` <span class="kif">${ic('spark',10,2.4)}KI</span>`:''}</span>${rt||h.addr?`<span class="s2">${rt}${rt&&h.addr?' · ':''}${h.addr?esc(h.addr):''}</span>`:''}</span><span class="chev">${ic('chev',15)}</span></button>`;
  return apBox('Unterkunft',[nm,sgGr('Telefon',stTelRaw(st)?esc(stTelRaw(st)):'hinterlegen',K('tel'),!stTelRaw(st)),
    sgGr('Check-in',`${dl(d.from)} · ${h.cin?'ab '+esc(h.cin):'Zeit offen'}`,K('cin'),!h.cin),sgGr('Check-out',`${dl(d.to)} · ${h.cout?'bis '+esc(h.cout):'Zeit offen'}`,K('cout'),!h.cout),
-   cov?apInfo(`<span style="color:var(--${cov.lvl==='err'?'err':'warn'})">${esc(cov.t)}.</span>`):''])
+   cov?bmHintS(i,cov):''])
   +apBox('Buchung',[`<div class="sggr tg"><span class="k">Gebucht</span>${tg('status',ok,'gebucht')}</div>`,`<div class="sggr tg"><span class="k">Bezahlt</span>${tg('paid',pd2,'bezahlt')}</div>`,
    sgGr('Portal',h.portal?esc(h.portal):'–',K('portal'),!h.portal),apCode(h.code,`s:${i}:code`),
    sgGr('Gebucht für',h.bkIn||h.bkOut?`${h.bkIn?dl(pd(h.bkIn)):'?'} – ${h.bkOut?dl(pd(h.bkOut)):'?'}`:'ganzer Aufenthalt',K('bk'),!(h.bkIn||h.bkOut)),
@@ -13220,7 +13225,7 @@ function legRows(i,j){const d=stagesDated()[i];const st=S.stages[i];const L=legs
 function trBoxes(i){const d=stagesDated()[i];const st=S.stages[i];const L=legsOf(st);const first=sgPrev(i)<0;
  if(!L.length)return st.noTr?apBox('Kein Transfer nötig',[apInfo('Gleicher Ort oder zu Fuß erreichbar.'),apRow('plus','Doch einen Transfer einplanen','',`data-a="trNeed" data-k="${i}"`)])
   :apBox('Noch kein Transfer',[apRow('plus','Selbst eintragen','',`data-a="legAdd" data-k="${i}"`)]);
- const er=L.some(l=>l.rw||l.rwD);const erH=er?`<div class="card apc"><div class="apr">${apInfo(`<span style="color:var(--err)">${L.map(l=>trFlagLine(l)).join('').replace(/<[^>]+>/g,' ').trim()}</span>`)}</div></div>`:'';
+ const er=L.some(l=>l.rw||l.rwD);const erH=er?bmHintL(i):'';
  if(L.length===1){const R=legRows(i,0);return erH+apBox('Fahrt',R.fahrt)+apBox('Buchung',R.buchung)+apBox('Notiz',[R.note])}
  // mehrere Teilstrecken: Übersicht, dann jede Teilstrecke als eigene Karte
  let h=erH+`<div class="card apc"><div class="apl"><span class="apt">Strecke</span><span class="apn">${L.length} Teilstrecken</span></div><div class="apr"><div class="sggr aptk">${trTicket(d,st,L,first)}</div></div></div>`;
@@ -13288,7 +13293,7 @@ function fpOpen(key){const P=key.split(':');const kind=P[0],i=+P[1];const st=S.s
 function fpSave(){const F=UI.fp;if(!F)return;const st=S.stages[F.i];if(!st)return;const f=F.f;const A=fv('fpA'),B=fv('fpB');if(F.kind==='s'&&f==='tel'&&A&&!telFmt(A,st.country))return toast('Die Nummer ist unvollständig. Bitte mit Landesvorwahl, zum Beispiel +84 …',5000);
  if(F.kind==='s'){const h=Object.assign({},st.stay||{});const oldName=(h.name||'').toLowerCase();const oc=h.cost;
   if(f==='nm'){h.name=A;h.addr=B}else if(f==='cin')h.cin=A;else if(f==='cout')h.cout=A;
-  else if(f==='bk'){const d=stagesDated()[F.i];h.bkIn=A&&A!==iso(d.from)?A:null;h.bkOut=B&&B!==iso(d.to)?B:null}
+  else if(f==='bk'){if(A&&B&&B<=A)return toast('„Gebucht bis“ muss nach „Gebucht von“ liegen.',5000);h.bkIn=A||null;h.bkOut=B||null}
   else if(f==='cost'){h.cost=A;h.cur=fv('fpA_cur')}else h[f]=A;
   if(String(h.cost||'')!==String(oc||''))delete h.costEst;
   if((h.name||'').toLowerCase()!==oldName)['gRating','gCount','gSrc','gVia','gNone','gTs','ki'].forEach(k=>delete h[k]);
@@ -13688,7 +13693,7 @@ function legPage(i,j){i=+i;j=+j||0;const st=S.stages[i];if(!st)return;const L=le
  const l=L[j];const d=stagesDated()[i];const I=trInfo(d,null,j);const M=MODES[l.mode]||MODES.car;const R=legRows(i,j);const day=l.date?pd(l.date):d.from;
  const pv=sgPrev(i);const route=L.length>1||pv<0?`${esc(lgShort(I.from))} → ${esc(lgShort(I.to))}`:`${esc(pname(S.stages[pv]))} → ${esc(pname(st))}`;
  let hint='';
- if(l.rw||l.rwD||l.redo)hint+=`<div class="card trw" style="border-color:var(${l.redo?'--warn':'--err'});padding:10px 14px;margin:0 0 12px">${trFlagLine(l)}<button class="small" style="color:var(--ki);font-weight:600;margin-top:6px" data-a="trOk" data-k="${i}" data-j="${j}">Passt so – Hinweis ausblenden</button></div>`;
+ if(l.rw||l.rwD){const h=bmHintL(i);if(h)hint+=`<div class="trw" style="margin:0 0 12px">${h}</div>`}else if(l.redo)hint+=`<div class="card trw" style="border-color:var(${l.redo?'--warn':'--err'});padding:10px 14px;margin:0 0 12px">${trFlagLine(l)}<button class="small" style="color:var(--ki);font-weight:600;margin-top:6px" data-a="trOk" data-k="${i}" data-j="${j}">Passt so – Hinweis ausblenden</button></div>`;
  try{const D=disFor(x=>x===`L:${st.id}:${j}`,true);if(D.length)hint+=disBox(D,D.length>1?'Reisehinweise':'Reisehinweis')}catch(e){}
  let kn='';try{kn=kiNote(l,'Von KI angelegt (Verbindungen) – Zeiten und Preise bitte prüfen')||''}catch(e){}
  sheet(`<div class="sht">${esc(trLabel(st,j)||'Transfer')} · ${M[1]}</div><span class="lgpgm" data-i="${i}" data-j="${j}" hidden></span>${kn}${hint}${apFn(lgFns(st,i,j,l))}${apBox('Fahrt',R.fahrt)}${apBox('Buchung',R.buchung)}${apBox('Notiz',[R.note])}`);
@@ -18915,7 +18920,7 @@ const tdCh=on=>`<span class="chev tdch${on?' on':''}">${ic('chev',16)}</span>`;
 const tdFl=c=>c==='_g'?kcI('globe'):`<span class="kci kcfl">${flag(c)}</span>`;
 const tdCk=(o,s)=>`<button class="ckb${o.done?' on':''}" data-a="tdT" data-k="${esc(o.id)}"${s?' data-s="1"':''} aria-label="${o.done?'wieder offen':'erledigt'}">${o.done?ic('check',14,2.6):''}</button>`;
 function tdRow(x){let h;if(x.k==='chk'){const o=x.o;const s=tdSub(o);const lo=o.map&&navigator.onLine!==false&&!OM.busy;h=`<div class="row tdr">${tdCk(o)}${kcRow('',esc(o.t),esc(s),`data-a="openIt" data-k="${esc(x.key)}"`,lo?'':undefined,'h')}${lo?'<button class="kcap p" data-a="omLoad">Laden</button>':''}</div>`}
- else{const T=td87T(x);let t=T.t,s=T.s;if(x.k==='stay'){const d=stagesDated()[x.i];t=`Unterkunft in ${pname(S.stages[x.i])} buchen`;s=`${nN(d.nights)} · ab ${dl(d.from)}`}h=`<div class="row tdr">${kcRow(kcI(x.icn),esc(t),esc(s).replace(/ · /g,'\u00a0· '),`data-a="openIt" data-k="${esc(x.key)}"`,undefined,'h')}</div>`}
+ else{const T=td87T(x);let t=T.t,s=T.s;if(x.k==='stay'){const d=stagesDated()[x.i];t=`Unterkunft in ${pname(S.stages[x.i])} buchen`;s=`${nN(d.nights)} · ab ${dl(d.from)}`}h=`<div class="row tdr">${kcRow(kcI(x.icn,x.er?'er':''),esc(t),esc(s).replace(/ · /g,'\u00a0· '),`data-a="openIt" data-k="${esc(x.key)}"`,undefined,'h')}</div>`}
  return swp(h,'open',x.key)}
 const tdAiRow=x=>{const no=stageNo();const st=x.sid?S.stages.find(s=>s.id===x.sid):null;const lv=KC_LV[x.level]||KC_LV.warnung;return `<div class="row tdr">${kcRow(kcI(lv[1],lv[2]),esc(x.title),[lv[0],st?`Etappe ${no[st.id]} ${esc(pname(st))}`:''].filter(Boolean).join(' · '),`data-a="tdAi" data-k="${x.k}"`,undefined,'h')}</div>`};
 // Karte mit den ersten Zeilen, der Rest auf Antippen
@@ -22435,7 +22440,7 @@ const bkW={ohne:'ohne Buchung',offen:'noch buchen',gebucht:'gebucht',bezahlt:'ge
 const exNmS=p=>DW_NAME(p.name);
 // ---------- To-dos: auch Ausflüge, Anfahrten und fehlende Tage ----------
 function exTodo(){const R=[],t=iso(today()),ds=stagesDated();ds.forEach(d=>{if(d.gap||iso(d.to)<=t)return;const st=S.stages[d.i],pn=pname(st),dy=x=>x.planned?dl(pd(x.planned)):'ohne Tag',dt=x=>x.planned?pd(x.planned):d.from;const E=exOf(d.i),od=[];
-  E.forEach(p=>{if(exOpN(p))R.push({k:'ex',id:p.id,icn:exI(p),t:`${exNmS(p)} buchen`,s:`${isHt(p)?'Halt':'Ausflug'} · ${pn} · ${dy(p)}`,date:dt(p),i:d.i});if(!isHt(p)&&(!p.planned||exOut(p,d.i)))od.push(p)});
+  E.forEach(p=>{if(exOpN(p))R.push({k:'ex',id:p.id,icn:exI(p),t:`${exNmS(p)} buchen`,s:`${isHt(p)?'Halt':'Ausflug'} · ${pn} · ${dy(p)}`,date:dt(p),i:d.i});if(!isHt(p)&&(!p.planned||exOut(p,d.i)&&!exBk(p)))od.push(p)});
   fzList(d.i).forEach(r=>{if(fzOpN(r))R.push({k:'fz',id:r.l.id,icn:(TOUR_MODES[r.t.mode]||TOUR_MODES.car)[0],t:`Anfahrt zu ${DW_NAME(r.L[0].name)}${r.L.length>1?` und ${r.L.length-1} ${r.L.length===2?'weiterem Ziel':'weiteren Zielen'}`:''} buchen`,s:`${ttModeL(r.t.mode)} · ${pn} · ${dy(r.l)}`,date:dt(r.l),i:d.i})});
   if(od.length)R.push({k:'od',id:st.id,icn:'cal',t:od.length===1?`Tag für ${exNmS(od[0])} wählen`:`Tag für ${od.length} Ausflüge wählen`,s:`Ausflug · ${pn} · ab ${dl(d.from)}`,date:d.from,i:d.i,pid:od.length===1?od[0].id:null})});R.forEach(x=>x.key=x.k+':'+x.id);return R}
 const TDX=new Set(['ex','fz','od']);
@@ -22551,6 +22556,205 @@ Object.assign(window.KIA,{gsAskOpen:()=>gsAskSheet(),
  // SOS zeigt beim Öffnen immer das Land, in dem ihr gerade seid
  nfOpen:()=>{UI.nfC=null;nfSheet()}});
 {const n0=KIA.gsNow;KIA.gsNow=function(){if(GS.ask)return gsAskSheet();return n0.apply(this,arguments)}}
+// ===================== 0.95_03 · Fixieren und Verschieben: eine Logik, Buchungen im Blick =====================
+// Jeder Weg, der Daten der Route ändert (Zeitraum, Reisebeginn, Einfügen, Entfernen, Sortieren, Lücke, Claude), folgt denselben Regeln:
+// 1 Fixierte Tage bleiben. Davor entsteht eine Lücke oder eine vorhandene wird kleiner, sonst geht die Änderung nicht.
+// 2 Offene Fahrten mit Datum wandern mit, gebuchte behalten ihr Datum und werden markiert.
+// 3 Was an Buchungen danach nicht mehr passt, steht vorher im Fenster und danach in den To-dos, bis es geklärt ist.
+const stFromTs=(A,ts)=>{const m={};let d=pd(ts);A.forEach(s=>{m[s.id]=iso(d);d=addDays(d,s.nights)});return m};
+stFromMap=function(A){return stFromTs(A,A&&A._ts||S.settings.tripStart)};
+const rgTx=(a,b)=>!b||a===b?dl(pd(a)):`${fmtD(pd(a))} – ${fmtD(pd(b))}`;
+// nur das nennen, was abweicht: „bis 03.03.“ gegen „bis 04.03.“
+const rgDf=(a,b,c,d)=>a===c&&b!==d?[`bis ${fmtD(pd(b))}`,`bis ${fmtD(pd(d))}`]:b===d&&a!==c?[`ab ${fmtD(pd(a))}`,`ab ${fmtD(pd(c))}`]:[rgTx(a,b),rgTx(c,d)];
+// ---------- Fixierte Tage: auch eine fixierte Abreise hält die Etappe an ihrem Platz ----------
+fillGaps=function(order){for(let n=0;n<60;n++){const v=pinCheck(order);if(!v)return {order};const k=v.k,s=order[k],prev=order[k-1],diff=dDiff(v.exp,v.act);if(v.which==='to'&&s.pinFrom)return {fail:v};
+  if(diff>0){if(k===0)return {fail:v};if(prev.gap)prev.nights+=diff;else order.splice(k,0,{id:uid(),placeId:prev.placeId,country:prev.country,nights:diff,gap:true,legs:[]});continue}
+  if(prev&&prev.gap&&prev.nights>-diff){prev.nights+=diff;continue}if(prev&&prev.gap&&prev.nights===-diff){order.splice(k-1,1);continue}return {fail:v}}return {fail:pinCheck(order)}};
+// ---------- Lücken ordentlich halten: keine am Rand, nie zwei hintereinander, keine leeren ----------
+let TS_BK=[];
+function gpNorm(){const A=S&&S.stages;if(!Array.isArray(A)||!A.some(s=>s.gap)||!A.some(s=>!s.gap))return;const t0=S.settings.tripStart;
+ while(A[0].gap){const g=A.shift().nights||0;if(g>0)S.settings.tripStart=iso(addDays(D0(),g))}while(A[A.length-1].gap)A.pop();
+ for(let i=A.length-1;i>0;i--){if(!A[i].gap)continue;if(!(A[i].nights>0)){A.splice(i,1);continue}if(A[i-1].gap){const ow=A[i].ow&&A[i-1].ow;A[i-1].nights+=A[i].nights;if(ow)A[i-1].ow=A[i-1].nights;else delete A[i-1].ow;A.splice(i,1)}}
+ if(S.settings.tripStart!==t0)TS_BK=TS_BK.slice(-4).concat(undoTie({ts:Date.now(),a:t0,b:S.settings.tripStart}))}
+let TS_F=null;
+save=(f0=>function(){try{const f=UI.undoing;if(S&&f&&TS_F!==f)for(let k=TS_BK.length-1;k>=0;k--){const r=TS_BK[k];if(!undoFor(r)||S.settings.tripStart!==r.b)continue;S.settings.tripStart=r.a;TS_BK.splice(k,1);TS_F=f;break}gpNorm()}catch(e){console.warn('Lücken',e)}return f0.apply(this,arguments)})(save);
+// ---------- Neue Reihenfolge oder Daten setzen, Fahrten ziehen mit ----------
+function stSet(B,ts){const A=Object.assign(S.stages.map(s=>({...s})),{_ts:S.settings.tripStart});if(ts)S.settings.tripStart=ts;S.stages=B;if(!UI.trHold)trApply(A)}
+// ---------- Zeitraum: Fixierung und Daten gehören zusammen ----------
+// Früher anreisen nimmt zuerst eine Lücke davor, dann Nächte der vorigen Etappe. Später anreisen verlängert die vorige Etappe; ist deren Abreise fixiert, bleibt eine Lücke.
+// Später abreisen füllt zuerst eine Lücke dahinter. Für den Rest gibt es Wege (w):
+//  p:1 die vorige Etappe gibt nach, auch wenn ihre Abreise fixiert ist
+//  t:'' alles Weitere verschiebt sich, fixierte Tage bleiben · t:'c:ID' diese Etappe gleicht es aus · t:'all' alles Weitere wandert mit, auch fixierte Tage, bis eine Lücke den Rest auffängt
+const pnMv=(o,f,n)=>{if(o[f])o[f]=iso(addDays(pd(o[f]),n))};
+function mvTail(c,k,n,t){let j=k+1;if(n>0&&c[j]&&c[j].gap){const m=Math.min(n,c[j].nights);c[j].nights-=m;n-=m;j++}if(!n)return true;
+ if(t.slice(0,2)==='c:'){const z=c.findIndex(x=>x.id===t.slice(2)),y=c[z];if(!y||z<j||y.nights-n<1||n<0&&c[z-1].gap)return false;y.nights-=n;pnMv(y,'pinFrom',n);return true}
+ if(t==='all')for(;j<c.length&&n;j++){const x=c[j];if(x.gap){if(n>0){const m=Math.min(n,x.nights);x.nights-=m;n-=m}}else{pnMv(x,'pinFrom',n);pnMv(x,'pinTo',n)}}return true}
+const pinErr=(q,w)=>({err:`${w==='from'?'Anreise':'Abreise'} ${esc(pname(q))} ist auf ${dl(pd(w==='from'?q.pinFrom:q.pinTo))} fixiert.`,pin:srIx(q.id)});
+const mvOut=(B,ts,id,o)=>{const t0=S.settings.tripStart,f0=stFromTs(S.stages,t0),f1=stFromTs(B,ts);return Object.assign({B,ts,f1,shift:B.filter(q=>!q.gap&&q.id!==id&&q.id in f0&&f0[q.id]!==f1[q.id]).length},o)};
+const mvFill=(c,ts)=>{const t0=S.settings.tripStart;S.settings.tripStart=ts;try{return fillGaps(c.filter(q=>!q.gap||q.nights>0))}finally{S.settings.tripStart=t0}};
+sdPlan=function(i,fI,tI,w){w=w||{};const D=stagesDated(),d=D[i],st=S.stages[i];if(!st||!d)return {err:'Diese Etappe gibt es nicht mehr.'};if(dDiff(tI,fI)<0)return {err:'Die Abreise liegt vor der Anreise.'};
+ const c=S.stages.map(x=>({...x})),x=c[i],dF=dDiff(fI,iso(d.from)),dT=dDiff(tI,iso(d.to)),pf=x.pinFrom,pt=x.pinTo;let ts=S.settings.tripStart,g=i>0&&c[i-1].gap?c[i-1]:null,v=null;for(let k=i-1;k>=0&&!v;k--)if(!c[k].gap)v=c[k];
+ if(dF&&!v){ts=iso(addDays(pd(ts),dF));if(g){ts=fI;c.splice(0,i)}}
+ else if(dF<0){let n=-dF;if(g){const m=Math.min(n,g.nights);g.nights-=m;n-=m}if(n){if(v.pinTo&&!w.p)return pinErr(v,'to');if(v.nights<n)return {err:`Früher als ${dl(D[srIx(v.id)].from)} geht es nicht, an dem Tag kommt ihr erst in ${esc(pname(v))} an.`};v.nights-=n;pnMv(v,'pinTo',-n)}}
+ else if(dF>0){if(g)g.nights+=dF;else if(v.pinTo&&!w.p)c.splice(i,0,{id:uid(),placeId:v.placeId,country:v.country,nights:dF,gap:true,legs:[]});else{v.nights+=dF;pnMv(v,'pinTo',dF)}}
+ x.nights=dDiff(tI,fI);x.pinFrom=fI;x.pinTo=tI;if(!mvTail(c,c.indexOf(x),dT,w.t||''))return {err:'Dafür hat die nächste Etappe zu wenige Nächte.'};
+ const G=mvFill(c,ts);if(G.fail)return pinErr(G.fail.s,G.fail.which);const y=G.order.find(q=>q.id===st.id);if(!pf)delete y.pinFrom;if(!pt)delete y.pinTo;return mvOut(G.order,ts,st.id,{dF,dT})};
+// Alle Wege, die für diesen Zeitraum möglich sind, ohne Dopplungen
+const mvSig=P=>JSON.stringify([P.ts,P.B.map(q=>[q.gap?'L':q.id,q.nights])]);
+function mvWays(T,mk){const R=[],X=new Set();T.forEach(w=>{const P=mk(w);if(!P||!P.B)return;const k=mvSig(P);if(X.has(k))return;X.add(k);R.push({k:(w.p?1:0)+'|'+(w.t||''),P})});return R}
+// Etappen, die einen Aufschub von n Tagen hinter k ausgleichen könnten: die nächste und die längste vor dem fixierten Tag
+function mvComp(k,n,pin){const L=[];let z=k+1;while(S.stages[z]&&S.stages[z].gap)z++;if(!S.stages[z])return L;L.push(S.stages[z].id);if(pin>z){let b=null;for(let q=z+1;q<pin;q++){const s=S.stages[q];if(!s.gap&&s.nights-n>=1&&(!b||s.nights>b.nights))b=s}if(b&&b.nights>S.stages[z].nights)L.push(b.id)}return L}
+function sdWays(i,fI,tI){const d=stagesDated()[i];if(!d)return [];const dF=dDiff(fI,iso(d.from)),dT=dDiff(tI,iso(d.to));if(!dF&&!dT||dDiff(tI,fI)<0)return [];let v=null;for(let k=i-1;k>=0&&!v;k--)if(!S.stages[k].gap)v=S.stages[k];const pv=dF&&v&&v.pinTo,mk=w=>sdPlan(i,fI,tI,w);
+ if(!dT)return mvWays(pv?[{},{p:1}]:[{}],mk);const p=pv&&dF<0?1:0,P0=mk({p}),L=mvComp(i,dT,P0.B?-1:P0.pin);return mvWays([{p},...L.map(id=>({p,t:'c:'+id})),{p,t:'all'}],mk)}
+const etN=n=>n===1?'1 Etappe':n+' Etappen',tgN=n=>Math.abs(n)===1?'1 Tag':Math.abs(n)+' Tage';
+const kzN=(a,b)=>`${b||'Durchreise'} statt ${nN(a)}`;
+// Was ein Weg bedeutet, in einem Satz: Titel und Zeile darunter
+function wayTx(P,i,id){const A=S.stages,f0=stFromTs(A,S.settings.tripStart),f1=P.f1,N=[],g=(L)=>{const o={};L.forEach((s,k)=>{if(s.gap&&s.nights&&L[k+1])o[L[k+1].id]=(o[L[k+1].id]||0)+s.nights});return o},g0=g(A),g1=g(P.B);let sh=0,pm=0,dn=0;
+ A.forEach((s,k)=>{if(s.gap||s.id===id)return;const b=P.B.find(x=>x.id===s.id);if(!b)return;if(b.nights!==s.nights)N.push({s,b,k});else if(f0[s.id]!==f1[s.id]){sh++;dn=dDiff(f1[s.id],f0[s.id]);if(b.pinFrom!==s.pinFrom||b.pinTo!==s.pinTo)pm=1}});
+ const G=Object.keys(g1).filter(k=>k!==id&&g1[k]>(g0[k]||0)),gx=G.length?A.find(s=>s.id===G[0]):null,own=g1[id]>(g0[id]||0),L=gx?`${nN(g1[G[0]])} ohne Etappe vor ${esc(pname(gx))}`:own?`${nN(g1[id])} ohne Etappe davor`:'',fo=N.filter(o=>o.k>=i),pr=N.filter(o=>o.k<i),y=fo[0]||(!sh&&!gx?pr[0]:null);
+ if(y){const m=y.b.nights<y.s.nights;return {i:'bed',t:`${esc(pname(y.s))} ${m?'kürzen':'verlängern'}`,s:kzN(y.s.nights,y.b.nights)+(sh?`, ${etN(sh)} dazwischen ${sh===1?'verschiebt':'verschieben'} sich`:pr.includes(y)?(y.s.pinTo?', die Fixierung wandert mit':''):', sonst bleibt alles')}}
+ if(sh)return {i:'route',t:gx?'Bis zum fixierten Tag verschieben':'Folgende Etappen verschieben',s:`${etN(sh)} um ${tgN(dn)} nach ${dn>0?'hinten':'vorne'}${gx?', dann '+L:''}${pm?', fixierte Tage wandern mit':''}`};
+ return L?{i:'alert',t:'Lücke lassen',s:L}:{i:'check',t:'Freie Nächte nutzen',s:'sonst bleibt alles'}}
+const wayRow=(o,i,id,on,a)=>{const x=wayTx(o.P,i,id),n=mvList(o.P.B,o.P.ts).length;return `<div class="kcr">${kcRow(kcI(x.i),x.t,x.s+(n?`<span class="wyer">${n===1?'1\u00a0Buchung':n+'\u00a0Buchungen'}\u00a0betroffen</span>`:''),`${a} data-k="${esc(o.k)}"${on==null?'':` role="radio" aria-checked="${!!on}"`}`,on==null?null:`<span class="shrd${on?' on':''}">${on?ic('check',12,3):''}</span>`,'h')}</div>`};
+const pinRow=k=>k!=null&&k>=0&&S.stages[k]?`<div class="kcr">${kcRow(kcI('lock'),`Fixierung von ${esc(pname(S.stages[k]))} lösen`,'Anreise und Abreise sind dann frei',`data-a="unpinBoth" data-i="${k}"`,null,'h')}</div>`:'';
+const sdCh=()=>{const Q=UI.sd,d=Q&&stagesDated()[Q.i];return !!d&&(Q.fI!==iso(d.from)||Q.tI!==iso(d.to))};
+// Fenster „Zeitraum“: Tage, Fixierung, Weg für die anderen Etappen, Folgen für Buchungen
+stDatesSheet=function(i,fI,tI,wk){const st=S.stages[i],d=stagesDated()[i];if(!st||st.gap)return;const neu=fI==null;fI=fI||iso(d.from);tI=tI||iso(d.to);if(neu||!UI.sdPin||UI.sdPin.id!==st.id)UI.sdPin={id:st.id,f:!!st.pinFrom,t:!!st.pinTo};const F=UI.sdPin,o0=UI.sd,sc=sheetOpen()&&$('#sheet #sdF')?$('#sheet').scrollTop:0;
+ const n=Math.max(0,dDiff(tI,fI)),W=sdWays(i,fI,tI),P0=sdPlan(i,fI,tI),one=P0.B?W[0]&&W[0].k:null,k=wk!==undefined?wk:o0&&o0.i===i&&o0.fI===fI&&o0.tI===tI&&W.some(w=>w.k===o0.w)?o0.w:one,sel=W.find(w=>w.k===k);UI.sd={i,fI,tI,w:sel?k:null};const ch=sdCh(),pinCh=F.f!==!!st.pinFrom||F.t!==!!st.pinTo,P=sel&&sel.P;
+ const pb=(q,on,t,v)=>`<button type="button" class="sdpb ${on?'on':''}" data-a="sdPin" data-k="${q}" aria-pressed="${on}">${ic('lock',14,2.2)}<span><b>${t}</b><span>${dl(pd(v))}</span></span></button>`,li=(L,c)=>L.map(t=>`<div class="sdli"><i style="color:${c}">•</i><span>${t}</span></div>`).join('');
+ const min=(()=>{for(let q=i-1;q>=0;q--)if(!S.stages[q].gap)return iso(stagesDated()[q].from);return ''})();let h='';
+ if(ch){if(!P0.B)h+=`<div class="sdno">${ic('lock',14,2.2)}<span>${P0.err}${W.length?' Was soll passieren?':''}</span></div>`;
+  if(W.length>1||W.length&&!P0.B||P0.pin>=0)h+=`<div class="card apc kcc sdwy" role="radiogroup">${`<div class="kcrs">${W.map(w=>wayRow(w,i,st.id,w.k===k,'data-a="sdWay"')).join('')}${P0.B?'':pinRow(P0.pin)}</div>`}</div>`;
+  else if(P){const x=wayTx(P,i,st.id);h+=`<div class="card sdcd">${li([!i||P.ts!==S.settings.tripStart?`Die Reise beginnt dann ${dl(pd(P.ts))} statt ${dl(D0())}`:x.i==='check'?'Nur diese Etappe ändert sich.':`${x.t}: ${x.s}`],'var(--acc)')}</div>`}
+  if(P){const V=mvList(P.B,P.ts);if(V.length)h+=`<div class="card sdcd er"><div class="sdhd">${ic('alert',15,2.3)}${V.length===1?'Eine Buchung passt':V.length+' Buchungen passen'} dann nicht mehr</div>${li([...V.slice(0,V.length>7?6:7).map(x=>esc(mvTx(x))),...(V.length>7?[`und ${V.length-6} weitere`]:[])],'var(--err)')}</div>`}}
+ sheet(`<div class="sht">Zeitraum · ${esc(pname(st))}</div><div class="mut" style="margin:4px 0 12px">Etappe ${stageNo()[st.id]} · bisher ${dl(d.from)} – ${dl(d.to)} · ${nN(d.nights)}</div>
+  <div class="sdg"><label class="fl0"><span>Anreise</span><input class="fld" type="date" id="sdF" value="${fI}" ${min?`min="${min}"`:''}></label><label class="fl0"><span>Abreise</span><input class="fld" type="date" id="sdT" value="${tI}" min="${fI}"></label></div>
+  <div class="sddr"><button type="button" class="chip${n?'':' on'}" data-a="htCv" data-k="${i}">${ic('pin',13,2.2)}Halt statt Etappe</button>${n?'':`<button type="button" class="chip" data-a="sdOne">${ic('bed',13,2.2)}1 Nacht</button>`}</div>
+  <div class="sdpin">${pb('f',F.f,'Anreise fixieren',fI)}${pb('t',F.t,'Abreise fixieren',tI)}</div>
+  <div class="small mut" style="margin:6px 2px 0;line-height:1.45"><b style="color:var(--ink)">${n?nN(n):'Durchreise'}${n!==d.nights?` (${n>d.nights?'+':'−'}${Math.abs(n-d.nights)})`:''}</b> · ${n?'Fixierte Tage bleiben stehen, wenn sich davor etwas ändert.':'Anreise und Abreise am selben Tag, keine Übernachtung.'}</div>${h}
+  ${btns(`<button class="btn p" style="flex:1" data-a="sdApply" ${ch?P?'':'disabled':pinCh?'':'disabled'}>Übernehmen</button>`,`<button class="btn" data-a="close">Abbrechen</button>`)}`);
+ const s=$('#sheet');s.classList.add('fpsh');try{shSize();shStack()}catch(e){}if(sc)s.scrollTop=sc};
+KIA.sdWay=el=>{const Q=UI.sd;if(Q)stDatesSheet(Q.i,Q.fI,Q.tI,el.dataset.k)};
+KIA.sdApply=()=>{const Q=UI.sd,st=Q&&S.stages[Q.i],F=UI.sdPin&&st&&UI.sdPin.id===st.id?UI.sdPin:null;if(!st)return closeSheet();const ch=sdCh(),w=ch&&sdWays(Q.i,Q.fI,Q.tI).find(x=>x.k===Q.w),P=w&&w.P;if(ch&&!P)return toast(sdPlan(Q.i,Q.fI,Q.tI).err||'Bitte erst wählen, was mit den anderen Etappen passiert.',6000);const snap=JSON.stringify([S.stages,S.settings.tripStart]);
+ if(ch)stSet(P.B,P.ts);const s=S.stages[srIx(st.id)],T=[];if(F){if(F.f){s.pinFrom=Q.fI;T.push('Anreise')}else delete s.pinFrom;if(F.t){s.pinTo=Q.tI;T.push('Abreise')}else delete s.pinTo}
+ save();UI.sdPin=null;closeSheet();UI.keepY=true;render();UI.undo=()=>{const o=JSON.parse(snap);S.stages=o[0];S.settings.tripStart=o[1];save();UI.keepY=true;render()};const d=stagesDated()[srIx(st.id)];
+ toast(`${esc(pname(s))}: ${ch?`${dl(d.from)} – ${dl(d.to)} · ${nN(d.nights)}${P.shift?` · ${etN(P.shift)} verschoben`:''}`:T.length?T.join(' und ')+' fixiert':'Fixierung gelöst'}. <button class="tb" data-a="undo">Rückgängig</button>`,7000)};
+// „Eine Nacht mehr/weniger“: geht es nicht ohne Weiteres, öffnet sich der Zeitraum mit den Möglichkeiten
+function ntGo(i,n){const st=S.stages[i],d=stagesDated()[i];if(!st||st.nights+n<0)return false;const a=!!st.pinTo&&!st.pinFrom,f=iso(a?addDays(d.from,-n):d.from),z=iso(a?d.to:addDays(d.to,n));if(!(st.pinFrom&&st.pinTo)&&sdPlan(i,f,z).B)return nightsChange(i,n);UI.sdPin=null;stDatesSheet(i,null,null);stDatesSheet(i,f,z);return false}
+// Nächte ± bei fixierter Abreise: die Anreise verschiebt sich, nach denselben Regeln
+nightsChange=(f0=>function(i,n){const st=S.stages[i];if(!st||!st.pinTo||st.pinFrom)return f0.apply(this,arguments);if(st.nights+n<0)return false;const d=stagesDated()[i],P=sdPlan(i,iso(addDays(d.from,-n)),iso(d.to));
+ if(!P.B){UI.ntU=null;toast(`${P.err}${P.pin>=0?` <button class="tb" data-a="unpinBoth" data-i="${P.pin}">Fixierung lösen</button>`:''}`,9000);return false}stSet(P.B,P.ts);save();const s=S.stages[srIx(st.id)];toast(`${esc(pname(s))}: ${nN(s.nights)}, Anreise jetzt ${dl(pd(P.f1[s.id]))}, Abreise bleibt.`,5000);return true})(nightsChange);
+nightsChange=(f0=>function(){const snap=JSON.stringify([S.stages,S.settings.tripStart]);UI.ntU=()=>{const o=JSON.parse(snap);S.stages=o[0];S.settings.tripStart=o[1];save();UI.keepY=true;render()};try{return f0.apply(this,arguments)}finally{UI.ntU=null}})(nightsChange);
+// Fixierung lösen: überall mit „Rückgängig“; im Fenster „Zeitraum“ geht es gleich weiter
+document.addEventListener('click',e=>{const b=e.target.closest&&e.target.closest('[data-a=unpinBoth],[data-a=unpinOne]');if(!b)return;const st=S.stages[+b.dataset.i];if(!st||!st.pinFrom&&!st.pinTo)return;e.preventDefault();e.stopImmediatePropagation();const o=[st.id,st.pinFrom,st.pinTo],w=b.dataset.a==='unpinOne'?b.dataset.w:'';if(w!=='to')delete st.pinFrom;if(w!=='from')delete st.pinTo;
+ const Q=UI.sd,sd=!!(sheetOpen()&&Q&&$('#sheet #sdF'));save();hideToast();UI.keepY=true;render();if(sd)stDatesSheet(Q.i,Q.fI,Q.tI);else if(sheetOpen()&&UI.sheetCtx)stepSheet(UI.sheetCtx.i,UI.sheetCtx.k);
+ UI.undo=()=>{const s=S.stages[srIx(o[0])];if(!s)return;if(o[1])s.pinFrom=o[1];if(o[2])s.pinTo=o[2];if(pinCheck(S.stages)){delete s.pinFrom;delete s.pinTo;return toast('Die Tage haben sich inzwischen geändert, die Fixierung bleibt gelöst.',6000)}save();UI.keepY=true;render()};toast(`Fixierung von ${esc(pname(st))} gelöst. <button class="tb" data-a="undo">Rückgängig</button>`,6000)},true);
+// ---------- Lücke schließen: die freien Nächte gehen an die Nachbarn, alle anderen Tage bleiben ----------
+gpSheet=(f0=>function(id){const i=S.stages.findIndex(s=>s.id===id&&s.gap),X=S.stages[i+1],r=f0.apply(this,arguments);try{const b=$('#sheet [data-a=gpDo][data-k=e]');if(b&&X&&!X.gap&&!X.pinFrom&&!X.pinTo)b.closest('.kcr').insertAdjacentHTML('afterend',nwRow('refresh','Weitere Etappen vorziehen',`${esc(pname(X))} beginnt dann ${dl(stagesDated()[i].from)}`,`data-a="gpDo" data-k="w" data-id="${id}"`))}catch(e){}return r})(gpSheet);
+KIA.gpDo=(f0=>function(el){const k=el.dataset.k,id=el.dataset.id,i=S.stages.findIndex(s=>s.id===id&&s.gap);if(i<0)return closeSheet();if(!'pnw'.includes(k))return f0.apply(this,arguments);const d=stagesDated()[i],N=gpNb(d),s=S.stages[k==='p'?N.p:N.n],snap=JSON.stringify([S.stages,S.settings.tripStart]);if(!s)return;
+ const c=S.stages.map(x=>({...x})),y=c.find(x=>x.id===s.id);c.splice(i,1);if(k==='p'){y.nights+=d.nights;if(y.pinTo)y.pinTo=iso(d.to)}else if(k==='n'){y.nights+=d.nights;if(y.pinFrom)y.pinFrom=iso(d.from)}const G=fillGaps(c);if(!G.order)return toast('Das geht mit den fixierten Tagen nicht.',6000);stSet(G.order);
+ save();UI.shBack=[];closeSheet(true);UI.keepY=true;render();UI.undo=()=>{const o=JSON.parse(snap);S.stages=o[0];S.settings.tripStart=o[1];save();UI.keepY=true;render()};toast(`${esc(pname(s))} ${k==='p'?`geht jetzt bis ${dl(d.to)}`:`beginnt jetzt am ${dl(d.from)}`}. <button class="tb" data-a="undo">Rückgängig</button>`,7000)})(KIA.gpDo);
+// ---------- Vorher sagen, welche Buchungen danach nicht mehr passen ----------
+function mvList(B,tsB){const A=S.stages,ta=S.settings.tripStart,fa=stFromTs(A,ta),fb=stFromTs(B,tsB||ta),M=new Map(A.map((s,i)=>[s.id,i])),pa=stPrevMap(A),pb=stPrevMap(B),R=[],td=iso(today());
+ B.forEach(s=>{if(s.gap||!M.has(s.id))return;const i=M.get(s.id),o=A[i],a0=fa[s.id],a1=fb[s.id],z0=iso(addDays(pd(a0),o.nights)),z1=iso(addDays(pd(a1),s.nights)),nm=pname(o);if(z0<=td&&z1<=td)return;const h=o.stay;
+  if(stayBooked(h)&&(a0!==a1||z0!==z1)){const bi=h.bkIn||a0,bo=h.bkOut||(h.bkIn?'':z0);if(bi!==a1||bo&&bo!==z1){const [q,w]=s.nights?rgDf(bi,bo||z1,a1,z1):[rgTx(bi,bo),'ohne Übernachtung'];R.push({k:'stay',id:s.id,t:`Unterkunft ${h.name}`,s:`gebucht ${q}, Etappe dann ${w}`})}}
+  const L=legsOf(o).filter(trBooked);if(L.length&&(pa[s.id]!==pb[s.id]||a0!==a1)){const x=id=>{const q=id&&A.concat(B).find(z=>z.id===id);return q?q.placeId||'':''},q0=x(pa[s.id]),q1=x(pb[s.id]),l=L.find(l=>(l.bp!=null?l.bp:q0)!==q1),m=L.find(l=>(l.bf||a0)!==a1);if(l)R.push({k:'leg',id:s.id,t:`Transfer nach ${nm}`,s:`ab ${lgNm(l.bp!=null?l.bp:q0)} gebucht, Start dann in ${lgNm(q1)}`});else if(m)R.push({k:'leg',id:s.id,t:`Transfer nach ${nm}`,s:`gebucht für ${dl(pd(m.date||m.bf||a0))}, Etappe beginnt dann ${dl(pd(a1))}`})}
+  exOf(i).forEach(p=>{if(!isHt(p)&&p.planned&&exBk(p)&&!exOut(p,i)&&(p.planned<a1||p.planned>z1))R.push({k:'ex',id:p.id,t:exNmS(p),s:`gebucht für ${dl(pd(p.planned))}, ${nm} dann ${rgTx(a1,z1)}`})})});return R}
+const mvTx=x=>`${x.t}: ${x.s}`;
+exImp=()=>[];// steckt jetzt in mvList
+rmImpact=function(i){const s=S.stages[i],out={bk:[],info:[]};if(stayBooked(s.stay))out.bk.push(`Unterkunft ${s.stay.name} ist ${s.stay.paid?'bezahlt':'gebucht'} und wird mit entfernt. Stornierung prüfen.`);
+ legsOf(s).forEach((l,j)=>{if(trBooked(l))out.bk.push(`${trLabel(s,j)||'Transfer'} nach ${pname(s)} ist gebucht und wird mit entfernt. Stornierung prüfen.`)});exOf(i).filter(exBk).forEach(p=>out.bk.push(`${exBkW(p)}, bleibt nur als Idee ohne Tag. Stornierung prüfen.`));
+ const c=S.stages.map(x=>({...x}));c.splice(i,1);const g=fillGaps(c),B=g.order||c;mvList(B).forEach(x=>out.bk.push(mvTx(x)));trImpact(S.stages,B).forEach(x=>{const st=S.stages.find(z=>z.id===x.id);if(st&&x.route&&!x.booked)out.info.push(`Transfer nach ${pname(st)} wird neu geplant: Start dann ${x.n1} statt ${x.n0}.`)});return out};
+// ---------- Jetziger Stand: Buchungen, die nicht zur Route passen ----------
+const bmSg=(h,a,z)=>[h.bkIn,h.bkOut||'',a,z].join('|');
+function bkMiss(){const R=[],D=stagesDated(),td=iso(today());S.stages.forEach((s,i)=>{const d=D[i];if(s.gap||iso(d.to)<=td)return;const h=s.stay,nm=pname(s),a=iso(d.from),z=iso(d.to);
+  if(stayBooked(h)&&h.bkIn&&(!d.nights||stayCover(d,h.bkIn,h.bkOut))&&h.bkOk!==bmSg(h,a,z)){const b=rgTx(h.bkIn,h.bkOut),e=d.nights?rgTx(a,z):'ohne Übernachtung';R.push({k:'stay',id:s.id,i,icn:'bed',nm:h.name,b,e,n0:!d.nights,d:d.nights?rgDf(h.bkIn,h.bkOut||z,a,z):[b,e]})}
+  const L=legsOf(s),j=L.findIndex(l=>trBooked(l)&&(l.rw||l.rwD)&&!dyPast(l.date||a));if(j>=0){const l=L[j];R.push({k:'leg',id:s.id,i,j,icn:(MODES[l.mode]||MODES.car)[0],nm:`${trLabel(s,j)||'Transfer'} nach ${nm}`,rt:!!l.rw,b:l.rw?`ab ${l.rw.from}`:dl(pd(l.rwD.date)),e:l.rw?`Start in ${lgNm(lgPv()[s.id])}`:`ab ${dl(d.from)}`})}
+  exOf(i).forEach(p=>{if(!isHt(p)&&exBk(p)&&exOut(p,i)&&!dyPast(p.planned))R.push({k:'ex',id:p.id,i,icn:exI(p),nm:exNmS(p),b:dl(pd(p.planned)),e:rgTx(a,z)})})});
+ R.forEach(x=>{x.key=`bm:${x.k}:${x.id}`});return R}
+let BM_C=null;const bmAll=()=>{if(!BM_C){BM_C=bkMiss();setTimeout(()=>{BM_C=null},0)}return BM_C};
+const bmOf=(k,id)=>{try{return bmAll().find(x=>x.k===k&&x.id===id)||null}catch(e){return null}};
+// gebucht ohne Datum: die Tage der Etappe gelten als gebucht
+function bkFill(){const D=stagesDated();S.stages.forEach((s,i)=>{const h=s.stay;if(s.gap||!s.nights||!stayBooked(h))return;const a=iso(D[i].from),z=iso(D[i].to);if(!h.bkIn)h.bkIn=h.bkOut&&h.bkOut<=a?iso(addDays(pd(h.bkOut),-1)):a;if(!h.bkOut)h.bkOut=h.bkIn>=z?iso(addDays(pd(h.bkIn),1)):z})}
+// Jede gebuchte Fahrt merkt sich, wofür sie gebucht ist: Ankunftstag der Etappe (bf) und Ort davor (bp, leer = Zuhause).
+// Daraus ergeben sich die Hinweise rwD (Tag passt nicht) und rw (Start passt nicht). Kommt die Etappe zurück, verschwinden sie wieder. Wer den Hinweis im Formular klärt, bucht damit um.
+const lgPv=()=>{const m={};let p='';S.stages.forEach(s=>{if(s.gap)return;m[s.id]=p;p=s.placeId||''});return m},LG_K=['bf','bp','bfl','rw','rwD'];
+const lgNm=p=>p?(byId(p)||{}).name||p:pjHm().s;
+function lgSync(){const D=stagesDated(),P=lgPv();S.stages.forEach((s,i)=>{if(s.gap||!Array.isArray(s.legs))return;const a=iso(D[i].from),p=P[s.id];s.legs.forEach(l=>{if(!l)return;if(!trBooked(l)){if(l.da){delete l.date;delete l.da}LG_K.forEach(k=>{if(k in l)delete l[k]});return}
+  if(l.bf==null){l.bf=l.rwD&&l.rwD.date||a;if(l.rw){const q=S.stages.find(x=>x.id===l.rw.prev)||{},n=S.places.find(x=>x.name===l.rw.from);l.bp=q.placeId||n&&n.id||''}else l.bp=p;if(l.rw||l.rwD)l.bfl=1}
+  if(l.bfl&&!l.rw&&!l.rwD){l.bf=a;l.bp=p;delete l.bfl;delete l.da}
+  const d=l.bf!==a,o=l.bp!==p;if(d||o){l.bfl=1;if(d){if(!l.date){l.date=l.bf;l.da=1}if(!l.rwD||l.rwD.date!==l.date)l.rwD={date:l.date,ts:Date.now()}}else{delete l.rwD;if(l.da){delete l.date;delete l.da}}if(o){if(!l.rw||l.rw.p!==l.bp)l.rw={p:l.bp,from:lgNm(l.bp),ts:Date.now()}}else delete l.rw}
+  else{['bfl','rw','rwD'].forEach(k=>{if(k in l)delete l[k]});if(l.da){delete l.date;delete l.da}}})})}
+load=(f0=>function(){const r=f0.apply(this,arguments);try{if(S&&Array.isArray(S.stages)){gpNorm();bkFill();lgSync()}}catch(e){console.warn('Buchungstage',e)}return r})(load);
+// ---------- To-dos ----------
+TDX.add('bm');
+openList=(f0=>function(){const L=f0.apply(this,arguments);let B=[];try{B=bmAll()}catch(e){console.warn('Buchungen',e)}if(!B.length)return L;const t=pd(iso(today())),N=B.map(x=>({k:'bm',key:x.key,id:x.id,i:x.i,icn:'alert',er:1,t:`${x.nm} prüfen`,s:x.rt?`gebucht ${x.b}, ${x.e}`:`gebucht ${x.d?x.d[0]:x.b}, Etappe ${x.d?x.d[1]:x.e}`,date:t}));
+ return N.filter(x=>!UI.later.includes(x.key)).concat(L,N.filter(x=>UI.later.includes(x.key)))})(openList);
+tdxGo=(f0=>function(x){return x.k==='bm'?bmSheet(x.key):f0.apply(this,arguments)})(tdxGo);
+openSwipe=(f0=>function(key){if(/^bm:/.test(key||'')){render();return bmSheet(key)}return f0.apply(this,arguments)})(openSwipe);
+nxActs=(f0=>function(nx){const h=f0.apply(this,arguments);return nx&&nx.k==='bm'?h.replace('undefined','Buchung prüfen'):h})(nxActs);
+function bmSheet(key){const x=bkMiss().find(q=>q.key===key);if(!x){if(sheetOpen())closeSheet();return}const s=S.stages[x.i],q=`data-k="${esc(x.key)}"`;
+ const W={stay:['Unterkunft öffnen','Angaben ändern oder stornieren'],leg:['Transfer öffnen','Angaben ändern oder stornieren'],ex:['Ausflug öffnen','Tag oder Buchung ändern']}[x.k];
+ sheet(`<div class="sht">Buchung passt nicht</div>${kcCard('','',`<div class="kcrs"><div class="kcr">${kcRow(kcI(x.icn),'Gebucht',esc(x.b),'data-a="none"','','h')}</div><div class="kcr">${kcRow(kcI('cal'),x.k==='leg'&&x.rt?'Route jetzt':'Etappe jetzt',esc(x.e),'data-a="none"','','h')}</div></div>`)}
+ ${kcCard('Klären','',`<div class="kcrs">${x.k==='ex'||x.n0?'':nwRow('check','Ist umgebucht',x.k==='leg'&&x.rt?'passt zur neuen Route':`gilt dann für ${esc(x.e)}`,`data-a="bmFix" ${q}`)}${nwRow('cal','Etappe anpassen','Anreise und Abreise wählen',`data-a="stDates" data-k="${x.i}"`)}${nwRow(x.icn,W[0],W[1],`data-a="bmGo" ${q}`)}${x.k==='ex'?'':nwRow('x','Passt so','Hinweis ausblenden',`data-a="bmOk" ${q}`)}</div>`)}`);
+ rsHdr('alert','Buchung passt nicht',[esc(x.nm)],'',{f:'bmSheet',a:[key]})}
+function bmDo(key,fix){const x=bkMiss().find(q=>q.key===key);if(!x)return;const s=S.stages[x.i],d=stagesDated()[x.i],snap=JSON.stringify(S.stages);
+ if(x.k==='stay'){if(fix){s.stay.bkIn=iso(d.from);s.stay.bkOut=iso(d.to);delete s.stay.bkOk}else s.stay.bkOk=bmSg(s.stay,iso(d.from),iso(d.to))}
+ if(x.k==='leg'){const a=iso(d.from),p=lgPv()[s.id];legsOf(s).forEach(l=>{if(!l.rw&&!l.rwD)return;if(fix&&l.date){if(l.da)delete l.date;else pnMv(l,'date',dDiff(a,l.bf))}delete l.da;l.bf=a;l.bp=p;['bfl','rw','rwD'].forEach(k=>delete l[k])})}
+ save();closeSheet();UI.keepY=true;render();UI.undo=()=>{S.stages=JSON.parse(snap);save();UI.keepY=true;render()};toast(`${fix?'Buchung angepasst.':'Hinweis ausgeblendet.'} <button class="tb" data-a="undo">Rückgängig</button>`,6000)}
+Object.assign(window.KIA,{bmFix:el=>bmDo(el.dataset.k,1),bmOk:el=>bmDo(el.dataset.k,0),bmList:()=>{hideToast();const B=bkMiss();if(B.length===1)return bmSheet(B[0].key);closeSheet(true);go('home',[{k:'offen'}])},
+ bmGo:el=>{const x=bkMiss().find(q=>q.key===el.dataset.k);if(!x)return;if(x.k==='ex')return placeSheet(x.id);if(x.k==='leg')return legSheet(x.i,x.j);staySheet(x.i)}});
+// Hinweis auf der Seite der Unterkunft und des Transfers: ein Tipp führt zur Klärung
+const bmRow=x=>apRow('alert','Buchung prüfen',x.rt?`gebucht ${esc(x.b)}, ${esc(x.e)}`:`gebucht ${esc(x.d?x.d[0]:x.b)}, Etappe ${esc(x.d?x.d[1]:x.e)}`,`data-a="bmO" data-k="${esc(x.key)}"`,'er');
+const bmHintS=(i,cov)=>{const x=bmOf('stay',S.stages[i].id);return x?bmRow(x):apInfo(`<span class="mut">${esc(cov.t)}.</span>`)};
+const bmHintL=i=>{const x=bmOf('leg',S.stages[i].id);return x?`<div class="card apc"><div class="apr">${bmRow(x)}</div></div>`:''};
+KIA.bmO=el=>bmSheet(el.dataset.k);
+// ---------- Meldung nach jeder Änderung ----------
+// Meldungen aus dem Hintergrund warten, solange „Rückgängig“ zu sehen ist
+let TQ=[],TAP=0;['pointerdown','keydown','click'].forEach(n=>document.addEventListener(n,()=>{TAP=Date.now()},{capture:true,passive:true}));
+function tWait(e,t,ms){if(!e.classList.contains('on')||!e.querySelector('[data-a=undo]')||/data-a="undo"/.test(t)||Date.now()-TAP<1500)return false;if(!TQ.length){const q=()=>{if(e.classList.contains('on'))return setTimeout(q,400);const x=TQ.shift();TQ=[];if(x)toast(x[0],x[1])};setTimeout(q,400)}TQ=[[t,ms]];return true}
+// Knöpfe einer Meldung stehen immer am Ende
+function tbEnd(e){const B=[...e.querySelectorAll(':scope>.tb')];if(!B.length||!B[0].nextSibling)return;B.sort((a,b)=>(a.dataset.a==='undo')-(b.dataset.a==='undo')).forEach(b=>e.append(' ',b))}
+let BM_K=null;save=(f0=>function(){try{if(S&&S.stages){bkFill();lgSync()}}catch(e){console.warn('Buchungstage',e)}const r=f0.apply(this,arguments);try{BM_C=null;const K=new Set(S&&S.stages?bkMiss().map(x=>x.key):[]);const n=BM_K?[...K].filter(k=>!BM_K.has(k)).length:0;BM_K=K;if(n&&!UI.undoing&&!GS.applying){UI.bmMv={n:K.size,t:Date.now()};mvSay()}}catch(e){}return r})(save);
+const mvNew=k=>{const v=UI[k];if(!v)return null;UI[k]=null;return Date.now()-v.t<900?v:null};
+toast=(f0=>function(m,ms){if(UI.tOff)return;if(UI.ntU&&typeof m==='string'&&m&&!/data-a=/.test(m)){UI.undo=UI.ntU;UI.ntU=null;m=`${m.replace(/\s*$/,'').replace(/([^.!?)>])$/,'$1.')} <button class="tb" data-a="undo">Rückgängig</button>`;ms=Math.max(ms||0,6000)}if(typeof m!=='string'||!UI.bmMv&&!UI.gpMv)return f0.call(this,m,ms);const g=mvNew('gpMv'),v=mvNew('bmMv');if(!g&&!v)return f0.apply(this,arguments);let t=m.replace(/\s*$/,'');if(g)t+=` <span>Fixierte Tage bleiben, davor ist jetzt eine Lücke.</span>`;if(v)t+=` <b class="tber">${v.n===1?'Eine Buchung passt':v.n+' Buchungen passen'} nicht zur Route.</b> <button class="tb" data-a="bmList">Ansehen</button>`;return f0.call(this,t,Math.max(ms||0,v?9000:6000))})(toast);
+const mvSay=()=>setTimeout(()=>{if(UI.gpMv||UI.bmMv)toast('')},500);
+// ---------- Status-Ring und Zeilen: gelb, solange eine Buchung nicht passt ----------
+srStay=(f0=>function(i){const r=f0.apply(this,arguments);if(!r.no&&bmOf('stay',S.stages[i].id)){r.od=true;r.mi='passt nicht zu den Tagen'}return r})(srStay);
+srLeg=(f0=>function(i,j){const r=f0.apply(this,arguments);const x=bmOf('leg',S.stages[i].id);if(x&&x.j===j){r.od=true;r.mi=x.rt?'passt nicht zur Route':'passt nicht zum Tag'}return r})(srLeg);
+srEx=(f0=>function(p){const r=f0.apply(this,arguments);if(p.planned&&exOut(p))r.mi='passt nicht zur Etappe';return r})(srEx);
+srRow=(f0=>function(r){const h=f0.apply(this,arguments);return r.mi?h.replace('noch ohne Tag',r.mi):h})(srRow);
+srPay=(f0=>function(key){const m=/^([UTWL]):([^:]*)/.exec(key||'');if(m&&bmOf(m[1]==='U'?'stay':'leg',m[2]))return srY('Buchung prüfen');return f0.apply(this,arguments)})(srPay);
+rqInfo=(f0=>function(i){const I=f0.apply(this,arguments);try{const nx=rqNext(i);if(iso(I.d.to)>iso(today())&&bmAll().some(x=>x.k==='leg'?nx>=0&&x.i===nx||rqPrev(i)<0&&x.i===i:x.i===i)){I.op=true;I.lv=1}}catch(e){}return I})(rqInfo);
+// ---------- Etappe einfügen: Folgen schon in der Vorschau, danach „Rückgängig“ ----------
+// Liegt hinter der Stelle eine Lücke, füllt die neue Etappe zuerst deren Nächte
+function stIns(c,af,st,w){w=w||{};const k=Math.min(af+1,c.length),n=st.nights;c.splice(k,0,st);if(!n)return true;if(w.p){let v=null;for(let q=k-1;q>=0&&!v;q--)if(!c[q].gap)v=c[q];if(!v||v.nights-n<1)return false;v.nights-=n;pnMv(v,'pinTo',-n);return true}return mvTail(c,k,n,w.t||'')}
+function saPlan(w){const A=UI.sa,p=A&&A.pid&&byId(A.pid);if(!p||!A.nights)return null;const c=S.stages.map(x=>({...x}));if(!stIns(c,A.after==null?-1:A.after,{id:'neu',placeId:p.id,country:p.country,nights:A.nights},w))return {err:1};const g=mvFill(c,S.settings.tripStart);return g.order?Object.assign(mvOut(g.order,S.settings.tripStart,'neu',{dT:A.nights}),{L:mvList(g.order)}):{fail:g.fail,pin:srIx(g.fail.s.id)}}
+function saWays(){const A=UI.sa,af=A.after==null?-1:A.after,P0=saPlan(),L=mvComp(af,A.nights,P0&&P0.pin!=null?P0.pin:-1);return mvWays([{},{p:1},...L.map(id=>({t:'c:'+id})),{t:'all'}],saPlan)}
+// Fixierter Tag im Weg: woher kommen die Nächte?
+function saAsk(){const A=UI.sa,p=byId(A.pid),W=saWays(),P0=saPlan(),af=A.after;if(!P0||!P0.fail)return;sheet(`<div class="sht">Platz für ${nN(A.nights)}</div><div class="sdno">${ic('lock',14,2.2)}<span>${P0.fail.which==='from'?'Anreise':'Abreise'} ${esc(pname(P0.fail.s))} ist auf ${dl(pd(P0.fail.exp))} fixiert. Woher ${A.nights===1?'soll die Nacht':'sollen die Nächte'} kommen?</span></div><div class="sdwy">${kcCard('','',`<div class="kcrs">${W.map(w=>wayRow(w,af+1,'neu',null,'data-a="saWay"')).join('')}${pinRow(P0.pin)}</div>`)}</div>`);rsHdr('plus',`Platz für ${nN(A.nights)}`,[esc(p.name),af>=0&&S.stages[af]?'nach '+esc(pname(S.stages[af])):''].filter(Boolean),'',null)}
+KIA.saWay=el=>{UI.saW=el.dataset.k;try{stageAddDo()}finally{UI.saW=null}};
+KIA.saBackS=()=>stageAddSheet();
+function saHint(){const e=$('#sheet .sanew .ss'),b=$('#sheet [data-a=saDo]');if(!e)return;let P=null;try{P=saPlan()}catch(x){}if(b)b.textContent=P&&P.fail?'Platz schaffen':'Einfügen';if(!P)return;const k=P.B?P.B.findIndex(s=>s.id==='neu'):-1,a=k>=0?stFromTs(P.B,S.settings.tripStart).neu:'',z=a&&iso(addDays(pd(a),UI.sa.nights));
+ e.textContent=P.fail?`${P.fail.which==='from'?'Anreise':'Abreise'} ${pname(P.fail.s)} ist auf ${dl(pd(P.fail.exp))} fixiert`:`${rgTx(a,z)} · ${nN(UI.sa.nights)}`;e.classList.toggle('er',!!P.fail);const o=e.parentElement.querySelector('.sahi');if(o)o.remove();if(P.L&&P.L.length)e.insertAdjacentHTML('afterend',`<div class="ss er sahi">${P.L.length===1?'Eine Buchung passt':P.L.length+' Buchungen passen'} dann nicht mehr</div>`)}
+stageAddSheet=(f0=>function(){const r=f0.apply(this,arguments);saHint();return r})(stageAddSheet);
+KIA.saAt=(f0=>function(){const r=f0.apply(this,arguments);saHint();return r})(KIA.saAt);
+stageAddDo=(f0=>function(){const A=UI.sa,p=A&&A.pid&&byId(A.pid),old=new Set(S.stages.map(s=>s.id)),snap=JSON.stringify([S.stages,S.places,S.settings.tripStart]),nn=A&&A.nights;if(!p||!nn)return f0.apply(this,arguments);if(!UI.saW){const P=saPlan();if(P&&P.fail)return saAsk()}UI.undo=null;UI.tOff=1;let r;try{r=f0.apply(this,arguments)}finally{UI.tOff=0}const k=UI.sa?-1:S.stages.findIndex(s=>!s.gap&&!old.has(s.id));if(k<0)return r;
+ const st=S.stages[k],t=UI.stack[UI.stack.length-1];if(t&&t.k==='stage'&&t.id!==st.id&&S.stages[srIx(t.id)]&&S.stages[srIx(t.id)].placeId===st.placeId){t.id=st.id;render()}
+ UI.undo=()=>{const o=JSON.parse(snap);S.stages=o[0];S.places=o[1];S.settings.tripStart=o[2];UI.stack=[];save();render();try{navFix()}catch(e){}};toast(`${esc(p.name)} ist jetzt Etappe ${stageNo()[st.id]} mit ${nn===1?'1 Nacht':nn+' Nächten'}. <button class="tb" data-a="undo">Rückgängig</button>`,8000);return r})(stageAddDo);
+// ---------- Reisebeginn: kleines Fenster mit Vorschau ----------
+// Zwei Wege: alle Etappen wandern mit, auch fixierte Tage, oder nur die erste Etappe wird länger oder kürzer
+function startWays(v){const D=stagesDated(),k=D.findIndex(d=>!d.gap),n=v?dDiff(v,S.settings.tripStart):0;if(k<0||!n)return [];const c=S.stages.map(x=>({...x}));c.forEach(x=>{pnMv(x,'pinFrom',n);pnMv(x,'pinTo',n)});const R=[{k:'all',P:mvOut(c,v,null,{dT:n})}];
+ if(v<iso(D[k].to)){const P=sdPlan(k,v,iso(D[k].to));if(P.B)R.push({k:'one',P:mvOut(P.B,P.ts,null,{dT:n})})}return S.stages.some(s=>!s.gap&&(s.pinFrom||s.pinTo))?R.reverse():R}
+function startInfo(el){const e=$('#stInf'),f=$('#tStart'),b=$('#sheet [data-a=startSave]');if(!e||!f)return;const W=startWays(f.value);if(el&&el.dataset)UI.stw=el.dataset.k;const w=W.find(x=>x.k===UI.stw)||W[0];UI.stw=w?w.k:null;if(b)b.disabled=!w;let h='';
+ if(w){const all=x=>x.k==='all'?x.h.replace(/<b>[^<]*<\/b>/,'<b>Alle Etappen verschieben</b>'):x.h;if(W.length>1)h+=`<div class="card apc kcc sdwy" role="radiogroup"><div class="kcrs">${W.map(x=>all({k:x.k,h:wayRow(x,0,null,x===w,'data-a="stWay"')})).join('')}</div></div>`;else h+=`<div class="card sdcd"><div class="sdli"><i style="color:var(--acc)">•</i><span>Alle Etappen verschieben sich um ${tgN(w.P.dT)} nach ${w.P.dT>0?'hinten':'vorne'}.</span></div></div>`;
+  const V=mvList(w.P.B,w.P.ts);if(V.length)h+=`<div class="card sdcd er"><div class="sdhd">${ic('alert',15,2.3)}${V.length===1?'Eine Buchung passt':V.length+' Buchungen passen'} dann nicht mehr</div>${V.slice(0,V.length>4?3:4).map(x=>`<div class="sdli"><i style="color:var(--err)">•</i><span>${esc(mvTx(x))}</span></div>`).join('')}${V.length>4?`<div class="sdli"><i style="color:var(--err)">•</i><span>und ${V.length-3} weitere</span></div>`:''}</div>`}
+ e.innerHTML=h;try{shSize()}catch(x){}}
+startSheet=function(){const k=S.stages.findIndex(s=>!s.gap);UI.stw=null;sheet(`<div class="sht">Reisebeginn</div>${fld('tStart',k>=0?`Erster Tag in ${pname(S.stages[k])}`:'Erster Tag',S.settings.tripStart,{type:'date'})}<div id="stInf"></div>${btns(`<button class="btn p" style="flex:1" data-a="startSave" disabled>Übernehmen</button>`,`<button class="btn" data-a="close">Abbrechen</button>`)}`);
+ $('#sheet').classList.add('fpsh');try{shSize();shStack()}catch(e){}const f=$('#tStart');if(f){f.oninput=()=>startInfo();f.onchange=()=>startInfo()}startInfo()};
+KIA.stWay=el=>startInfo(el);
+function startDo(){const v=fv('tStart'),W=startWays(v),w=W.find(x=>x.k===UI.stw)||W[0];if(!w)return closeSheet();const snap=JSON.stringify([S.stages,S.settings.tripStart]);stSet(w.P.B,w.P.ts);save();closeSheet();render();UI.undo=()=>{const o=JSON.parse(snap);S.stages=o[0];S.settings.tripStart=o[1];save();render()};
+ toast(`Reisebeginn jetzt ${dl(pd(v))}${pd(v).getFullYear()}. <button class="tb" data-a="undo">Rückgängig</button>`,8000)}
 // ==== /MODUL ui99.js ====
 // ---------- Start ----------
 applyTheme();
