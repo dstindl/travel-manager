@@ -3728,6 +3728,20 @@ body.cndet #sheet .mapnav .mnc{display:none}body.cndet .cnstrip,body.cndet .cnlg
 .hsl{margin:8px 0 4px}.hsl .card{margin:0}.hsl .kcrt{padding:9px 12px 9px 12px}.hsl .kcr{min-height:48px}.hsl .kcrt small svg{display:inline-block!important;vertical-align:-1px}.hsw{display:flex;align-items:center;gap:10px;padding:14px;font-size:max(8px,calc(12px - var(--fsd,0px)));color:var(--ink2)}
 .dcard>.hsl,.fpc>.hsl{margin:0;border-top:1px solid var(--line2)}.dcard>.hsl+*,.fpc>.hsl+*{border-top:1px solid var(--line2)}.dcard>.hsl .card,.fpc>.hsl .card{border:0;background:none;box-shadow:none;border-radius:0}.dcard>.hsl .kcrt,.fpc>.hsl .kcrt{padding-left:14px;padding-right:14px}
 .shrd{flex:none;width:20px;height:20px;border-radius:50%;border:1.500px solid var(--ink3);display:flex;align-items:center;justify-content:center;color:var(--acct)}.shrd.on{background:var(--acc);border-color:var(--acc)}
+
+.y2i{cursor:pointer}
+.y2v{flex:none;margin:-11px -6px -11px 0;padding:13px 6px;background:none;border:0;color:var(--ink);font-family:inherit;font-weight:500;font-size:max(8px,calc(13px - var(--fsd,0px)));white-space:nowrap;text-decoration:underline dotted var(--ink3);text-underline-offset:4px;text-decoration-thickness:1px}
+.y1k .y2h{margin-right:auto;padding-right:12px;color:var(--ink3);line-height:1.35}
+.y3t{margin:0 0 4px!important;color:var(--ink2)!important}
+.y3r{border-top:1px solid var(--line2);padding-top:12px}
+.y3r .h{margin-top:12px}
+.y3o{margin:0;padding-left:20px;color:var(--ink);line-height:1.5}
+.y3o li{padding:2px 0 2px 2px}
+.y3o li::marker{color:var(--ink3)}
+.y3r .y1b{display:flex}
+.cwall{flex:1 0 100%;font-size:max(8px,calc(12px - var(--fsd,0px)));line-height:1.35;color:var(--ink2);text-align:center}
+.shbar .fbtn:has(.cwall){flex-wrap:wrap}
+.y1k .x9cl{flex:none;white-space:nowrap}
 /* ==== /CSS x99.css ==== */
 </style></head><body>
 <main id="main"></main>
@@ -4633,8 +4647,9 @@ function prCands(c){const out=[];S.stages.forEach((st,i)=>{if(st.gap||st.country
    Etappen-Assistent, KI-Zentrale. Arbeitet mit denselben Reisedaten wie 0.81.
    Vor der ersten Änderung eines Tages wird eine Tagessicherung angelegt.
    ====================================================== */
-const APP_VERSION='0.94_80';
+const APP_VERSION='0.94_81';
 const CHANGELOG=[
+ {v:'0.94_81',d:'26.12.2026',items:['Prognose geprüft: Übernommene Verbindungen zählen mit ihrem Preis, Schätzungen nach Recherche gehen vor groben Regeln, eigene Beträge gelten in jeder Stufe','Strände, Märkte, Straßen und Bahnhöfe zählen 0 €, Angebote dort lassen sich im Rechenweg dazunehmen','Prognose: Zeile öffnet direkt den Posten, der Betrag zeigt den Rechenweg','Preise aktualisieren: ein Knopf „Alles aktualisieren“ für Unterkünfte, Transfers und Ausflüge','Neue Infoseite „So rechnet die App“ mit euren Zahlen, Beispielen und Absprüngen','Karte: Ist ein Ausflug noch zu buchen, ist auch die Strecke dorthin gelb gestrichelt']},
  {v:'0.94_80',d:'26.12.2026',items:['Preise aktualisieren: „Alles neu suchen“ bricht nicht mehr ab, wenn schon alle Unterkünfte gebucht sind','Klappt eine Suche nicht, steht jetzt der Grund da, mit „Nochmal“. Preise aus fertigen Runden bleiben erhalten','Gesucht wird nur noch, was weder gebucht ist noch einen eigenen Betrag hat']},
  {v:'0.94_79',d:'26.12.2026',items:['Prognose: Ausflüge ohne bekannten Preis zählen nicht mehr mit einem Durchschnitt mit, sie stehen unter „Ohne Preis“','Sammeltickets wie der Angkor-Pass zählen nur einmal, passend zur Zahl der Tage']},
  {v:'0.94_78',d:'26.12.2026',items:['Unterkunft: Beim Eintragen das Hotel suchen und antippen, Adresse, Telefon und Position kommen automatisch dazu','Bilder an die App teilen: Die App fragt immer, ob Buchung, Fotos oder nur anhängen, und wählt das Passende vor','Buchungen auch aus Chats, zum Beispiel WhatsApp mit dem Hotel']},
@@ -7144,7 +7159,7 @@ function caFallback(it,all){const as=caAs();
  return [10,30,80]}
 function caVal(it,t,all){const q=CA_I[t];if(it.fix!=null)return {v:it.fix,src:'fest'};
  let e=it.est,src='KI';if(!e){e=caFallback(it,all);src='App'}
- if(it.plan!=null){if(t==='mid')return {v:it.plan,src:'geplant'};return {v:t==='low'?Math.min(e[0],it.plan):Math.max(e[2],it.plan),src}}
+ if(it.plan!=null)return {v:it.plan,src:'geplant'};
  return {v:e[q],src}}
 // ---------- Hochrechnung ----------
 function caCountries(){const ds=stagesDated().filter(d=>!d.gap);return [...new Set(ds.map(d=>S.stages[d.i].country))]}
@@ -7286,7 +7301,7 @@ Ausflüge (Gesamtpreis schätzen):\n${all.filter(x=>x.k==='a'&&x.fix==null&&CA_K
   const now=Date.now();const DMN=dmParseKi(J.c,cs,now);const prevDM=(S.cost&&S.cost.dm)||{};
   if(![J.c,J.h,J.l,J.x].some(Array.isArray))throw new Error('keine Preise geliefert');
   S.cost={as,ts:now,sv:2,usd:r.usd,xp:(S.cost&&S.cost.xp)||undefined,c:C,dm:Object.assign({},prevDM,DMN),h:H,l:Lg,x:X,q:Q,note:String(J.note||'').slice(0,400),src:String(J.src||'').slice(0,160)};save();
-  const m=caModel('mid','all');toast(`Kostenanalyse fertig: Ausgewogen ${caE(m.tot)}${m.sp!=null?' · Spielraum '+caS(m.sp)+' €':''}.`,6000)}
+  }
  catch(e){UI.caErr=e;UI.caBusy=null;clearInterval(CA_TICK);caUi();return}
  UI.caBusy.done=true;document.querySelectorAll('.caprog .caprogb i').forEach(e=>e.style.width='100%');document.querySelectorAll('.caprog .caprogt').forEach(e=>e.textContent='Fertig');
  setTimeout(()=>{UI.caBusy=null;clearInterval(CA_TICK);caUi()},700)}
@@ -10971,7 +10986,7 @@ caItems=(c0=>function(){const out=c0.apply(this,arguments);const ds=stagesDated(
 caVal=(v0=>function(it,t,all){if(it.tt&&it.fix==null&&it.plan==null&&!it.est)return {v:0,src:'none'};
  // Transfer mit KI-Verbindungen und ohne eigenen Betrag (auch automatisch übernommen): je Stufe die passende Verbindung, ganze Strecke an der ersten Teilstrecke
  if(it.k==='t'&&it.fix==null){const p=caTrTier(t);const st=S.stages[it.i];const L=st?legsOf(st):[];const C=L[0]&&L[0].conn;const kiOnly=L.length&&L.every(l=>l.status!=='gebucht'&&(!l.cost||l.costEst));
-  if(kiOnly&&C&&Array.isArray(C.opts)&&C.opts.length){if(it.j>0)return {v:0,src:'KI',pref:p};const O=C.opts;const m=connMarks(O);const k=m[p]!=null?m[p]:m.bal;const o=O[k];const v=o&&connEur(o);if(v>0)return {v,src:'KI',pref:p}}
+  if(kiOnly&&C&&Array.isArray(C.opts)&&C.opts.length){const O=C.opts;const m=connMarks(O);const k=m[p]!=null?m[p]:m.bal;const o=O[k];const v=o&&connEur(o);const ad=trTier(it,t,v);if(ad)return ad;if(it.j>0)return {v:0,src:'KI',pref:p};if(v>0)return {v,src:'KI',pref:p}}
   if(kiOnly&&it.plan!=null)return {v:it.plan,src:'KI',pref:p}}
  if(it.k==='t'&&it.fix==null&&it.plan==null){const p=caTrTier(t);
   let e=it.est,src='KI';if(!e){e=caFallback(it,all);src='App'}return {v:e[CA_PQ[p]],src,pref:p}}
@@ -11575,7 +11590,7 @@ function c7Head(){return backBtn()+`<div class="g5hd"><span class="ic k">${ic('s
 // ---------- Variante 2: Fortsetzung der Prognose-Karte ----------
 function c7V2(){const D=c7Data();const as=caAs();const TR=caTrAll();const cur=D.cur;
  let h=c7Head();
- h+=`<div class="card g5grp g6pr"><div class="g6big"><span>bis Reiseende noch etwa</span><b class="num">≈ ${gE(cur.P.pr)}</b></div>${(()=>{try{const Sp=dmSpan(cur.t,D.sc);return Sp.hi-Sp.lo>1?`<div class="dmspan"><span>Spanne</span><b class="num">${dmRg(dmR5(Sp.lo),dmR5(Sp.hi))}</b></div>`:''}catch(e){return ''}})()}${c7Ki()}${c7Note()}<button class="g5r g5m" data-a="caSetup"><span class="ic">${ic('pen',16,2)}</span><span class="sp"><span class="t">Annahmen ändern</span><span class="s">Unterkunft, Transfers, Puffer</span></span>${ic('chev',15,2.2)}</button><button class="g5r g5m" data-a="caInfo"><span class="ic">${ic('info',16,2)}</span><span class="sp"><span class="t">So rechnet die App</span><span class="s">Gebuchtes, eigene Beträge, Schätzungen, Obergrenzen</span></span>${ic('chev',15,2.2)}</button></div>`;
+ h+=`<div class="card g5grp g6pr"><div class="g6big"><span>bis Reiseende noch etwa</span><b class="num">≈ ${gE(cur.P.pr)}</b></div>${(()=>{try{const Sp=dmSpan(cur.t,D.sc);return Sp.hi-Sp.lo>1?`<div class="dmspan"><span>Spanne</span><b class="num">${dmRg(dmR5(Sp.lo),dmR5(Sp.hi))}</b></div>`:''}catch(e){return ''}})()}${c7Ki()}${c7Note()}<button class="g5r g5m" data-a="caSetup"><span class="ic">${ic('pen',16,2)}</span><span class="sp"><span class="t">Annahmen ändern</span><span class="s">Unterkunft, Transfers, Puffer</span></span>${ic('chev',15,2.2)}</button><button class="g5r g5m" data-a="caInfo"><span class="ic">${ic('info',16,2)}</span><span class="sp"><span class="t">So rechnet die App</span><span class="s">jede Regel mit euren Zahlen</span></span>${ic('chev',15,2.2)}</button></div>`;
  h+=`<div class="g5sec">Stufe</div><div class="c7seg">${D.T.map(X=>`<button class="${X.t===cur.t?'on':''}" data-a="g5TierSet" data-k="${X.t}"><span>${X.l}</span><b class="num">${gE(X.P.pr)}</b></button>`).join('')}</div>`;
  h+=`<div class="g5sec">Annahmen · ${esc(cur.l)}</div><div class="card g5grp">
   <div class="g5r"><span class="ic n">${ic('bed',16,2)}</span><span class="sp"><span class="t">Unterkunft</span><span class="s">höchstens pro Nacht, für zwei</span></span><b class="num">bis ${[as.hl,as.hm,as.hh][cur.n]} €</b></div>
@@ -11934,6 +11949,7 @@ function dmMeth(it,t,all){t=dmT(t);const q=CA_I[t]??1;const as=caAs();const F=dm
 caVal=(v0=>function(it,t,all){const r=v0.apply(this,arguments);if(r.src==='fest'||r.src==='geplant'||it.plan!=null)return r;
  const Q=(S.cost||{}).q||{};if(r.src==='KI'&&Q[it.id]==='p')return r;
  try{const m=dmMeth(it,t,all||caItems());if(m&&m.v>0)return {v:m.v,src:'Methode',how:m.how}}catch(e){console.warn(e)}
+ if(r.src==='KI'&&it.k!=='a'&&r.v>0)return r;
  const q=CA_I[t]??1;if(it.k==='u'){const as=caAs();return {v:[as.hl,as.hm,as.hh][q]*.75*(it.n||1),src:'App'}}
  return {v:caFallback(it,all||caItems())[q],src:'App'}})(caVal);
 
@@ -12569,7 +12585,7 @@ async function xpRun(opt={}){if(!aiKey())return kiNoKey();if(UI.xpBusy)return;co
    const q=o.q==='p'?'p':'s';const old=XP[o.id];got.add(String(o.id));
    // „Alle neu prüfen“: ein gefundener Preis wird nicht durch eine bloße Schätzung ersetzt
    if(q==='s'&&old&&old.q==='p'&&!old.none){old.ts=Date.now();ok++;return}
-   XP[o.id]={p:v,q,w:String(o.w||'').slice(0,90),u:/^https?:\/\//.test(String(o.u||''))?String(o.u).slice(0,300):'',ts:Date.now()};ok++});
+   XP[o.id]={p:v,q,w:String(o.w||'').slice(0,90),u:/^https?:\/\//.test(String(o.u||''))?String(o.u).slice(0,300):'',ts:Date.now(),...(old&&old.uf?{uf:1}:{})};ok++});
   // ohne Antwort: als „gesucht, ohne Treffer“ merken – zählt nicht mehr als neu; ein früher gefundener Preis bleibt
   B.forEach(x=>{const k=String(x.id);if(got.has(k))return;const old=XP[k];if(old&&!old.none&&old.q==='p')return;if(!old||old.none)XP[k]={none:1,ts:Date.now()};nf++});save();
   if(UI.xpBusy){UI.xpBusy.d=Math.min(L.length,UI.xpBusy.d+B.length);xpUi()}};
@@ -17269,7 +17285,7 @@ const GX_SRC={p:'gefundener Preis',m:'aus echten Daten gerechnet',s:'geschätzt 
 const gxSh=s=>String(s||'').replace(/\s*\([^)]*\)/g,'').replace(/^T[\d.]+\s/,'');
 function gxT(x){if(x.k==='t'){const m=/^(T[\d.]+)\s/.exec(x.lab);const md=(MODES[x.mode]||MODES.car);return {icn:md[0],t:`${m?m[1]+' · ':''}${md[1]}`,s:`${esc(gxSh(x.lab))}${x.date?' · '+gxD(x.date):''}`}}
  if(x.k==='u')return {icn:'bed',t:esc(x.lab),s:x.ex!=null?esc(x.sub):`${x.no?'Etappe '+x.no+' · ':''}${esc(x.sub)}`};
- if(x.k==='a')return {icn:x.tt?'car':'pin',t:esc(x.lab),s:`${x.no?'Etappe '+x.no+' · ':''}${x.tt?esc(String(x.sub||'')):(byId(x.id)||{}).planned?gxW(x.date)+' '+gxD(x.date):'ohne Tag'}`};
+ if(x.k==='a')return {icn:x.tt?(TOUR_MODES[x.mode]||TOUR_MODES.car)[0]:'pin',t:esc(x.lab),s:`${x.no?'Etappe '+x.no+' · ':''}${x.tt?esc(String(x.sub||'')):(byId(x.id)||{}).planned?gxW(x.date)+' '+gxD(x.date):'ohne Tag'}`};
  return {icn:'food',t:esc(x.lab),s:x.sub||''}}
 function gxItem(x,o={}){const T=gxT(x);const pr=x.st==='pr'&&!x.nb;const q=pr&&x.k!=='d'?GX_SRC[g5Q(x)]:'';const v=o.v!=null?o.v:x.v;
  return `<button class="y1i" ${gxAct(x)}>${gxI(T.icn)}<span class="sp"><b>${T.t}</b><small>${o.s||T.s}</small>${x.nb?'<small class="w">gebucht, Betrag fehlt</small>':q?`<small class="f">${q}</small>`:''}</span><b class="num">${x.nb?'≈ ':''}${gxE(v)}</b>${gxCh()}</button>`}
@@ -17377,10 +17393,10 @@ function gxPp(){const Q=gxDays();const X=gxS();const {D,N,S5,M}=Q;const ti=Q.pre
 const gxOld=Q=>Q.old.n?`<button class="card x9wn" ${gxA('o')}>${gxI('alert','wn')}<span class="sp"><b>${g5Pl(Q.old.n,'vergangener Posten','vergangene Posten')} ohne Betrag</b><small>${gE(Q.old.v)} zählen noch als Prognose – eintragen oder als entfallen markieren</small></span>${gxCh()}</button>`:'';
 function gxHow(Q){const {S5,M}=Q;const R=S5.R;const gn=Object.keys(S.gxGone||{}).length;let h='';
  const A=S.cost||{};const nx=gxNx(Q);
- h+=gxHd('So entsteht die Prognose')+((UI.caBusy||UI.caChain)?`<div class="card g5grp"><div class="g5ki busy">${caBusyH()}</div></div><div style="height:10px"></div>`:'')+`<div class="card x9dl"><button class="x9lk" data-a="g5Tier">${gxI('spark','ki')}<span class="sp"><b>Stufe ${g5Tier()}</b><small>${A.ts?'KI-Preise vom '+esc(fmtD(new Date(A.ts))):'noch ohne KI-Preise'} · antippen zum Wechseln</small></span>${gxCh()}</button>
+ h+=gxHd('So entsteht die Prognose')+((UI.caBusy||UI.caChain)?`<div class="card g5grp"><div class="g5ki busy">${caBusyH()}</div></div><div style="height:10px"></div>`:'')+`<div class="card x9dl"><button class="x9lk" data-a="caInfo">${gxI('info')}<span class="sp"><b>So rechnet die App</b><small>jede Regel mit euren Zahlen und Beispielen</small></span>${gxCh()}</button><button class="x9lk" data-a="g5Tier">${gxI('spark','ki')}<span class="sp"><b>Stufe ${g5Tier()}</b><small>${A.ts?'KI-Preise vom '+esc(fmtD(new Date(A.ts))):'noch ohne KI-Preise'} · antippen zum Wechseln</small></span>${gxCh()}</button>
  ${UI.caBusy||UI.caChain||(Q.post&&!nx)?'':`<button class="x9lk" data-a="caSetup">${gxI('refresh','ki')}<span class="sp"><b>${A.ts?'Preise aktualisieren':'Preise mit KI suchen'}</b><small>${UI.caFail?'zuletzt nicht geklappt: '+esc(UI.caFail):g5Pl(nx,'Posten','Posten')+' noch nicht gebucht'}</small></span>${gxCh()}</button>`}
  <button class="x9lk" data-a="gxRw" data-k="B:all">${gxI('layers')}<span class="sp"><b>Puffer ${caAs().buf} %</b><small>auf alles Geschätzte</small></span><b class="num">${gE(R.buf)}</b>${gxCh()}</button>
- <button class="x9lk" data-a="page" data-k="cost">${gxI('info')}<span class="sp"><b>Stufen und Annahmen</b><small>Stufen im Vergleich, wie belastbar die Preise sind</small></span>${gxCh()}</button>${gn?`<button class="x9lk" ${gxA('o')}>${gxI('minus')}<span class="sp"><b>${g5Pl(gn,'Posten','Posten')} als entfallen markiert</b><small>zählen nicht mehr mit</small></span>${gxCh()}</button>`:''}</div>`;
+ <button class="x9lk" data-a="page" data-k="cost">${gxI('gxBa')}<span class="sp"><b>Stufen und Annahmen</b><small>Stufen im Vergleich, wie belastbar die Preise sind</small></span>${gxCh()}</button>${gn?`<button class="x9lk" ${gxA('o')}>${gxI('minus')}<span class="sp"><b>${g5Pl(gn,'Posten','Posten')} als entfallen markiert</b><small>zählen nicht mehr mit</small></span>${gxCh()}</button>`:''}</div>`;
  return h}
 // ===================== Kategorie · Land · Etappe: woraus sich ein Betrag zusammensetzt =====================
 function gxSplit(L){const ist=L.filter(x=>x.st==='pd'),tp=L.filter(x=>x.st==='tp'),pr=L.filter(x=>x.st==='pr');const s=Y=>Y.reduce((a,x)=>a+x.v,0);return {ist,tp,pr,vi:s(ist),vt:s(tp),vp:s(pr)}}
@@ -21765,7 +21781,7 @@ function dwGmU(L){const c=L.filter(p=>p.lat!=null).map(p=>`${(+p.lat).toFixed(6)
 function dwGm(sid,day){const i=srIx(sid),u=i<0?'':dwGmU(dwList(i,day));if(!u)return toast('Zu diesen Zielen fehlt die Position.');const a=document.createElement('a');a.href=u;a.target='_blank';a.rel='noopener';document.body.appendChild(a);a.click();a.remove()}
 // ---------- Karten ----------
 // Wege eines Tages im Verlauf, offen gestrichelt wie beim Transfer
-function dwPath(i,G){return G.filter(g=>cnKm(g.a,g.b)>=.05).map(g=>{const m=g.mode==='boat'?'boat':g.walk?'walk':'car',km=cnKm(g.a,g.b);let q=null;if(m==='car'&&km>=1.5)try{q=rdPath(g.a,g.b,'car')}catch(e){}return {a:g.a,b:g.b,mode:g.mode,id:g.id,p:q||[g.a,g.b],real:!!q,w:!q&&m==='car'&&km>=1.5&&vlQ(g.a,g.b),dir:g.k==='rt'?null:'to',k:g.k,first:g.first,op:rqBk(g.t)==='offen',veh:1}})}
+function dwPath(i,G){return G.filter(g=>cnKm(g.a,g.b)>=.05).map(g=>{const m=g.mode==='boat'?'boat':g.walk?'walk':'car',km=cnKm(g.a,g.b);let q=null;if(m==='car'&&km>=1.5)try{q=rdPath(g.a,g.b,'car')}catch(e){}return {a:g.a,b:g.b,mode:g.mode,id:g.id,p:q||[g.a,g.b],real:!!q,w:!q&&m==='car'&&km>=1.5&&vlQ(g.a,g.b),dir:g.k==='rt'?null:'to',k:g.k,first:g.first,op:rqBk(g.t)==='offen'||exLegOp(g),veh:1}})}
 function dwWays(s){const L=s.ex.filter(p=>p.planned);return L.length?dwPath(s.i,dwPlan(s.i,L[0].planned,L).G):[]}
 // Normale Karte, Heute und Etappe: Linie und Verkehrsmittel jeder eingetragenen Anfahrt. In der Übersicht (weit weg) ausgeblendet
 function fzDraw(M,Rs){if(!M||!window.L||!M.addLayer)return;const {act:acc,op,rim}=mcol();
@@ -22281,11 +22297,15 @@ const exHub=p=>!!p&&!exE(p)&&EX_HUB.test(String(p.name||'').replace(/\(.*\)/,'')
 const PS_ANG=[[1,37],[3,62],[7,72]];
 const PS_NO=/^(eintritt|standard|online|tages|tag|kombi|sammel|tour|paket|gruppen|park|normal|erwachsenen?|reguläres|einzel|das|ein|mit|inkl|ab|das normale)$/;
 function psKey(w){const m=/([\p{L}][\p{L} ]{2,28}?)[\s-]*(?:Pass|Ticket)\b/iu.exec(String(w||'').replace(/[-–]/g,' '));if(!m)return '';let k=m[1].toLowerCase().replace(/^(eintritt|mit|im|per|das|der)\s+/,'').trim();if(/^(altstadt|old ?town)$/.test(k))k='altstadt';if(/^angkor/.test(k))k='angkor';return PS_NO.test(k)||k.length<4?'':k}
+const PS_AOUT=/beng ?mealea|banteay ?srei|kbal ?spean/i;
 let PS_C=null;
 function psMap(){if(PS_C)return PS_C;const M=new Map(),G=new Map();try{stagesDated().forEach(d=>{if(d.gap)return;exOf(d.i).forEach(p=>{if(isHt(p))return;const X=xpOf(p.id);if(!X||X.none||X.q!=='p')return;const k=psKey(X.w);if(!k)return;const g=(k==='angkor'?'':S.stages[d.i].id+'|')+k;if(!G.has(g))G.set(g,{k,L:[]});G.get(g).L.push(p)})});
+  // Der Angkor-Pass gilt auch für die Tempel außerhalb (Beng Mealea, Banteay Srei, Kbal Spean): dazunehmen, wenn es zusammen nicht teurer wird
+  const An=G.get('angkor');if(An){const dn=L=>Math.max(1,new Set(L.map(p=>p.planned).filter(Boolean)).size),pt=n=>(PS_ANG.find(x=>n<=x[0])||PS_ANG[2])[1]*paxN();const ex=[];stagesDated().forEach(d=>{if(!d.gap)exOf(d.i).forEach(p=>{const X=xpOf(p.id);if(!isHt(p)&&!An.L.includes(p)&&exTotal(p)==null&&X&&!X.none&&X.q==='p'&&PS_AOUT.test(p.name||''))ex.push(p)})});
+   if(ex.length){const sg=ex.reduce((a,p)=>{const f=gxXp({k:'a',xq:'p',est:xpOf(p.id).p,xw:xpOf(p.id).w});return a+(f?f.e:(xpOf(p.id).p[1]||0))},0);if(toEUR(pt(dn(An.L.concat(ex))),'USD')<=toEUR(pt(dn(An.L)),'USD')+sg+.01)An.L.push(...ex)}}
   G.forEach(o=>{if(o.L.length<2)return;o.L.sort(exCmp);const own=o.L.find(p=>exTotal(p)!=null);o.days=Math.max(1,new Set(o.L.map(p=>p.planned).filter(Boolean)).size);
    if(o.k==='angkor'){const t=PS_ANG.find(x=>o.days<=x[0])||PS_ANG[2];o.t=t;o.nm='Angkor-Pass';o.v=toEUR(t[1]*paxN(),'USD')}else{o.nm=o.k==='altstadt'?'Altstadt-Ticket':o.k.replace(/(^|\s)\p{L}/gu,c=>c.toUpperCase())+'-Ticket'}
-   if(own)o.lead=own;else if(o.k==='angkor')o.lead=o.L[0];else o.lead=o.L.reduce((a,p)=>((xpOf(p.id).p||[])[1]||0)>((xpOf(a.id).p||[])[1]||0)?p:a,o.L[0]);o.L.forEach(p=>M.set(p.id,o))})}catch(e){console.warn('Sammelticket',e)}
+   if(own)o.lead=own;else if(o.k==='angkor')o.lead=o.L.find(p=>/angkor ?wat/i.test(p.name||''))||o.L[0];else o.lead=o.L.reduce((a,p)=>((xpOf(p.id).p||[])[1]||0)>((xpOf(a.id).p||[])[1]||0)?p:a,o.L[0]);o.L.forEach(p=>M.set(p.id,o))})}catch(e){console.warn('Sammelticket',e)}
  PS_C=M;Promise.resolve().then(()=>{PS_C=null});return M}
 const psOf=id=>psMap().get(id)||null;
 const psTxt=(o,id)=>o.lead.id===id?`${o.nm}${o.t?`, ${o.t[0]===1?'1 Tag':o.t[0]+' Tage'}`:''} für ${o.L.length} Orte`:`im ${o.nm} enthalten`;
@@ -22323,6 +22343,84 @@ KIA.caAgain=()=>{const f=!!UI.caAg;UI.caFail=null;caRun(caAs(),f?{full:true}:{})
 // Was gesucht wird, in Worten: „1 Unterkunft und 3 Transfers“
 const caNeedTx=()=>{const L=caItems().filter(caNeed),u=L.filter(x=>x.k==='u').length,t=L.filter(x=>x.k==='t').length,c=caCountries().filter(q=>!DM_DATA[q]).length;return [u?g5Pl(u,'Unterkunft','Unterkünfte'):'',t?g5Pl(t,'Transfer','Transfers'):'',c?g5Pl(c,'Land','Länder'):''].filter(Boolean).join(' und ')};
 cwOpts=(f0=>function(){const o=f0.apply(this,arguments);try{const f=o.L.find(x=>x.k==='full');if(f){if(o.open)f.s=`${caNeedTx()} ohne festen Preis · je ${CA_NEED} Runden`;else Object.assign(f,{s:'alles gebucht oder mit eurem Betrag',c:'–',dis:true})}if(!o.n&&o.rec==='new')o.rec='save'}catch(e){}return o})(cwOpts);
+
+// ===================== 0.94_81 · Prognose geprüft: Quellen der Preise, Sprung in den Posten, „Alles aktualisieren“, Infoseite =====================
+// ---------- Reihenfolge der Preise ----------
+// gebucht → eigener Betrag bzw. übernommene Verbindung → gefundener Preis → aus gefundenen Preisen berechnet → Schätzung nach Recherche → grobe Regel
+// Transfer mit übernommener Verbindung: in „Ausgewogen“ zählt genau sie, in den anderen Stufen nur dann eine andere, wenn sie wirklich günstiger bzw. teurer ist
+const trAd=it=>{const st=it&&it.k==='t'&&S.stages[it.i];const l=st&&legsOf(st)[it.j];return !!(l&&l.costEst&&eurOf(l)!=null)};
+function trTier(it,t,tot){const st=S.stages[it.i],L=st?legsOf(st):[];const P=L.map(l=>eurOf(l));if(P.some(v=>v==null))return null;const sum=P.reduce((a,v)=>a+v,0);const own={v:it.plan,src:'KI',ad:1,how:'übernommene Verbindung'};
+ if(t==='mid'||!(tot>0))return own;if(t==='low'?tot<sum-.01:tot>sum+.01)return {v:it.j>0?0:tot,src:'KI',pref:caTrTier(t)};return own}
+g5Q=(q0=>function(x){try{if(x&&x.k==='t'&&x.st==='pr'&&!x.nb&&trAd(x.x||{})&&(x.src==='KI'||x.src==='geplant')){const l=legsOf(S.stages[x.x.i]),c=l[0]&&l[0].conn,o=c&&c.opts&&c.opts[l[0].connSel];return o&&(o.real||o.fx)?'p':'s'}}catch(e){}return q0.apply(this,arguments)})(g5Q);
+// ---------- Ausflüge: was kostet wirklich Eintritt? ----------
+const EX_FREE=/eintritt (ist )?frei|freier eintritt|kostenlos|frei zugänglich|kein eintritt|free entry|free entrance/i,EX_MUST=/(boot|boat|fähre|guide|pflicht|ticket|gebühr|parkgeb)/i,EX_FEE=/eintritt|ticket|pass\b|gebühr|entry|entrance|\bfee\b|nationalpark/i;
+const EX_OPEN=/(^|\s)(beach|strand|street|stra(ss|ß)e|markt|market|nachtmarkt|zentralmarkt|chợ|square|platz|promenade|riverfront)(?=\s|$)/i,EX_TOUR=/tour|cruise|boot|boat|fahrt|trip|show|kurs|class|safari|schnorchel|snorkel/i;
+const exOpenPl=p=>{const n=String(p&&p.name||'').replace(/\(.*\)/,'').replace(/[,–-]/g,' ');return EX_OPEN.test(n)&&!EX_TOUR.test(n)};
+// null = normal rechnen, sonst Grund für 0 €
+function exNil(it){const p=byId(it.id);if(!p)return null;const X=xpOf(it.id);if(X&&X.uf)return null;if(exHub(p))return {k:'hub',t:'Haltepunkt ohne Eintritt'};if(!X||X.none)return null;const w=String(X.w||'');const free=EX_FREE.test(w)&&!EX_MUST.test(w.replace(EX_FREE,'').replace(/\([^)]*\)/g,''));const op=exOpenPl(p);
+ if(free)return {k:'free',t:'Eintritt frei',op};if(op&&X.q==='p'&&!EX_FEE.test(w))return {k:'open',t:'freier Zugang',op,of:w};return null}
+caVal=(v0=>function(it,t,all){if(!it||it.k!=='a'||it.tt||it.fix!=null||it.plan!=null||psOf(it.id))return v0.apply(this,arguments);const N=exNil(it);if(!N)return v0.apply(this,arguments);
+ if(N.k==='free'&&!N.op&&t==='top'&&it.est&&it.est[2]>0)return v0.apply(this,arguments);return {v:0,src:'KI',how:N.t,nil:N}})(caVal);
+// Beschriftung: ehrlich sagen, woher der Betrag kommt
+function gxWhy(x){try{const it=x.x||{};if(x.k==='t'&&x.src!=='fest'&&trAd(it)&&Math.abs((x.v0??x.v)-(it.plan||0))<.01)return 'übernommene Verbindung';if(x.k==='a'&&!x.tt&&x.src==='KI'&&!psOf(x.id)){const N=exNil(it);if(N&&!((x.v0??x.v)>.005))return N.k==='open'?'freier Zugang, Angebote dort extra':N.t;const F=gxXp(it);if(F&&!F.free&&(x.v0??x.v)-F.e>.5)return 'gefundener Preis mit Nebenkosten'}}catch(e){}return ''}
+gxRwRows=(f0=>function(x){try{const it=x.x||{};const v=x.v0!=null?x.v0:x.v;
+  if(x.k==='t'&&x.src!=='fest'&&trAd(it)&&Math.abs(v-it.plan)<.01){const l=legsOf(S.stages[it.i])[it.j];return {L:[{l:'Übernommene Verbindung',s:[esc(l.op||(MODES[l.mode]||MODES.car)[1]),(l.cur||'EUR')!=='EUR'?`${fmtCur(numOf(l.cost),l.cur)} zum Kurs von heute`:'Preis aus der Suche'].filter(Boolean).join(' · '),v:gxE(v)}],note:''}}
+  if(x.k==='a'&&!x.tt&&x.src==='KI'&&!psOf(x.id)){const N=exNil(it);const X=xpOf(x.id);if(N&&!(v>.005)){const F=N.k==='free'?null:gxXp(it);const o=F&&F.e>.5?F.e:(it.est||[])[1]>.5&&N.k!=='free'?it.est[1]:0;
+    return {L:[{l:N.t.replace(/^f/,'F'),s:N.k==='hub'?'Die Fahrt zählt als Transfer':N.k==='free'?(N.op?'Essen und Einkäufe zählen zu den Tagesausgaben':esc((it.xw||'').split(' · ').slice(1).join(' · '))):'Strand, Markt oder Straße kostet nichts',v:'0 €'}],
+     note:o?`<button class="y1u" data-a="gxUf" data-k="${esc(x.id)}" data-v="1">${ic('plus',16,2.4)}<span class="sp"><b>${N.k==='hub'?'Doch mitrechnen':'Angebot mitrechnen'}</b><small>${esc(String(X&&X.w||''))} · ${gE(o)} für ${paxN()===2?'euch beide':'alle'}</small></span></button>`:''}}
+   if(X&&X.uf){const u=X.uf;delete X.uf;const N2=exNil(it);X.uf=u;if(N2){const r=f0.apply(this,arguments);r.note=`<button class="y1u" data-a="gxUf" data-k="${esc(x.id)}" data-v="0">${ic('undo',16,2.2)}<span class="sp"><b>Nicht mitrechnen</b><small>${esc(N2.t)}</small></span></button>`;return r}}}}catch(e){console.warn(e)}return f0.apply(this,arguments)})(gxRwRows);
+// ---------- Zeile öffnet den Posten, der Betrag zeigt den Rechenweg ----------
+gxItem=(f0=>function(x,o={}){let h=f0.apply(this,arguments);try{if(!x||x.st!=='pr'||x.k==='d')return h;const w=gxWhy(x);if(w)h=h.replace(/<small class="f">[^<]*<\/small>/,`<small class="f">${esc(w)}</small>`);
+  const act=x.nb?`data-a="gxPay" data-k="${esc(x.key)}"`:gxRwA(x);
+  return h.replace(/^<button class="y1i"[^>]*>/,`<div class="y1i y2i" role="button" tabindex="0" ${gxJump(x)}>`).replace(/<b class="num">([\s\S]*?)<\/b>/,(m,v)=>`<button class="y2v num" ${act} aria-label="${x.nb?'Preis eintragen':'Rechenweg'}">${v}</button>`).replace(/<\/button>$/,'</div>')}catch(e){return h}})(gxItem);
+document.addEventListener('keydown',e=>{if((e.key==='Enter'||e.key===' ')&&e.target&&e.target.classList&&e.target.classList.contains('y2i')){e.preventDefault();e.target.click()}});
+gxLists=(f0=>function(P){let h=f0.apply(this,arguments);if(!P.pr.length)return h;const t='<span class="y2h">Zeile öffnet den Posten, Betrag zeigt den Rechenweg</span>';return h.includes('<div class="y1k">')?h.replace('<div class="y1k">','<div class="y1k">'+t):`<div class="y1k">${t}</div>`+h})(gxLists);
+// Preis eintragen: Absprung in den Posten, „Speichern“ erst nach einer Änderung
+gxPay=(f0=>function(key){const r=f0.apply(this,arguments);try{const x=g5Model().items.find(q=>q.key===key),b=$('#sheet .fpb');const c=caItems().find(q=>q.key===key)||{};const sel=$('#sheet [data-g=gxSt] .on');const cur=c.fix!=null?(c.paid?'pd':'tp'):x&&x.nb?((x.x&&x.x.paid)?'pd':'tp'):'pl';UI.gxPg=!!sel&&sel.dataset.k===cur;
+  if(x&&b)b.insertAdjacentHTML('beforeend',`<button class="y1u" ${gxJump(x)}>${ic({u:'bed',t:'route',a:'pin'}[x.k]||'pin',16,2)}<span class="sp"><b>${{u:'Unterkunft öffnen',t:'Transfer öffnen',a:'Ausflug öffnen'}[x.k]||'Öffnen'}</b></span>${gxCh()}</button>`);shSize()}catch(e){console.warn(e)}return r})(gxPay);
+GD_A.gxPayOk=()=>!!UI.gxPg;
+// ---------- „Alles aktualisieren“: Unterkünfte, Transfers und Ausflüge in einem Schritt ----------
+const cwAllN=()=>({o:caOpenKeys().size,x:xpAllItems().length});
+function cwAllCt(n){const lo=n.o?Math.max(1,3*(2+.05*n.o)):0,hi=n.o?3*(5+.17*n.o):0,x=n.x?Math.ceil(n.x/XP_B)*xpPerBatch()*100:0;const a=Math.round(lo+x),b=Math.round(hi+x);return a===b?`ca. ${a} ct`:`ca. ${a}–${b} ct`}
+const cwAllTx=n=>{const L=[...(n.o?caNeedTx().split(' und '):[]),...(n.x?[g5Pl(n.x,'Ausflug','Ausflüge')]:[])];return (L.length>1?L.slice(0,-1).join(', ')+' und '+L[L.length-1]:L[0]||'')+' · '+cwAllCt(n)};
+const cwSame=W=>{const A=caAs();return A.hl===W.hl&&A.hm===W.hm&&A.hh===W.hh&&A.buf===W.buf&&caTrAll().every((x,i)=>x===W.tr[i])&&JSON.stringify(W.prof)===JSON.stringify(S.settings.dmProf||{})};
+cwFoot=(f0=>function(W){let h=f0.apply(this,arguments);try{if(W.s!==CW_ST.length)return h;const n=cwAllN();if(!n.o&&!n.x)return h;const xp=W.xp&&W.xp!=='none'?W.xp:'';const all=(W.opt==='full'||!n.o)&&(xp==='all'||!n.x);const only=W.opt==='save'&&!xp;const off=only&&cwSame(W);
+  const A=`<button class="btn ki" style="flex:1.5" data-a="cwAll">${ic('spark',16,2.2)}Alles aktualisieren</button>`;const L=all?'':only?`<button class="btn${off?' nochg':' p'}" style="flex:1" data-a="cwRunSel"${off?' aria-disabled="true"':''}>Speichern</button>`:`<button class="btn kio" style="flex:1" data-a="cwRunSel">Auswahl suchen</button>`;
+  return btns(`<div class="cwall">${esc(cwAllTx(n))}</div>`,L,A)}catch(e){console.warn(e);return h}})(cwFoot);
+KIA.cwRunSel=(f0=>function(el){if(el&&el.getAttribute&&el.getAttribute('aria-disabled')==='true'){toast('Noch nichts geändert.',1600);return}return f0.apply(this,arguments)})(KIA.cwRunSel);
+KIA.cwAll=()=>{const W=UI.caW;if(!W)return;if(!aiKey()){closeSheet();return kiNoKey()}const n=cwAllN();W.opt=n.o?'full':'save';W.optU=true;W.xp=n.x?'all':'none';KIA.cwRunSel()};
+// ---------- Infoseite „So rechnet die App“ ----------
+// Eine Seite für alles, was vorher in zwei Info-Blättern stand. Jede Regel steht neben dem eigenen Betrag, mit Beispiel und Absprung.
+function inEx(x){try{const R=gxRwRows(x);const L=R.L.filter(Boolean);if(!L.length)return '';const l=(a,b,k='')=>`<div class="l${k}"><span>${a}</span><span></span><b>${b}</b></div>`;return `<div class="h">Beispiel: ${esc(DW_NAME(gxSh(x.lab)))}</div>`+L.map((q,n)=>l((n&&q.op?q.op+' ':'')+q.l,q.v)).join('')+l('= In der Prognose',gxE(x.v),' s')}catch(e){return ''}}
+const inOl=L=>`<ol class="y3o">${L.filter(Boolean).map(t=>`<li>${t}</li>`).join('')}</ol>`;
+function gxInf(){const M=g5Model(),S5=g5Sum(M,'all'),R=S5.R,P=S5.P;const X=gxS();const as=caAs(),q=CA_I[M.t]??1,tn=CA_T[q][1];const pr=M.items.filter(x=>x.st==='pr');const of=k=>pr.filter(x=>x.k===k);const sum=L=>L.reduce((a,x)=>a+x.v,0);
+ const row=(k,icn,t,s,v,body,ki)=>{const op=!!X.open['i'+k];return `<div class="y1l${op?' op':''}"><button class="y1i" ${gxSet('open','i'+k)} aria-expanded="${op}">${gxI(icn,ki||'')}<span class="sp"><b>${t}</b>${s?`<small>${s}</small>`:''}</span>${v?`<b class="num">${v}</b>`:''}${gxCh(1,op)}</button>${op?`<div class="y1r y3r">${body()}</div>`:''}</div>`};
+ const go=(a,t)=>`<button class="y1b" ${a}>${t}${ic('chev',14,2.2)}</button>`;const best=(L,f)=>L.filter(f||(()=>true)).sort((a,b)=>gxRwRows(b).L.length-gxRwRows(a).L.length||b.v-a.v)[0];
+ const U=of('u'),T=of('t').filter(x=>x.v>.5),A=of('a'),Ax=A.filter(x=>!x.tt),D=of('d');const nu=U.reduce((a,x)=>a+(x.n||0),0);const no=xpNone().length;const TR=caTrAll();
+ let h=gxPage('So rechnet die App',['Prognose',`Stufe ${tn}`],'info');
+ h+=gxEq([{l:'Kosten bisher',s:'Buchungen und Ausgaben',v:gE(P.pd+P.tp),c:'capos',a:gxA('n')},{op:'+',l:'Prognose',s:'was noch dazukommt',v:'≈ '+gE(P.pr),c:'yk',a:gxA('p')},{op:'=',l:'Voraussichtlich',v:'≈ '+gE(R.tot),t:1,a:gxA('g')}]);
+ h+=gxHd('Woraus die Prognose besteht',gxNote('antippen für die Regel'))+`<div class="card x9dl">`+
+  row('u','bed','Unterkunft',nu?g5Pl(nu,'Nacht','Nächte')+' ohne Buchung':'alles gebucht',gE(sum(U)),()=>`<p class="y3t">Der erste Preis, den es gibt, zählt:</p>`+inOl(['Gebucht: der echte Betrag','Euer eigener Betrag','Preis, den Claude gefunden hat','Was Reisende im Land im Schnitt zahlen'])+`<p>In Stufe ${tn} nie mehr als ${[as.hl,as.hm,as.hh][q]} € pro Nacht.</p>`+(U.length?inEx(best(U))+go(gxA('k',{g:'u',f:'pr'}),'Alle Unterkünfte ansehen'):''))+
+  row('t','route','Transfers',T.length?g5Pl(T.length,'Transfer','Transfers')+' ohne Buchung':'alles gebucht',gE(sum(T)),()=>`<p class="y3t">Der erste Preis, den es gibt, zählt:</p>`+inOl(['Gebucht: der echte Betrag','Euer Betrag oder die übernommene Verbindung','Preis, den Claude gefunden hat','Strecke mal Kilometerpreis eurer gefundenen Preise','Schätzung nach Recherche, sonst grob nach Strecke'])+`<p>Liegen Vorschläge von Claude vor und ihr habt noch keinen übernommen, zählt davon ${({cheap:'der günstigste',bal:'der beste Mix aus Preis und Dauer',fast:'der schnellste'})[TR[q]]||'der passende'}.</p>`+(T.length?inEx(best(T))+go(gxA('k',{g:'t',f:'pr'}),'Alle Transfers ansehen'):''))+
+  row('a','pin','Ausflüge',[Ax.length?g5Pl(Ax.length,'Ausflug','Ausflüge'):'',A.length-Ax.length?g5Pl(A.length-Ax.length,'Anfahrt','Anfahrten'):'',no?no+' ohne Preis':''].filter(Boolean).join(' · ')||'nichts offen',gE(sum(A)),()=>`<p class="y3t">Der erste Preis, den es gibt, zählt:</p>`+inOl(['Gebucht: der echte Betrag','Euer eigener Betrag','Gefundener Eintritt mal Personen, dazu übliche Nebenkosten wie Boot oder Guide','Ohne Preis: zählt nicht mit'])+`<p>Strände, Märkte, Straßen und Bahnhöfe kosten 0 €. Essen steckt in den Tagesausgaben. Ein Sammelticket wie der Angkor-Pass zählt einmal. Die Anfahrt ist ein eigener Posten.</p>`+(Ax.length?inEx(best(Ax,x=>x.v>.5)||Ax[0]):'')+go(gxA('k',{g:'a',f:'pr'}),'Alle Ausflüge ansehen'))+
+  row('d','food','Tagesausgaben',R.dLeft?`${g5Pl(R.dLeft,'Tag','Tage')} · Ø ${gE(sum(D)/R.dLeft)} pro Tag`:'keine Tage mehr offen',gE(sum(D)),()=>`<p class="y3t">Resttage mal Tagessatz je Land:</p>`+caCountries().map(c=>{const L=D.filter(x=>x.c===c),n=L.reduce((a,x)=>a+(x.n||0),0),v=sum(L);return n?`<div class="l"><span>${esc(country(c).name)}</span><span>${n} × ${gxE(v/n)}</span><b>${gE(v)}</b></div>`:''}).join('')+`<p>Der Satz ist die Mitte aus zwei Wegen: was Reisende im Land ausgeben (BudgetYourTrip) und die Preise vor Ort (Numbeo) mal euer Tagesprofil. Tragt ihr Ausgaben ein, zählen sie mit, nach 7 Tagen im Land zur Hälfte.</p>`+go(gxA('k',{g:'d',f:'pr'}),'Tagessätze ansehen'))+
+  row('b','layers',`Puffer ${as.buf} %`,'Reserve für Unvorhergesehenes',gE(R.buf),()=>`<div class="l"><span>Alles Ungebuchte zusammen</span><span></span><b>${gE(sum(pr))}</b></div><div class="l"><span>× Puffer</span><span></span><b>${as.buf} %</b></div><div class="l s"><span>= In der Prognose</span><span></span><b>${gE(R.buf)}</b></div><p>Auf Gebuchtes und Bezahltes kommt kein Puffer.</p>`+go('data-a="caSetup"','Puffer ändern'))+`</div>`;
+ const sp=dmSpan(null,'all');const TS=['low','mid','top'].map(t=>g5Sum(g5Model(t),'all').P.pr);const A0=S.cost||{};
+ h+=gxHd('Gut zu wissen')+`<div class="card x9dl">`+
+  row('s','gxTr','Drei Stufen',`gerechnet wird mit ${tn}`,'',()=>CA_T.map(([k,l],n)=>`<div class="l${n===q?' s':''}"><span>${l}</span><span></span><b>${gE(TS[n])}</b></div>`).join('')+`<p>Gebuchtes und eure eigenen Beträge sind in jeder Stufe gleich.</p>`+go('data-a="page" data-k="cost"','Stufen und Annahmen'))+
+  row('z','gxEq','Spanne',`${gE(sp.lo)} bis ${gE(sp.hi)}`,'',()=>`<p class="y3t">Je unsicherer ein Preis, desto breiter die Spanne:</p><div class="l"><span>Eigener Betrag</span><span></span><b>fest</b></div><div class="l"><span>Gefundener Preis</span><span></span><b>± 10 %</b></div><div class="l"><span>Aus gefundenen Preisen berechnet</span><span></span><b>± 15 %</b></div><div class="l"><span>Schätzung nach Recherche</span><span></span><b>± 30 %</b></div><div class="l"><span>Grob nach Regel</span><span></span><b>± 40 %</b></div><p>Bei den Tagesausgaben kommt sie aus dem Abstand der beiden Wege.</p>`)+
+  row('r','cal','Unterwegs','eure Ausgaben ersetzen die Schätzung','',()=>inOl(['Vergangene Tage zählen nur noch mit dem, was ihr ausgegeben habt','Heute zählt der Rest bis zum Tagessatz','Ein eingetragener Eintritt ersetzt die Schätzung des Ausflugs an diesem Tag','Vergangenes ohne Betrag bleibt in der Prognose, bis ihr es klärt']))+
+  row('w','coins'in IC?'coins':'wallet','Währungen',S.fx&&S.fx.ts?'Kurse vom '+fmtD(new Date(S.fx.ts)):'feste Kurse der App','',()=>`<p class="y3t">Offenes wird mit dem heutigen Kurs umgerechnet. Bezahltes behält den Kurs vom Tag der Zahlung.</p>`+go('data-a="conv"','Umrechnen'))+`</div>`;
+ const xA=xpAllItems().map(x=>xpOf(x.id));const xf=xA.filter(o=>o&&!o.none&&o.q==='p').length,xs=xA.filter(o=>o&&!o.none&&o.q!=='p').length;const vt=caValidTo();
+ h+=gxHd('Woher die Preise kommen')+`<div class="card x9dl"><div class="y1i">${gxI('spark','ki')}<span class="sp"><b>Claude mit Websuche</b><small>${A0.ts?`Unterkunft und Transfers · Stand ${fmtD(new Date(A0.ts))}${vt?' · gültig bis '+fmtD(new Date(vt)):''}`:'noch nicht gesucht'}</small><small>Ausflüge · ${[xf?xf+' gefunden':'',xs?xs+' geschätzt':'',no?no+' ohne Preis':''].filter(Boolean).join(', ')||'keine offen'}</small></span></div>
+  <div class="y1i">${gxI('globe')}<span class="sp"><b>BudgetYourTrip und Numbeo</b><small>Tagesausgaben je Land</small></span></div>
+  ${UI.caBusy||UI.caChain?'':`<button class="y1i" data-a="caSetup">${gxI('refresh','ki')}<span class="sp"><b>Preise aktualisieren</b><small>Auswahl oder alles auf einmal</small></span>${gxCh()}</button>`}</div>`;
+ return h}
+GX_P.i=gxInf;GX_T.i='So rechnet die App';PG_IC['So rechnet die App']='info';
+KIA.caInfo=KIA.caParams=()=>{if(sheetOpen())closeSheet(true);KIA.gxGo({dataset:{v:'i'}})};
+// ---------- Karte: die Strecke zum Ausflug zeigt dessen Stand ----------
+// Ist der Ausflug noch zu buchen, ist auch der Weg dorthin gelb gestrichelt, selbst wenn die Fahrt keine Buchung braucht. Der Rückweg folgt dem letzten Ziel.
+function exLegOp(g){try{const p=g.to||g.from;return !!p&&exSt(p)==='offen'}catch(e){return false}}
 // ==== /MODUL ui99.js ====
 // ---------- Start ----------
 applyTheme();
