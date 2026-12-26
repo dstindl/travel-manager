@@ -3724,6 +3724,7 @@ body.cndet #sheet .mapnav .mnc{display:none}body.cndet .cnstrip,body.cndet .cnlg
 .fzg>.kcr+.kcr::after{content:'';position:absolute;left:60px;right:0;top:0;height:1px;background:var(--line2);pointer-events:none}.fzg .kci{position:relative;z-index:1}.fzg+.kcr{border-top:1px solid var(--line2)!important}
 .oisub .fzg>.kcr::before{left:45px}.oisub .fzg>.kcr+.kcr::after{left:74px}
 .tgl.lks{width:36px;height:22px;border-radius:11px}.tgl.lks>i{width:16px;height:16px;border-radius:8px}.tgl.lks.on>i{left:17px}.tgl.lks::after{content:'';position:absolute;inset:-14px -8px}
+.mapgh{position:absolute;inset:0;overflow:hidden;z-index:0;pointer-events:none}.mapgh>div{position:absolute;left:0;top:0}
 /* ==== /CSS x99.css ==== */
 </style></head><body>
 <main id="main"></main>
@@ -4627,8 +4628,9 @@ function prCands(c){const out=[];S.stages.forEach((st,i)=>{if(st.gap||st.country
    Etappen-Assistent, KI-Zentrale. Arbeitet mit denselben Reisedaten wie 0.81.
    Vor der ersten Änderung eines Tages wird eine Tagessicherung angelegt.
    ====================================================== */
-const APP_VERSION='0.94_76';
+const APP_VERSION='0.94_77';
 const CHANGELOG=[
+ {v:'0.94_77',d:'26.12.2026',items:['Play-Modus: Die Karte fliegt ruhig von Schritt zu Schritt, ohne Zittern und Flackern']},
  {v:'0.94_76',d:'26.12.2026',items:['Wetter: unten zur Etappe davor und danach blättern, wie auf den Etappenseiten','Neue Anfahrten stehen auf „offen“, auch Taxi und Grab. Gelöst heißt: kein Status mehr','„Anfahrt eintragen“, „Fahrten verbinden“ und „Anfahrten lösen“ haben ein farbiges Symbol']},
  {v:'0.94_75',d:'26.12.2026',items:['Ausflüge: Ein Schalter in der Tagesliste sagt, welches Ziel mitfährt, auf der Karte, bei der Etappe und auf der Seite „Ausflüge“','Verbundene Ziele hängen in der Liste sichtbar an ihrer Fahrt','Anfahrten lösen: für einen Tag, eine Etappe oder die ganze Reise, gebuchte bleiben','Relief: keine Sprenkel mehr über Städten']},
  {v:'0.94_74',d:'26.12.2026',items:['Das Verkehrsmittel auf der Karte weicht jetzt auch anderen Orten aus und verdeckt keine Nummer mehr']},
@@ -21123,8 +21125,8 @@ function vlPts(){const s=vlCur(),P=[],add=a=>{if(okLL(a))P.push([+a[0],+a[1]])};
  if(s.t==='t'){const G=vlGeo(s.i);G.forEach(g=>{const w=Math.max(1,Math.floor(g.p.length/40));g.p.forEach((q,n)=>{if(n%w===0||n===g.p.length-1)add(q)})});const pv=rqPrev(s.i);if(pv>=0){add(stageLL(pv));pin(pv)}add(c);pin(s.i);if(!G.length)s.ex.forEach(p=>nb(p))}
  else{add(c);pin(s.i);s.ex.forEach(p=>nb(p,400));vlWays(s.t==='d'?s:{i:s.i,ex:[]}).forEach(g=>g.p.forEach((q,n)=>{if(n%8===0)add(q)}));s.rs.forEach(p=>nb(p));if(s.t==='f')vlIdeas(s.i).slice(0,VL.id===UI.vl.k?20:2).forEach(o=>nb(o.p));(s.un||[]).forEach(p=>nb(p))}return P}
 function vlFit(anim){if(!vlOn()||!MAP||!window.L)return;const s=vlCur();if(!s)return;const P=vlPts();if(!P.length)return;const mz=s.t==='o'?9:s.t==='d'?15:13;
- const B=L.latLngBounds(P),opt=Object.assign(vlPad(),{maxZoom:mz});VL.fly=1;clearTimeout(VL.ft);const M=MAP,end=()=>{if(MAP===M)try{M.getContainer().classList.remove('vlfl')}catch(e){}if(VL.fly&&MAP===M){VL.fly=0;clearTimeout(VL.ft);vlMark();const f=VL.af;VL.af=null;if(f)f();else vlMids(VL.now&&!VL.an?1:0)}};
- try{M.stop&&M.stop();const dz=M.getZoom?Math.abs(M.getBoundsZoom(B)-M.getZoom()):0,far=dz>5;if(anim&&dz>1.200&&!rqReduce())M.getContainer().classList.add('vlfl');if(anim&&!rqReduce()){M.once('moveend',end);M.flyToBounds(B,Object.assign(opt,{duration:far?1.300:.9,easeLinearity:.3}));VL.ft=setTimeout(end,1700)}else{M.fitBounds(B,Object.assign(opt,{animate:false}));mklKeep();setTimeout(end,30)}}catch(e){console.warn('Verlauf',e);end()}}
+ const B=L.latLngBounds(P),opt=Object.assign(vlPad(),{maxZoom:mz});VL.fly=1;VL.fn=null;clearTimeout(VL.ft);const M=MAP,end=()=>{if(MAP===M)try{M.getContainer().classList.remove('vlfl')}catch(e){}if(VL.fly&&MAP===M){VL.fly=0;clearTimeout(VL.ft);vlMark();const f=VL.af;VL.af=null;if(f)f();else vlMids(VL.now&&!VL.an?1:0)}};
+ try{M.stop&&M.stop();const dz=M.getZoom?Math.abs(M.getBoundsZoom(B)-M.getZoom()):0,far=dz>5;if(anim&&dz>1.200&&!rqReduce())M.getContainer().classList.add('vlfl');if(anim&&!rqReduce()){const go1=()=>{if(MAP!==M||VL.fn!==fn||!vlOn())return;M.once('moveend',end);M.flyToBounds(B,Object.assign(opt,{duration:far?1.300:.9,easeLinearity:.3}))},fn=VL.fn={};/* erst fertig zeichnen, dann abheben */requestAnimationFrame(()=>requestAnimationFrame(go1));VL.ft=setTimeout(end,2100)}else{M.fitBounds(B,Object.assign(opt,{animate:false}));mklKeep();setTimeout(end,30)}}catch(e){console.warn('Verlauf',e);end()}}
 // Was zum Schritt gehört, liegt oben und trägt seinen Namen. Alles andere wird kleiner und tritt zurück
 function vlMark(){if(!vlOn()||!MAP||!MAP.eachLayer)return;const s=vlCur();try{mapHiOff()}catch(e){}UI.mapCur=null;(VL.gm||[]).forEach(m=>{try{m.remove()}catch(e){}});VL.gm=[];if(!s)return;const ov=s.t==='o',box=MAP.getContainer();box.classList.toggle('vlday',!ov);const G=MAP.__stg||[],el=m=>m&&m.getElement?m.getElement():null,px=m=>MAP.latLngToContainerPoint(m.getLatLng?m.getLatLng():m),bb=m=>{const e=el(m);return e&&e.querySelector('.bb')};
  G.forEach(o=>{const b=bb(o.m);if(b)b.classList.remove('vll','lf','vldm','vlhid')});
@@ -21173,7 +21175,7 @@ vMapFull=(v0=>function(){const on=vlOn();if(on){const y=UI.vl&&document.querySel
  return h.replace('<div class="mtools bot">','<div class="mtools bot">'+b).replace('<div class="mapfull','<div class="mapfull'+(on?' vlx':''))})(vMapFull);
 render=(r0=>function(){if(VL.play&&!vlOn())vlStop();if(VL.was&&mstTop().k!=='map')VL.was=0;return r0.apply(this,arguments)})(render);
 drawMap=(d0=>function(){const on=vlOn();if(on)vlClear();VL.vm=null;VL.dr=on?1:0;// halbe Zoomstufen behalten, sonst springt die Karte beim Neuzeichnen
- let r;const O=on&&window.L&&L.Map?L.Map.prototype.options:null,z=O?O.zoomSnap:1;if(O)O.zoomSnap=.25;try{r=d0.apply(this,arguments)}finally{VL.dr=0;if(O){O.zoomSnap=z;if(MAP&&MAP.options)MAP.options.zoomSnap=.25}}if(!on)return r;try{vlBar();vlScr(0);const y0=document.querySelector(`#main .vlc[data-k="${UI.vl.k}"]`);if(y0&&VL.y&&!VL.go)y0.scrollTop=VL.y;VL.y=0;if(!window.L||!MAP)return r;const g=VL.go;VL.go=0;const s=vlCur(),t=g&&s&&s.t==='t'&&!rqReduce();vlPaint(t?0:1);mklPaint();VL.wait=0;if(g)VL.usr=0;VL.af=g&&s&&(t||s.t==='d')?vlStartRun:null;const M=MAP;setTimeout(()=>{if(MAP!==M||!vlOn())return;if(g)vlFit(!!UI.mapView);else{vlMark();vlMids(1)}},g?190:140);if(M.on)M.on('zoomend',()=>{if(MAP===M&&vlOn()&&!VL.fly){vlMark();vlMids(VL.now&&!VL.an?1:0)}});if(M.on)M.on('dragstart',()=>{vlStop();VL.usr=1;VL.af=null;if(VL.now&&VL.an){cancelAnimationFrame(VL.an);VL.an=0;vlProg(1)}})}catch(e){console.warn('Verlauf',e)}return r})(drawMap);
+ let r;const O=on&&window.L&&L.Map?L.Map.prototype.options:null,z=O?O.zoomSnap:1;if(O)O.zoomSnap=.25;try{r=d0.apply(this,arguments)}finally{VL.dr=0;if(O){O.zoomSnap=z;if(MAP&&MAP.options)MAP.options.zoomSnap=.25}}if(!on)return r;try{vlBar();vlScr(0);const y0=document.querySelector(`#main .vlc[data-k="${UI.vl.k}"]`);if(y0&&VL.y&&!VL.go)y0.scrollTop=VL.y;VL.y=0;if(!window.L||!MAP)return r;const g=VL.go;VL.go=0;const s=vlCur(),t=g&&s&&s.t==='t'&&!rqReduce();vlPaint(t?0:1);mklPaint();VL.wait=0;if(g)VL.usr=0;VL.af=g&&s&&(t||s.t==='d')?vlStartRun:null;const M=MAP;let gn=0;const los=()=>{if(MAP!==M||!vlOn())return;if(g&&mgOn()&&gn++<16)return setTimeout(los,50);if(g)vlFit(!!UI.mapView);else{vlMark();vlMids(1)}};setTimeout(los,g?190:140);if(M.on)M.on('zoomend',()=>{if(MAP===M&&vlOn()&&!VL.fly){vlMark();vlMids(VL.now&&!VL.an?1:0)}});if(M.on)M.on('dragstart',()=>{vlStop();VL.usr=1;VL.af=null;if(VL.now&&VL.an){cancelAnimationFrame(VL.an);VL.an=0;vlProg(1)}})}catch(e){console.warn('Verlauf',e)}return r})(drawMap);
 Object.assign(window.KIA,{vlOpen:()=>vlOpen(),vlNav:el=>{vlStop();vlTo((UI.vl.k||0)+ +el.dataset.d)},vlSt:el=>{vlStop();vlStage(srIx(el.dataset.k))},vlMin:()=>{if(Date.now()-(VL.ck||0)<400)return;vlMin(!VL.min)},vlId:el=>{const k=+el.dataset.k;VL.id=VL.id===k?null:k;VL.usr=0;vlFill();vlFit(true)},
  vlPlay:()=>{if(VL.play)return vlStop();if(UI.vl.k>=VL.S.length-1)vlTo(0);else if(UI.vl.k===0)vlTo(1);else vlTo(UI.vl.k);VL.play=1;const n=document.querySelector('#main .vln');if(n)n.innerHTML=vlNavH();vlTick()}});
 document.addEventListener('visibilitychange',()=>{if(document.hidden)vlStop()});
@@ -21941,8 +21943,8 @@ function rlPaint(c){const l=c._rl,D=isDark(),g=c.getContext('2d'),I=g.createImag
  for(let k=0,q=0;k<l.length;k++,q+=4){const v=l[k]-f;if(v<-2)p[q+3]=255*Math.min(cs,-v/f*ks);else if(v>2){p[q]=p[q+1]=p[q+2]=255;p[q+3]=255*Math.min(kl,v/(255-f)*kl)}}g.putImageData(I,0,0)}
 mapRelief=function(M){if(!M||!window.L||!L.GridLayer||mapPref().tiles!=='relief')return;try{
  const R=L.GridLayer.extend({createTile(o,done){const c=document.createElement('canvas');c.width=c.height=256;c._z=o.z;const im=new Image();im.crossOrigin='anonymous';im.onerror=()=>done(null,c);
-  im.onload=()=>{const g=c.getContext('2d',{willReadFrequently:true});g.drawImage(im,0,0,256,256);
-   try{const d=g.getImageData(0,0,256,256).data,l=c._rl=new Uint8Array(65536);for(let k=0,q=0;k<65536;k++,q+=4)l[k]=(d[q]*77+d[q+1]*150+d[q+2]*29)>>8;RL.L.add(c);rlFlat(l);rlPaint(c)}catch(e){c.classList.add('tlrel')}done(null,c)};
+  im.onload=()=>rlQ(()=>{const g=c.getContext('2d',{willReadFrequently:true});g.drawImage(im,0,0,256,256);
+   try{const d=g.getImageData(0,0,256,256).data,l=c._rl=new Uint8Array(65536);for(let k=0,q=0;k<65536;k++,q+=4)l[k]=(d[q]*77+d[q+1]*150+d[q+2]*29)>>8;RL.L.add(c);rlFlat(l);rlPaint(c)}catch(e){c.classList.add('tlrel')}done(null,c)});
   im.src=`https://services.arcgisonline.com/arcgis/rest/services/Elevation/World_Hillshade/MapServer/tile/${o.z}/${o.y}/${o.x}`;return c}});
  const G=new R({maxZoom:19,maxNativeZoom:13,className:'tlrl',attribution:'Relief: Esri, USGS, NASA'});G.on('tileunload',e=>RL.L.delete(e.tile));M.on('unload',()=>RL.L.clear());G.addTo(M)}catch(e){console.warn('Relief',e)}};
 // ---------- Halt mit der Nummer seines Transfers ----------
@@ -22131,6 +22133,47 @@ Object.assign(window.KIA,{wxNav:el=>wxNav(+el.dataset.k),wxOpenSt:()=>{const t=U
 const wxSpan=m=>{const a=dl(pd(m.from)).slice(3),b=dl(addDays(pd(m.to),-1)).slice(3);return a===b?`am ${a}`:`${a}–${b}`};
 // Name über dem Aufenthalt: darf breiter sein als die Markierung, damit er auch bei einer Nacht ganz lesbar ist
 const wxStayS=(mk,W,days)=>{const a=mk[0],z=mk[mk.length-1],w=(z-a+1)*W-4;return a>4&&a>days-4?`margin-left:auto;margin-right:${(days-1-z)*W+2}px;width:max-content;min-width:${w}px;max-width:${(z+1)*W-4}px;justify-content:flex-end`:`margin-left:${a*W+2}px;width:max-content;min-width:${w}px;max-width:${(days-a)*W-4}px`};
+
+// ===================== 0.94_77 · Ruhiger Flug über die Karte =====================
+// Vorher: Marken, Linien und Kacheln wurden in jedem Bild einzeln auf ganze Pixel gerundet und zitterten gegeneinander. Dazu lud jede
+// Zoomstufe unterwegs neue Kacheln, beim Relief samt Berechnung. Jetzt laufen alle im Flug genau mit, gerundet wird erst bei der Landung.
+(()=>{if(!window.L||!L.Map||!L.GridLayer||L.Map.prototype.__ruhig)return;const P=L.Map.prototype,G=L.GridLayer.prototype,K=L.Marker.prototype,mv=P._move,po=P._getNewPixelOrigin,st=P._stop,zt=G._setZoomTransform,sv=G._setView,me=G._onMoveEnd,up=K.update;if(![mv,po,st,zt,sv,up].every(f=>typeof f==='function'))return;P.__ruhig=1;
+ P._move=function(c,z,d,s){this.__fl=!!(d&&d.flyTo);return mv.call(this,c,z,d,s)};
+ P._getNewPixelOrigin=function(c,z){return this.__fl?this.project(c,z)._subtract(this.getSize()._divideBy(2))._add(this._getMapPanePos()):po.call(this,c,z)};
+ // Flug abgebrochen (Finger auf der Karte): sofort wieder auf ganze Pixel
+ P._stop=function(){const f=this.__fl,r=st.apply(this,arguments);if(f){this.__fl=false;try{mv.call(this,this.getCenter(),this._zoom,{pinch:true})}catch(e){}}return r};
+ K.update=function(){const m=this._map;if(!m||!m.__fl||!this._icon)return up.apply(this,arguments);L.DomUtil.setPosition(this._icon,m.project(this._latlng)._subtract(m.getPixelOrigin()));return this};
+ G._setZoomTransform=function(l,c,z){const m=this._map;if(!m.__fl||!L.Browser.any3d)return zt.apply(this,arguments);const s=m.getZoomScale(z,l.zoom);L.DomUtil.setTransform(l.el,l.origin.multiplyBy(s).subtract(m._getNewPixelOrigin(c,z)),s)};
+ // unterwegs nur neue Kacheln holen, wenn die alten zu grob oder zu klein werden
+ G._setView=function(c,z,a,b){const m=this._map,o=this.options,w=o.updateWhenZooming;if(!m||!m.__fl||!w||this._tileZoom==null)return sv.apply(this,arguments);const d=this._clampZoom(Math.round(z))-this._tileZoom;if(d<3&&d>-2||o.className==='tlrl')o.updateWhenZooming=false;try{return sv.apply(this,arguments)}finally{o.updateWhenZooming=w}};
+ if(typeof me==='function')G._onMoveEnd=function(){if(this._map&&this._map.__fl)return;return me.apply(this,arguments)}})();
+const mapFl=()=>!!(MAP&&MAP.__fl||HMAP&&HMAP.__fl);
+// ---------- Relief: schneller rechnen, nie im Flug, eine Kachel je Bild ----------
+// Grauwert der Ebene merken, sonst springt die Helligkeit kurz nach dem Öffnen
+try{const f=+pjLS.getItem('auszeit27_rlf');if(f>170&&f<255)RL.f=f}catch(e){}
+rlFlat=(f0=>function(l){const a=RL.f;f0(l);if(RL.f!==a)try{pjLS.setItem('auszeit27_rlf',String(RL.f))}catch(e){}})(rlFlat);
+const RL_A=new Float32Array(65536);
+rlSoft=function(l,z){if(z<11)return l;const r=z>12?3:z>11?2:1,dz=z>12?9:z>11?7:4,N=256,f=RL.f,A=RL_A,B=new Uint8Array(65536);
+ for(let y=0;y<N;y++){const o=y*N;let s=0;for(let k=0;k<r;k++)s+=l[o+k];for(let x=0,n=r;x<N;x++){if(x+r<N){s+=l[o+x+r];n=Math.min(N-1,x+r)-Math.max(0,x-r)+1}else n=N-1-Math.max(0,x-r)+1;if(x-r-1>=0)s-=l[o+x-r-1];A[o+x]=s/n}}
+ for(let x=0;x<N;x++){let s=0;for(let k=0;k<r;k++)s+=A[k*N+x];for(let y=0;y<N;y++){if(y+r<N)s+=A[(y+r)*N+x];if(y-r-1>=0)s-=A[(y-r-1)*N+x];const n=Math.min(N-1,y+r)-Math.max(0,y-r)+1,v=s/n-f;B[y*N+x]=Math.round(Math.abs(v)<=dz?f:f+(v>0?v-dz:v+dz))}}return B};
+const RLQ=[];let RLQ_R=0;
+function rlQ(fn){RLQ.push(fn);if(!RLQ_R){RLQ_R=1;requestAnimationFrame(rlRun)}}
+function rlRun(){if(!RLQ.length){RLQ_R=0;return}if(!mapFl()){const t=performance.now();do{try{RLQ.shift()()}catch(e){}}while(RLQ.length&&performance.now()-t<7)}requestAnimationFrame(rlRun)}
+// ---------- Kartenbild halten, bis die neuen Kacheln da sind ----------
+// Jedes Neuzeichnen baut die Karte neu auf. Dazwischen war sie kurz leer, am deutlichsten beim Öffnen des Play-Modus.
+const mgKey=()=>mapPref().tiles+(isDark()?'d':'h');
+function mgTake(){try{const M=MAP;if(!window.L||!M||!M._loaded||M.__fl)return null;const el=M.getContainer();if(!el.isConnected||!el.offsetWidth||!el.closest('.mapfull'))return null;const tp=M.getPane('tilePane'),p=L.DomUtil.getPosition(M.getPane('mapPane'))||{x:0,y:0},c=tp.cloneNode(true),B=c.querySelectorAll('canvas');
+ tp.querySelectorAll('canvas').forEach((x,k)=>{const b=B[k];if(b&&x.width){b.width=x.width;b.height=x.height;b.getContext('2d').drawImage(x,0,0)}});const g=document.createElement('div');g.className='mapgh';g.setAttribute('aria-hidden','true');g.innerHTML='<div></div>';g.firstChild.style.transform=`translate(${p.x}px,${p.y}px)`;g.firstChild.appendChild(c);return {g,c:M.getCenter(),z:M.getZoom(),w:el.offsetWidth,h:el.offsetHeight,k:M.__k,old:M}}catch(e){return null}}
+const mgOn=()=>!!document.querySelector('#map>.mapgh');
+// solange das alte Bild steht, laden die neuen Kacheln unsichtbar und ohne Einblenden, dann wird in einem Zug getauscht
+const mgShow=M=>{if(M&&M.__mg){M.__mg=0;M._fadeAnimated=M.__fa;const t=M._panes&&M._panes.tilePane;if(t)t.style.opacity=''}};
+if(window.L&&L.Map&&L.Map.addInitHook)L.Map.addInitHook(function(){try{this.__k=mgKey()}catch(e){}if(!this.getContainer().querySelector(':scope>.mapgh'))return;this.__mg=1;this.__fa=this._fadeAnimated;this._fadeAnimated=false;this.getPane('tilePane').style.opacity='.001';setTimeout(()=>mgShow(this),1600)});
+function mgPut(G){const el=document.querySelector('#main .mapfull #map');if(!el||el===G.old.getContainer()||el.offsetWidth!==G.w||el.offsetHeight!==G.h||mgKey()!==G.k)return;el.insertBefore(G.g,el.firstChild);const t0=performance.now();let M=null,rd=0;
+ const same=()=>Math.abs(M.getZoom()-G.z)<.01&&(p=>Math.hypot(p.x,p.y)<2)(M.project(M.getCenter(),G.z).subtract(M.project(G.c,G.z)));
+ const end=n=>{mgShow(M);if(!n)return G.g.remove();requestAnimationFrame(()=>end(n-1))};
+ const tick=()=>{if(!G.g.isConnected)return;const dt=performance.now()-t0;if(!M&&MAP&&MAP!==G.old&&MAP._loaded&&MAP.getContainer()===el)M=MAP;
+  if(dt>1200||M&&(M!==MAP||!same()))return end(0);if(M&&dt>60){let n=0;M.eachLayer(l=>{if(l instanceof L.GridLayer&&l.isLoading&&l.isLoading())n++});rd=n?0:rd+1;if(rd>1)return end(3)}requestAnimationFrame(tick)};tick()}
+render=(r0=>function(){const G=mgTake(),r=r0.apply(this,arguments);if(G)try{mgPut(G)}catch(e){}return r})(render);
 // ==== /MODUL ui99.js ====
 // ---------- Start ----------
 applyTheme();
