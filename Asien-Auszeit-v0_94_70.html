@@ -3711,6 +3711,7 @@ body.cndet #sheet .mapnav .mnc{display:none}body.cndet .cnstrip,body.cndet .cnlg
 .vlp .vln{margin-bottom:26px}.mapfull .mst .mstm b.tw{white-space:normal;font-size:max(8px,calc(12px - var(--fsd,0px)));line-height:1.15;display:-webkit-box;-webkit-line-clamp:2;-webkit-box-orient:vertical}.mapfull .mst .mstm:has(.tw){padding-bottom:4px}.mapfull>.mst.mklb .mstm:has(.tw){padding-top:12px}.mapfull .mst .mstm:has(.tw) .sp{gap:0}
 @media (min-width:860px){.vlp .vln{margin-bottom:12px}body.mston .mapfull.vlx .mtools.bot{bottom:20px}}
 @media (max-height:760px){.mapfull.vlx .mtools.bot [data-a=mrGo]{display:flex}}
+#map .bb .xl.lbx{visibility:hidden}
 /* ==== /CSS x99.css ==== */
 </style></head><body>
 <main id="main"></main>
@@ -4614,8 +4615,9 @@ function prCands(c){const out=[];S.stages.forEach((st,i)=>{if(st.gap||st.country
    Etappen-Assistent, KI-Zentrale. Arbeitet mit denselben Reisedaten wie 0.81.
    Vor der ersten Änderung eines Tages wird eine Tagessicherung angelegt.
    ====================================================== */
-const APP_VERSION='0.94_69';
+const APP_VERSION='0.94_70';
 const CHANGELOG=[
+ {v:'0.94_70',d:'26.12.2026',items:['Karte: Namen überdecken sich nicht mehr. Wichtiges steht zuerst, der Rest erscheint beim Hineinzoomen']},
  {v:'0.94_69',d:'26.12.2026',items:['Logik von Etappe, Halt, Ausflug und Transfer geprüft und vereinheitlicht','Verschiebt sich eine Etappe, wandern ihre Ausflüge und Restaurants mit. Gebuchtes behält seinen Tag','Fällt eine Etappe weg, werden ihre Ausflüge wieder Ideen ohne Tag und tauchen nicht mehr unter „Heute“ auf','Halte bleiben erhalten, wenn sich die Fahrt ändert, solange sie am Weg liegen','Fotos bleiben bei ihrem Ort, auch wenn er an eine andere Etappe kommt','Rückgängig stellt auch Halte und Uhrzeiten wieder her','Verlauf: Ausflüge am letzten Tag oder mit unpassendem Tag gehen nicht mehr verloren','Heute zeigt die Fahrt zuerst, dann die Halte in Fahrtreihenfolge, dann die Ausflüge']},
  {v:'0.94_68',d:'26.12.2026',items:['Karte: eine Leiste für alles. Eingeklappt blätterst du von Etappe zu Etappe, hochgezogen oder angetippt Tag für Tag, der runde Knopf spielt ab','Karte: rechts nur noch vier Knöpfe – Ebenen, Liste, Standort und Strecke. „Alle“ oben antippen zeigt wieder die ganze Reise','Herunterziehen macht erst die Karte mit dem Tag groß und führt dann zur Etappe zurück']},
  {v:'0.94_67',d:'26.12.2026',items:['Mehrere Ausflüge an einem Tag: Die Karte verbindet sie zum Rundweg ab Unterkunft, alle leuchten und tragen ihre Nummer','Neue Seite „Reihenfolge“: am Griff ziehen, kürzesten Weg ansehen oder jeweils ab Unterkunft starten. Uhrzeiten gehen vor','Entfernungen im Tagesplan gelten vom vorigen Ziel aus, kurze Stücke zu Fuß','Die Reihenfolge gilt überall: Route, Karte, Heute, Ausflüge, Medien und Reisefilm','Halte stehen jetzt auch bei der Abreise unter „Weiter“','Karte: Relief als zuschaltbare Ebene']},
@@ -21869,6 +21871,20 @@ trApply=(f0=>function(A){const H=A.filter(s=>!s.gap).map(s=>{const L=[];(s.legs|
 function legDelDo(i,j){const st=S.stages[i];if(!st)return;const H=htTake(i),u=htSnap(),L=legsOf(st);L.splice(j,1);syncMode(st);save();if(H.length&&htHome(st.id,H))save();closeSheet();render();UI.undo=u;const k=H.filter(h=>!isHt(byId(h.id))).length;toast(`Transfer entfernt.${k?` ${k===1?'Ein Halt ist':k+' Halte sind'} jetzt Ausflug ab Unterkunft.`:''} <button class="tb" data-a="undo">Rückgängig</button>`,k?8000:6000)}
 // ---------- Verlauf: jeder Ausflug kommt genau einmal vor ----------
 vlMkS=(f0=>function(){const R=f0.apply(this,arguments);try{const D=stagesDated(),X=new Set();R.forEach(s=>[s.ex,s.pre,s.un].forEach(L=>(L||[]).forEach(p=>X.add(p.id))));mklScope().forEach(d=>{const i=d.i,F=exOf(i).filter(p=>!isHt(p)&&!X.has(p.id));if(!F.length)return;const t=iso(D[i].to),L=F.filter(p=>p.planned===t),W=F.filter(p=>p.planned!==t);let k=-1;R.forEach((s,n)=>{if(s.i===i)k=n});if(k<0)return;if(L.length)R.splice(k+1,0,{t:'d',i,a:D[i].to,b:D[i].to,ex:dwSort(L),rs:rsOf(i).filter(f=>f.day===t)});if(W.length){const s=R.find(s=>s.i===i&&s.t==='f')||R.find(s=>s.i===i);s.un=(s.un||[]).concat(W)}})}catch(e){console.warn('Verlauf',e)}return R})(vlMkS);
+
+// ===================== 0.94_70 · Namen auf der Karte überdecken sich nicht mehr =====================
+// Wichtigstes zuerst: Auswahl, Etappe, Halt, Transfer, Ausflug, Restaurant, Idee. Was sich überdecken würde, erscheint beim Hineinzoomen.
+// Verlauf, Verbindungen und Heute haben ihre eigene Ordnung
+const mlRk=b=>{const c=b.classList;return c.contains('bbon')?0:c.contains('stg')?1:c.contains('ht')?2:c.contains('exc')?4:c.contains('rst')?5:c.contains('idea')?6:3};
+function mlDecl(){const m=document.getElementById('map');if(!m)return;const A=[...m.querySelectorAll('.bb .xl')];A.forEach(x=>x.classList.remove('lbx'));if(m.classList.contains('vlday')||m.closest('.vlx')||typeof cnTop==='function'&&cnTop())return;
+ const X=A.map(x=>({x,b:x.closest('.bb'),r:x.getBoundingClientRect()})).filter(o=>o.r.width);if(X.length<2)return;X.forEach(o=>{o.k=mlRk(o.b)});
+ const C=[...m.querySelectorAll('.bb .c')].map(c=>({b:c.closest('.bb'),r:c.getBoundingClientRect()})).filter(o=>o.r.width);C.forEach(o=>{o.k=mlRk(o.b)});
+ const ov=(a,b)=>a.left<b.right-1&&b.left<a.right-1&&a.top<b.bottom-1&&b.top<a.bottom-1,K=[],H=[];
+ X.sort((a,b)=>a.k-b.k).forEach(o=>{if(K.some(r=>ov(o.r,r))||C.some(c=>c.b!==o.b&&c.k<o.k&&ov(o.r,c.r)))H.push(o.x);else K.push(o.r)});H.forEach(x=>x.classList.add('lbx'))}
+let ML_F=0;const mlLater=()=>{cancelAnimationFrame(ML_F);ML_F=requestAnimationFrame(()=>{try{mlDecl()}catch(e){console.warn('Namen',e)}})};
+bbOverlap=(f0=>function(){const r=f0.apply(this,arguments);mlLater();return r})(bbOverlap);
+mapHi=(f0=>function(){const r=f0.apply(this,arguments);mlLater();return r})(mapHi);
+mapHiOff=(f0=>function(){const r=f0.apply(this,arguments);mlLater();return r})(mapHiOff);
 // ==== /MODUL ui99.js ====
 // ---------- Start ----------
 applyTheme();
