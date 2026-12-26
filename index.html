@@ -4633,8 +4633,9 @@ function prCands(c){const out=[];S.stages.forEach((st,i)=>{if(st.gap||st.country
    Etappen-Assistent, KI-Zentrale. Arbeitet mit denselben Reisedaten wie 0.81.
    Vor der ersten Änderung eines Tages wird eine Tagessicherung angelegt.
    ====================================================== */
-const APP_VERSION='0.94_78';
+const APP_VERSION='0.94_79';
 const CHANGELOG=[
+ {v:'0.94_79',d:'26.12.2026',items:['Prognose: Ausflüge ohne bekannten Preis zählen nicht mehr mit einem Durchschnitt mit, sie stehen unter „Ohne Preis“','Sammeltickets wie der Angkor-Pass zählen nur einmal, passend zur Zahl der Tage']},
  {v:'0.94_78',d:'26.12.2026',items:['Unterkunft: Beim Eintragen das Hotel suchen und antippen, Adresse, Telefon und Position kommen automatisch dazu','Bilder an die App teilen: Die App fragt immer, ob Buchung, Fotos oder nur anhängen, und wählt das Passende vor','Buchungen auch aus Chats, zum Beispiel WhatsApp mit dem Hotel']},
  {v:'0.94_77',d:'26.12.2026',items:['Play-Modus: Die Karte fliegt ruhig von Schritt zu Schritt, ohne Zittern und Flackern']},
  {v:'0.94_76',d:'26.12.2026',items:['Wetter: unten zur Etappe davor und danach blättern, wie auf den Etappenseiten','Neue Anfahrten stehen auf „offen“, auch Taxi und Grab. Gelöst heißt: kein Status mehr','„Anfahrt eintragen“, „Fahrten verbinden“ und „Anfahrten lösen“ haben ein farbiges Symbol']},
@@ -7254,7 +7255,7 @@ function caInfoSheet(){const as=caAs();const A=S.cost;
  <li><b>Fest:</b> Gebuchte Unterkünfte, Transfers und Ausflüge mit Betrag zählen in allen drei Stufen mit dem echten Betrag (umgerechnet zum Kurs der Zahlung).</li>
  <li><b>Geplant:</b> Steht ein Betrag drin, ist aber noch nicht gebucht, gilt er für „Ausgewogen“. Für Günstig und Gehoben nimmt die App die günstigere bzw. teurere Schätzung.</li>
  <li><b>Preis gefunden:</b> Für alles ohne Betrag sucht Claude mit Websuche je Stufe einen konkreten Preis – Unterkunft pro Nacht, Transfer je Strecke, Ausflug je Besuch. Nur gefundene Preise (Portal, Fahrplan, Ticket- oder Tourseite) zählen direkt, gemittelt aus bis zu 3 Läufen.</li>
- <li><b>Methodisch statt geraten:</b> Ohne gefundenen Preis rechnet die App aus echten Daten – Unterkunft: Median gefundener Preise im Land, sonst Ø Doppelzimmer laut Reisenden (BudgetYourTrip); Transfer: Strecke × Median €/km gefundener Preise desselben Verkehrsmittels; Ausflug: Median gefundener Ausflugspreise.</li>
+ <li><b>Methodisch statt geraten:</b> Ohne gefundenen Preis rechnet die App aus echten Daten – Unterkunft: Median gefundener Preise im Land, sonst Ø Doppelzimmer laut Reisenden (BudgetYourTrip); Transfer: Strecke × Median €/km gefundener Preise desselben Verkehrsmittels; Ausflug: ohne bekannten Preis zählt er nicht mit; Touren ohne Preis mit dem Median gefundener Ausflugspreise.</li>
  <li><b>Tagesausgaben:</b> Mittel aus zwei Methoden – was Reisende im Land ausgeben (BudgetYourTrip) und Preise vor Ort (Numbeo) × euer Tagesprofil. Ab Reisebeginn zählen eure Ausgaben mit: nach 7 erfassten Tagen im Land zur Hälfte.</li>
  <li><b>Obergrenzen:</b> Unterkunft pro Nacht höchstens ${as.hl} / ${as.hm} / ${as.hh} € (Günstig / Ausgewogen / Gehoben). Liegt ein Wert darüber, kappt die App ihn.</li>
  <li><b>Hochrechnen:</b> Die App rechnet selbst – Nächte × Preis pro Nacht, Strecken und Ausflüge einzeln, Tagesausgaben je Land × Tage im Land. Unterwegs zählen für vergangene Tage eure echten Ausgaben.</li>
@@ -14691,7 +14692,7 @@ const exAmt=E=>{const a=numOf(E&&E.cost);return a==null?'':`${fmtCur(a,E.cur||'E
 function exSt(p){const E=exE(p);if(E){if(E.status==='gebucht')return E.paid===true?'bezahlt':'gebucht';if(E.nb!=null)return E.nb?'ohne':'offen';if(E.kind==='tour'||E.kind==='ticket'||numOf(E.cost)!=null&&E.kind!=='free')return 'offen'}
  return 'ohne'}
 function exSub(p,i){const E=exE(p);const P=[];
- if(E&&E.kind==='free')P.push('kein Eintritt');else if(E&&numOf(E.cost)!=null)P.push(`${EX_KIND[E.kind]||'Eintritt'} <b>${esc(exAmt(E))}</b>${E.est?' <span class="kif">KI</span>':''}`);else P.push('<span class="mis">Preis fehlt</span>');
+ if(E&&E.kind==='free')P.push('kein Eintritt');else if(E&&numOf(E.cost)!=null)P.push(`${EX_KIND[E.kind]||'Eintritt'} <b>${esc(exAmt(E))}</b>${E.est?' <span class="kif">KI</span>':''}`);else if(!exHub(p))P.push('<span class="mis">Preis fehlt</span>');
  if(!(E&&E.kind==='tour')){let lt='';try{lt=i>=0&&p.lat!=null?dwWay(p,i):''}catch(e){}if(lt)P.push(esc(lt))}
  return P.join(' · ')}
 const exSum=p=>{const a=exTotal(p),b=p.tt&&!fzOf(p)?eurOf(p.tt):null;return a==null&&b==null?null:(a||0)+(b||0)};
@@ -22268,6 +22269,41 @@ bkReview=(f0=>function(){const r=f0.apply(this,arguments);try{const B=UI.bk,b=B&
   const cb=x=>{b.hs=x||null;if(x){if(!b.hs0)b.hs0={n:b.name,a:b.addr,p:b.phone};b.name=x.name;b.addr=x.addr||b.addr;b.phone=x.tel||b.phone}else if(b.hs0){b.name=b.hs0.n;b.addr=b.hs0.a;b.phone=b.hs0.p}const k=UI.shBacking;UI.shBacking=true;try{bkReview()}finally{UI.shBacking=k}};
   const h=document.createElement('input');h.type='hidden';h.id='hsQ';h.value=(b.hs0||{}).n||b.name;at.before(h);const P=b.hs;hsInit(i,h,cb);if(P){HS.p=P;HS.q=h.value;hsPaint()}else if(!b.addr||!b.phone){HS.hint='';if(B.hsT!==h.value+i){B.hsT=h.value+i;hsRun(h.value,1)}else{HS.hint='Adresse, Telefon und Position';hsPaint()}}}catch(e){console.warn('Hotel zur Buchung',e)}return r})(bkReview);
 bkApply2=(f0=>function(){const B=UI.bk,b=B&&B.b,i=+(($('#bkSt')||{}).value??(B&&B.st)),st=S.stages[i],r=f0.apply(this,arguments);try{if(B&&B.kind==='stay'&&st&&st.stay){if(b.hs)hsWrite(st,b.hs,true);if(b.conf===false&&!b.code)st.stay.status='offen';if(b.hs||b.conf===false){save();staySheet(i)}else if(!st.stay.addr)hsAuto(st.id)}}catch(e){}return r})(bkApply2);
+
+// ===================== 0.94_79 · Prognose: nur rechnen, wofür es eine Grundlage gibt =====================
+// Früher bekam jeder Ausflug ohne Preis den mittleren Preis aller gefundenen Ausflüge im Land, auch ein Busbahnhof.
+// Jetzt zählt ein Ausflug, wenn ein Preis eingetragen, gefunden oder recherchiert ist oder wenn es eine Tour bzw. ein Ticket ist. Sonst steht er bei „ohne Preis“.
+// Bahnhöfe, Häfen und Flughäfen sind Haltepunkte ohne Eintritt
+const EX_HUB=/\b(bus ?station|bus ?terminal|busbahnhof|bahnhof|train ?station|railway ?station|airport|flughafen|ferry ?(terminal|pier)|fähr(hafen|anleger)|pier)\b/i;
+const exHub=p=>!!p&&!exE(p)&&EX_HUB.test(String(p.name||'').replace(/\(.*\)/,''));
+// ---------- Ein Ticket für mehrere Orte: einmal zählen ----------
+// Angkor-Pass pro Person laut offiziellem Verkauf (angkorenterprise.gov.kh, Dezember 2026): 1 Tag, 3 Tage innerhalb von 10, 7 Tage innerhalb von 30
+const PS_ANG=[[1,37],[3,62],[7,72]];
+const PS_NO=/^(eintritt|standard|online|tages|tag|kombi|sammel|tour|paket|gruppen|park|normal|erwachsenen?|reguläres|einzel|das|ein|mit|inkl|ab|das normale)$/;
+function psKey(w){const m=/([\p{L}][\p{L} ]{2,28}?)[\s-]*(?:Pass|Ticket)\b/iu.exec(String(w||'').replace(/[-–]/g,' '));if(!m)return '';let k=m[1].toLowerCase().replace(/^(eintritt|mit|im|per|das|der)\s+/,'').trim();if(/^(altstadt|old ?town)$/.test(k))k='altstadt';if(/^angkor/.test(k))k='angkor';return PS_NO.test(k)||k.length<4?'':k}
+let PS_C=null;
+function psMap(){if(PS_C)return PS_C;const M=new Map(),G=new Map();try{stagesDated().forEach(d=>{if(d.gap)return;exOf(d.i).forEach(p=>{if(isHt(p))return;const X=xpOf(p.id);if(!X||X.none||X.q!=='p')return;const k=psKey(X.w);if(!k)return;const g=(k==='angkor'?'':S.stages[d.i].id+'|')+k;if(!G.has(g))G.set(g,{k,L:[]});G.get(g).L.push(p)})});
+  G.forEach(o=>{if(o.L.length<2)return;o.L.sort(exCmp);const own=o.L.find(p=>exTotal(p)!=null);o.days=Math.max(1,new Set(o.L.map(p=>p.planned).filter(Boolean)).size);
+   if(o.k==='angkor'){const t=PS_ANG.find(x=>o.days<=x[0])||PS_ANG[2];o.t=t;o.nm='Angkor-Pass';o.v=toEUR(t[1]*paxN(),'USD')}else{o.nm=o.k==='altstadt'?'Altstadt-Ticket':o.k.replace(/(^|\s)\p{L}/gu,c=>c.toUpperCase())+'-Ticket'}
+   if(own)o.lead=own;else if(o.k==='angkor')o.lead=o.L[0];else o.lead=o.L.reduce((a,p)=>((xpOf(p.id).p||[])[1]||0)>((xpOf(a.id).p||[])[1]||0)?p:a,o.L[0]);o.L.forEach(p=>M.set(p.id,o))})}catch(e){console.warn('Sammelticket',e)}
+ PS_C=M;Promise.resolve().then(()=>{PS_C=null});return M}
+const psOf=id=>psMap().get(id)||null;
+const psTxt=(o,id)=>o.lead.id===id?`${o.nm}${o.t?`, ${o.t[0]===1?'1 Tag':o.t[0]+' Tage'}`:''} für ${o.L.length} Orte`:`im ${o.nm} enthalten`;
+caVal=(v0=>function(it,t,all){if(!it||it.k!=='a'||it.tt||it.fix!=null||it.plan!=null)return v0.apply(this,arguments);const o=psOf(it.id);
+ if(o){if(o.lead.id!==it.id)return {v:0,src:'KI',how:psTxt(o,it.id),ps:1};if(o.v!=null)return {v:o.v,src:'KI',how:psTxt(o,it.id),ps:1}}
+ if(it.xq==='p')return v0.apply(this,arguments);if(it.est)return {v:it.est[CA_I[t]??1],src:'KI',how:it.xw||'KI-Schätzung nach Recherche'};
+ const E=exE(byId(it.id))||{};if(E.nb===false||E.kind==='tour'||E.kind==='ticket')return v0.apply(this,arguments);return {v:0,src:'App',how:'kein Preis bekannt, zählt nicht mit'}})(caVal);
+// Ausflüge, für die nichts bekannt ist: sie fehlen in der Summe, deshalb werden sie genannt
+const xpNone=()=>xpAllItems().filter(x=>{if(exHub(byId(x.id))||psOf(x.id))return false;const X=xpOf(x.id),E=exE(byId(x.id))||{};return !x.est&&!(X&&!X.none)&&!(E.nb===false||E.kind==='tour'||E.kind==='ticket')});
+xpAllItems=(f0=>function(){return f0.apply(this,arguments).filter(x=>!exHub(byId(x.id)))})(xpAllItems);
+xpCard=function(){const B=UI.xpBusy,N=xpNone(),m=xpMiss().filter(x=>{const X=xpOf(x.id);return X&&!X.none}).length,n=N.length,t=xpTodo().length;if(!n&&!m&&!B&&!t)return '';const op=!!UI.xpNo;
+ const nm=N.slice(0,op?99:3).map(x=>`<div class="kcr">${kcRow(kcI('pin','oiex'),esc(x.lab),esc(x.sub||''),x.a,undefined,'h')}</div>`).join('')+(n>3?`<div class="kcr">${kcRow(kcI(op?'up'in IC?'up':'down':'more'),op?'Weniger zeigen':`${n-3} weitere`,'','data-a="xpNo"','','h')}</div>`:'');
+ return `<div style="margin-top:12px">${kcCard('Ohne Preis',n?`<span class="kcm">${n===1?'zählt nicht mit':n+' zählen nicht mit'}</span>`:'',`<div class="kcrs">${nm}<div class="kcr">${kcRow(kcI('spark','ki'),B?`Claude sucht Preise … ${B.d} von ${B.n}`:'Preise suchen',B?'das dauert einen Moment':[m?`${m} nur geschätzt`:'',esc(kcostTxt('xprice',kmodel('xprice')))+` je ${XP_B} Ausflüge`].filter(Boolean).join(' · '),B?'data-a="none"':'data-a="xpOpen"',B?'<span class="spin"></span>':undefined,'h')}</div></div>`)}</div>`};
+KIA.xpNo=()=>{UI.xpNo=UI.xpNo?0:1;UI.keepY=true;render()};
+// Zeilen und Rechenweg
+gxItem=(f0=>function(x){let h=f0.apply(this,arguments);try{const o=x&&x.k==='a'&&!x.tt&&x.st==='pr'&&x.src==='KI'&&psOf(x.id);if(o)h=h.replace(/<small class="f">[^<]*<\/small>/,`<small class="f">${esc(psTxt(o,x.id))}</small>`)}catch(e){}return h})(gxItem);
+gxRwRows=(f0=>function(x){try{const o=x&&x.k==='a'&&!x.tt&&x.src==='KI'&&psOf(x.id);if(o){if(o.lead.id!==x.id)return {L:[{l:o.nm,s:`schon bei „${esc(DW_NAME(o.lead.name))}“ eingerechnet`,v:'0 €'}],note:''};
+  if(o.t)return {L:[{l:`Angkor-Pass für ${o.t[0]===1?'1 Tag':o.t[0]+' Tage'}`,s:`pro Person · angkorenterprise.gov.kh · gilt für ${o.L.length} eurer Orte an ${o.days===1?'1 Tag':o.days+' Tagen'}`,v:fmtCur(o.t[1],'USD')},{op:'×',l:'Personen',s:`zusammen ${fmtCur(o.t[1]*paxN(),'USD')}, zum Kurs von heute`,v:String(paxN())}],note:''}}}catch(e){}return f0.apply(this,arguments)})(gxRwRows);
 // ==== /MODUL ui99.js ====
 // ---------- Start ----------
 applyTheme();
