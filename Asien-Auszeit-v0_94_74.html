@@ -4622,8 +4622,9 @@ function prCands(c){const out=[];S.stages.forEach((st,i)=>{if(st.gap||st.country
    Etappen-Assistent, KI-Zentrale. Arbeitet mit denselben Reisedaten wie 0.81.
    Vor der ersten Änderung eines Tages wird eine Tagessicherung angelegt.
    ====================================================== */
-const APP_VERSION='0.94_73';
+const APP_VERSION='0.94_74';
 const CHANGELOG=[
+ {v:'0.94_74',d:'26.12.2026',items:['Das Verkehrsmittel auf der Karte weicht jetzt auch anderen Orten aus und verdeckt keine Nummer mehr']},
  {v:'0.94_73',d:'26.12.2026',items:['Positionen: Neue Orte prüft die App nach wenigen Sekunden, unsichere und nicht gefundene jeden Tag wieder, immer im Hintergrund und kostenlos','Die Suche nutzt auch den Namen in Klammern, lässt Straßen außen vor und erkennt nur geschätzte Stellen','Transfers haben auf „Straßen“ und „Satellit“ eigene, kräftige Farben mit Rand','Im Verlauf sind offene Transfers und Anfahrten gelb gestrichelt']},
  {v:'0.94_72',d:'26.12.2026',items:['Ausflüge zeigen nur noch, was ihr eingetragen habt: Ort und Tag als Punkt, ohne erfundene Wege und ohne Zeichen','Mit eingetragener Anfahrt gibt es Linie, Preis und Status, auf allen Karten, in Heute, Route und Verlauf','Gemeinsame Fahrt: In der Anfahrt lassen sich Ausflüge vom selben Tag koppeln. Ein Fahrzeug, ein Preis, ein Status','Weg in Google Maps öffnet alle Ziele eines Tages, Start ist euer Standort']},
  {v:'0.94_71',d:'26.12.2026',items:['Karte: „Relief“ ist jetzt ein eigener Kartenstil. Berge und Täler sind in Hell und Dunkel klar zu erkennen','Halte zeigen die Nummer ihres Transfers, zum Beispiel T6, auf der Karte und in den Listen']},
@@ -21490,10 +21491,10 @@ function vlDay(){cancelAnimationFrame(VL.an);VL.an=0;exVmOff();const D=(VL.dx||[
   if(u>=1){if(q.k==='h'||q.grow)o.L.forEach(l=>l.setLatLngs(p));n++;t0=t;if(n<Q.length&&Q[n].o!==o)exVmOff()}
   if(n<Q.length){VL.an=requestAnimationFrame(go1);return}VL.an=0;exVmOff();vlMids(1)};VL.an=requestAnimationFrame(go1)}
 // Danach steht das Verkehrsmittel mitten auf dem Weg, bei Hin- und Rückfahrt mit zwei Pfeilen; antippen öffnet die Anfahrt
-function exMids(){const s=vlCur();if(!s||s.t!=='d'||!MAP||!window.L||!mapPref().tr)return;const mb=MAP.getContainer().getBoundingClientRect(),LB=[...document.querySelectorAll('#map .bb.vll .xl,#map .bb.vlho .xl')].filter(e=>e.offsetWidth).map(e=>e.getBoundingClientRect());
+function exMids(){const s=vlCur();if(!s||s.t!=='d'||!MAP||!window.L||!mapPref().tr)return;const mb=MAP.getContainer().getBoundingClientRect(),RB=q=>[...document.querySelectorAll(q)].filter(e=>e.offsetWidth).map(e=>e.getBoundingClientRect()),LB=RB('#map .bb.vll .xl,#map .bb.vlho .xl'),CB=RB('#map .bb:not(.vlhid):not(.dwx) .c').map(r=>({x:r.left+r.width/2,y:r.top+r.height/2,w:r.width/2}));
  (VL.dx||[]).forEach(({g})=>{const px=x=>MAP.latLngToContainerPoint(x),a=px(g.a),b=px(g.b);if(g.p.length<2||Math.hypot(a.x-b.x,a.y-b.y)<70)return;const t=(byId(g.id)||{}).tt;if(!t||!g.first||g.k==='back'||g.mode==='walk')return;const Z=zhL(t).filter(x=>x.lat!=null).map(x=>px([x.lat,x.lon]));
   const ok=f=>{const p=px(rdAt(g.p,f)),x=p.x+mb.left,y=p.y+mb.top;return !LB.some(r=>x>r.left-14&&x<r.right+14&&y>r.top-14&&y<r.bottom+14)&&!Z.some(q=>Math.hypot(q.x-p.x,q.y-p.y)<30)&&Math.hypot(p.x-a.x,p.y-a.y)>34&&Math.hypot(p.x-b.x,p.y-b.y)>40};
-  const f=[.5,.42,.58,.35,.65,.28,.72].find(ok)||.5,d=g.dir||exDir(g.id),q=d==='back'?[rdAt(g.p,f+.03),rdAt(g.p,f-.03)]:[rdAt(g.p,f-.03),rdAt(g.p,f+.03)],k=rqBk(t);let rt='';if(d==='both'){let w=0;try{w=trAng(q[1],q[0])}catch(e){}rt=`<i class="dirp" style="transform:rotate(${Math.round(isFinite(w)?w:0)}deg)"></i>`}
+  const F=[.5,.42,.58,.35,.65,.28,.72,.22,.78,.15,.85],fr=f=>{const p=px(rdAt(g.p,f));return !CB.some(c=>Math.hypot(c.x-p.x-mb.left,c.y-p.y-mb.top)<c.w+17)},f=F.find(f=>ok(f)&&fr(f))||F.find(fr)||F.find(ok)||.5,d=g.dir||exDir(g.id),q=d==='back'?[rdAt(g.p,f+.03),rdAt(g.p,f-.03)]:[rdAt(g.p,f-.03),rdAt(g.p,f+.03)],k=rqBk(t);let rt='';if(d==='both'){let w=0;try{w=trAng(q[1],q[0])}catch(e){}rt=`<i class="dirp" style="transform:rotate(${Math.round(isFinite(w)?w:0)}deg)"></i>`}
   const x=L.marker(rdAt(g.p,f),{zIndexOffset:6500,icon:L.divIcon({className:'',html:`<span class="bb vlmt log mtr"><span class="c" role="button" aria-label="Anfahrt: ${esc(ttModeL(t.mode))}${d==='both'?', hin und zurück':g.k!=='rt'?', gemeinsame Fahrt':d==='to'?', nur hin':', nur zurück'}">${vlDir(g.mode,q[0],q[1],13)}${rt}${k==='ohne'?'':`<span class="st ${k==='offen'?'o':'g'}">${ic(k==='offen'?'minus':'check',8,3.4)}</span>`}</span></span>`,iconSize:[0,0],iconAnchor:[13,13]})}).addTo(MAP);
   if(x.on)x.on('click',()=>{vlStop();UI.ttRet={k:'close'};ttSheet(g.id)});VL.mid.push(x)})}
 // vor den Haltenamen einsetzen, damit diese dem Symbol ausweichen
