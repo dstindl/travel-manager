@@ -4050,7 +4050,7 @@ function openItems(){const out=[];const ds=stagesDated();const today=nowD();toda
   if(!d.nights){}else if(st.stay?.status!=='gebucht')out.push({kind:'unterkunft',grp:country(st.country).name,c:st.country,t:'Unterkunft '+p.name,s:`${fmtD(d.from)}–${fmtD(d.to)}, ${d.nights} N${st.stay?.name?', '+st.stay.name:''}`,date:d.from,a:`data-a="hotelOpen" data-i="${i}"`,icn:'bed'});
   else out.push({kind:'unterkunft',booked:true});
   legsOf(st).forEach((l,j)=>{if(legNb(l))return;if(l.status==='gebucht'){out.push({kind:'transfer',booked:true});return}const I=trInfo(d,null,j);out.push({kind:'transfer',grp:country(st.country).name,c:st.country,t:`${trLabel(st,j)} ${I.from} → ${I.to}`,s:`${(MODES[I.m]||MODES.car)[1]}, ${fmtDL(l.date?new Date(l.date+'T12:00:00'):d.from).slice(0,9)}`,date:l.date?new Date(l.date+'T12:00:00'):d.from,a:`data-a="trEdit" data-i="${i}" data-j="${j}"`,icn:(MODES[I.m]||MODES.car)[0]})})});
- S.places.filter(x=>x.tt&&x.planned).forEach(x=>{if(x.tt.status==='gebucht'){out.push({kind:'transport',booked:true});return}const a=dayAnchor(x.planned);out.push({kind:'transport',grp:a?country(a.country).name:'',c:a?.country,t:`Transport zu ${excNo(x)?excNo(x)+' ':''}${x.name}`,s:`${(TOUR_MODES[x.tt.mode]||TOUR_MODES.car)[1]}, ${fmtDL(new Date(x.planned+'T12:00:00')).slice(0,9)}`,date:new Date(x.planned+'T12:00:00'),onsite:['taxi','moto','walk'].includes(x.tt.mode),a:`data-a="ttEdit" data-id="${x.id}"`,icn:'car'})});
+ S.places.filter(x=>x.tt&&x.planned).forEach(x=>{if(x.tt.status==='gebucht'){out.push({kind:'transport',booked:true});return}if(rqBk(x.tt)!=='offen')return;const a=dayAnchor(x.planned);out.push({kind:'transport',grp:a?country(a.country).name:'',c:a?.country,t:`Transport zu ${excNo(x)?excNo(x)+' ':''}${fzNm(x)}`,s:`${(TOUR_MODES[x.tt.mode]||TOUR_MODES.car)[1]}, ${fmtDL(new Date(x.planned+'T12:00:00')).slice(0,9)}`,date:new Date(x.planned+'T12:00:00'),onsite:['taxi','moto','walk'].includes(x.tt.mode),a:`data-a="ttEdit" data-id="${x.id}"`,icn:'car'})});
  return out}
 function dueTxt(it){const today=nowD();today.setHours(0,0,0,0);const d=Math.round((it.date-today)/864e5);
  if(it.onsite)return ['vor Ort','#d2b479'];if(it.deadline)return [d<0?'überfällig':d===0?'heute':'bis '+fmtD(it.date),d<=14?'#d9645a':'#d2b479'];
@@ -4073,7 +4073,7 @@ function costItems(cs){const ds=stagesDated();const out=[];const inC=c=>!cs||!cs
  S.stages.forEach((st,i)=>{if(!inC(st.country)||st.gap)return;const d=ds[i];const p=byId(st.placeId);
   if(d.nights)out.push({key:'h'+i,ord:i*10+5,no:stageNo()[st.placeId]?String(stageNo()[st.placeId]):'',date:iso(d.from),kind:'Unterkünfte',c:st.country,icn:'bed',t:st.stay?.name||('Unterkunft '+(p?.name||'')),s:`${p?.name||''}, ${d.nights} N${st.stay?.name?(st.stay.status==='gebucht'?', gebucht':', offen'):', noch nicht eingetragen'}`,amt:eurOf(st.stay),orig:origTxt(st.stay),raw:st.stay?.cost,cur:st.stay?.cur||curDefault(st.country),paid:isPaid(st.stay),open:`data-a="hotelOpen" data-i="${i}"`,set:(v,c,pd)=>{st.stay=st.stay||{status:'gebucht',paid:true};if(!st.stay.name)st.stay.name='Unterkunft '+(p?.name||'');st.stay.cost=v;st.stay.cur=c;st.stay.paid=pd;fixRate(st.stay)}});
   legsOf(st).forEach((l,j)=>{const I=trInfo(d,null,j);out.push({key:'l'+i+'_'+j,ord:i*10+j*0.1,no:trLabel(st,j),date:l.date||iso(d.from),kind:'Transfers',c:st.country,icn:(MODES[I.m]||MODES.car)[0],t:`${I.from} → ${I.to}`,s:`${(MODES[I.m]||MODES.car)[1]}, ${fmtDL(l.date?new Date(l.date+'T12:00:00'):d.from).slice(0,9)}`,amt:eurOf(l),orig:origTxt(l),raw:l.cost,cur:l.cur||curDefault(st.country),paid:isPaid(l),open:`data-a="trEdit" data-i="${i}" data-j="${j}"`,set:(v,c,pd)=>{l.cost=v;l.cur=c;l.paid=pd;fixRate(l)}})})});
- S.places.filter(x=>x.tt&&x.planned).forEach(x=>{const a=dayAnchor(x.planned);if(!a||!inC(a.country))return;out.push({key:'t'+x.id,ord:1e5,no:excNo(x)||'',date:x.planned,kind:'Transporte zu Ausflügen',c:a.country,icn:'car',t:`${x.name}`,s:`${(TOUR_MODES[x.tt.mode]||TOUR_MODES.car)[1]}, ${fmtDL(new Date(x.planned+'T12:00:00')).slice(0,9)}`,amt:eurOf(x.tt),orig:origTxt(x.tt),raw:x.tt.cost,cur:x.tt.cur||curDefault(a.country),paid:isPaid(x.tt),open:`data-a="ttEdit" data-id="${x.id}"`,set:(v,c,pd)=>{x.tt.cost=v;x.tt.cur=c;x.tt.paid=pd;fixRate(x.tt)}})});
+ S.places.filter(x=>x.tt&&x.planned).forEach(x=>{const a=dayAnchor(x.planned);if(!a||!inC(a.country))return;out.push({key:'t'+x.id,ord:1e5,no:excNo(x)||'',date:x.planned,kind:'Transporte zu Ausflügen',c:a.country,icn:'car',t:`${fzNm(x)}`,s:`${(TOUR_MODES[x.tt.mode]||TOUR_MODES.car)[1]}, ${fmtDL(new Date(x.planned+'T12:00:00')).slice(0,9)}`,amt:eurOf(x.tt),orig:origTxt(x.tt),raw:x.tt.cost,cur:x.tt.cur||curDefault(a.country),paid:isPaid(x.tt),open:`data-a="ttEdit" data-id="${x.id}"`,set:(v,c,pd)=>{x.tt.cost=v;x.tt.cur=c;x.tt.paid=pd;fixRate(x.tt)}})});
  const td=iso(nowD());out.forEach(x=>x.past=x.date<=td);
  return out}
 function nearAirport(x,cc){let best=null,bd=1e9;AIRPORTS.forEach(a=>{if(cc&&a[5]!==cc)return;const d=hav(x,{lat:a[3],lon:a[4]});if(d<bd){bd=d;best=a}});return best?{code:best[0],name:`${best[2]} ${best[0]}`,lat:best[3],lon:best[4],d:bd}:null}
@@ -4533,7 +4533,7 @@ function aiTripFull(scope){scope=scope&&scope!=='all'?scope:null;const ds=stages
   L.push(`\n${near(i)?'[Kontext] ':''}E${no[st.id]} (stage=${i}) ${p?p.name:''}, ${country(st.country).name} · ${D(d.from)}–${D(d.to)} · ${d.nights} Nächte${st.pinFrom||st.pinTo?' · Datum fixiert':''}`);
   if(d.nights)L.push(`  Unterkunft: ${h&&h.name?h.name+' ('+(h.status||'offen')+(eurOf(h)?', '+Math.round(eurOf(h))+' €':'')+(h.cinT?', Check-in '+h.cinT:'')+(h.coutT?', Check-out '+h.coutT:'')+')':'keine eingetragen'}`);
   legsOf(st).forEach((l,j)=>{let I={};try{I=trInfo(d,null,j)}catch(e){}L.push(`  Anreise ${trLabel(st,j)}: ${(MODES[l.mode||I.m]||MODES.car)[1]} ${I.from||''} → ${I.to||''}${I.km?' (~'+I.km+' km'+(I.min?', ~'+fmtMin(I.min):'')+')':''} · ${l.status||'offen'}${l.date?' · '+l.date:''}${l.dep?' ab '+l.dep:''}${l.arr?' an '+l.arr:''}${l.no?' · '+l.no:''}`)});
-  excursionsSt(i).forEach(o=>{const x=o.p;L.push(`  ${isHt(x)?'Halt auf der Anreise':'Ausflug'} [ex=${x.id}] ${x.name}${x.planned?' · '+x.planned:' · ohne Datum'}${dwNr(x)?' (Nr. '+(dwNr(x).n+1)+' an dem Tag)':''}${x.tt?' · Transfer '+(x.tt.status||'offen'):''}`)})});
+  excursionsSt(i).forEach(o=>{const x=o.p;L.push(`  ${isHt(x)?'Halt auf der Anreise':'Ausflug'} [ex=${x.id}] ${x.name}${x.planned?' · '+x.planned:' · ohne Datum'}${fzOf(x)?' · fährt gemeinsam mit '+fzOf(x).L.filter(q=>q!==x).map(q=>q.name).join(', '):''}${x.tt?` · Anfahrt ${ttModeL(x.tt.mode)}, ${rqBk(x.tt)==='ohne'?'ohne Buchung':rqBk(x.tt)}`:''}`)})});
  L.push('\nEinreise und Checklisten (die App geht von deutschen Reisepässen aus; Visa-Angaben in der App entsprechend):');
  const chkTxt=c=>{return tdTxt(c);const l=chkList(c);const dn=l.filter(x=>S.chk?.[x.id]).length;const en=c==='_g'?{date:D0()}:entryOf(c);return `${l.length?` Checkliste ${dn}/${l.length} erledigt:`:''}${l.map(x=>`\n  [${S.chk?.[x.id]?'x':' '}] ${String(x.t).slice(0,110)}${x.due!=null&&en?' (fällig '+D(addDays(en.date,x.due))+')':''}`).join('')}`};
  if(!scope)L.push(`- Allgemein (vor Abflug):${chkTxt('_g')}`);
@@ -4617,8 +4617,9 @@ function prCands(c){const out=[];S.stages.forEach((st,i)=>{if(st.gap||st.country
    Etappen-Assistent, KI-Zentrale. Arbeitet mit denselben Reisedaten wie 0.81.
    Vor der ersten Änderung eines Tages wird eine Tagessicherung angelegt.
    ====================================================== */
-const APP_VERSION='0.94_71';
+const APP_VERSION='0.94_72';
 const CHANGELOG=[
+ {v:'0.94_72',d:'26.12.2026',items:['Ausflüge zeigen nur noch, was ihr eingetragen habt: Ort und Tag als Punkt, ohne erfundene Wege und ohne Zeichen','Mit eingetragener Anfahrt gibt es Linie, Preis und Status, auf allen Karten, in Heute, Route und Verlauf','Gemeinsame Fahrt: In der Anfahrt lassen sich Ausflüge vom selben Tag koppeln. Ein Fahrzeug, ein Preis, ein Status','Weg in Google Maps öffnet alle Ziele eines Tages, Start ist euer Standort']},
  {v:'0.94_71',d:'26.12.2026',items:['Karte: „Relief“ ist jetzt ein eigener Kartenstil. Berge und Täler sind in Hell und Dunkel klar zu erkennen','Halte zeigen die Nummer ihres Transfers, zum Beispiel T6, auf der Karte und in den Listen']},
  {v:'0.94_70',d:'26.12.2026',items:['Karte: Namen überdecken sich nicht mehr. Wichtiges steht zuerst, der Rest erscheint beim Hineinzoomen']},
  {v:'0.94_69',d:'26.12.2026',items:['Logik von Etappe, Halt, Ausflug und Transfer geprüft und vereinheitlicht','Verschiebt sich eine Etappe, wandern ihre Ausflüge und Restaurants mit. Gebuchtes behält seinen Tag','Fällt eine Etappe weg, werden ihre Ausflüge wieder Ideen ohne Tag und tauchen nicht mehr unter „Heute“ auf','Halte bleiben erhalten, wenn sich die Fahrt ändert, solange sie am Weg liegen','Fotos bleiben bei ihrem Ort, auch wenn er an eine andere Etappe kommt','Rückgängig stellt auch Halte und Uhrzeiten wieder her','Verlauf: Ausflüge am letzten Tag oder mit unpassendem Tag gehen nicht mehr verloren','Heute zeigt die Fahrt zuerst, dann die Halte in Fahrtreihenfolge, dann die Ausflüge']},
@@ -5041,7 +5042,7 @@ function vUebersicht(){const ds=stagesDated();const end=ds[ds.length-1].to;const
  h+=`<div class="car hmore">${cards.join('')}</div>`;
  return h}
 function dayItems(t){const out=[];const ds=stagesDated();ds.forEach(d=>{if(d.gap)return;const st=S.stages[d.i];legsOf(st).forEach((l,j)=>{const ld=l.date||iso(d.from);if(ld===t){const I=trInfo(d,null,j);out.push({time:l.dep||'',icn:(MODES[l.mode]||MODES.car)[0],t:`${I.from} → ${I.to}`,s:`${trLabel(st,j)} · ${(MODES[l.mode]||MODES.car)[1]} · ${l.status==='gebucht'?'gebucht':'offen'}`,dot:l.status==='gebucht'?'g':'',a:`data-a="leg" data-k="${d.i}" data-j="${j}"`,nav:I.to})}})});
- S.places.forEach(p=>{if(p.planned===t&&p.role!=='anchor')out.push({...dwPos(p),time:p.time||'',icn:exI(p),t:p.name,s:`${isHt(p)?exWT(p):'Ausflug '+excNo(p)}${p.tt?.status==='gebucht'?' · gebucht':''}${dwDay(p)}`,dot:p.tt?.status==='gebucht'?'g':'n',a:`data-a="place" data-k="${p.id}"`,ll:p})});
+ S.places.forEach(p=>{if(p.planned===t&&p.role!=='anchor')out.push({...dwPos(p),time:p.time||'',icn:exI(p),t:p.name,s:`${isHt(p)?exWT(p):'Ausflug '+excNo(p)}${dwDay(p)}`,dot:null,a:`data-a="place" data-k="${p.id}"`,ll:p})});
  return out.sort((a,b)=>(a.time||'99').localeCompare(b.time||'99'))}
 function vHeute(){const T=today();const t=iso(T);const cur=stageAt(t);const p=cur?byId(cur.placeId):null;const dayN=Math.round((T-D0())/864e5)+1;const items=dayItems(t);const nx=items[0];const b=budget();
  let h=head(UI.preview?'Heute <span class="ki" style="vertical-align:middle;font-size:max(8px,calc(11px - var(--fsd,0px)))">Vorschau</span>':'Heute',`Tag ${dayN} von ${totalN()+1} · ${dl(T)}${p?' · '+esc(p.name):''}`,(UI.preview?`<button class="chip" data-a="preview">Ende</button>`:'')+`<button class="ib" data-a="page" data-k="settings" aria-label="Einstellungen">${ic('gear',21)}</button>`);
@@ -7407,7 +7408,7 @@ function hmTargets(){const T=today();const ds=stagesDated();const out=[];const s
    push({k:'leg',ref:[d.i,j],ll,day:dd,time:l.dep||'',lab:'→ '+I.to,icn:toStay?'bed':(MODES[l.mode]||MODES.car)[0]})})});
   // Ausflüge des Tages
   S.places.filter(p=>p.planned===t&&p.role!=='anchor'&&p.lat!=null).sort((a,b)=>dwKey(a).localeCompare(dwKey(b))||dwRank(a)-dwRank(b)).forEach(p=>push({k:exStageIdx(p)>=0?'ex':'idea',ref:p.id,ll:[p.lat,p.lon],day:dd,time:p.time||'',lab:p.name}))}
- let n=0;out.filter(x=>x.day===0&&(x.k==='ex'&&!isHt(byId(x.ref))||x.k==='idea')).forEach(x=>x.no=++n);return out}
+ let n=0;out.filter(x=>x.day===0&&(x.k==='ex'&&!isHt(byId(x.ref))||x.k==='idea')).forEach(x=>{const o=dwNr(byId(x.ref));x.no=o?o.n+1:''});return out}
 function hmHtml(){const L=hmTargets();if(!L.length)return '';const t0=L.filter(x=>x.day===0).length,t1=L.length-t0;const T=today();
  const rng=t1?(()=>{const ds=[...new Set(L.filter(x=>x.day>0).map(x=>x.day))].sort();const a=WD[addDays(T,ds[0]).getDay()],b=WD[addDays(T,ds[ds.length-1]).getDay()];return a===b?a:a+'–'+b})():'';
  return `<div class="sec">Karte<span class="r"><button data-a="hmFull" style="display:inline-flex;align-items:center;gap:5px">${ic('full',14)}Vollbild</button></span></div><div class="card hmapc"><div id="hmap" class="${UI.hmBig?'big':''}"></div>
@@ -8255,7 +8256,7 @@ function ttCtx(p){const k=exStageIdx(p);const st=k>=0?S.stages[k]:null;const bas
  const from=base&&base.stay&&st.stay&&st.stay.name?st.stay.name+(st.stay.addr?', '+st.stay.addr:''):(a?a.name:'');return {k,st,base,lv,from,cur:curDefault((st&&st.country)||p.country)}}
 async function ttKiRun(id){const p=byId(id);if(!p)return;if(!aiKey())return kiNoKey();const C=ttCtx(p);const t=p.tt||{};const dir=t.dir||'both';
  const msg=[`Ausflug: ${p.name}${p.lat!=null?` (${(+p.lat).toFixed(4)}, ${(+p.lon).toFixed(4)})`:''}`,C.st?`Etappe: ${pname(C.st)}, ${country(C.st.country).name}`:'',C.from?`Start: ${C.from}${C.base?` (${C.base.lat.toFixed(4)}, ${C.base.lon.toFixed(4)})`:''}`:'',
-  C.lv?`Strecke: ca. ${C.lv.km!=null?C.lv.km+' km, ':''}Fahrzeit ca. ${fmtMin(C.lv.min)} je Weg${C.lv.walk!=null?`, zu Fuß ${fmtMin(C.lv.walk)}`:''}`:'',p.planned?`Datum: ${p.planned}`:'',`Reisende: ${paxN()}`,`Richtung: ${(TT_DIR.find(x=>x[0]===dir)||TT_DIR[0])[1]}`,`Landeswährung: ${C.cur}`,
+  C.lv?`Strecke: ca. ${C.lv.km!=null?C.lv.km+' km, ':''}Fahrzeit ca. ${fmtMin(C.lv.min)} je Weg${C.lv.walk!=null?`, zu Fuß ${fmtMin(C.lv.walk)}`:''}`:'',p.planned?`Datum: ${p.planned}`:'',fzDr(p)?`Gemeinsame Fahrt am selben Tag, ein Fahrzeug, in dieser Reihenfolge: ${ttFrom(C.k)||'Unterkunft'} → ${fzDr(p).L.map(q=>`${q.name}${q.lat!=null?` (${(+q.lat).toFixed(4)}, ${(+q.lon).toFixed(4)})`:''}`).join(' → ')}${dir==='both'?' → zurück':''}. Preise bitte für die ganze Fahrt mit Wartezeiten.`:'',`Reisende: ${paxN()}`,`Richtung: ${(TT_DIR.find(x=>x[0]===dir)||TT_DIR[0])[1]}`,`Landeswährung: ${C.cur}`,
   p.note?`Hinweis zum Ausflug: ${String(p.note).slice(0,300)}`:''].filter(Boolean).join('\n');
  UI.ttBusy=id;UI.ttT0=Date.now();UI.ttErr=null;ttRefresh(id);busyTick();const mdl=kmodel('ex');
  try{const r=await aiCallWeb({system:AI_TT_SYS,max:2000,timeout:90000,model:mdl,messages:[{role:'user',content:msg}]},3);const J=aiJson(r.text);
@@ -10937,9 +10938,9 @@ caItems=(c0=>function(){const out=c0.apply(this,arguments);const ds=stagesDated(
  // Ausflug: Eintritt bzw. Tour · Transfer dorthin als eigener Posten (außer die Tour selbst ist gebucht/geplant)
  const add=[];out.forEach(x=>{if(x.k!=='a')return;const p=byId(x.id);const t=p&&p.tt;if(!t||t.mode==='tour')return;
   const v=eurOf(t);const booked=t.status==='gebucht'&&v!=null;x.fix=null;x.paid=false;x.plan=null;
-  add.push({k:'a',tt:1,key:'TT:'+x.id,id:x.id,c:x.c,date:x.date,i:x.i,lab:'Transfer zu '+x.lab,sub:ttModeL(t.mode),mode:t.mode,fix:booked?v:null,paid:booked&&!!t.paid,plan:!booked&&v!=null?v:null,est:null,a:x.a})});
+  add.push({k:'a',tt:1,key:'TT:'+x.id,id:x.id,c:x.c,date:x.date,i:x.i,lab:'Transfer zu '+(fzOf(p)?fzNm(p):x.lab),sub:ttModeL(t.mode),mode:t.mode,fix:booked?v:null,paid:booked&&!!t.paid,plan:!booked&&v!=null?v:null,est:null,a:x.a})});
  // KI-Transfer zu Ausflügen ohne übernommenen Betrag: nach Vorliebe
- S.places.forEach(p=>{if(!p.ttKi||(p.tt&&(eurOf(p.tt)!=null||p.tt.mode==='tour')))return;const x=out.find(z=>z.k==='a'&&z.id===p.id);if(!x||add.some(z=>z.id===p.id))return;
+ S.places.forEach(p=>{if(!p.ttKi||!p.tt&&fzOf(p)||(p.tt&&(eurOf(p.tt)!=null||p.tt.mode==='tour')))return;const x=out.find(z=>z.k==='a'&&z.id===p.id);if(!x||add.some(z=>z.id===p.id))return;
   const T=caTrAll();const ev=T.map(q=>{const o=p.ttKi.opts[ttRec(p.ttKi,q)];return o?toEUR(ttMid(o),o.cur):null});if(!ev[1])return;const o=p.ttKi.opts[ttRec(p.ttKi,T[1])];add.push({k:'a',tt:1,key:'TT:'+p.id,id:p.id,c:x.c,date:x.date,i:x.i,lab:'Transfer zu '+x.lab,sub:esc(o.title||ttModeL(o.mode)),mode:o.mode,fix:null,plan:null,est:ev.map(v=>v||ev[1]),ttk:1,a:x.a})});
  return out.concat(add)})(caItems);
 caVal=(v0=>function(it,t,all){if(it.tt&&it.fix==null&&it.plan==null&&!it.est)return {v:0,src:'none'};
@@ -14664,13 +14665,13 @@ setTimeout(()=>{try{let ch=false;(S.places||[]).forEach(p=>{if(exNormTour(p))ch=
 const exE=p=>p&&p.ex||null;
 function exTotal(p){const E=exE(p);if(!E)return null;if(E.kind==='free')return 0;const a=numOf(E.cost);if(a==null)return null;return toEUR(a*(E.per==='p'?paxN():1),E.cur||'EUR')}
 const exAmt=E=>{const a=numOf(E&&E.cost);return a==null?'':`${fmtCur(a,E.cur||'EUR')}${E.per==='p'?' p. P.':''}`};
-function exSt(p){const E=exE(p),tb=!!(p.tt&&p.tt.status==='gebucht');if(E){if(E.status==='gebucht')return E.paid===true?'bezahlt':'gebucht';if(E.nb!=null&&!tb)return E.nb?'ohne':'offen';if(E.kind==='free'&&!tb)return 'ohne';if(E.kind==='tour'||E.kind==='ticket'||numOf(E.cost)!=null&&E.kind!=='free')return 'offen'}
- return tb?rqBk(p.tt):'ohne'}
+function exSt(p){const E=exE(p);if(E){if(E.status==='gebucht')return E.paid===true?'bezahlt':'gebucht';if(E.nb!=null)return E.nb?'ohne':'offen';if(E.kind==='tour'||E.kind==='ticket'||numOf(E.cost)!=null&&E.kind!=='free')return 'offen'}
+ return 'ohne'}
 function exSub(p,i){const E=exE(p);const P=[];
  if(E&&E.kind==='free')P.push('kein Eintritt');else if(E&&numOf(E.cost)!=null)P.push(`${EX_KIND[E.kind]||'Eintritt'} <b>${esc(exAmt(E))}</b>${E.est?' <span class="kif">KI</span>':''}`);else P.push('<span class="mis">Preis fehlt</span>');
- if(!(E&&E.kind==='tour')){const t=p.tt;if(t){const v=eurOf(t);P.push(`${esc(ttModeL(t.mode))}${v!=null?' ≈ '+eur(v):''}`)}else{let lt='';try{lt=i>=0?lvTxt(p,i):''}catch(e){}if(lt)P.push(esc(lt.replace(/^ca\. /,'')))}}
+ if(!(E&&E.kind==='tour')){let lt='';try{lt=i>=0&&p.lat!=null?dwWay(p,i):''}catch(e){}if(lt)P.push(esc(lt))}
  return P.join(' · ')}
-const exSum=p=>{const a=exTotal(p),b=p.tt?eurOf(p.tt):null;return a==null&&b==null?null:(a||0)+(b||0)};
+const exSum=p=>{const a=exTotal(p),b=p.tt&&!fzOf(p)?eurOf(p.tt):null;return a==null&&b==null?null:(a||0)+(b||0)};
 // Status in Route und Karte: aus „Kosten & Buchung“ (ohne Preis bleibt es wie bisher: mit Tag grau, ohne Tag offen)
 rqInfo=(f0=>function(i){const I=f0.apply(this,arguments);try{I.E.forEach(e=>{e.s=exSt(e.x)});const P=[I.U,I.W].filter(v=>v!=null);
  const done=P.every(v=>v!=='offen')&&!I.free.length&&I.E.every(e=>e.s!=='offen')&&(!I.EN||I.EN.dn===I.EN.n);const any=P.some(v=>v!=='offen')||I.E.some(e=>e.s==='gebucht'||e.s==='bezahlt')||!!(I.EN&&I.EN.dn>0);I.lv=done?2:any?1:0}catch(e){}return I})(rqInfo);
@@ -16744,7 +16745,7 @@ KIA.zkFullX=(f0=>function(){const Z=UI.zk;if(Z&&Z.fromUe&&Z.full){KIA.zkX();retu
 dayItems=function(t){const out=[];const ds=stagesDated();ds.forEach(d=>{if(d.gap)return;const st=S.stages[d.i];const L=[];legsOf(st).forEach((l,j)=>{const ld=l.date||iso(d.from);if(ld===t){const I=trInfo(d,null,j);L.push({time:l.dep||'',icn:(MODES[l.mode]||MODES.car)[0],t:`${I.from} → ${I.to}`,s:`${trLabel(st,j)} · ${(MODES[l.mode]||MODES.car)[1]} · ${l.status==='gebucht'?'gebucht':'offen'}`,dot:l.status==='gebucht'?'g':'',a:`data-a="leg" data-k="${d.i}" data-j="${j}"`,nav:I.to,_c:d.i,_j:j,_t:dwLt(l)})}});
   // Teilstrecke ohne Uhrzeit: direkt hinter die vorherige mit Uhrzeit, sonst direkt vor die nächste
   L.forEach((x,k)=>{if(x._t){x._k=x._t;return}const pv=L.slice(0,k).reverse().find(y=>y._t);const nx=L.slice(k+1).find(y=>y._t);x._k=pv?pv._t:nx?nx._t:'99'});out.push(...L)});
- S.places.forEach(p=>{if(p.planned===t&&p.role!=='anchor')out.push({...dwPos(p),time:p.time||'',icn:exI(p),t:p.name,s:`${isHt(p)?exWT(p):'Ausflug '+excNo(p)}${p.tt?.status==='gebucht'?' · gebucht':''}${dwDay(p)}`,dot:p.tt?.status==='gebucht'?'g':'n',a:`data-a="place" data-k="${p.id}"`,ll:p})});
+ S.places.forEach(p=>{if(p.planned===t&&p.role!=='anchor')out.push({...dwPos(p),time:p.time||'',icn:exI(p),t:p.name,s:`${isHt(p)?exWT(p):'Ausflug '+excNo(p)}${dwDay(p)}`,dot:null,a:`data-a="place" data-k="${p.id}"`,ll:p})});out.push(...fzDayIt(t));
  return out.sort((a,b)=>(a._k||a.time||'99').localeCompare(b._k||b.time||'99')||((a._c!=null?a._c:1e9)-(b._c!=null?b._c:1e9))||((a._j||0)-(b._j||0))||((a._n||0)-(b._n||0)))};
 
 // ==== 0.93_72 · Live-Übersetzung: drei Ansichten per Knopf (Liste · Etiketten · Über dem Text), Sprache wird erkannt, knappe Übersetzungen ====
@@ -16818,7 +16819,7 @@ hmDraw=function(){const el=$('#hmap');if(!el)return;if(HMAP){try{HMAP.remove()}c
   if(g.day===0){try{L.circleMarker(g.a,{radius:4,color:'#fff',weight:2,fillColor:bk?ink:warn,fillOpacity:1}).addTo(HMAP)}catch(e){}}
   const lb=trLabel(g.st,g.j);if(lb){const mid=PP?rdAt(PP,.5):[(g.a[0]+g.b[0])/2,(g.a[1]+g.b[1])/2];const lm=L.marker(mid,{icon:L.divIcon({className:g.day===0?'':'hmdim',html:bbH('log mtr',trDirIc(g.mode,g.a,g.b),lb,bk?'g':'o'),iconSize:[0,0],iconAnchor:[12,12]}),zIndexOffset:300}).addTo(HMAP);HM_LB.push({m:lm,a:g.a,b:g.b,pp:PP});if(lm.on)lm.on('click',()=>mapInfo('leg',[g.i,g.j]))}
   if(UI.hmS==null)pts.push(g.a,g.b)});
- L0.slice().sort((a,b)=>b.day-a.day).forEach(x=>{const t=x.day===0,hr=x.k==='ex'&&isHt(byId(x.ref));const inner=t?(x.k==='stay'?ic('bed',12,2.4):x.k==='leg'?ic(x.icn||'route',12,2.4):x.k==='stage'?ic('pin',12,2.4):x.k==='rs'?ic('food',12,2.4):hr?ic('sign',13,2.4):String(x.no||'•')):WD[addDays(Tt,x.day).getDay()];
+ L0.slice().sort((a,b)=>b.day-a.day).forEach(x=>{const t=x.day===0,hr=x.k==='ex'&&isHt(byId(x.ref));const inner=t?(x.k==='stay'?ic('bed',12,2.4):x.k==='leg'?ic(x.icn||'route',12,2.4):x.k==='stage'?ic('pin',12,2.4):x.k==='rs'?ic('food',12,2.4):hr?ic('sign',13,2.4):x.no?String(x.no):ic(x.k==='idea'?'bulb':'pin',12,2.4)):WD[addDays(Tt,x.day).getDay()];
   const lab=(t&&x.time?x.time+' ':'')+x.lab;
   const m=L.marker(x.ll,{icon:L.divIcon({className:'',html:`<div data-k="${x.k}" class="hpn ${t?'t':'n'}${x.k==='rs'?' rs':''}${hr?' ht':''}"><b>${inner}</b><i>${esc(lab.length>30?lab.slice(0,29)+'…':lab)}</i></div>`,iconSize:[24,24],iconAnchor:[12,12]}),zIndexOffset:t?1000:400}).addTo(HMAP);
   if(m.on)m.on('click',()=>mapInfo(x.k,x.ref,{day:x.day}));pts.push(x.ll)});
@@ -17116,7 +17117,7 @@ rqBack=(f0=>function(i,k){const h=f0.apply(this,arguments);if(k!=='d')return h;
 
 // ==== 0.93_80 · Heute: Status-Symbole wie in der Route (offen = gestrichelter Kreis, gebucht = Kreis mit Haken, bezahlt = gefüllter Kreis mit Haken, ohne Buchung = Kreis mit Strich)
 dayItems=(f0=>function(){const L=f0.apply(this,arguments);try{L.forEach(x=>{if(x._c!=null&&x._j!=null){const st=S.stages[x._c];const l=st?legsOf(st)[x._j]:null;if(l){const k=rqBk(l);x.dot=`st-${k}|L:${st.id}:${x._j}`;x.s=String(x.s||'').replace(/· (gebucht|offen)$/,'· '+(k==='ohne'?'ohne Buchung':k))}}
- else if(x.ll&&x.ll.id&&/data-a="place"/.test(x.a||'')){const p=x.ll;x.dot=`st-${exSt(p)}|P:${p.id}`}})}catch(e){}return L})(dayItems);
+ else if(x.ll&&x.ll.id&&/data-a="place"/.test(x.a||'')){const p=x.ll;x.dot=exSt(p)==='ohne'?null:`st-${exSt(p)}|P:${p.id}`}})}catch(e){}return L})(dayItems);
 row=(r0=>function(o){if(o&&typeof o.dot==='string'&&o.dot.startsWith('st-')){const [k,sk]=o.dot.slice(3).split('|');o=Object.assign({},o,{dot:null,right:(o.right||'')+`<span class="rqsti">${sk&&srB(sk)||rqSt(k,20)}</span>`})}return r0.call(this,o)})(row);
 
 // ==== 0.93_85 · Neue Ausgabe (V1): Betrag mit Währung im Feld + Euro-Wert, Kategorie-Kacheln, Datum und Status je eigene Zeile,
@@ -18296,7 +18297,7 @@ function hmSet(i){UI.hmS=i==null||i===hmNowI()?null:i;UI.keepY=true;render()}
 // Ziele einer Etappe: Unterkunft, eingeplante Ausflüge mit Datum, gemerkte Restaurants mit Tag
 function hmStT(i){const st=S.stages[i];const out=[];if(!st)return out;const P=hmPref();const ll=stageLL(i);const dd=t=>{const x=pd(t);return WD[x.getDay()]+' '+fmtD(x)};
  if(st.stay&&st.stay.name){if(P.stay)out.push({k:'stay',ref:i,ll:st.stay.ll?[+st.stay.ll.lat,+st.stay.ll.lon]:ll,day:0,time:'',lab:st.stay.name})}if(!out.length)out.push({k:'stage',ref:i,ll,day:0,time:'',lab:pname(st)});
- let n=0;exOf(i).filter(x=>x.lat!=null&&(isHt(x)?P.ht:P.ex)).sort(exCmp).forEach(x=>out.push({k:'ex',ref:x.id,ll:[+x.lat,+x.lon],day:0,no:isHt(x)?'':++n,time:x.planned?dd(x.planned):'',lab:x.name}));
+ let n=0;exOf(i).filter(x=>x.lat!=null&&(isHt(x)?P.ht:P.ex)).sort(exCmp).forEach(x=>out.push({k:'ex',ref:x.id,ll:[+x.lat,+x.lon],day:0,no:dwNr(x)?dwNr(x).n+1:'',time:x.planned?dd(x.planned):'',lab:x.name}));
  if(P.rs)rsL().filter(f=>f.lat!=null&&f.day&&rsStI(f)===i).forEach(f=>out.push({k:'rs',ref:f.id,ll:[+f.lat,+f.lon],day:0,time:dd(f.day),lab:f.name}));return out.filter(x=>okLL(x.ll))}
 hmTargets=(h0=>function(){return UI.hmS!=null?hmStT(UI.hmS):h0.apply(this,arguments)})(hmTargets);
 // Strecken: Anreise kräftig, Weiterreise blasser
@@ -19094,7 +19095,7 @@ function rgTr(j,dir,a){const st=S.stages[j],L=legsOf(st),d=stagesDated()[j];cons
 function rgEx(i){const I=rqInfo(i),n=I.E.length,past=rgPast(i),fr=past?0:I.free.length;const k='x:'+S.stages[i].id,on=UI.rgO[k];const f=fr?`${fr} ${fr===1?'Tag':'Tage'} frei`:'';
  if(!n)return rgR('pin','Ausflüge',f?`noch keine · ${f}`:past?'keine':'noch keine',rgPg(i,'a'));
  const sk='X:'+S.stages[i].id,z=past?0:I.E.filter(e=>!e.x.planned||exOut(e.x,i)).length,due=[z?srY(srNb(z+' ohne Tag')):'',srPay(sk)].filter(Boolean).join(' · ');
- return `<div class="kcr">${kcRow(kcI('pin'),`${n} ${n===1?'Ausflug':'Ausflüge'}`,(f||(z?'':past?`an ${(q=>`${q} ${q===1?'Tag':'Tagen'}`)(new Set(I.E.map(e=>e.x.planned).filter(Boolean)).size)}`:'alle Tage verplant')).concat(due?(f||!z?' · ':'')+due:''),`data-a="rgDd" data-k="${k}" aria-expanded="${!!on}"`,`${srB(sk)}${tdCh(on)}`)}</div>${on?`<div class="tdsub">${I.E.map(({x})=>{const v=exSum(x);return rgR('pin',esc(x.name),[x.planned&&!exOut(x,i)||past?'':srY(x.planned?'Tag passt nicht zur Etappe':'noch ohne Tag'),srPay('P:'+x.id)||(v?eur(v):'')].filter(Boolean).join(' · '),`data-a="place" data-k="${x.id}"`,'P:'+x.id).replace(kcI('pin'),x.planned?rgDay(x.planned):kcI('pin'))}).join('')}<div class="kcr">${kcRow(kcI('cal'),'Alle Tage','planen, suchen, vorschlagen lassen',rgPg(i,'a'))}</div></div>`:''}`}
+ return `<div class="kcr">${kcRow(kcI('pin'),`${n} ${n===1?'Ausflug':'Ausflüge'}`,(f||(z?'':past?`an ${(q=>`${q} ${q===1?'Tag':'Tagen'}`)(new Set(I.E.map(e=>e.x.planned).filter(Boolean)).size)}`:'alle Tage verplant')).concat(due?(f||!z?' · ':'')+due:''),`data-a="rgDd" data-k="${k}" aria-expanded="${!!on}"`,`${srB(sk)}${tdCh(on)}`)}</div>${on?`<div class="tdsub">${fzLs(I.E.map(e=>e.x),x=>{const v=exTotal(x);return rgR('pin',esc(x.name),[x.planned&&!exOut(x,i)||past?'':srY(x.planned?'Tag passt nicht zur Etappe':'noch ohne Tag'),srPay('P:'+x.id)||(v?eur(v):'')].filter(Boolean).join(' · '),`data-a="place" data-k="${x.id}"`,'P:'+x.id).replace(kcI('pin'),x.planned?rgDay(x.planned):kcI('pin'))})}<div class="kcr">${kcRow(kcI('cal'),'Alle Tage','planen, suchen, vorschlagen lassen',rgPg(i,'a'))}</div></div>`:''}`}
 function rgCards(i){const I=rqInfo(i),{d,st}=I;const c=st.country,pv=rqPrev(i);const A=[],V=[],W=[];
  if(pv>=0||legsOf(st).length)A.push(rgTr(i,'von',pv>=0?rgPg(pv,'t'):rgPg(i,'ta')));
  if(I.EN)A.push(rgR('flag',`Einreise ${esc(country(c).name)}`,I.EN.n?`${I.EN.dn} von ${I.EN.n} erledigt`:'nichts zu erledigen',rgPg(i,'e'),'E:'+st.id));
@@ -19118,7 +19119,7 @@ const rgDay=t=>{const d=pd(t);return `<span class="kci rzdy"><b>${d.getDate()}</
 const rgExS=(p,i)=>{const w=document.createElement('div');w.innerHTML=exSub(p,i);w.querySelectorAll('.kif').forEach(e=>e.replaceWith(' (geschätzt)'));return w.textContent.replace(/\s+/g,' ').trim()};
 exDays=function(i){const d=stagesDated()[i];if(!d)return '';const E=exOf(i);const days=[];for(let k=0;k<=d.nights;k++)days.push(iso(addDays(d.from,k)));const on=E.filter(p=>p.planned&&days.includes(p.planned)).sort(exCmp),un=E.filter(p=>!on.includes(p));let fr=[];try{fr=rqInfo(i).free||[]}catch(e){}
  const row=(p,ic0)=>`<div class="kcr">${kcRow(ic0,esc(p.name),srExS(p,i),`data-a="place" data-k="${p.id}"`,`${srB('P:'+p.id)}<span class="chev">${ic('chev',16)}</span>`,'h')}</div>`;const C=(t,L,m)=>kcCard(t,tdNum(L.n),`<div class="kcrs">${L.h}</div>${m||''}`).replace('card apc kcc','card apc kcc exday');let h='';
- if(on.length)h+=C('Geplant',{n:on.length,h:on.map(p=>row(p,rgDay(p.planned))).join('')});if(un.length)h+=C('Noch ohne Tag',{n:un.length,h:un.map(p=>row(p,kcI('pin'))).join('')});
+ if(on.length)h+=C('Geplant',{n:on.length,h:fzLs(on,p=>row(p,rgDay(p.planned)))});if(un.length)h+=C('Noch ohne Tag',{n:un.length,h:un.map(p=>row(p,kcI('pin'))).join('')});
  if(fr.length){const k='f:'+S.stages[i].id,al=UI.rgO[k]||fr.length<=4;h+=C('Freie Tage',{n:fr.length,h:(al?fr:fr.slice(0,3)).map(t=>`<div class="kcr">${kcRow(rgDay(t),dl(pd(t)),'Ausflug suchen',`data-a="sgExFind" data-k="${i}"`,`<span class="chev">${ic('plus',16)}</span>`)}</div>`).join('')},al?'':`<button class="kcall p" data-a="rgFold" data-k="${k}">Alle ${fr.length} zeigen</button>`)}
  return h||kcCard('','',`<div class="kcrs"><div class="kcr">${kcRow(kcI('pin'),'Noch keine Ausflüge','oben suchen oder vorschlagen lassen','data-a="none"','')}</div></div>`)};
 // ---------- Transfer und Unterkunft: Leeres in eine Zeile ----------
@@ -20933,25 +20934,27 @@ const srIx=id=>S.stages.findIndex(s=>s.id===id);
 function srLeg(i,j){const st=S.stages[i],l=legsOf(st)[j],M=MODES[l.mode]||MODES.car;const q=SR_K[rqBk(l)];return {id:`L:${st.id}:${j}`,icn:M[0],t:`${esc(trLabel(st,j)||'Transfer')} · ${M[1]}${l.no?' '+esc(l.no):''}`,s:[l.dep?esc(l.dep)+(l.arr?' – '+esc(l.arr):''):l.arr?'an '+esc(l.arr):'',l.dur?esc(l.dur):''].filter(Boolean).join(' · ')||esc(l.airline||l.op||''),op:esc(l.op||l.airline||''),
  st:q,v:q==='g'?eurOf(l):null,est:!!l.costEst,a:`data-a="leg" data-k="${i}" data-j="${j}"`}}
 function srStay(i){const st=S.stages[i],h=st.stay||{},d=stagesDated()[i],q=h.name?SR_K[rqBk(h)]:'o';return {id:'U:'+st.id,icn:'bed',t:h.name?esc(h.name):'Noch keine Unterkunft',s:`${fmtD(d.from)} – ${fmtD(d.to)}`,st:q,v:q==='g'?eurOf(h):null,est:!!h.costEst,no:!h.name,a:`data-a="tdPg" data-k="${i}" data-p="u"`}}
-// Ausflug: Eintritt oder Tour zählt zuerst, eine gebuchte, noch unbezahlte Anfahrt bleibt als offener Betrag sichtbar
-const srExO=p=>{const E=exE(p);return !(E&&(E.status==='gebucht'||E.kind==='free'||numOf(E.cost)!=null))&&p.tt&&p.tt.status==='gebucht'?'tt':'ex'};
-function srEx(p){const E=exE(p),e1=!!E&&E.status==='gebucht'&&E.paid!==true,t1=!!p.tt&&rqBk(p.tt)==='gebucht';let q=SR_K[exSt(p)]||'x';if(q==='b'&&t1)q='g';let v=null;if(q==='g'){const V=[];if(e1)V.push(exTotal(p));if(t1)V.push(eurOf(p.tt));v=V.some(x=>x!=null)?V.reduce((a,x)=>a+(x||0),0):null}
- return {id:'P:'+p.id,icn:exI(p),t:esc(p.name),s:p.planned?dl(pd(p.planned))+(exOut(p)?' passt nicht zur Etappe':''):'noch ohne Tag',st:q,v,est:!!(E&&E.est&&e1),no:!!(E&&E.kind==='free'),od:!p.planned||exOut(p),a:`data-a="place" data-k="${p.id}"`}}
+// Ausflug: Eintritt oder Tour. Die Anfahrt ist ein eigener Eintrag (srFz)
+function srEx(p){const E=exE(p),q=SR_K[exSt(p)]||'x',v=q==='g'?exTotal(p):null;
+ return {id:'P:'+p.id,icn:exI(p),t:esc(p.name),s:p.planned?dl(pd(p.planned))+(exOut(p)?' passt nicht zur Etappe':''):'noch ohne Tag',st:q,v,est:!!(E&&E.est),no:!!(E&&E.kind==='free'),od:!p.planned||exOut(p),a:`data-a="place" data-k="${p.id}"`}}
+// Anfahrt zu einem oder mehreren Zielen
+function srFz(R){const q=SR_K[rqBk(R.t)];return {id:'F:'+R.l.id,icn:(TOUR_MODES[R.t.mode]||TOUR_MODES.car)[0],t:esc(fzLab(R.t)),s:esc(R.L.map(p=>DW_NAME(p.name)).join(', ')),st:q,v:q==='g'?eurOf(R.t):null,est:!!R.t.costEst,a:`data-a="dwF" data-k="${R.l.id}"`}}
 const srTask=o=>({id:'C:'+o.id,icn:'flag',t:esc(o.t),s:'',st:o.done?'b':'o',v:null,one:1});
 // ---------- Alles zu einem Schlüssel ----------
 function srGet(key){const m=/^([A-Z]):(.*)$/.exec(key||'');if(!m)return null;const k=m[1];let id=m[2],j=0;if(k==='L'){const q=id.lastIndexOf(':');j=+id.slice(q+1);id=id.slice(0,q)}
  if(k==='P'){const p=byId(id);if(!p)return null;const i=exStageIdx(p),r=srEx(p);return srEnd({k,i,t:r.t,m:[r.od&&!(i>=0&&rgPast(i))?srY(exOut(p,i)?r.s:'noch ohne Tag'):r.s],G:[{t:exWT(p),R:[r]}]})}
- const i=srIx(id);if(i<0)return null;const st=S.stages[i],d=stagesDated()[i];
+ if(k==='F'){const p=byId(id),R=p&&fzRd(p);if(!R)return null;const r=srFz(R);return srEnd({k,i:exStageIdx(p),t:r.t,m:[r.s],G:[{t:'Anfahrt',R:[r]}]})}
+ const i=srIx(id);if(i<0)return null;const st=S.stages[i],d=stagesDated()[i],fz=()=>{const R=fzList(i).map(srFz);return R.length?[{t:R.length>1?'Anfahrten':'Anfahrt',R}]:[]};
  const legs=x=>legsOf(S.stages[x]).map((l,n)=>srLeg(x,n)),lab=x=>String(trLabel(S.stages[x],0)||'').replace(/\.\d+$/,''),ex=()=>exOf(i).filter(p=>!isHt(p)).sort(exCmp).map(srEx),hts=x=>{const R=htIn(x).filter(o=>exSt(o.p)!=='ohne').map(o=>srEx(o.p));return R.length?[{t:'Halte',R}]:[]};
  if(k==='T'||k==='W'){const R=legs(i),L=legsOf(st),pv=rqPrev(i);if(!R.length)return null;let I={};try{I=trInfo(d,null,0)}catch(e){}return srEnd({k,i,t:`${rgModes(L)} ${k==='W'?'nach '+esc(pname(st)):'von '+esc(pv>=0?pname(S.stages[pv]):I.from||'zu Hause')}`,m:[esc(lab(i))],G:[{t:R.length>1?'Teiltransfers':'Transfer',R}]})}
  if(k==='Z'){const n=htIn(i).length,H=hts(i);return H.length?srEnd({k,i,t:htN(n),m:[`auf der Fahrt nach ${esc(pname(st))}`],G:H}):null}
  if(k==='L'){if(!legsOf(st)[j])return null;const r=srLeg(i,j);return srEnd({k,i,t:r.t,m:[esc(pname(st))],G:[{t:'Transfer',R:[r]}]})}
  if(k==='U'){if(!d.nights)return null;const r=srStay(i);return srEnd({k,i,t:r.no?'Unterkunft':r.t,m:[r.no?esc(pname(st)):nN(d.nights)],G:[{t:'Unterkunft',R:[r]}]})}
- if(k==='X'){const R=ex();return R.length?srEnd({k,i,t:`${R.length} ${R.length===1?'Ausflug':'Ausflüge'}`,m:[esc(pname(st))],G:[{t:'Ausflüge',R}]}):null}
+ if(k==='X'){const R=ex();return R.length?srEnd({k,i,t:`${R.length} ${R.length===1?'Ausflug':'Ausflüge'}`,m:[esc(pname(st))],G:[{t:'Ausflüge',R},...fz()]}):null}
  const task=()=>tdTasks().filter(o=>o.c===st.country).map(srTask);
  if(k==='E'){const R=task();return srEnd({k,i,t:`Einreise ${esc(country(st.country).name)}`,m:[],one:1,G:[{t:'Vor der Einreise',one:1,R}]})}
  if(k==='S'){const G=[],nx=rqNext(i);if(rgPast(i))return null;if(rqPrev(i)<0){const R=legs(i);if(R.length)G.push({t:'Anreise',R},...hts(i))}let en=null;try{en=rqInfo(i).EN}catch(e){}if(en){const R=task();if(R.length)G.push({t:'Einreise',one:1,R})}
-  if(d.nights)G.push({t:'Unterkunft',R:[srStay(i)]});const X=ex();if(X.length)G.push({t:'Ausflüge',R:X});if(nx>=0){const R=legs(nx);if(R.length)G.push({t:'Weiter nach '+esc(pname(S.stages[nx])),R},...hts(nx))}
+  if(d.nights)G.push({t:'Unterkunft',R:[srStay(i)]});const X=ex();if(X.length)G.push({t:'Ausflüge',R:X},...fz());if(nx>=0){const R=legs(nx);if(R.length)G.push({t:'Weiter nach '+esc(pname(S.stages[nx])),R},...hts(nx))}
   return srEnd({k,i,t:esc(pname(st)),m:['Etappe '+stageNo()[st.id]],sum:1,G})}
  return null}
 // Vergangenes ist nie offen. Bei der ganzen Etappe zählt nur, was gebucht oder erledigt werden kann
@@ -20962,11 +20965,12 @@ function srDue(R){const g=R.filter(r=>r.st==='g');if(!g.length)return '';const v
 const srY=t=>t?`<span class="srp">${t}</span>`:'';
 function srPay(key){try{const D=srGet(key);return D&&!D.past?srY(srDue(D.R)):''}catch(e){return ''}}
 const SR_B={x:'ohne Buchung',o:'noch nicht gebucht',g:'gebucht',b:'gebucht und bezahlt'};
-function srSum(D){if(D.k==='P'&&!D.past)return SR_B[D.R[0].st];if(D.k==='X'&&!D.past){const B=D.R.map(r=>r.st).filter(q=>q!=='x'),n=B.length,f=B.filter(q=>q!=='o').length,z=D.R.filter(r=>r.od).length;return [n?n===1&&D.R.length>1?f?'1 gebucht':'1 noch nicht gebucht':f<n?`${f} von ${n} gebucht`:n===1?SR_B[B[0]]:B.includes('g')?'alle gebucht':'alle gebucht und bezahlt':'ohne Buchung',z?srY(srNb(z+' ohne Tag')):''].filter(Boolean).join(' · ')}
+function srSum(D){if((D.k==='P'||D.k==='F')&&!D.past)return SR_B[D.R[0].st];if(D.k==='X'&&!D.past){const B=D.R.map(r=>r.st).filter(q=>q!=='x'),n=B.length,f=B.filter(q=>q!=='o').length,z=D.R.filter(r=>r.od).length;return [n?n===1&&D.R.length>1?f?'1 gebucht':'1 noch nicht gebucht':f<n?`${f} von ${n} gebucht`:n===1?SR_B[B[0]]:B.includes('g')?'alle gebucht':'alle gebucht und bezahlt':'ohne Buchung',z?srY(srNb(z+' ohne Tag')):''].filter(Boolean).join(' · ')}
  const B=D.L.filter(q=>q!=='x'),n=B.length,f=B.filter(q=>q!=='o').length;if(!D.R.length)return 'nichts zu erledigen';if(!n)return D.past&&D.R.some(r=>r.st==='o')?'vorbei':'ohne Buchung';
  if(D.one||D.sum)return f===n?B.includes('g')?'alles gebucht':'alles erledigt':`${f} von ${n} erledigt`;if(n===1&&D.R.length>1&&!D.past)return f?'1 gebucht':'1 noch nicht gebucht';if(n===1)return B[0]==='o'?'noch nicht gebucht':B[0]==='g'?'gebucht':'gebucht und bezahlt';return f<n?`${f} von ${n} gebucht`:B.includes('g')?'alle gebucht':'alle gebucht und bezahlt'}
 // Ring in einer Zeile. Die Fläche zum Antippen ist 44 px groß, der Rest der Zeile öffnet wie bisher
-function srB(key){try{const D=srGet(key);if(!D||!D.L.length)return '';const u=D.past?'':srDue(D.R);return `<span class="rqsi srb" role="button" data-a="srO" data-k="${esc(key)}" aria-label="Status: ${srSum(D).replace(/<[^>]+>/g,'')}${D.k==='P'&&D.R[0].od&&!D.past?', noch ohne Tag':''}${u?', '+u:''}">${srRing(D.L,20)}</span>`}catch(e){console.warn('Status',e);return ''}}
+// Ausflüge und Anfahrten: nur wenn es etwas zu buchen gibt oder der Tag fehlt
+function srB(key){try{const D=srGet(key);if(!D||!D.L.length||'PXF'.includes(D.k)&&D.L.every(q=>q==='x'))return '';const u=D.past?'':srDue(D.R);return `<span class="rqsi srb" role="button" data-a="srO" data-k="${esc(key)}" aria-label="Status: ${srSum(D).replace(/<[^>]+>/g,'')}${D.k==='P'&&D.R[0].od&&!D.past?', noch ohne Tag':''}${u?', '+u:''}">${srRing(D.L,20)}</span>`}catch(e){console.warn('Status',e);return ''}}
 // Ausflug, Zeile 2: der Preis wird zum offenen Betrag, solange er nicht bezahlt ist
 function srExS(p,i){const s=rgExS(p,i);let r;try{if(rgPast(i))return esc(s);r=srEx(p)}catch(e){return esc(s)}const u=srDue([r]);if(!u)return esc(s);const E=exE(p),a=E&&E.status==='gebucht'&&E.paid!==true?exAmt(E):'';const at=a&&s.includes(a)?a:'';
  if(at){const q=s.indexOf(at);return esc(s.slice(0,q))+srY(u)+esc(s.slice(q+at.length).replace(/^ \(geschätzt\)/,''))}
@@ -20992,15 +20996,15 @@ shSize=(f0=>function(){const r=f0.apply(this,arguments);try{const s=$('#sheet');
 // Seite dahinter und offenes Fenster neu zeichnen, die Stelle bleibt
 function srRef(){const re=sheetOpen()?UI.shRe:null;UI.keepY=true;render();if(!re||!sheetOpen())return;if(document.querySelector('#sheet .rqpgm'))rqRefresh();else{const e=document.querySelector('#sheet .shs'),y=e?e.scrollTop:0;rsReopen(re.f,re.a);const n=document.querySelector('#sheet .shs');if(n&&y)n.scrollTop=y}}
 function srTog(id,f){const k=id[0];let q=id.slice(2),j=0;if(k==='L'){const z=q.lastIndexOf(':');j=+q.slice(z+1);q=q.slice(0,z)}
- const at=()=>{if(k==='P')return byId(q);const i=srIx(q);return i<0?null:k==='U'?S.stages[i].stay:legsOf(S.stages[i])[j]};
+ const at=()=>{if(k==='P')return byId(q);if(k==='F')return (byId(q)||{}).tt;const i=srIx(q);return i<0?null:k==='U'?S.stages[i].stay:legsOf(S.stages[i])[j]};
  let msg='',old,back;(UI.srTch=UI.srTch||{})[id]=1;
  if(k==='C'){const o=tdAll().find(y=>y.id===q);if(!o)return;old=JSON.stringify(S.chk||{});S.chk=S.chk||{};if(o.done){delete S.chk[q];o.dup.forEach(d=>delete S.chk[d.id])}else S.chk[q]=true;msg=o.done?'Wieder offen.':'Als erledigt markiert.';back=()=>{S.chk=JSON.parse(old)}}
  else{const o=at();if(!o)return;let L=[o];
-  if(k==='P'){old=JSON.stringify([o.ex||null,o.tt||null]);back=()=>{const p=at();if(!p)return;['ex','tt'].forEach((n,x)=>{const v=JSON.parse(old)[x];if(v)p[n]=v;else delete p[n]})};const w=srExO(o);if(w==='ex')o.ex=Object.assign({kind:'entry'},o.ex||{});L=f==='paid'?[o.ex,o.tt].filter(x=>x&&x.status==='gebucht'):[o[w]]}
+  if(k==='P'){old=JSON.stringify([o.ex||null,o.tt||null]);back=()=>{const p=at();if(!p)return;['ex','tt'].forEach((n,x)=>{const v=JSON.parse(old)[x];if(v)p[n]=v;else delete p[n]})};o.ex=Object.assign({kind:'entry'},o.ex||{});L=[o.ex]}
   else{old=JSON.stringify(o);back=()=>{const x=at();if(!x)return;Object.keys(x).forEach(n=>delete x[n]);Object.assign(x,JSON.parse(old))}}
   if(f==='status'){const on=L[0].status!=='gebucht';L.forEach(x=>{x.status=on?'gebucht':'offen';if(k==='P'&&!on)delete x.paid;else if(!on||x.paid==null)x.paid=false;if(on&&k==='L'){delete x.rw;delete x.redo}});msg=on?'Als gebucht markiert.':'Wieder offen.'}
   else{const on=!L.every(x=>x.paid===true);L.forEach(x=>{x.paid=on});msg=on?'Als bezahlt markiert.':'Als nicht bezahlt markiert.'}
-  L.forEach(x=>{if(k!=='P'||x===o.tt)fixRate(x);if(k==='L')delete x.auto})}
+  L.forEach(x=>{if(k!=='P')fixRate(x);if(k==='L')delete x.auto})}
  save();srRef();UI.undo=()=>{back();save();srRef()};toast(`${msg} <button class="tb" data-a="undo">Rückgängig</button>`,5000)}
 Object.assign(window.KIA,{srO:el=>srOpen(el.dataset.k),srT:el=>srTog(el.dataset.k,el.dataset.f),srD:el=>srSetD(el.dataset.k,el.dataset.d),srN:()=>toast('Erst als gebucht markieren, dann als bezahlt.',2500)});
 // Tage: dieselben Ringe in den Zeilen der einzelnen Tage
@@ -21053,7 +21057,7 @@ function vlStart(i){const t=iso(today()),S0=VL.S;if(onTrip()){const k=S0.findInd
 // ---------- Inhalt einer Karte ----------
 const vlR=(icn,t,s,a,right,cls)=>`<div class="kcr">${kcRow(kcI(icn,cls||''),t,s,a||'data-a="none"',right==null?(a?`<span class="chev">${ic('chev',16)}</span>`:''):right,'h')}</div>`;
 const vlCh=k=>`${srB(k)}<span class="chev">${ic('chev',16)}</span>`;
-const vlEx=(p,i,un)=>vlR('pin',esc(p.name),[un?srY(p.planned?`${dl(pd(p.planned))} passt nicht zur Etappe`:'noch ohne Tag'):p.time?esc(p.time):'',un?'':esc(exWay(p,i)),srPay('P:'+p.id)].filter(Boolean).join(' · '),`data-a="place" data-k="${p.id}"`,vlCh('P:'+p.id),'oiex');
+const vlEx=(p,i,un)=>vlR('pin',esc(p.name),[un?srY(p.planned?`${dl(pd(p.planned))} passt nicht zur Etappe`:'noch ohne Tag'):p.time?esc(p.time):'',un?'':esc(dwWay(p,i)),srPay('P:'+p.id)].filter(Boolean).join(' · '),`data-a="place" data-k="${p.id}"`,vlCh('P:'+p.id),'oiex');
 const vlRs=f=>vlR('food',esc(f.name),[f.meal&&RS_MEAL[f.meal]?RS_MEAL[f.meal][1]:'Restaurant',f.gR!=null?`★ ${r1(f.gR)}`:''].filter(Boolean).join(' · '),`data-a="rsDet" data-k="${esc(f.id)}"`,null,'oirs');
 function vlIdeas(i){const a=stageLL(i);if(!okLL(a))return [];const A={lat:a[0],lon:a[1]},m=mapPref().min||0;return S.places.filter(p=>p.country!=='_ext'&&pState(p)==='Idee'&&p.lat!=null&&(!m||p.gRating!=null&&p.gRating>=m)).map(p=>({p,km:hav(A,p)})).filter(o=>o.km<45).sort((x,y)=>(y.p.gRating||0)-(x.p.gRating||0)||x.km-y.km)}
 function vlCard(k){const s=VL.S[k],D=stagesDated();if(!s)return '';let sub='',t='',R='';
@@ -21070,7 +21074,7 @@ function vlCard(k){const s=VL.S[k],D=stagesDated();if(!s)return '';let sub='',t=
    let en=null;try{en=rqInfo(i).EN}catch(e){}if(en&&en.n)R+=vlR('flag',`Einreise ${esc(country(st.country).name)}`,`${en.dn} von ${en.n} erledigt`,`data-a="tdPg" data-k="${i}" data-p="e"`,vlCh('E:'+st.id));
    if(d.nights){const y=st.stay||{};R+=vlR('bed',y.name?esc(y.name):rgPast(i)?'Unterkunft':'Noch keine Unterkunft',[nN(d.nights),y.name&&y.cin?'Check-in ab '+esc(y.cin):'',y.name?srPay('U:'+st.id):''].filter(Boolean).join(' · '),`data-a="tdPg" data-k="${i}" data-p="u"`,vlCh('U:'+st.id))}
    R+=dwRows(i,s.ex)+s.rs.map(vlRs).join('')+s.un.map(p=>vlEx(p,i,1)).join('')}
-  else if(s.t==='d'){const n=s.ex.length;t=n===1&&!s.rs.length?esc(s.ex[0].name):n?`${n} ${n===1?'Ausflug':'Ausflüge'}${s.rs.length?' und Essen':''}`:'Essen gehen';sub=[dl(s.a),esc(pname(st)),n>1?dwSum(dwPlan(i,s.ex[0].planned)):''].filter(Boolean).join(' · ');R=dwRows(i,s.ex)+s.rs.map(vlRs).join('')}
+  else if(s.t==='d'){const n=s.ex.length;t=n===1&&!s.rs.length?esc(s.ex[0].name):n?`${n} ${n===1?'Ausflug':'Ausflüge'}${s.rs.length?' und Essen':''}`:'Essen gehen';sub=[dl(s.a),esc(pname(st)),n?dwSum(dwPlan(i,s.ex[0].planned,s.ex)):''].filter(Boolean).join(' · ');R=dwRows(i,s.ex,1)+s.rs.map(vlRs).join('')}
   else{const n=vlDif(s.a,s.b)+1,past=iso(s.b)<iso(today());t=n===1?`Freier Tag in ${esc(pname(st))}`:`${n} freie Tage in ${esc(pname(st))}`;sub=n===1?dl(s.a):`${dl(s.a)} – ${dl(s.b)}`;R=s.un.map(p=>vlEx(p,i,1)).join('');const J=past?[]:vlIdeas(i),op=VL.id===k;
    R+=(op?J.slice(0,20):J.slice(0,2)).map(o=>vlR('bulb',esc(o.p.name),['Idee',o.p.gRating!=null?`★ ${r1(o.p.gRating)}`:'',`${o.km<10?String(Math.round(o.km*10)/10).replace('.',','):Math.round(o.km)} km`].filter(Boolean).join(' · '),`data-a="place" data-k="${o.p.id}"`,null,'vlid')).join('');
    if(J.length>2)R+=`<div class="kcr">${kcRow(kcI('list'),op?'Weniger Ideen':`${J.length-2} weitere Ideen`,'in der Nähe, auch auf der Karte',`data-a="vlId" data-k="${k}" aria-expanded="${op}"`,tdCh(op),'h')}</div>`;
@@ -21108,7 +21112,7 @@ const vlNet=()=>navigator.onLine!==false&&Date.now()>=RD_BACK;
 const vlQ=(a,b)=>vlNet()&&RDQ.has(rgKey(a,b));
 function vlNeed(){const s=vlCur();if(!s||s.t==='o')return [];if(s.t==='t')return vlGeo(s.i).filter(g=>g.w);if(s.t==='d')return vlWays(s).filter(g=>g.w);return []}
 function vlFirst(){const K=vlNeed().map(g=>rgKey(g.a,g.b)).filter(k=>RDQ.has(k));if(!K.length)return;const E=[...RDQ.entries()],S0=new Set(K);RDQ.clear();E.filter(x=>S0.has(x[0])).concat(E.filter(x=>!S0.has(x[0]))).forEach(x=>RDQ.set(x[0],x[1]));if(!RD_RUN){clearTimeout(RD_T);RD_T=setTimeout(rdPump,40)}}
-// Ausflüge des Tages: Rundweg oder hin und zurück, siehe Tagesweg
+// Ausflüge des Tages: nur eingetragene Anfahrten
 function vlWays(s){return dwWays(s)}
 function vlClear(){cancelAnimationFrame(VL.an);VL.an=0;vlMids(0);VL.lg.forEach(x=>{try{x.remove()}catch(e){}});VL.lg=[];VL.dx=[];VL.now=null}
 // Gefahren: dünn und durchgezogen · jetzt: kräftig mit Rand · später oder noch nicht geladen: gepunktet
@@ -21116,7 +21120,7 @@ function vlPaint(f){if(!vlOn()||!window.L||!MAP)return;vlClear();VL.pend=!!vlNee
  const add=(p,o,ref)=>{const x=L.polyline(p,Object.assign({lineCap:'round',lineJoin:'round',interactive:!!ref},o)).addTo(MAP);if(ref&&x.on)x.on('click',e=>{try{L.DomEvent.stop(e)}catch(_){}vlStop();mapInfo('leg',ref)});VL.lg.push(x);return x};
  mklScope().forEach(d=>{const i=d.i,now=!ov&&s.t==='t'&&s.i===i;if(rqPrev(i)<0&&!now)return;const G=vlGeo(i),done=ov||i<s.i||i===s.i&&s.t!=='t',far=!ov&&!now;G.forEach(g=>{const fl=g.mode==='flight';if(done&&!now&&!g.w){if(!far)add(g.p,{color:rim,weight:fl?4:5.500,opacity:.55});add(g.p,{color:acc,weight:fl?1.800:2.800,opacity:far?.55:.85,dashArray:fl?'6 6':g.air?'1 7':null},[i,g.j])}else add(g.p,{color:done&&!now?acc:rest,weight:2.200,opacity:done&&!now?.5:.75,dashArray:'1 6'},now?null:[i,g.j])});
   if(now&&!G.some(g=>g.w)){VL.now={i,G:G.map(g=>{const q=Math.cos((g.p[0]||[0])[0]*Math.PI/180),C=[0];for(let n=1;n<g.p.length;n++)C.push(C[n-1]+Math.hypot(g.p[n][0]-g.p[n-1][0],(g.p[n][1]-g.p[n-1][1])*q));return Object.assign({C,len:C[C.length-1]},g)})};const W=VL.now.G,sum=W.reduce((a,g)=>a+g.len,0)||1;W.forEach(g=>{g.wt=Math.max(g.len,sum*.12);const fl=g.mode==='flight';g.l1=add([],{color:rim,weight:fl?7:9.500,opacity:.9});g.l2=add([],{color:acc,weight:fl?3.200:g.air?4:5.500,opacity:1,dashArray:fl?'9 8':g.air?'1 9':g.mode==='boat'?'12 8':null},[i,g.j]);if(g.mode==='train')g.l3=add([],{color:rim,weight:1.800,opacity:1,dashArray:'6 7',lineCap:'butt'})});vlProg(f==null?1:f)}});
- if(!ov&&s.t==='d')vlWays(s).forEach(g=>{const a=g.w?null:add(g.p,{color:rim,weight:g.real?7.500:6,opacity:.85});const x=add(g.p,{color:acc,weight:g.w?2.200:g.real?4:3,opacity:g.w?.5:1,dashArray:g.w?'1 6':g.real?null:'1 8',interactive:true});if(x.on)x.on('click',()=>{vlStop();mapInfo('ex',g.id)});if(!g.w)VL.dx.push({g,L:[a,x,g.mode==='train'?add(g.p,{color:rim,weight:1.500,opacity:1,dashArray:'6 7',lineCap:'butt'}):null].filter(Boolean)})});
+ if(!ov&&s.t==='d')vlWays(s).forEach(g=>{const a=g.w?null:add(g.p,{color:rim,weight:g.real?7.500:6,opacity:.85});const x=add(g.p,{color:acc,weight:g.w?2.200:g.real?4:3,opacity:g.w?.5:1,dashArray:g.w?'1 6':g.real?g.op?'11 10':null:'1 8',interactive:true});if(x.on)x.on('click',()=>{vlStop();mapInfo('ex',g.id)});if(!g.w)VL.dx.push({g,L:[a,x,g.mode==='train'?add(g.p,{color:rim,weight:1.500,opacity:1,dashArray:'6 7',lineCap:'butt'}):null].filter(Boolean)})});
  vlPins();vlShow()}
 // Richtung wie auf der normalen Karte: Flugzeug gedreht, Auto und Boot gespiegelt, kleiner Pfeil am Rand
 function vlDir(m,a,b,n){let t=0;try{t=trAng(a,b)}catch(e){}if(!isFinite(t))t=0;const tf=m==='flight'?`rotate(${Math.round(t+45)}deg)`:DIR_FLIP.has(m||'car')&&Math.abs(t)>90?'scaleX(-1)':'';return `<span class="mic"${tf?` style="transform:${tf}"`:''}>${ic((MODES[m]||TOUR_MODES[m]||MODES.car)[0],n||16,2.2)}</span><i class="dirp" style="transform:rotate(${Math.round(t)}deg)"></i>`}
@@ -21162,7 +21166,7 @@ function vlMark(){if(!vlOn()||!MAP||!MAP.eachLayer)return;const s=vlCur();try{ma
 // die eigene Marke der Unterkunft ersetzt das Bett der normalen Karte
 function vlBed(){const s=vlCur();if(!VL.bed||!s||!MAP)return;(MAP.__sty||[]).forEach(o=>{const e=o.m.getElement&&o.m.getElement();if(e&&o.is.includes(s.i))e.style.display='none'})}
 // Namen rechts oder links, je nachdem, wo Platz ist
-function vlSide(B,opt){const W=innerWidth>=860?innerWidth-440:innerWidth-60,R=B.map(b=>b.querySelector('.c').getBoundingClientRect()),X=[],Q=[...document.querySelectorAll('#map .bb .c')].filter(c=>c.offsetWidth&&!B.includes(c.closest('.bb'))).map(c=>c.getBoundingClientRect()),hit=(a,b)=>a.left<b.right-2&&b.left<a.right-2&&a.top<b.bottom-2&&b.top<a.bottom-2;B.forEach((b,n)=>{const x=b.querySelector('.xl');if(!x)return;const sc=()=>{const r=x.getBoundingClientRect();return (r.right>W?3:0)+(r.left<4?3:0)+X.filter(q=>hit(r,q)).length*2+R.filter((q,m)=>m!==n&&hit(r,q)).length+(Q.some(q=>hit(r,q))?.5:0)};b.classList.remove('lf','vlnl');let a=sc();if(a){b.classList.add('lf');const z=sc();if(z>=a)b.classList.remove('lf');else a=z}if(a>1&&opt&&opt.includes(b)){b.classList.add('vlnl');return}X.push(x.getBoundingClientRect())});vlUnter(B)}
+function vlSide(B,opt){const W=innerWidth>=860?innerWidth-440:innerWidth-60,R=B.map(b=>b.querySelector('.c').getBoundingClientRect()),X=[],Q=[...document.querySelectorAll('#map .bb .c')].filter(c=>c.offsetWidth&&!B.includes(c.closest('.bb'))).map(c=>c.getBoundingClientRect()),hit=(a,b)=>a.left<b.right-2&&b.left<a.right-2&&a.top<b.bottom-2&&b.top<a.bottom-2;B.forEach(b=>{const e=b.querySelector('.xl .nm');if(e&&e.textContent.includes('('))e.textContent=DW_NAME(e.textContent)});B.forEach((b,n)=>{const x=b.querySelector('.xl');if(!x)return;const sc=()=>{const r=x.getBoundingClientRect();return (r.right>W?3:0)+(r.left<4?3:0)+X.filter(q=>hit(r,q)).length*2+R.filter((q,m)=>m!==n&&hit(r,q)).length+(Q.some(q=>hit(r,q))?.5:0)};b.classList.remove('lf','vlnl');let a=sc();if(a){b.classList.add('lf');const z=sc();if(z>=a)b.classList.remove('lf');else a=z}if(a>1&&opt&&opt.includes(b)){b.classList.add('vlnl');return}X.push(x.getBoundingClientRect())});vlUnter(B)}
 function vlUnter(B){const s=vlCur(),b=B.find(e=>e.classList.contains('vlho')&&e.classList.contains('to')),x=b&&b.querySelector('.xl');if(!x||!s||s.t!=='t'||!x.offsetWidth)return;b.classList.remove('dn');const mb=MAP.getContainer().getBoundingClientRect(),P=[];vlGeo(s.i).slice(-2).forEach(g=>{for(let t=0;t<=1;t+=.05){const p=MAP.latLngToContainerPoint(rdAt(g.p,t));P.push([p.x+mb.left,p.y+mb.top])}});const n=()=>{const r=x.getBoundingClientRect();return P.filter(p=>p[0]>r.left&&p[0]<r.right&&p[1]>r.top-3&&p[1]<r.bottom+3).length};const a=n();if(a<2)return;b.classList.add('dn');const pn=document.querySelector('.vlp'),r=x.getBoundingClientRect(),w=innerWidth>=860;if(n()>=a||(!w&&pn&&r.bottom>pn.getBoundingClientRect().top-4)){b.classList.remove('dn');return}document.querySelectorAll('#map .bb.vldm').forEach(e=>{const q=e.getBoundingClientRect();if(q.left<r.right&&q.right>r.left&&q.top<r.bottom&&q.bottom>r.top)e.classList.add('vlhid')})}
 // Überblick: übereinanderliegende Nummern werden zu einer Marke zusammengefasst
 function vlGrp(){const G=MAP.__stg||[],no=stageNo(),px=o=>MAP.latLngToContainerPoint(o.m.getLatLng()),A=[];G.forEach(o=>{const q=px(o),g=A.find(g=>Math.hypot(g.x-q.x,g.y-q.y)<34);if(g){g.L.push(o);const n=g.L.length;g.x+=(q.x-g.x)/n;g.y+=(q.y-g.y)/n}else A.push({L:[o],x:q.x,y:q.y})});const nm=mklScope().length<=9,B=[];
@@ -21421,7 +21425,7 @@ function zhTake(i,j,N){const l=zhLeg(i,j),V=l&&l.zv;if(!V)return;const u=htSnap(
 legRows=(f0=>function(i,j){const R=f0.apply(this,arguments);try{const l=zhLeg(i,j);if(l&&l.mode!=='flight'&&R&&Array.isArray(R.fahrt)){const A=zhL(l);const g=A.length&&zhSeg(i,j),V=g&&zhVia(i,j,{a:g.a,b:g.b,mode:g.mode,guess:g.guess},zhPathOf(g));if(V&&V.ok){const k=R.fahrt.findIndex(x=>typeof x==='string'&&x.includes('rdrow'));if(k>=0)R.fahrt[k]=`<div class="sggr rdrow"><span class="k">Strecke über Halte</span><span class="v">${rdTxt(V.I)}${V.I.t?' Fahrzeit':''}</span></div>`}R.fahrt.push(apRow('sign','Halte',A.length?esc(zhTxt(l)):l.mode==='train'||l.mode==='bus'||l.mode==='boat'?'Haltestellen und Pausen unterwegs':'Pausen und schöne Orte unterwegs',`data-a="zhOpen" data-i="${i}" data-j="${j}"`,A.length?'zhi on':'zhi'))}}catch(e){console.warn('Halte',e)}return R})(legRows);
 lgFns=(f0=>function(st,i,j,l){const F=f0.apply(this,arguments);try{const A=zhL(l).filter(s=>s.lat!=null);if(A.length&&(!l.mode||l.mode==='car')){const m=F.find(x=>x&&x.href&&/maps\/dir/.test(x.href));if(m)m.href+='&travelmode=driving&waypoints='+encodeURIComponent(A.slice(0,9).map(s=>s.lat+','+s.lon).join('|'))}}catch(e){}return F})(lgFns);
 // ---------- Verlauf: Halte im Fahrtag und auf der Karte ----------
-vlCard=(f0=>function(k){let h=f0.apply(this,arguments);try{const s=VL.S[k];if(s){const Z=(s.t==='t'?legsOf(S.stages[s.i]).map((l,j)=>[s.i,j,l,`data-a="leg" data-k="${s.i}" data-j="${j}"`]):[]).concat([...(s.pre||[]),...(s.ex||[])].filter(p=>p.tt).map(p=>['P',p.id,p.tt,`data-a="place" data-k="${p.id}"`]));Z.forEach(([i,j,l,a])=>{if(!zhL(l).length)return;const p=h.indexOf(a);if(p<0)return;const e=h.indexOf('</button></div>',p);if(e<0)return;const at=e+15;h=h.slice(0,at)+`<div class="kcr zhv" role="button" data-a="zhOpen" data-i="${i}" data-j="${j}" aria-label="Halte öffnen">${zhRows(i,j)}</div>`+h.slice(at)})}}catch(e){console.warn('Halte',e)}return h})(vlCard);
+vlCard=(f0=>function(k){let h=f0.apply(this,arguments);try{const s=VL.S[k];if(s){const Z=(s.t==='t'?legsOf(S.stages[s.i]).map((l,j)=>[s.i,j,l,`data-a="leg" data-k="${s.i}" data-j="${j}"`]):[]).concat([...(s.pre||[]),...(s.ex||[])].filter(p=>p.tt).map(p=>['P',p.id,p.tt,`data-a="dwF" data-k="${p.id}"`]));Z.forEach(([i,j,l,a])=>{if(!zhL(l).length)return;const p=h.indexOf(a);if(p<0)return;const e=h.indexOf('</button></div>',p);if(e<0)return;const at=e+15;h=h.slice(0,at)+`<div class="kcr zhv" role="button" data-a="zhOpen" data-i="${i}" data-j="${j}" aria-label="Halte öffnen">${zhRows(i,j)}</div>`+h.slice(at)})}}catch(e){console.warn('Halte',e)}return h})(vlCard);
 // Liegt ein Halt neben der direkten Straße, führt die Strecke über die Halte: Stück für Stück geladen, wie jede andere Straße auch
 function zhVia(i,j,g,base){const A=zhL(zhLeg(i,j)).filter(s=>s.lat!=null);if(!A.length||!RD_GROUND(g.mode)||g.guess)return null;if(base&&A.every(s=>zhOn(base,[s.lat,s.lon]).km<3))return null;
  const Q=[g.a,...A.map(s=>[s.lat,s.lon]),g.b],K=[];let p=[g.a],w=false,miss=false,km=0,t=0;for(let n=1;n<Q.length;n++){const a=Q[n-1],b=Q[n];if(cnKm(a,b)<1.5){p.push(b);km+=cnKm(a,b);continue}const h=rdPath(a,b,g.mode),I=rdInfo(a,b,g.mode);if(!h){K.push(rgKey(a,b));if(vlQ(a,b))w=true;else miss=true;p.push(b);continue}p=p.concat(h);if(I){km+=I.km||0;t+=I.t||0}}
@@ -21431,9 +21435,9 @@ vlGeo=(f0=>function(i){const G=f0.apply(this,arguments);G.forEach(g=>{try{if(g.m
   if(V&&V.ok){g.p=V.p.length>900?V.p.filter((x,n)=>n%Math.ceil(V.p.length/900)===0||n===V.p.length-1):V.p;g.I=V.I;g.real=true;g.w=false;g.air=false}else if(V&&V.w){g.w=true;g.vk=V.K}else if(!g.real&&!g.w)g.p=[g.a,...A.map(s=>[s.lat,s.lon]),g.b]}catch(e){}});return G})(vlGeo);
 vlFirst=(f0=>function(){f0.apply(this,arguments);try{const K=vlNeed().flatMap(g=>g.vk||[]).filter(k=>RDQ.has(k));if(!K.length)return;const E=K.map(k=>[k,RDQ.get(k)]),R=[...RDQ.entries()].filter(x=>!K.includes(x[0]));RDQ.clear();E.concat(R).forEach(x=>RDQ.set(x[0],x[1]));if(!RD_RUN){clearTimeout(RD_T);RD_T=setTimeout(rdPump,40)}}catch(e){}})(vlFirst);
 // Anfahrt zum Ausflug: Weg über die Halte
-vlWays=(f0=>function(s){const W=f0.apply(this,arguments);W.forEach(g=>{try{const p=byId(g.id),A=zhL(p&&p.tt).filter(x=>x.lat!=null);if(!A.length)return;const V=zhVia('P',g.id,{a:g.a,b:g.b,mode:g.mode==='train'?'train':g.mode==='boat'?'boat':'car'},g.real?g.p:null);if(V&&V.ok){g.p=V.p;g.real=true;g.w=false}else if(V&&V.w){g.w=true;g.vk=V.K}else if(!g.real&&!g.w)g.p=[g.a,...A.map(x=>[x.lat,x.lon]),g.b]}catch(e){}});return W})(vlWays);
+vlWays=(f0=>function(s){const W=f0.apply(this,arguments);W.forEach(g=>{try{if(!g.first)return;const p=byId(g.id),A=zhL(p&&p.tt).filter(x=>x.lat!=null);if(!A.length)return;const V=zhVia('P',g.id,{a:g.a,b:g.b,mode:g.mode==='train'?'train':g.mode==='boat'?'boat':'car'},g.real?g.p:null);if(V&&V.ok){g.p=V.p;g.real=true;g.w=false}else if(V&&V.w){g.w=true;g.vk=V.K}else if(!g.real&&!g.w)g.p=[g.a,...A.map(x=>[x.lat,x.lon]),g.b]}catch(e){}});return W})(vlWays);
 const zhIcn=(x,m)=>x.a==='pause'?'food':x.a==='sehenswert'?'pin':x.a==='bahnhof'||m==='train'?'train':m==='bus'?'bus':m==='boat'?'boat':'pin';
-const zhList=s=>s.t==='t'?vlGeo(s.i).map(g=>({g,l:zhLeg(s.i,g.j)})):s.t==='d'?vlWays(s).map(g=>({g,l:zhLeg('P',g.id)})):[];
+const zhList=s=>s.t==='t'?vlGeo(s.i).map(g=>({g,l:zhLeg(s.i,g.j)})):s.t==='d'?vlWays(s).filter(g=>g.first).map(g=>({g,l:zhLeg('P',g.id)})):[];
 function zhMap(){(VL.zh||[]).forEach(m=>{try{m.remove()}catch(e){}});VL.zh=[];const s=vlCur();if(!s||!MAP||!window.L)return;const ZL=zhList(s);if(!ZL.some(o=>zhL(o.l).length))return;const cs=getComputedStyle(document.body),v=n=>cs.getPropertyValue(n).trim(),mb=MAP.getContainer().getBoundingClientRect();const box=[...document.querySelectorAll('#map .bb.vll .xl,#map .bb.vlho .xl,#map .bb.vll .c,#map .bb.vlho .c,#map .bb.vlmt .c')].filter(e=>e.offsetWidth).map(e=>{const r=e.getBoundingClientRect(),m=e.classList.contains('c')?6:0;return {left:r.left-m,right:r.right+m,top:r.top-m,bottom:r.bottom+m}});
  const RT=ZL.flatMap(({g})=>{const o=[];for(let t=0;t<=1;t+=.012)o.push(rdAt(g.p,t));return o}).filter(okLL).map(a=>{const p=MAP.latLngToContainerPoint(a);return [mb.left+p.x,mb.top+p.y]});
  ZL.forEach(({g,l})=>{const A=zhL(l).filter(x=>x.lat!=null);if(!A.length)return;A.forEach((x,n)=>{const q=[x.lat,x.lon];
@@ -21520,15 +21524,13 @@ function vlDay(){cancelAnimationFrame(VL.an);VL.an=0;exVmOff();const D=(VL.dx||[
   if(n<Q.length){VL.an=requestAnimationFrame(go1);return}VL.an=0;exVmOff();vlMids(1)};VL.an=requestAnimationFrame(go1)}
 // Danach steht das Verkehrsmittel mitten auf dem Weg, bei Hin- und Rückfahrt mit zwei Pfeilen; antippen öffnet die Anfahrt
 function exMids(){const s=vlCur();if(!s||s.t!=='d'||!MAP||!window.L||!mapPref().tr)return;const mb=MAP.getContainer().getBoundingClientRect(),LB=[...document.querySelectorAll('#map .bb.vll .xl,#map .bb.vlho .xl')].filter(e=>e.offsetWidth).map(e=>e.getBoundingClientRect());
- (VL.dx||[]).forEach(({g})=>{const px=x=>MAP.latLngToContainerPoint(x),a=px(g.a),b=px(g.b);if(g.p.length<2||Math.hypot(a.x-b.x,a.y-b.y)<70)return;const t=(byId(g.id)||{}).tt;if(!t||g.k==='back'||g.mode==='walk')return;const Z=zhL(t).filter(x=>x.lat!=null).map(x=>px([x.lat,x.lon]));
+ (VL.dx||[]).forEach(({g})=>{const px=x=>MAP.latLngToContainerPoint(x),a=px(g.a),b=px(g.b);if(g.p.length<2||Math.hypot(a.x-b.x,a.y-b.y)<70)return;const t=(byId(g.id)||{}).tt;if(!t||!g.first||g.k==='back'||g.mode==='walk')return;const Z=zhL(t).filter(x=>x.lat!=null).map(x=>px([x.lat,x.lon]));
   const ok=f=>{const p=px(rdAt(g.p,f)),x=p.x+mb.left,y=p.y+mb.top;return !LB.some(r=>x>r.left-14&&x<r.right+14&&y>r.top-14&&y<r.bottom+14)&&!Z.some(q=>Math.hypot(q.x-p.x,q.y-p.y)<30)&&Math.hypot(p.x-a.x,p.y-a.y)>34&&Math.hypot(p.x-b.x,p.y-b.y)>40};
   const f=[.5,.42,.58,.35,.65,.28,.72].find(ok)||.5,d=g.dir||exDir(g.id),q=d==='back'?[rdAt(g.p,f+.03),rdAt(g.p,f-.03)]:[rdAt(g.p,f-.03),rdAt(g.p,f+.03)],k=rqBk(t);let rt='';if(d==='both'){let w=0;try{w=trAng(q[1],q[0])}catch(e){}rt=`<i class="dirp" style="transform:rotate(${Math.round(isFinite(w)?w:0)}deg)"></i>`}
-  const x=L.marker(rdAt(g.p,f),{zIndexOffset:6500,icon:L.divIcon({className:'',html:`<span class="bb vlmt log mtr"><span class="c" role="button" aria-label="Anfahrt: ${esc(ttModeL(t.mode))}${d==='both'?', hin und zurück':d==='to'?', nur hin':', nur zurück'}">${vlDir(g.mode,q[0],q[1],13)}${rt}${k==='ohne'?'':`<span class="st ${k==='offen'?'o':'g'}">${ic(k==='offen'?'minus':'check',8,3.4)}</span>`}</span></span>`,iconSize:[0,0],iconAnchor:[13,13]})}).addTo(MAP);
+  const x=L.marker(rdAt(g.p,f),{zIndexOffset:6500,icon:L.divIcon({className:'',html:`<span class="bb vlmt log mtr"><span class="c" role="button" aria-label="Anfahrt: ${esc(ttModeL(t.mode))}${d==='both'?', hin und zurück':g.k!=='rt'?', gemeinsame Fahrt':d==='to'?', nur hin':', nur zurück'}">${vlDir(g.mode,q[0],q[1],13)}${rt}${k==='ohne'?'':`<span class="st ${k==='offen'?'o':'g'}">${ic(k==='offen'?'minus':'check',8,3.4)}</span>`}</span></span>`,iconSize:[0,0],iconAnchor:[13,13]})}).addTo(MAP);
   if(x.on)x.on('click',()=>{vlStop();UI.ttRet={k:'close'};ttSheet(g.id)});VL.mid.push(x)})}
 // vor den Haltenamen einsetzen, damit diese dem Symbol ausweichen
 vlMids=(f0=>function(on){if(!on)return f0.apply(this,arguments);const z0=zhMap;zhMap=()=>{};let r;try{r=f0.apply(this,arguments)}finally{zhMap=z0}try{exMids()}catch(e){console.warn('Anfahrt',e)}try{zhMap()}catch(e){}return r})(vlMids);
-// Text im Tagesplan: Verkehrsmittel und Richtung statt nur Autofahrzeit
-function exWay(p,i){const l=String(lvTxt(p,i)||'').split(' · zu Fuß')[0],t=p.tt;if(!t||t.mode==='tour')return l;const km=(/[\d.,]+ km/.exec(l)||[''])[0],own=['car','taxi','tuktuk','moto'].includes(t.mode);return [`${ttModeL(t.mode)}${t.dir==='to'?', nur hin':t.dir==='back'?', nur zurück':', hin und zurück'}`,t.dep?'ab '+t.dep:'',own?l:km].filter(Boolean).join(' · ')}
 // Karte im Verlauf: Bewertung nicht mit in den Namen, sonst läuft er über die Strecke
 vlMark=(f0=>function(){const r=f0.apply(this,arguments);try{if(vlOn()&&(vlCur()||{}).t!=='o')document.querySelectorAll('#map .bb.exc.vll .xl').forEach(x=>{const w=document.createTreeWalker(x,NodeFilter.SHOW_TEXT);let n;while((n=w.nextNode()))if(/ · ★/.test(n.nodeValue))n.nodeValue=n.nodeValue.replace(/ · ★.*$/,'')})}catch(e){}return r})(vlMark);
 // ---------- Beschreibung: Text über etwas Gleichnamiges verwerfen, beim nächsten Öffnen neu laden ----------
@@ -21698,22 +21700,41 @@ sgDayPlan=(f0=>function(i){const h=f0.apply(this,arguments);try{const H=htIn(i);
 function htVia(i,g){try{if(i==null||!g||g.mode==='flight'||g.guess)return null;const A=zhL(zhLeg(i,g.j)).filter(s=>s.lat!=null);if(!A.length)return null;let b=null;try{b=rdPath(g.a,g.b,g.mode,g.guess)}catch(e){}const V=zhVia(i,g.j,{a:g.a,b:g.b,mode:g.mode},b);if(V&&V.ok)return {p:V.p,I:V.I};if(!V||V.w)return null;return b?null:{p:[g.a,...A.map(s=>[+s.lat,+s.lon]),g.b],I:null}}catch(e){return null}}
 // „3 Halte · 5 Ausflüge“
 function exCnt(L){const h=L.filter(isHt).length,e=L.length-h;return [h?htN(h):'',e?`${e} ${e===1?'Ausflug':'Ausflüge'}`:''].filter(Boolean).join(' · ')}
-// ===================== 0.94_67 · Tagesweg: mehrere Ausflüge an einem Tag =====================
-// Ab zwei Ausflügen am selben Tag verbindet ein Rundweg: Unterkunft → 1 → 2 → … → Unterkunft.
-// Reihenfolge: p.ord gilt für den Tag p.od; Uhrzeiten gehen vor. st.dw = Tage (Abstand zur Ankunft) mit „jeweils ab Unterkunft“.
-// Für sich bleiben: Touren mit Abholung und Ausflüge mit gebuchter Hin- und Rückfahrt.
-const DW_WALK=1,DW_NAME=n=>String(n||'').replace(/\s*\(.*\)\s*$/,'')||String(n||'');
-let DW_C=null;
-// Reihenfolge eines Tages. Ohne eigene Reihenfolge: Uhrzeit, dann der Rest
-function dwSort(L){const t=p=>zhMin(p.time),R=L.filter(p=>p.ord==null).map((p,n)=>[p,n]).sort((a,b)=>(t(a[0])??1e4)-(t(b[0])??1e4)||a[1]-b[1]).map(x=>x[0]);
- const Z=L.filter(p=>p.ord!=null).map((p,n)=>[p,n]).sort((a,b)=>a[0].ord-b[0].ord||a[1]-b[1]).map(x=>x[0]);if(!Z.length)return R;
- R.forEach(p=>{const m=t(p);if(m==null)return Z.push(p);let k=Z.findIndex(q=>t(q)!=null&&t(q)>m);if(k<0){k=0;Z.forEach((q,n)=>{if(t(q)!=null)k=n+1})}Z.splice(k,0,p)});
- const T=Z.filter(p=>t(p)!=null).map((p,n)=>[p,n]).sort((a,b)=>t(a[0])-t(b[0])||a[1]-b[1]).map(x=>x[0]);let n=0;return Z.map(p=>t(p)!=null?T[n++]:p)}
+// ===================== 0.94_72 · Ausflüge: Ziel · Ziel mit Anfahrt · gemeinsame Fahrt =====================
+// Geplant ist nur, was eingetragen ist.
+// 1 Ziel: Ort und Tag. Ein Punkt auf der Karte, kein Weg, kein Zeichen.
+// 2 Ziel mit Anfahrt: p.tt trägt Verkehrsmittel, Preis und Status. Erst dann gibt es eine Linie.
+// 3 Gemeinsame Fahrt: mehrere Ziele am selben Tag teilen sich eine Anfahrt. Sie steht einmal bei einem der Ziele, p.tt.zs = alle Ziele in Reihenfolge.
+//   Hatte ein anderes Ziel schon eine eigene Anfahrt, ruht sie in p.ttF und kommt zurück, wenn es wieder ausgekoppelt wird.
+const DW_NAME=n=>String(n||'').replace(/\s*\(.*\)\s*$/,'')||String(n||'');
+const dwTour=p=>(exE(p)||{}).kind==='tour'||!!p.tt&&p.tt.mode==='tour';
+// ---------- Fahrten: eine Quelle für Karte, Verlauf, Heute, Etappe, Status und Geld ----------
+let DW_C=null,FZ_C=null;
+const fzGood=p=>!!(p&&p.attached&&p.role!=='anchor'&&p.planned&&!isHt(p));
+// kann q bei der Fahrt von p dabei sein? Eine eigene gebuchte Fahrt oder eine Tour mit Abholung bleibt für sich
+const fzIn=(q,p)=>q===p||fzGood(q)&&q.planned===p.planned&&q.stageId===p.stageId&&!dwTour(q)&&!(q.tt&&q.tt.status==='gebucht');
+// Reihenfolge der Ziele; eingetragene Uhrzeiten gehen vor
+function fzOrd(L){const t=p=>zhMin(p.time),T=L.filter(p=>t(p)!=null).map((p,n)=>[p,n]).sort((a,b)=>t(a[0])-t(b[0])||a[1]-b[1]).map(x=>x[0]);let n=0;return L.map(p=>t(p)!=null?T[n++]:p)}
+function fzMap(){if(FZ_C)return FZ_C;const M=new Map();S.places.forEach(p=>{const z=p.tt&&p.tt.zs;if(!z||z.length<2||M.has(p.id)||!fzGood(p))return;const L=z.filter((x,n)=>z.indexOf(x)===n).map(byId).filter(q=>q&&!M.has(q.id)&&fzIn(q,p));if(L.length<2||!L.includes(p))return;const R={l:p,t:p.tt,L:fzOrd(L)};L.forEach(q=>M.set(q.id,R))});FZ_C=M;Promise.resolve().then(()=>{FZ_C=null});return M}
+// gemeinsame Fahrt eines Ziels, sonst null
+const fzOf=p=>p&&fzMap().get(p.id)||null;
+// jede eingetragene Anfahrt, allein oder gemeinsam: {l: Eintrag, t: Angaben, L: Ziele}
+const fzRd=p=>fzOf(p)||(p&&p.tt&&p.tt.mode&&p.tt.mode!=='tour'&&!dwTour(p)&&!isHt(p)?{l:p,t:p.tt,L:[p]}:null);
+const fzT=p=>{const R=fzOf(p);return R?R.t:p&&p.tt||null};
+const fzDir=t=>t&&(t.dir==='to'||t.dir==='back')?t.dir:'both';
+const fzLab=t=>`${ttModeL(t.mode)}${t.op?' · '+t.op:''}`;
+// Name in Listen und Kosten: das eine Ziel oder „A und 1 weiteres Ziel“
+function fzNm(p){const R=fzOf(p),n=R?R.L.length-1:0;return n?`${DW_NAME(R.L[0].name)} und ${n===1?'1 weiteres Ziel':n+' weitere Ziele'}`:p.name}
+// alle Anfahrten einer Etappe in Tagesfolge
+function fzList(i){const X=new Set(),R=[];exOf(i).filter(p=>!isHt(p)).sort(exCmp).forEach(p=>{const r=fzRd(p);if(r&&!X.has(r.l)){X.add(r.l);R.push(r)}});return R}
+// ---------- Reihenfolge am Tag: Uhrzeit, dann wie eingetragen; eine gemeinsame Fahrt bleibt zusammen ----------
+function dwSort(L){const t=p=>zhMin(p.time),A=L.map((p,n)=>[p,n]).sort((a,b)=>(t(a[0])??1e4)-(t(b[0])??1e4)||a[1]-b[1]).map(x=>x[0]),R=[],X=new Set();A.forEach(p=>{if(X.has(p))return;const F=fzOf(p);(F?F.L.filter(q=>A.includes(q)):[p]).forEach(q=>{X.add(q);R.push(q)})});return R}
 const dwList=(i,day)=>dwSort(exOf(i).filter(p=>p.planned===day&&!isHt(p)));
 // Rang jedes Ausflugs an seinem Tag: {n: 0…, N: Anzahl, k: Uhrzeit zum Einsortieren in den Tagesablauf}
-function dwOrd(){if(DW_C)return DW_C;const M=new Map(),G=new Map();S.stages.forEach((st,i)=>{if(st.gap)return;exOf(i).forEach(p=>{if(!p.planned||isHt(p))return;const k=i+'|'+p.planned;if(!G.has(k))G.set(k,[]);G.get(k).push(p)})});
- G.forEach(L=>{const Z=dwSort(L);Z.forEach((p,n)=>{const a=Z.slice(0,n+1).reverse().find(q=>q.time),b=Z.slice(n+1).find(q=>q.time);M.set(p.id,{n,N:Z.length,k:a?a.time:b?b.time:'99'})})});DW_C=M;Promise.resolve().then(()=>{DW_C=null});return M}
-const dwNr=p=>{const o=p&&dwOrd().get(p.id);return o&&o.N>1?o:null};
+function dwOrd(){if(DW_C)return DW_C;const M=new Map(),G=new Map(),tk=p=>p.time||(fzT(p)||{}).dep||'';S.stages.forEach((st,i)=>{if(st.gap)return;exOf(i).forEach(p=>{if(!p.planned||isHt(p))return;const k=i+'|'+p.planned;if(!G.has(k))G.set(k,[]);G.get(k).push(p)})});
+ G.forEach(L=>{const Z=dwSort(L);Z.forEach((p,n)=>{const a=Z.slice(0,n+1).reverse().find(tk),b=Z.slice(n+1).find(tk);M.set(p.id,{n,N:Z.length,k:a?tk(a):b?tk(b):'99'})})});DW_C=M;Promise.resolve().then(()=>{DW_C=null});return M}
+// Nummern gibt es nur auf einer gemeinsamen Fahrt
+const dwNr=p=>{const R=fzOf(p);return R?{n:R.L.indexOf(p),N:R.L.length}:null};
 // Zeit einer Fahrt für die Reihenfolge am Tag: Abfahrt, sonst der erste Halt mit Uhrzeit
 function dwLt(l){return l.dep||(zhL(l).find(s=>s.t)||{}).t||''}
 function dwKey(p){const h=isHt(p)&&htOf(p.id);if(h&&h.i!=='P'){const A=zhL(h.l).slice(0,h.n+1).reverse().find(s=>s.t);return A?A.t:dwLt(h.l)||'99'}const o=dwOrd().get(p.id);return o?o.k:p.time||'99'}
@@ -21722,88 +21743,128 @@ function dwPos(p){const h=isHt(p)&&htOf(p.id);return h&&h.i!=='P'?{_k:dwKey(p),_
 function dwRank(p){const o=dwOrd().get(p.id);return o?o.n:99}
 // überall dieselbe Ordnung: Tag, dann Reihenfolge am Tag
 function exCmp(a,b){return String(a.planned||'9').localeCompare(String(b.planned||'9'))||dwRank(a)-dwRank(b)}
-const dwOff=(i,day)=>{const d=stagesDated()[i];return d&&day?vlDif(d.from,pd(day)):null};
-const dwStar=(i,day)=>(S.stages[i].dw||[]).includes(dwOff(i,day));
-const dwOwn=p=>(exE(p)||{}).kind==='tour'||!!p.tt&&(p.tt.mode==='tour'||p.tt.status==='gebucht'&&exDir(p.id)==='both');
-const dwTour=p=>(exE(p)||{}).kind==='tour'||!!p.tt&&p.tt.mode==='tour';
-// Weg des Tages: L = Ausflüge in Reihenfolge, G = Stücke. k: rt = hin und zurück · go = zum Ziel · back = zurück zur Unterkunft
-function dwPlan(i,day,L,star){const B=lvBase(i),b=B?[+B.lat,+B.lon]:null;L=L||dwList(i,day);if(star==null)star=dwStar(i,day);const G=[];let C=[];const ll=p=>p.lat!=null&&b&&cnKm(b,[+p.lat,+p.lon])<=400?[+p.lat,+p.lon]:null;
- const end=()=>{if(C.length===1)G.push({k:'rt',a:b,b:ll(C[0]),to:C[0]});else if(C.length){C.forEach((p,n)=>G.push({k:'go',a:n?ll(C[n-1]):b,b:ll(p),from:n?C[n-1]:null,to:p}));G.push({k:'back',a:ll(C[C.length-1]),b,from:C[C.length-1]})}C=[]};
- L.forEach(p=>{if(!ll(p))return;if(star||dwOwn(p)){end();G.push({k:'rt',a:b,b:ll(p),to:p,tour:dwTour(p)})}else C.push(p)});end();
- const R=[];G.forEach(g=>{if(!R.includes(g))R.push(Object.assign(g,g.tour?{}:dwInf(g,i)))});const W=R.filter(g=>!g.tour);
- return {L,G:R,star,round:R.some(g=>g.k==='back'),km:W.reduce((a,g)=>a+g.km*(g.k==='rt'&&exDir(g.to.id)==='both'?2:1),0),b}}
-// Dauer und Länge eines Stücks. Kurze Stücke zu Fuß, außer es ist ein Verkehrsmittel eingetragen
-function dwInf(g,i){const p=g.k==='back'?g.from:g.to,m=g.k==='back'?null:p.tt&&p.tt.mode,L0=cnKm(g.a,g.b),fuss=k=>({walk:1,km:k,min:Math.max(1,Math.round(k/4.5*60))});
- if(m==='walk')return Object.assign(fuss(L0*1.3),{est:1,mode:'walk'});
- if(!g.from||g.k==='back'){const r=lvOf(p,i);if(!m&&(r&&r.walk!=null?r.walk<=15:L0<=DW_WALK))return r&&r.walk!=null?{walk:1,min:r.walk,km:r.walk/60*4.5,mode:'walk'}:Object.assign(fuss(L0*1.3),{est:1,mode:'walk'});if(r)return {min:r.min,km:r.km!=null&&r.km>=1?r.km:L0*1.3,est:r.src==='ca.',mode:m||'car'}}
- if(!m&&L0<=DW_WALK)return Object.assign(fuss(L0*1.3),{est:1,mode:'walk'});let I=null;if((m||'car')!=='boat')try{I=rdInfo(g.a,g.b,'car')}catch(e){}
- return I&&I.km!=null&&I.t?{km:I.km,min:Math.round(I.t/60),mode:m||'car'}:{km:L0*1.35,min:Math.max(2,estMin(L0)),est:1,mode:m||'car'}}
+// ---------- Wege: nur für eingetragene Anfahrten ----------
+// Stücke: rt = ein Ziel hin und zurück · go = zum nächsten Ziel · back = zurück zur Unterkunft. rd = Entwurf aus dem Blatt „Anfahrt“
+function dwLegs(i,R){const B=lvBase(i),b=B?[+B.lat,+B.lon]:null;if(!b)return [];const ll=p=>p.lat!=null&&cnKm(b,[+p.lat,+p.lon])<=400?[+p.lat,+p.lon]:null,Z=R.L.filter(ll),d=fzDir(R.t),G=[];if(!Z.length)return G;
+ if(R.L.length<2)G.push({k:'rt',a:b,b:ll(Z[0]),to:Z[0],first:1});else{Z.forEach((p,n)=>{if(n||d!=='back')G.push({k:'go',a:n?ll(Z[n-1]):b,b:ll(p),from:n?Z[n-1]:null,to:p})});if(d!=='to')G.push({k:'back',a:ll(Z[Z.length-1]),b,from:Z[Z.length-1]});if(G[0])G[0].first=1}
+ G.forEach(g=>{g.t=R.t;g.id=R.l.id;Object.assign(g,dwInf(g,i))});return G}
+const dwKmS=G=>G.reduce((a,g)=>a+g.km*(g.k==='rt'&&fzDir(g.t)==='both'?2:1),0);
+function dwPlan(i,day,L){L=L||dwList(i,day);const X=new Set(),G=[];L.forEach(p=>{const R=fzRd(p);if(R&&!X.has(R.l)){X.add(R.l);G.push(...dwLegs(i,R))}});return {L,G,km:dwKmS(G)}}
+// Dauer und Länge eines Stücks mit dem eingetragenen Verkehrsmittel
+function dwInf(g,i){const p=g.k==='back'?g.from:g.to,m=(g.t&&g.t.mode)||'car',L0=cnKm(g.a,g.b);if(m==='walk')return {walk:1,km:L0*1.3,min:Math.max(1,Math.round(L0*1.3/4.5*60)),est:1,mode:m};
+ if(!g.from||g.k==='back'){const r=lvOf(p,i);if(r)return {min:r.min,km:r.km!=null&&r.km>=1?r.km:L0*1.3,est:r.src==='ca.',mode:m}}
+ let I=null;if(m!=='boat')try{I=rdInfo(g.a,g.b,'car')}catch(e){}
+ return I&&I.km!=null&&I.t?{km:I.km,min:Math.round(I.t/60),mode:m}:{km:L0*1.35,min:Math.max(2,estMin(L0)),est:1,mode:m}}
 const dwKm=k=>k<.95?`${Math.max(50,Math.round(k*20)*50)} m`:`${Math.round(k).toLocaleString('de-DE')} km`;
-const dwLeg=g=>g.walk?(g.km<.06?'gleich nebenan':`zu Fuß ${g.est?'≈ ':''}${fmtMin(g.min)}`):`${g.est?'≈ ':''}${fmtMin(g.min)} · ${dwKm(g.km)}`;
-const dwSum=P=>P.km>.05?`${P.round?'Rundweg ':''}≈ ${dwKm(P.km)}`:'';
-// Text zum Weg eines Ausflugs: im Rundweg vom vorigen Ziel aus, sonst wie bisher ab Unterkunft
-function dwWay(p,i,P){P=P||p.planned&&dwNr(p)&&dwPlan(i,p.planned);const g=P&&P.G.find(g=>g.to===p&&g.k==='go');if(!g)return exWay(p,i);const m=p.tt&&p.tt.mode!=='walk'?ttModeL(p.tt.mode)+' · ':'';return `${m}${dwLeg(g)}${g.walk&&g.km<.06?'':' ab '+(g.from?DW_NAME(g.from.name):'Unterkunft')}`}
-// ---------- Verlauf: Zeilen eines Tages ----------
+const dwLeg=g=>g.walk?(g.km<.06?'gleich nebenan':`zu Fuß ≈ ${fmtMin(g.min)}`):`${g.est?'≈ ':''}${fmtMin(g.min)} · ${dwKm(g.km)}`;
+const dwSum=P=>P.km>.05?`≈ ${dwKm(P.km)}`:'';
+// Entfernung ab Unterkunft: nur ein Hinweis, zählt nie als geplant oder offen. Nahes steht zu Fuß da
+function dwFar(p,i){const r=lvOf(p,i);if(!r)return '';const b=lvBase(i),k=b?cnKm([+b.lat,+b.lon],[+p.lat,+p.lon]):9;const t=r.walk!=null&&r.walk<=20?`zu Fuß ${fmtMin(r.walk)}`:r.walk==null&&k<=1?k<.05?'':`zu Fuß ≈ ${fmtMin(Math.max(1,Math.round(k*1.3/4.5*60)))}`:`${r.src==='ca.'?'≈ ':''}${fmtMin(r.min)}${r.km!=null&&r.km>=1?` · ${dwKm(r.km)}`:''}`;return t?`${t} ab Unterkunft`:'an der Unterkunft'}
+function dwWay(p,i){const R=fzOf(p);if(R&&R.L.indexOf(p)>0){const g=dwLegs(i,R).find(g=>g.to===p&&g.from);if(g)return dwLeg(g)+(g.walk&&g.km<.06?'':' weiter')}return dwFar(p,i)}
+// ---------- Zeilen ----------
 const dwBadge=n=>`<span class="kci oiex nr">${n}</span>`;
-const dwA=(i,day)=>`data-a="dwO" data-k="${esc(S.stages[i].id)}" data-d="${day}"`;
-function dwRows(i,L){if(L.length<2)return L.map(p=>vlEx(p,i)).join('');const day=L[0].planned,P=dwPlan(i,day),bk=P.G.find(g=>g.k==='back');
- return P.L.map((p,n)=>`<div class="kcr">${kcRow(dwBadge(n+1),esc(p.name),[p.time?esc(p.time):'',p.lat==null?'ohne Position':esc(dwWay(p,i,P)),srPay('P:'+p.id)].filter(Boolean).join(' · '),`data-a="place" data-k="${p.id}"`,vlCh('P:'+p.id),'h')}</div>`).join('')+(bk?vlR('bed','Zurück zur Unterkunft',dwLeg(bk),`data-a="tdPg" data-k="${i}" data-p="u"`):'')+vlR('sort','Reihenfolge ändern',P.star?'jetzt jeweils ab Unterkunft':'oder jeweils ab Unterkunft',dwA(i,day))}
-// Wege des Tages für die Karte. veh: ein Verkehrsmittel fährt nur mit, wenn eines eingetragen ist
-function dwWays(s){const L=s.ex.filter(p=>p.planned),day=L[0]&&L[0].planned;if(!day)return [];const P=dwPlan(s.i,day);return P.G.filter(g=>!g.tour&&cnKm(g.a,g.b)>=.05).map(g=>{const m=g.mode==='boat'?'boat':g.walk?'walk':'car',km=cnKm(g.a,g.b);let q=null;if(m==='car'&&km>=1.5)try{q=rdPath(g.a,g.b,'car')}catch(e){}return {a:g.a,b:g.b,mode:g.mode,id:(g.to||g.from).id,p:q||[g.a,g.b],real:!!q,w:!q&&m==='car'&&km>=1.5&&vlQ(g.a,g.b),dir:g.k==='rt'?null:'to',k:g.k,veh:(g.to||g.from).tt?1:0}})}
-// Marken des Tages: alle leuchten, ab zwei mit ihrer Nummer; dicht beieinander als eine Marke „1 | 2 | 3“
+const fzTxt=R=>[R.t.dep?'ab '+esc(R.t.dep):'',R.L.length>1?`${R.L.length} Ziele${fzDir(R.t)==='both'?' und zurück':fzDir(R.t)==='to'?', nur hin':', nur zurück'}`:R.t.dir==='to'?'nur hin':R.t.dir==='back'?'nur zurück':'hin und zurück'].filter(Boolean).join(' · ');
+const fzPrc=R=>srPay('F:'+R.l.id)||(eurOf(R.t)!=null?`${R.t.costEst?'≈ ':''}${eur(eurOf(R.t))}`:'');
+// Zeile der Anfahrt. wh: Ziele nennen, wenn sie nicht direkt darunter stehen
+function fzRow(R,wh){return `<div class="kcr fzr">${kcRow(kcI((TOUR_MODES[R.t.mode]||TOUR_MODES.car)[0]),esc(fzLab(R.t)),[wh?esc(R.L.map(p=>DW_NAME(p.name)).join(', ')):'',fzTxt(R),fzPrc(R)].filter(Boolean).join(' · '),`data-a="dwF" data-k="${esc(R.l.id)}"`,vlCh('F:'+R.l.id),'h')}</div>`}
+// Liste von Ausflügen, jede Anfahrt steht vor ihrem ersten Ziel
+function fzLs(L,row){const X=new Set();return L.map(p=>{const R=fzRd(p);let h='';if(R&&!X.has(R.l)){X.add(R.l);h=fzRow(R)}return h+row(p,R&&R.L.length>1?R.L.indexOf(p)+1:0)}).join('')}
+// Verlauf: Tag mit seinen Zielen. x: Tageskarte, dort zusätzlich eintragen und navigieren
+function dwRows(i,L,x){if(!L.length)return '';const day=L[0].planned,past=!!day&&day<iso(today());
+ let h=fzLs(L,(p,n)=>`<div class="kcr">${kcRow(n?dwBadge(n):kcI(exI(p),'oiex'),esc(p.name),[p.time?esc(p.time):'',p.lat==null?'ohne Position':esc(dwWay(p,i)),srPay('P:'+p.id)].filter(Boolean).join(' · '),`data-a="place" data-k="${p.id}"`,vlCh('P:'+p.id),'h')}</div>`);if(!x)return h;
+ const off=L.filter(p=>!fzRd(p)&&!dwTour(p));if(off.length&&!past)h+=vlR('route','Anfahrt eintragen',`nur wenn ihr eine Fahrt plant${off.length===2?', gern für beide':off.length>2?', gern für mehrere Ziele':''}`,`data-a="dwF" data-k="${esc(off[0].id)}"`);
+ const g=L.filter(p=>p.lat!=null).length;if(g)h+=vlR('nav','Weg in Google Maps',g>1?'alle Ziele des Tages, live vor Ort':'live vor Ort',`data-a="dwGm" data-k="${esc(S.stages[i].id)}" data-d="${day}"`);return h}
+// Alle Ziele des Tages in Google Maps, Start ist der Standort. Google nimmt bis zu neun Zwischenziele
+function dwGmU(L){const c=L.filter(p=>p.lat!=null).map(p=>`${(+p.lat).toFixed(6)},${(+p.lon).toFixed(6)}`);if(!c.length)return '';const m=[...new Set(L.map(p=>(fzT(p)||{}).mode||''))],tm=m.length>1||!m[0]?'':m[0]==='walk'?'walking':['bus','train'].includes(m[0])?'transit':m[0]==='boat'||m[0]==='tour'?'':'driving';return `https://www.google.com/maps/dir/?api=1&destination=${c[c.length-1]}${c.length>1?`&waypoints=${c.slice(0,-1).slice(0,9).join('%7C')}`:''}${tm?`&travelmode=${tm}`:''}`}
+function dwGm(sid,day){const i=srIx(sid),u=i<0?'':dwGmU(dwList(i,day));if(!u)return toast('Zu diesen Zielen fehlt die Position.');const a=document.createElement('a');a.href=u;a.target='_blank';a.rel='noopener';document.body.appendChild(a);a.click();a.remove()}
+// ---------- Karten ----------
+// Wege eines Tages im Verlauf, offen gestrichelt wie beim Transfer
+function dwPath(i,G){return G.filter(g=>cnKm(g.a,g.b)>=.05).map(g=>{const m=g.mode==='boat'?'boat':g.walk?'walk':'car',km=cnKm(g.a,g.b);let q=null;if(m==='car'&&km>=1.5)try{q=rdPath(g.a,g.b,'car')}catch(e){}return {a:g.a,b:g.b,mode:g.mode,id:g.id,p:q||[g.a,g.b],real:!!q,w:!q&&m==='car'&&km>=1.5&&vlQ(g.a,g.b),dir:g.k==='rt'?null:'to',k:g.k,first:g.first,op:rqBk(g.t)==='offen',veh:1}})}
+function dwWays(s){const L=s.ex.filter(p=>p.planned);return L.length?dwPath(s.i,dwPlan(s.i,L[0].planned,L).G):[]}
+// Normale Karte, Heute und Etappe: Linie und Verkehrsmittel jeder eingetragenen Anfahrt. In der Übersicht (weit weg) ausgeblendet
+function fzDraw(M,Rs){if(!M||!window.L||!M.addLayer)return;const c=getComputedStyle(document.body),v=n=>c.getPropertyValue(n).trim(),acc=v('--acc')||'#227A6E',rim=isDark()?'#0B1211':'#fff';
+ Rs.forEach(({i,R})=>{const k=rqBk(R.t),W=dwPath(i,dwLegs(i,R));W.forEach(g=>{const o={lineCap:'round',lineJoin:'round',className:'exln'};L.polyline(g.p,Object.assign({color:rim,weight:5.500,opacity:.7,interactive:false},o)).addTo(M);const x=L.polyline(g.p,Object.assign({color:acc,weight:3,opacity:.95,dashArray:g.mode==='walk'?'1 7':g.op?'9 8':g.real?null:'1 8'},o)).addTo(M);if(x.on)x.on('click',()=>fzOpen(R.l.id));
+   if(!g.first||g.mode==='walk')return;const z=M.latLngToContainerPoint?Math.hypot(...['x','y'].map(q=>M.latLngToContainerPoint(g.a)[q]-M.latLngToContainerPoint(g.b)[q])):99;const at=rdAt(g.p,.5),f=rdAt(g.p,.47),t=rdAt(g.p,.53);const m=L.marker(at,{zIndexOffset:250,icon:L.divIcon({className:'exln'+(z<64?' exsm':''),html:bbH('log mtr',trDirIc(g.mode==='tuktuk'||g.mode==='moto'?g.mode:g.mode,f,t),'',k==='ohne'?'':k==='offen'?'o':'g'),iconSize:[0,0],iconAnchor:[12,12]})}).addTo(M);if(m.on)m.on('click',()=>fzOpen(R.l.id))})})}
+function fzOpen(id){if(vlOn())vlStop();UI.ttRet={k:'close'};UI.tileSel={k:'tt:'+(fzOf(byId(id))||{l:{id}}).l.id,t:'own'};ttSheet(id);if(mapViewOn())$('#sheet').classList.add('shmapx')}
+drawMap=(f0=>function(){const r=f0.apply(this,arguments);try{const P=mapPref();if(MAP&&P.tr&&P.ex&&!vlOn()&&!(typeof cnTop==='function'&&cnTop())){const Rs=[];stagesDated().forEach(d=>{if(d.gap)return;const c=S.stages[d.i].country;if(UI.rc&&UI.rc!=='all'&&UI.rc!==c)return;fzList(d.i).forEach(R=>Rs.push({i:d.i,R}))});fzDraw(MAP,Rs)}}catch(e){console.warn('Anfahrten',e)}return r})(drawMap);
+hmDraw=(f0=>function(){const r=f0.apply(this,arguments);try{const P=hmPref();if(HMAP&&P.tr&&P.ex){const T=iso(today()),Rs=[];if(UI.hmS!=null)fzList(UI.hmS).forEach(R=>Rs.push({i:UI.hmS,R}));else stagesDated().forEach(d=>{if(!d.gap)fzList(d.i).forEach(R=>{if(R.l.planned===T)Rs.push({i:d.i,R})})});fzDraw(HMAP,Rs)}}catch(e){console.warn('Anfahrten',e)}return r})(hmDraw);
+// Marken des Tages im Verlauf: alle Ziele leuchten, auf einer gemeinsamen Fahrt mit Nummer; dicht beieinander als eine Marke
 function dwMarks(){if(!MAP||!MAP.eachLayer||!window.L)return;const s=vlOn()&&vlCur();MAP.eachLayer(l=>{if(l._dw0==null)return;const b=l.getElement&&l.getElement()&&l.getElement().querySelector('.bb');if(b){b.classList.remove('dwn','dwp','dwx');const c=b.querySelector('.c');if(c)c.innerHTML=l._dw0}l._dw0=null;l._dwL=null});
- if(!s||s.t!=='d'&&s.t!=='t')return;const X=new Map();[s.ex,s.pre||[]].forEach(L=>{if(L.length>1)L.forEach(p=>{const o=dwNr(p);if(o&&p.lat!=null)X.set(mklKey([p.lat,p.lon]),{n:o.n+1,p,g:L})})});if(!X.size)return;
- const M=[];MAP.eachLayer(l=>{if(!(l instanceof L.Marker)||mklKind(mklHtml(l))!=='ex')return;const p=l.getLatLng(),x=X.get(mklKey([p.lat,p.lng])),b=l.getElement&&l.getElement()&&l.getElement().querySelector('.bb');if(!x||!b||b.classList.contains('vlhid'))return;l._dw0=b.querySelector('.c').innerHTML;M.push(Object.assign({l,b,q:MAP.latLngToContainerPoint(p)},x))});M.sort((a,b)=>a.n-b.n);
+ if(!s||s.t!=='d'&&s.t!=='t')return;const X=new Map();[s.ex,s.pre||[]].forEach(L=>{if(L.length>1)L.forEach((p,k)=>{const o=dwNr(p);if(p.lat!=null)X.set(mklKey([p.lat,p.lon]),{n:o?o.n+1:0,k,p})})});if(!X.size)return;
+ const M=[];MAP.eachLayer(l=>{if(!(l instanceof L.Marker)||mklKind(mklHtml(l))!=='ex')return;const p=l.getLatLng(),x=X.get(mklKey([p.lat,p.lng])),b=l.getElement&&l.getElement()&&l.getElement().querySelector('.bb');if(!x||!b||b.classList.contains('vlhid'))return;l._dw0=b.querySelector('.c').innerHTML;M.push(Object.assign({l,b,q:MAP.latLngToContainerPoint(p)},x))});M.sort((a,b)=>a.k-b.k);
  const C=[];M.forEach(m=>{const c=s.t==='d'&&C.find(c=>c.some(z=>Math.hypot(z.q.x-m.q.x,z.q.y-m.q.y)<30));if(c)c.push(m);else C.push([m])});
- C.forEach(c=>{const a=c[0];a.b.classList.remove('bbon');a.b.classList.add('dwn');a.b.querySelector('.c').innerHTML=c.map(m=>m.n).join('<i></i>');if(c.length>1){a.b.classList.add('dwp');a.l._dwL=c.map(m=>[+m.p.lat,+m.p.lon]);c.slice(1).forEach(m=>m.b.classList.add('dwx'))}});
+ C.forEach(c=>{const a=c[0],nr=c.every(m=>m.n);a.b.classList.remove('bbon');a.b.classList.add('dwn');const e=a.b.querySelector('.c');if(nr)e.innerHTML=c.map(m=>m.n).join('<i></i>');else if(c.length>1)e.innerHTML=`${ic('pin',13,2.5)}<i></i>${c.length}`;if(c.length>1){a.b.classList.add('dwp');a.l._dwL=c.map(m=>[+m.p.lat,+m.p.lon]);c.slice(1).forEach(m=>m.b.classList.add('dwx'))}});
  // die Ortsnummer der Etappe nicht unter den Zielen stehen lassen
  if(s.t==='d')(MAP.__stg||[]).forEach(o=>{if(!(o.is||[o.i]).includes(s.i))return;const b=o.m.getElement&&o.m.getElement()&&o.m.getElement().querySelector('.bb'),q=MAP.latLngToContainerPoint(o.m.getLatLng());if(b&&M.some(m=>Math.hypot(m.q.x-q.x,m.q.y-q.y)<44))b.classList.add('vlhid')})}
-// Pfeile auf den Stücken; ein eingetragenes Verkehrsmittel steht wie bisher als Marke auf seinem Stück
-function dwArrows(){const s=vlCur();if(!s||s.t!=='d'||!MAP||!window.L||!mapPref().tr)return;(VL.dx||[]).forEach(({g})=>{const px=x=>MAP.latLngToContainerPoint(x),a=px(g.a),b=px(g.b);if(g.p.length<2||g.k==='rt'||Math.hypot(a.x-b.x,a.y-b.y)<58)return;const t=g.k==='go'&&(byId(g.id)||{}).tt;if(t&&t.mode!=='walk'&&Math.hypot(a.x-b.x,a.y-b.y)>=70)return;
+// Pfeile auf den Stücken einer gemeinsamen Fahrt; das Verkehrsmittel steht auf dem ersten Stück
+function dwArrows(){const s=vlCur();if(!s||s.t!=='d'||!MAP||!window.L||!mapPref().tr)return;(VL.dx||[]).forEach(({g})=>{const px=x=>MAP.latLngToContainerPoint(x),a=px(g.a),b=px(g.b),d=Math.hypot(a.x-b.x,a.y-b.y);if(g.p.length<2||g.k==='rt'||d<58||g.first&&g.mode!=='walk'&&d>=70)return;
   const mb=MAP.getContainer().getBoundingClientRect(),LB=[...document.querySelectorAll('#map .bb.vll .xl,#map .bb.vlho .xl,#map .bb .c')].filter(e=>e.offsetWidth).map(e=>e.getBoundingClientRect()),ok=f=>{const p=px(rdAt(g.p,f)),x=p.x+mb.left,y=p.y+mb.top;return !LB.some(r=>x>r.left-9&&x<r.right+9&&y>r.top-9&&y<r.bottom+9)},f=[.5,.6,.4,.7,.3,.78,.22].find(ok);if(f==null)return;const p=px(rdAt(g.p,Math.max(0,f-.04))),q=px(rdAt(g.p,Math.min(1,f+.04))),w=Math.round(Math.atan2(q.x-p.x,p.y-q.y)*180/Math.PI);
   VL.mid.push(L.marker(rdAt(g.p,f),{interactive:false,zIndexOffset:6400,icon:L.divIcon({className:'',html:`<i class="dwar" style="transform:rotate(${w}deg)"></i>`,iconSize:[12,11],iconAnchor:[6,5.500]})}).addTo(MAP))})}
 exMids=(f0=>function(){const r=f0.apply(this,arguments);try{dwArrows()}catch(e){console.warn('Tagesweg',e)}return r})(exMids);
 vlMark=(f0=>function(){const r=f0.apply(this,arguments);try{dwMarks()}catch(e){console.warn('Tagesweg',e)}return r})(vlMark);
 mklPaint=(f0=>function(){const r=f0.apply(this,arguments);try{if(vlOn()&&!VL.fly&&(MAP&&MAP._dwz)!==MAP.getZoom()){MAP._dwz=MAP.getZoom();dwMarks()}}catch(e){}return r})(mklPaint);
-// Tipp auf „1 | 2 | 3“ holt die Ziele heran, statt nur das erste zu öffnen
+// Tipp auf eine gemeinsame Marke holt die Ziele heran, statt nur das erste zu öffnen
 mapInfo=(f0=>function(kind,ref){if(kind==='ex'&&vlOn()&&MAP){let c=null;const p=byId(ref),k=p&&mklLL(p)&&mklKey(mklLL(p));MAP.eachLayer(l=>{if(!c&&l._dwL&&l._dwL.some(a=>mklKey(a)===k))c=l._dwL});if(c&&MAP.getZoom()<16){vlStop();MAP.fitBounds(L.latLngBounds(c),Object.assign(vlPad(),{maxZoom:17}));return}}return f0.apply(this,arguments)})(mapInfo);
-// ---------- Seite „Reihenfolge“ ----------
-const dwIds=L=>L.map(p=>p.id).join(',');
-function dwSheet(sid,day){const i=srIx(sid);if(i<0)return closeSheet();const L=dwList(i,day);if(L.length<2)return closeSheet();const k=sid+'|'+day;let D=UI.dw;if(!D||D.k!==k||!UI.shBacking||D.L.length!==L.length||D.L.some(id=>!L.some(p=>p.id===id)))D=UI.dw={k,i:sid,day,L:L.map(p=>p.id),st:dwStar(i,day),o:dwIds(L),s0:dwStar(i,day)};
- const Z=dwSort(D.L.map((id,n)=>Object.assign(Object.create(byId(id)),{ord:n}))).map(q=>byId(q.id));D.L=Z.map(p=>p.id);const P=dwPlan(i,day,Z,D.st),tm=Z.some(p=>zhMin(p.time)!=null),fr=Z.filter(p=>zhMin(p.time)==null).length,bk=P.G.find(g=>g.k==='back'),St=dwPlan(i,day,Z,true),stay=S.stages[i].stay||{};
- const seg=(v,t,on)=>`<button class="${on?'on n':''}" data-a="dwS" data-v="${v}" aria-pressed="${on}">${t}</button>`,grip=ic('grip',18);
- const sub=p=>{const g=P.G.find(g=>g.to===p),t=p.lat==null?'ohne Position':!g?'':g.tour?'Tour mit Abholung':dwOwn(p)?'gebuchte Fahrt, hin und zurück':`${dwLeg(g)}${g.k==='rt'?' ab Unterkunft':''}`;return [p.time?esc(p.time):'',esc(t)].filter(Boolean).join(' · ')};
- const mv=fr>0&&Z.length>1,B=!D.st&&Z.length>2&&fr?dwBest(i,day,Z):null,sv=B?P.km-dwPlan(i,day,B,false).km:0;
- sheet(`<div class="sht">Reihenfolge</div><div class="card apc"><div class="sggr tg htbs"><span class="k">Weg</span><span class="tgs2">${seg('r','Rundweg',!D.st)}${seg('s','jeweils ab Unterkunft',D.st)}</span></div></div>${kcCard('Ablauf',P.km>.05?`<span class="kcm">≈ ${dwKm(P.km)}${P.round&&St.km-P.km>.45?` statt ${dwKm(St.km)}`:''}</span>`:'',`<div class="kcrs dwls"><div class="kcr">${kcRow(kcI('bed'),stay.name?esc(stay.name):esc(pname(S.stages[i])),'Start','data-a="none"','','h')}</div>${Z.map((p,n)=>{const f=zhMin(p.time)!=null;return `<div class="kcr dwr" data-id="${esc(p.id)}">${kcRow(dwBadge(n+1),esc(p.name),sub(p),'data-a="none"',f||!mv?'':`<span class="dwg" role="button" aria-label="${esc(p.name)} verschieben">${grip}</span>`,'h')}</div>`}).join('')}${bk?`<div class="kcr">${kcRow(kcI('bed'),'Zurück zur Unterkunft',dwLeg(bk),'data-a="none"','','h')}</div>`:''}</div>`)}${B||tm?kcCard('Hilfe','',`<div class="kcrs">${B?`<div class="kcr">${kcRow(kcI('route'),'Kürzester Weg',sv>.15?`spart ≈ ${dwKm(sv)}, antippen zum Ansehen`:'eure Reihenfolge ist schon der kürzeste',sv>.15?'data-a="dwK"':'data-a="none"',sv>.15?undefined:'','h')}</div>`:''}${tm?`<div class="kcr">${kcRow(kcI('clock'),'Uhrzeiten gehen vor',fr?'Ausflüge mit Uhrzeit bleiben an ihrer Stelle':'Alle haben eine Uhrzeit, ändert sie auf der Seite des Ausflugs','data-a="none"','','h')}</div>`:''}</div>`):''}${btns(`<button class="btn p" style="flex:1" data-a="dwOk"${dwCh(D)?'':' disabled'}>Speichern</button>`)}`);
- rsHdr('sort','Reihenfolge',[dl(pd(day)),esc(pname(S.stages[i])),`${Z.length} Ausflüge`],'',{f:'dwSheet',a:[sid,day]});if(mapViewOn())$('#sheet').classList.add('shmapx')}
-const dwCh=D=>D.L.join(',')!==D.o||D.st!==D.s0;
-// kürzester Rundweg; Ausflüge mit Uhrzeit bleiben zeitlich sortiert
-function dwBest(i,day,L){if(L.length>8)return null;const t=p=>zhMin(p.time);let best=null,bk=1e9;const go1=(R,A)=>{if(!A.length){const k=dwPlan(i,day,R,false).G.reduce((a,g)=>a+cnKm(g.a,g.b)*(g.k==='rt'?2:1),0);if(k<bk-1e-6){bk=k;best=R}return}A.forEach((p,n)=>{const m=t(p);if(m!=null&&A.some(q=>q!==p&&t(q)!=null&&t(q)<m))return;go1(R.concat(p),A.filter((x,k)=>k!==n))})};if(L.length<=6)go1([],L);else{let c=lvBase(i),A=L.slice(),R=[];while(A.length){const F=A.filter(p=>t(p)==null||!A.some(q=>q!==p&&t(q)!=null&&t(q)<t(p)));F.sort((a,b)=>hav(c,a)-hav(c,b));R.push(F[0]);c=F[0].lat!=null?F[0]:c;A=A.filter(p=>p!==F[0])}best=R}return best}
-function dwSave(){const D=UI.dw;if(!D||!dwCh(D))return;const i=srIx(D.i);if(i<0)return;const u=dwSnap(D);D.L.forEach((id,n)=>{const p=byId(id);p.ord=n;p.od=D.day});dwSetStar(i,D.day,D.st);save();const nm=D.st?'Jeder Ausflug startet jetzt an der Unterkunft.':'Reihenfolge gespeichert.';UI.dw=null;dwBack();htUndo(u,nm,6000)}
-function dwSetStar(i,day,on){const st=S.stages[i],o=dwOff(i,day),A=new Set(st.dw||[]);if(on)A.add(o);else A.delete(o);if(A.size)st.dw=[...A].sort((a,b)=>a-b);else delete st.dw}
-const dwSnap=D=>{const i=srIx(D.i),s=dwStar(i,D.day),O=dwList(i,D.day).map(p=>[p.id,p.ord,p.od]);return ()=>{const k=srIx(D.i);if(k<0)return;O.forEach(([id,a,b])=>{const p=byId(id);if(!p)return;if(a==null){delete p.ord;delete p.od}else{p.ord=a;p.od=b}});dwSetStar(k,D.day,s);save();UI.keepY=true;render();if(sheetOpen()&&UI.shRe&&UI.shRe.f)rsReopen(UI.shRe.f,UI.shRe.a)}};
-// zurück zur Seite, von der man kam, mit neuem Stand
-function dwBack(){UI.keepY=true;if(UI.shBack.length)shBackDo();else closeSheet();render()}
-// ---------- Beim Sichern aufräumen ----------
-function dwSync(){DW_C=null;if(!S||!Array.isArray(S.stages))return;const G=new Map();S.places.forEach(p=>{if(p.ord==null)return;if(!p.planned||!p.attached||isHt(p)){delete p.ord;delete p.od;return}if(p.od===p.planned)return;const k=p.stageId+'|'+p.planned;if(!G.has(k))G.set(k,[]);G.get(k).push(p)});
- // Tag mit allen Ausflügen verschoben: Reihenfolge wandert mit. Einzeln umgeplant: hinten einreihen
- G.forEach((L,k)=>{const o=new Set(L.map(p=>p.od)),rest=S.places.some(q=>q.ord!=null&&q.planned===L[0].planned&&q.stageId===L[0].stageId&&q.od===q.planned);if(o.size===1&&!rest&&L.length>1)L.forEach(p=>{p.od=p.planned});else L.forEach(p=>{delete p.ord;delete p.od})});
- const D=stagesDated();S.stages.forEach((st,i)=>{if(!st.dw)return;const A=st.gap?[]:st.dw.filter(o=>o>=0&&o<=(D[i].nights||0)&&dwList(i,iso(addDays(D[i].from,o))).length);if(!A.length)delete st.dw;else if(A.length!==st.dw.length)st.dw=A});DW_C=null}
-save=(f0=>function(){try{dwSync()}catch(e){console.warn('Tagesweg',e)}return f0.apply(this,arguments)})(save);
-// ---------- Einstiege: Seite „Ausflüge“ und Seite des Ausflugs ----------
-exDays=(f0=>function(i){let h=f0.apply(this,arguments);try{const D=stagesDated()[i],R=[];for(let q=0;q<=D.nights;q++){const t=iso(addDays(D.from,q)),L=dwList(i,t);if(L.length>1){const P=dwPlan(i,t,L);R.push(`<div class="kcr">${kcRow(rgDay(t),`${L.length} Ausflüge`,[dwSum(P),P.star?'jeweils ab Unterkunft':''].filter(Boolean).join(' · ')||'Reihenfolge',dwA(i,t),undefined,'h')}</div>`)}}
-  if(!R.length)return h;const c=kcCard('Reihenfolge am Tag','',`<div class="kcrs">${R.join('')}</div>`),t=document.createElement('template');t.innerHTML=h;const F=[...t.content.children],z=F.filter(e=>/^(Geplant|Noch ohne Tag)$/.test(((e.querySelector('.apt')||{}).textContent||'').trim())).pop();if(z){z.insertAdjacentHTML('afterend',c);return t.innerHTML}return h+c}catch(e){console.warn('Tagesweg',e);return h}})(exDays);
-exPage=(f0=>function(id){const r=f0.apply(this,arguments);try{const p=byId(id),o=p&&!isHt(p)&&dwNr(p),sh=$('#sheet');if(o&&sh&&sheetOpen()&&!sh.querySelector('[data-a=dwO]')){const i=exStageIdx(p),bx=n=>[...sh.querySelectorAll(':scope .card.apc')].find(c=>((c.querySelector('.apt')||{}).textContent||'').trim()===n),b=bx('Planung')||bx('Angaben'),at=b&&(b.querySelector('.apr')||b);if(at){const F=[...at.querySelectorAll('.sggr')].find(e=>/^Fotos/.test(e.textContent.trim())),h=sgGr('Am Tag',`${o.n+1}. von ${o.N} Ausflügen`,dwA(i,p.planned));if(F)F.insertAdjacentHTML('beforebegin',h);else at.insertAdjacentHTML('beforeend',h)}
-  const an=bx('Anfahrt'),P=dwPlan(i,p.planned),g=P.G.find(g=>g.to===p&&g.k==='go'&&g.from);if(an&&g){const z=an.querySelector('.aprw')||null,x=apInfoKV(`ab ${esc(DW_NAME(g.from.name))}`,esc(dwLeg(g)));if(z)z.insertAdjacentHTML('beforebegin',x);else (an.querySelector('.apr')||an).insertAdjacentHTML('beforeend',x)}}}catch(e){console.warn('Tagesweg',e)}return r})(exPage);
-Object.assign(window.KIA=window.KIA||{},{dwO:el=>{if(vlOn())vlStop();UI.dw=null;dwSheet(el.dataset.k,el.dataset.d)},dwS:el=>{const D=UI.dw;if(!D)return;D.st=el.dataset.v==='s';rsReopen('dwSheet',[D.i,D.day])},dwK:()=>{const D=UI.dw,i=D?srIx(D.i):-1;if(i<0)return;const B=dwBest(i,D.day,D.L.map(byId));if(B)D.L=B.map(p=>p.id);rsReopen('dwSheet',[D.i,D.day])},dwOk:()=>dwSave()});
+// ---------- Blatt „Anfahrt“: Ziele koppeln und ordnen ----------
+// Zur Auswahl stehen die Ausflüge vom selben Tag. UI.fzr = {id: Eintrag, me: geöffneter Ausflug, L: gekoppelt in Reihenfolge, C: alle vom Tag}
+const FZ_KM=G=>dwKmS(G)>.05?`≈ ${dwKm(dwKmS(G))}`:'';
+function fzCard(){const F=UI.fzr,p=F&&byId(F.id);if(!p)return '';const i=exStageIdx(p),on=fzOrd(F.L.map(byId).filter(Boolean)),t={mode:gv('ttMode')||(p.tt||{}).mode||'car',dir:gv('ttDir')||(p.tt||{}).dir},G=dwLegs(i,{l:p,t,L:on}),many=on.length>1,mv=many&&on.filter(q=>zhMin(q.time)==null).length>0;
+ const sw=(q,v)=>`<span class="tgl${v?' on':''}" role="switch" aria-checked="${v}" aria-label="${esc(q.name)} auf dieser Fahrt" data-a="fzT" data-k="${esc(q.id)}"><i></i></span>`,grip=ic('grip',18);
+ const O=on.map((q,n)=>{const g=many&&n?G.find(g=>g.to===q&&g.from):null;return `<div class="kcr dwr" data-id="${esc(q.id)}">${kcRow(many?dwBadge(n+1):kcI('pin','oiex'),esc(q.name),[q.time?esc(q.time):'',esc(g?dwLeg(g)+' weiter':q.lat==null?'ohne Position':dwFar(q,i))].filter(Boolean).join(' · '),'data-a="none"',`${q.id===F.me?'':sw(q,true)}${mv&&zhMin(q.time)==null?`<span class="dwg" role="button" aria-label="${esc(q.name)} verschieben">${grip}</span>`:''}`,'h')}</div>`}).join('');
+ const N=F.C.filter(id=>!F.L.includes(id)).map(byId).filter(Boolean).map(q=>{const R=fzOf(q),w=dwTour(q)?'Tour mit Abholung':R&&R.l.id!==F.id?'fährt mit '+DW_NAME(R.L.find(z=>z!==q).name):q.tt&&q.tt.status==='gebucht'?'eigene gebuchte Fahrt':'';return `<div class="kcr">${kcRow(kcI('pin'),esc(q.name),w?esc(w):`gleicher Tag${q.lat!=null&&p.lat!=null?` · ${dwKm(cnKm([+p.lat,+p.lon],[+q.lat,+q.lon]))} entfernt`:''}`,'data-a="none"',w?'':sw(q,false),'h')}</div>`}).join('');
+ const B=mv&&on.length>2?fzBest(i,on,t):null,sv=B?dwKmS(G)-dwKmS(dwLegs(i,{l:p,t,L:B})):0;
+ return kcCard('Ziele dieser Fahrt',many?`<span class="kcm">${FZ_KM(G)}</span>`:'',`<div class="kcrs dwls">${O}${N}${B&&sv>.45?`<div class="kcr">${kcRow(kcI('route'),'Kürzere Reihenfolge',`spart ${dwKm(sv)}`,'data-a="fzK"',undefined,'h')}</div>`:''}</div>`)}
+function fzPaint(){const e=document.querySelector('#sheet .fzc');if(!e||!UI.fzr)return;e.innerHTML=`<input type="hidden" id="fzZs" value="${esc(UI.fzr.L.length>1?UI.fzr.L.join(','):'')}">${fzCard()}`;try{gdPaint()}catch(x){}}
+ttSheet=(f0=>function(id){const p0=byId(id),R=fzOf(p0),l=R?R.l:p0;if(!l)return;const r=f0.call(this,l.id);try{const sh=$('#sheet');if(!sh||!sheetOpen())return r;const i=exStageIdx(l),C=i>=0&&l.planned&&!isHt(l)&&!dwTour(l)?dwList(i,l.planned).map(q=>q.id):[];
+  if(C.length<2){UI.fzr=null;return r}const F=UI.fzr;if(!F||F.id!==l.id||!UI.shBacking)UI.fzr={id:l.id,me:id,L:R?R.L.map(q=>q.id):[l.id],C};
+  if(R)rsHdr((TOUR_MODES[l.tt.mode]||['car'])[0],'Anfahrt',[`${R.L.length} Ziele`,dl(pd(l.planned)),FZ_KM(dwLegs(i,R))].filter(Boolean),'ttph',{f:'ttSheet',a:[id]});
+  const at=sh.querySelector('.dcard')||sh.querySelector('#ttKiBox');if(at){at.insertAdjacentHTML('beforebegin','<div class="fzc"></div>');fzPaint()}try{gdBase()}catch(e){}shSize()}catch(e){console.warn('Gemeinsame Fahrt',e)}return r})(ttSheet);
+// Rückgängig: Anfahrten der beteiligten Ziele genau wie vorher
+function fzSnap(ids){const A=[...new Set(ids)].map(id=>{const p=byId(id);return p&&[id,fzK(p)]}).filter(Boolean);return ()=>{fzPut(A);save();UI.keepY=true;render();if(sheetOpen()&&UI.shRe&&UI.shRe.f)rsReopen(UI.shRe.f,UI.shRe.a)}}
+ttSave=function(id){const p=byId(id),t=ttRead(id);if(!p||!t)return;const F=UI.fzr&&UI.fzr.id===id&&document.querySelector('#fzZs')?UI.fzr:null,u=fzSnap(F?[...F.C,id]:[id]),L=F?fzOrd(F.L.map(byId).filter(Boolean)).map(q=>q.id):[id];
+ const l=L.includes(id)?p:byId(F.me);if(l!==p)delete p.tt;if(L.length>1)t.zs=L;else delete t.zs;l.tt=t;save();UI.fzr=null;ttBack(id);UI.undo=u;toast(`${L.length>1?`Gemeinsame Fahrt für ${L.length} Ziele gespeichert.`:'Anfahrt gespeichert.'} <button class="tb" data-a="undo">Rückgängig</button>`,5000)};
+// Entwurf im offenen Blatt, sonst die gespeicherte Fahrt (für den Preisvergleich)
+const fzDr=p=>{const F=UI.fzr;return F&&p&&F.id===p.id&&document.querySelector('#fzZs')?F.L.length>1?{L:F.L.map(byId).filter(Boolean)}:null:fzOf(p)};
+// Vorschlag übernehmen: gekoppelte Ziele gehen mit
+ttUse=(f0=>function(id){const F=UI.fzr&&UI.fzr.id===id&&document.querySelector('#fzZs')?UI.fzr.L.slice():null,r=f0.apply(this,arguments),p=byId(id);if(F&&p&&p.tt){if(F.length>1)p.tt.zs=F;else delete p.tt.zs;save()}return r})(ttUse);
+// kürzeste Runde; Ziele mit Uhrzeit bleiben zeitlich sortiert
+function fzBest(i,L,t){if(L.length>7)return null;const T=p=>zhMin(p.time),km=R=>dwLegs(i,{l:L[0],t,L:R}).reduce((a,g)=>a+cnKm(g.a,g.b),0);let best=null,bk=km(L)-1e-6;const go1=(R,A)=>{if(!A.length){const k=km(R);if(k<bk){bk=k;best=R}return}A.forEach((p,n)=>{const m=T(p);if(m!=null&&A.some(q=>q!==p&&T(q)!=null&&T(q)<m))return;go1(R.concat(p),A.filter((x,k)=>k!==n))})};go1([],L);return best}
+Object.assign(window.KIA=window.KIA||{},{dwF:el=>fzOpen(el.dataset.k),dwGm:el=>dwGm(el.dataset.k,el.dataset.d),
+ fzT:el=>{const F=UI.fzr,id=el.dataset.k;if(!F)return;F.L=F.L.includes(id)?F.L.filter(x=>x!==id):F.L.concat(id);fzPaint()},
+ fzK:()=>{const F=UI.fzr,p=F&&byId(F.id);if(!p)return;const B=fzBest(exStageIdx(p),F.L.map(byId),{mode:gv('ttMode')||'car',dir:gv('ttDir')});if(B)F.L=B.map(q=>q.id);fzPaint()}});
+document.addEventListener('click',e=>{if(e.target.closest&&e.target.closest('#sheet [data-g=ttMode],#sheet [data-g=ttDir]')&&UI.fzr)setTimeout(fzPaint,0)});
 // Ziehen am Griff: die Zeile folgt dem Finger, die anderen rücken
-(()=>{let D=null;document.addEventListener('pointerdown',e=>{const g=e.target.closest&&e.target.closest('#sheet .dwg');if(!g||!e.isPrimary||!UI.dw)return;e.preventDefault();const r=g.closest('.dwr'),R=[...r.parentElement.querySelectorAll('.dwr')];D={r,R,y:e.clientY,n:R.indexOf(r),to:R.indexOf(r),T:R.map(x=>x.getBoundingClientRect()),id:e.pointerId};r.classList.add('dwm');navigator.vibrate&&navigator.vibrate(10)},{passive:false});
+(()=>{let D=null;document.addEventListener('pointerdown',e=>{const g=e.target.closest&&e.target.closest('#sheet .dwg');if(!g||!e.isPrimary||!UI.fzr)return;e.preventDefault();const r=g.closest('.dwr'),R=[...r.parentElement.querySelectorAll('.dwr')];D={r,R,y:e.clientY,n:R.indexOf(r),to:R.indexOf(r),T:R.map(x=>x.getBoundingClientRect()),id:e.pointerId};r.classList.add('dwm');navigator.vibrate&&navigator.vibrate(10)},{passive:false});
  document.addEventListener('pointermove',e=>{if(!D||e.pointerId!==D.id)return;e.preventDefault();const y=e.clientY-D.y,m=D.T[D.n].top+D.T[D.n].height/2+y;let to=0;D.T.forEach((t,k)=>{if(k!==D.n&&m>t.top+t.height/2)to++});D.to=to;const h=D.T[D.n].height;D.R.forEach((x,k)=>{if(k===D.n)x.style.transform=`translateY(${y}px)`;else x.style.transform=k>D.n&&k<=to?`translateY(${-h}px)`:k<D.n&&k>=to?`translateY(${h}px)`:''})},{passive:false});
- const end=ok=>e=>{if(!D||e.pointerId!==D.id)return;const {n,to,R,r}=D;D=null;r.classList.remove('dwm');R.forEach(x=>x.style.transform='');const W=UI.dw;if(!W||!ok||to===n)return;const L=W.L.slice(),[x]=L.splice(n,1);L.splice(to,0,x);const old=W.L.join(',');W.L=L;rsReopen('dwSheet',[W.i,W.day]);if(UI.dw&&UI.dw.L.join(',')===old)toast('Uhrzeiten gehen vor, deshalb bleibt die Reihenfolge.')};document.addEventListener('pointerup',end(1));document.addEventListener('pointercancel',end(0))})();
+ const end=ok=>e=>{if(!D||e.pointerId!==D.id)return;const {n,to,R,r}=D;D=null;r.classList.remove('dwm');R.forEach(x=>x.style.transform='');const F=UI.fzr;if(!F||!ok||to===n)return;const L=R.map(x=>x.dataset.id),[x]=L.splice(n,1);L.splice(to,0,x);const N=fzOrd(L.map(byId)).map(p=>p.id);if(N.join()!==L.join())toast('Uhrzeiten gehen vor, deshalb bleibt die Reihenfolge.');F.L=N;fzPaint()};document.addEventListener('pointerup',end(1));document.addEventListener('pointercancel',end(0))})();
 document.addEventListener('touchmove',e=>{if(e.target.closest&&e.target.closest('.dwg'))e.preventDefault()},{passive:false});
+// ---------- Beim Sichern: die Fahrt bleibt an ihrem Tag ----------
+// Verlässt ein Ziel den Tag, wird es gelöscht oder zum Halt, fährt es nicht mehr mit. Stand die Fahrt bei ihm, übernimmt sie das nächste Ziel.
+const FZS={S:null,m:[],rm:[]};
+const fzK=p=>JSON.stringify([p.tt||null,p.ttF||null]);
+function fzPut(A){A.forEach(([id,v])=>{const p=byId(id);if(!p)return;const [t,f]=JSON.parse(v);if(t)p.tt=t;else delete p.tt;if(f)p.ttF=f;else delete p.ttF})}
+function fzSync(){FZ_C=DW_C=null;const same=FZS.S===S,un=!!UI.undoing;FZS.rm=FZS.rm.filter(r=>{if(r.x||Date.now()-r.ts>6e5)return false;if(!undoFor(r))return true;fzPut(r.a);return false});
+ if(same)FZS.m.forEach(o=>{const p=byId(o.id),Q=o.zs.filter(id=>id!==o.id).map(byId).filter(q=>fzGood(q)&&!dwTour(q)&&!(q.tt&&q.tt.status==='gebucht'));if(!Q.length)return;const n=Q[0],G=Q.filter(q=>q.planned===n.planned&&q.stageId===n.stageId);
+  if(fzGood(p)&&p.planned===n.planned&&p.stageId===n.stageId||G.some(q=>q.tt&&q.tt.zs)||un)return;
+  const t=JSON.parse(o.tt);if(G.length>1)t.zs=o.zs.filter(id=>G.some(q=>q.id===id));else delete t.zs;if(n.tt&&!n.ttF)n.ttF=n.tt;n.tt=t;if(p){if(p.tt&&p.tt.zs)delete p.tt;if(p.ttH&&p.ttH.zs)delete p.ttH;FZS.mv={t:Date.now(),s:`Die Fahrt bleibt am ${dl(pd(n.planned))} bei ${esc(DW_NAME(n.name))}${G.length>1?' und den anderen Zielen':''}.`}}});
+ const X=new Set();S.places.forEach(p=>{const z=p.tt&&p.tt.zs;if(!z)return;if(X.has(p.id)){return}if(!fzGood(p)||p.tt.mode==='tour'){delete p.tt.zs;return}
+  const L=z.filter((id,n)=>z.indexOf(id)===n&&!X.has(id)&&byId(id)&&fzIn(byId(id),p));if(!L.includes(p.id))L.unshift(p.id);if(L.length<2){delete p.tt.zs;return}if(L.join()!==z.join())p.tt.zs=L;
+  L.forEach(id=>{X.add(id);const q=byId(id);if(id!==p.id&&q.tt){q.ttF=q.tt;delete q.ttF.zs;delete q.tt}})});
+ S.places.forEach(p=>{if(p.ttF&&!X.has(p.id)){const f=p.ttF;delete p.ttF;if(isHt(p)){if(!p.ttH)p.ttH=f}else if(!p.tt)p.tt=f}});
+ if(same&&!un)FZS.m.forEach(o=>{if(o.a.some(([id,v])=>{const p=byId(id);return !p||fzK(p)!==v})){FZS.rm=FZS.rm.slice(-4);FZS.rm.push(undoTie({a:o.a,ts:Date.now()}))}});
+ FZS.S=S;FZ_C=DW_C=null;FZS.m=S.places.filter(p=>p.tt&&p.tt.zs).map(p=>({id:p.id,zs:p.tt.zs.slice(),tt:JSON.stringify(p.tt),a:p.tt.zs.map(id=>[id,fzK(byId(id))])}))}
+// Reste des früheren automatischen Rundwegs entfernen
+function dwSync(){DW_C=FZ_C=null;if(!S||!Array.isArray(S.stages))return;S.places.forEach(p=>{if('ord' in p)delete p.ord;if('od' in p)delete p.od});S.stages.forEach(s=>{if('dw' in s)delete s.dw})}
+toast=(f0=>function(m,ms){const v=FZS.mv;if(v&&Date.now()-v.t<900&&typeof m==='string'){FZS.mv=null;return f0.call(this,`${m.replace(/\s*$/,'')} <span>${v.s}</span>`,Math.max(ms||0,7000))}return f0.apply(this,arguments)})(toast);
+// ---------- Seite des Ausflugs und Seite „Ausflüge“ ----------
+exPage=(f0=>function(id){const r=f0.apply(this,arguments);try{const p=byId(id),sh=$('#sheet'),i=p?exStageIdx(p):-1;if(!p||i<0||isHt(p)||!sh||!sheetOpen())return r;const an=[...sh.querySelectorAll(':scope .card.apc')].find(c=>((c.querySelector('.apt')||{}).textContent||'').trim()==='Anfahrt');if(!an||dwTour(p)||an.dataset.fz)return r;an.dataset.fz=1;
+  const R=fzOf(p),rw=[...an.querySelectorAll('.sggr')],by=k=>rw.find(e=>(e.querySelector('.k')||{}).textContent===k),vm=by('Verkehrsmittel'),pr=by('Preis'),ta=`data-a="ttEdit" data-k="${esc(id)}"`;
+  if(R){if(vm)vm.outerHTML=sgGr('Verkehrsmittel',esc(ttModeL(R.t.mode)),ta)+sgGr('Gemeinsame Fahrt',R.L.map((q,n)=>`${n+1}. ${esc(DW_NAME(q.name))}`).join('<br>'),ta);const v=eurOf(R.t);if(pr)pr.outerHTML=sgGr('Preis',v!=null?`${R.t.costEst?'≈ ':''}${eur(v)} für alle ${R.L.length} Ziele`:'–',ta,v==null)}
+  else if(!p.tt){if(vm)vm.outerHTML=sgGr('Verkehrsmittel','keines eingetragen',ta,true);if(pr&&!(p.ttKi&&p.ttKi.opts))pr.remove()}}catch(e){console.warn('Anfahrt',e)}return r})(exPage);
 // Zusatz im Tagesablauf „Heute“
-function dwDay(p){if(isHt(p))return '';const i=exStageIdx(p);if(i<0)return '';const t=dwNr(p)?dwWay(p,i):String(lvTxt(p,i)||'');return t?' · '+t+(dwNr(p)&&/ ab /.test(t)?'':' ab Unterkunft'):''}
-// ---------- Relief als zuschaltbare Ebene für alle Karten ----------
+function dwDay(p){if(isHt(p))return '';const i=exStageIdx(p);if(i<0||p.lat==null)return '';const t=dwWay(p,i);return t?' · '+t:''}
+// Anfahrten im Tagesablauf „Heute“, jeweils vor ihrem ersten Ziel
+function fzDayIt(t){const R=[];stagesDated().forEach(d=>{if(!d.gap)fzList(d.i).forEach(r=>{if(r.l.planned!==t)return;const p=r.L[0],k=rqBk(r.t),o=dwPos(p);R.push(Object.assign(o,{_k:r.t.dep&&r.t.dep<o._k?r.t.dep:o._k,_n:o._n-.5,time:r.t.dep||'',icn:(TOUR_MODES[r.t.mode]||TOUR_MODES.car)[0],t:fzLab(r.t),s:[r.L.map(q=>DW_NAME(q.name)).join(', '),k==='ohne'?'':k].filter(Boolean).join(' · '),dot:k==='ohne'?null:`st-${k}|F:${r.l.id}`,a:`data-a="dwF" data-k="${r.l.id}"`}))})});return R}
 function mapRelief(){}
 // ===================== 0.94_68 · Karte: eine Leiste für Etappen und Tage =====================
 // Eingeklappt blättert die Leiste von Etappe zu Etappe, hochgezogen Tag für Tag (Verlauf). Tipp auf den Namen wechselt zwischen beiden,
@@ -21846,21 +21907,21 @@ document.addEventListener('click',e=>{const b=e.target.closest&&e.target.closest
 // 4 Fotos bleiben bei ihrem Ort, auch wenn der Ort an eine andere Etappe kommt.
 // p.pf = Ankunftstag der Etappe p.ps, zu dem p.planned gehört, p.pp = der Tag selbst beim letzten Sichern. Daran erkennt der Abgleich Verschiebungen, auch beim Rückgängigmachen.
 const PL_FREE=new Map();let PL_MV=0;
-const exBk=p=>{const E=exE(p);return !!(E&&E.status==='gebucht')||!!(p.tt&&p.tt.status==='gebucht')};
+const exBk=p=>{const E=exE(p);return !!(E&&E.status==='gebucht')||(fzT(p)||{}).status==='gebucht'};
 // Tag liegt nicht (mehr) in der Etappe
 function exOut(p,i){if(!p||!p.planned)return false;if(i==null)i=exStageIdx(p);const d=i>=0&&stagesDated()[i];return !!d&&(p.planned<iso(d.from)||p.planned>iso(d.to))}
-const PL_K=['anchorId','stageId','planned','time','ord','od','excNo','excAnchor','pf','ps','pp'];
-function plFree(p){const o={};PL_K.forEach(k=>{if(p[k]!=null)o[k]=p[k]});if(o.planned||o.time||o.ord!=null||o.stageId)PL_FREE.set(p.id,undoTie(Object.assign(o,{ts:Date.now(),df:p.detachedFrom})));PL_K.forEach(k=>delete p[k]);p.attached=false;p.anchorId=null;p.planned=null}
-function plSync(){if(!S||!Array.isArray(S.stages)||!Array.isArray(S.places))return;const at=new Map(),id=new Map();S.stages.forEach((s,i)=>{if(s.gap)return;if(!at.has(s.placeId))at.set(s.placeId,i);id.set(s.id,i)});
+const PL_K=['anchorId','stageId','planned','time','excNo','excAnchor','pf','ps','pp'];
+function plFree(p){const o={};PL_K.forEach(k=>{if(p[k]!=null)o[k]=p[k]});if(o.planned||o.time||o.stageId)PL_FREE.set(p.id,undoTie(Object.assign(o,{ts:Date.now(),df:p.detachedFrom})));PL_K.forEach(k=>delete p[k]);p.attached=false;p.anchorId=null;p.planned=null}
+function plSync(){if(!S||!Array.isArray(S.stages)||!Array.isArray(S.places))return;FZ_C=DW_C=null;const at=new Map(),id=new Map();S.stages.forEach((s,i)=>{if(s.gap)return;if(!at.has(s.placeId))at.set(s.placeId,i);id.set(s.id,i)});
  S.places.forEach(p=>{if(p.role==='anchor')return;
   // gerade erst weggefallen und jetzt wieder da (Rückgängig): Tag und Uhrzeit zurück
-  const o=PL_FREE.get(p.id);if(o&&Date.now()-o.ts>6e5)PL_FREE.delete(p.id);else if(o&&!undoFor(o)){}else if(o&&o.stageId==null){if(p.attached&&p.anchorId===o.df){['time','ord','od'].forEach(q=>{if(o[q]!=null&&p[q]==null)p[q]=o[q]});PL_FREE.delete(p.id)}}else if(o){const k=id.get(o.stageId);if(k!=null&&S.stages[k].placeId===o.anchorId&&(p.attached?p.stageId===o.stageId&&(p.planned||null)===(o.planned||null):!p.detachedFrom&&p.role!=='inbox')){PL_K.forEach(q=>{if(o[q]!=null&&p[q]==null)p[q]=o[q]});p.attached=true;PL_FREE.delete(p.id)}}
+  const o=PL_FREE.get(p.id);if(o&&Date.now()-o.ts>6e5)PL_FREE.delete(p.id);else if(o&&!undoFor(o)){}else if(o&&o.stageId==null){if(p.attached&&p.anchorId===o.df){if(o.time!=null&&p.time==null)p.time=o.time;PL_FREE.delete(p.id)}}else if(o){const k=id.get(o.stageId);if(k!=null&&S.stages[k].placeId===o.anchorId&&(p.attached?p.stageId===o.stageId&&(p.planned||null)===(o.planned||null):!p.detachedFrom&&p.role!=='inbox')){PL_K.forEach(q=>{if(o[q]!=null&&p[q]==null)p[q]=o[q]});p.attached=true;PL_FREE.delete(p.id)}}
   if(p.attached&&p.anchorId&&!at.has(p.anchorId)){const k=id.get(p.stageId);if(k!=null)p.anchorId=S.stages[k].placeId;else plFree(p)}
   else if(p.attached&&!p.anchorId)plFree(p)});
- const D=stagesDated(),mv=(o,f,i,fix,on)=>{const st=S.stages[i],a=iso(D[i].from);if(!o[f]){delete o.pf;delete o.ps;delete o.pp;return}const own=o.pp!==o[f];/* Tag wurde gerade selbst gesetzt */o.pp=o[f];if(o.ps!==st.id||!o.pf||own){o.ps=st.id;o.pf=a;return}if(o.pf===a)return;const n=vlDif(pd(o.pf),pd(a));o.pf=a;if(!n||fix)return;const t=o[f];o[f]=o.pp=iso(addDays(pd(t),n));if(o.od===t)o.od=o[f];if(on)PL_MV++};
- S.places.forEach(p=>{if(p.role==='anchor')return;const i=exStageIdx(p);if(i>=0){if(!isHt(p))mv(p,'planned',i,exBk(p),1);else{const a=iso(D[i].from),s=S.stages[i].id;if(p.ps===s&&p.pf&&p.pf!==a)p.planned=null;/* Fahrtag neu aus der Fahrt */p.ps=s;p.pf=a;delete p.pp}}else if(p.planned||p.time||p.ord!=null)plFree(p)});
+ const D=stagesDated(),mv=(o,f,i,fix,on)=>{const st=S.stages[i],a=iso(D[i].from);if(!o[f]){delete o.pf;delete o.ps;delete o.pp;return}const own=o.pp!==o[f];/* Tag wurde gerade selbst gesetzt */o.pp=o[f];if(o.ps!==st.id||!o.pf||own){o.ps=st.id;o.pf=a;return}if(o.pf===a)return;const n=vlDif(pd(o.pf),pd(a));o.pf=a;if(!n||fix)return;o[f]=o.pp=iso(addDays(pd(o[f]),n));if(on)PL_MV++};
+ S.places.forEach(p=>{if(p.role==='anchor')return;const i=exStageIdx(p);if(i>=0){if(!isHt(p))mv(p,'planned',i,exBk(p),1);else{const a=iso(D[i].from),s=S.stages[i].id;if(p.ps===s&&p.pf&&p.pf!==a)p.planned=null;/* Fahrtag neu aus der Fahrt */p.ps=s;p.pf=a;delete p.pp}}else if(p.planned||p.time)plFree(p)});
  (S.food||[]).forEach(f=>{const i=id.get(f.sid);if(i!=null)mv(f,'day',i,false,0)});
- htSync();dwSync();
+ htSync();dwSync();fzSync();
  (S.media||[]).forEach(m=>{const p=m.sid&&m.xid&&byId(m.xid);if(!p||p.role==='anchor')return;const i=exStageIdx(p);if(i>=0&&S.stages[i].id!==m.sid)m.sid=S.stages[i].id})}
 save=(f0=>function(){PL_MV=0;try{plSync()}catch(e){console.warn('Abgleich',e)}if(PL_MV){const n=PL_MV;PL_MV=0;UI.plMv={n,t:Date.now()}}return f0.apply(this,arguments)})(save);
 // die nächste Meldung sagt dazu, was mitgewandert ist
