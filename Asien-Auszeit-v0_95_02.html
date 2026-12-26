@@ -4648,8 +4648,9 @@ function prCands(c){const out=[];S.stages.forEach((st,i)=>{if(st.gap||st.country
    Etappen-Assistent, KI-Zentrale. Arbeitet mit denselben Reisedaten wie 0.81.
    Vor der ersten Änderung eines Tages wird eine Tagessicherung angelegt.
    ====================================================== */
-const APP_VERSION='0.95_01';
+const APP_VERSION='0.95_02';
 const CHANGELOG=[
+ {v:'0.95_02',d:'26.12.2026',items:['Abgleich: Was ihr eintragt, während er gerade läuft, geht nicht mehr verloren. Ist ein Fenster offen, wartet die App mit dem Übernehmen','Abgleich: Fehlt auf einem Gerät plötzlich mehr als die Hälfte der Etappen oder Orte, hält er an und fragt','Lässt sich die gespeicherte Reise nicht lesen, zeigt die App eure Sicherungen zum Zurückholen, statt mit alten Startdaten weiterzumachen','SOS zeigt beim Öffnen immer das Land, in dem ihr gerade seid']},
  {v:'0.95_01',d:'26.12.2026',items:['Neue Arbeitsversion auf Basis der Vollversion 0.95 (inhaltlich identisch)']},
  {v:'0.95',d:'26.12.2026',items:['Vollversion 0.95 – dauerhaft gesichert unter releases/Asien-Auszeit-v0_95.html. Neu seit 0.93:','Route: Reiseband mit Zeitstrahl, „Alle Etappen“, Status-Ring für Einreise, Unterkunft, Transfers und Ausflüge, Halte auf der Fahrt, Tagesplan mit Reihenfolge und verbundenen Anfahrten','Karte: Verlauf Tag für Tag mit fahrenden Verkehrsmitteln, Teilstrecken einzeln erkennbar, Kartenstil Relief, Karten für die ganze Reise ohne Netz','Heute und Übersicht: To-dos auf einer Seite, Tagesablauf mit Wetter und Unterkunft, Rückblick nach der Reise','Claude als Chat: sucht Unterkünfte, Transfers, Ausflüge und Restaurants und schlägt Änderungen zum Übernehmen vor','Unterwegs: zentrales Menü mit Favoriten, Übersetzen mit Text, Foto und Kamera, Zeigen für Taxi und Notfall, Restaurants','Geld: Prognose mit offenem Rechenweg, Preise in einem Schritt aktualisieren, Sammeltickets, Seite „So rechnet die App“','Medien und Dokumente: Fotos, Videos und Reisefilm unter Medien, alle Belege im Dokumentencenter','Reisen und Geräte: mehrere Projekte, App-Sperre, Einladen per QR-Code, Abgleich alle 30 Sekunden, Einrichtungsassistent','Geprüft: Buchungsstand, Kosten und Prognose mit über 7.000 erzeugten Fällen nachgerechnet']},
  {v:'0.94_82',d:'26.12.2026',items:['To-dos: Offene Ausflüge, Anfahrten und fehlende Tage stehen jetzt auch hier, „Gebucht“ in der Übersicht zählt sie mit','Heute: Der Buchungsstand der Ausflüge ist wieder zu sehen','Dokumente: Gebuchte Eintritte und Touren ohne Beleg werden als fehlend gezeigt','Karte, Kalender und Claude nennen denselben Stand für Eintritt und Anfahrt','Zur Seite wischen heißt gebucht, nicht mehr automatisch bezahlt','„Alle Ausflüge entfernen“ lässt Gebuchtes stehen','Etappe entfernen oder verschieben: Gebuchte Ausflüge werden vorher genannt','Kosten: Vergangene Tage gelten nie als offen, bezahlte Fremdwährungen behalten ihren Kurs, kleine Beträge fehlen nicht mehr in der Liste','Abgleich: Ändern zwei Geräte denselben Transfer, bleiben beide Angaben erhalten']},
@@ -5001,7 +5002,7 @@ const BAK='auszeit2027_bak_v2';
 function backupToday(){try{const t=iso(new Date());const b=JSON.parse(pjLS.getItem(BAK)||'null');if(b&&b.day===t)return;const raw=pjLS.getItem(STORE);if(!raw)return;pjLS.setItem(BAK,JSON.stringify({day:t,ts:Date.now(),raw}))}catch(e){UI.bakErr=e.message}}
 function backupInfo(){try{const b=JSON.parse(pjLS.getItem(BAK)||'null');return b&&b.raw?b:null}catch(e){return null}}
 save=function(){EXC_CACHE=null;if(S&&S.places)ensurePids();const raw=JSON.stringify(S);backupToday();
- try{pjLS.setItem(STORE,raw)}catch(e){try{pjLS.removeItem(BAK);pjLS.setItem(STORE,raw);UI.bakErr='Kein Platz für die Tagessicherung'}catch(e2){toast('Speichern fehlgeschlagen: '+esc(e2.message),8000);return}}UI.raw=raw};
+ try{pjLS.setItem(STORE,raw)}catch(e){try{pjLS.removeItem(BAK);pjLS.setItem(STORE,raw);UI.bakErr='Kein Platz für die Tagessicherung'}catch(e2){toast(/quota|exceed/i.test((e2.name||'')+(e2.message||''))?'Der Speicher der App ist voll, die letzte Änderung ist nicht gesichert. Sichere die Reise jetzt als Datei: Einstellungen › Sicherheit › Sicherungsdatei.':'Speichern ging nicht: '+esc(e2.message),12000);return}}UI.raw=raw};
 function syncIn(){try{const r=pjLS.getItem(STORE);if(r&&UI.raw&&r!==UI.raw){UI.raw=r;load();render();toast('Änderungen aus der heutigen App übernommen.')}}catch(e){}}
 window.addEventListener('storage',e=>{if(e.key===pjKey(STORE))syncIn()});
 document.addEventListener('visibilitychange',()=>{if(!document.hidden)syncIn()});
@@ -6727,7 +6728,7 @@ function gsDiffN(a,b,n){n=n||{c:0};if(n.c>99||gsEq(a,b))return n.c;
  n.c++;return n.c}
 // ---------- Übernehmen ----------
 const gsTyping=()=>{const a=document.activeElement;return !!(a&&/^(INPUT|TEXTAREA|SELECT)$/.test(a.tagName)&&a.closest('#main,#sheet'))};
-function gsApply(M){GS.applying=true;const dbg=S&&S.settings&&S.settings.debug;try{S=JSON.parse(JSON.stringify(M.s));if(dbg){S.settings=S.settings||{};S.settings.debug=dbg}S.settings=Object.assign(seed().settings,S.settings);S.sugg=S.sugg||{};S.rejected=S.rejected||[];S.wiki=S.wiki||{};migrate();save();
+function gsApply(M){GS.applying=true;const dbg=S&&S.settings&&S.settings.debug;try{S=JSON.parse(JSON.stringify(M.s));if(dbg){S.settings=S.settings||{};S.settings.debug=dbg}S.settings=Object.assign(seed().settings,S.settings);S.sugg=S.sugg||{};S.rejected=S.rejected||[];S.wiki=S.wiki||{};try{ldFix(S);migrate()}catch(e){console.warn('Umwandlung',e)}save();
   const P=M.p||{};GS_PREFS.forEach(k=>{if(PJ_ID!==PJ0&&PJ_ALL.has(k))return;try{if(k in P)pjLS.setItem(k,P[k]);else if(pjLS.getItem(k)!=null)pjLS.removeItem(k)}catch(e){}});
   try{UI.later=JSON.parse(pjLS.getItem('auszeit27_v2later')||'[]')}catch(e){}}finally{GS.applying=false}
  const t=UI.stack[UI.stack.length-1];if(t&&t.i!=null&&(t.k==='stage'||t.k==='hotels'||t.k==='exfind'||t.k==='conn')&&!S.stages[t.i]){go('route',[]);return}
@@ -6737,14 +6738,14 @@ async function gsPutData(c,key,obj,sha,ts){const body=await gsEnc(key,await gsPa
  return gsPut('data.bin',body,sha,`Abgleich · ${c.dev||'Gerät'} · ${new Date().toLocaleString('de-DE')}`,c)}
 async function gsOnce(c,key){const st=gsSt();const loc=gsLocal();const base=await gsKv('base');const rem=await gsGet('data.bin',c);const lt=st.lt||Date.now();
  if(!rem){const sha=await gsPutData(c,key,loc,null,lt);await gsKvSet('base',loc);gsStSet({sha,mode:null});return {ok:1,n:0,up:1}}
- if(base&&rem.sha===st.sha){if(gsEq(base,loc))return {ok:1,n:0};try{const sha=await gsPutData(c,key,loc,rem.sha,lt);await gsKvSet('base',loc);gsStSet({sha});return {ok:1,n:0,up:1}}catch(e){if(e.conflict)return {ok:0};throw e}}
+ if(base&&rem.sha===st.sha){if(gsEq(base,loc))return {ok:1,n:0};gsGuard(base,loc,null);try{const sha=await gsPutData(c,key,loc,rem.sha,lt);await gsKvSet('base',loc);gsStSet({sha});return {ok:1,n:0,up:1}}catch(e){if(e.conflict)return {ok:0};throw e}}
  let R;try{R=await gsUnpack(await gsDec(key,rem.bytes))}catch(e){throw new Error('Der Stand auf GitHub lässt sich mit diesem Passwort oder dieser PIN nicht öffnen.')}
  if((R.sv||0)>(S.v||0))throw new Error('Das andere Gerät nutzt eine neuere App-Version – bitte erst diese App aktualisieren.');
- const RS={s:R.s,p:R.p||{}};const cnt={c:0};const newer=(R.ts||0)>lt?'r':'l';let M;
+ const RS={s:R.s,p:R.p||{}};const cnt={c:0};const newer=(R.ts||0)>lt?'r':'l';let M;gsGuard(base,loc,RS);
  if(!base&&st.mode==='adopt'){await gsKvSet('pre',{ts:Date.now(),raw:JSON.stringify(S),p:gsPrefs()});gsStSet({pre:Date.now()});M=RS}
  else if(base&&gsEq(base,loc))M=RS;
  else M={s:gsMerge(base?base.s:undefined,loc.s,RS.s,newer,cnt),p:gsMerge(base?base.p:undefined,loc.p,RS.p,newer,cnt)};
- const n=gsEq(M,loc)?0:gsDiffN(loc,M);if(n)gsApply(M);let up=0;
+ const fr=gsFresh(M,loc,cnt);M=fr.M;const n=gsEq(M,fr.now)?0:gsDiffN(fr.now,M);if(n&&gsHold())return {ok:1,n:0,hold:1};if(n)gsApply(M);let up=0;
  if(!gsEq(M,RS)){try{const sha=await gsPutData(c,key,M,rem.sha,Math.max(lt,R.ts||0));gsStSet({sha});up=1}catch(e){if(e.conflict){await gsKvSet('base',RS);gsStSet({sha:rem.sha,mode:null});return {ok:0,n}}throw e}}
  else gsStSet({sha:rem.sha});
  await gsKvSet('base',M);gsStSet({mode:null});return {ok:1,n,c:cnt.c,dev:R.dev,up}}
@@ -6760,18 +6761,19 @@ async function gsDocs(c,key){const ls=await gsGet('docs',c);const remote=new Map
  for(const k of local){if(remote.has(k))continue;const v=await bkGet(k);if(!v)continue;try{await gsPut('docs/'+gsDocName(k),await gsEnc(key,await gsDocPack(v)),null,'Dokument',c);up++}catch(e){if(!e.conflict)throw e}}
  for(const [k,x] of remote){if(L.has(k))continue;const g=await gsGet('docs/'+x.name,c);if(!g)continue;try{await bkPut(k,gsDocUnpack(await gsDec(key,g.bytes)));down++}catch(e){}}
  return {up,down}}
-async function gsRun(why){if(!gsOn())return;if(GS.busy){GS.again=true;return}const c=gsCfg();
+async function gsRun(why){if(!gsOn()||GS.ask&&!GS.ok2&&why!=='manual')return;if(GS.busy){GS.again=true;return}const c=gsCfg();
  if(navigator.onLine===false){GS.err='offline';gsUi();return}
  const key=await gsGetKey();if(!key){GS.err='locked';gsUi();if(why==='manual')gsUnlockSheet();else if(why==='start')toast(`Abgleich ist gesperrt <button class="btn sm" data-a="gsUnlockOpen">Entsperren</button>`,9000);return}
  if(sheetOpen()||gsTyping()){GS.pend=true;clearTimeout(GS.t);GS.t=setTimeout(()=>gsRun('retry'),20000);return}
  GS.busy=true;GS.err=null;gsUi();let res={n:0},dr={up:0,down:0};
- try{for(let i=0;i<4;i++){res=await gsOnce(c,key);if(res.ok)break}if(!res.ok)throw new Error('Stand auf GitHub ändert sich gerade – gleich nochmal');
+ try{for(let i=0;i<4;i++){res=await gsOnce(c,key);if(res.ok)break}if(!res.ok)throw new Error('Stand auf GitHub ändert sich gerade – gleich nochmal');GS.ask=null;
+  if(res.hold){GS.pend=true;clearTimeout(GS.t);GS.t=setTimeout(()=>gsRun('retry'),9000);if(why==='manual')toast('Der Abgleich geht weiter, sobald das offene Fenster zu ist.');return}
   dr=await gsDocs(c,key);try{await devSync(c,key)}catch(e){console.warn('Geräte',e)}try{await pjSync(c,key)}catch(e){console.warn('Projekte',e)}gsStSet({ts:Date.now()});GS.err=null;
   const parts=[res.n?`${res.n} Änderung${res.n===1?'':'en'} übernommen`:'',dr.down?`${dr.down} Bestätigung${dr.down===1?'':'en'} geladen`:'',(why==='manual'||why==='setup')&&(res.up||dr.up)?'eigene Änderungen hochgeladen':''].filter(Boolean);
   const cf=res.c?`${res.c}× auf beiden Geräten dasselbe geändert – die neuere Änderung gilt`:'';
   if(parts.length||cf)toast(`Abgleich${res.dev&&(res.n||res.c)?' mit „'+esc(res.dev)+'“':''}: ${[parts.join(', '),cf].filter(Boolean).join(' · ')}.`,res.c?7000:5000);
   else if(why==='manual')toast('Abgleich: alles auf dem gleichen Stand.')}
- catch(e){GS.err=e.message==='offline'?'offline':(e.message||String(e));if(why==='manual'||why==='setup')toast('Abgleich: '+esc(GS.err),7000)}
+ catch(e){if(e&&e.ask){gsPauseUi(e);return}GS.err=e.message==='offline'?'offline':(e.message||String(e));if(why==='manual'||why==='setup')toast('Abgleich: '+esc(GS.err),7000)}
  finally{GS.busy=false;gsUi();if(GS.again){GS.again=false;setTimeout(()=>gsRun('again'),1500)}}}
 function gsDirty(){if(!gsOn())return;gsStSet({lt:Date.now()});clearTimeout(GS.t);GS.t=setTimeout(()=>gsRun('edit'),15000)}
 {const s0=save;save=function(){const r=s0.apply(this,arguments);if(!GS.applying)gsDirty();return r}}
@@ -22484,6 +22486,71 @@ document.addEventListener('click',e=>{const b=e.target.closest&&e.target.closest
 const exBkW=p=>{const E=exE(p),a=E&&E.status==='gebucht',b=(fzT(p)||{}).status==='gebucht';return a?`${isHt(p)?'Halt':'Ausflug'} ${exNmS(p)} ist ${E.paid?'bezahlt':'gebucht'}`:b?`Anfahrt zu ${exNmS(p)} ist gebucht`:''};
 function exImp(B){const f=stFromMap(B),L=[];S.stages.forEach((s,i)=>{if(s.gap)return;const b=B.find(x=>x.id===s.id);if(!b)return;const a=f[s.id],z=iso(addDays(pd(a),b.nights));exOf(i).forEach(p=>{if(isHt(p)||!p.planned||exOut(p,i)||!exBk(p))return;if(p.planned<a||p.planned>z)L.push(`${exBkW(p)} (${dl(pd(p.planned))}) – ${pname(s)} ist dann ${dl(pd(a))} – ${dl(pd(z))}`)})});return L}
 rmImpact=(f0=>function(i){const out=f0.apply(this,arguments);try{exOf(i).filter(exBk).forEach(p=>out.bk.push(`${exBkW(p)} – bleibt nur als Idee ohne Tag. Stornierung prüfen.`));const c=S.stages.map(x=>({...x}));c.splice(i,1);const g=fillGaps(c);exImp(g.order||c).forEach(t=>out.bk.push(t))}catch(e){}return out})(rmImpact);
+// ===================== 0.95_02 · Daten schützen: Laden, Abgleich, auffälliger Verlust =====================
+// 1 Lässt sich die gespeicherte Reise nicht lesen, wird sie nie mehr durch die Startdaten ersetzt. Kleine Schäden behebt die App,
+//   bei großen zeigt sie eine Rettungsseite. Bis dahin wird nichts gespeichert und nichts abgeglichen.
+// 2 Was während eines laufenden Abgleichs eingetragen wird, bleibt erhalten. Ist gerade ein Fenster offen, wartet das Übernehmen.
+// 3 Fehlt auf einer Seite plötzlich mehr als die Hälfte der Etappen oder Orte, hält der Abgleich an und fragt.
+const LD={err:null,raw:null,fix:0};
+const LD_ARR=['countries','places','stages','expenses','food','media','rejected','devTodos','chats','zkOwn','filmTpl'];
+const ldObj=x=>!!x&&typeof x==='object'&&!Array.isArray(x);
+const ldOk=o=>ldObj(o)&&Array.isArray(o.stages)&&Array.isArray(o.places);
+// leere oder unbrauchbare Einträge überspringen, fehlende Listen ergänzen
+function ldFix(o){let n=0;const drop=(a,f)=>{const b=a.filter(f);n+=a.length-b.length;return b};
+ LD_ARR.forEach(k=>{if(o[k]==null)return;if(!Array.isArray(o[k])){delete o[k];n++;return}if(k!=='rejected')o[k]=drop(o[k],ldObj)});
+ ['countries','rejected','expenses'].forEach(k=>{if(!Array.isArray(o[k]))o[k]=[]});
+ ['settings','sugg','wiki','chk','chkCustom','att','cost'].forEach(k=>{if(o[k]!=null&&!ldObj(o[k])){delete o[k];n++}});
+ const pid=new Set();o.places=drop(o.places,p=>{if(p.id==null||p.id===''||pid.has(p.id))return false;pid.add(p.id);return true});o.places.forEach(p=>{if(typeof p.name!=='string'||!p.name){p.name='Ort ohne Namen';n++}['cats'].forEach(k=>{if(p[k]!=null&&!Array.isArray(p[k])){p[k]=[];n++}});['ex','tt','ttF','links','info'].forEach(k=>{if(p[k]!=null&&!ldObj(p[k])){delete p[k];n++}});if(p.planned!=null&&!/^\d{4}-\d\d-\d\d$/.test(p.planned)){p.planned=null;n++}});
+ // Etappe ohne Ort: Ort ergänzen, damit Unterkunft und Buchungen bleiben
+ o.stages.forEach(s=>{if(s.gap||pid.has(s.placeId))return;if(s.placeId==null||s.placeId==='')s.placeId=uid();pid.add(s.placeId);n++;o.places.push({id:s.placeId,name:s.stay&&s.stay.name?'Ort bei '+s.stay.name:'Ort ohne Namen',country:s.country||'',role:'anchor',cats:[],note:'',links:{}})});
+ o.stages.forEach(s=>{if(s.id==null||s.id===''){s.id=uid();n++}const k=Number(s.nights);if(!Number.isFinite(k)||k<0||s.nights===''||s.nights==null){s.nights=s.gap?0:1;n++}else if(k!==s.nights||k%1)s.nights=Math.round(k);if(s.legs!=null){if(!Array.isArray(s.legs)){delete s.legs;n++}else s.legs=drop(s.legs,ldObj)}if(s.stay!=null&&!ldObj(s.stay)){delete s.stay;n++}});
+ const set=o.settings=ldObj(o.settings)?o.settings:{};if(set.tripStart!=null&&!/^\d{4}-\d\d-\d\d$/.test(set.tripStart)){delete set.tripStart;n++}
+ const cs=new Set(o.countries.map(c=>c.id));o.stages.forEach(s=>{if(s.country&&!cs.has(s.country)&&/^[A-Z]{2}$/.test(s.country)){cs.add(s.country);o.countries.push({id:s.country,name:ldCty(s.country)})}});return n}
+const ldCty=c=>{try{return new Intl.DisplayNames(['de'],{type:'region'}).of(c)||c}catch(e){return c}};
+const ldKeep=async(raw,why)=>{try{let o=null;try{o=JSON.parse(raw)}catch(e){}await bkPut(SN_P+'r:'+new Date().toISOString().replace(/[:.]/g,'-'),{ts:Date.now(),raw,cnt:ldOk(o)?snCnt(o):{},v:APP_VERSION,why})}catch(e){console.warn('Sicherung',e)}};
+load=(f0=>function(){let r=null;try{r=pjLS.getItem(STORE)}catch(e){}if(!r)return f0.apply(this,arguments);LD.err=null;LD.raw=null;let o=null;
+ try{o=JSON.parse(r)}catch(e){LD.err='Die gespeicherten Daten sind unvollständig.'}if(!LD.err&&!ldOk(o))LD.err='In den gespeicherten Daten fehlen Etappen oder Orte.';
+ if(LD.err){LD.raw=r;S=null;return}
+ try{LD.fix=ldFix(o)}catch(e){console.warn('Prüfung',e)}S=o;S.settings=Object.assign(seed().settings,S.settings);S.sugg=S.sugg||{};S.rejected=S.rejected||[];S.wiki=S.wiki||{};
+ try{migrate()}catch(e){console.warn('Umwandlung',e)}
+ if(LD.fix){const n=LD.fix;LD.fix=0;ldKeep(r,'fix');setTimeout(()=>toast(`${n===1?'Ein beschädigter Eintrag wurde':n+' beschädigte Einträge wurden'} beim Laden repariert. Der Stand davor liegt unter Einstellungen › Sicherungen.`,9000),1800)}})(load);
+// ohne lesbare Reise wird nichts gespeichert
+save=(f0=>function(){if(!S||LD.err)return;return f0.apply(this,arguments)})(save);
+// ---------- Rettungsseite ----------
+async function ldList(){const L=[];try{(await snList()).forEach(x=>{if(x.cnt&&x.cnt.st)L.push({k:x.k,ts:x.ts,cnt:x.cnt})})}catch(e){}try{const b=backupInfo();if(b){const o=JSON.parse(b.raw);if(ldOk(o))L.push({k:'BAK',ts:b.ts||+pd(b.day),cnt:snCnt(o)})}}catch(e){}const G=new Set();return L.sort((a,b)=>b.ts-a.ts).filter(x=>{const k=ofHM(x.ts)+JSON.stringify(x.cnt);return !G.has(k)&&G.add(k)})}
+function ldPage(){UI.stack=[];UI.tab='home';document.body.classList.remove('pgpop','pgk2','mapon');const rem=typeof gsOn==='function'&&gsOn();
+ $('#main').innerHTML=head('Reise retten',['Die App hat nichts verändert'])+`<div class="zwht" style="margin-top:0">${esc(LD.err||'')} Wähle, welcher Stand gelten soll.</div><div id="ldl">${kcCard('Sicherungen auf diesem Gerät','',`<div class="kcrs"><div class="kcr">${kcRow(kcI('clock'),'Wird gesucht …','','data-a="none"','','h')}</div></div>`)}</div>`
+ +kcCard('Weitere Wege','',`<div class="kcrs">${rem?nwRow('refresh','Stand der anderen Geräte holen','aus dem Abgleich, braucht Internet','data-a="ldRem"'):''}${nwRow('ul','Sicherungsdatei laden','.auszeit oder .json','data-a="importAsk"')}${nwRow('dl','Beschädigte Daten sichern','als Datei, falls jemand hineinschauen soll','data-a="ldRaw"')}</div>`);
+ $('#nav').innerHTML='';$('#nav').classList.add('leer');$('#fab').hidden=true;
+ ldList().then(L=>{const e=document.getElementById('ldl');if(!e||!LD.err)return;e.innerHTML=kcCard('Sicherungen auf diesem Gerät','',`<div class="kcrs">${L.length?L.slice(0,6).map((x,i)=>nwRow('undo',ofHM(x.ts),`${i?'':'empfohlen · '}${x.cnt.st} ${x.cnt.st===1?'Etappe':'Etappen'} · ${x.cnt.pl||0} Orte · ${x.cnt.bk||0} Unterkünfte gebucht`,`data-a="ldUse" data-k="${esc(x.k)}"`)).join(''):`<div class="kcr">${kcRow(kcI('info'),'Keine gefunden','nimm einen der anderen Wege','data-a="none"','','h')}</div>`}</div>`)})}
+emptyState=(f0=>function(){return LD.err?ldPage():f0.apply(this,arguments)})(emptyState);
+async function ldUse(k){let raw=null;try{raw=k==='BAK'?(backupInfo()||{}).raw:((await bkGet(k))||{}).raw}catch(e){}let o=null;try{o=JSON.parse(raw)}catch(e){}if(!ldOk(o))return toast('Diese Sicherung ist nicht lesbar, bitte eine andere wählen.',6000);
+ await ldKeep(LD.raw,'err');try{pjLS.setItem(STORE,raw)}catch(e){return toast('Zurückholen ging nicht, der Speicher ist voll.',6000)}try{gsStSet({lt:Date.now()})}catch(e){}$('#nav').classList.remove('leer');load();UI.raw=raw;if(LD.err)return ldPage();render();try{navInit()}catch(e){}toast('Stand zurückgeholt. Bitte kurz prüfen, ob die letzten Einträge da sind.',7000)}
+Object.assign(window.KIA,{ldUse:el=>ldUse(el.dataset.k),ldRaw:()=>{const u=URL.createObjectURL(new Blob([LD.raw||''],{type:'application/json'})),a=document.createElement('a');a.href=u;a.download=`Auszeit_beschaedigt_${iso(new Date())}.json`;document.body.appendChild(a);a.click();a.remove();setTimeout(()=>URL.revokeObjectURL(u),4000)},
+ ldRem:async el=>{const b=el;b.disabled=true;const e=LD.err;toast('Hole den Stand der anderen Geräte …',4000);try{await ldKeep(LD.raw,'err');LD.err=null;await nwAdopt()}catch(x){LD.err=e;S=null;b.disabled=false;toast(esc(x.message||x),7000);ldPage()}}});
+// ---------- Abgleich: Änderungen während des Ladens, offene Fenster ----------
+// Rückgängig-Leiste sichtbar: erst danach übernehmen, sonst holt „Rückgängig“ einen alten Stand zurück
+const gsUndoOn=()=>{const t=$('#toast');return !!(t&&t.classList.contains('on')&&t.querySelector('[data-a=undo]'))};
+const gsHold=()=>sheetOpen()||gsTyping()||gsUndoOn()||!!UI.aiBusy||!!document.querySelector('#ue,#uez,#zk')||!!(UI.film&&UI.film.run);
+// aktueller Stand zählt: Was seit dem Start des Abgleichs dazukam, wird auf das Ergebnis gelegt
+function gsFresh(M,loc,cnt){const now=gsLocal();if(gsEq(now,loc))return {M,now};return {M:{s:gsMerge(loc.s,now.s,M.s,'l',cnt),p:gsMerge(loc.p,now.p,M.p,'l',cnt)},now}}
+// ---------- Auffälliger Verlust ----------
+const gsCntN=s=>[(s&&s.stages||[]).filter(x=>x&&!x.gap).length,(s&&s.places||[]).length];
+function gsLoss(a,b){const [s0,p0]=gsCntN(a),[s1,p1]=gsCntN(b);return s0>=4&&s1<s0/2?{n:s0-s1,v:s0,w:'Etappen'}:p0>=10&&p1<p0/2?{n:p0-p1,v:p0,w:'Orte'}:null}
+class GsAsk extends Error{constructor(w,d){super('angehalten, bitte entscheiden');this.ask=w;this.d=d}}
+function gsGuard(base,loc,RS){if(GS.ok2||!base)return;const a=gsLoss(base.s,loc.s);if(a)throw new GsAsk('hier',a);const b=gsLoss(base.s,RS&&RS.s);if(b&&RS)throw new GsAsk('dort',b)}
+function gsAskSheet(){const A=GS.ask;if(!A)return;const h=A.ask==='hier',d=A.d;
+ const own=nwRow('ul',h?'Stand dieses Geräts übertragen':'Stand dieses Geräts behalten',h?`die ${d.n} ${d.w} entfallen dann überall`:`er gilt dann wieder auf allen Geräten`,'data-a="gsAskOwn"');
+ const oth=nwRow('dl',h?'Stand der anderen Geräte holen':'Stand der anderen Geräte übernehmen',h?`bringt die ${d.n} ${d.w} zurück`:`die ${d.n} ${d.w} entfallen dann auch hier`,'data-a="gsAskOth"');
+ sheet(`<div class="sht">Abgleich angehalten</div>${kcCard('','',`<div class="kcrs">${h?oth+own:own+oth}</div>`)}<div class="zwht">${h?'Auf diesem Gerät':'Auf einem anderen Gerät'} fehlen ${d.n} von ${d.v} ${d.w}. Damit nichts verloren geht, wartet der Abgleich auf deine Entscheidung. Der Stand dieses Geräts bleibt als Sicherung.</div>`);
+ rsHdr('alert','Abgleich angehalten',[`${d.n} von ${d.v} ${d.w} fehlen ${h?'hier':'dort'}`],'',{f:'gsAskSheet',a:[]})}
+function gsPauseUi(e){GS.ask=e;GS.err='angehalten';if(!sheetOpen()&&!gsTyping())gsAskSheet();else toast('Abgleich angehalten: auffällig viel fehlt. <button class="tb" data-a="gsAskOpen">Ansehen</button>',12000)}
+Object.assign(window.KIA,{gsAskOpen:()=>gsAskSheet(),
+ gsAskOwn:async()=>{const A=GS.ask;GS.ask=null;closeSheet();await ldKeep(JSON.stringify(S),'ask');if(A&&A.ask==='dort'){try{const c=gsCfg(),key=await gsGetKey(),d=await gsGet('data.bin',c);const R=await gsUnpack(await gsDec(key,d.bytes));await gsKvSet('base',{s:R.s,p:R.p||{}});gsStSet({sha:d.sha,lt:Date.now()})}catch(e){return toast('Das ging nicht: '+esc(e.message||e),6000)}}GS.ok2=1;await gsRun('manual');GS.ok2=0},
+ gsAskOth:async()=>{const A=GS.ask;GS.ask=null;closeSheet();await ldKeep(JSON.stringify(S),'ask');if(A&&A.ask==='hier'){await gsKvSet('base',null);gsStSet({mode:'adopt'})}GS.ok2=1;await gsRun('manual');GS.ok2=0},
+ // SOS zeigt beim Öffnen immer das Land, in dem ihr gerade seid
+ nfOpen:()=>{UI.nfC=null;nfSheet()}});
+{const n0=KIA.gsNow;KIA.gsNow=function(){if(GS.ask)return gsAskSheet();return n0.apply(this,arguments)}}
 // ==== /MODUL ui99.js ====
 // ---------- Start ----------
 applyTheme();
