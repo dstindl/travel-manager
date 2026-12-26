@@ -4633,8 +4633,9 @@ function prCands(c){const out=[];S.stages.forEach((st,i)=>{if(st.gap||st.country
    Etappen-Assistent, KI-Zentrale. Arbeitet mit denselben Reisedaten wie 0.81.
    Vor der ersten Änderung eines Tages wird eine Tagessicherung angelegt.
    ====================================================== */
-const APP_VERSION='0.94_79';
+const APP_VERSION='0.94_80';
 const CHANGELOG=[
+ {v:'0.94_80',d:'26.12.2026',items:['Preise aktualisieren: „Alles neu suchen“ bricht nicht mehr ab, wenn schon alle Unterkünfte gebucht sind','Klappt eine Suche nicht, steht jetzt der Grund da, mit „Nochmal“. Preise aus fertigen Runden bleiben erhalten','Gesucht wird nur noch, was weder gebucht ist noch einen eigenen Betrag hat']},
  {v:'0.94_79',d:'26.12.2026',items:['Prognose: Ausflüge ohne bekannten Preis zählen nicht mehr mit einem Durchschnitt mit, sie stehen unter „Ohne Preis“','Sammeltickets wie der Angkor-Pass zählen nur einmal, passend zur Zahl der Tage']},
  {v:'0.94_78',d:'26.12.2026',items:['Unterkunft: Beim Eintragen das Hotel suchen und antippen, Adresse, Telefon und Position kommen automatisch dazu','Bilder an die App teilen: Die App fragt immer, ob Buchung, Fotos oder nur anhängen, und wählt das Passende vor','Buchungen auch aus Chats, zum Beispiel WhatsApp mit dem Hotel']},
  {v:'0.94_77',d:'26.12.2026',items:['Play-Modus: Die Karte fliegt ruhig von Schritt zu Schritt, ohne Zittern und Flackern']},
@@ -7169,7 +7170,7 @@ function caCurve(t){const M=caModel(t,'all');const ds=stagesDated().filter(d=>!d
  const bufPer=M.buf/(N+1);let acc=0;const cum=per.map(v=>acc+=v+bufPer);return {cum,N,start,M}}
 // ---------- Fortschritt während der Analyse (geschätzt nach üblicher Dauer, ehrlich als „ca.“) ----------
 const caPct=s=>Math.min(95,Math.round(100*(1-Math.exp(-s/45))));
-const caStep=s=>s<4?'Posten werden zusammengestellt':s<30?'Claude sucht Preise im Web – Unterkünfte, Transfers, Ausflüge':s<75?'Tagesausgaben je Land, Saison und Feiertage':'Antwort wird ausgewertet – gleich fertig';
+const caStep=s=>s<4?'Posten werden zusammengestellt':s<30?'Claude sucht Preise im Web':s<75?'Tagesausgaben je Land, Saison und Feiertage':'Antwort wird ausgewertet – gleich fertig';
 const caClock=s=>{s=Math.floor(s);return Math.floor(s/60)+':'+String(s%60).padStart(2,'0')};
 function caProg(mini){const B=UI.caBusy;if(!B)return '';const s=(Date.now()-B.t0)/1000;const p=B.done?100:caPct(s);
  if(mini)return `<div class="caprog"><div class="small" style="display:flex;gap:6px;align-items:center;color:var(--ki)"><span class="spin"></span><span class="caprogt sp">${caStep(s)}</span><span class="caprogz num mut">${caClock(s)}</span></div><div class="caprogb"><i style="width:${p}%"></i></div></div>`;
@@ -7267,13 +7268,13 @@ function caInfoSheet(){const as=caAs();const A=S.cost;
  ${btns(`<button class="btn" style="flex:1" data-a="close">Verstanden</button>`,`<button class="btn kio" data-a="caSetup">${ic('spark',15,2.2)}Annahmen ändern</button>`)}`)}
 // ---------- KI-Analyse ----------
 async function caRun(as,opt={}){if(!aiKey())return kiNoKey();if(UI.caBusy)return;const O=opt.only||null;const all=caItems().filter(x=>!O||x.fix!=null||O.ids.has(x.id));const ds=stagesDated().filter(d=>!d.gap);const cs=caCountries().filter(c=>!DM_DATA[c]&&(!O||O.cs.has(c)));
- UI.caBusy={t0:Date.now(),n:all.filter(x=>x.fix==null).length,c:cs.length};caTick();S.cost=Object.assign(S.cost||{},{as});save();caUi();{const t=UI.stack[UI.stack.length-1];if(t&&t.k==='cost')setTimeout(()=>window.scrollTo({top:0,behavior:'smooth'}),60)}
+ UI.caBusy={t0:Date.now(),n:all.filter(caNeed).length,c:cs.length};caTick();S.cost=Object.assign(S.cost||{},{as});save();caUi();{const t=UI.stack[UI.stack.length-1];if(t&&t.k==='cost')setTimeout(()=>window.scrollTo({top:0,behavior:'smooth'}),60)}
  const AN=opt.anchor||{};const hint=x=>{if(AN[x.id]!=null&&x.plan==null)return `bisher ${caF(AN[x.id])} €${x.k==='u'?' pro Nacht':''}`;if(x.plan!=null)return `geplant ${caF(x.plan)} €${x.k==='u'?' gesamt':''}`;if(x.k==='u'){const st=S.stages[x.i];const R=st.hsug;if(R&&Array.isArray(R.opts)){const v=R.opts.map(o=>{try{hotPrice(o)}catch(e){}return o.pn}).filter(v=>v>0);if(v.length)return `KI-Hotelvorschläge ${caF(Math.min(...v))}–${caF(Math.max(...v))} €/Nacht`}}return ''};
  const rng=c=>{const L=ds.filter(d=>S.stages[d.i].country===c);return `${dl(L[0].from)}–${dl(L[L.length-1].to)} ${L[0].from.getFullYear()}`};
  const msg=`Obergrenzen Unterkunft pro Nacht (Doppelzimmer): low ≤ ${as.hl} €, mid ≤ ${as.hm} €, top ≤ ${as.hh} €.
 Länder (Numbeo- und BudgetYourTrip-Werte suchen):\n${cs.length?cs.map(c=>`- ${c} | ${country(c).name} | ${rng(c)}`).join('\n'):'- keine'}
-Unterkünfte (Preis pro Nacht schätzen):\n${all.filter(x=>x.k==='u'&&x.fix==null).map(x=>`- ${x.id} | ${pname(S.stages[x.i])}, ${country(x.c).name} | ab ${dl(pd(x.date))} | ${x.n} Nächte${hint(x)?' | Hinweis: '+hint(x):''}`).join('\n')||'- keine'}
-Transfers (Gesamtpreis schätzen):\n${all.filter(x=>x.k==='t'&&x.fix==null).map(x=>`- ${x.id} | ${dl(pd(x.date))} | ${(MODES[x.mode]||MODES.car)[1]} | ${x.lab.replace(/^T[\d.]+\s*/,'')}${x.km?' | ca. '+caF(x.km)+' km':''}${hint(x)?' | Hinweis: '+hint(x):''}`).join('\n')||'- keine'}
+Unterkünfte (Preis pro Nacht schätzen):\n${all.filter(x=>x.k==='u'&&caNeed(x)).map(x=>`- ${x.id} | ${pname(S.stages[x.i])}, ${country(x.c).name} | ab ${dl(pd(x.date))} | ${x.n} Nächte${hint(x)?' | Hinweis: '+hint(x):''}`).join('\n')||'- keine'}
+Transfers (Gesamtpreis schätzen):\n${all.filter(x=>x.k==='t'&&caNeed(x)).map(x=>`- ${x.id} | ${dl(pd(x.date))} | ${(MODES[x.mode]||MODES.car)[1]} | ${x.lab.replace(/^T[\d.]+\s*/,'')}${x.km?' | ca. '+caF(x.km)+' km':''}${hint(x)?' | Hinweis: '+hint(x):''}`).join('\n')||'- keine'}
 Ausflüge (Gesamtpreis schätzen):\n${all.filter(x=>x.k==='a'&&x.fix==null&&CA_KEYS.a).map(x=>`- ${x.id} | ${x.lab} | ${pname(S.stages[x.i])}, ${country(x.c).name}${hint(x)?' | Hinweis: '+hint(x):''}`).join('\n')||'- keine'}`;
  try{const r=await aiCallWeb({system:AI_COST_SYS,max:8000,timeout:240000,temperature:0,messages:[{role:'user',content:msg}]},5);const J=aiJson(r.text);
   const tri=a=>{if(!Array.isArray(a)||a.length<3)return null;const v=a.slice(0,3).map(x=>Math.max(0,Math.round(+x||0))).sort((p,q)=>p-q);return v.some(x=>x>0)?v:null};
@@ -7283,10 +7284,10 @@ Ausflüge (Gesamtpreis schätzen):\n${all.filter(x=>x.k==='a'&&x.fix==null&&CA_K
   (J.l||[]).forEach(o=>{if(o&&ids('t').has(String(o.id))){const v=tri(o.p);if(v){Lg[o.id]=v;qq(o.id,o)}}});
   (J.x||[]).forEach(o=>{if(o&&ids('a').has(String(o.id))&&Array.isArray(o.p)&&o.p.length>=3){const v=o.p.slice(0,3).map(z=>Math.max(0,Math.round(+z||0))).sort((p,q)=>p-q);X[o.id]=v;qq(o.id,o)}});
   const now=Date.now();const DMN=dmParseKi(J.c,cs,now);const prevDM=(S.cost&&S.cost.dm)||{};
-  if(!Object.keys(DMN).length&&!Object.keys(H).length&&(!O||(!Object.keys(Lg).length&&!Object.keys(X).length)))throw new Error('keine verwertbare Antwort');
+  if(![J.c,J.h,J.l,J.x].some(Array.isArray))throw new Error('keine Preise geliefert');
   S.cost={as,ts:now,sv:2,usd:r.usd,xp:(S.cost&&S.cost.xp)||undefined,c:C,dm:Object.assign({},prevDM,DMN),h:H,l:Lg,x:X,q:Q,note:String(J.note||'').slice(0,400),src:String(J.src||'').slice(0,160)};save();
   const m=caModel('mid','all');toast(`Kostenanalyse fertig: Ausgewogen ${caE(m.tot)}${m.sp!=null?' · Spielraum '+caS(m.sp)+' €':''}.`,6000)}
- catch(e){toast('Kostenanalyse: '+esc(e.message||e),7000);UI.caBusy=null;clearInterval(CA_TICK);caUi();return}
+ catch(e){UI.caErr=e;UI.caBusy=null;clearInterval(CA_TICK);caUi();return}
  UI.caBusy.done=true;document.querySelectorAll('.caprog .caprogb i').forEach(e=>e.style.width='100%');document.querySelectorAll('.caprog .caprogt').forEach(e=>e.textContent='Fertig');
  setTimeout(()=>{UI.caBusy=null;clearInterval(CA_TICK);caUi()},700)}
 function caUi(){const t=UI.stack[UI.stack.length-1];if(sheetOpen())return;if((t&&t.k==='cost')||(UI.tab==='geld'&&!UI.stack.length)){UI.keepY=true;render()}}
@@ -11714,7 +11715,7 @@ function caChanged(as){const sig=caSigs(as);const C=S.cost||{};const H=C.hist||{
  const chk=(g,id,key,have,set)=>{const e=H[g]&&H[g][id];
   if(e&&e.s===sig[key]&&have){if(caExp(e,C)){set.add(id);why[key]='exp';exp++}else if((e.v||[]).length<CA_NEED&&(e.a||(e.v||[]).length)<CA_NEED){set.add(id);why[key]='few';few++}return}
   const m=MS[key];if(m&&m.s===sig[key]&&m.n>=CA_NEED&&!caExp(m,C)){nf.add(key);return}set.add(id);why[key]='new'};
- caItems().filter(x=>x.fix==null&&CA_KEYS[x.k]).forEach(x=>chk(x.k,x.id,x.id,C[CA_KEYS[x.k]]&&C[CA_KEYS[x.k]][x.id],ids));
+ caItems().filter(caNeed).forEach(x=>chk(x.k,x.id,x.id,C[CA_KEYS[x.k]]&&C[CA_KEYS[x.k]][x.id],ids));
  // Länder: nur ohne hinterlegte Daten – ein Lauf mit Quelle genügt (nachgeschlagen, nicht geschätzt)
  const DM=C.dm||{};caCountries().filter(c=>!DM_DATA[c]).forEach(c=>{const key='c:'+c;const e=DM[c];if(e&&!caExp(e,C))return;if(e){cs.add(c);why[key]='exp';exp++;return}
   const m=MS[key];if(m&&m.s===sig[key]&&m.n>=CA_NEED&&!caExp(m,C)){nf.add(key);return}cs.add(c);why[key]='new'});return {ids,cs,sig,exp,few,why,nf}}
@@ -11734,7 +11735,7 @@ function caSmooth(prev,sig,full,why,req){const C=S.cost;const P=prev&&prev.hist|
  const DM=C.dm||{};[...req].filter(k=>k.startsWith('c:')).forEach(key=>{const c=key.slice(2);const sg=sig[key];if(sg==null)return;if(DM[c]&&DM[c].t===C.ts)delete MS[key];else{const m=MS[key];MS[key]={s:sg,n:(m&&m.s===sg?m.n:0)+1,t:Date.now()}}});C.c={};
  if(prev){if(!C.note&&prev.note)C.note=prev.note;if(!C.src&&prev.src)C.src=prev.src}
  Object.keys(MS).forEach(k=>{if(sig[k]==null)delete MS[k]});C.miss=MS;C.q=Q;C.hist=H;C.nf=Object.keys(MS).filter(k=>MS[k].n>=CA_NEED)}
-function caOpenKeys(){return new Set([...caItems().filter(x=>x.fix==null&&CA_KEYS[x.k]).map(x=>x.id),...caCountries().filter(c=>!DM_DATA[c]).map(c=>'c:'+c)])}
+function caOpenKeys(){return new Set([...caItems().filter(caNeed).map(x=>x.id),...caCountries().filter(c=>!DM_DATA[c]).map(c=>'c:'+c)])}
 caRun=(r0=>async function(as,opt={}){if(!aiKey()||UI.caBusy)return r0.apply(this,arguments);as=as||caAs();const round=opt.round||1;
  const prev=S.cost?JSON.parse(JSON.stringify(S.cost)):null;const t0=prev&&prev.ts;let ch=null;
  if(round===1){let before=null;try{before=g5Sum(g5Model(UI.caT||'mid'),'all').P.pr}catch(e){}
@@ -11748,8 +11749,7 @@ caRun=(r0=>async function(as,opt={}){if(!aiKey()||UI.caBusy)return r0.apply(this
  if(round===1&&prev&&prev.hist){const AN={};const H=prev.hist;req.forEach(k=>{const isC=k.startsWith('c:');const g=isC?'c':((caItems().find(x=>x.id===k)||{}).k);const e=H[g]&&H[g][isC?k.slice(2):k];if(!e||!e.v||e.v.length<2)return;if(!opt.full&&!(ch&&ch.why[k]==='exp'))return;const m=caMean(e.v);if(m)AN[k]=m[1]});opt=Object.assign({},opt,{anchor:AN})}
  const r=await r0.call(this,as,opt);
  if(!S.cost||!S.cost.ts||S.cost.ts===t0){// Abbruch oder Fehler: vorherigen Stand wiederherstellen
-  const Cn=UI.caChain;UI.caChain=null;UI.caAutoOff=true;if(Cn&&Cn.snap){S.cost=Cn.snap;save()}UI.keepY=true;render();
-  setTimeout(()=>toast(`Abgebrochen – es gilt wieder der vorherige Stand${Cn&&Cn.before!=null?` (${gE(Cn.before)})`:''}.`,6000),80);return r}
+  caEnd(round,!!opt.full);return r}
  try{const sig=caSigs(as);if(!window.__caRaw)caSmooth(prev,sig,!!opt.full,ch&&ch.why,req);save();
   const nx=caChanged(as);const more=nx.few>0&&round<CA_NEED&&!window.__caRaw;
   if(more&&UI.caChain){UI.caChain.round=round+1;setTimeout(()=>{UI.keepY=true;render();setTimeout(()=>{if(UI.caChain)caRun(as,{round:round+1})},600)},750)}
@@ -11764,7 +11764,7 @@ Object.assign(window.KIA,{caFull:()=>{const as=$('#caHl')?caReadAs():caAs();if(!
 // ===================== KI-Preise mit Gültigkeit: nach x Tagen neu schätzen (auf Wunsch automatisch beim Öffnen von Geld) =====================
 const caAutoOn=()=>!(S.settings&&S.settings.caAuto===false);
 // frühestes Ablaufdatum der geltenden KI-Preise
-function caValidTo(){const d=caValDays();const C=S.cost||{};const H=C.hist;if(!d||!H||!C.ts)return null;const open=new Set(caItems().filter(x=>x.fix==null).map(x=>x.id));let mn=null;
+function caValidTo(){const d=caValDays();const C=S.cost||{};const H=C.hist;if(!d||!H||!C.ts)return null;const open=new Set(caItems().filter(caNeed).map(x=>x.id));let mn=null;
  ['u','t','a'].forEach(g=>Object.entries(H[g]||{}).forEach(([id,e])=>{if(!open.has(id))return;const t=(e.t||C.ts)+d*864e5;if(mn==null||t<mn)mn=t}));Object.entries(C.dm||{}).forEach(([c,e])=>{if(!caCountries().includes(c))return;const t=(e.t||C.ts)+d*864e5;if(mn==null||t<mn)mn=t});return mn}
 function caKiTxt(){let t='';try{const ch=caChanged(caAs());if(ch.few)t+=` · ${ch.few} ${ch.few===1?'Preis':'Preise'} vorläufig`;else if(caRunsN()>1)t+=` · Mittel aus ${caRunsN()} Läufen`;if(ch.exp)t+=` · ${ch.exp} ${ch.exp===1?'Preis':'Preise'} abgelaufen`;else{const v=caValidTo();if(v&&!ch.few)t+=` · gültig bis ${fmtD(new Date(v))}`}}catch(e){}return t}
 // Annahmen-Blatt: Gültigkeit und Automatik
@@ -11794,7 +11794,7 @@ c7V2=(v0=>function(){let h=v0.apply(this,arguments);try{const D=c7Data();const L
  const rows=['p','m','s','k','e','g','nf','app'].filter(q=>by[q]).map(q=>{const G=G5Q[q];return `<button class="g5r" data-a="gCat" data-k="all" data-f="pr" data-q="${q}"><span class="ic ${q==='nf'||q==='g'?'o':q==='m'?'':q==='e'||q==='app'?'n':'k'}">${ic(q==='p'||q==='m'?'check':q==='nf'||q==='g'?'alert':q==='e'?'pen':q==='app'?'info':'spark',16,2)}</span><span class="sp"><span class="t">${G[2]}</span><span class="s">${g5Pl(by[q].n,'Posten','Posten')} · ${G[3]}</span></span><b class="num">${gE(by[q].v)}</b>${ic('chev',15,2.2)}</button>`}).join('');
  if(rows){const k=h.indexOf('<div class="g5sec">Mit dieser Stufe');const card=`<div class="g5sec">Wie belastbar ist die Prognose?</div><div class="card g5grp">${rows}</div>`;h=k>=0?h.slice(0,k)+card+h.slice(k):h+card}}catch(e){console.warn(e)}return h})(c7V2);
 // Abbrechen zwischen zwei Runden: sofort den vorherigen Stand zurück
-{const k0=window.KIA.kiStop;window.KIA.kiStop=function(){const C=UI.caChain;if(C&&!UI.caBusy){UI.caChain=null;UI.caAutoOff=true;if(C.snap){S.cost=C.snap;save()}UI.keepY=true;render();toast(`Abgebrochen – es gilt wieder der vorherige Stand${C.before!=null?` (${gE(C.before)})`:''}.`,6000);return}return k0.apply(this,arguments)}}
+{const k0=window.KIA.kiStop;window.KIA.kiStop=function(){const C=UI.caChain;if(C&&!UI.caBusy){UI.caChain=null;UI.caAutoOff=true;caBack(C.snap);UI.keepY=true;render();toast(`Abgebrochen – es gilt wieder der vorherige Stand${C.before!=null?` (${gE(C.before)})`:''}.`,6000);return}return k0.apply(this,arguments)}}
 // Tagesausgaben: Tagessatz je Land – nach Methode (ui50)
 g5Page=(p0=>function(top){let h=p0.apply(this,arguments);try{if(!top||top.g!=='d'||top.q||(top.f&&top.f!=='pr'))return h;const card=dmCard(top.sc||'all');
  const k=h.indexOf('<div class="seg g5sw"');return k>=0?h.slice(0,k)+card+h.slice(k):h+card}catch(e){console.warn(e);return h}})(g5Page);
@@ -11994,7 +11994,7 @@ function cwFoot(W){if(W.s===CW_ST.length){const o=(cwOpts(W).L.find(x=>x.k===W.o
 // Analyse-Optionen im Überblick: alle anbieten, die sinnvolle mit Rahmen empfehlen
 const cwCt=n=>n>0?`ca. ${Math.max(1,Math.round(3*(2+.05*n)))}–${Math.round(3*(5+.17*n))} ct`:'0 ct';
 function cwOpts(W){const as=cwAs(W);const has=!!(S.cost&&S.cost.ts);const A0=caAs();let ch=null;try{ch=caChanged(as)}catch(e){}
- const open=caItems().filter(x=>x.fix==null&&CA_KEYS[x.k]).length+caCountries().filter(c=>!DM_DATA[c]).length;
+ const open=caItems().filter(caNeed).length+caCountries().filter(c=>!DM_DATA[c]).length;
  const n=ch?ch.ids.size+ch.cs.size:open;const nf=ch?ch.nf.size:0;
  const capCh=has&&(A0.hl!==W.hl||A0.hm!==W.hm||A0.hh!==W.hh);const trCh=has&&caTrAll().some((x,i)=>x!==W.tr[i]);
  const locCh=JSON.stringify(W.prof)!==JSON.stringify(S.settings.dmProf||{})||A0.buf!==W.buf;
@@ -17378,7 +17378,7 @@ const gxOld=Q=>Q.old.n?`<button class="card x9wn" ${gxA('o')}>${gxI('alert','wn'
 function gxHow(Q){const {S5,M}=Q;const R=S5.R;const gn=Object.keys(S.gxGone||{}).length;let h='';
  const A=S.cost||{};const nx=gxNx(Q);
  h+=gxHd('So entsteht die Prognose')+((UI.caBusy||UI.caChain)?`<div class="card g5grp"><div class="g5ki busy">${caBusyH()}</div></div><div style="height:10px"></div>`:'')+`<div class="card x9dl"><button class="x9lk" data-a="g5Tier">${gxI('spark','ki')}<span class="sp"><b>Stufe ${g5Tier()}</b><small>${A.ts?'KI-Preise vom '+esc(fmtD(new Date(A.ts))):'noch ohne KI-Preise'} · antippen zum Wechseln</small></span>${gxCh()}</button>
- ${UI.caBusy||UI.caChain||(Q.post&&!nx)?'':`<button class="x9lk" data-a="caSetup">${gxI('refresh','ki')}<span class="sp"><b>${A.ts?'Preise aktualisieren':'Preise mit KI suchen'}</b><small>${g5Pl(nx,'Posten','Posten')} noch nicht gebucht</small></span>${gxCh()}</button>`}
+ ${UI.caBusy||UI.caChain||(Q.post&&!nx)?'':`<button class="x9lk" data-a="caSetup">${gxI('refresh','ki')}<span class="sp"><b>${A.ts?'Preise aktualisieren':'Preise mit KI suchen'}</b><small>${UI.caFail?'zuletzt nicht geklappt: '+esc(UI.caFail):g5Pl(nx,'Posten','Posten')+' noch nicht gebucht'}</small></span>${gxCh()}</button>`}
  <button class="x9lk" data-a="gxRw" data-k="B:all">${gxI('layers')}<span class="sp"><b>Puffer ${caAs().buf} %</b><small>auf alles Geschätzte</small></span><b class="num">${gE(R.buf)}</b>${gxCh()}</button>
  <button class="x9lk" data-a="page" data-k="cost">${gxI('info')}<span class="sp"><b>Stufen und Annahmen</b><small>Stufen im Vergleich, wie belastbar die Preise sind</small></span>${gxCh()}</button>${gn?`<button class="x9lk" ${gxA('o')}>${gxI('minus')}<span class="sp"><b>${g5Pl(gn,'Posten','Posten')} als entfallen markiert</b><small>zählen nicht mehr mit</small></span>${gxCh()}</button>`:''}</div>`;
  return h}
@@ -22304,6 +22304,25 @@ KIA.xpNo=()=>{UI.xpNo=UI.xpNo?0:1;UI.keepY=true;render()};
 gxItem=(f0=>function(x){let h=f0.apply(this,arguments);try{const o=x&&x.k==='a'&&!x.tt&&x.st==='pr'&&x.src==='KI'&&psOf(x.id);if(o)h=h.replace(/<small class="f">[^<]*<\/small>/,`<small class="f">${esc(psTxt(o,x.id))}</small>`)}catch(e){}return h})(gxItem);
 gxRwRows=(f0=>function(x){try{const o=x&&x.k==='a'&&!x.tt&&x.src==='KI'&&psOf(x.id);if(o){if(o.lead.id!==x.id)return {L:[{l:o.nm,s:`schon bei „${esc(DW_NAME(o.lead.name))}“ eingerechnet`,v:'0 €'}],note:''};
   if(o.t)return {L:[{l:`Angkor-Pass für ${o.t[0]===1?'1 Tag':o.t[0]+' Tage'}`,s:`pro Person · angkorenterprise.gov.kh · gilt für ${o.L.length} eurer Orte an ${o.days===1?'1 Tag':o.days+' Tagen'}`,v:fmtCur(o.t[1],'USD')},{op:'×',l:'Personen',s:`zusammen ${fmtCur(o.t[1]*paxN(),'USD')}, zum Kurs von heute`,v:String(paxN())}],note:''}}}catch(e){}return f0.apply(this,arguments)})(gxRwRows);
+
+// ===================== 0.94_80 · Preise aktualisieren: kein falsches „Abgebrochen“, nur suchen, was einen Preis braucht =====================
+// Bisher galt eine Antwort ohne Unterkunft als unbrauchbar. Waren alle Unterkünfte gebucht, schlug „Alles neu suchen“ deshalb immer fehl.
+// Gesucht wird nur, was weder gebucht ist noch einen eigenen Betrag hat: der eigene Betrag zählt ohnehin zuerst.
+function caNeed(x){return !!x&&x.fix==null&&x.plan==null&&!!CA_KEYS[x.k]}
+// Früheren Stand zurückholen, ohne inzwischen gefundene Ausflugspreise zu verlieren
+function caBack(snap){if(!snap)return;const xp=(S.cost||{}).xp;S.cost=snap;if(xp)S.cost.xp=xp;save()}
+const caWhy=e=>{const m=String(e&&e.message||'unbekannter Fehler');return /Zeitüberschreitung/.test(m)?'Claude hat zu lange gebraucht':/keine Verbindung/.test(m)?'die Verbindung wurde unterbrochen, die App dabei bitte offen lassen':/nicht lesbar|keine Preise/.test(m)?'die Antwort von Claude war unvollständig':m};
+// Runde beendet ohne Ergebnis: vom Nutzer abgebrochen oder Fehler?
+function caEnd(round,full){const e=UI.caErr,C=UI.caChain;UI.caErr=null;UI.caChain=null;UI.caAutoOff=true;const v=C&&C.before!=null?` (${gE(C.before)})`:'';let m;
+ if(!e||e.cancel){caBack(C&&C.snap);UI.caFail=null;m=`Abgebrochen – es gilt wieder der vorherige Stand${v}.`}
+ else{const w=caWhy(e);UI.caFail=w;UI.caAg=full&&round===1;if(round===1)caBack(C&&C.snap);
+  m=round>1?`Runde ${round} von ${CA_NEED} hat nicht geklappt: ${esc(w)}. Die Preise aus ${round===2?'Runde 1':'den ersten Runden'} gelten vorläufig.`:`Preise nicht aktualisiert: ${esc(w)}. Es gilt weiter der bisherige Stand${v}.`;m+=` <button class="tb" data-a="caAgain">Nochmal</button>`}
+ UI.keepY=true;render();setTimeout(()=>toast(m,e&&!e.cancel?10000:6000),80)}
+caRun=(r0=>function(as,opt={}){if(aiKey()&&!UI.caBusy){UI.caErr=null;if((opt.round||1)===1){UI.caFail=null;if(!caOpenKeys().size){toast('Alle Unterkünfte und Transfers sind gebucht oder haben euren Betrag. Es gibt nichts zu suchen.',5000);return Promise.resolve()}}}return r0.apply(this,arguments)})(caRun);
+KIA.caAgain=()=>{const f=!!UI.caAg;UI.caFail=null;caRun(caAs(),f?{full:true}:{})};
+// Was gesucht wird, in Worten: „1 Unterkunft und 3 Transfers“
+const caNeedTx=()=>{const L=caItems().filter(caNeed),u=L.filter(x=>x.k==='u').length,t=L.filter(x=>x.k==='t').length,c=caCountries().filter(q=>!DM_DATA[q]).length;return [u?g5Pl(u,'Unterkunft','Unterkünfte'):'',t?g5Pl(t,'Transfer','Transfers'):'',c?g5Pl(c,'Land','Länder'):''].filter(Boolean).join(' und ')};
+cwOpts=(f0=>function(){const o=f0.apply(this,arguments);try{const f=o.L.find(x=>x.k==='full');if(f){if(o.open)f.s=`${caNeedTx()} ohne festen Preis · je ${CA_NEED} Runden`;else Object.assign(f,{s:'alles gebucht oder mit eurem Betrag',c:'–',dis:true})}if(!o.n&&o.rec==='new')o.rec='save'}catch(e){}return o})(cwOpts);
 // ==== /MODUL ui99.js ====
 // ---------- Start ----------
 applyTheme();
