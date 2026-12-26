@@ -4627,8 +4627,9 @@ function prCands(c){const out=[];S.stages.forEach((st,i)=>{if(st.gap||st.country
    Etappen-Assistent, KI-Zentrale. Arbeitet mit denselben Reisedaten wie 0.81.
    Vor der ersten Änderung eines Tages wird eine Tagessicherung angelegt.
    ====================================================== */
-const APP_VERSION='0.94_75';
+const APP_VERSION='0.94_76';
 const CHANGELOG=[
+ {v:'0.94_76',d:'26.12.2026',items:['Wetter: unten zur Etappe davor und danach blättern, wie auf den Etappenseiten','Neue Anfahrten stehen auf „offen“, auch Taxi und Grab. Gelöst heißt: kein Status mehr','„Anfahrt eintragen“, „Fahrten verbinden“ und „Anfahrten lösen“ haben ein farbiges Symbol']},
  {v:'0.94_75',d:'26.12.2026',items:['Ausflüge: Ein Schalter in der Tagesliste sagt, welches Ziel mitfährt, auf der Karte, bei der Etappe und auf der Seite „Ausflüge“','Verbundene Ziele hängen in der Liste sichtbar an ihrer Fahrt','Anfahrten lösen: für einen Tag, eine Etappe oder die ganze Reise, gebuchte bleiben','Relief: keine Sprenkel mehr über Städten']},
  {v:'0.94_74',d:'26.12.2026',items:['Das Verkehrsmittel auf der Karte weicht jetzt auch anderen Orten aus und verdeckt keine Nummer mehr']},
  {v:'0.94_73',d:'26.12.2026',items:['Positionen: Neue Orte prüft die App nach wenigen Sekunden, unsichere und nicht gefundene jeden Tag wieder, immer im Hintergrund und kostenlos','Die Suche nutzt auch den Namen in Klammern, lässt Straßen außen vor und erkennt nur geschätzte Stellen','Transfers haben auf „Straßen“ und „Satellit“ eigene, kräftige Farben mit Rand','Im Verlauf sind offene Transfers und Anfahrten gelb gestrichelt']},
@@ -7060,11 +7061,11 @@ async function wxDetail(lat,lon,start){const real=new Date();real.setHours(12,0,
  r.ts=Date.now();WXD[key]=r;return r}
 function wxSheetCtx(i){const T=iso(today());let st=null,k=i;if(k==null){const c=stageAt(T);k=c?c.i:focusStage()}st=S.stages[k];if(!st)return null;const d=stagesDated()[k];const ll=stageLL(k);if(!ll)return null;
  const real=new Date();real.setHours(12,0,0,0);const near=Math.round((d.from-real)/864e5)<=15;const start=iso(d.from)>T&&!near?iso(d.from):T;
- return {lat:ll[0],lon:ll[1],name:pname(st),start,mark:{from:iso(d.from),to:iso(d.nights?d.to:addDays(d.from,1))}}}
+ return {i:k,lat:ll[0],lon:ll[1],name:pname(st),start,mark:{from:iso(d.from),to:iso(d.nights?d.to:addDays(d.from,1))}}}
 async function wxSheet(i){const C=wxSheetCtx(i);if(!C){toast('Kein Ort für das Wetter gefunden.');return}UI.wxs=C;
- sheet(`<div class="sht">Wetter in ${esc(C.name)}</div><div class="card" style="margin-top:12px"><div class="empty small"><span class="spin"></span> Wetter wird geladen …</div></div>`);
- try{const r=await wxDetail(C.lat,C.lon,C.start);if(UI.wxs!==C||!sheetOpen())return;$('#sheet').innerHTML='<div class="grab"></div>'+wxSheetHtml(r,C);wxHrsScr();setTimeout(wxHrsScr,80)}
- catch(e){if(UI.wxs===C&&sheetOpen())$('#sheet').innerHTML=`<div class="grab"></div><div class="sht">Wetter in ${esc(C.name)}</div><div class="card small mut" style="padding:14px;margin-top:12px">Wetter gerade nicht abrufbar (${esc(e.message||e)}).</div>`}}
+ sheet(`<div class="sht">Wetter in ${esc(C.name)}</div><div class="card" style="margin-top:12px"><div class="empty small"><span class="spin"></span> Wetter wird geladen …</div></div>${wxFoot(C)}`);
+ try{const r=await wxDetail(C.lat,C.lon,C.start);if(UI.wxs!==C||!sheetOpen())return;$('#sheet').innerHTML='<div class="grab"></div>'+wxSheetHtml(r,C)+wxFoot(C);wxHrsScr();setTimeout(wxHrsScr,80);wxAhead(C)}
+ catch(e){if(UI.wxs===C&&sheetOpen())$('#sheet').innerHTML=`<div class="grab"></div><div class="sht">Wetter in ${esc(C.name)}</div><div class="card small mut" style="padding:14px;margin-top:12px">Wetter gerade nicht abrufbar (${esc(e.message||e)}).</div>${wxFoot(C)}`}}
 const hm=t=>String(t||'').slice(11,16);
 const wxToday=(r,C,k)=>(r.d.time||[])[k]===iso(nowD());
 const wxHrsT=(r,C,k)=>' · '+(wxToday(r,C,k)?'heute':dl(pd(r.d.time[k])));
@@ -7081,7 +7082,7 @@ function wxSheetHtml(r,C){const D=r.d,H=r.h;const days=(D.time||[]).length;if(!d
  let hi=(H.time||[]).findIndex(t=>t.slice(0,10)===C.start&&+t.slice(11,13)>=(C.start===T?simNow.getHours():6));if(hi<0)hi=0;
  const cur=r.cur;const day=!cur&&C.start!==T;const tNow=cur?cur.temperature_2m:day?D.temperature_2m_max?.[k0]:H.temperature_2m?.[hi];const cNow=cur?cur.weathercode:day?D.weathercode?.[k0]:H.weathercode?.[hi];const nNow=day&&D.wnote?D.wnote[k0]:'';const hNow=simNow.getHours();
  const sub=[nNow||'',cur&&cur.apparent_temperature!=null?`gefühlt ${rnd(cur.apparent_temperature)}°`:'',cur&&cur.wind_speed_10m!=null?`Wind ${rnd(cur.wind_speed_10m)} km/h`:D.wind_speed_10m_max?`Wind bis ${rnd(D.wind_speed_10m_max[k0])}\u00a0km/h`:'',cur&&cur.relative_humidity_2m!=null?`Luftfeuchte ${rnd(cur.relative_humidity_2m)} %`:'',D.uv_index_max&&D.uv_index_max[k0]!=null?`UV ${rnd(D.uv_index_max[k0])}`:''].filter(Boolean).join(' · ');
- let h=`<div class="sht">Wetter in ${esc(C.name)}</div><div class="small mut" style="margin:3px 0 12px">${C.mark?`Aufenthalt ${dl(pd(C.mark.from)).slice(3)}–${dl(addDays(pd(C.mark.to),-1)).slice(3)} markiert · `:''}${r.src==='prog'?`Vorhersage · Stand ${new Date(r.ts).toLocaleTimeString('de-DE',{hour:'2-digit',minute:'2-digit'})}`:`Vorjahr ${r.year} als Anhaltspunkt – die Vorhersage gibt es ab 16 Tage vorher`}</div>
+ let h=`<div class="sht">Wetter in ${esc(C.name)}</div><div class="small mut" style="margin:3px 0 12px">${C.mark?`Aufenthalt ${wxSpan(C.mark)} markiert · `:''}${r.src==='prog'?`Vorhersage · Stand ${new Date(r.ts).toLocaleTimeString('de-DE',{hour:'2-digit',minute:'2-digit'})}`:`Vorjahr ${r.year} als Anhaltspunkt – die Vorhersage gibt es ab 16 Tage vorher`}</div>
  <div class="card wxnow"><div style="color:var(--ink2)">${ic(wxIc(cNow,!day&&(hNow<6||hNow>=18)),40,1.6)}</div><div class="sp"><div class="num" style="font-size:max(8px,calc(28px - var(--fsd,0px)));font-weight:600;line-height:1">${rnd(tNow)}°</div><div style="margin-top:4px;font-weight:600">${wxTxt(cNow)}${C.start!==T?' · '+dl(pd(C.start)):''}</div>${sub?`<div class="small mut" style="margin-top:3px">${sub}</div>`:''}</div>
  <div class="small mut num" style="text-align:right;line-height:1.6;white-space:nowrap;flex:none">${day?'nachts '+rnd(D.temperature_2m_min?.[k0]):rnd(D.temperature_2m_max?.[k0])+'° / '+rnd(D.temperature_2m_min?.[k0])}°<div style="display:flex;align-items:center;justify-content:flex-end;gap:4px">${ic('sun',12)}${hm(D.sunrise?.[k0])}–${hm(D.sunset?.[k0])}</div></div></div>`;
  // stündlich: folgt dem gewählten Tag (UI.wxk), vorbelegt mit heute bzw. dem ersten Tag
@@ -7093,7 +7094,7 @@ function wxSheetHtml(r,C){const D=r.d,H=r.h;const days=(D.time||[]).length;if(!d
  const rainD=k=>D.precipitation_probability_max?(D.precipitation_probability_max[k]!=null?rnd(D.precipitation_probability_max[k])+' %':''):D.rain&&D.rain[k]!=null?(Math.round(D.rain[k]*10)/10).toLocaleString('de-DE')+' mm':'';
  h+=`<div class="lab" style="margin:18px 2px 6px;display:flex;align-items:center;gap:12px">${days} Tage<span class="sp"></span><span class="wxleg"><i style="background:var(--wxmax)"></i>Max</span><span class="wxleg"><i style="background:var(--wxmin)"></i>Min</span></div>
  <div id="wxRead" aria-live="polite">${wxReadH(r,k0)}</div>
- <div class="wx14"><div style="width:${days*W}px;position:relative">${mk.length?`<div class="wxband" style="left:${mk[0]*W+2}px;width:${(mk[mk.length-1]-mk[0]+1)*W-4}px"></div><div class="wxstay" style="margin-left:${mk[0]*W+2}px;width:${(mk[mk.length-1]-mk[0]+1)*W-4}px">${ic('bed',12,2.2)}<span>${esc(C.name)}</span></div>`:''}
+ <div class="wx14"><div style="width:${days*W}px;position:relative">${mk.length?`<div class="wxband" style="left:${mk[0]*W+2}px;width:${(mk[mk.length-1]-mk[0]+1)*W-4}px"></div><div class="wxstay" style="${wxStayS(mk,W,days)}">${ic('bed',12,2.2)}<span>${esc(C.name)}</span></div>`:''}
  <div class="wxsel" id="wxSel" style="top:${mk.length?22:0}px;width:${W-4}px;transform:translateX(${k0*W+2}px)"></div><div class="wxcols">${D.time.map((t,k)=>`<button class="wxcol${inM(t)?' stay':''}${k===k0?' on':''}" data-a="wxDay" data-k="${k}" aria-pressed="${k===k0}" style="width:${W}px"><span class="small wd">${t===T?'Heute':WD[pd(t).getDay()]}</span><span class="small mut num">${pd(t).getDate()}.${pd(t).getMonth()+1}.</span><span style="color:var(--ink2);margin-top:4px">${ic(wxIc(D.weathercode?.[k]),20)}</span></button>`).join('')}</div>
  <svg width="${days*W}" height="${CH}" viewBox="0 0 ${days*W} ${CH}" role="img" aria-label="Höchst- und Tiefstwerte" style="display:block"><path d="${path(PX)}" fill="none" stroke="var(--wxmax)" stroke-width="2" stroke-linejoin="round" stroke-linecap="round"/><path d="${path(PN)}" fill="none" stroke="var(--wxmin)" stroke-width="2" stroke-linejoin="round" stroke-linecap="round"/>${PX.map(p=>`<circle cx="${p[0]}" cy="${p[1]}" r="4" fill="var(--wxmax)" stroke="var(--card)" stroke-width="2"/>`).join('')}${PN.map(p=>`<circle cx="${p[0]}" cy="${p[1]}" r="4" fill="var(--wxmin)" stroke="var(--card)" stroke-width="2"/>`).join('')}${D.time.map((t,k)=>`<rect data-a="wxDay" data-k="${k}" x="${k*W}" y="0" width="${W}" height="${CH}" fill="transparent"/>`).join('')}</svg>
  <div class="wxcols">${D.time.map((t,k)=>`<button tabindex="-1" class="wxcol lo" data-a="wxDay" data-k="${k}" style="width:${W}px"><b class="num">${rnd(mx[k])}°</b><span class="small mut num">${rnd(mn[k])}°</span><span class="small num" style="color:var(--acc);margin-top:3px">${rainD(k)}</span></button>`).join('')}</div>
@@ -21438,13 +21439,13 @@ function ttMore(o){const v=(x,n)=>{const t=String(x==null||x==='null'?'':x).repl
 ttUse=function(id,k){const p=byId(id),R=p&&p.ttKi,o=R&&R.opts[k];if(!o)return;UI.tileSel=null;const old=p.tt?JSON.stringify(p.tt):null;const t=p.tt=p.tt||{},F=t.kf||(t.ki&&/[;…]$/.test(t.note||'')?{note:t.note}:{}),N={};const md=t.mode;
  const put=(f,v)=>{if(t[f]==null||t[f]===''||F[f]!=null&&F[f]===t[f]){if(v){t[f]=v;N[f]=v}else delete t[f]}};
  Object.assign(t,{mode:o.mode,dir:R.dir||'both',cost:String(Math.round(ttMid(o))),cur:o.cur,costEst:1,ki:1,kts:R.ts,kiK:k});put('op',o.op||(/grab/i.test(o.title||'')?'Grab':''));put('from',o.from);put('dep',o.dep);put('note',o.note);put('link',o.web);t.kf=N;
- if(md&&md!==o.mode){delete t.nb;delete t.stops;delete t.zv}if(!t.status)t.status='offen';save();
+ if(md&&md!==o.mode){delete t.nb;delete t.stops;delete t.zv}if(!t.status)t.status='offen';if(t.status!=='gebucht'&&t.mode!=='walk'&&t.nb==null&&(!old||md!==o.mode)&&legNbAuto(t))t.nb=false;save();
  const inS=sheetOpen()&&document.querySelector('#sheet #ttFrom');const undo=()=>{const q=byId(id);if(!q)return;if(old)q.tt=JSON.parse(old);else delete q.tt;save();if(inS&&sheetOpen()&&document.querySelector('#sheet #ttFrom'))rsReopen('ttSheet',[id]);else{UI.keepY=true;render()}};
  if(inS){UI.tileSel={k:'tt:'+id,t:'own'};UI.keepY=true;render();rsReopen('ttSheet',[id]);const s=document.querySelector('#sheet .shs')||$('#sheet');if(s)s.scrollTop=0}else ttBack(id);
  UI.undo=undo;toast(`Übernommen: ${esc(o.title||ttModeL(o.mode))} · ≈\u00a0${eur(toEUR(ttMid(o),o.cur)).replace(/ /g,'\u00a0')} <button class="tb" data-a="undo">Rückgängig</button>`,6000)};
 // ---------- Formular: Buchung mit „ohne“, Speichern, zurück zur vorigen Seite ----------
 function ttRead(id){const p=byId(id);if(!p||!document.querySelector('#sheet #ttFrom'))return null;const old=p.tt||{};const v=gv('ttSt')||'offen',m=gv('ttMode')||'taxi';const t=Object.assign({},old,{mode:m,dir:gv('ttDir')||'both',status:v==='gebucht'?'gebucht':'offen',dep:fv('ttDep'),op:fv('ttOp'),from:fv('ttFrom'),cost:fv('ttCost'),cur:fv('ttCost_cur'),paid:gv('ttPd')==='1',note:fv('ttNote')});
- delete t.nb;if(v!=='gebucht'){const au=legNbAuto(t);if(v==='ohne'&&!au)t.nb=true;if(v==='offen'&&au)t.nb=false}if(String(old.cost||'')!==String(t.cost||''))delete t.costEst;if(old.mode&&old.mode!==m){delete t.stops;delete t.zv}
+ delete t.nb;if(v!=='gebucht'){const au=legNbAuto(t);if(v==='ohne'&&(!au||!p.tt&&m!=='walk'))t.nb=true;if(v==='offen'&&au)t.nb=false}if(String(old.cost||'')!==String(t.cost||''))delete t.costEst;if(old.mode&&old.mode!==m){delete t.stops;delete t.zv}
  Object.keys(t).forEach(k=>{if(t[k]==null||t[k]===''||k==='paid'&&!t[k])delete t[k]});return t}
 const ttNoP=t=>{const c=Object.assign({},t||{});if(!c.paid)delete c.paid;return JSON.stringify(Object.keys(c).sort().map(k=>[k,c[k]]))};
 function ttKeep(id){const p=byId(id),t=ttRead(id);if(!p||!t||!p.tt||ttNoP(t)===ttNoP(p.tt))return;p.tt=t;save()}
@@ -21454,9 +21455,10 @@ GD_A.ttSave=()=>{const b=$('#ttKiBox'),p=b&&byId(b.dataset.id);return !!(p&&p.tt
 ttSheet=(f0=>function(id){const p=byId(id);if(p&&ttFix(p))save();const r=f0.apply(this,arguments);try{if(!p)return r;const sh=$('#sheet'),k=exStageIdx(p),t=p.tt||{},hd=sh.querySelector('.shhead');
   let lt='';try{lt=k>=0?String(lvTxt(p,k)||''):''}catch(e){}if(hd)hd.querySelectorAll(':scope > .mut').forEach(e=>e.remove());
   rsHdr((TOUR_MODES[t.mode]||['car'])[0],'Anfahrt',[esc(p.name),p.planned?dl(pd(p.planned)):'ohne Tag',(/[\d.,]+ km/.exec(lt)||[''])[0]].filter(Boolean),'ttph',{f:'ttSheet',a:[id]});
-  const g=sh.querySelector('[data-g=ttSt]');if(g&&!g.querySelector('[data-k=ohne]')){g.insertAdjacentHTML('afterbegin','<button type="button" class="" data-a="seg" data-k="ohne">ohne</button>');g.classList.add('tt3');if(p.tt?rqBk(t)==='ohne':legNbAuto({mode:gv('ttMode')}))g.querySelectorAll('button').forEach(b=>b.classList.toggle('on',b.dataset.k==='ohne'));
+  const g=sh.querySelector('[data-g=ttSt]');if(g&&!g.querySelector('[data-k=ohne]')){g.insertAdjacentHTML('afterbegin','<button type="button" class="" data-a="seg" data-k="ohne">ohne</button>');g.classList.add('tt3');if(p.tt?rqBk(t)==='ohne':gv('ttMode')==='walk')g.querySelectorAll('button').forEach(b=>b.classList.toggle('on',b.dataset.k==='ohne'));
    const row=g.closest('.dcr')||g.parentElement;const w=document.createTreeWalker(row,NodeFilter.SHOW_TEXT);let n;while((n=w.nextNode()))if(/^\s*(Gebucht|Status)\s*$/.test(n.nodeValue)&&!g.contains(n)){n.nodeValue='Buchung';break}
-   g.addEventListener('click',()=>{g.dataset.tch='1'});const m=sh.querySelector('[data-g=ttMode]');if(m)m.addEventListener('click',()=>setTimeout(()=>{if(g.dataset.tch||gv('ttSt')==='gebucht')return;const a=legNbAuto({mode:gv('ttMode')})?'ohne':'offen';g.querySelectorAll('button').forEach(b=>b.classList.toggle('on',b.dataset.k===a))},0))}
+   g.addEventListener('click',()=>{g.dataset.tch='1'});// Eine neue Anfahrt ist offen, bis sie gebucht oder auf „ohne“ gestellt wird. Nur ein Fußweg braucht nie eine Buchung
+   const m=sh.querySelector('[data-g=ttMode]');let w0=p.tt?t.mode==='walk':true;if(m)m.addEventListener('click',()=>setTimeout(()=>{const w=gv('ttMode')==='walk',w1=w0;w0=w;if(g.dataset.tch||gv('ttSt')==='gebucht'||w===w1&&p.tt)return;const a=w?'ohne':'offen';g.querySelectorAll('button').forEach(b=>b.classList.toggle('on',b.dataset.k===a))},0))}
   const fr=sh.querySelector('#ttFrom'),fc=fr&&fr.closest('.dcard');if(fc&&p.tt&&t.mode!=='tour'&&t.mode!=='walk'&&!fc.querySelector('[data-a=zhOpen]')){const A=zhL(t);fc.insertAdjacentHTML('beforeend',`<div class="kcrs ttzh"><div class="kcr">${kcRow(kcI('route',A.length?'zhi on':'zhi'),'Halte',A.length?esc(zhTxt(t)):t.mode==='train'||t.mode==='bus'||t.mode==='boat'?'Haltestellen und Uhrzeiten unterwegs':'Pausen und schöne Orte unterwegs',`data-a="zhOpen" data-i="P" data-j="${esc(id)}"`,undefined,'h')}</div></div>`)}
   ttNoteFit();shSize()}catch(e){console.warn('Anfahrt',e)}return r})(ttSheet);
 // Notiz ganz zeigen, ohne im Feld scrollen zu müssen
@@ -22069,10 +22071,10 @@ fzLs=function(L,row,end){const X=new Set();return L.map((p,n)=>{const R=fzRd(p);
  return h+(end&&(!L[n+1]||L[n+1].planned!==p.planned)?end(L.filter(q=>q.planned===p.planned)):'')}).join('')};
 // Zeilen unter einem Tag. x: Tageskarte, dort auch bei nur einem Ziel
 function fzEnd(i,L,x){const day=(L[0]||{}).planned;if(!day||fzPast(day))return '';const Rs=fzUq(L),off=L.filter(p=>fzGood(p)&&!dwTour(p)&&!fzRd(p));let h='';
- if(!Rs.length&&off.length>(x?0:1))h+=vlR('route','Anfahrt eintragen',`nur wenn ihr eine Fahrt plant${off.length===2?', gern für beide':off.length>2?', gern für mehrere Ziele':''}`,`data-a="dwF" data-k="${esc(off[0].id)}"`);
- if(fzMg(L,Rs))h+=vlR('link','Fahrten verbinden',`eine gemeinsame Fahrt statt ${Rs.length} einzelner`,`data-a="fzMg" data-k="${esc(S.stages[i].id)}" data-d="${day}"`);
+ if(!Rs.length&&off.length>(x?0:1))h+=vlR('route','Anfahrt eintragen',`nur wenn ihr eine Fahrt plant${off.length===2?', gern für beide':off.length>2?', gern für mehrere Ziele':''}`,`data-a="dwF" data-k="${esc(off[0].id)}"`,undefined,'zhi');
+ if(fzMg(L,Rs))h+=vlR('link','Fahrten verbinden',`eine gemeinsame Fahrt statt ${Rs.length} einzelner`,`data-a="fzMg" data-k="${esc(S.stages[i].id)}" data-d="${day}"`,undefined,'zhi');
  if(x&&Rs.length)h+=fzRsR(i,day);return h}
-const fzRsR=(i,day)=>vlR('unlink','Anfahrten lösen',day?'Tag, Etappe oder ganze Reise':'Etappe oder ganze Reise',`data-a="fzRs" data-k="${esc(S.stages[i].id)}" data-d="${day||''}"`);
+const fzRsR=(i,day)=>vlR('unlink','Anfahrten lösen',day?'Tag, Etappe oder ganze Reise':'Etappe oder ganze Reise',`data-a="fzRs" data-k="${esc(S.stages[i].id)}" data-d="${day||''}"`,undefined,'zhi');
 dwRows=function(i,L,x){if(!L.length)return '';const day=L[0].planned;
  let h=fzLs(L,(p,n)=>`<div class="kcr">${kcRow(n?dwBadge(n):kcI(exI(p),'oiex'),esc(p.name),[p.time?esc(p.time):'',p.lat==null?'ohne Position':esc(dwWay(p,i)),srPay('P:'+p.id)].filter(Boolean).join(' · '),`data-a="place" data-k="${p.id}"`,fzSw(p,i)+vlCh('P:'+p.id),'h')}</div>`);if(!x)return h;
  h+=fzEnd(i,L,1);const g=L.filter(p=>p.lat!=null).length;if(g)h+=vlR('nav','Weg in Google Maps',g>1?'alle Ziele des Tages, live vor Ort':'live vor Ort',`data-a="dwGm" data-k="${esc(S.stages[i].id)}" data-d="${day}"`);return h};
@@ -22113,6 +22115,22 @@ function rlSoft(l,z){if(z<11)return l;const r=z>12?3:z>11?2:1,dz=z>12?9:z>11?7:4
  for(let y=0;y<N;y++)for(let x=0;x<N;x++){let s=0,n=0;for(let k=Math.max(0,x-r);k<=Math.min(N-1,x+r);k++){s+=l[y*N+k];n++}A[y*N+x]=s/n}
  for(let x=0;x<N;x++)for(let y=0;y<N;y++){let s=0,n=0;for(let k=Math.max(0,y-r);k<=Math.min(N-1,y+r);k++){s+=A[k*N+x];n++}const v=s/n-f;B[y*N+x]=Math.round(Math.abs(v)<=dz?f:f+(v>0?v-dz:v+dz))}return B}
 rlPaint=(f0=>function(c){const l=c._rl;if(!c._z||c._z<11)return f0(c);c._rl=rlSoft(l,c._z);try{f0(c)}finally{c._rl=l}})(rlPaint);
+
+// ===================== 0.94_76 · Wetter: von Etappe zu Etappe blättern, gleiche Leiste wie auf den Etappenseiten =====================
+const wxOkI=k=>k>=0&&okLL(stageLL(k));
+function wxNb(i,d){let k=i;do{k=d<0?rqPrev(k):rqNext(k)}while(k>=0&&!wxOkI(k));return k}
+function wxFoot(C){const i=C&&C.i;if(i==null||!S.stages[i])return '';const P=wxNb(i,-1),N=wxNb(i,1);if(P<0&&N<0)return '';const no=stageNo();
+ const b=(k,d)=>{if(k<0)return '<span class="kpb kpe"></span>';const st=S.stages[k];return `<button class="kpb${d>0?' r':''}" data-a="wxNav" data-k="${k}" aria-label="Wetter in Etappe ${d<0?'davor':'danach'}: ${esc(pname(st))}">${d<0?ic('chevl',18,2.2):''}<span><small>Etappe ${no[st.id]}</small><b>${esc(pname(st))}</b></span>${d>0?ic('chev',18,2.2):''}</button>`};
+ return `<div class="kpg wxpg">${b(P,-1)}${b(N,1)}</div>`}
+// Blättern ersetzt das Blatt, Zurück und ✕ führen wie vorher hinaus. In der Route wandert die Etappe dahinter mit
+function wxNav(k){const st=S.stages[k];if(!st)return;if(UI.tab==='route'&&!UI.stack.length){RBQ.id=st.id;if(RBQ.z&&RBQ.z!==st.country)RBQ.z=null;UI.keepY=true;render()}const b0=UI.shBacking;UI.shBacking=true;try{wxSheet(k)}finally{UI.shBacking=b0}}
+// Nachbarn vorab laden, damit das Blättern sofort geht; jede Etappe höchstens einmal in der Stunde
+function wxAhead(C){clearTimeout(UI.wxT);if(C.i==null||navigator.onLine===false)return;UI.wxT=setTimeout(async()=>{for(const d of [1,-1]){const k=wxNb(C.i,d);if(k<0||UI.wxs!==C||!sheetOpen())continue;const X=wxSheetCtx(k);if(X)try{await wxDetail(X.lat,X.lon,X.start)}catch(e){}}},500)}
+shSize=(f0=>function(){const r=f0.apply(this,arguments);try{const s=$('#sheet');if(s&&s.querySelector(':scope>.wxpg'))s.classList.remove('shcmp')}catch(e){}return r})(shSize);
+Object.assign(window.KIA,{wxNav:el=>wxNav(+el.dataset.k),wxOpenSt:()=>{const t=UI.stack[UI.stack.length-1],k=t&&t.k==='stage'?t.i!=null?t.i:srIx(t.id):-1;wxSheet(k>=0?k:undefined)}});
+const wxSpan=m=>{const a=dl(pd(m.from)).slice(3),b=dl(addDays(pd(m.to),-1)).slice(3);return a===b?`am ${a}`:`${a}–${b}`};
+// Name über dem Aufenthalt: darf breiter sein als die Markierung, damit er auch bei einer Nacht ganz lesbar ist
+const wxStayS=(mk,W,days)=>{const a=mk[0],z=mk[mk.length-1],w=(z-a+1)*W-4;return a>4&&a>days-4?`margin-left:auto;margin-right:${(days-1-z)*W+2}px;width:max-content;min-width:${w}px;max-width:${(z+1)*W-4}px;justify-content:flex-end`:`margin-left:${a*W+2}px;width:max-content;min-width:${w}px;max-width:${(days-a)*W-4}px`};
 // ==== /MODUL ui99.js ====
 // ---------- Start ----------
 applyTheme();
