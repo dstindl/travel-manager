@@ -3704,6 +3704,13 @@ body.cndet #sheet .mapnav .mnc{display:none}body.cndet .cnstrip,body.cndet .cnlg
 .dwg{display:flex;align-items:center;justify-content:center;width:44px;height:44px;margin:-8px -12px -8px 0;color:var(--ink3);touch-action:none;cursor:grab;flex:none}.dwls .kcrt{cursor:default}.dwls{overflow:hidden}.dwr{transition:transform .16s ease;position:relative;background:var(--card)}.dwr.dwm{transition:none;z-index:3;box-shadow:0 6px 20px rgba(0,0,0,.35),inset 0 0 0 1.500px var(--acc);border-radius:12px}
 .tlrel{mix-blend-mode:multiply;opacity:.62;filter:brightness(1.140) contrast(1.250)}html.dark .tlrel{opacity:.7;filter:brightness(1.140) contrast(1.300)}
 .shpg .t:has(.nmpen){white-space:normal;overflow:visible}
+
+/* 0.94_68 · Karte: eine Leiste */
+.mplay{flex:none;align-self:center;width:34px;height:34px;border-radius:50%;background:var(--acc);color:var(--acct);display:flex;align-items:center;justify-content:center;margin:0 9px 0 2px;position:relative}.mplay::after{content:"";position:absolute;inset:-9px -7px}.mplay:active{opacity:.75}.mplay svg{transform:translateX(.5px)}
+.mapfull>.mst.mklb .mplay{margin-top:8px}.mapfull .mst{min-height:58px}.mapfull .mst .mstb{width:44px}.mapfull .mst .mstm{padding-left:10px;padding-right:8px;gap:10px}.mapfull .mst .mstm .sp{flex:1}
+.vlp .vln{margin-bottom:26px}.mapfull .mst .mstm b.tw{white-space:normal;font-size:max(8px,calc(12px - var(--fsd,0px)));line-height:1.15;display:-webkit-box;-webkit-line-clamp:2;-webkit-box-orient:vertical}.mapfull .mst .mstm:has(.tw){padding-bottom:4px}.mapfull>.mst.mklb .mstm:has(.tw){padding-top:12px}.mapfull .mst .mstm:has(.tw) .sp{gap:0}
+@media (min-width:860px){.vlp .vln{margin-bottom:12px}body.mston .mapfull.vlx .mtools.bot{bottom:20px}}
+@media (max-height:760px){.mapfull.vlx .mtools.bot [data-a=mrGo]{display:flex}}
 /* ==== /CSS x99.css ==== */
 </style></head><body>
 <main id="main"></main>
@@ -4607,8 +4614,9 @@ function prCands(c){const out=[];S.stages.forEach((st,i)=>{if(st.gap||st.country
    Etappen-Assistent, KI-Zentrale. Arbeitet mit denselben Reisedaten wie 0.81.
    Vor der ersten Änderung eines Tages wird eine Tagessicherung angelegt.
    ====================================================== */
-const APP_VERSION='0.94_67';
+const APP_VERSION='0.94_68';
 const CHANGELOG=[
+ {v:'0.94_68',d:'26.12.2026',items:['Karte: eine Leiste für alles. Eingeklappt blätterst du von Etappe zu Etappe, hochgezogen oder angetippt Tag für Tag, der runde Knopf spielt ab','Karte: rechts nur noch vier Knöpfe – Ebenen, Liste, Standort und Strecke. „Alle“ oben antippen zeigt wieder die ganze Reise','Herunterziehen macht erst die Karte mit dem Tag groß und führt dann zur Etappe zurück']},
  {v:'0.94_67',d:'26.12.2026',items:['Mehrere Ausflüge an einem Tag: Die Karte verbindet sie zum Rundweg ab Unterkunft, alle leuchten und tragen ihre Nummer','Neue Seite „Reihenfolge“: am Griff ziehen, kürzesten Weg ansehen oder jeweils ab Unterkunft starten. Uhrzeiten gehen vor','Entfernungen im Tagesplan gelten vom vorigen Ziel aus, kurze Stücke zu Fuß','Die Reihenfolge gilt überall: Route, Karte, Heute, Ausflüge, Medien und Reisefilm','Halte stehen jetzt auch bei der Abreise unter „Weiter“','Karte: Relief als zuschaltbare Ebene']},
  {v:'0.94_66',d:'26.12.2026',items:['Route: Halte haben unter „Ankommen“ eine eigene Zeile mit ihren Namen, direkt unter der Fahrt. Antippen klappt sie auf, die Fahrt selbst öffnet sich wieder mit einem Tipp','Halt und Ausflug sind überall unterscheidbar: Wegweiser für Halte, Stecknadel für Ausflüge','Karte: Halte sind Ringe mit Wegweiser, Ausflüge gefüllte Punkte. Halte haben eine eigene Ebene, einen eigenen Eintrag in der Legende und einen eigenen Filter in der Liste, auch auf der Karte „Heute“','Verlauf: Stationen sind graue Punkte, damit sie nicht mit Halten verwechselt werden','Orte · Eingeplant: eigener Filter für Halte','Alle Etappen: Zahl der Halte hinter den Nächten','Seite „Ausflüge“ einer Etappe: Verweis auf die Halte der Anreise']},
  {v:'0.94_65',d:'26.12.2026',items:['Orte: Die Suche zeigt Halte als „Als Halt eingeplant“ mit ihrer Fahrt und nicht mehr als Ausflug','Orte: Lange Angaben bei Suchtreffern brechen um statt am Rand abgeschnitten zu werden']},
@@ -19292,9 +19300,9 @@ closeSheet=(c0=>function(){const s=$('#sheet'),was=sheetOpen()&&s&&s.classList.c
 document.addEventListener('input',e=>{if(!e.target||e.target.id!=='mklq')return;const v=e.target.value;MKL.q=v.trim()?v:'';mklList(1);clearTimeout(MKL.tm);MKL.tm=setTimeout(()=>{if(MKL.q){UI.mst=null;UI.mx=null;try{mapHiOff()}catch(e){}}mklApply(!!MKL.q);mstBar()},350)});
 document.addEventListener('focusin',e=>{if(e.target&&e.target.id==='mklq')$('#sheet').classList.add('shmapx')});
 document.addEventListener('keydown',e=>{if(e.key==='Enter'&&e.target&&e.target.id==='mklq'){e.target.blur();$('#sheet').classList.remove('shmapx')}});
-// Leiste nach oben wischen öffnet die Liste
+// Leiste nach oben wischen öffnet die Tage, bei einer Suche die Trefferliste
 (()=>{let y=null,x=0;document.addEventListener('pointerdown',e=>{y=e.isPrimary&&e.target.closest&&e.target.closest('.mst.mklb')?e.clientY:null;x=e.clientX},{passive:true,capture:true});
- document.addEventListener('pointermove',e=>{if(y!=null&&y-e.clientY>22&&Math.abs(e.clientX-x)<y-e.clientY){y=null;UI.mklSw=Date.now();mklSheet()}},{passive:true,capture:true});['pointerup','pointercancel'].forEach(n=>document.addEventListener(n,()=>{y=null},{passive:true,capture:true}));
+ document.addEventListener('pointermove',e=>{if(y!=null&&y-e.clientY>22&&Math.abs(e.clientX-x)<y-e.clientY){y=null;UI.mklSw=Date.now();mbUp()}},{passive:true,capture:true});['pointerup','pointercancel'].forEach(n=>document.addEventListener(n,()=>{y=null},{passive:true,capture:true}));
  document.addEventListener('click',e=>{if(UI.mklSw&&Date.now()-UI.mklSw<400){UI.mklSw=0;e.preventDefault();e.stopPropagation()}},true)})();
 // Länder und Ebenen, passend zur gewählten Art
 function mklFilSheet(){const l=UI.rc&&UI.rc!=='all'?UI.rc:'',cs=[...new Set(etList().map(d=>S.stages[d.i].country))];const n=c=>{const o=UI.rc;UI.rc=c||'all';try{const H=mklHits();return MKL.t==='idea'?H.idea.length:MKL.t==='Etappe'?H.G.length:MKL.t==='ex'?H.G.reduce((a,g)=>a+g.X.length,0):H.G.length+H.G.reduce((a,g)=>a+g.X.length,0)}finally{UI.rc=o}};
@@ -21782,6 +21790,39 @@ function dwDay(p){if(isHt(p))return '';const i=exStageIdx(p);if(i<0)return '';co
 function relChip(P,m){const sat=P.tiles==='sat';return `<button class="chip ${P.rel&&!sat?'on':''}" data-a="relT" data-m="${m||''}"${sat?' style="opacity:.5"':''} aria-pressed="${!!P.rel&&!sat}">${ic('mount',14)}Relief</button>`}
 window.KIA.relT=el=>{const P=mapPref();if(P.tiles==='sat')return toast('Auf dem Satellitenbild sieht man das Gelände schon. Relief gibt es bei „Schlicht“ und „Straßen“.');mapPrefSet('rel',!P.rel);const m=el.dataset.m;if(m==='hm')return hmRe();if(m==='st')mapStyleSheet();else mapFilterSheet();drawMap()};
 function mapRelief(M){if(!M||!window.L||!mapPref().rel||mapPref().tiles==='sat')return;try{L.tileLayer('https://services.arcgisonline.com/arcgis/rest/services/Elevation/World_Hillshade/MapServer/tile/{z}/{y}/{x}',{maxZoom:19,maxNativeZoom:14,className:'tlrel',attribution:'Relief: Esri, USGS, NASA'}).addTo(M)}catch(e){}}
+// ===================== 0.94_68 · Karte: eine Leiste für Etappen und Tage =====================
+// Eingeklappt blättert die Leiste von Etappe zu Etappe, hochgezogen Tag für Tag (Verlauf). Tipp auf den Namen wechselt zwischen beiden,
+// der runde Knopf spielt ab. „Verlauf“ und „Ganze Reise“ brauchen keine eigenen Knöpfe mehr: Tipp auf „Alle“ (oder das aktive Land) zeigt wieder alles.
+const mbQ=()=>!!MKL.q||!!(mstTop().f&&mstTop().f.n&&UI.mst==null&&!UI.mx);
+const mbPl=(on,a)=>`<button class="mplay" data-a="${a}" aria-label="${on?'Anhalten':'Abspielen, Tag für Tag'}"><svg width="15" height="15" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="${on?'M7 5h3.600v14H7zM13.400 5H17v14h-3.600z':'M7.500 4.800v14.400l11.500-7.200z'}"/></svg></button>`;
+const mbPut=(h,b)=>{const k=h.lastIndexOf('<button class="mstb"');return k<0?h:h.slice(0,k)+b+h.slice(k)};
+// kurze Datumsspanne: 04.–07.02. · 28.02.–03.03.
+function mbDt(d){if(!d.nights)return mpDt(d);const a=d.from,b=d.to,s=a.getMonth()===b.getMonth()&&a.getFullYear()===b.getFullYear(),p=dHasPin();return `${dMk(s?fmtD(a).slice(0,3):fmtD(a),p&&dMov(d,'f'))}–${dMk(fmtD(b),p&&dMov(d,'t'))}`}
+mstH=(f0=>function(i,hm){let h=f0.apply(this,arguments);if(hm||!mklOn()||vlOn()||mbQ())return h;h=mbPut(h,mbPl(0,'mbGo')).replace(/aria-label="Liste öffnen: ([^"]*)"/,'aria-label="$1, Tage öffnen"');
+ // passt die Zeile nicht, gilt die nächstkürzere Fassung
+ if(!UI.mx&&i!=null&&S.stages[i]){const d=mstL().find(d=>d.i===i)||stagesDated()[i],e=exCnt(exOf(i)),n=nN(d.nights),q=[e?`${mbDt(d)} · ${e}`:'',`${d.nights?dRgH(d):mpDt(d)} · ${n}`,`${mbDt(d)} · ${n}`,mbDt(d)].filter(Boolean).join('|');h=h.replace(/<small(?: data-q="[^"]*")?>/,`<small data-q="${esc(q)}">`)}
+ else if(UI.mx&&mxObj(UI.mx)){const o=mxObj(UI.mx),m=/<small[^>]*>([\s\S]*?)<\/small>/.exec(h),L=m?m[1].split(' · '):[];if(L.length>1)h=h.replace(/<small(?: data-q="[^"]*")?>/,`<small data-q="${[L.slice(0,-1).join(' · '),L.length>2?L[1]:L[0]].join('|')}">`)}return h})(mstH);
+mstBar=(f0=>function(){const r=f0.apply(this,arguments);mbFit(document.querySelector('#main .mapfull>.mst.mm'));return r})(mstBar);
+function mbFit(e){if(!e)return;const x=q=>{const r=document.createRange();r.selectNodeContents(q);return r.getBoundingClientRect().width>q.getBoundingClientRect().width+.3},q=e.querySelector('small'),b=e.querySelector('.mstm b');if(q&&q.dataset.q){const V=q.dataset.q.split('|');for(let n=0;n<V.length&&x(q);n++)q.innerHTML=V[n]}
+ // langer Name: erst ohne Zusatz in Klammern oder hinter „/“, dann zweizeilig
+ if(b){b.classList.remove('tw');if(x(b)){const s=DW_NAME(b.textContent.split(' / ')[0]);if(s)b.textContent=s}if(x(b))b.classList.add('tw')}}
+// ---------- Wechsel zwischen Etappe und Tagen ----------
+function mbUp(play){if(vlOn()){if(VL.min)vlMin(false);return}if(mbQ())return mklSheet();const x=UI.mx&&UI.mx.k==='ex'?UI.mx.id:null;vlOpen();if(x){const k=VL.S.findIndex(s=>[s.ex,s.pre,s.un].some(L=>(L||[]).some(p=>p.id===x)));if(k>0&&UI.vl.k!==k)vlTo(k)}if(play)setTimeout(()=>{if(vlOn()&&!VL.play)KIA.vlPlay()},1100)}
+// zurück zur Etappe: die Karte bleibt, wo sie ist
+function mbDown(){if(!vlOn())return;vlStop();const B=UI.stack[UI.stack.length-2];if(B&&B.k==='map'&&!B.vl&&!B.mr)return goBack();go(UI.tab,[...UI.stack.slice(0,-1),{k:'map'}])}
+KIA.mstInfo=(f0=>function(el){return !el.dataset.h&&mklOn()&&!vlOn()&&!mbQ()?mbUp():f0.apply(this,arguments)})(KIA.mstInfo);
+Object.assign(window.KIA,{mbGo:()=>mbUp(1),mbDn:()=>mbDown()});
+// Leiste im Verlauf: gleicher Aufbau an derselben Stelle
+vlNavH=function(){const s=vlCur(),k=(UI.vl||{}).k||0,n=VL.S.length;let t='Ganze Reise',u=n>1?'Tag für Tag, antippen für die Karte':'',T=mpNo(ic('route',16,2));if(s&&s.t!=='o'){const [a,N]=vlDays(),x=vlDif(a,s.a)+1,y=vlDif(a,s.b)+1,st=S.stages[s.i];t=`Tag ${x===y?x:x+'–'+y} von ${N}`;u=esc(pname(st));T=mpNo(stageNo()[st.id],'on')}else if(UI.rc&&UI.rc!=='all'){t=esc(country(UI.rc).name);T=mpNo(`<span class="mklfl">${flag(UI.rc)}</span>`)}if(s&&s.t==='o'){const E=mklScope();u=`${E.length} ${E.length===1?'Etappe':'Etappen'} · ${nN(E.reduce((a,d)=>a+d.nights,0))}`}
+ const b=(d,on,l)=>`<button class="mstb" data-a="vlNav" data-d="${d}" aria-label="${l}"${on?'':' disabled'}>${ic(d<0?'chevl':'chev',18,2.3)}</button>`;
+ return b(-1,k>0,'Einen Schritt zurück')+`<button class="mstm" data-a="mbDn" aria-label="${t}, zurück zur Etappe">${T}<span class="sp"><b>${t}</b><small>${u}</small></span></button>`+mbPl(VL.play,'vlPlay')+b(1,k<n-1,'Einen Schritt weiter')};
+// Griff: hoch = Tage, runter = erst die große Karte mit dem Tag, dann die Etappe
+vlGrab=function(b){const g=b.querySelector('.vlg');let y=null;g.addEventListener('pointerdown',e=>{y=e.clientY;try{g.setPointerCapture(e.pointerId)}catch(x){}});g.addEventListener('pointerup',e=>{const d=y==null?0:e.clientY-y;y=null;if(Math.abs(d)<=24)return;VL.ck=Date.now();if(d>0&&VL.min)mbDown();else vlMin(d>0)});g.addEventListener('pointercancel',()=>{y=null})};
+// ---------- Knöpfe rechts ----------
+vMapFull=(f0=>function(){const was=VL.was;let h=f0.apply(this,arguments);if(typeof h!=='string'||!mklOn()&&!vlOn()||mrOn())return h;
+ // zurück aus den Tagen: Etappe bzw. ganze Reise wieder passend in den Ausschnitt
+ if(was&&!vlOn()){if(UI.mst==null)UI.mapView=null;else UI.mstGo=1}return h.replace(/<button class="mtb vlt1[^>]*>[\s\S]*?<\/button>/,'').replace(/<button class="mtb" data-a="mapFit"[^>]*>[\s\S]*?<\/button>/,'')})(vMapFull);
+document.addEventListener('click',e=>{const b=e.target.closest&&e.target.closest('#main .mapfull [data-a=rc]');if(!b||!mklOn()&&!vlOn()||UI.rc!==b.dataset.k)return;if(vlOn()){vlStop();e.preventDefault();e.stopPropagation();vlTo(0)}else UI.mapView=null},true);
 // ==== /MODUL ui99.js ====
 // ---------- Start ----------
 applyTheme();
