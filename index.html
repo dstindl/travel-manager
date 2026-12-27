@@ -3752,6 +3752,21 @@ body.cndet #sheet .mapnav .mnc{display:none}body.cndet .cnstrip,body.cndet .cnlg
 .sdwy{margin:12px 0 0!important}.wyer{display:block;color:var(--err)}
 .card.sdcd{padding:10px 14px;margin:12px 0 0}.card.sdcd.er{border-color:var(--err)}.sdhd{color:var(--err);font-weight:600;display:flex;align-items:center;gap:6px;margin-bottom:2px}
 .sdli{display:flex;gap:8px;margin:5px 0;line-height:1.45}.sdli i{font-style:normal;font-weight:700}
+
+/* 0.95_04 */
+.sheet:not(.on){pointer-events:none}
+.sggr .v{white-space:normal;overflow-wrap:anywhere;text-overflow:clip;line-height:1.3}
+.fmdet .fgs{white-space:normal;overflow:visible}
+.shpg.kg>.hdt .t.lg,.sghd .t.lg{font-size:max(8px,calc(15px - var(--fsd,0px)))!important;white-space:normal!important;overflow:visible!important;line-height:1.2!important}
+.kpg .kpb b.lg{white-space:normal;display:-webkit-box;-webkit-line-clamp:2;-webkit-box-orient:vertical;line-height:1.15;font-size:max(8px,calc(12px - var(--fsd,0px)));overflow-wrap:anywhere}
+.kcmd,.nmpen{position:relative}.kcmd::after,.nmpen::after{content:'';position:absolute;inset:-14px -10px}
+html:not(.dark){--warn:#8D5800;--ki:#6254C5;--ink3:#616569}
+.omin{margin:4px 0 12px;line-height:1.45}.omin2{margin:10px 4px 0;line-height:1.45}.omer{margin:8px 4px 0;color:var(--err);line-height:1.45}
+.omst .ic0{background:color-mix(in srgb,var(--acc) 16%,var(--card));color:var(--acc)}.omst .ic0.ok{background:color-mix(in srgb,var(--ok) 18%,var(--card));color:var(--ok)}
+.omst .ss,.omtg .ss,.omla .ss{margin-top:2px}.ombar{height:4px;border-radius:2px;background:var(--chip);margin:0 16px 14px;overflow:hidden}.ombar>i{display:block;height:100%;border-radius:2px;background:var(--acc);transition:width .3s}
+.omtg{margin-top:10px}.omtg .row,.omla .row{align-items:center;width:100%}.omfl{font-size:max(8px,calc(20px - var(--fsd,0px)));line-height:1;width:32px;text-align:center;flex:none}
+.omla .chev svg{transition:transform .18s}.omla .chev.on svg{transform:rotate(180deg)}
+.omgb{padding:2px 16px 12px 60px;font-size:max(8px,calc(12px - var(--fsd,0px)));line-height:1.4;color:var(--ink2)}.omgb>div{display:flex;gap:10px;align-items:center;padding:5px 0}.omgb .sp{flex:1;min-width:0}.omgb .num{white-space:nowrap}.omgb svg{color:var(--ok);flex:none}.omgb i{width:12px;flex:none}
 /* ==== /CSS x99.css ==== */
 </style></head><body>
 <main id="main"></main>
@@ -3951,7 +3966,7 @@ const API={
 };
 let lastNom=0;
 async function nomWait(){const w=1100-(Date.now()-lastNom);if(w>0)await new Promise(r=>setTimeout(r,w));lastNom=Date.now()}
-async function getJSON(url,opt={},ms=30000){const c=new AbortController();const t=setTimeout(()=>c.abort(),ms);try{const r=await fetch(url,{...opt,signal:c.signal});if(!r.ok){let m='HTTP '+r.status;try{const j=JSON.parse(await r.text());if(j.error)m+=': '+j.error}catch(x){}throw new Error(m)}return await r.json()}catch(e){if(e.name==='AbortError')throw new Error('Zeitüberschreitung');throw e}finally{clearTimeout(t)}}
+async function getJSON(url,opt={},ms=30000){const c=new AbortController();const t=setTimeout(()=>c.abort(),ms);try{const r=await fetch(url,{...opt,signal:c.signal});if(!r.ok){throw new Error(erHt(r.status))}return await r.json()}catch(e){if(e.name==='AbortError')throw new Error('Zeitüberschreitung');throw e}finally{clearTimeout(t)}}
 async function nomSearch(q,view){await nomWait();let u=`${API.nom}/search?format=jsonv2&addressdetails=1&extratags=1&limit=10&accept-language=de,en&namedetails=1&q=${encodeURIComponent(q)}`;if(view)u+=`&viewbox=${view.join(',')}&bounded=1`;return getJSON(u)}
 async function nomReverse(lat,lon){await nomWait();return getJSON(`${API.nom}/reverse?format=jsonv2&extratags=1&zoom=17&accept-language=de&lat=${lat}&lon=${lon}`)}
 function catFromTags(t){
@@ -4074,7 +4089,7 @@ function stayCover(s,bkIn,bkOut){if(!s||!bkIn)return null;const bi=new Date(bkIn
  const N=n=>n+' '+(n===1?'Nacht':'Nächte');let t=`Gebucht ${fmtD(bi)}–${fmtD(bo)} (${N(bn)}), Etappe ${fmtD(s.from)}–${fmtD(s.to)} (${N(s.nights)})`;
  if(miss>0)t+=` – ${N(miss)} ohne Unterkunft`;if(extra>0)t+=`${miss>0?',':' –'} ${N(extra)} außerhalb der Etappe gebucht`;
  return {t,lvl:miss>0?'err':'warn',bn,start:iso(bi)===iso(s.from)}}
-const numOf=v=>{if(v==null||v==='')return null;if(typeof v==='number')return v;const t=String(v).replace(/\s/g,'');let m=t.match(/(\d{1,3}(?:\.\d{3})+)(?:,(\d+))?/);if(m)return +(m[1].replace(/\./g,'')+(m[2]?'.'+m[2]:''));m=t.match(/(\d+)(?:[.,](\d+))?/);if(!m)return null;return +(m[1]+(m[2]?'.'+m[2]:''))};
+const numOf=v=>{if(v==null||v==='')return null;if(typeof v==='number')return v;const t=String(v).replace(/[\s'’`´]/g,''),m=/\d[\d.,]*/.exec(t);if(!m)return null;const q=m[0].replace(/[.,]+$/,''),k=Math.max(q.lastIndexOf('.'),q.lastIndexOf(',')),G=q.split(/[.,]/),z=G[G.length-1];/* genau drei Ziffern hinter dem letzten Zeichen: Tausender */const th=k>0&&z.length===3&&G[0][0]!=='0'&&(G[0].length<4||G.length>2);let n=k<0||th?+G.join(''):+(G.slice(0,-1).join('')+'.'+z);if(/^k(?:(?![a-zäöü])|vnd|idr|khr|lkr|krw|jpy)/i.test(t.slice(m.index+m[0].length)))n*=1000;return n};
 const eur=n=>n==null?'–':Math.round(n).toLocaleString('de-DE')+' €';
 function stageCost(i){const ds=stagesDated()[i];const st=S.stages[i];const days=stayDays(ds).map(iso);let c=0,parts=[];
  const h=eurOf(st.stay);if(h){c+=h;parts.push(['Unterkunft',h])}
@@ -4315,7 +4330,7 @@ async function gplFind(q,c,opt={}){const key=gplKey();q=(q||'').trim();if(!key||
  const body={textQuery:q,languageCode:'de',maxResultCount:10};if(c&&c.lat!=null)body.locationBias={circle:{center:{latitude:c.lat,longitude:c.lon},radius:50000}};else{const tb=tripBox();if(tb){if(opt.strict)body.locationRestriction={rectangle:tb};else body.locationBias={rectangle:tb}}}if(opt.type)body.includedType=opt.type;
  const fm='places.id,places.displayName,places.formattedAddress,places.shortFormattedAddress,places.location,places.types,places.primaryTypeDisplayName,places.googleMapsUri,places.addressComponents'+(gplRate()?',places.rating,places.userRatingCount':'');
  const ac=new AbortController();const tm=setTimeout(()=>ac.abort(),12000);let j;
- try{const r=await fetch('https://places.googleapis.com/v1/places:searchText',{method:'POST',signal:ac.signal,headers:{'Content-Type':'application/json','X-Goog-Api-Key':key,'X-Goog-FieldMask':fm},body:JSON.stringify(body)});gplCount();{const u=gplUse(),m=gplMax();if(u.day===Math.ceil(m*0.8))toast(`Google-Suche: ${u.day} von ${m} Abfragen heute verbraucht.`,5000)}j=await r.json();if(!r.ok)throw new Error(j?.error?.message||('HTTP '+r.status))}finally{clearTimeout(tm)}
+ try{const r=await fetch('https://places.googleapis.com/v1/places:searchText',{method:'POST',signal:ac.signal,headers:{'Content-Type':'application/json','X-Goog-Api-Key':key,'X-Goog-FieldMask':fm},body:JSON.stringify(body)});gplCount();{const u=gplUse(),m=gplMax();if(u.day===Math.ceil(m*0.8))toast(`Google-Suche: ${u.day} von ${m} Abfragen heute verbraucht.`,5000)}j=await r.json();if(!r.ok)throw new Error(j&&j.error&&j.error.message?erGg(j.error.message):erHt(r.status))}finally{clearTimeout(tm)}
  const out=(j.places||[]).map(p=>{const cc=(p.addressComponents||[]).find(a=>(a.types||[]).includes('country'))?.shortText||'';const reg=(p.addressComponents||[]).find(a=>(a.types||[]).includes('administrative_area_level_1'))?.longText||'';
   return {name:p.displayName?.text||'',type:[p.primaryTypeDisplayName?.text,p.shortFormattedAddress||p.formattedAddress].filter(Boolean).join(', '),addr:p.formattedAddress||'',lat:p.location?.latitude,lon:p.location?.longitude,cats:gplCats(p.types),gtypes:(p.types||[]).slice(0,10),osm:'gpl:'+p.id,region:reg,cc:cc.toUpperCase(),gRating:p.rating??null,gCount:p.userRatingCount??null,gUri:p.googleMapsUri,google:true,lodging:(p.types||[]).includes('lodging'),_ls:72}}).filter(x=>x.name&&x.lat!=null);
  GPL_CACHE.set(ck,out);return out}
@@ -4502,19 +4517,21 @@ async function aiCall(o){const k=aiKey();if(!k)throw new Error('Kein Claude-Schl
  const ctl=new AbortController();AI_CTL.add(ctl);const tm=setTimeout(()=>ctl.abort(),o.timeout||45000);let r,j;
  let msgs=o.messages;const hd={'content-type':'application/json','x-api-key':k,'anthropic-version':'2023-06-01','anthropic-dangerous-direct-browser-access':'true'};if(o.beta)hd['anthropic-beta']=o.beta;
  // Stufe (effort) je Aufgabe; Nachdenken vorab aus. Lehnt die API etwas ab, nur für diese Anfrage ohne den Parameter wiederholen.
- let EF=typeof aiEffort==='function'?aiEffort(o,M):null;let TP=o.temperature;
- const send=noTh=>fetch('https://api.anthropic.com/v1/messages',{method:'POST',signal:ctl.signal,headers:hd,body:JSON.stringify(Object.assign({model:M.id,max_tokens:o.max||1500,system:o.sysPlan?[{type:'text',text:o.system},{type:'text',text:o.sysPlan,cache_control:{type:'ephemeral'}}]:o.system||undefined,messages:msgs},o.tools?{tools:o.tools}:{},o.tools&&o.toolChoice?{tool_choice:o.toolChoice}:{},TP!=null&&noTh?{temperature:TP}:{},noTh?{thinking:aiNoThink(M)}:{},EF?{output_config:{effort:EF}}:{}))});
- try{let th=true;r=await send(th);j=await r.json().catch(()=>({}));
-  if(r.status===400&&/thinking/i.test(j?.error?.message||'')){th=false;r=await send(th);j=await r.json().catch(()=>({}))}
-  if(EF&&r.status===400&&/effort|output_config/i.test(j?.error?.message||'')){EF=null;r=await send(th);j=await r.json().catch(()=>({}))}
-  if(TP!=null&&r.status===400&&/temperature/i.test(j?.error?.message||'')){TP=null;r=await send(th);j=await r.json().catch(()=>({}))}
+ let EF=typeof aiEffort==='function'?aiEffort(o,M):null;let TP=aiIs56(M)||aiNo(M,'temperature')?null:o.temperature;if(o.toolChoice&&(aiIs56(M)||aiNo(M,'tool_choice')))o=Object.assign({},o,{toolChoice:null});
+ const send=noTh=>fetch('https://api.anthropic.com/v1/messages',{method:'POST',signal:ctl.signal,headers:hd,body:JSON.stringify(Object.assign({model:aiId(M),max_tokens:(o.max||1500)+aiRaum(M,noTh),system:o.sysPlan?[{type:'text',text:o.system},{type:'text',text:o.sysPlan,cache_control:{type:'ephemeral'}}]:o.system||undefined,messages:msgs},o.tools?{tools:o.tools}:{},o.tools&&o.toolChoice?{tool_choice:o.toolChoice}:{},TP!=null&&noTh?{temperature:TP}:{},noTh?{thinking:aiNoThink(M)}:{},EF?{output_config:{effort:EF}}:{}))});
+ try{let th=!aiNo(M,'thinking');const err=()=>r.status===400||r.status===404?String(j&&j.error&&j.error.message||''):'',noch=async()=>{r=await send(th);j=await r.json().catch(()=>({}))};await noch();
+  if(M.alt&&!aiNo(M,'id')&&/model/i.test(err())&&(r.status===404||/not found|not_found|invalid|does not exist|access/i.test(err()))&&!/thinking|temperature|tool|effort|prefill/i.test(err())){aiNoSet(M,'id');await noch()}
+  if(o.toolChoice&&/tool_choice|forced tool/i.test(err())){aiNoSet(M,'tool_choice');o=Object.assign({},o,{toolChoice:null});await noch()}
+  if(th&&/thinking/i.test(err())){aiNoSet(M,'thinking');th=false;await noch()}
+  if(EF&&/effort|output_config/i.test(err())){EF=null;await noch()}
+  if(TP!=null&&/temperature|sampling/i.test(err())){aiNoSet(M,'temperature');TP=null;await noch()}
   // lange Werkzeug-Läufe: fortsetzen
   let acc=[...(j.content||[])],ui=0,uo=0,ws=0,cw=0,cr=0;const addU=x=>{const u=x.usage||{};ui+=u.input_tokens||0;cw+=u.cache_creation_input_tokens||0;cr+=u.cache_read_input_tokens||0;uo+=u.output_tokens||0;ws+=u.server_tool_use?.web_search_requests||0};if(r.ok)addU(j);
   for(let n=0;r.ok&&j.stop_reason==='pause_turn'&&n<3;n++){msgs=[...msgs,{role:'assistant',content:j.content}];r=await send(th);j=await r.json().catch(()=>({}));if(r.ok){acc=acc.concat(j.content||[]);addU(j)}}
   if(r.ok){j.content=acc;j.usage={input_tokens:ui,output_tokens:uo,_ws:ws,_cw:cw,_cr:cr}}}catch(e){if(ctl._user)throw aiCancelErr();throw new Error(e.name==='AbortError'?'Zeitüberschreitung':'keine Verbindung')}finally{clearTimeout(tm);AI_CTL.delete(ctl)}
  if(!r.ok){const m=j?.error?.message||('HTTP '+r.status);if(/credit balance/i.test(m)){const b=aiBal()||{ts:Date.now(),used:0};b.usd=0;b.empty=1;aiBalSet(b)}if(r.status===401)admErr('ai','bad','Schlüssel abgelehnt');throw new Error(r.status===401?'Schlüssel ungültig':/credit balance/i.test(m)?'Guthaben aufgebraucht – in der Anthropic Console aufladen':r.status===429?'zu viele Anfragen, kurz warten':r.status===529||r.status===503?'Claude ist gerade überlastet':m)}
  const u=j.usage||{};const usd=(((u.input_tokens||0)+(u._cw||0)*1.25+(u._cr||0)*(M.cr||.1))*M.pin+(u.output_tokens||0)*M.pout)/1e6+(u._ws||0)*0.01;aiCount(usd);admOk('ai');UI._lastWs=u._ws||0;
- const C=j.content||[];let li=-1;C.forEach((c,n)=>{if(c.type!=='text')li=n});const tail=C.slice(li+1).filter(c=>c.type==='text').map(c=>c.text).join('');const text=tail.trim()?tail:C.filter(c=>c.type==='text').map(c=>c.text).join('');UI.aiLastRaw=text;return {text,usd,model:M.name,eff:EF,stop:j.stop_reason,ws:UI._lastWs||0,blocks:C}}
+ const C=j.content||[];let li=-1;C.forEach((c,n)=>{if(c.type!=='text')li=n});const tail=C.slice(li+1).filter(c=>c.type==='text').map(c=>c.text).join('');const text=tail.trim()?tail:C.filter(c=>c.type==='text').map(c=>c.text).join('');UI.aiLastRaw=text;return {text,usd,model:aiNm(M),eff:EF,stop:j.stop_reason,ws:UI._lastWs||0,blocks:C}}
 function aiStripCm(t){let o='',q=false,e=false;for(let i=0;i<t.length;i++){const c=t[i];if(q){o+=c;if(e)e=false;else if(c==='\\')e=true;else if(c==='"')q=false;continue}if(c==='"'){q=true;o+=c;continue}if(c==='/'&&t[i+1]==='/'){while(i<t.length&&t[i]!=='\n')i++;o+='\n';continue}o+=c}return o}
 function aiJson(t){t=String(t||'').replace(/```(?:json)?/g,'');const a=t.indexOf('{');if(a<0)throw new Error('Antwort nicht lesbar');t=t.slice(a);
  const tryP=x=>{try{return JSON.parse(x)}catch(e){return undefined}};const fix=x=>aiStripCm(x).replace(/,\s*([}\]])/g,'$1');
@@ -4579,7 +4596,7 @@ function aiTripFull(scope){scope=scope&&scope!=='all'?scope:null;const ds=stages
  if(!scope)L.push(`- Allgemein (vor Abflug):${chkTxt('_g')}`);
  S.countries.forEach(c=>{if(scope&&c.id!==scope)return;const en=entryOf(c.id);if(!en)return;const v=visaOf(c.id);L.push(`- ${c.name} [country=${c.id}]: Einreise ${D(en.date)} in ${en.place?.name||''}, Aufenthalt ${stayDaysOf(c.id)} Tage${v?`, laut App: ${v[1]} bis ${v[0]} Tage`:''}.${chkTxt(c.id)}`)});
  const o=openList().filter(x=>x.k!=='chk'&&(!scope||(S.stages[x.i]||{}).country===scope)).slice(0,60);if(o.length){L.push('\nOffen:');o.forEach(x=>L.push(`- ${x.t}${x.s?' ('+x.s+')':''}${x.date?' · fällig '+D(x.date):''}`))}
- const bs=budgetState();if(bs)L.push(`\nBudget (rechnet die App automatisch, nicht nachrechnen): Gesamtbudget ${Math.round(bs.B)} € ${paxTxt()}${S.settings.budgetMode==='total'?'':` (Tagessatz ${Math.round(S.settings.dailyBudget||0)} € × ${bs.N} Nächte)`}. Davon erfasste Fixkosten (Unterkünfte, Transfers, Ausflüge) ${Math.round(bs.fix)} €, bisherige Ausgaben vor Ort ${Math.round(bs.varPast)} €. Frei pro Tag für die restlichen ${bs.R} Tage: ${Math.round(bs.daily)} € (= (Budget − Fixkosten − Ausgaben) / Resttage). Viele Fixkosten sind noch nicht erfasst.`);
+ const bs=budgetState();if(bs)L.push(`\nBudget (rechnet die App automatisch, nicht nachrechnen): Gesamtbudget ${Math.round(bs.B)} € ${paxTxt()}${S.settings.budgetMode==='total'?'':` (Tagessatz ${Math.round(S.settings.dailyBudget||0)} € × ${bs.N} Nächte)`}. Gebucht (Unterkünfte, Transfers, Ausflüge) ${Math.round(bs.bk)} €, laut Prognose noch zu buchen ${Math.round(bs.tb)} €, bisherige Tagesausgaben ${Math.round(bs.varPast)} €, heute ${Math.round(bs.varToday)} €. Bleibt pro Tag für die restlichen ${bs.R} Tage: ${Math.round(bs.daily)} € (= (Budget − gebucht − noch zu buchen − Tagesausgaben vor heute) / Resttage).`);
  const ex=(S.expenses||[]);if(ex.length){const sum=ex.reduce((a,e)=>a+(eurOf(e,'amt')||0),0);L.push(`Ausgaben vor Ort bisher: ${ex.length} Posten, ${Math.round(sum)} €.`)}
  return L.join('\n')}
 const AI_CHAT_SYS=`Du bist der Reiseassistent in der privaten Planungs-App „Asien-Auszeit 2027“ von zwei Reisenden aus Deutschland. Antworte auf Deutsch, knapp und konkret, mit Bezug auf die Etappen (E1, E2 …) und Daten aus dem Reiseplan. Nutze kurze Absätze oder Aufzählungen mit „- “, **fett** sparsam. Einreise-Checklisten, Visa-Angaben und Fristen stehen im Reiseplan – nutze sie. Wenn eine Websuche verfügbar ist: Bei Fragen zu Einreise- und Visaregeln, Fahrplänen, Öffnungszeiten oder aktuellen Preisen IMMER zuerst suchen (bei Einreise bevorzugt auswaertiges-amt.de oder offizielle Regierungsseiten), höchstens 2 Suchen, und die Quelle kurz nennen. Für Fragen, die der Reiseplan beantwortet, nicht suchen. Ohne Websuche: sagen, dass solche Regeln vor der Reise zu prüfen sind. Erfinde keine Buchungen. Budgetwerte rechnet die App selbst.
@@ -4657,8 +4674,9 @@ function prCands(c){const out=[];S.stages.forEach((st,i)=>{if(st.gap||st.country
    Etappen-Assistent, KI-Zentrale. Arbeitet mit denselben Reisedaten wie 0.81.
    Vor der ersten Änderung eines Tages wird eine Tagessicherung angelegt.
    ====================================================== */
-const APP_VERSION='0.95_03';
+const APP_VERSION='0.95_04';
 const CHANGELOG=[
+ {v:'0.95_04',d:'27.12.2026',items:['Offline-Karten laden im WLAN von selbst zu Ende. Nach einer Unterbrechung geht es an derselben Stelle weiter, und was schon da ist, gilt sofort. Neu dabei: Hauptstraßen und Orte entlang der ganzen Route, Flughäfen und Ausflüge','WLAN ohne Internet, etwa im Hotel: Die eigene Karte springt ein, und eure Kartenart bleibt eingestellt','Nach Mitternacht und am Abreisetag stimmen SOS, Übersetzung, Währung, „Als Nächstes“ und das Tagesbudget sofort','Beträge mit Tausenderpunkt werden richtig gelesen, zum Beispiel 150.000 Dong','Claude: „genauer“ nutzt jetzt Sonnet 5.6. Bezahlte Abfragen im Hintergrund sind begrenzt, auch auf einem neuen Gerät und nach einem Fehler','Lücken in der Route stehen bei den To-dos. Lange Namen und Hinweise sind vollständig lesbar. Fehlermeldungen sind auf Deutsch','Behoben: Datumsangaben in falscher Reihenfolge wurden gespeichert, gelöschte Fotos kamen beim Rückgängig ans Ende, Links aus Texten sind abgesichert']},
  {v:'0.95_03',d:'26.12.2026',items:['Verschieben ohne Sackgasse: Ist ein Tag fixiert, zeigt „Zeitraum“ jetzt, was möglich ist, zum Beispiel die nächste Etappe kürzen oder alles Weitere mitverschieben. Fixierte Tage wandern dann mit. Das gilt auch für „Eine Nacht mehr“, den Reisebeginn und beim Einfügen einer Etappe','Betroffene Buchungen stehen schon vorher im Fenster und danach rot in den To-dos, bis sie geklärt sind: „Ist umgebucht“, „Etappe anpassen“ oder „Passt so“','Reisebeginn und „Etappe einfügen“ haben eine Vorschau und „Rückgängig“','Behoben: Eine Fixierung konnte auf einem Tag landen, den es nicht gab. Lücken konnten am Anfang der Reise oder doppelt stehen. Der Hinweis an gebuchten Fahrten blieb stehen, auch wenn die Etappe wieder am alten Tag lag. Eine fixierte Abreise blockierte Änderungen davor. „Rückgängig“ verschwand, sobald eine andere Meldung kam']},
  {v:'0.95_02',d:'26.12.2026',items:['Abgleich: Was ihr eintragt, während er gerade läuft, geht nicht mehr verloren. Ist ein Fenster offen, wartet die App mit dem Übernehmen','Abgleich: Fehlt auf einem Gerät plötzlich mehr als die Hälfte der Etappen oder Orte, hält er an und fragt','Lässt sich die gespeicherte Reise nicht lesen, zeigt die App eure Sicherungen zum Zurückholen, statt mit alten Startdaten weiterzumachen','SOS zeigt beim Öffnen immer das Land, in dem ihr gerade seid']},
  {v:'0.95_01',d:'26.12.2026',items:['Neue Arbeitsversion auf Basis der Vollversion 0.95 (inhaltlich identisch)']},
@@ -5098,12 +5116,12 @@ function vUebersicht(){const ds=stagesDated();const end=ds[ds.length-1].to;const
 function dayItems(t){const out=[];const ds=stagesDated();ds.forEach(d=>{if(d.gap)return;const st=S.stages[d.i];legsOf(st).forEach((l,j)=>{const ld=l.date||iso(d.from);if(ld===t){const I=trInfo(d,null,j);out.push({time:l.dep||'',icn:(MODES[l.mode]||MODES.car)[0],t:`${I.from} → ${I.to}`,s:`${trLabel(st,j)} · ${(MODES[l.mode]||MODES.car)[1]} · ${l.status==='gebucht'?'gebucht':'offen'}`,dot:l.status==='gebucht'?'g':'',a:`data-a="leg" data-k="${d.i}" data-j="${j}"`,nav:I.to})}})});
  S.places.forEach(p=>{if(p.planned===t&&p.role!=='anchor')out.push({...dwPos(p),time:p.time||'',icn:exI(p),t:p.name,s:`${isHt(p)?exWT(p):'Ausflug '+excNo(p)}${dwDay(p)}`,dot:null,a:`data-a="place" data-k="${p.id}"`,ll:p})});
  return out.sort((a,b)=>(a.time||'99').localeCompare(b.time||'99'))}
-function vHeute(){const T=today();const t=iso(T);const cur=stageAt(t);const p=cur?byId(cur.placeId):null;const dayN=Math.round((T-D0())/864e5)+1;const items=dayItems(t);const nx=items[0];const b=budget();
+function vHeute(){const T=today();const t=iso(T);const cur=stageAt(t);const p=cur?byId(cur.placeId):null;const dayN=Math.round((T-D0())/864e5)+1;const items=dayItems(t);const nx=nxItem(items);const b=budget();
  let h=head(UI.preview?'Heute <span class="ki" style="vertical-align:middle;font-size:max(8px,calc(11px - var(--fsd,0px)))">Vorschau</span>':'Heute',`Tag ${dayN} von ${totalN()+1} · ${dl(T)}${p?' · '+esc(p.name):''}`,(UI.preview?`<button class="chip" data-a="preview">Ende</button>`:'')+`<button class="ib" data-a="page" data-k="settings" aria-label="Einstellungen">${ic('gear',21)}</button>`);
  h+=`<div class="qa rq4"><button class="p" data-a="expense">${ic('plus',20,2.2)}<span>Ausgabe${b?` <span style="font-weight:500;opacity:.8">· ${eur(b.tod)}</span>`:''}</span></button><button class="k" data-a="receipt">${ic('cam',20,2)}Beleg lesen</button><button data-a="conv">${ic('wallet',20,2)}<span>Umrechnen</span></button><button data-a="rsNear">${ic('food',20,2)}<span>Essen</span></button></div>`;h+=heuteExtras(cur);
  const mapsTo=x=>x.ll?`https://www.google.com/maps/dir/?api=1&destination=${x.ll.lat},${x.ll.lon}`:`https://www.google.com/maps/dir/?api=1&destination=${encodeURIComponent(x.nav||x.t)}`;
  if(nx)h+=`<div class="pri" style="padding:14px 16px 16px"><div class="lab">Als Nächstes${nx.time?' · '+esc(nx.time):''}</div><div style="font-size:max(8px,calc(15px - var(--fsd,0px)));font-weight:600;margin-top:4px;letter-spacing:-.2px">${esc(nx.t)}</div><div class="mut" style="margin-top:3px">${esc(nx.s)}</div><div class="act"><a class="btn p" style="flex:1" href="${mapsTo(nx)}" target="_blank" rel="noopener">${ic('nav',17,2)}Navigieren</a>${nx.ll?mapBtn('X','btn',null,` data-ll="${nx.ll.lat},${nx.ll.lon}" data-n="${esc(nx.t)}"`):''}<button class="btn" ${nx.a}>Details</button></div></div>`;
- else h+=`<div class="pri" style="padding:14px 16px 16px"><div class="lab">Heute</div><div style="font-size:max(8px,calc(15px - var(--fsd,0px)));font-weight:600;margin-top:4px">${p?`Freier Tag in ${esc(p.name)}`:'Freier Tag'}</div><div class="mut" style="margin-top:3px">${p?'Nichts geplant':'keine Etappe für heute'}</div><div class="act"><button class="btn p" style="flex:1" data-a="tab" data-k="orte">Ideen ansehen</button><button class="btn kio" data-a="kiTask" data-k="plan" data-i="${cur?cur.i:''}">${ic('spark',16,2.2)}Tagesplan</button></div></div>`;
+ else if(items.length)h+='<div class="pri" data-gone="1" hidden></div>';else h+=`<div class="pri" style="padding:14px 16px 16px"><div class="lab">Heute</div><div style="font-size:max(8px,calc(15px - var(--fsd,0px)));font-weight:600;margin-top:4px">${p?`Freier Tag in ${esc(p.name)}`:'Freier Tag'}</div><div class="mut" style="margin-top:3px">${p?'Nichts geplant':'keine Etappe für heute'}</div><div class="act"><button class="btn p" style="flex:1" data-a="tab" data-k="orte">Ideen ansehen</button><button class="btn kio" data-a="kiTask" data-k="plan" data-i="${cur?cur.i:''}">${ic('spark',16,2.2)}Tagesplan</button></div></div>`;
  h+=`<div class="sec">Tagesablauf</div><div class="card">${items.map(x=>row({left:`<div class="num lw" style="width:44px;font-weight:600;color:var(--ink2)">${esc(x.time||'–')}</div>`,t:esc(x.t),s:esc(x.s),dot:x.dot,a:x.a})).join('')}`;
  if(cur&&cur.nights){const st=S.stages[cur.i];const k=Math.round((T-cur.from)/864e5)+1;h+=row({left:`<div class="lw" style="width:44px;color:var(--ink3)">${ic('bed',18)}</div>`,t:esc(st.stay?.name||'Unterkunft offen'),s:`Nacht ${k} von ${cur.nights}${st.stay?.status==='gebucht'?' · gebucht':' · offen'}`,a:`data-a="stay" data-k="${cur.i}"`})}
  h+='</div>';
@@ -5113,7 +5131,7 @@ function vOffen(){const op=openList();return backBtn()+head('Offen',[`${op.lengt
 
 // ---------- Einstellungen ----------
 function vSettings(){const st=S.settings;const ds=stagesDated();const end=(ds[ds.length-1]||{to:D0()}).to;const b=budget();const t=themePref();
- const g=!!gplKey(),k=!!aiKey();const bal=aiBal();const mdl=aiModel()==='sonnet'?'Sonnet 5.5':'Haiku 5.5';const bk=backupInfo();
+ const g=!!gplKey(),k=!!aiKey();const bal=aiBal();const mdl=AI_MODELS[aiModel()].name;const bk=backupInfo();
  const curs=[...new Set(S.stages.map(x=>curDefault(x.country)))];
  const r=(icn,t,v,s,a)=>`<button class="row" style="align-items:flex-start" ${a||''}><div class="ic0">${ic(icn,17)}</div><div class="sp"><div style="display:flex;align-items:baseline;gap:10px"><div class="tt sp">${t}</div>${v?`<span class="small" style="color:var(--ink);font-weight:500;white-space:nowrap">${v}</span>`:''}</div>${s?`<div class="ss wrap" style="margin-top:3px">${s}</div>`:''}</div>${a?`<span class="chev" style="padding-top:2px">${ic('chev',16)}</span>`:''}</button>`;
  let h=backBtn()+head('Einstellungen',[esc(pjNm()),'Version '+APP_VERSION]);
@@ -5168,15 +5186,15 @@ const TILES2={plain:{name:'Schlicht',max:16,url:d=>`https://server.arcgisonline.
  osm:{name:'Straßen',max:19,url:()=>'https://tile.openstreetmap.org/{z}/{x}/{y}.png',attr:'© OpenStreetMap-Mitwirkende'},
  sat:{name:'Satellit',max:18,url:()=>'https://server.arcgisonline.com/ArcGIS/rest/services/World_Imagery/MapServer/tile/{z}/{y}/{x}',lab:()=>'https://server.arcgisonline.com/ArcGIS/rest/services/Reference/World_Boundaries_and_Places/MapServer/tile/{z}/{y}/{x}',attr:'© Esri, Maxar, Earthstar Geographics'}};
 function mapPref(){let o={};try{o=JSON.parse(pjLS.getItem('auszeit27_v2map')||'{}')}catch(e){}return Object.assign({tiles:'plain',stay:true,tr:true,ht:o.ex!==false,ex:true,idea:false,rate:false,ids:false,min:0},o)}
-function mapPrefSet(k,v){const o=mapPref();o[k]=v;try{pjLS.setItem('auszeit27_v2map',JSON.stringify(o))}catch(e){}}
+function mapPrefSet(k,v){if(k==='tiles')UI.tlAlt=0;const o=mapPref();o[k]=v;try{pjLS.setItem('auszeit27_v2map',JSON.stringify(o))}catch(e){}}
 const okLL=a=>Array.isArray(a)&&isFinite(a[0])&&isFinite(a[1])&&Math.abs(a[0])<=90&&Math.abs(a[1])<=180;
 function stageLL(i){const st=S.stages[i];const p=byId(st.placeId);const sl=st.stay&&st.stay.ll;if(sl&&p&&hav(p,sl)<120)return [sl.lat,sl.lon];return p?[p.lat,p.lon]:null}
 function drawMap(){const el=$('#map');if(!el)return;if(!window.L){el.innerHTML='<div class="empty small">Karte braucht Internet.</div>';return}
- if(MAP){try{MAP.remove()}catch(e){}MAP=null}const dark=isDark();const full=el.classList.contains('full');const big=full||UI.view==='karte';const P=mapPref();
+ if(MAP){try{MAP.remove()}catch(e){}MAP=null}const dark=isDark();const full=el.classList.contains('full');const big=full||UI.view==='karte';const P=mapPref();if(UI.tlAlt&&Date.now()-UI.tlAlt<6e5)P.tiles='osm';
  MAP=L.map(el,{zoomControl:false,attributionControl:big,dragging:big,scrollWheelZoom:big,touchZoom:big,doubleClickZoom:big,boxZoom:false,keyboard:false,tap:big});
  if(big&&MAP.attributionControl)MAP.attributionControl.setPrefix('');
  const T=TILES2[P.tiles]||TILES2.plain;let err=0;const tl=L.tileLayer(T.url(dark),{maxZoom:19,maxNativeZoom:T.max,attribution:T.attr}).addTo(MAP);
- if(tl.on)tl.on('tileerror',()=>{if(++err===8&&P.tiles!=='osm'&&navigator.onLine!==false){mapPrefSet('tiles','osm');toast('Kartenkacheln laden nicht, wechsle zu „Straßen“.');drawMap()}});
+ if(tl.on)tl.on('tileerror',()=>{if(++err===8&&P.tiles!=='osm'&&navigator.onLine!==false&&!omAny()){UI.tlAlt=Date.now();toast('Dieses Kartenbild lädt gerade nicht. So lange seht ihr „Straßen“.');drawMap()}});
  mapRelief(MAP);if(T.lab)L.tileLayer(T.lab(dark),{maxZoom:19,maxNativeZoom:T.max,pane:'overlayPane'}).addTo(MAP);
  const ds=stagesDated().filter(d=>!d.gap);const no=stageNo();const fi=focusStage();const pts=[];
  const SG={};ds.forEach(d=>{const ll=stagePinLL(d.i);if(!okLL(ll))return;pts.push(ll);const k=(+ll[0]).toFixed(4)+','+(+ll[1]).toFixed(4);(SG[k]=SG[k]||{ll,is:[]}).is.push(d.i)});
@@ -5348,7 +5366,7 @@ function startSheet(){sheet(`<div class="sht">Reisebeginn</div><div class="mut" 
 function keySheet(k){const ai=k==='ai';const has=ai?!!aiKey():!!gplKey();const bal=aiBal();
  sheet(`<div class="sht">${ai?'Claude':'Google-Suche'}</div><div class="mut" style="margin:4px 0 10px;line-height:1.45">${ai?'API-Schlüssel von platform.claude.com. Kosten zahlt ihr direkt bei Anthropic.':'Places-API-Schlüssel aus der Google Cloud Console. 1.000 Abfragen pro Monat sind frei.'} Der Schlüssel bleibt nur auf diesem Gerät.</div>
  ${fld('kKey','Schlüssel','',{type:'password',ph:has?'gespeichert – zum Ändern neu eingeben':'einfügen',attr:'autocomplete="off"'})}
- ${ai?`${lbl('Modell')}${seg('mdl',[['haiku','Haiku 5.5 · günstig'],['sonnet','Sonnet 5.5 · genauer']],aiModel())}${fld('kBal','Guthaben in Dollar',bal?String(Math.round(bal.usd*100)/100).replace('.',','):'',{num:1,ph:'nach dem Aufladen eintragen'})}<div class="small mut" style="margin:6px 2px 0;line-height:1.45">Die App zieht die Kosten jeder Anfrage ab – auch die der anderen Geräte mit demselben Schlüssel. Nach dem Aufladen den neuen Stand hier eintragen.<br>${esc(aiUseTxt())}</div>
+ ${ai?`${lbl('Modell')}${seg('mdl',[['haiku',AI_MODELS.haiku.name+' · günstig'],['sonnet',AI_MODELS.sonnet.name+' · genauer']],aiModel())}${fld('kBal','Guthaben in Dollar',bal?String(Math.round(bal.usd*100)/100).replace('.',','):'',{num:1,ph:'nach dem Aufladen eintragen'})}<div class="small mut" style="margin:6px 2px 0;line-height:1.45">Die App zieht die Kosten jeder Anfrage ab – auch die der anderen Geräte mit demselben Schlüssel. Nach dem Aufladen den neuen Stand hier eintragen.<br>${esc(aiUseTxt())}</div>
  <div class="card" style="margin-top:12px"><a class="row" href="https://platform.claude.com/settings/billing" target="_blank" rel="noopener" style="text-decoration:none;color:inherit"><div class="ic0" style="color:var(--ki)">${ic('wallet',17)}</div><div class="sp"><div class="tt">Guthaben aufladen</div><div class="ss">Claude Console · Billing · „Buy credits“</div></div><span class="chev">${ic('link',15)}</span></a><a class="row" href="https://platform.claude.com/settings/keys" target="_blank" rel="noopener" style="text-decoration:none;color:inherit"><div class="ic0" style="color:var(--ki)">${ic('spark',17)}</div><div class="sp"><div class="tt">API-Schlüssel verwalten</div><div class="ss">Claude Console · API Keys</div></div><span class="chev">${ic('link',15)}</span></a></div>`:''}
  ${btns(`<button class="btn p" style="flex:1" data-a="keySave" data-k="${k}">Speichern</button>`,has?`<button class="btn gh" style="color:var(--err)" data-a="keyDel" data-k="${k}">Entfernen</button>`:`<button class="btn" data-a="close">Abbrechen</button>`)}`)}
 function noteSheet(id){const p=byId(id);if(!p)return;sheet(`<div class="sht">Notiz</div><div class="mut" style="margin:4px 0 10px">${esc(p.name)}</div><textarea class="fld" id="nTxt" rows="6">${esc(p.note||'')}</textarea>${btns(`<button class="btn p" style="flex:1" data-a="noteSave" data-k="${id}">Speichern</button>`,`<button class="btn" data-a="close">Abbrechen</button>`)}`)}
@@ -5546,7 +5564,7 @@ document.addEventListener('click',e=>{const el=e.target.closest('[data-a]');if(!
   plusBk:()=>bkStart(),expSave:()=>expSave(),expDel:()=>expDelete(+k),
   budgetEdit:()=>budgetSheet(),
   budgetSave:()=>{const m=gv('bm')||'daily';const v=numOf(fv('bAmt'));const s=S.settings;s.budgetMode=m;if(m==='total')s.budgetTotal=v||null;else s.dailyBudget=v||null;save();closeSheet();render();toast(v?'Budget gespeichert.':'Budget entfernt.')},
-  budgetClear:()=>{const s=S.settings;s.budgetTotal=null;s.dailyBudget=null;save();closeSheet();render()},
+  budgetClear:()=>budClr(),
   fxLoad:()=>{toast('Lade aktuelle Kurse …');loadFx(true).then(()=>{render();toast(S.fx?.ts&&Date.now()-S.fx.ts<60000?'Kurse aktualisiert.':'Kurse nicht erreichbar, es gelten die letzten Werte.')})},
   // Einstellungen und Daten
   startEdit:()=>startSheet(),
@@ -5619,7 +5637,7 @@ function kiSync(){const sc=UI.kiScope;const fi=kiFocusStage();const fs=fi>=0?S.s
 const chkKey=()=>{kiSync();return aiScope()};
 function kiRefresh(done,msg){if(UI.tab==='ki'&&!UI.stack.length&&!sheetOpen()){UI.keepY=true;render()}else if(done)toast(`${esc(msg||'Antwort von Claude ist da.')} <button class="tb" data-a="tab" data-k="ki">Ansehen</button>`,7000)}
 
-function vKI(){const bal=aiBal();const key=!!aiKey();const model=aiModel()==='sonnet'?'Sonnet 5.5':'Haiku 5.5';const {fi,fs}=kiSync();
+function vKI(){const bal=aiBal();const key=!!aiKey();const model=AI_MODELS[aiModel()].name;const {fi,fs}=kiSync();
  const cs=[...new Set(S.stages.filter(s=>!s.gap).map(s=>s.country))];const sc=UI.kiScope;const ck=aiScope();
  let h=head('KI-Assistent',[`Claude · ${model}`,bal?'Guthaben ca. '+bal.usd.toLocaleString('de-DE',{maximumFractionDigits:2})+' $':key?'Guthaben nicht eingetragen':'noch kein Schlüssel'],`<button class="ib" data-a="keyEdit" data-k="ai" aria-label="Claude einstellen">${ic('key',20)}</button>`);
  if(!key)h+=`<div class="card" style="padding:14px;margin-bottom:14px;line-height:1.5">Für die KI braucht die App euren Claude-Schlüssel. Er gilt auch für die heutige App.<div class="act"><button class="btn sm p" data-a="keyEdit" data-k="ai">Schlüssel eintragen</button></div></div>`;
@@ -5989,16 +6007,17 @@ function raTargets(since){const seen=new Set();const fresh=o=>since&&((o.gTs||0)
  const H=[];S.stages.forEach(st=>{const h=st.stay;if(st.gap||!h||!h.name||fresh(h))return;const k=h.name.toLowerCase();if(seen.has(k))return;seen.add(k);const p=byId(st.placeId);H.push({o:h,name:h.name+' (Unterkunft)',where:[h.addr,p?.name,country(st.country).name].filter(Boolean).join(', '),lat:h.ll?.lat,lon:h.ll?.lon,same:S.stages.filter(x=>x.stay&&x.stay!==h&&x.stay.name&&x.stay.name.toLowerCase()===k).map(x=>x.stay)})});
  return P.concat(H)}
 function raLine(){const A=UI.ra;if(!A)return '';return `Bewertungen: ${A.done} von ${A.n} · ${A.found} gefunden${A.usd?' · '+cents(A.usd):''}`}
-async function rateAll(){if(!aiKey())return kiNoKey();if(UI.ra&&UI.ra.run)return toast(raLine());let st=raState();if(!st||st.done)st={start:Date.now(),done:false};try{pjLS.setItem(RA_KEY,JSON.stringify(st))}catch(e){}
+async function rateAll(){if(!aiKey())return kiNoKey();if(UI.ra&&UI.ra.run)return toast(raLine());let st=raState();if(!st||st.done)st={start:Date.now(),done:false};delete st.err;try{pjLS.setItem(RA_KEY,JSON.stringify(st))}catch(e){}
  const T=raTargets(st.start);UI.ra={run:1,n:T.length,done:0,found:0,usd:0,stop:0};const bar=()=>{let b=$('#rabar');if(!b){b=document.createElement('div');b.id='rabar';document.body.appendChild(b)}const A=UI.ra;b.style.width=(A.run&&A.n?Math.max(3,Math.round(A.done/A.n*100)):0)+'%';b.hidden=!A.run};
  const show=()=>{bar();if(UI.stack.length&&UI.stack[UI.stack.length-1].k==='settings'&&!sheetOpen()){UI.keepY=true;render()}};show();if(T.length)toast(`${typeof gpOn==='function'&&gpOn()?'Google Maps':'Claude'} aktualisiert ${T.length} Bewertungen (Fortschritt oben, Details unter Einstellungen). <button class="tb" data-a="raStop">Stopp</button>`,6000);
  for(let k=0;k<T.length;k+=8){const A=UI.ra;if(A.stop)break;const part=T.slice(k,k+8);
   try{const r=await kiRate(part);A.usd+=r.usd||0;part.forEach((t,i)=>{const v=r.out[i];if(v){rateSet(t.o,v);(t.same||[]).forEach(o=>rateSet(o,v));A.found++}else{t.o.gNone=Date.now()}})}
   catch(e){A.err=e.message||String(e);if(/Guthaben|Schlüssel|Websuche/.test(A.err))break}
   A.done=Math.min(A.n,A.done+part.length);save();show()}
- const A=UI.ra;A.run=0;bar();const fin=!A.stop&&!A.err;if(fin){st.done=true;st.ts=Date.now()}try{pjLS.setItem(RA_KEY,JSON.stringify(st))}catch(e){}UI.keepY=true;if(!sheetOpen())render();
+ const A=UI.ra;A.run=0;bar();const fin=!A.stop&&!A.err;if(fin){st.done=true;st.ts=Date.now()}else if(A.err)st.err=1;try{pjLS.setItem(RA_KEY,JSON.stringify(st))}catch(e){}UI.keepY=true;if(!sheetOpen())render();
  toast(A.err?`Bewertungen unterbrochen: ${esc(A.err)} · ${A.found} gefunden`:A.stop?`Angehalten: ${A.done} von ${A.n} geprüft, ${A.found} gefunden${A.usd?' · '+cents(A.usd):''}. Weiter unter Einstellungen.`:`Bewertungen aktualisiert: ${A.found} von ${A.n} gefunden${A.usd?' · '+cents(A.usd):''}.`,8000)}
-function rateAllAuto(){const st=raState();if(st&&st.done)return;if(!aiKey())return;rateAll()}
+// nur eine selbst gestartete und unterbrochene Runde läuft weiter
+function rateAllAuto(){const st=raState();if(!st||st.done||st.err||Date.now()-st.start>864e5||!aiKey())return;rateAll()}
 Object.assign(window.KIA=window.KIA||{},{
  rateAll:()=>rateAll(),raStop:()=>{if(UI.ra)UI.ra.stop=1;toast('Wird nach dem laufenden Paket angehalten …')},
  autoRate:()=>{try{pjLS.setItem('auszeit27_v2autorate',autoRate()?'0':'1')}catch(e){}render();toast(autoRate()?'Bewertungen kommen automatisch über Claude.':'Automatische Bewertungen aus.')},
@@ -6103,7 +6122,7 @@ async function aiConn(i){const c=connEnds(i);const url=`https://12go.asia/en/tra
   if(k==='both'){const v=pjLS.getItem('auszeit27_awsv');return aiCall(Object.assign(base,{system:connSys()+AI_WS_YES,tools:[{type:WS_VERS.includes(v)?v:WS_VERS[0],name:'web_search',max_uses:4},wfTool(5,CONN_DOM)],beta:'web-fetch-2025-09-10'}))}
   return aiCallWeb(base,4)};
  const parse=(r,k)=>{const J=aiJson(r.text);const opts=(Array.isArray(J.options)?J.options:[]).map((x,n)=>Object.assign(connNorm(x),{_i:n})).filter(o=>o.tmin>0||o.durH).slice(0,cnMax(i));if(!opts.length)throw new Error('keine Verbindung gefunden');const bi=Number.isInteger(+J.best)?opts.findIndex(o=>o._i===+J.best):-1;opts.forEach(o=>delete o._i);
-  const W=J.why&&typeof J.why==='object'?J.why:{};return {opts,best:bi>=0?bi:null,bestWhy:bi>=0&&J.best_why&&J.best_why!=='null'?String(J.best_why).slice(0,200):'',why:{fast:String(W.fastest||''),cheap:String(W.cheapest||''),bal:String(W.balanced||'')},chg:J.chg&&J.chg!=='null'?String(J.chg).slice(0,240):'',src:String(J.src||(k==='fetch'?'12go.asia':r.ws?'Websuche':'Schätzung')),url,date:c.date,ts:Date.now(),usd:r.usd,model:r.model,how:k}};
+  const W=J.why&&typeof J.why==='object'?J.why:{};return {opts,best:bi>=0?bi:null,bestWhy:bi>=0&&J.best_why&&J.best_why!=='null'?ttCut(J.best_why,200):'',why:{fast:String(W.fastest||''),cheap:String(W.cheapest||''),bal:String(W.balanced||'')},chg:J.chg&&J.chg!=='null'?ttCut(J.chg,240):'',src:String(J.src||(k==='fetch'?'12go.asia':r.ws?'Websuche':'Schätzung')),url,date:c.date,ts:Date.now(),usd:r.usd,model:r.model,how:k}};
  const pref=pjLS.getItem('auszeit27_aweb')||'';const order=[];if(pref!=='search'&&pref!=='none')order.push('fetch');if(aiWsOn()&&pjLS.getItem('auszeit27_aboth')!=='0')order.push('both');
  const more='\nDie 12Go-Seite unter dieser Adresse lieferte keine konkreten Angebote. Suche per Websuche die passende Seite (12Go mit anderer Schreibweise oder dem nächsten größeren Ort, Rome2Rio, Bookaway, Baolau; für Flüge die Skyscanner-Routenseite), rufe sie ab und schreibe die Angebote ab.';
  let best=null,usd=0,last=null;
@@ -6299,7 +6318,7 @@ Booking-Suche mit Reisedaten: ${hBook(place+', '+cn,st)}`;
   const J2=aiJson(r2.text);const more=(Array.isArray(J2.hotels)?J2.hotels:[]).map(hotNorm).filter(x=>x.name&&!opts.some(o=>o.name.toLowerCase()===x.name.toLowerCase()));extra=Math.min(more.length,6-opts.length);opts=opts.concat(more).slice(0,6);if(!J.note&&J2.note)J.note=J2.note;if(!J.src&&J2.src)J.src=J2.src}catch(e){console.warn('Nachsuche',e)}}
  if(!opts.length)throw new Error('keine passende Unterkunft gefunden');kcostAdd('hotels',mdl,usd);
  {const RL=opts.filter(o=>o.real&&o.pn).map(o=>o.pn).sort((a,b)=>a-b);if(RL.length)opts.forEach(o=>{if(!o.pn){const m=RL[Math.floor(RL.length/2)];o.pn=o.pmin=o.pmax=m;o.psrc='Schätzung (App)';o.appEst=true}})}
- return {opts,note:String(J.note||'').slice(0,200),src:String(J.src||'').slice(0,80),ts:Date.now(),usd,model:mdl,eff,cut,extra,crit:{min:c.min,max:c.max,am:c.am,ty:c.ty,pay:c.pay,rt:c.rt,free:c.free},from:iso(d.from),to:iso(d.to)}}
+ return {opts,note:ttCut(J.note,200),src:String(J.src||'').slice(0,80),ts:Date.now(),usd,model:mdl,eff,cut,extra,crit:{min:c.min,max:c.max,am:c.am,ty:c.ty,pay:c.pay,rt:c.rt,free:c.free},from:iso(d.from),to:iso(d.to)}}
 // Suchknopf während der KI-Suche: Spinner, Laufzeit und geschätzter Fortschritt im Knopf selbst
 const bbPct=(s,tau)=>Math.min(95,Math.round(100*(1-Math.exp(-s/(tau||40)))));
 const bbClk=s=>Math.floor(s/60)+':'+String(Math.floor(s%60)).padStart(2,'0');
@@ -6321,7 +6340,7 @@ async function hotCheck(i,k){if(!aiKey())return kiNoKey();const st=S.stages[i];c
   const rr=num0(J.rating);if(rr){o.rt=rr;o.sc=+J.scale===5?5:10;o.rsrc=String(J.rsrc||o.rsrc).slice(0,20);o.rev=num0(J.reviews)||o.rev}
   if(!P.length&&J.est&&!o.real){const cur=segCur(J.est.cur);const a=num0(J.est.min),b=num0(J.est.max)||a;const ea=a?toEUR(a,cur):null,eb=b?toEUR(b,cur):null;if(ea){o.pmin=Math.round(ea);o.pmax=Math.round(eb||ea);o.pn=Math.round(((ea)+(eb||ea))/2);o.psrc='Schätzung';delete o.appEst}}
   const tried=(Array.isArray(J.tried)?J.tried:[]).map(x=>String(x||'').slice(0,60)).filter(Boolean).slice(0,6).join(' · ');
-  o.chk={ts:Date.now(),usd:r.usd,note:String(J.note||'').slice(0,200),pay:pay.length>0,n:P.length,tried};save()}
+  o.chk={ts:Date.now(),usd:r.usd,note:ttCut(J.note,200),pay:pay.length>0,n:P.length,tried};save()}
  catch(e){UI.hoErr={k:st.id,m:'Claude: '+(e.message||e)}}UI.hoChk=null;hotRefresh()}
 function hpAddSheet(i,k){const st=S.stages[i];const o=st&&st.hsug&&st.hsug.opts[k];if(!o)return;const d=stagesDated()[i];UI.hpAdd={i,k};
  sheet(`<div class="sht">Preis für eure Daten</div><div class="mut" style="margin:4px 0 12px">${esc(o.name)} · ${dl(d.from)} – ${dl(d.to)} · ${paxP()}</div>
@@ -6505,7 +6524,7 @@ Sonstiges: ${c.free||'–'}.`;
  if(opts.length<4){try{const r2=await call(msg+`\nSchon gefunden (nicht wiederholen): ${opts.map(o=>o.name).join('; ')||'–'}.\nErgänze ${Math.max(2,5-opts.length)} weitere passende Ausflüge. Kurz halten.`,3,1);usd+=r2.usd||0;
   const J2=aiJson(r2.text);const more=(Array.isArray(J2.items)?J2.items:[]).map(x=>exNorm(x,days)).filter(x=>x.name&&!opts.some(o=>o.name.toLowerCase()===x.name.toLowerCase()));extra=Math.min(more.length,8-opts.length);opts=opts.concat(more).slice(0,8);if(!J.src&&J2.src)J.src=J2.src}catch(e){console.warn('Nachsuche',e)}}
  if(!opts.length)throw new Error('keine passenden Ausflüge gefunden');kcostAdd('ex',mdl,usd);
- return {opts,note:String(J.note||'').slice(0,200),src:String(J.src||'').slice(0,80),ts:Date.now(),usd,model:mdl,eff,cut,extra,crit:{in:c.in,mob:c.mob,dur:c.dur,rt:c.rt,bud:c.bud,free:c.free},from:iso(d.from),to:iso(d.to)}}
+ return {opts,note:ttCut(J.note,200),src:String(J.src||'').slice(0,80),ts:Date.now(),usd,model:mdl,eff,cut,extra,crit:{in:c.in,mob:c.mob,dur:c.dur,rt:c.rt,bud:c.bud,free:c.free},from:iso(d.from),to:iso(d.to)}}
 async function exRun(i){if(!aiKey())return kiNoKey();const st=S.stages[i];ecSync();const c=ecOf(st);ecSave();UI.exBusy=st.id;UI.exT0=Date.now();UI.exErr=null;UI.critOpen=null;UI.picks['ex:'+st.id]=null;exRefresh();busyTick();
  try{const R=await aiEx(i,c);st.esug=R;save();exRate(i)}catch(e){UI.exErr={k:st.id,m:'Claude: '+(e.message||e)}}UI.exBusy=null;exRefresh()}
 // fehlende Bewertungen nachholen, bevor übernommen wird
@@ -6596,7 +6615,7 @@ Checkliste:\n${L.map(x=>`- ${x.id} [${x.g}] ${x.t}${x.h?' | Hinweis: '+x.h:''}${
   const items=(Array.isArray(J.items)?J.items:[]).map(u=>{u=u||{};const st=['ok','changed','obsolete','new'].includes(u.st)?u.st:'ok';const t=u.t?String(u.t).slice(0,200):'';let id=u.id&&ids.has(u.id)?u.id:null;if(!id&&st!=='new')return null;if(st==='new'){if(!t)return null;id='lv_'+c+'_'+hsh(plNorm(t))}
    return {id,st:id&&ids.has(id)?(st==='new'?'changed':st):'new',g:u.g?String(u.g).slice(0,20):'',t,h:u.h&&u.h!=='null'?String(u.h).slice(0,400):null,l:u.l&&/^https?:\/\//.test(u.l)?String(u.l).slice(0,300):null,due:typeof u.due==='number'?Math.round(u.due):null,a:u.art==='aufgabe'?'a':u.art==='regel'?'r':undefined}}).filter(Boolean);
   const v=J.visa&&typeof J.visa==='object'&&num0(J.visa.days)?{days:Math.round(num0(J.visa.days)),label:String(J.visa.label||'').slice(0,30)}:null;
-  S.chkLive=S.chkLive||{};const n=items.filter(u=>u.st!=='ok').length;S.chkLive[c]={ts:Date.now(),items,visa:v,note:String(J.note||'').slice(0,300),src:String(J.src||'').slice(0,100),usd:r.usd,n};save();
+  S.chkLive=S.chkLive||{};const n=items.filter(u=>u.st!=='ok').length;S.chkLive[c]={ts:Date.now(),items,visa:v,note:ttCut(J.note,300),src:String(J.src||'').slice(0,100),usd:r.usd,n};save();
   if(!quiet||n)toast(`Einreise ${esc(country(c).name)} geprüft: ${n?n+' Änderung'+(n>1?'en':''):'alles aktuell'}.`,4000)}
  catch(e){if(!quiet)toast('Einreise-Prüfung: '+esc(e.message||e))}UI.entBusy.delete(c);entRefresh()}
 function entRefresh(){const t=UI.stack[UI.stack.length-1];if(sheetOpen())return;if((t&&t.k==='chk')||(UI.tab==='route'&&!UI.stack.length)){UI.keepY=true;render()}}
@@ -6985,7 +7004,7 @@ async function disRun(manual){if(DIS_RUN)return;const P=disPref();if(!aiKey()){i
  try{const r=await aiCallWeb({system:AI_DIS_SYS,max:2500,timeout:120000,messages:[{role:'user',content:msg}]},5);const J=aiJson(r.text);const refs=new Map(T.map(t=>[t.ref,t]));const prev=new Set(((S.dis&&S.dis.items)||[]).map(x=>x.id));
   const items=(Array.isArray(J.items)?J.items:[]).map(u=>{u=u||{};const t=refs.get(u.ref)||T[0];const lv=['info','warn','crit'].includes(u.level)?u.level:'info';const title=String(u.title||'').slice(0,80);if(!title)return null;
    return {id:hsh(t.ref+'|'+plNorm(title)),ref:t.ref,level:lv,title,text:String(u.text||'').slice(0,400),src:String(u.src||'').slice(0,80),url:u.url&&/^https?:\/\//.test(u.url)?String(u.url).slice(0,300):null,date:t.date,lab:t.lab}}).filter(Boolean);
-  const keep=((S.dis&&S.dis.items)||[]).filter(x=>x.ref&&x.ref.startsWith('C:'));S.dis={ts:Date.now(),refs:T.map(t=>t.ref),items:keep.concat(items),note:String(J.note||'').slice(0,240),usd:r.usd};save();
+  const keep=((S.dis&&S.dis.items)||[]).filter(x=>x.ref&&x.ref.startsWith('C:'));S.dis={ts:Date.now(),refs:T.map(t=>t.ref),items:keep.concat(items),note:ttCut(J.note,240),usd:r.usd};save();
   const fresh=items.filter(x=>x.level!=='info'&&!prev.has(x.id));
   if(fresh.length)toast(`${ic('alert',14,2.2)} Reisehinweis: ${esc(fresh[0].title)}${fresh.length>1?` (+${fresh.length-1})`:''} <button class="tb" data-a="disOpen" data-k="${fresh[0].id}">Ansehen</button>`,9000);
   else if(manual)toast(items.length?`${items.length} Hinweis${items.length>1?'e':''} gefunden.`:'Keine Störungen gefunden.')}
@@ -7317,7 +7336,7 @@ Ausflüge (Gesamtpreis schätzen):\n${all.filter(x=>x.k==='a'&&x.fix==null&&CA_K
   (J.x||[]).forEach(o=>{if(o&&ids('a').has(String(o.id))&&Array.isArray(o.p)&&o.p.length>=3){const v=o.p.slice(0,3).map(z=>Math.max(0,Math.round(+z||0))).sort((p,q)=>p-q);X[o.id]=v;qq(o.id,o)}});
   const now=Date.now();const DMN=dmParseKi(J.c,cs,now);const prevDM=(S.cost&&S.cost.dm)||{};
   if(![J.c,J.h,J.l,J.x].some(Array.isArray))throw new Error('keine Preise geliefert');
-  S.cost={as,ts:now,sv:2,usd:r.usd,xp:(S.cost&&S.cost.xp)||undefined,c:C,dm:Object.assign({},prevDM,DMN),h:H,l:Lg,x:X,q:Q,note:String(J.note||'').slice(0,400),src:String(J.src||'').slice(0,160)};save();
+  S.cost={as,ts:now,sv:2,usd:r.usd,xp:(S.cost&&S.cost.xp)||undefined,c:C,dm:Object.assign({},prevDM,DMN),h:H,l:Lg,x:X,q:Q,note:ttCut(J.note,400),src:String(J.src||'').slice(0,160)};save();
   }
  catch(e){UI.caErr=e;UI.caBusy=null;clearInterval(CA_TICK);caUi();return}
  UI.caBusy.done=true;document.querySelectorAll('.caprog .caprogb i').forEach(e=>e.style.width='100%');document.querySelectorAll('.caprog .caprogt').forEach(e=>e.textContent='Fertig');
@@ -7541,7 +7560,7 @@ const AI_EFF={search:{haiku:'high',sonnet:'medium'},light:{haiku:'low',sonnet:'l
 const AI_TASKS=[[AI_HOTEL_SYS,'search'],[AI_HCHK_SYS,'search'],[AI_EX_SYS,'search'],[AI_CONN_SYS,'search'],[AI_COST_SYS,'search'],[AI_ENTRY_SYS,'search'],[AI_PR_SYS,'search'],[AI_PR2_SYS,'search'],[AI_RT_SYS,'light'],[AI_INFO_SYS,'light']].map(([p,t])=>[String(p).slice(0,60),t]);
 function aiTaskOf(o){if(o&&o.task)return o.task;const s=String((o&&o.system)||'');const f=AI_TASKS.find(([p])=>s.startsWith(p));return f?f[1]:'std'}
 function aiEffort(o,M){if(o&&o.effort===false)return null;if(o&&o.effort)return o.effort;const k=Object.keys(AI_MODELS).find(x=>AI_MODELS[x]===M)||'haiku';return (AI_EFF[aiTaskOf(o)]||AI_EFF.std)[k]||'medium'}
-// Sonnet 5.5 antwortet ohne Nachdenken vorab mit „between_tools“, Haiku mit „disabled“
+// Nur Sonnet 5.5 kennt „between_tools“, Haiku antwortet mit „disabled“ ohne Nachdenken. Sonnet 5.6 siehe unten bei aiNoThink
 function aiNoThink(M){return /sonnet/i.test(M.id||'')?{type:'between_tools'}:{type:'disabled'}}
 const aiEffName=e=>({low:'low',medium:'medium',high:'high'})[e]||e;
 try{pjLS.removeItem('auszeit27_athink')}catch(e){}
@@ -7762,7 +7781,7 @@ const GP_C=new Map();const GP_DN=['Mo','Di','Mi','Do','Fr','Sa','So'];
 function gpOh(r,st){if(!r&&!st)return null;const w=(r&&Array.isArray(r.weekdayDescriptions)?r.weekdayDescriptions:[]).slice(0,7).map(s=>String(s||'').replace(/^[^:]+:\s*/,'').replace(/ | /g,' ').trim().slice(0,60));return {w:w.length===7?w:[],st:st&&st!=='OPERATIONAL'?String(st):'',ts:Date.now(),src:'Google Maps'}}
 function gpMap(g){if(!g)return null;return {gid:String(g.id||''),name:g.displayName&&g.displayName.text||'',rating:g.rating!=null?Math.round(g.rating*10)/10:null,count:g.userRatingCount??null,oh:gpOh(g.regularOpeningHours,g.businessStatus),uri:g.googleMapsUri||'',web:g.websiteUri||'',tel:g.internationalPhoneNumber||'',ll:g.location?{lat:g.location.latitude,lon:g.location.longitude}:null}}
 async function gpFetch(url,opt){const key=gplKey();if(!key)throw new Error('Kein Google-Schlüssel');if(gplBlocked())throw new Error(`Google-Tageslimit erreicht (${gplMax()} Abfragen)`);
- const ac=new AbortController();const tm=setTimeout(()=>ac.abort(),12000);try{const r=await fetch(url,Object.assign({signal:ac.signal},opt,{headers:Object.assign({'X-Goog-Api-Key':key},opt.headers||{})}));gplCount();const j=await r.json().catch(()=>({}));if(!r.ok)throw new Error(j&&j.error&&j.error.message||('HTTP '+r.status));return j}
+ const ac=new AbortController();const tm=setTimeout(()=>ac.abort(),12000);try{const r=await fetch(url,Object.assign({signal:ac.signal},opt,{headers:Object.assign({'X-Goog-Api-Key':key},opt.headers||{})}));gplCount();const j=await r.json().catch(()=>({}));if(!r.ok)throw new Error(j&&j.error&&j.error.message?erGg(j.error.message):erHt(r.status));return j}
  catch(e){if(e.name==='AbortError')throw new Error('Google antwortet nicht');throw e}finally{clearTimeout(tm)}}
 // Suche nach Name (nahe den Koordinaten); nur sicherer Treffer zählt
 async function gpLookup(name,c,where){const nm=String(name||'').replace(/ \(Unterkunft\)$/,'').trim();const q=c?nm:[nm,where].filter(Boolean).join(', ');const ck=q.toLowerCase()+'|'+(c?(+c.lat).toFixed(2)+','+(+c.lon).toFixed(2):'');if(GP_C.has(ck))return GP_C.get(ck);
@@ -8255,7 +8274,7 @@ function grpTxt(raw,dec){raw=String(raw==null?'':raw);let neg=/^\s*[-−]/.test(
 function grpIn(v){if(v==null||v==='')return '';if(typeof v==='number')return isFinite(v)?v.toLocaleString('de-DE',{maximumFractionDigits:2}):'';const s=String(v).trim();
  if(!/^[-−]?[\d.,\s]+$/.test(s))return s;const n=numOf(s);if(n==null)return s;const neg=/^[-−]/.test(s);return (neg?'-':'')+Math.abs(n).toLocaleString('de-DE',{maximumFractionDigits:4})}
 document.addEventListener('input',e=>{const el=e.target;if(!el||el.tagName!=='INPUT'||el.getAttribute('inputmode')!=='decimal'||el.dataset.raw)return;
- let v=el.value;const pos=el.selectionStart==null?v.length:el.selectionStart;
+ let v=el.value;if(/Paste|Drop|Replacement/.test(e.inputType||'')){const n=numOf(v);if(n!=null){el.value=grpIn(n);return}}const pos=el.selectionStart==null?v.length:el.selectionStart;
  // Punkt oder Komma getippt → Dezimalkomma (Tausenderpunkte setzt die App selbst)
  let before=v.slice(0,pos),after=v.slice(pos);if(e.inputType==='insertText'&&(e.data==='.'||e.data===',')&&before.endsWith(e.data)){before=before.slice(0,-1).replace(/,/g,'')+',';after=after.replace(/,/g,'')}
  else if(/\.$/.test(before)&&!/,/.test(v)&&(!e.inputType||e.inputType==='insertCompositionText')){before=before.slice(0,-1)+','}
@@ -9027,11 +9046,11 @@ function filmDraw(g,W,H,x,p,C){const port=H>W;const F=filmCfg();const g3=C.g3&&f
   g.font=`500 ${Math.round(s*0.04)}px Inter,system-ui,sans-serif`;g.fillStyle='rgba(255,255,255,.85)';g.fillText(`${dl(x.from)} – ${dl(x.to)} · ${x.n} ${x.n===1?'Nacht':'Nächte'}`,W/2,H*0.4+s*0.27);
   g.fillStyle='rgba(255,255,255,.65)';g.fillText(`Kapitel ${x.ci+1} von ${x.cn}`,W/2,H*0.4+s*0.34);g.textAlign='left';if(tbm)fTitlePhoto(g,W,H,x,p0*x.dur,tbm);return}
  if(x.t==='map'&&g3&&f3Map(g,W,H,x,p,C)){fMapTxt(g,W,H,x,C,C.v3[x.c].has);return}
- if(x.t==='end'&&g3&&f3End(g,W,H,x,p,C)){if(fGHas(C))fAttr(g,W,H);const ds=C.P.ds;const N=Math.round((ds[ds.length-1].to-ds[0].from)/864e5);fCaption(g,W,H,pjNm(),`${N} Tage · ${C.P.all.length} Länder · ${ds.length} Etappen`);return}
+ if(x.t==='end'&&g3&&f3End(g,W,H,x,p,C)){if(fGHas(C))fAttr(g,W,H);const ds=C.P.ds;const N=Math.round((ds[ds.length-1].to-ds[0].from)/864e5)+1;fCaption(g,W,H,pjNm(),`${N} Tage · ${C.P.all.length} Länder · ${ds.length} Etappen`);return}
  if(x.t==='map'){if(f2Map(g,W,H,x,p,C))fMapTxt(g,W,H,x,C,true);return}
  if(x.t==='end'){const V=C.views._end;if(!V)return;const sc=1+0.04*p;g.save();g.translate(W/2,H/2);g.scale(sc,sc);g.translate(-W/2,-H/2);g.drawImage(V.bg,0,0);
   const R=C.route.map(i=>stageLL(i));fRoute(g,V,R,R.length-1,1,null,C.rm);g.restore();
-  fAttr(g,W,H);const ds=C.P.ds;const N=Math.round((ds[ds.length-1].to-ds[0].from)/864e5);fCaption(g,W,H,pjNm(),`${N} Tage · ${C.P.all.length} Länder · ${ds.length} Etappen`);return}
+  fAttr(g,W,H);const ds=C.P.ds;const N=Math.round((ds[ds.length-1].to-ds[0].from)/864e5)+1;fCaption(g,W,H,pjNm(),`${N} Tage · ${C.P.all.length} Länder · ${ds.length} Etappen`);return}
  const bgm=F.bgm&&g3&&x.fromCam&&/^(img|vid|col)$/.test(x.t)&&(x.t==='vid'&&!x.outro?fBgStill(g,W,H,x,C):f3BgDraw(g,W,H,x,p,C));
  if(x.t==='col'){fCollage(g,W,H,x,p,C,bgm);if(F.cap){fChip(g,W,x.chip,W*0.05,H*0.05);fCaption(g,W,H,x.cap,x.sub)}else fTxOnly(g,W,H);return}
  if(x.t==='img'){const pr=C.BM[x.m.id];const bm=pr&&pr.__v||null;
@@ -11585,7 +11604,7 @@ vOrte=function(){for(const k in OSEL_G)delete OSEL_G[k];const all=S.places.filte
 function c7Data(){const sc=UI.gSc||'all';const T=G_T.map(([t,l],n)=>{const M=g5Model(t);const S5=g5Sum(M,sc);return {t,l,n,M,S5,R:S5.R,P:S5.P}});return {sc,T,cur:T[CA_I[UI.caT||'mid']??1]}}
 function c7Mix(X){const L=X.S5.L.filter(x=>x.st==='pr');const m={geplant:0,KI:0,Methode:0,App:0};L.forEach(x=>{m[dmMx(x.src)]+=x.v});return m}
 function c7Ki(){const A=S.cost||{};if(UI.caBusy||UI.caChain)return `<div class="g5ki busy">${caBusyH()}</div>`;
- return `<div class="g5ki"><span class="kif">${ic('spark',10,2.4)}KI</span><span class="sp c7kt">${A.ts?`Schätzung vom ${esc(fmtD(new Date(A.ts)))}${typeof caKiTxt==='function'?caKiTxt():''}`:'Noch keine KI-Schätzung'}${A.src?`<span class="c7src">Quellen: ${esc(String(A.src).slice(0,90))}</span>`:''}</span>${kioBtnH(A.ts?'Aktualisieren':'Mit KI schätzen','data-a="caSetup"')}</div>`}
+ return `<div class="g5ki"><span class="kif">${ic('spark',10,2.4)}KI</span><span class="sp c7kt">${A.ts?`Schätzung vom ${esc(fmtD(new Date(A.ts)))}${typeof caKiTxt==='function'?caKiTxt():''}`:'Noch keine KI-Schätzung'}${A.src?`<span class="c7src">Quellen: ${esc(ttCut(A.src,90))}</span>`:''}</span>${kioBtnH(A.ts?'Aktualisieren':'Mit KI schätzen','data-a="caSetup"')}</div>`}
 function c7Note(){const A=S.cost||{};if(!A.note)return '';const op=!!UI.c7note;return `<button class="c7note${op?' op':''}" data-a="c7Note"><span class="c7nt">${esc(A.note)}</span><span class="c7more">${op?'weniger':'mehr lesen'}</span></button>`}
 function c7Comp(X){const S5=X.S5,R=X.R;const L=S5.L.filter(x=>x.st==='pr');const as=caAs();
  const rows=Object.keys(G5_CAT).map(k=>{const Y=L.filter(x=>x.k===k);const v=Y.reduce((a,x)=>a+x.v,0);let av='';
@@ -13365,7 +13384,7 @@ function entBoxes(c){const en=entryOf(c);const v=visaOf(c);const V=S.chkLive&&S.
  const rows=[en?sgGr('Einreise',`${dl(en.date)}${en.place?' · '+esc(en.place.name):''}`,`data-a="stDates" data-k="${ds[0]?ds[0].i:0}"`):'',
   days?apInfoKV('Aufenthalt',`${days} Tage${v?` · ${esc(tdVisa(v))}`:''}`):'',
   apInfoKV('KI-Prüfung',busy?'<span class="spin"></span> prüft gerade …':V?`geprüft ${fmtD(new Date(V.ts))}${V.n?` · ${V.n} Änderung${V.n>1?'en':''}`:' · aktuell'}`:'noch nicht mit aktuellen Quellen geprüft'),
-  V&&V.note?apInfo(esc(V.note)):'',!aiKey()?apInfo('Für die KI-Prüfung einen Claude-Schlüssel in den Einstellungen eintragen.'):''];
+  V&&V.note?apInfo(esc(kzEnd(V.note,295))):'',!aiKey()?apInfo('Für die KI-Prüfung einen Claude-Schlüssel in den Einstellungen eintragen.'):''];
  return apBox('Einreise',rows)}
 const apInfoKV=(k,v)=>`<div class="sggr apkv"><span class="k">${k}</span><span class="v">${v}</span></div>`;
 rqBack=(b0=>function(i,k){if(k!=='e')return b0.apply(this,arguments);const I=rqInfo(i);const st=I.st;const c=st.country;const L=chkList(c);const dn=L.filter(x=>S.chk&&S.chk[x.id]).length;const V=S.chkLive&&S.chkLive[c];const busy=UI.entBusy&&UI.entBusy.has(c);
@@ -13463,7 +13482,7 @@ filmDraw=(f0=>function(g,W,H,x,p,C){
    // solange die 2D-Karten laden: Etappe trotzdem mit Name und Daten zeigen
    if(x.t==='map'&&!(C.views&&C.views[x.c])){fDarkBg(g,W,H);try{fMapTxt(g,W,H,x,C,false)}catch(e){}return}
    if(x.t==='tr'&&!x.ex&&!x.hm&&!(C.v2t&&C.v2t[x.i])){fDarkBg(g,W,H);try{fTrTxt(g,W,H,x,C,false)}catch(e){}return}
-   if(x.t==='end'&&!(C.views&&C.views._end)){fDarkBg(g,W,H);const ds=C.P.ds;const N=Math.round((ds[ds.length-1].to-ds[0].from)/864e5);fCaption(g,W,H,pjNm(),`${N} Tage · ${C.P.all.length} Länder · ${ds.length} Etappen`);return}}}
+   if(x.t==='end'&&!(C.views&&C.views._end)){fDarkBg(g,W,H);const ds=C.P.ds;const N=Math.round((ds[ds.length-1].to-ds[0].from)/864e5)+1;fCaption(g,W,H,pjNm(),`${N} Tage · ${C.P.all.length} Länder · ${ds.length} Etappen`);return}}}
  return f0.apply(this,arguments)})(filmDraw);
 filmRun=(f0=>async function(rec){if(UI.film&&UI.film.run)return f0.apply(this,arguments);FILM_DIAG.glLost=0;FILM_DIAG.glRec=0;FILM_DIAG.ferr=0;const r=await f0.apply(this,arguments);
  if(FILM_DIAG.glLost)setTimeout(()=>toast(`Hinweis: Das Handy hat die 3D-Karte während des Films ${FILM_DIAG.glLost===1?'einmal':FILM_DIAG.glLost+'-mal'} zurückgesetzt (wenig Grafikspeicher). ${FILM_DIAG.glRec?'Sie wurde neu aufgebaut, der Film lief weiter.':'Der Rest lief als 2D-Karte.'}`,7000),rec?5200:300);
@@ -13476,7 +13495,7 @@ function exCurFix(o,c){if(!o||!o.raw||o.per==='free'||o.pp==null)return false;co
  const L=[...new Set([curDefault(c),curOfC(c),c==='KH'?'KHR':null].filter(x=>x&&x!=='EUR'))];
  for(const k of L){const ea=toEUR(a,k),eb=toEUR(b||a,k);if(ea==null||eb==null)continue;const pp=Math.round((ea+eb)/2);if(pp>=1&&pp<=400){o.raw=[a,b,k];o.pp=pp;o.two=o.per==='group'?pp:pp*2;o.curFix=1;return true}}return false}
 aiEx=(f0=>async function(i){const R=await f0.apply(this,arguments);const c=S.stages[i]&&S.stages[i].country;try{(R.opts||[]).forEach(o=>exCurFix(o,c))}catch(e){}return R})(aiEx);
-function exCurMigrate(){let n=0;try{(S.stages||[]).forEach(st=>{const R=st.esug;if(!R||!Array.isArray(R.opts))return;R.opts.forEach(o=>{const old=exPrice(o),oldP=o.pp;if(!exCurFix(o,st.country))return;n++;
+function exCurMigrate(){let n=0;if(!S)return 0;try{(S.stages||[]).forEach(st=>{const R=st.esug;if(!R||!Array.isArray(R.opts))return;R.opts.forEach(o=>{const old=exPrice(o),oldP=o.pp;if(!exCurFix(o,st.country))return;n++;
    // übernommene Ausflüge tragen den Preis in der Notiz – dort mit ersetzen
    const nw=exPrice(o);S.places.forEach(p=>{if(p.name===o.name&&typeof p.note==='string'&&p.note.includes(old)){p.note=p.note.replace(old,nw);if(oldP!=null)p.note=p.note.replace(`≈ ${eur(oldP)} p. P.`,`≈ ${eur(o.pp)} p. P.`)}})})});if(n)save()}catch(e){console.warn('exCurMigrate',e)}return n}
 setTimeout(exCurMigrate,0);
@@ -13520,7 +13539,7 @@ function plStd(id){const p=byId(id);const sh=$('#sheet');if(!p||!sh||!sheetOpen(
  const st=pState(p);const k=exStageIdx(p);const ex=st==='Eingeplant'&&k>=0;
  // Kopf: Kachel + Titel + eine Zeile
  const meta=ex?['Ausflug',`${stageNo()[S.stages[k].id]} ${esc(pname(S.stages[k]))}`,p.planned?dl(pd(p.planned)):'ohne Tag']:st==='Etappe'?['Etappe',cname(p.country)]:['Idee',cname(p.country)];
- const m0=t0.nextElementSibling;if(m0&&m0.classList.contains('mut'))m0.remove();
+ const m0=hd.querySelector(':scope>.mut')||t0.nextElementSibling;if(m0&&m0.classList.contains('mut'))m0.remove();
  const H=document.createElement('div');H.innerHTML=apPgh(st==='Etappe'?'route':'pin',esc(p.name),meta,ex?'ex':'');const ph=H.firstElementChild;ph.classList.add('shpg');ph.setAttribute('data-shh','1');ph.querySelector('.t').classList.add('sht');t0.replaceWith(ph);
  const bar=hd.querySelector('.shbar2');if(bar&&!bar.querySelector('[data-a=plMenu]')){const x=bar.querySelector('.pgx');const b=document.createElement('button');b.className='pgx shmb';b.dataset.a='plMenu';b.dataset.k=id;b.setAttribute('aria-label','Weitere Aktionen');b.innerHTML=ic('more',18,2.2);if(x)x.before(b);else bar.appendChild(b)}
  // Funktionskarte
@@ -15390,7 +15409,7 @@ async function rcAi(i,c){const st=S.stages[i];const d=stagesDated()[i];const pla
   let J;try{J=aiJson(r.text)}catch(e){J={items:[],_cut:1}}const seen=new Set();
   const opts=(Array.isArray(J.items)?J.items:[]).map(x=>{const k=+x.i;if(!(k>=0&&k<K.L.length)||seen.has(k))return null;seen.add(k);const o=Object.assign({},K.L[k]);o.cu=String(x.cu||'').slice(0,30);o.cat=RC_CAT.includes(x.cat)?x.cat:rsCat(o.types);o.why=String(x.why||'').slice(0,240);o.tip=x.tip&&x.tip!=='null'?String(x.tip).slice(0,200):'';o.ki=1;return o}).filter(Boolean).slice(0,6);
   if(!opts.length)throw new Error('Claude hat keine passenden Lokale gewählt.');kcostAdd('rs',mdl,r.usd||0);
-  return {opts,note:String(J.note||'').slice(0,200),src:`Google Maps ${K.L.length} Lokale · Auswahl Claude`,ts:Date.now(),usd:r.usd||0,model:mdl,eff:r.eff||null,cut:!!J._cut,crit:JSON.parse(JSON.stringify(c)),from:iso(d.from),to:iso(d.to),g:1}}
+  return {opts,note:ttCut(J.note,200),src:`Google Maps ${K.L.length} Lokale · Auswahl Claude`,ts:Date.now(),usd:r.usd||0,model:mdl,eff:r.eff||null,cut:!!J._cut,crit:JSON.parse(JSON.stringify(c)),from:iso(d.from),to:iso(d.to),g:1}}
  // ohne Google-Schlüssel: Claude mit Websuche
  const msg=`Etappe: ${place} (${country(st.country).name}), ${iso(d.from)} bis ${iso(d.to)}${st.stay&&st.stay.name?`, Unterkunft: ${st.stay.name}`:''}${base?` (Lage ${base.lat.toFixed(4)}, ${base.lon.toFixed(4)})`:''}.\nWünsche: ${rcPre(c)}. Bewertung Google mindestens: ${c.rt?String(c.rt).replace('.',','):'egal'}. Mindestens ${c.rn||0} Bewertungen. Entfernung zur Unterkunft höchstens ${c.di||2} km.\nSchon gemerkt (nicht wiederholen): ${have.length?have.join('; '):'nichts'}.`;
  let r;try{r=await aiCallWeb({system:AI_RS_WEB,max:6000,timeout:170000,model:mdl,messages:[{role:'user',content:msg}]},6)}catch(e){e.claude=1;throw e}
@@ -15398,7 +15417,7 @@ async function rcAi(i,c){const st=S.stages[i];const d=stagesDated()[i];const pla
  const opts=(Array.isArray(J.items)?J.items:[]).map(x=>({name:String(x.name||'').slice(0,90),cu:String(x.cu||'').slice(0,30),cat:RC_CAT.includes(x.cat)?x.cat:'Restaurant',lat:num(x.lat),lon:num(x.lon),gR:num(x.g_rating)!=null&&+x.g_rating<=5?Math.round(+x.g_rating*10)/10:null,gN:num(x.g_count),pl:num(x.price)&&+x.price>=1&&+x.price<=4?Math.round(+x.price):null,hrs:x.hours&&x.hours!=='null'?String(x.hours).slice(0,60):'',why:String(x.why||'').slice(0,240),tip:x.tip&&x.tip!=='null'?String(x.tip).slice(0,200):'',ki:1,
   ta:num(x.ta_rating)!=null&&+x.ta_rating>=1&&+x.ta_rating<=5?{r:Math.round(+x.ta_rating*10)/10,n:num(x.ta_count),rank:x.ta_rank&&x.ta_rank!=='null'?String(x.ta_rank).slice(0,80):'',url:typeof x.ta_url==='string'&&/tripadvisor\./i.test(x.ta_url)?x.ta_url.slice(0,300):'',src:'ki',ts:Date.now()}:null})).filter(o=>o.name).slice(0,6);
  if(!opts.length)throw new Error('Claude hat keine passenden Lokale gefunden.');kcostAdd('rs',mdl,r.usd||0);
- return {opts,note:String(J.note||'').slice(0,200),src:String(J.src||'Websuche').slice(0,60),ts:Date.now(),usd:r.usd||0,model:mdl,eff:r.eff||null,cut:!!J._cut,crit:JSON.parse(JSON.stringify(c)),from:iso(d.from),to:iso(d.to)}}
+ return {opts,note:ttCut(J.note,200),src:String(J.src||'Websuche').slice(0,60),ts:Date.now(),usd:r.usd||0,model:mdl,eff:r.eff||null,cut:!!J._cut,crit:JSON.parse(JSON.stringify(c)),from:iso(d.from),to:iso(d.to)}}
 // Tripadvisor für die Vorschläge nachholen (Schlüssel bzw. Claude)
 async function rcTa(i){const st=S.stages[i];const R=st&&st.rsug;if(!R||!R.opts)return;const L=R.opts.filter(o=>o.ta==null);if(!L.length||(!taKey()&&!aiKey()))return;const place=rsPlace(i);
  L.forEach(o=>UI.rsTaBusy.add(o.gid||o.name));rsPgRefresh();
@@ -15966,7 +15985,7 @@ function wzBody(P,x){const k=x.k;
  if(x.key){const K=WZ_KEY[k];const has=x.cfg();const c=(UI.wzChk||{})[k];let b=`<div class="mut wztx">${K.txt}</div>`;
   b+=`<div class="wzkey"><label class="fl0"><span>${K.lab}</span><input class="fld" id="wzKey" data-k="${k}" type="password" placeholder="${has?'gespeichert':'hier einfügen'}" autocomplete="off" autocapitalize="off" spellcheck="false"></label><button class="btn" data-a="wzPaste" data-k="${k}">Einfügen</button></div>`;
   b+=`<div class="wzres">${c&&c.run?`<span class="spin"></span>Prüfe den Schlüssel …`:c&&c.ok?`<span class="ok">${ic('check',16,2.6)}${esc(c.m)}</span>`:c&&c.ok===0?`<span class="${c.net?'warn':'err'}">${ic(c.net?'clock':'alert',16,2.2)}${esc(c.m)}</span><button class="btn sm gh" data-a="wzCheck" data-k="${k}">Erneut prüfen</button>`:has?`<span class="ok">${ic('check',16,2.6)}Gespeichert</span><button class="btn sm gh" data-a="wzCheck" data-k="${k}">Prüfen</button>`:''}${c&&c.warn?`<div class="small" style="color:var(--warn);width:100%">${esc(c.warn)}</div>`:''}</div>`;
-  if(k==='ai'){const m=aiModel();b+=`<div class="lab" style="margin:16px 2px 6px">Modell</div><div class="seg">${[['haiku','Haiku 5.5 · günstig'],['sonnet','Sonnet 5.5 · genauer']].map(([v,l])=>`<button class="${m===v?'on':''}" data-a="wzModel" data-k="${v}">${l}</button>`).join('')}</div>`}
+  if(k==='ai'){const m=aiModel();b+=`<div class="lab" style="margin:16px 2px 6px">Modell</div><div class="seg">${[['haiku',AI_MODELS.haiku.name+' · günstig'],['sonnet',AI_MODELS.sonnet.name+' · genauer']].map(([v,l])=>`<button class="${m===v?'on':''}" data-a="wzModel" data-k="${v}">${l}</button>`).join('')}</div>`}
   b+=`<div class="card" style="margin-top:14px"><a class="row" href="${K.url}" target="_blank" rel="noopener" style="text-decoration:none;color:inherit"><div class="ic0" style="color:var(--ki)">${ic('key',17)}</div><div class="sp"><div class="tt">Schlüssel holen</div><div class="ss wrap" style="margin-top:2px">${K.urlT}</div></div><span class="chev">${ic('link',15)}</span></a></div>`;
   return b+`<div class="wznote">${ic('lock',14,2)}<span>Bleibt auf diesem Gerät und kommt nicht in Abgleich oder Sicherungsdatei. Auf ein weiteres eigenes Gerät geht er nur mit, wenn du ihn beim Verbinden per QR-Code mitgibst.</span></div>`}
  if(k==='gs'){const on=gsOn();return `<div class="mut wztx">${on?`Verbunden${adSt().role==='u'&&adSt().by?` über die Einladung von „${esc(adSt().by)}“`:''}. Reise, Belege, Fotos und Chats sind auf allen Geräten gleich. Hier ist nichts zu tun.`:'Nur nötig, wenn ihr die Reise auf mehreren Geräten nutzt. Am einfachsten mit einer Einladung von einem Gerät, das schon verbunden ist. Ohne Abgleich bleibt alles nur auf diesem Gerät.'}</div>`+wzSecH(P,'Abgleich',false)+wzSecH(P,'Geräte',true)}
@@ -16046,7 +16065,7 @@ const zkOn=()=>navigator.onLine!==false;
 const ZK_BUSY=new Set();
 async function zkEnsure(l,why){if(!l)return;const miss=zkMissing(l);if(!miss.length||ZK_BUSY.has(l)||!aiKey()||!zkOn())return;ZK_BUSY.add(l);
  const name=(Object.values(ZK_LANG).find(x=>x[0]===l)||[l,l])[1];
- try{const r=await aiCall({model:'sonnet',max:1600,timeout:60000,system:`Du übersetzt kurze Sätze für deutsche Reisende in die Sprache ${name} (Sprachcode ${l}), in der Schrift, die man dort im Alltag liest. Höflich und natürlich – so, wie man es einem Taxifahrer, Passanten oder Helfer zeigt. Keine Umschrift, keine Erklärungen. Antworte nur mit JSON: {"Schlüssel":"Übersetzung", …}.`,messages:[{role:'user',content:JSON.stringify(Object.fromEntries(miss.map(k=>[k,ZK_DE[k]])))}]});
+ try{const r=await aiCall({model:'sonnet0',max:1600,timeout:60000,system:`Du übersetzt kurze Sätze für deutsche Reisende in die Sprache ${name} (Sprachcode ${l}), in der Schrift, die man dort im Alltag liest. Höflich und natürlich – so, wie man es einem Taxifahrer, Passanten oder Helfer zeigt. Keine Umschrift, keine Erklärungen. Antworte nur mit JSON: {"Schlüssel":"Übersetzung", …}.`,messages:[{role:'user',content:JSON.stringify(Object.fromEntries(miss.map(k=>[k,ZK_DE[k]])))}]});
   const j=aiJson(r.text);S.zk=S.zk||{};const cur=S.zk[l]||{ph:{}};miss.forEach(k=>{if(typeof j[k]==='string'&&j[k].trim())cur.ph[k]=j[k].trim()});cur.ts=Date.now();S.zk[l]=cur;save()}
  catch(e){console.warn('Zeige-Karte',e);if(why==='open')UI.zkErr=String(e.message||e)}finally{ZK_BUSY.delete(l)}
  if(UI.zk&&UI.zk.lang===l)zkRender()}
@@ -16330,7 +16349,7 @@ async function omManNet(){const r=await fetch(OM_BASE+'maps.json?t='+Date.now(),
 async function omLib(){if(window.protomapsL&&window.pmtiles)return true;try{const c=await caches.open(OM_C);for(const p of OM_LIBS){const m=await c.match(OM_BASE+p);if(!m)return false;const s=document.createElement('script');s.textContent=await m.text();document.head.appendChild(s)}}catch(e){console.warn('Kartenbausteine',e);return false}return !!(window.protomapsL&&window.pmtiles)}
 class OmSrc{constructor(u){this.u=u;this.b=null}getKey(){return this.u}async getBytes(o,l){if(!this.b){const m=await (await caches.open(OM_C)).match(this.u);if(!m)throw new Error('Kartendatei fehlt');this.b=await m.blob()}return {data:await this.b.slice(o,o+l).arrayBuffer()}}}
 const OM_P={};const omPm=f=>OM_P[f.id]||(OM_P[f.id]=new pmtiles.PMTiles(new OmSrc(omFileUrl(f))));
-const omUse=()=>navigator.onLine===false&&omReady();
+const omUse=()=>navigator.onLine===false&&omAny();
 const omHit=(bb,b)=>!(bb[2]<b.getWest()||bb[0]>b.getEast()||bb[3]<b.getSouth()||bb[1]>b.getNorth());
 function omSync(m){if(!m._omL||!OM.man)return;let b;try{b=m.getBounds()}catch(e){return}const dark=isDark();
  const z=m.getZoom();const want=OM.man.files.filter(f=>f.id==='overview'||(z>=(f.minzoom||10)&&omHit(f.bbox,b)));const ids=new Set(want.map(f=>f.id));
@@ -16370,7 +16389,7 @@ function omSheet(){const M=OM.man;const ready=omReady();const B=OM.busy;const nb
  sheet(h+btns(a,ready&&!B?`<button class="btn gh" style="color:var(--err)" data-a="omDel">Löschen</button>`:''));UI.shRe={f:'omSheet',a:[]}}
 async function omOpen(){await omScan();omSheet();if(navigator.onLine!==false){try{await omManNet()}catch(e){}if(sheetOpen()&&UI.shRe&&UI.shRe.f==='omSheet'&&!OM.busy)rsReopen('omSheet',[])}}
 // Einstellungen → Offline: Zeile „Offline-Karten“, Offline-Check zählt Etappen in geladenen Gebieten
-ezExtra=(e0=>function(h){h=e0.apply(this,arguments);try{if(h.includes('data-a="ofMaps"')&&!h.includes('data-a="omOpen"')){const ready=omReady();const row=`<button class="row" style="align-items:flex-start" data-a="omOpen"><div class="ic0">${ic('globe',17)}</div><div class="sp"><div style="display:flex;align-items:baseline;gap:10px"><div class="tt sp">Offline-Karten der Etappen</div><span class="small" style="color:var(--ink);font-weight:500;white-space:nowrap">${ready?ofMB(omTot()/1048576):OM.man?'nicht geladen':''}</span></div><div class="ss wrap" style="margin-top:3px">${ready?'eigene Karte für alle Etappen – ohne Netz automatisch':'eigene Kartendateien für alle Etappen – einmal im WLAN laden'}</div></div><span class="chev" style="padding-top:2px">${ic('chev',16)}</span></button>`;
+ezExtra=(e0=>function(h){h=e0.apply(this,arguments);try{if(h.includes('data-a="ofMaps"')&&!h.includes('data-a="omOpen"')){const ready=omReady();const row=`<button class="row" style="align-items:flex-start" data-a="omOpen"><div class="ic0">${ic('globe',17)}</div><div class="sp"><div style="display:flex;align-items:baseline;gap:10px"><div class="tt sp">Offline-Karten der Etappen</div><span class="small" style="color:var(--ink);font-weight:500;white-space:nowrap">${omVal()}</span></div><div class="ss wrap" style="margin-top:3px">${omSub()}</div></div><span class="chev" style="padding-top:2px">${ic('chev',16)}</span></button>`;
   h=h.replace('<button class="row" style="align-items:flex-start" data-a="ofMaps">',row+'<button class="row" style="align-items:flex-start" data-a="ofMaps">').replace('<div class="tt sp">Karten offline</div>','<div class="tt sp">Angesehene Kartenausschnitte</div>')}}catch(e){}return h})(ezExtra);
 ofStageMaps=(f0=>async function(){const R=await f0.apply(this,arguments);try{if(omReady()&&R.miss.length){const keep=[];R.miss.forEach(i=>{const ll=stageLL(i);const hit=okLL(ll)&&OM.man.files.some(f=>f.id!=='overview'&&ll[1]>=f.bbox[0]&&ll[1]<=f.bbox[2]&&ll[0]>=f.bbox[1]&&ll[0]<=f.bbox[3]);if(hit)R.ok++;else keep.push(i)});R.miss=keep}}catch(e){}return R})(ofStageMaps);
 ofRun=(f0=>async function(){await omScan();const L=await f0.apply(this,arguments);try{const k=L.findIndex(x=>x.t==='Karten');if(k>=0&&!omReady()&&L[k].s==='w'){L[k].a='omOpen';L[k].al='Laden'}if(k>=0&&omReady())L[k].d+=' · eigene Offline-Karten geladen'}catch(e){}return L})(ofRun);
@@ -16386,7 +16405,7 @@ function omCover(){const ds=stagesDated().filter(d=>!d.gap);const R={n:0,ok:0,mi
  ds.forEach(d=>{const ll=stageLL(d.i);if(!okLL(ll))return;R.n++;const nm=pname(S.stages[d.i])||'Etappe';const hit=F.filter(f=>omInBox(ll,f.bbox));
   if(OM.man&&!hit.length){R.no++;if(!R.out.includes(nm))R.out.push(nm);return}
   if(hit.some(f=>OM.have.has(omFileUrl(f)))&&omReady())R.ok++;else{R.nm++;if(!R.miss.includes(nm))R.miss.push(nm)}});return R}
-const omNetOk=()=>{if(navigator.onLine===false)return false;const c=navigator.connection;if(c&&c.saveData)return false;const n=gsNet();return n==='wifi'||n==='unknown'};
+const omNetOk=()=>{if(navigator.onLine===false)return false;const c=navigator.connection;if(c&&c.saveData)return false;const n=gsNet();return n==='wifi'||n==='unknown'||n==='mobile'&&omMob()};
 async function omAuto(why){if(!omAutoOn()||OM.busy||!omNetOk())return;if(OM.lastTry&&Date.now()-OM.lastTry<10*60e3&&why!=='force')return;
  let ck=0;try{ck=+pjLS.getItem(OM_CK)||0}catch(e){}
  if(omReady()&&Date.now()-ck<6*3600e3&&why!=='force')return;OM.lastTry=Date.now();
@@ -16500,7 +16519,7 @@ async function ueFotoRun(file){const U=UI.ue;if(!U)return;let im;try{im=await ue
 async function ueFotoAsk(b64){const U=UI.ue;if(!U||!U.foto)return;const F=U.foto;
  if(!ueOn()){F.st='err';F.err='Ohne Netz kann Claude das Foto nicht lesen.';ueRender();return}if(!aiKey()){F.st='err';F.err='Für Fotos braucht es den Claude-Schlüssel (Einstellungen › API und Dienste).';ueRender();return}
  try{const i=zkNowStage();const st=i>=0?S.stages[i]:null;const ctx=st?`Reiseland gerade: ${country(st.country).name}, Landeswährung ${curDefault(st.country)}.`:'';
-  const r=await aiCall({model:'sonnet',max:2600,timeout:70000,system:UE_FOTO_SYS,messages:[{role:'user',content:[{type:'image',source:{type:'base64',media_type:'image/jpeg',data:b64}},{type:'text',text:ctx+' Lies und übersetze den Text im Bild.'}]}]});
+  const r=await aiCall({model:'sonnet0',max:2600,timeout:70000,system:UE_FOTO_SYS,messages:[{role:'user',content:[{type:'image',source:{type:'base64',media_type:'image/jpeg',data:b64}},{type:'text',text:ctx+' Lies und übersetze den Text im Bild.'}]}]});
   if(!UI.ue||UI.ue.foto!==F)return;const j=aiJson(r.text);ueMoney(j);F.res={kind:j.kind||'text',title:j.title||'',cur:j.cur||null,want:j.want||'',items:(Array.isArray(j.items)?j.items:[]).slice(0,30)};F.usd=r.usd;F.st='ok'}
  catch(e){F.st='err';F.err='Lesen ging nicht: '+String(e.message||e)}if(UI.ue&&UI.ue.foto===F)ueRender()}
 const ueEur=(v,cur)=>{const rt=cur?rateOf(cur):null;return rt&&v?'≈ '+(v/rt).toLocaleString('de-DE',{minimumFractionDigits:2,maximumFractionDigits:2})+' €':''};
@@ -18891,7 +18910,7 @@ function tdAll(){if(TDC)return TDC;const L=[];const t0=iso(today()),d0=D0(),O=S.
  L.forEach(o=>{const p=o.tk&&P[o.tk];if(p&&p!==o&&!(o.own&&!o.ki)&&o.art!=='x'){o.art='d';o.of=p}if(O[o.id]==='a'||O[o.id]==='r'){o.art=O[o.id];o.ov=1;delete o.of}if(o.of)o.of.dup.push(o)});
  L.forEach(o=>{o.done=!!(S.chk&&(S.chk[o.id]||o.dup.some(d=>S.chk[d.id])))});
  {const m=L.find(o=>o.id==='g6'),n=Math.round((d0-nowD())/864e5);if(m&&m.art==='a'&&n>0)m.s+=n<=56&&n>=42?', also jetzt':n<42?', bitte bald':''}
- try{const m=L.find(o=>o.id==='g12');if(m&&m.art==='a'){const C=omCover();if(C.n&&!C.nm){m.t='Grab installieren';m.s='für Taxi und Roller, die Karten sind schon geladen'}else if(C.n){m.map=1;m.s=OM.busy?(OM.busy.t||'wird geladen'):`${C.nm} ${C.nm===1?'Etappe':'Etappen'}, am besten im WLAN`}}}catch(e){}
+ try{const m=L.find(o=>o.id==='g12');if(m&&m.art==='a'){const C=omCover();if(C.n&&!C.nm){m.t='Grab installieren';m.s='für Taxi und Roller, die Karten sind schon geladen'}else if(C.n&&omSelf()){m.t='Grab installieren';m.s='für Taxi und Roller, die Karten laden im WLAN von selbst'}else if(C.n){m.map=1;m.s=OM.busy?(OM.busy.t||'wird geladen'):`${C.nm} ${C.nm===1?'Etappe':'Etappen'}, am besten im WLAN`}}}catch(e){}
  TDC=L;setTimeout(()=>{TDC=null},0);return L}
 save=(s0=>function(){TDC=null;return s0.apply(this,arguments)})(save);
 const tdTasks=()=>tdAll().filter(o=>o.art==='a');
@@ -19001,7 +19020,7 @@ vUebersicht=function(){const ds=stagesDated();const end=ds[ds.length-1].to;const
  let h=head(esc(pjNm()),[`${dl(D0())} – ${dl(end)}`,`${totalN()+1} Tage`,cs.length===1?esc(country(cs[0]).name):`${cs.length} Länder`],`<button class="ib" data-a="page" data-k="settings" aria-label="Einstellungen">${ic('gear',21)}</button>`);
  h+=tdSt3([[days===0?'Abflug':'Abflug in',days===0?'heute':days===1?'1 Tag':days>0?days+' Tagen':'–'],['Gebucht',b.b,'von '+b.n,Math.round(b.b/Math.max(1,b.n)*100)],['Vorbereitet',t.d,'von '+t.n,Math.round(t.d/Math.max(1,t.n)*100)]])+tdDocs()+tdDisCard();
  // Nur Fälliges steht hier, der Rest hinter einem Knopf. Lücken in der Route setzt gpTop davor
- const gN=typeof gpOpen==='function'?gpOpen().length:0,nD=G.now.length+gN;const m=nD?G.now.slice(0,6):openList().slice(0,3),mo=nD?G.now.length-m.length:0,sp=n-m.length-mo;
+ const gN=0,nD=G.now.length+gN;const m=nD?G.now.slice(0,6):openList().slice(0,3),mo=nD?G.now.length-m.length:0,sp=n-m.length-mo;
  const bt=mo?`${mo} weitere fällig${sp>0?`, ${sp} später`:''}`:sp>0?(G.ai.length?`${sp} weitere To-dos`:`${sp} ${sp===1?'weiterer':'weitere'}, später fällig`):'Alle To-dos';
  h+=n||gN?kcCard(nD?'Jetzt dran':'Als Nächstes',`<span class="kcm num">${nD?`${nD} fällig`:'nichts fällig'}</span>`,`<div class="kcrs tdl">${m.map(tdRow).join('')}</div><button class="kcall p" data-a="page" data-k="offen">${bt}</button>`):kcCard('To-dos','',`<div class="kcrs"><div class="kcr">${kcRow(kcI('check'),'Alles erledigt','Regeln und Meldungen ansehen','data-a="page" data-k="offen"')}</div></div>`);
  return h+tdFly()};
@@ -19021,14 +19040,14 @@ function rbCost(){const Q=gxCalc();const L=Q.L.filter(q=>q.st!=='pr'&&q.v>0),E=Q
 function rbHome(){if(iso(today())!==rbEnd())return '';let H=null;try{H=mlHomeE('out')}catch(e){}return kcCard('Heute',`<span class="kcm">${dl(pd(rbEnd()))}</span>`,`<div class="kcrs"><div class="kcr">${kcRow(kcI('plane'),H&&H.t?esc(H.t.replace(/^Rückreise · /,'')):'Rückreise',H&&H.t?'Rückreise':'gute Heimreise','data-a="tab" data-k="route"',undefined,'h')}</div></div>`)}
 function vRueck(){const ds=stagesDated().filter(d=>!d.gap);const cs=[];ds.forEach(d=>{if(!cs.includes(d.country))cs.push(d.country)});const y=pd(rbEnd()).getFullYear();const pl=(n,a,b)=>`${n} ${n===1?a:b}`;
  let h=head('Rückblick',[`${fmtD(D0())} – ${fmtD(pd(rbEnd()))}${y}`,`${totalN()+1} Tage`,cs.length===1?esc(country(cs[0]).name):`${cs.length} Länder`],`<button class="ib" data-a="page" data-k="settings" aria-label="Einstellungen">${ic('gear',21)}</button>`);
- let ph=[],lost=0,days=0;try{ph=mpAll();lost=mpGroups().lost.length;days=new Set(ph.map(mpDay).filter(Boolean)).size}catch(e){}const ex=S.places.filter(p=>p.attached&&p.role!=='anchor'&&p.planned).length;
+ let ph=[],lost=0,days=0;try{ph=mpAll();lost=mpGroups().lost.length;days=new Set(ph.map(mpDay).filter(Boolean)).size}catch(e){}const ex=S.places.filter(p=>p.attached&&p.role!=='anchor'&&p.planned&&!isHt(p)).length;
  h+=apFn([{a:'data-a="filmOpen"',icn:'film' in IC?'film':'play',t:'Reisefilm'},{a:'data-a="page" data-k="media"',icn:'img',t:'Medien'},{a:'data-a="rbMap"',icn:'map',t:'Karte'},{a:'data-a="tab" data-k="geld"',icn:'wallet',t:'Kosten'}])+rbHome()+tdDocs()+tdSt3([['Etappen',ds.length],['Ausflüge',ex],['Fotos',ph.length]]);
  let K=null;try{K=rbCost()}catch(e){console.warn('Rückblick',e)}
  const R=[],row=(i,t,s,a)=>R.push(`<div class="kcr">${kcRow(kcI(i),t,s,a,undefined,'h')}</div>`);
  if(!ph.length)row('img','Fotos hinzufügen','noch keine, sie kommen auch in den Film','data-a="page" data-k="media"');else if(lost)row('img','Fotos zuordnen',`${pl(lost,'Foto','Fotos')} ohne Etappe`,'data-a="page" data-k="media"');
  if(K&&K.open)row('wallet','Zahlungen prüfen',`${K.open} noch als offen markiert`,'data-a="tab" data-k="geld"');if(K&&K.none)row('wallet','Beträge nachtragen',`${pl(K.none,'Buchung','Buchungen')} ohne Betrag`,'data-a="tab" data-k="geld"');
  const bk=!!(S.chk&&S.chk.rb_bak);if(!bk)R.push(`<div class="row tdr"><button class="ckb" data-a="rbBak" aria-label="erledigt"></button>${kcRow('','Reise sichern','eine Datei außerhalb des Handys','data-a="page" data-k="settings"',undefined,'h')}</div>`);
- let mb=0;try{mb=omReady()?omTot()/1048576:0}catch(e){}if(mb>0)row('map','Offline-Karten löschen',`gibt ${ofMB(mb)} frei`,'data-a="omOpen"');
+ let mb=0;try{mb=omGot()/1048576}catch(e){}if(mb>0)row('map','Offline-Karten löschen',`gibt ${ofMB(mb)} frei`,'data-a="omOpen"');
  if(R.length)h+=kcCard('Noch abschließen',tdNum(R.length),`<div class="kcrs">${R.join('')}</div>`);
  if(K&&K.C.length){const B=budgetTotal();const d=B?B-K.tot:0;h+=kcCard('Kosten',`<span class="kcm num rbt">${eur(K.tot)}</span>`,`<div class="kcrs">${K.C.map(x=>`<div class="kcr">${kcRow(kcI(x.ic),esc(x.t),`${Math.round(x.v/K.tot*100)} %`,'data-a="tab" data-k="geld"',`<span class="rbv num">${eur(x.v)}</span>`)}</div>`).join('')}${B?`<div class="kcr">${kcRow(kcI(d>=0?'check':'alert',d>=0?'':'wa'),d>=0?'Unter dem Budget':'Über dem Budget',`Budget ${eur(B)}`,'data-a="tab" data-k="geld"',`<span class="rbv num">${eur(Math.abs(d))}</span>`)}</div>`:''}</div>`)}
  h+=kcCard('Länder','',`<div class="kcrs">${cs.map(c=>{const D=ds.filter(d=>d.country===c);const n=D.reduce((a,d)=>a+(d.nights||0),0);const f=ph.filter(m=>D.some(d=>S.stages[d.i].id===m.sid)).length;return `<div class="kcr">${kcRow(tdFl(c),esc(country(c).name),[pl(D.length,'Etappe','Etappen'),nN(n),f?pl(f,'Foto','Fotos'):''].filter(Boolean).join(' · '),`data-a="rbCty" data-k="${c}"`)}</div>`}).join('')}</div>`);return h}
@@ -19579,7 +19598,7 @@ Object.assign(window.KIA,{gpGo:el=>{const id=el&&el.dataset.k;if(id)return gpShe
 (()=>{let D=null;document.addEventListener('pointerdown',e=>{const b=e.isPrimary&&e.target.closest&&e.target.closest('.rz .rzb');D=b?{x:e.clientX,y:e.clientY,b}:null},{passive:true,capture:true});
  document.addEventListener('pointerup',e=>{const o=D;D=null;if(!o||Math.abs(e.clientX-o.x)>6||Math.abs(e.clientY-o.y)>10)return;const g=[...o.b.querySelectorAll('i.gp.lk,i.gp.ow')].find(x=>{const r=x.getBoundingClientRect();return e.clientX>=r.left-3&&e.clientX<=r.right+3});if(g)setTimeout(()=>{if(!sheetOpen())gpSheet(g.dataset.g)},30)},{passive:true,capture:true})})();
 // ---------- Übersicht und To-dos: Lücken stehen oben ----------
-const gpTop=h=>{try{if(typeof h!=='string')return h;const G=gpOpen();if(!G.length)return h;const r=G.map(d=>gpRow(d,`${gpR(d)} · ${gpBtw(d)}`)).join('');const k='<div class="kcrs tdl">',i=h.indexOf(k);return i<0?h:h.slice(0,i+k.length)+r+h.slice(i+k.length)}catch(e){return h}};
+const gpTop=h=>{return h;/* Lücken stehen jetzt in openList */try{if(typeof h!=='string')return h;const G=gpOpen();if(!G.length)return h;const r=G.map(d=>gpRow(d,`${gpR(d)} · ${gpBtw(d)}`)).join('');const k='<div class="kcrs tdl">',i=h.indexOf(k);return i<0?h:h.slice(0,i+k.length)+r+h.slice(i+k.length)}catch(e){return h}};
 vUebersicht=(v0=>function(){return gpTop(v0.apply(this,arguments))})(vUebersicht);
 vOffen=(v0=>function(){const h=v0.apply(this,arguments);return UI.tdTab==='w'?h:gpTop(h)})(vOffen);
 // ===================== 0.94_36 · Mehrere Projekte =====================
@@ -20225,7 +20244,7 @@ const adKey=(id,l,ph,more)=>`<label class="pjfl"><small>${l}</small><input id="$
 keySheet=function(k){const ai=k==='ai',has=adHas(k),b=ai?aiBal():null,K=WZ_KEY[k],t={ai:'Schlüssel und Guthaben',gpl:'Google-Schlüssel',ta:'Tripadvisor-Schlüssel'}[k];if(!K)return;const sv=k==='ta'?'data-a="taKeySave"':`data-a="keySave" data-k="${k}"`,dl=k==='ta'?'data-a="taKeyDel"':`data-a="keyDel" data-k="${k}"`;
  sheet(`<div class="sht">${t}</div>${ai&&has?adBalC(b):''}
  ${kcCard('Schlüssel','',adKey('kKey',K.lab,has?'gespeichert, zum Ändern neu eingeben':'hier einfügen',adA(kcI('ext'),has?'Schlüssel verwalten':'Schlüssel holen',K.urlT.replace(/ · /g,' › '),K.url)))}
- ${ai?kcCard('Modell','',`<div class="adseg">${seg('mdl',[['haiku','Haiku 5.5 · günstig'],['sonnet','Sonnet 5.5 · genauer']],aiModel())}</div>`)+(has?'':adBalC(b)):''}
+ ${ai?kcCard('Modell','',`<div class="adseg">${seg('mdl',[['haiku',AI_MODELS.haiku.name+' · günstig'],['sonnet',AI_MODELS.sonnet.name+' · genauer']],aiModel())}</div>`)+(has?'':adBalC(b)):''}
  <div class="zwht">${k==='ta'?'Optional. Ohne Schlüssel holt Claude Bewertung und Anzahl per Websuche, je Lokal etwa 1–2 ct. Die ersten 1.000 Orte sind bei Tripadvisor einmalig frei.':k==='gpl'?'1.000 Abfragen im Monat sind frei. Ohne Schlüssel sucht die App über OpenStreetMap und Claude.':'Bezahlt wird direkt bei Anthropic, nur was ihr verbraucht.'} Der Schlüssel bleibt auf diesem Gerät. Auf ein weiteres geht er nur mit, wenn du ihn beim Verbinden mitgibst.</div>
  ${btns(`<button class="btn p" style="flex:1.4" ${sv}>Speichern</button>`,has?`<button class="btn gh" style="flex:1;color:var(--err)" ${dl}>Entfernen</button>`:'<button class="btn" style="flex:1" data-a="close">Abbrechen</button>')}`);
  rsHdr(AD[k].i,t,[has?(ai?(AI_MODELS[aiModel()]||{}).name:'gespeichert'):'noch keiner eingetragen'],'tcad',{f:'keySheet',a:[k]})};
@@ -20670,7 +20689,7 @@ ueFotoAsk=b64=>{const F=UI.ue&&UI.ue.foto;if(F)uepAsk({b64,w:F.w,h:F.h,cv:null},
 async function uepAsk(im,c){const U=UI.ue;if(!U||!U.foto)return;const F=U.foto;const bad=t=>{if(F.res){F.st='ok';toast(esc(t),5000)}else{F.st='err';F.err=t}ueRender()};
  if(!ueOn())return bad('Ohne Netz kann Claude das Foto nicht lesen.');if(!aiKey())return bad('Für Fotos braucht es den Claude-Schlüssel (Einstellungen › API und Dienste).');
  try{const i=zkNowStage(),st=i>=0?S.stages[i]:null;const ctx=st?`Reiseland gerade: ${country(st.country).name}, Landeswährung ${curDefault(st.country)}. `:'';
-  const r=await aiCall({model:'sonnet',max:4500,timeout:90000,system:UEP_SYS(im.w,im.h),messages:[{role:'user',content:[{type:'image',source:{type:'base64',media_type:'image/jpeg',data:im.b64}},{type:'text',text:ctx+'Lies und übersetze den Text im Bild.'}]}]});
+  const r=await aiCall({model:'sonnet0',max:4500,timeout:90000,system:UEP_SYS(im.w,im.h),messages:[{role:'user',content:[{type:'image',source:{type:'base64',media_type:'image/jpeg',data:im.b64}},{type:'text',text:ctx+'Lies und übersetze den Text im Bild.'}]}]});
   if(!UI.ue||UI.ue.foto!==F)return;const j=aiJson(r.text);ueMoney(j);const L=(Array.isArray(j.items)?j.items:[]).slice(0,40);L.forEach(x=>{x.box=uepBox(x.box,im.w,im.h)});if(im.cv)try{uepSnap(L,im.cv)}catch(e){console.warn('Feinabgleich',e)}
   // Ausschnitt zurück auf das ganze Bild rechnen
   if(c)L.forEach(x=>{if(!x.box)return;const b=x.box;x.box=[c[0]+b[0]*c[2],c[1]+b[1]*c[3],b[2]*c[2],b[3]*c[3]];if(x.tilt)x.tilt*=c[3]/c[2]});
@@ -21429,7 +21448,7 @@ async function zhFind(i,j){[i,j]=zhIJ(i,j);const st=zhSt(i,j),l=zhLeg(i,j);if(!l
  try{const base={system:ZH_SYS,max:2200,timeout:90000,messages:[{role:'user',content:`Fahrt: ${I.from||'?'}${g?at(g.a):''} → ${I.to||'?'}${g?at(g.b):''}, ${country(st.country).name}. Verkehrsmittel: ${M[1]}${l.no?' '+l.no:''}${l.op?', Anbieter '+l.op:''}. Datum: ${day}.${l.dep?' Abfahrt '+l.dep+'.':''}${l.arr?' Ankunft '+l.arr+'.':''}${R&&R.km?` Strecke laut Karte ${Math.round(R.km)} km.`:''}${zhL(l).length?` Schon eingetragen, nicht noch einmal nennen: ${zhTxt(l)}.`:''}`}]};if(typeof kmodel==='function')base.model=kmodel('conn');
   const r=await aiCallWeb(base,3);const J=aiJson(r.text);const have=new Set(zhL(l).map(s=>norm(s.n)));
   const L=(Array.isArray(J.halte)?J.halte:[]).filter(x=>x&&x.name&&!have.has(norm(String(x.name)))).slice(0,7).map(x=>{const o={n:String(x.name).slice(0,60),q:x.suche?String(x.suche).slice(0,90):'',t:/^\d{1,2}:\d{2}$/.test(x.zeit||'')?x.zeit.padStart(5,'0'):null,d:+x.minuten>0?Math.round(+x.minuten):null,a:ZH_A[x.art]?x.art:'sehenswert',h:x.schoen===true?1:null,s:x.text?String(x.text).slice(0,300):null,web:/^https:\/\//.test(x.web||'')?String(x.web).slice(0,300):null};if(typeof x.lat==='number'&&typeof x.lon==='number'&&g&&zhFit(g,[x.lat,x.lon]))o.ll=[+x.lat.toFixed(4),+x.lon.toFixed(4)];Object.keys(o).forEach(q=>{if(o[q]==null||o[q]==='')delete o[q]});return o});
-  const [q]=rf(),l2=zhLeg(q,j);if(l2){if(L.length){l2.zv={ts:Date.now(),usd:r.usd||0,L};if(J.hinweis)l2.zv.tip=String(J.hinweis).slice(0,240);save()}else ZH.er[k]=J.hinweis?String(J.hinweis).slice(0,240):'Zu dieser Strecke hat Claude nichts Verlässliches gefunden.'}}
+  const [q]=rf(),l2=zhLeg(q,j);if(l2){if(L.length){l2.zv={ts:Date.now(),usd:r.usd||0,L};if(J.hinweis)l2.zv.tip=ttCut(J.hinweis,240);save()}else ZH.er[k]=J.hinweis?ttCut(J.hinweis,240):'Zu dieser Strecke hat Claude nichts Verlässliches gefunden.'}}
  catch(e){ZH.er[k]=e&&e.cancel||/abgebrochen|angehalten/i.test(e&&e.message||'')?'Suche angehalten.':'Hat nicht geklappt: '+(e&&e.message||'unbekannter Fehler')}
  delete ZH.b[k];const [q]=rf();if(q!==-1)zhRe(q,j)}
 function zhTake(i,j,N){const l=zhLeg(i,j),V=l&&l.zv;if(!V)return;const u=htSnap();const L=[];N.forEach(n=>{const v=V.L[n];if(!v||v.ok)return;v.ok=1;const s={n:v.n,ki:1};['t','d','s','h','web','a'].forEach(q=>{if(v[q])s[q]=v[q]});if(s.h)zhL(l).forEach(x=>delete x.h);if(zhIsH(v)){const p=htNew({n:v.n,ki:1,tx:v.s,web:v.web},i,j);const h=htPut(p.id,i,j,{t:v.t,d:v.d,h:v.h});if(v.ll&&h.lat==null)h._ll=v.ll;L.push([h,v.q]);return}if(v.ll)s._ll=v.ll;l.stops=zhL(l).concat(s);L.push([s,v.q])});if(!L.length)return;zhSort(i,j);if(V.L.every(v=>v.ok))V.L=[];
@@ -22755,6 +22774,197 @@ startSheet=function(){const k=S.stages.findIndex(s=>!s.gap);UI.stw=null;sheet(`<
 KIA.stWay=el=>startInfo(el);
 function startDo(){const v=fv('tStart'),W=startWays(v),w=W.find(x=>x.k===UI.stw)||W[0];if(!w)return closeSheet();const snap=JSON.stringify([S.stages,S.settings.tripStart]);stSet(w.P.B,w.P.ts);save();closeSheet();render();UI.undo=()=>{const o=JSON.parse(snap);S.stages=o[0];S.settings.tripStart=o[1];save();render()};
  toast(`Reisebeginn jetzt ${dl(pd(v))}${pd(v).getFullYear()}. <button class="tb" data-a="undo">Rückgängig</button>`,8000)}
+// ===================== 0.95_04 · Heute stimmt auf die Minute, Beträge in jeder Schreibweise, ein Budget =====================
+// ---------- Land für einen Tag: Etappe an dem Tag, sonst die davor (Lücke, Abreisetag), vor der Reise die erste ----------
+function dayIdx(t){const D=stagesDated();let k=-1;D.forEach(d=>{if(!d.gap&&iso(d.from)<=t)k=d.i});return k<0?(D.find(d=>!d.gap)||{i:-1}).i:k}
+const dayCty=t=>{const i=dayIdx(t||iso(today()));return i>=0?S.stages[i].country:''};
+// SOS, Übersetzen, Zeigen, Wetter: Land und Etappe des Tages. Am Abreisetag und danach die letzte Etappe (vorher war es die erste der Reise).
+zkNowStage=function(){return dayIdx(iso(today()))};
+rsNowStage=(f0=>function(){const t=iso(today());return t>=S.settings.tripStart?dayIdx(t):f0.apply(this,arguments)})(rsNowStage);
+xpCtry=function(){return dayCty()||null};
+// Taxi in einer Lücke: Ziel ist die nächste Unterkunft
+zmTaxi=(f0=>function(){const t=iso(today());if(!stageAt(t)&&t>=S.settings.tripStart){const n=stagesDated().find(d=>!d.gap&&iso(d.from)>t),z=n&&zkTgtStay(n.i);if(z)return zkOpen({cty:z.cty,tgt:z})}return f0.apply(this,arguments)})(zmTaxi);
+// Währung für „Ausgabe“ und „Umrechnen“: folgt dem Land. Eine selbst gewählte gilt, bis ihr das Land wechselt.
+{let v=UI.cur||null,c=null;Object.defineProperty(UI,'cur',{configurable:true,enumerable:true,get(){try{const n=dayCty();if(n&&(!v||c!==n)){v=curDefault(n);c=n}}catch(e){}return v},set(x){v=x||null;try{c=dayCty()}catch(e){c=null}}})}
+// ---------- Betragsfelder: die dritte Ziffer nach dem Komma macht daraus einen Tausenderpunkt (150,000 wird 150.000) ----------
+grpTxt=function(raw,dec){raw=String(raw==null?'':raw);const k=raw.indexOf(',');let i=raw,d=null;if(k>=0){i=raw.slice(0,k);d=raw.slice(k+1).replace(/\D/g,'')}i=i.replace(/\D/g,'').replace(/^0+(?=\d)/,'');if(d&&d.length===3&&i&&i!=='0'){i+=d;d=null}if(d!=null&&!i)i='0';
+ return i.replace(/\B(?=(\d{3})+(?!\d))/g,'.')+(d!=null?','+d.slice(0,dec==null?4:dec):'')};
+// ---------- „Als Nächstes“: was wirklich noch kommt ----------
+// Bis 20 Minuten nach der Uhrzeit bleibt ein Punkt stehen. Ohne Uhrzeit gilt er als vorbei, sobald ein späterer Punkt vorbei ist oder die Teilstrecke daneben sechs Stunden her ist.
+const nxHm=t=>{const m=/^(\d{1,2}):(\d{2})/.exec(t||'');return m?+m[1]*60+ +m[2]:null};
+function nxItem(L){const d=nowD(),n=UI.preview?0:d.getHours()*60+d.getMinutes(),T=(L||[]).map(x=>nxHm(x._t||x.time)),go=q=>T[q]!=null&&n>T[q]+20;const weg=Math.max(-1,...T.map((_,q)=>go(q)&&/data-a="leg"/.test(L[q].a||'')&&L[q]._c!=null?L[q]._c:-1));/* weitergefahren: Ausflüge der vorigen Etappe sind vorbei */for(let k=0;k<T.length;k++){if(T[k]!=null){if(!go(k))return L[k];continue}if(weg>=0&&L[k].ll&&L[k].ll.id&&!/data-a="leg"/.test(L[k].a||'')){const e=exStageIdx(L[k].ll);if(e>=0&&e<weg)continue}const a=/data-a="leg"/.test(L[k].a||"")?nxHm(L[k]._k):null;if(!T.some((_,q)=>q>k&&go(q))&&!(a!=null&&n>a+360))return L[k]}return null}
+// ---------- Tageswechsel und laufende Uhr: die Seite zieht von selbst nach ----------
+let DAY_K='',SOS_K='';/* SOS auf dem Sperrbild: Land des Tages zuerst */const dayKey=()=>{let n='';try{if(UI.tab==='home'&&!UI.stack.length&&onTrip()){const x=nxItem(dayItems(iso(today())));n=x?x.t+(x.time||''):'–'}}catch(e){}return iso(today())+'|'+n};
+function dayTick(){try{if(document.hidden||!S||!S.stages||!DAY_K)return;const k=dayKey();if(k===DAY_K||gsHold())return;UI.keepY=true;render()}catch(e){console.warn('Tageswechsel',e)}}
+render=(f0=>function(){const r=f0.apply(this,arguments);try{if(S&&S.stages){DAY_K=dayKey();const c=iso(today())+dayCty();if(c!==SOS_K){SOS_K=c;sfSos()}}}catch(e){}return r})(render);
+setInterval(dayTick,20000);document.addEventListener('visibilitychange',()=>{if(!document.hidden)setTimeout(dayTick,80)});window.addEventListener('pageshow',()=>setTimeout(dayTick,80));
+// ---------- Budget: dieselben Zahlen wie auf der Geld-Seite ----------
+// Gebucht = bezahlt und noch zu zahlen. „Noch zu buchen“ ist der Teil der Prognose für Unterkunft, Transfer und Ausflug. Der Rest verteilt sich auf die Tage ab heute.
+budgetState=function(){const B=budgetTotal();if(!B)return null;const N=totalNights(),tI=iso(today()),t=Math.max(0,Math.min(N,dDiff(tI,S.settings.tripStart))),R=Math.max(1,N-t),C=gxCalc(),sm=f=>C.L.filter(f).reduce((a,q)=>a+q.v,0),bk=sm(q=>q.st!=='pr'),tb=sm(q=>q.st==='pr'),fix=bk+tb;
+ const varPast=C.E.filter(o=>o.d<tI).reduce((a,o)=>a+o.v,0),varToday=C.E.filter(o=>o.d===tI).reduce((a,o)=>a+o.v,0),plan=(B-fix)/Math.max(1,N),daily=(B-fix-varPast)/R;return {B,N,fix,bk,tb,plan,daily,varPast,varToday,t,R,delta:plan*t-varPast}};
+budgetSheet=(f0=>function(){const r=f0.apply(this,arguments);try{const b=budgetState(),c=b&&$('#sheet .kv')&&$('#sheet .kv').closest('.card');if(c)c.innerHTML=[['Gesamt',b.B],['Buchungen',b.bk],['Noch zu buchen (Prognose)',b.tb],...(b.varPast+b.varToday?[['Tagesausgaben bisher',b.varPast+b.varToday]]:[]),[b.t?'Bleibt pro Tag ab heute':'Bleibt pro Tag',b.daily]].map(([k,v])=>`<div class="kv"><span>${k}</span><b class="num" style="font-weight:600">${eur(v)}</b></div>`).join('')}catch(e){console.warn('Budget',e)}return r})(budgetSheet);
+// ---------- Tag x von y: überall Kalendertage, vom ersten bis zum letzten ----------
+gHead=function(){const b=budget(),n=dDiff(iso(today()),S.settings.tripStart)+1,N=totalN()+1;let sub='';if(stagesDated().some(d=>!d.gap)){const k=n<1?depDays():0;sub=n<1?k>0?`noch ${k===1?'1 Tag':k+' Tage'} bis zum Abflug`:'Abflug heute':n>N?'Reise beendet':`Tag ${n} von ${N}`}return head('Geld',[b?'Budget '+eur(b.B)+' '+paxTxt():'kein Budget',sub].filter(Boolean))};
+// ===================== 0.95_04 · Verständliche Meldungen, vollständige Texte, kleine Sicherungen =====================
+// ---------- Netzfehler auf Deutsch, an einer Stelle für alle Dienste ----------
+window.fetch=(f0=>function(){return f0.apply(window,arguments).catch(e=>{if(!e||e.name!=='TypeError'||e.net)throw e;const x=new TypeError(navigator.onLine===false?'gerade kein Netz':'keine Verbindung');x.net=true;throw x})})(window.fetch);
+const erHt=s=>({400:'Anfrage ungültig',401:'Zugang abgelehnt',403:'Zugang abgelehnt',404:'nicht gefunden',408:'Zeitüberschreitung',413:'zu groß',429:'zu viele Anfragen, bitte kurz warten',504:'Zeitüberschreitung'}[s]||(s>=500?'der Dienst ist gerade gestört':'Fehler'))+` (HTTP ${s})`;
+// Meldungen von Google in einem Satz
+const erGg=m=>/api key not valid|API_KEY_INVALID/i.test(m)?'Der Google-Schlüssel ist ungültig':/has not been used|is disabled|not enabled/i.test(m)?'Dieser Google-Dienst ist für den Schlüssel nicht freigeschaltet':/quota|RESOURCE_EXHAUSTED/i.test(m)?'Das Google-Kontingent ist aufgebraucht':/referer|referrer|are blocked|IP address/i.test(m)?'Der Google-Schlüssel gilt nicht für diese App-Adresse':/billing/i.test(m)?'Im Google-Konto fehlt die Abrechnung':m;
+// Ältere Notizen endeten manchmal mitten im Wort
+const kzEnd=(t,n)=>{t=String(t||'').trim();return t.length>=n&&!/[.!?…)“"]$/.test(t)?t.replace(/\s+\S*$/,'')+' …':t};
+// ---------- Lange Namen: Titel wird kleiner und darf zwei Zeilen haben, der Kopf bleibt gleich hoch ----------
+function ttFit(){document.querySelectorAll('#sheet .shpg .t,#main .sghd .t,.kpg .kpb b').forEach(e=>{if(!e.offsetWidth)return;e.classList.remove('lg');if(e.scrollWidth>e.clientWidth+1)e.classList.add('lg')})}
+const ttSoon=()=>{requestAnimationFrame(()=>{ttFit();setTimeout(ttFit,120)})};
+sheet=(f0=>function(){const r=f0.apply(this,arguments);ttSoon();return r})(sheet);
+render=(f0=>function(){const r=f0.apply(this,arguments);ttSoon();return r})(render);
+// ---------- Formulare: Reihenfolge der Tage ----------
+staySave=(f0=>function(){const a=fv('hBkIn'),b=fv('hBkOut');if(a&&b&&b<=a)return toast('„Gebucht bis“ muss nach „Gebucht von“ liegen.',5000);return f0.apply(this,arguments)})(staySave);
+fpSave=(f0=>function(){const F=UI.fp,st=F&&S.stages[F.i];if(st&&F.kind!=='s'&&F.f==='arr'){const l=legsOf(st)[F.j]||{},d=l.date||trInfo(stagesDated()[F.i],null,F.j).defDate,a=fv('fpA');if(a&&d&&a<d)return toast('Die Ankunft liegt vor der Abfahrt.',5000)}return f0.apply(this,arguments)})(fpSave);
+// ---------- Links: nur Webseiten, Telefon, Mail und Karten ----------
+const lnkOk=u=>/^(https?:|tel:|mailto:|sms:|geo:|blob:|whatsapp:|comgooglemaps:|maps:|#|\/|\.)/i.test(String(u||'').trim());
+['click','auxclick'].forEach(n=>document.addEventListener(n,e=>{const a=e.target.closest&&e.target.closest('a[href]');if(!a||lnkOk(a.getAttribute('href'))||!/^[a-z][a-z0-9+.-]*:/i.test(a.getAttribute('href').trim()))return;e.preventDefault();e.stopImmediatePropagation();toast('Dieser Link ist keine Webadresse und bleibt zu.',5000)},true));
+window.open=(f0=>function(u){if(u&&!lnkOk(u)&&/^[a-z][a-z0-9+.-]*:/i.test(String(u).trim())){toast('Dieser Link ist keine Webadresse und bleibt zu.',5000);return null}return f0.apply(window,arguments)})(window.open);
+// ---------- Karte schnell verlassen: laufende Bewegungen enden still ----------
+function mapSafe(){if(!window.L||!L.Map||L._rmS)return;L._rmS=1;const z=L.Map.prototype._onZoomTransitionEnd;if(z)L.Map.prototype._onZoomTransitionEnd=function(){if(this._mapPane&&this._loaded)return z.apply(this,arguments)}}
+drawMap=(f0=>function(){mapSafe();return f0.apply(this,arguments)})(drawMap);hmDraw=(f0=>function(){mapSafe();return f0.apply(this,arguments)})(hmDraw);
+mstFocus=(f0=>function(){if(!MAP||!document.getElementById('map'))return;return f0.apply(this,arguments)})(mstFocus);
+// ---------- Kopieren meldet nur Erfolg, wenn es geklappt hat ----------
+KIA.sgCopy=async el=>{const t=el.dataset.v||'';try{await navigator.clipboard.writeText(t);toast('Kopiert: '+esc(t))}catch(e){toast(`Kopieren ging nicht. Zum Abschreiben: ${esc(t)}`,9000)}};
+// ---------- Budget entfernen lässt sich zurücknehmen ----------
+function budClr(){const s=S.settings,o=[s.budgetTotal,s.dailyBudget];s.budgetTotal=null;s.dailyBudget=null;save();closeSheet();render();UI.undo=()=>{S.settings.budgetTotal=o[0];S.settings.dailyBudget=o[1];save();render()};toast('Kein Budget mehr. <button class="tb" data-a="undo">Rückgängig</button>',7000)}
+// ---------- Foto zurückholen: wieder an derselben Stelle ----------
+mdRemove=(f0=>function(id){const A=mdAll(),k=A.findIndex(x=>x.id===id),r=f0.apply(this,arguments);if(r&&k>=0){const u=UI.undo;UI.undo=()=>{u();const B=mdAll(),q=B.findIndex(x=>x.id===id);if(q>=0&&q!==k){const [m]=B.splice(q,1);B.splice(Math.min(k,B.length),0,m);save();mdRefresh()}}}return r})(mdRemove);
+// ---------- Namen für Plus und Minus beim Einfügen ----------
+stageAddSheet=(f0=>function(){const r=f0.apply(this,arguments);document.querySelectorAll('#sheet [data-a=saN]').forEach(b=>b.setAttribute('aria-label',+b.dataset.d>0?'Eine Nacht mehr':'Eine Nacht weniger'));return r})(stageAddSheet);
+// ---------- Lücken sind To-dos wie alle anderen: gleiche Zeile, mitgezählt, an derselben Stelle ----------
+TDX.add('gp');
+openList=(f0=>function(){const L=f0.apply(this,arguments);let G=[];try{G=gpOpen()}catch(e){}if(!G.length)return L;const t=pd(iso(today()));return G.map(d=>{const N=gpNb(d);return {k:'gp',key:'gp:'+S.stages[d.i].id,id:S.stages[d.i].id,i:N.n>=0?N.n:d.i,icn:'alert',er:1,t:gpT(d),s:`${gpR(d)} · zwischen ${pname(S.stages[N.p])} und ${pname(S.stages[N.n])}`,date:t}}).concat(L)})(openList);
+tdxGo=(f0=>function(x){return x.k==='gp'?gpSheet(x.id):f0.apply(this,arguments)})(tdxGo);
+openSwipe=(f0=>function(key){if(/^gp:/.test(key||'')){render();return gpSheet(key.slice(3))}return f0.apply(this,arguments)})(openSwipe);
+nxActs=(f0=>function(nx){const h=f0.apply(this,arguments);return nx&&nx.k==='gp'?h.replace('undefined','Lücke schließen'):h})(nxActs);
+// ===================== 0.95_04 · Offline-Karten: laden im WLAN von selbst zu Ende und springen auch bei WLAN ohne Internet ein =====================
+// Vorher galt alles oder nichts: Jede Unterbrechung begann von vorn, und fehlte eine Datei, gab es ohne Netz gar keine eigene Karte.
+// Jetzt zählt jede fertige Datei sofort. Große Dateien kommen in Stücken von 4 MB, ein Abbruch kostet höchstens ein Stück.
+const OM_MB='auszeit27_ommob',OM_ST=4194304,OM_MF=['maps2.json','maps.json'];
+// Stand einer Datei: eigener Stand, sonst der Stand der Liste. Geladene Dateien tragen ihn im Kopf „X-Stand“, ältere zählen mit dem damaligen Stand
+const omVer=f=>String(f.b||OM.man&&(OM.man.build||OM.man.ts)||'');
+const omOk=f=>OM.have.has(omFileUrl(f))&&((OM.ver||{})[f.id]||omBuild())===omVer(f);
+const omBase=f=>f.id==='overview'||f.lv===1;
+const omLibs=()=>OM_LIBS.every(p=>OM.have.has(OM_BASE+p));
+function omLoaded(){return OM.man?OM.man.files.filter(f=>OM.have.has(omFileUrl(f))):[]}
+function omAny(){return !!(omLibs()&&omLoaded().length)}
+function omGot(){return omLoaded().reduce((a,f)=>a+(f.size||0),0)}
+const omMiss=()=>OM.man?OM.man.files.filter(f=>!omOk(f)):[];
+const omMissB=()=>omMiss().reduce((a,f)=>a+(f.size||0),0);
+function omMob(){try{return pjLS.getItem(OM_MB)==='1'}catch(e){return false}}
+const omIn=(ll,f)=>{if(!omInBox(ll,f.bbox))return false;const P=f.poly;if(!P)return true;let c=false;for(let i=0,j=P.length-1;i<P.length;j=i++){const a=P[i],b=P[j];if((a[1]>ll[0])!==(b[1]>ll[0])&&ll[1]<(b[0]-a[0])*(ll[0]-a[1])/(b[1]-a[1])+a[0])c=!c}return c};
+const omGrob=f=>f.id==='overview'||f.id==='b_ue';
+// Punkt mit geladener Karte (Straßen im Detail oder Grundkarte des Landes)
+const omHas=ll=>omLibs()&&omLoaded().some(f=>!omGrob(f)&&omIn(ll,f));
+omScan=async function(){const H=new Set(),V={};let c=null;try{c=await caches.open(OM_C);const K=await c.keys();K.forEach(r=>H.add(r.url));await Promise.all(K.filter(r=>/\/maps\/\w+\.pmtiles$/.test(r.url)).map(async r=>{const m=await c.match(r),b=m&&m.headers.get('X-Stand');if(b)V[r.url.match(/(\w+)\.pmtiles$/)[1]]=b}))}catch(e){}OM.have=H;OM.ver=V;
+ if(!OM.man&&c)for(const n of OM_MF)try{const m=await c.match(OM_BASE+n);if(m){OM.man=await m.json();break}}catch(e){}return H};
+omManNet=async function(){for(const n of OM_MF){const r=await fetch(OM_BASE+n+'?t='+Date.now(),{cache:'no-store'});if(r.ok){const j=await r.json();if(j&&Array.isArray(j.files)&&j.files.length){OM.man=j;return j}}else if(r.status!==404)throw new Error('Die Kartenliste ist gerade nicht erreichbar (HTTP '+r.status+')')}throw new Error('Die Kartenliste ist gerade nicht erreichbar')};
+// Reihenfolge: das Gebiet der nächsten Etappe, dann die Übersicht, dann alles in Reisereihenfolge
+function omSort(L){const t=iso(today()),D=stagesDated().filter(d=>!d.gap).map(d=>({ll:stageLL(d.i),n:iso(d.to)<=t?5e5:Math.max(0,dDiff(iso(d.from),t))})).filter(d=>okLL(d.ll));
+ const w=f=>{const m=[(f.bbox[1]+f.bbox[3])/2,(f.bbox[0]+f.bbox[2])/2];let b=9e5;D.forEach(d=>{const h=omIn(d.ll,f)?d.n:omBase(f)?9e5:hav({lat:d.ll[0],lon:d.ll[1]},{lat:m[0],lon:m[1]})<150?d.n+.5:9e5;if(h<b)b=h});return b+(omBase(f)?.3:0)};
+ const A=L.filter(f=>!omGrob(f)).map(f=>[f,w(f)]).sort((a,b)=>a[1]-b[1]).map(x=>x[0]),k=A.findIndex(f=>!omBase(f)),e=k<0?[]:A.splice(k,1);return e.concat(L.filter(omGrob),A)}
+const omStop=q=>{if(navigator.onLine===false||q&&(!omAutoOn()||!omNetOk()))throw Object.assign(new Error('Pause'),{pause:1})};
+// Eine Datei holen, große in Stücken. Geladene Stücke bleiben über Neustarts erhalten
+async function omGet(f,c,q,add){const u=omFileUrl(f),v=omVer(f),n=f.size||0,src=u+'?b='+encodeURIComponent(v),ng=r=>{throw new Error(r.status===404?'Eine Kartendatei fehlt gerade auf dem Server':'Die Karten sind gerade nicht erreichbar (HTTP '+r.status+')')},pr=async b=>{const k=new TextDecoder().decode(await b.slice(0,7).arrayBuffer());if(n&&b.size!==n||k!=='PMTiles')throw new Error('Eine Kartendatei kam unvollständig an');return b};
+ if(n<=OM_ST*1.5){const r=await fetch(src,{cache:'no-store'});if(!r.ok)ng(r);const b=await pr(await r.blob());add(b.size);return b}
+ const T=[];for(let k=0;k*OM_ST<n;k++){const p=`${u}.t${k}?b=${encodeURIComponent(v)}`,a=k*OM_ST,e=Math.min(n,a+OM_ST)-1;T.push(p);if(await c.match(p)){add(e-a+1);continue}omStop(q);const r=await fetch(src,{cache:'no-store',headers:{Range:`bytes=${a}-${e}`}});if(r.status===200){const b=await pr(await r.blob());add(b.size-a);return b}if(r.status!==206)ng(r);
+  const b=await r.blob();if(b.size!==e-a+1)throw new Error('Eine Kartendatei kam unvollständig an');await c.put(p,new Response(b));add(b.size)}
+ const B=[];for(const p of T){const m=await c.match(p);if(!m)throw new Error('Eine Kartendatei kam unvollständig an');B.push(await m.blob())}try{return await pr(new Blob(B))}catch(e){for(const p of T)await c.delete(p);throw e}}
+const omRe=()=>{if(sheetOpen()&&UI.shRe&&UI.shRe.f==='omSheet')rsReopen('omSheet',[])};
+const omPct=()=>OM.busy&&OM.busy.g?Math.min(100,Math.round(OM.busy.n/OM.busy.g*100)):0;
+omLoad=async function(btn,quiet){if(OM.busy)return;OM.busy={t:'Lade …',auto:!!quiet,n:0,g:0};OM.err='';omRe();let neu=0,ok=false;const B=OM.busy,say=()=>{B.t=`${omPct()} % · ${ofMB(B.n/1048576)} von ${ofMB(B.g/1048576)}`;document.querySelectorAll('#sheet .omprog,.omhp').forEach(e=>e.textContent=B.t);document.querySelectorAll('#sheet .ombar>i').forEach(e=>e.style.width=omPct()+'%')};
+ try{omStop(quiet);const man=await omManNet(),c=await caches.open(OM_C);await omScan();OM.man=man;for(const p of OM_LIBS)if(!OM.have.has(OM_BASE+p)){const r=await fetch(OM_BASE+p,{cache:'no-store'});if(!r.ok)throw new Error('Die Karten sind gerade nicht erreichbar (HTTP '+r.status+')');await c.put(OM_BASE+p,new Response(await r.blob(),{headers:{'Content-Type':'text/javascript'}}));OM.have.add(OM_BASE+p)}
+  await c.put(OM_BASE+OM_MF[0],new Response(JSON.stringify(man),{headers:{'Content-Type':'application/json'}}));const L=omSort(omMiss());B.g=L.reduce((a,f)=>a+(f.size||0),0);say();
+  for(const f of L){omStop(quiet);const z=B.n,b=await omGet(f,c,quiet,n=>{B.n+=n;say()});await c.put(omFileUrl(f),new Response(b,{headers:{'Content-Type':'application/octet-stream','X-Stand':omVer(f)}}));for(let k=0;k*OM_ST<(f.size||0);k++)await c.delete(`${omFileUrl(f)}.t${k}?b=${encodeURIComponent(omVer(f))}`);OM.have.add(omFileUrl(f));(OM.ver=OM.ver||{})[f.id]=omVer(f);delete OM_P[f.id];B.n=z+(f.size||0);neu++;say();OM.maps.forEach(m=>{if(m._omL)omSync(m)})}
+  const keep=new Set([OM_BASE+OM_MF[0],...OM_LIBS.map(p=>OM_BASE+p),...man.files.map(omFileUrl)]);for(const k of await c.keys())if(!keep.has(k.url))await c.delete(k);try{pjLS.setItem(OM_B,String(man.build||man.ts||''))}catch(e){}OM.bad=0;ok=true}
+ catch(e){if(e.pause){OM.nxt=0;if(!quiet)toast('Gerade kein Netz. Was schon da ist, bleibt, der Rest folgt.',5000)}else{OM.err=String(e.message||e);OM.bad=Math.min(5,(OM.bad||0)+1);if(!quiet)toast(esc(OM.err),5000)}}
+ finally{OM.busy=null;await omScan();omRe();ofStat();omHomeRe()}if(ok&&(neu||!quiet))toast('Offline-Karten sind vollständig. Ohne Netz zeigt die App eure eigene Karte.',5000)};
+omDel=async function(){try{await caches.delete(OM_C)}catch(e){}OM.have=new Set();OM.ver={};Object.keys(OM_P).forEach(k=>delete OM_P[k]);try{pjLS.removeItem(OM_B);pjLS.setItem(OM_AU,'0')}catch(e){}OM.maps.forEach(m=>omDetach(m));omRe();toast('Offline-Karten gelöscht. Automatisches Laden ist jetzt aus.',5000)};
+// Automatik: läuft im WLAN weiter, bis alles da ist. Nach einem Fehler wächst die Wartezeit von einer Minute auf eine halbe Stunde
+omAuto=async function(why){if(PJ_ID!==PJ0&&!pjReg().asia)return;if(!omAutoOn()||OM.busy||OM.chk||!omNetOk())return;const f=why==='force',voll=omAny()&&!omMiss().length;let ck=0;try{ck=+pjLS.getItem(OM_CK)||0}catch(e){}if(!f&&(voll&&Date.now()-ck<6*36e5||Date.now()<(OM.nxt||0)))return;OM.chk=1;OM.nxt=Date.now()+6e4*Math.min(30,2**(OM.bad||0));
+ try{await omScan();await omManNet();pjLS.setItem(OM_CK,String(Date.now()));const M=omMiss();if(!M.length&&omLibs())return;OM.space=null;let e=null;try{e=await navigator.storage.estimate()}catch(x){}const need=(omMissB()+Math.max(0,...M.map(x=>x.size||0)))*1.05;if(e&&e.quota&&e.quota-e.usage<need){OM.space={free:e.quota-e.usage,need};omRe();return}}catch(e){OM.bad=Math.min(5,(OM.bad||0)+1);return}finally{OM.chk=0}
+ await omLoad(null,true)};
+setTimeout(()=>omAuto('start'),7000);setInterval(()=>{if(!document.hidden)omAuto('weiter')},60e3);document.addEventListener('visibilitychange',()=>{if(!document.hidden)setTimeout(()=>omAuto('weiter'),2500)});
+// ---- Anzeige: eine Karte statt vieler Lagen. Jede Kachel kommt aus der feinsten geladenen Datei, die sie kennt ----
+omLib=async function(){if(window.protomapsL&&window.pmtiles)return true;try{const c=await caches.open(OM_C);for(const p of OM_LIBS){const m=await c.match(OM_BASE+p);if(!m)return false;let t=await m.text();const n=(t.match(/\w+\((\w+),"namedFlavor"\)/)||[])[1];if(n)t=t.replace(/(leafletLayer:\(\)=>\w+)/,'$1,namedFlavor:()=>'+n);const s=document.createElement('script');s.textContent=t;document.head.appendChild(s)}}catch(e){console.warn('Kartenbausteine',e);return false}return !!(window.protomapsL&&window.pmtiles)};
+function omView(){const P=protomapsL,F=omLoaded().slice().sort((a,b)=>b.maxzoom-a.maxzoom||(a.size||0)-(b.size||0)).map(f=>({f,v:new P.View(new P.TileCache(new P.PmtilesSource(omPm(f),true),512),f.maxzoom,1)})),lat=(y,n)=>Math.atan(Math.sinh(Math.PI*(1-2*y/n)))*180/Math.PI;
+ const hat=(f,t)=>{const z=Math.max(0,Math.min(t.z-1,f.maxzoom));if(z<(f.minzoom||0))return false;const k=2**(t.z-z),n=2**z,x=Math.floor(t.x/k),y=Math.floor(t.y/k),b=f.bbox;return !(b[2]<x/n*360-180||b[0]>(x+1)/n*360-180||b[3]<lat(y+1,n)||b[1]>lat(y,n))};
+ const leer=t=>({data:new Map(),z:t.z,dataTile:{z:Math.max(0,t.z-1),x:t.x>>1,y:t.y>>1},scale:1,origin:{x:(t.x>>1)*512,y:(t.y>>1)*512},dim:512});
+ return {async getDisplayTile(t){let l=null;for(const x of F){if(!hat(x.f,t))continue;try{const r=await x.v.getDisplayTile(t);if(r.data&&r.data.size)return r;l=l||r}catch(e){if(e&&e.name==='AbortError')throw e;console.warn('Offline-Karte',x.f.id,e)}}return l||leer(t)},getBbox(z,b){return F.length?F[F.length-1].v.getBbox(z,b):Promise.resolve([])},queryFeatures(){return new Map()}}}
+// Farben: im Dunkelmodus kräftigere Straßen und Schrift, damit die Karte auch draußen lesbar ist
+const OM_FD={background:'#2f4456',earth:'#22262b',water:'#2f4456',park_a:'#23332c',park_b:'#23382f',wood_a:'#242e2a',wood_b:'#24332c',scrub_a:'#262b28',scrub_b:'#262e2a',sand:'#2e2d29',beach:'#36342d',buildings:'#2d3238',other:'#3c4249',minor_service:'#3a4047',minor_a:'#4d545c',minor_b:'#454c54',link:'#666e77',major:'#69717a',highway:'#8b8067',bridges_other:'#3c4249',bridges_minor:'#454c54',bridges_link:'#666e77',bridges_major:'#69717a',bridges_highway:'#8b8067',railway:'#565d66',boundaries:'#8b93a3',pier:'#454c54',runway:'#4a5159',roads_label_minor:'#a3aab3',roads_label_major:'#b9c0c8',subplace_label:'#b4bbc3',city_label:'#dfe4ea',state_label:'#939ba5',country_label:'#c3cad2',ocean_label:'#8fa8c4',address_label:'#8d949d',landcover:{grassland:'rgba(37,46,38,1)',barren:'rgba(46,44,39,1)',urban_area:'rgba(43,47,52,1)',farmland:'rgba(36,42,37,1)',glacier:'rgba(60,64,70,1)',scrub:'rgba(38,43,36,1)',forest:'rgba(32,46,39,1)'}};
+const OM_FL={background:'#b4d2e4',earth:'#f1efe9',water:'#b4d2e4',buildings:'#dedbd4',minor_a:'#ffffff',other:'#ffffff',minor_service:'#ffffff',minor_casing:'#d3d0c8',minor_service_casing:'#dcd9d1',link_casing:'#c9c5bc',major_casing_early:'#c9c5bc',major_casing_late:'#c9c5bc',highway:'#f9dfa6',highway_casing_early:'#d6b266',highway_casing_late:'#d6b266',bridges_highway:'#f9dfa6',bridges_highway_casing:'#d6b266',railway:'#a9a9a9',boundaries:'#8f8f97',roads_label_minor:'#6b6b6b',roads_label_major:'#5c5c5c',subplace_label:'#5e5e5e',city_label:'#333333',state_label:'#7d7d7d',country_label:'#5f5f6b',ocean_label:'#4b6f8f',address_label:'#7a7a7a'};
+const omFarb=(g,d)=>{const o=Object.assign({},g,d?OM_FD:OM_FL),h=d?'#1b1f23':'#ffffff';['roads_label_minor_halo','roads_label_major_halo','subplace_label_halo','city_label_halo','state_label_halo','address_label_halo'].forEach(k=>o[k]=h);if(d)['minor','link','major','highway','other'].forEach(k=>{o['tunnel_'+k]=o[k]||o['minor_a']});if(d)o.tunnel_minor=o.minor_b;return o};
+omSync=function(m){if(!m._omL||!OM.man||!window.protomapsL||!m._mapPane)return;const dk=isDark(),k=(dk?'d':'h')+omLoaded().map(f=>f.id+((OM.ver||{})[f.id]||'')).join();if(m._omK!==k||!m._omL.x){if(m._omL.x){try{m.removeLayer(m._omL.x)}catch(e){}delete m._omL.x}const f0=omLoaded()[0];if(!f0)return;
+  try{const P=protomapsL,o={url:omPm(f0),lang:'de',maxDataZoom:15,pane:'omPane',attribution:'© OpenStreetMap-Mitwirkende, Protomaps'};if(P.namedFlavor){const g=omFarb(P.namedFlavor(dk?'dark':'light'),dk);o.paintRules=P.paintRules(g);o.labelRules=P.labelRules(g,'de');o.backgroundColor=g.background}else o.flavor=dk?'dark':'light';const l=P.leafletLayer(o);l.views=new Map([['',omView()]]);l.addTo(m);m._omL.x=l;m._omK=k}catch(e){console.warn('Offline-Karte',e)}}omTop(m)};
+omAttach=async function(m){if(!m||!m._mapPane||!m._loaded&&!m._container)return;if(!omAny()||navigator.onLine!==false&&!m._omF){omDetach(m);omTop(m);omChip(m);return}if(!await omLib()||!m._mapPane)return;if(!m._omL){m._omL={};m._omK='';if(!m.getPane('omPane')){m.createPane('omPane');m.getPane('omPane').style.zIndex=150}if(!m._omOn){m._omOn=1;m.on('moveend',()=>{if(m._omL)omTop(m)})}}try{m.whenReady(()=>omSync(m))}catch(e){omSync(m)}omChip(m)};
+// Zeigt die eigene Karte den Ausschnitt, blendet sie alte Einzelkacheln der Netzkarte aus. Sonst lägen zwei Kartenbilder übereinander
+const OM_NK=/Gray_Base|Gray_Reference|tile\.openstreetmap/,OM_NB=/Gray_Base|World_Imagery|tile\.openstreetmap/;
+function omTop(m){try{const on=!!(m._omL&&m._omL.x);let hi=false;if(on){const c=m.getCenter();hi=m.getZoom()<8||omHas([c.lat,c.lng])}m.eachLayer(l=>{if(l&&l._url&&OM_NK.test(l._url)&&l.setOpacity){const w=hi?0:1;if((l._omO==null?1:l._omO)!==w){l._omO=w;l.setOpacity(w)}}})}catch(e){}}
+// WLAN ohne Internet (Hotel, Fähre): Kommen keine Kacheln an, springt die eigene Karte ein und geht wieder, sobald das Netz antwortet
+function omWatch(m,l){if(!l||!l.on||!l._url||l._omW||!OM_NB.test(l._url))return;l._omW=1;const an=()=>{if(m._omF||!omAny()||navigator.onLine===false)return;m._omF=1;OM.tot=Date.now();omAttach(m)},aus=()=>{if(!m._omF)return;m._omF=0;OM.tot=0;omAttach(m)};let er=0,gut=0,t=0;
+ l.on('tileerror',()=>{gut=0;if(++er>=4)an()});l.on('tileload',()=>{clearTimeout(t);gut++;if(er&&gut>=3)er=0;if(m._omF&&gut>=8)aus()});const uhr=()=>{clearTimeout(t);gut=0;t=setTimeout(()=>{if(!gut&&m._mapPane)an()},6000)};l.on('loading',uhr);l.on('load remove',()=>clearTimeout(t));if(l.isLoading&&l.isLoading())uhr();if(OM.tot&&Date.now()-OM.tot<12e4)setTimeout(an,60)}
+function omChip(m){try{const el=$('#map');if(!el||m._container!==el)return;let x=el.parentElement.querySelector('.mapoff');const aus=navigator.onLine===false;if(!aus&&!m._omF){if(x)x.remove();return}const t=(aus?'Offline':'Kein Internet')+(omAny()?' · eigene Karte':' · gespeicherte Ausschnitte');if(!x){el.insertAdjacentHTML('afterend','<div class="mapoff"></div>');x=el.parentElement.querySelector('.mapoff')}x.innerHTML=ic('wifi',13,2.2)+t}catch(e){}}
+if(window.L&&L.Map&&L.Map.addInitHook)L.Map.addInitHook(function(){const m=this;m.on('layeradd',e=>omWatch(m,e.layer))});
+// ---- Fenster „Offline-Karten“, Abdeckung und Hinweise ----
+// Etappe gilt als versorgt, wenn ihr Gebiet geladen ist. Gibt es kein eigenes Gebiet, zählt die Grundkarte des Landes
+omCover=function(){const R={n:0,ok:0,miss:[],out:[],nm:0,no:0},F=OM.man?OM.man.files.filter(f=>!omGrob(f)):[],lib=omLibs();stagesDated().filter(d=>!d.gap).forEach(d=>{const ll=stageLL(d.i);if(!okLL(ll))return;R.n++;const nm=pname(S.stages[d.i])||'Etappe',hit=F.filter(f=>omIn(ll,f));if(OM.man&&!hit.length){R.no++;if(!R.out.includes(nm))R.out.push(nm);return}
+  const g=hit.filter(f=>!omBase(f)),w=g.length?g:hit;if(lib&&w.some(f=>OM.have.has(omFileUrl(f))))R.ok++;else{R.nm++;if(!R.miss.includes(nm))R.miss.push(nm)}});return R};
+// Lädt es von selbst und rechtzeitig, braucht es kein To-do
+function omSelf(){if(!omAutoOn()||OM.space||OM.bad>2)return false;const t=iso(today()),D=stagesDated().filter(d=>!d.gap&&iso(d.to)>t),n=D[0];return !n||dDiff(iso(n.from),t)>3||omHas(stageLL(n.i))}
+function omNames(f){const n=[],add=x=>{x=String(x||'').trim();if(x&&!n.includes(x))n.push(x)};omStageNames(f).forEach(add);if(!n.length){(S.places||[]).forEach(p=>{if(okLL([p.lat,p.lon])&&omIn([p.lat,p.lon],f)&&typeof exStageIdx==='function'&&exStageIdx(p)>=0)add(p.name)});}return n}
+function omGrT(c){const F=OM.man.files.filter(f=>f.c===c),g=F.reduce((a,f)=>a+(f.size||0),0),ok=F.every(f=>OM.have.has(omFileUrl(f))),h=F.filter(f=>OM.have.has(omFileUrl(f))).reduce((a,f)=>a+(f.size||0),0);return {F,g,h,ok}}
+function omSheet(){const M=OM.man,B=OM.busy,mi=omMissB(),any=omAny(),voll=any&&!mi,net=gsNet(),au=omAutoOn(),st=String(M&&(M.build||M.ts)||''),fb=b=>/^\d{8}$/.test(b)?b.slice(6,8)+'.'+b.slice(4,6)+'.'+b.slice(0,4):'';
+ let h=`<div class="sht">Offline-Karten</div><div class="mut omin">Ohne Netz zeigt die App diese Karten. ${au?'Sie laden im WLAN von selbst und bleiben aktuell.':'Das automatische Laden ist aus.'}</div>`;
+ if(!M)h+=`<div class="card" style="padding:16px"><div class="small mut" style="line-height:1.45">${navigator.onLine===false?'Die Kartenliste lädt, sobald Netz da ist.':'<span class="spin"></span> Kartenliste wird geladen …'}</div></div>`;
+ else{const C=omCover(),wann=B?'ihr könnt die App dabei weiter benutzen':OM.space?`zu wenig Speicher frei: ${ofMB(OM.space.need/1048576)} nötig, ${ofMB(OM.space.free/1048576)} da`:!au?'bitte einmal laden oder automatisch laden lassen':navigator.onLine===false?'lädt weiter, sobald Netz da ist':omNetOk()?'lädt gleich von selbst':'lädt im nächsten WLAN von selbst';
+  h+=`<div class="card omst"><div class="row"><div class="ic0${voll?' ok':''}">${ic(voll?'check':'map',17,voll?2.6:2)}</div><div class="sp"><div class="tt">${B?'Karten werden geladen':voll?'Vollständig geladen':any?`${C.ok} von ${C.n} Etappen mit Straßenkarte`:'Noch nicht geladen'}</div><div class="ss wrap omprog">${B?esc(B.t):voll?`${ofMB(omGot()/1048576)}${fb(st)?' · Kartenstand '+fb(st):''}`:`noch ${ofMB(mi/1048576)} · ${esc(wann)}`}</div></div></div>${B?`<div class="ombar"><i style="width:${omPct()}%"></i></div>`:''}</div>`;
+  if(OM.err&&!B&&!voll)h+=`<div class="small omer">${esc(OM.err)}. ${au?'Die App versucht es von selbst noch einmal.':''}</div>`;
+  h+=`<div class="card omtg"><button class="row" data-a="omAutoTg"><div class="sp"><div class="tt">Automatisch laden</div><div class="ss wrap">im WLAN, ohne dass ihr etwas tun müsst</div></div><span class="tgl${au?' on':''}"><i></i></span></button>${au?`<button class="row" data-a="omMobTg"><div class="sp"><div class="tt">Auch mit mobilen Daten</div><div class="ss wrap">${voll?'für spätere Aktualisierungen':'noch '+ofMB(mi/1048576)}${net==='mobile'?' · ihr seid gerade mit mobilen Daten online':''}</div></div><span class="tgl${omMob()?' on':''}"><i></i></span></button>`:''}</div>`;
+  const D=stagesDated().filter(d=>!d.gap).map(d=>d.country),L=[...new Set(M.files.map(f=>f.c).filter(Boolean))].sort((a,b)=>(D.indexOf(a)<0?99:D.indexOf(a))-(D.indexOf(b)<0?99:D.indexOf(b)));
+  h+=`<div class="sec">Länder</div><div class="card omla">${L.map(c=>{const g=omGrT(c),auf=UI.omG===c;return `<button class="row" data-a="omGr" data-k="${c}" aria-expanded="${auf}"><span class="omfl">${flag(c)}</span><div class="sp"><div class="tt">${esc(country(c).name)}</div><div class="ss">${ofMB(g.g/1048576)}${g.ok?'':g.h?' · '+ofMB(g.h/1048576)+' geladen':' · fehlt noch'}</div></div>${g.ok?`<span class="ofst ok">${ic('check',12,3)}</span>`:''}<span class="chev${auf?' on':''}">${ic('down',16,2.2)}</span></button>${auf?`<div class="omgb">${g.F.map(f=>{const n=omBase(f)?['Hauptstraßen und Orte im ganzen Reisegebiet']:omNames(f);return `<div><span class="sp">${esc(n.length?n.join(', '):'Flughafen, Ausflug oder Halt')}</span><span class="num">${ofMB((f.size||0)/1048576)}</span>${OM.have.has(omFileUrl(f))?ic('check',12,3):'<i></i>'}</div>`}).join('')}</div>`:''}`}).join('')}</div>`;
+  if(C.out.length)h+=`<div class="small mut omin2">Nur grobe Karte ohne Netz: ${esc(C.out.join(', '))}. Diese Etappen liegen außerhalb der vorbereiteten Länder.</div>`;
+  h+=`<div class="small mut omin2">Kartendaten © OpenStreetMap-Mitwirkende, aufbereitet von Protomaps.</div>`}
+ sheet(h+btns(M&&mi&&!B?`<button class="btn p" style="flex:1" data-a="omLoad"${navigator.onLine===false?' disabled':''}>Jetzt laden · ${ofMB(mi/1048576)}</button>`:'',any&&!B?'<button class="btn gh" style="color:var(--err)" data-a="omDel">Löschen</button>':''));UI.shRe={f:'omSheet',a:[]}}
+omOpen=async function(){UI.omG='';await omScan();omSheet();if(navigator.onLine!==false){try{await omManNet()}catch(e){OM.err=String(e.message||e)}if(!OM.busy)omRe();omAuto('force')}};
+ofStageMaps=(f0=>async function(){const R=await f0.apply(this,arguments);try{const k=R.miss.filter(i=>!omHas(stageLL(i)));R.ok+=R.miss.length-k.length;R.miss=k}catch(e){}return R})(ofStageMaps);
+ofRun=(f0=>async function(){const L=await f0.apply(this,arguments);try{const x=L.find(x=>x.t==='Karten'),C=omCover();if(x&&C.n){const s=omAutoOn()&&!OM.space;x.d=x.s==='ok'?`alle ${C.n} Etappen auf diesem Gerät`:`${C.n-C.nm-C.no} von ${C.n} Etappen auf diesem Gerät${s?', der Rest lädt im WLAN von selbst':''}`;if(x.s==='w'){x.a='omOpen';x.al='Ansehen'}delete x.k}}catch(e){}return L})(ofRun);
+function omVal(){return !OM.man?'':OM.busy?omPct()+' %':!omAny()?'fehlen noch':omMissB()?ofMB(omGot()/1048576)+' von '+ofMB(omTot()/1048576):ofMB(omGot()/1048576)}
+const omSub=()=>omAutoOn()?'Straßen und Orte der ganzen Reise, laden im WLAN von selbst':'Straßen und Orte der ganzen Reise, automatisches Laden ist aus';
+Object.assign(window.KIA,{omMobTg:()=>{const an=!omMob();try{pjLS.setItem(OM_MB,an?'1':'0')}catch(e){}omRe();if(an)setTimeout(()=>omAuto('force'),300)},omGr:el=>{const k=el.dataset.k;UI.omG=UI.omG===k?'':k;rsReopen('omSheet',[])}});
+// ===================== 0.95_04 · Bezahlte Abfragen im Hintergrund bleiben begrenzt =====================
+// Fehlgeschlagene Prüfungen merken sich den Versuch: frühestens nach einem Tag noch einmal, nicht bei jedem Start
+const KW_K='auszeit27_kiwart';
+const kwAll=()=>{try{return JSON.parse(pjLS.getItem(KW_K)||'{}')||{}}catch(e){return {}}};
+function kwZu(k,tage){const t=kwAll()[k];return !!t&&Date.now()-t<(tage||1)*864e5}
+function kwSet(k,an){try{const o=kwAll();if(an===false)delete o[k];else o[k]=Date.now();Object.keys(o).forEach(x=>{if(Date.now()-o[x]>30*864e5)delete o[x]});pjLS.setItem(KW_K,JSON.stringify(o))}catch(e){}}
+entryAuto=async function(){if(!aiKey()||!entAuto()||!navigator.onLine)return;const now=Date.now(),V=c=>((S.chkLive||{})[c]||{}).ts||0;const L=chkCountries().filter(c=>{if(c==='_g')return false;const en=entryOf(c);return en&&en.date-now<=183*864e5&&en.date>=now-864e5&&now-V(c)>14*864e5&&!kwZu('ein:'+c)}).slice(0,2);
+ for(const c of L){const t=V(c);kwSet('ein:'+c);await entryRefresh(c,true);if(V(c)!==t)kwSet('ein:'+c,false)}};
+// ===================== 0.95_04 · Claude: Sonnet 5.6 und gemerkte Grenzen der Schnittstelle =====================
+// Sonnet 5.6 denkt immer mit, „thinking“ aus, „temperature“ und erzwungene Werkzeuge lehnt es ab. Preis je Token wie 5.5.
+// Chat, Suchen und Prüfungen mit „genauer“ laufen mit 5.6. Übersetzen (Foto, Speisekarte, Sätze) bleibt bei 5.5 ohne Nachdenken: schneller und günstiger.
+// Kennt ein Schlüssel ein Modell nicht, übernimmt das jeweils andere
+Object.assign(AI_MODELS.sonnet,{id:'claude-sonnet-5-6',name:'Sonnet 5.6',alt:'claude-sonnet-5-5',altn:'Sonnet 5.5'});
+AI_MODELS.sonnet0={id:'claude-sonnet-5-5',name:'Sonnet 5.5',pin:2,pout:10,cr:.05,alt:'claude-sonnet-5-6',altn:'Sonnet 5.6'};
+Object.assign(AI_EFF.std,{sonnet:'low',sonnet0:'medium'});Object.assign(AI_EFF.search,{sonnet:'low',sonnet0:'medium'});Object.assign(AI_EFF.light,{sonnet:'low',sonnet0:'low'});
+const AI_NO='auszeit27_aino';
+const aiNoAll=()=>{try{return JSON.parse(pjLS.getItem(AI_NO)||'{}')||{}}catch(e){return {}}};
+const aiNoT=(id,k)=>{const t=(aiNoAll()[id]||{})[k];return !!t&&Date.now()-t<30*864e5};
+function aiId(M){return M.alt&&aiNoT(M.id,'id')?M.alt:M.id}
+function aiNm(M){return M.alt&&aiNoT(M.id,'id')?M.altn:M.name}
+// Was ein Modell ablehnt, merkt sich die App 30 Tage. So geht nicht jede Anfrage erst einmal schief
+function aiNo(M,k){return aiNoT(k==='id'?M.id:aiId(M),k)}
+function aiNoSet(M,k){try{const o=aiNoAll(),id=k==='id'?M.id:aiId(M);(o[id]=o[id]||{})[k]=Date.now();pjLS.setItem(AI_NO,JSON.stringify(o))}catch(e){}}
+const aiIs56=M=>aiId(M)==='claude-sonnet-5-6';
+// Platz fürs Mitdenken, bezahlt wird nur, was gebraucht wird
+function aiRaum(M,noTh){return aiIs56(M)||!noTh?4000:0}
+aiNoThink=function(M){return aiIs56(M)?undefined:/sonnet/i.test(aiId(M))?{type:'between_tools'}:{type:'disabled'}};
 // ==== /MODUL ui99.js ====
 // ---------- Start ----------
 applyTheme();
