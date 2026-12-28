@@ -3980,6 +3980,10 @@ button.vlgh{cursor:pointer;min-height:36px}
 .auh{padding:14px 16px 4px}.auh .r{display:flex;justify-content:space-between;align-items:baseline;font-size:max(8px,calc(12px - var(--fsd,0px)));color:var(--ink2)}.auh .r b{font-size:max(8px,calc(20px - var(--fsd,0px)));color:var(--ink);font-weight:600}.auh .b{height:7px;border-radius:4px;background:var(--line2);margin:9px 0 6px;overflow:hidden}.auh .b i{display:block;height:100%;border-radius:4px;background:var(--ki)}.auh .b.v i{background:var(--warnf)}
 .aus{padding:6px 16px 14px}.aus .seg{margin:6px 0 10px}.aun{font-size:max(8px,calc(12px - var(--fsd,0px)));line-height:1.45;color:var(--ink2)}.auw{color:var(--warn);font-weight:600}.kci.ki{color:var(--ki)!important;background:color-mix(in srgb,var(--ki) 16%,var(--card))!important}
 .tlop{font-size:max(8px,calc(12.5px - var(--fsd,0px)));color:var(--ink2);white-space:nowrap}
+/* 0.95_25: Heute ohne abgeschnittene Texte */
+.hnw .row .tt,.hnw .row .ss,.hn70 .hnr .tt{white-space:normal;overflow:visible;text-overflow:clip}
+.hnw .row .ss{display:block}
+.mst.hm{min-height:64px}.mst.hm .mstm b{white-space:normal;display:-webkit-box;-webkit-line-clamp:2;-webkit-box-orient:vertical;line-height:1.2}
 /* ==== /CSS x99.css ==== */
 </style></head><body>
 <main id="main"></main>
@@ -4830,8 +4834,9 @@ function prCands(c){const out=[];S.stages.forEach((st,i)=>{if(st.gap||st.country
    Etappen-Assistent, KI-Zentrale. Arbeitet mit denselben Reisedaten wie 0.81.
    Vor der ersten Änderung eines Tages wird eine Tagessicherung angelegt.
    ====================================================== */
-const APP_VERSION='0.95_24';
+const APP_VERSION='0.95_25';
 const CHANGELOG=[
+ {v:'0.95_25',d:'28.12.2026',items:['Unterkunft gebucht: Anreise und Abreise der Etappe werden gleich fixiert, wenn Buchung und Etappe zusammenpassen. Lösen geht wie immer unter „Zeitraum ändern“. Wird die Buchung zurückgenommen, fällt auch die Fixierung weg','Einlesen erkennt jetzt auch Belege: Teilt ihr das Foto eines Kassenbons oder einer Rechnung, füllt Claude gleich die Ausgabe aus. Mehrere Belege kommen nacheinander','Heute: Tagesablauf, Heute Nacht und Morgen zeigen lange Namen ganz, auch über zwei Zeilen']},
  {v:'0.95_24',d:'28.12.2026',items:['Aufgeräumt: 6 % der App waren Code aus früheren Fassungen, den nichts mehr nutzt. Er ist entfernt, zu sehen ist davon nichts']},
  {v:'0.95_23',d:'28.12.2026',items:['Neu in der Tageskarte: Restaurants unter „Orte in Google Maps“. Die Nadel legt ein gemerktes Restaurant auf den Tag, die Glühbirne nimmt es wieder herunter, dazu Suche und Vorschläge','„In Ausflug umwandeln“ macht aus einem Restaurant einen Ausflug, dann gibt es auch Anfahrt und Halte. Zurück geht es mit „Als Restaurant merken“, ohne dass Angaben verloren gehen','Restaurants gehen jetzt auch am Abreisetag','Behoben: Beim Aufklappen in der Tageskarte bewegt sich die Karte nicht mehr']},
  {v:'0.95_22',d:'28.12.2026',items:['Nadel macht aus einer Idee einen Ausflug, Glühbirne aus dem Ausflug wieder eine Idee: überall gleich, in der Karte, in den Listen und als erste Kachel auf der Seite des Ortes','Der Schieberegler steht nur noch für „fährt mit“. Es gibt ihn jetzt auch, wenn nur ein Ausflug auf der Anfahrt liegt','Neu unter Einstellungen, „Google und Claude“: „Was Claude von selbst macht“ zeigt sieben Aufgaben mit Schalter und Kosten, dazu eine Obergrenze im Monat','Anfahrt-Vorschläge ohne gefundenen Preis: Claude schätzt ihn nach, statt 0 € zu zeigen. Bleibt er offen, steht „Preis offen“ da']},
@@ -13300,6 +13305,7 @@ drawMap=(d0=>function(){const r=d0.apply(this,arguments);try{if(window.L&&MAP){b
 // (dann wie bisher) oder Orte. Erkannte Orte stehen nach vorgeschlagener Etappe gruppiert, jede Gruppe lässt sich auf einmal einstellen.
 const AI_PL_SYS=`Du liest Inhalte für eine private Reiseplanungs-App: Reisetipps, Blogartikel, Listen, Screenshots aus Karten-Apps oder Reiseführern – manchmal auch Buchungsbestätigungen. Antworte NUR mit einem JSON-Objekt, ohne Erklärung.
 Ist der Inhalt eine Buchungsbestätigung (Unterkunft, Flug, Bus, Zug, Fähre, gebuchte Tour) mit Buchungsdaten, antworte {"kind":"buchung"}.
+Ist der Inhalt ein Kassenbon, eine Restaurantrechnung, eine Quittung oder ein anderer Beleg über etwas schon Gekauftes (keine Unterkunft, Fahrt oder Tour mit Reisedatum), antworte {"kind":"beleg"}.
 Sonst liste die konkreten Orte, die man besuchen oder wo man übernachten kann:
 {"kind":"orte","titel":"kurzer Titel des Inhalts","orte":[{"name":"Name, wie er üblicherweise geschrieben wird","ort":"Stadt oder Region","land":"ISO-3166 Alpha-2","typ":"kurz auf Deutsch, z. B. Höhle, Altstadt, Strand, Tempel, Stadt, Insel","lat":Zahl oder null,"lon":Zahl oder null,"stadt":true wenn es ein Ort zum Übernachten ist (Stadt, Insel, Region), sonst false,"notiz":"ein kurzer Satz aus dem Inhalt oder leer"}]}
 Höchstens 30 Orte, keine Dopplungen, keine allgemeinen Begriffe wie „Strände“ oder „Märkte“. Koordinaten nur, wenn du sie sicher kennst (3 Nachkommastellen), sonst null.`;
@@ -13308,7 +13314,7 @@ async function aiPlacesRead(text,imgs){const t=String(text||'').slice(0,30000);c
  const r=await aiCall({system:AI_PL_SYS,max:3200,timeout:imgs&&imgs.length?70000:45000,messages:[{role:'user',content}]});return {j:aiJson(r.text),usd:r.usd,model:r.model}}
 const BK_HINT=/buchungs(nummer|code|bestätigung)|bestätigungsnummer|reservierungs?(nummer|bestätigung)|booking (number|confirmation|reference|id)|confirmation (number|code)|reservation (number|code)|\bPNR\b|e-?ticket|itinerary|check-?in\s*(ab|from|:)|order (number|id)/i;
 // Einstieg: allgemeines Einlesen erkennt Orte; mit Bezug (Unterkunft, Transfer) bleibt es beim Buchungs-Einlesen
-bkStart=(s0=>function(pre){const r=s0.apply(this,arguments);try{if(!pre){const t=$('#sheet .sht');if(t)t.textContent='Einlesen';const m=$('#sheet .mut');if(m)m.innerHTML=`Buchung, Reisetipps oder eine Liste von Orten – PDF, Mail, Screenshot oder kopierter Text. ${aiKey()?'Claude erkennt, was es ist.':'Orte und Screenshots erkennt nur Claude – dafür einen Claude-Schlüssel eintragen.'}`;const ta=$('#bkT');if(ta)ta.placeholder='Buchungsbestätigung, Blog-Artikel oder Ortsliste einfügen …';try{shSize()}catch(e){}}}catch(e){}return r})(bkStart);
+bkStart=(s0=>function(pre){const r=s0.apply(this,arguments);try{if(!pre){const t=$('#sheet .sht');if(t)t.textContent='Einlesen';const m=$('#sheet .mut');if(m)m.innerHTML=`Buchung, Beleg, Reisetipps oder eine Liste von Orten – PDF, Mail, Foto, Screenshot oder kopierter Text. ${aiKey()?'Claude erkennt, was es ist.':'Orte und Screenshots erkennt nur Claude – dafür einen Claude-Schlüssel eintragen.'}`;const ta=$('#bkT');if(ta)ta.placeholder='Buchungsbestätigung, Blog-Artikel oder Ortsliste einfügen …';try{shSize()}catch(e){}}}catch(e){}return r})(bkStart);
 bkRun=(r0=>async function(o){if(UI.bkPre||!aiKey())return r0.apply(this,arguments);
  let text='',imgs=null,name='';
  try{bkWait('Lese den Inhalt …');
@@ -13320,6 +13326,7 @@ bkRun=(r0=>async function(o){if(UI.bkPre||!aiKey())return r0.apply(this,argument
   if(strong)return r0.apply(this,arguments);
   bkWait('Claude liest den Inhalt … (einige Sekunden)');
   const r=await aiPlacesRead(text,imgs);const j=r.j||{};
+  if(j.kind==='beleg'&&imgs&&o.files)return await bkBeleg(o.files);
   if(j.kind!=='orte'||!Array.isArray(j.orte)||!j.orte.length)return r0.apply(this,arguments);
   await imPrep(j,{usd:r.usd,ers:r.model===KE_N,name,title:String(j.titel||'').slice(0,60)});imReview()}
  catch(e){if(e&&e.cancel)return;sheet(`<div class="sht">Einlesen</div><div class="small" style="color:var(--err);margin:10px 2px;line-height:1.5">${esc(e.message||String(e))}</div>${btns(`<button class="btn" style="flex:1" data-a="bkStart">Erneut versuchen</button>`,`<button class="btn gh" data-a="close">Schließen</button>`)}`)}})(bkRun);
@@ -21473,7 +21480,7 @@ const SH_O=[['beleg','spark','Einlesen'],['film','img','Zu den Fotos'],['dok','c
 shWahl=function(){const R=UI.shr;if(!R){closeSheet();return}const a=R.items,n=a.length,I=a.filter(i=>i.kind==='i').length,V=a.filter(i=>i.kind==='v').length,D=n-I-V,all=!D,key=aiKey(),nur=!I&&!V;
  if(!R.sel){const b=a.filter(i=>i.g0==='beleg').length;R.sug=R.sel=b*2>=n?(I&&!key?'dok':'beleg'):'film'}const w=a.find(i=>i.g0===(R.sug==='film'?'film':'beleg')&&i.why);
  const tt=nur?(n===1?'1 Datei erhalten':n+' Dateien erhalten'):[I?`${I} ${I===1?'Bild':'Bilder'}`:'',V?`${V} ${V===1?'Video':'Videos'}`:'',D?`${D} ${D===1?'Datei':'Dateien'}`:''].filter(Boolean).join(', ')+' erhalten';
- const sub={beleg:I&&!key?'braucht den Claude-Schlüssel, siehe Einstellungen':key?'Claude erkennt selbst, was es ist: Unterkunft, Fahrt, Ausflug oder Liste mit Orten':'Unterkunft, Zeiten und Preis auslesen',film:'Tag und Ort schlägt die App vor',dok:'ohne KI, an Unterkunft, Transfer oder Ausflug'};
+ const sub={beleg:I&&!key?'braucht den Claude-Schlüssel, siehe Einstellungen':key?'Claude erkennt selbst, was es ist: Unterkunft, Fahrt, Ausflug, Beleg oder Liste mit Orten':'Unterkunft, Zeiten und Preis auslesen',film:'Tag und Ort schlägt die App vor',dok:'ohne KI, an Unterkunft, Transfer oder Ausflug'};
  const rows=SH_O.filter(o=>(o[0]!=='film'||all)&&(o[0]!=='beleg'||V<n)).map(([v,icn,t])=>`<div class="kcr">${kcRow(kcI(icn,v==='beleg'?'ki':'zhi'),t,sub[v],`data-a="shW" data-v="${v}" role="radio" aria-checked="${R.sel===v}"`,`<span class="shrd${R.sel===v?' on':''}">${R.sel===v?ic('check',12,3):''}</span>`,'h')}</div>`).join('');
  const go1={beleg:'Einlesen',film:'Zu den Fotos',dok:'Anhängen'}[R.sel];
  sheet(`<div class="sht">${tt}</div><div class="mut" style="margin:4px 0 12px;line-height:1.45;overflow-wrap:anywhere">${nur?esc(a.slice(0,2).map(i=>i.f.name||'Datei').join(', ')+(n>2?` und ${n-2} weitere`:'')):w?`Sieht aus wie ${n>1&&I+V===n&&R.sug==='film'?'Fotos von unterwegs':w.why}. Passt das?`:'Was soll damit passieren?'}</div>${I||V?shThumbs(a):''}<div class="card kcc"><div class="kcrs" role="radiogroup" aria-label="Verwenden für">${rows}</div></div>${btns(`<button class="btn p" style="flex:1" data-a="shGo2">${go1}</button>`,'<button class="btn" data-a="shCancel">Abbrechen</button>')}`);UI.shRe={f:'shWahl',a:[]}};
@@ -24124,11 +24131,11 @@ aiCall=(f0=>function(o){try{if(o&&(String(o.system||'').startsWith(AI_EX_SYS)||o
 const besWar=(n,ll)=>{if(!S.places.some(p=>p.bes))return false;const p=dupEx(n,ll);return !!(p&&p.bes)};
 aiEx=(f0=>async function(){const R=await f0.apply(this,arguments);try{if(R&&Array.isArray(R.opts)){const L=R.opts.filter(o=>!besWar(o.name,o));if(L.length)R.opts=L}}catch(e){}return R})(aiEx);
 // ---------- Einlesen: Die App erkennt die Art, ihr könnt sie jederzeit ändern ----------
-const BK_ALS={stay:['bed','Unterkunft','Zeitraum, Adresse und Preis'],tr:['route','Transfer','Strecke, Uhrzeit und Nummer'],tour:['pin','Ausflug','Tag, Treffpunkt und Preis'],orte:['list','Liste mit Orten','als Ideen, Ausflüge oder Etappen'],foto:['img','Foto der Reise','Tag und Ort schlägt die App vor'],dok:['clip','Nur anhängen','ohne Auslesen, an Unterkunft, Transfer oder Ausflug']};
+const BK_ALS={stay:['bed','Unterkunft','Zeitraum, Adresse und Preis'],tr:['route','Transfer','Strecke, Uhrzeit und Nummer'],tour:['pin','Ausflug','Tag, Treffpunkt und Preis'],orte:['list','Liste mit Orten','als Ideen, Ausflüge oder Etappen'],beleg:['wallet','Ausgabe','Betrag, Datum und Kategorie'],foto:['img','Foto der Reise','Tag und Ort schlägt die App vor'],dok:['clip','Nur anhängen','ohne Auslesen, an Unterkunft, Transfer oder Ausflug']};
 bkRun=(f0=>function(o){o=o||{};UI.bkOrig={files:o.files?[...o.files]:null,text:o.text||''};UI.bkAO=0;return f0.apply(this,arguments)})(bkRun);
 const bkAlsF=()=>{const O=UI.bkOrig||{};return O.files&&O.files.length?O.files:O.text?[new File([O.text],'Geteilter Text.txt',{type:'text/plain'})]:[]};
-function bkAlsH(cur,lab){const on=!!UI.bkAO,O=UI.bkOrig||{},bild=(O.files||[]).length&&O.files.every(f=>/^(image|video)\//.test(f.type||'')||imBild(f)),K=['stay','tr','tour','orte','foto','dok'].filter(k=>k!==cur&&(k!=='orte'||aiKey())&&(k!=='foto'||bild)&&(k!=='dok'||bkAlsF().length)),
- su=k=>k==='orte'?`${BK_ALS.orte[2]} · Claude liest neu, ca. 1–3 ct`:cur==='orte'&&k==='tour'?'alle Orte als Ausflüge zur nächsten Etappe':cur==='orte'&&k==='tr'?`${BK_ALS.tr[2]} · Claude liest neu, ca. 1–3 ct`:BK_ALS[k][2];
+function bkAlsH(cur,lab){const on=!!UI.bkAO,O=UI.bkOrig||{},bild=(O.files||[]).length&&O.files.every(f=>/^(image|video)\//.test(f.type||'')||imBild(f)),K=['stay','tr','tour','beleg','orte','foto','dok'].filter(k=>k!==cur&&(k!=='orte'||aiKey()&&cur!=='beleg')&&(k!=='beleg'||bild&&aiKey())&&(k!=='foto'||bild)&&(k!=='dok'||bkAlsF().length)),
+ su=k=>k==='beleg'?`${BK_ALS.beleg[2]} · Claude liest neu, ca. 1 ct`:cur==='beleg'&&/^(stay|tr|tour)$/.test(k)?`${BK_ALS[k][2]} · Claude liest neu, ca. 1–3 ct`:k==='orte'?`${BK_ALS.orte[2]} · Claude liest neu, ca. 1–3 ct`:cur==='orte'&&k==='tour'?'alle Orte als Ausflüge zur nächsten Etappe':cur==='orte'&&k==='tr'?`${BK_ALS.tr[2]} · Claude liest neu, ca. 1–3 ct`:BK_ALS[k][2];
  return `<div class="card apc kcc bkals"><div class="kcrs"><div class="kcr">${kcRow(kcI(BK_ALS[cur][0],'ki'),`Erkannt als ${lab||BK_ALS[cur][1]}`,on?'Was soll es stattdessen sein?':'stimmt nicht? Hier anders verarbeiten',`data-a="bkAO" aria-expanded="${on}"`,tdCh(on),'h')}</div>${on?`<div class="tdsub oisub">${K.map(k=>`<div class="kcr">${kcRow(kcI(BK_ALS[k][0],'zhi'),cur==='orte'&&k==='tour'?'Alle als Ausflug':BK_ALS[k][1],su(k),`data-a="bkAls" data-v="${k}"`,undefined,'h')}</div>`).join('')}</div>`:''}</div></div>`}
 bkReview=(f0=>function(){const r=f0.apply(this,arguments);try{const B=UI.bk,s=$('#sheet'),g=s.querySelector('[data-g=bkKind]');if(!B||!B.b||B.b.storno||!g)return r;UI.bkAC='buch';const w=g.closest('.seg')||g,n=w.nextElementSibling;if(n&&!n.className&&!n.textContent.trim())n.remove();const m=B.kind==='tr'&&B.b.S&&B.b.S.length>1?`Transfer mit ${B.b.S.length} Strecken`:'';w.outerHTML=bkAlsH(B.kind,m);
  const t=s.querySelector('.sht');if(t){const x=t.querySelector('.t')||t;if(/^Buchung erkannt$/.test(x.textContent.trim())){x.textContent='Prüfen und übernehmen';const k=s.querySelector('.shhead .pgic');if(k)k.innerHTML=ic(BK_ALS[B.kind][0],20)}}}catch(e){console.warn('Art',e)}return r})(bkReview);
@@ -24455,6 +24462,35 @@ KIA.vlGmT=el=>{const k=+el.dataset.k;VL.gmo=VL.gmo===k?null:k;vlFill()};
 KIA.vlId=el=>{const k=+el.dataset.k;VL.id=VL.id===k?null:k;vlFill();if((VL.S[k]||{}).t==='f'&&VL.id===k&&!VL.usr&&!VL.sel&&!vlDrin())vlFit(true);else vlMark()};
 // Karte: Restaurants des Tages tragen ihren Namen wie die Ausflüge
 vlMark=(f0=>function(){const r=f0.apply(this,arguments);try{const s=vlOn()&&vlCur();document.querySelectorAll('#map .bb.rst.vll:not(.vlsel)').forEach(b=>b.classList.remove('vll','lf','vlnl'));if(!s||s.t==='o'||!MAP||!s.rs.length)return r;const W=new Set(s.rs.filter(f=>f.lat!=null).map(f=>mklKey([+f.lat,+f.lon])));let n=0;MAP.eachLayer(l=>{if(!(l instanceof L.Marker)||!l.getLatLng||mklKind(mklHtml(l))!=='rs')return;const q=l.getLatLng();if(!W.has(mklKey([q.lat,q.lng])))return;const e=l.getElement&&l.getElement(),b=e&&e.querySelector('.bb');if(!b)return;b.classList.add('vll');b.classList.remove('vlhid');e.classList.remove('kox');l.setZIndexOffset(7100);const x=b.querySelector('.xl'),f=s.rs.find(f=>f.lat!=null&&mklKey([+f.lat,+f.lon])===mklKey([q.lat,q.lng]));if(x&&f)x.textContent=f.name;n++});if(n)koVl()}catch(e){console.warn('Restaurants auf der Karte',e)}return r})(vlMark);
+// ===================== 0.95_25 =====================
+// ---------- Unterkunft gebucht: Anreise und Abreise werden gleich fixiert ----------
+// stay.px: 1 = Anreise, 2 = Abreise von selbst fixiert, 0 = nichts zu tun (schon fixiert oder von euch gelöst). Passt die Buchung nicht zu den Tagen, bleibt alles, bis das geklärt ist.
+const PNX=new Map();
+function bkPin(){const un=!!UI.undoing,D=stagesDated();let N=[];S.stages.forEach((s,i)=>{if(s.gap)return;const h=s.stay,b=!!(s.nights&&stayBooked(h));
+  if(!b){const m=h&&h.px!=null?h.px:PNX.get(s.id)||0;if(m&1)delete s.pinFrom;if(m&2)delete s.pinTo;if(h)delete h.px;PNX.delete(s.id);return}
+  const a=iso(D[i].from),z=iso(D[i].to);if(h.px==null&&PNX.has(s.id))h.px=PNX.get(s.id);// neu gespeichert: Merker behalten
+  if(h.px!=null){if(un){if(h.px&1&&!s.pinFrom&&h.bkIn===a)s.pinFrom=a;if(h.px&2&&!s.pinTo&&h.bkOut===z)s.pinTo=z}else{if(h.px&1&&!s.pinFrom)h.px&=~1;if(h.px&2&&!s.pinTo)h.px&=~2}PNX.set(s.id,h.px);return}
+  if(un||h.bkIn!==a||h.bkOut!==z||iso(D[i].to)<=iso(today()))return;let m=0;if(!s.pinFrom){s.pinFrom=a;m|=1}if(!s.pinTo){s.pinTo=z;m|=2}h.px=m;PNX.set(s.id,m);if(m){N.push([pname(s),m])}});
+ if(N.length&&!un){UI.pnMv={L:N,t:Date.now()};setTimeout(()=>{if(UI.pnMv)toast('')},500)}}
+const pnTx=L=>L.length>1?`Die Tage von ${L.length} Etappen sind jetzt fixiert.`:`${L[0][1]===3?'An- und Abreise sind':L[0][1]===1?'Die Anreise ist':'Die Abreise ist'} jetzt fixiert.`;
+save=(f0=>function(){try{if(S&&S.stages&&!GS.applying){bkFill();bkPin()}}catch(e){console.warn('Fixieren',e)}return f0.apply(this,arguments)})(save);
+// schon vorhandene Buchungen bleiben, wie sie sind
+load=(f0=>function(){const r=f0.apply(this,arguments);try{PNX.clear();if(S&&Array.isArray(S.stages))S.stages.forEach(s=>{const h=s.stay;if(!s.gap&&stayBooked(h)){if(h.px==null)h.px=0;PNX.set(s.id,h.px)}})}catch(e){}return r})(load);
+toast=(f0=>function(m,ms){const v=typeof m==='string'&&!UI.tOff?mvNew('pnMv'):null;if(!v)return f0.apply(this,arguments);const t=pnTx(v.L);return f0.call(this,m?`${m.replace(/\s*$/,'')} <span>${t}</span>`:`${v.L.length===1?`${esc(v.L[0][0])}: `:''}${t}`,Math.max(ms||0,6000))})(toast);
+// wer selbst fixiert oder löst, entscheidet: Die App ändert danach nichts mehr von selbst
+KIA.sdApply=(f0=>function(){const q=UI.sd,st=q&&S.stages[q.i],id=st&&st.id,r=f0.apply(this,arguments);const s=id&&S.stages.find(x=>x.id===id);if(s&&s.stay&&s.stay.px){s.stay.px=0;PNX.set(id,0);save()}return r})(KIA.sdApply);
+// ---------- Einlesen: Belege werden zur Ausgabe ----------
+// mehrere Bilder: ein Beleg nach dem anderen
+async function bkBeleg(fs){const L=[...fs].filter(imBild);if(!L.length)return toast('Belege liest Claude nur aus Bildern.');UI.blQ={L,k:0};return blGo()}
+async function blGo(){const Q=UI.blQ;if(!Q||!Q.L[Q.k])return;const O=UI.bkOrig;await receiptRun(Q.L[Q.k]);UI.bkOrig={files:[Q.L[Q.k]],text:''};const s=$('#sheet'),v=s&&sheetOpen()&&s.querySelector('.xv');if(!v){if(!sheetOpen())UI.blQ=null;return}
+ UI.bkAC='beleg';UI.bkAO=0;v.insertAdjacentHTML('beforebegin',bkAlsH('beleg',Q.L.length>1?`Ausgabe, Beleg ${Q.k+1} von ${Q.L.length}`:''));Q.an=1;try{shSize()}catch(e){}}
+expSave=(f0=>function(){const Q=UI.blQ,da=Q&&Q.an&&!!document.querySelector('#sheet .bkals'),n=S.expenses.length,r=f0.apply(this,arguments);if(da){UI.blQ=null;if(S.expenses.length>n&&Q.L[Q.k+1]){UI.blQ={L:Q.L,k:Q.k+1};setTimeout(blGo,500)}}return r})(expSave);
+bkAls=(f0=>async function(v){if(v==='beleg'){UI.bkAO=0;const L=bkAlsF();if(UI.bkQ)UI.bkQ=null;return bkBeleg(L)}
+ if(UI.bkAC==='beleg'&&/^(stay|tr|tour)$/.test(v)){UI.bkAO=0;UI.blQ=null;const O=UI.bkOrig;UI.bkPre={kind:v};try{await bkRun({files:O.files})}finally{UI.bkPre=null}return}
+ if(UI.bkAC==='beleg')UI.blQ=null;return f0.apply(this,arguments)})(bkAls);
+KIA.bkAO=(f0=>function(){const c=UI.bkAC==='beleg'&&document.querySelector('#sheet .xv')&&document.querySelector('#sheet .bkals');if(!c)return f0.apply(this,arguments);UI.bkAO=!UI.bkAO;const t=(c.querySelector('b')||{}).textContent||'';c.outerHTML=bkAlsH('beleg',t.replace(/^Erkannt als /,''));try{shSize()}catch(e){}})(KIA.bkAO);
+// ---------- Heute: Namen und Zeilen stehen ganz da, auch über zwei Zeilen ----------
+vHeute=(f0=>function(){const h=f0.apply(this,arguments);return typeof h==='string'?h.replace(/<div class="card( hn70)?"/g,'<div class="card$1 hnw"'):h})(vHeute);
 // ==== /MODUL ui99.js ====
 // ---------- Start ----------
 applyTheme();
