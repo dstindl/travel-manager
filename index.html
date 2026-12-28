@@ -3951,6 +3951,16 @@ button.vlgh{cursor:pointer;min-height:36px}
 .vlp .vlg{height:27px;align-items:flex-start;padding-top:8px}.vlp.min .vlg{height:25px}
 /* Anzahl der Ausflüge am Datum: dunkler Ton, damit sie nicht mit der Auswahl konkurriert */
 .dzn{background:#17544F;color:#fff}html.dark .dzn{background:#2B5752;color:#E4F3F0}
+
+/* 0.95_17: ohne Leiste unten; Abspielen bei den Kartenknöpfen */
+.mtb.vlpb{color:var(--acc)}.mtb.vlpb.on{background:var(--acc);color:var(--acct);border-color:var(--acc)}
+.vlp .vlc{padding-bottom:calc(26px + env(safe-area-inset-bottom,0px))}.vlp.min{padding-bottom:calc(16px + env(safe-area-inset-bottom,0px))}
+.vlp.min .vlz:not([hidden]){display:flex}.vlp.min .vlz:not([hidden])~.vls{height:0;overflow:hidden}
+@media (min-width:860px){.vlp .vlg{visibility:visible;cursor:pointer}.vlp .vlg:hover i{opacity:1}}
+/* wieder zur Idee: Glühbirne neben dem Schalter, solange der Ausflug nicht mitfährt */
+.fzid{position:relative;flex:none;width:34px;height:34px;margin:-6px 0;border-radius:12px;display:flex;align-items:center;justify-content:center;background:color-mix(in srgb,var(--idea) 18%,var(--card));color:var(--idea);cursor:pointer}.fzid::after{content:'';position:absolute;inset:-8px -5px -8px -8px}.fzid:active{background:color-mix(in srgb,var(--idea) 32%,var(--card))}
+/* niedrige Bildschirme: Abspielen links neben den Ebenen, damit die Spalte unter den Kopf passt */
+@media (max-height:745px) and (max-width:859px){.mapfull.vlx .mtools.bot .vlpb{position:absolute;top:0;right:calc(100% + 6px)}}
 /* ==== /CSS x99.css ==== */
 </style></head><body>
 <main id="main"></main>
@@ -4861,8 +4871,9 @@ function prCands(c){const out=[];S.stages.forEach((st,i)=>{if(st.gap||st.country
    Etappen-Assistent, KI-Zentrale. Arbeitet mit denselben Reisedaten wie 0.81.
    Vor der ersten Änderung eines Tages wird eine Tagessicherung angelegt.
    ====================================================== */
-const APP_VERSION='0.95_16';
+const APP_VERSION='0.95_17';
 const CHANGELOG=[
+ {v:'0.95_17',d:'28.12.2026',items:['Karte: Die Leiste unten in der Tagesansicht entfällt, die Tage bekommen den Platz. Abspielen sitzt jetzt über den Ebenen, in beiden Ansichten an derselben Stelle','Karte groß gezogen: Etappe und Tage bleiben sichtbar und antippbar','Ausflug, der nicht mitfährt: Neben dem Schalter steht eine Glühbirne, ein Tipp und er ist wieder Idee','Behoben: Die Sterne aus der Liste stehen jetzt auch auf der Ortsseite. Tippen auf „Bewertung“ zeigt sie mit Herkunft und Stand, statt „Keine Bewertung gefunden“ zu melden','Pfeil links vor der ersten Etappe führt zum Überblick der ganzen Reise']},
  {v:'0.95_16',d:'28.12.2026',items:['Bilder zu Orten: Gibt es mehrere, stehen sie direkt als Karussell da. Unter jedem Bild stehen Urheber, Lizenz und Quelle','Einstellungen zeigen, aus welchen Quellen die gespeicherten Bilder kommen','Ideen, die weiter weg sind als eure Grenze unter Orte, stehen in der Tageskarte nur noch aufgeklappt, mit demselben Warnzeichen, und nicht auf der Karte','Mehr Abstand zwischen Griff und Zeitleiste','Die Anzahl der Ausflüge an den Tagen steht in dunklem Ton','Claude: Funken heißt konkrete Vorschläge zum Übernehmen, die Sprechblase öffnet den Chat']},
  {v:'0.95_15',d:'28.12.2026',items:['Tageskarte: Ein Tipp auf Ausflug, Halt, Idee, Unterkunft, Restaurant oder Transfer zeigt und markiert ihn auf der Karte. Noch ein Tipp auf Zeile oder Marke öffnet die Seite, der Pfeil öffnet immer direkt','Karte: Über den Tagen steht jetzt die Etappe mit Nummer, Name und Zeitraum, antippen öffnet sie. Unten steht der Tag','„Noch unverplant“: Ideen und Ausflüge ohne Tag stehen an jedem Tag der Etappe, bis sie eingeplant sind','Ideen in der Nähe stehen direkt unter dem Ausflug oder der Teilstrecke, zu der sie passen, mit Entfernung','Ausflug oder Halt ausgeschaltet: Er steht sofort wieder bei den Ideen, „eben noch“ zeigt, was es war. Einschalten stellt alles wieder her']},
  {v:'0.95_14',d:'28.12.2026',items:['Zeitleiste: Die Tageskacheln bleiben. Pfeile links und rechts springen zur vorigen und nächsten Etappe, Wischen über den Rand auch. Lange Etappen rollen dazwischen','Tageskarte: „Orte in Google Maps“ steht jetzt an jedem Tag, auch an freien, und enthält von Anfang an alle gezeigten Orte, auch Ideen und Ausflüge ohne Tag']},
@@ -6187,7 +6198,7 @@ async function rateResults(R){if(!R||!R.list||!aiKey()&&!gpOn()||!autoRate())ret
 // Einzeln und für eine Etappe/ein Land
 async function rateOne(id){const p=byId(id);if(!p)return;if(!aiKey()&&!gpOn())return kiNoKey();const n0=SH_NR;toast((typeof gpOn==='function'?gpOn():gplKey()&&gplRate())?'Suche die Google-Bewertung …':'Claude sucht die Google-Bewertung …',9000);
  try{const r=await kiRate([{o:p,name:p.name,where:whereOf(p),lat:p.lat,lon:p.lon}]);const keep=r.out[0]&&!rIsG(r.out[0].gSrc)&&p.gRating!=null&&rIsG(p.gSrc);rateSet(p,r.out[0]);save();render();if(SH_NR===n0)placeSheet(id);
-  toast(keep?`Keine neuere Google-Bewertung gefunden – die Google-Bewertung bleibt (${esc(r.out[0].gSrc)} ★ ${r1(r.out[0].gRating)}).`:r.out[0]?`${rateTxt(p,true)} · ${r.usd?cents(r.usd):'Google Maps'}`:'Keine Bewertung gefunden.',keep?6000:3400)}catch(e){const l=/limit erreicht/.test(e.message||'')||/^(Tages|Monats)limit/.test(e.message||'');toast((l?'':gpOn()?'Google: ':'Claude: ')+esc(e.message||e)+(l?'.':''),6000)}}
+  toast(keep?`Keine neuere Google-Bewertung gefunden – die Google-Bewertung bleibt (${esc(r.out[0].gSrc)} ★ ${r1(r.out[0].gRating)}).`:r.out[0]?`${rateTxt(p,true)} · ${r.usd?cents(r.usd):'Google Maps'}`:rtLeer(p),keep?6000:r.out[0]?3400:5600)}catch(e){const l=/limit erreicht/.test(e.message||'')||/^(Tages|Monats)limit/.test(e.message||'');toast((l?'':gpOn()?'Google: ':'Claude: ')+esc(e.message||e)+(l?'.':''),6000)}}
 function rateCands(c){const ids=new Set();const out=[];S.stages.forEach((st,i)=>{if(st.gap||(c&&st.country!==c))return;exOf(i).forEach(p=>{if(p.gRating==null&&!ids.has(p.id)){ids.add(p.id);out.push(p)}})});return out.slice(0,20)}
 async function rateBatch(c){if(!aiKey()&&!gpOn())return kiNoKey();const L=rateCands(c);const SS=S.stages.filter(st=>!st.gap&&(!c||st.country===c)&&(!UI.rbS||st.id===UI.rbS)&&st.stay&&st.stay.name&&st.stay.gRating==null).slice(0,8);UI.rb={c,items:L.map(p=>({id:p.id})).concat(SS.map(st=>({sid:st.id}))),run:1,usd:0};rbSheet();
  for(let k=0;k<UI.rb.items.length;k+=8){const B=UI.rb;const part=B.items.slice(k,k+8);part.forEach(x=>x.busy=1);if(sheetOpen())rbSheet();
@@ -19349,7 +19360,7 @@ apFn=(a0=>function(F){try{if(Array.isArray(F))F=F.map(x=>x&&({'Ausflug suchen':1
 const rgDay=t=>{const d=pd(t);return `<span class="kci rzdy"><b>${d.getDate()}</b><i>${WD[d.getDay()]}</i></span>`};
 const rgExS=(p,i)=>{const w=document.createElement('div');w.innerHTML=exSub(p,i);w.querySelectorAll('.kif').forEach(e=>e.replaceWith(' (geschätzt)'));return w.textContent.replace(/\s+/g,' ').trim()};
 exDays=function(i){const d=stagesDated()[i];if(!d)return '';const E=exOf(i);const days=[];for(let k=0;k<=d.nights;k++)days.push(iso(addDays(d.from,k)));const on=E.filter(p=>p.planned&&days.includes(p.planned)).sort(exCmp),un=E.filter(p=>!on.includes(p));let fr=[];try{fr=rqInfo(i).free||[]}catch(e){}
- const row=(p,ic0)=>p._off?exOffZ(p,i,ic0):`<div class="kcr">${kcRow(ic0,esc(p.name),[fzNiM(p,i),srExS(p,i)].filter(Boolean).join(' · '),`data-a="place" data-k="${p.id}"`,`${exOn(p,i)}${zgCh('P:'+p.id,zgZ(p))}`,'h')}</div>`;const C=(t,L,m)=>kcCard(t,tdNum(L.n),`<div class="kcrs">${L.h}</div>${m||''}`).replace('card apc kcc','card apc kcc exday');let h='';
+ const row=(p,ic0)=>p._off?exOffZ(p,i,ic0):`<div class="kcr">${kcRow(ic0,esc(p.name),[fzNiM(p,i),fzNiM(p,i)?srExS(p,i).replace(/(≈?[^·]*·\s*)?([\d.,]+[\s\u00a0]km) ab Unterkunft/,' $2').trim():srExS(p,i)].filter(Boolean).join(' · '),`data-a="place" data-k="${p.id}"`,`${exOn(p,i)}${zgCh('P:'+p.id,zgZ(p))}`,'h')}</div>`;const C=(t,L,m)=>kcCard(t,tdNum(L.n),`<div class="kcrs">${L.h}</div>${m||''}`).replace('card apc kcc','card apc kcc exday');let h='';
  if(on.length)h+=C('Geplant',{n:on.filter(p=>!p._off).length,h:fzLs(on,(p,nr)=>row(p,nr?dwBadge(nr):rgDay(p.planned)),null,1,L=>fzTop(i,L))+(fzList(i).length?fzRsR(i):'')});if(un.length)h+=C('Noch ohne Tag',{n:un.filter(p=>!p._off).length,h:un.map(p=>row(p,kcI('pin'))).join('')});
  if(fr.length){const k='f:'+S.stages[i].id,al=UI.rgO[k]||fr.length<=4;h+=C('Freie Tage',{n:fr.length,h:(al?fr:fr.slice(0,3)).map(t=>`<div class="kcr">${kcRow(rgDay(t),dl(pd(t)),'Ausflug suchen',`data-a="sgExFind" data-k="${i}"`,`<span class="chev">${ic('plus',16)}</span>`)}</div>`).join('')},al?'':`<button class="kcall p" data-a="rgFold" data-k="${k}">Alle ${fr.length} zeigen</button>`)}
  return h||kcCard('','',`<div class="kcrs"><div class="kcr">${kcRow(kcI('pin'),'Noch keine Ausflüge','oben suchen oder vorschlagen lassen','data-a="none"','')}</div></div>`)};
@@ -21316,13 +21327,14 @@ function vlCard(k){const s=VL.S[k],D=stagesDated();if(!s)return '';let sub='',t=
  return `<div class="card apc kcc vlk"><div class="vlt"><small>${sub}</small><b>${t}</b></div><div class="kcrs vlgs">${R}</div></div>`}
 // ---------- Zeitstrahl ----------
 function vlSeg(){const D=mklScope(),c=vlCur(),t=iso(today()),L=D.length<=9;return D.map(d=>{const o=rqInfo(d.i).op,on=c&&c.i===d.i,pa=iso(d.to)<=t;return `<i data-i="${d.i}" class="${o?'o':pa?'pa':''}${on?' on':''}" style="flex:${rgW(d).toFixed(2)} 1 0"><u></u>${L?`<em>${fmtD(d.from).slice(0,3)}</em>`:''}</i>`}).join('')}
-function vlNavH(){const s=vlCur(),k=(UI.vl||{}).k||0,n=VL.S.length;let t='Überblick',u=n>1?`${n-1} Schritte`:'';if(s&&s.t!=='o'){const [a,N]=vlDays(),x=vlDif(a,s.a)+1,y=vlDif(a,s.b)+1;t=`Tag ${x===y?x:x+'–'+y} von ${N}`;u='Etappe '+stageNo()[S.stages[s.i].id]}
- const b=(d,on,l)=>`<button class="mstb" data-a="vlNav" data-d="${d}" aria-label="${l}"${on?'':' disabled'}>${ic(d<0?'chevl':'chev',18,2.3)}</button>`;
- return b(-1,k>0,'Zurück')+`<button class="mstm vlm" data-a="vlPlay" aria-label="${VL.play?'Anhalten':'Abspielen'}"><span class="vlpl">${VL.play?'<svg width="16" height="16" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M7 5h3.600v14H7zM13.400 5H17v14h-3.600z"/></svg>':'<svg width="16" height="16" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M7.500 4.800v14.400l11.500-7.200z"/></svg>'}</span><span class="sp"><b>${t}</b><small>${u}</small></span></button>`+b(1,k<n-1,'Weiter')}
+// Abspielen sitzt oben bei den Kartenknöpfen, in beiden Ansichten an derselben Stelle
+const vlPlI=on=>`<svg width="19" height="19" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="${on?'M7 5h3.600v14H7zM13.400 5H17v14h-3.600z':'M7.500 4.800v14.400l11.500-7.200z'}"/></svg>`;
+const vlPlB=(on,a)=>`<button class="mtb vlpb${on?' on':''}" data-a="${a}" aria-label="${on?'Anhalten':'Abspielen, Tag für Tag'}">${vlPlI(on)}</button>`;
+function vlPlU(){const b=document.querySelector('#main .mapfull .vlpb');if(!b)return;const on=!!VL.play;b.classList.toggle('on',on);b.setAttribute('aria-label',on?'Anhalten':'Abspielen, Tag für Tag');b.innerHTML=vlPlI(on)}
 // ---------- Leiste unten ----------
-function vlBar(){const f=document.querySelector('#main .mapfull');if(!f||!vlOn())return;let b=f.querySelector(':scope>.vlp');if(!b){b=document.createElement('div');b.className='vlp';b.setAttribute('role','region');b.setAttribute('aria-label','Verlauf');b.innerHTML=`<button class="vlg" data-a="vlMin" aria-label="Karte größer oder kleiner"><i></i></button><div class="vlb"></div><div class="vlz"></div><div class="vls"></div><div class="vln mst"></div>`;f.appendChild(b);
+function vlBar(){const f=document.querySelector('#main .mapfull');if(!f||!vlOn())return;let b=f.querySelector(':scope>.vlp');if(!b){b=document.createElement('div');b.className='vlp';b.setAttribute('role','region');b.setAttribute('aria-label','Verlauf');b.innerHTML=`<button class="vlg" data-a="vlMin" aria-label="Karte größer oder kleiner"><i></i></button><div class="vlb"></div><div class="vlz"></div><div class="vls"></div>`;f.appendChild(b);
   const s=b.querySelector('.vls');s.innerHTML=VL.S.map((x,k)=>`<section class="vlc" data-k="${k}"></section>`).join('');s.addEventListener('scroll',()=>{clearTimeout(VL.sct);VL.sct=setTimeout(()=>{if(Date.now()<VL.sk||!s.isConnected||!vlOn())return;const k=Math.round(s.scrollLeft/Math.max(1,s.clientWidth));if(k!==UI.vl.k&&VL.S[k]){vlStop();vlTo(k,1)}},70)},{passive:true});vlBandOn(b.querySelector('.vlb'));vlGrab(b)}
- b.classList.toggle('min',!!VL.min);vlHSet(b);vlFill();vlZl(b);b.querySelector('.vln').innerHTML=vlNavH();vlH()}
+ b.classList.toggle('min',!!VL.min);vlHSet(b);vlFill();vlZl(b);vlPlU();vlH()}
 const vlH=()=>{const f=document.querySelector('#main .mapfull'),b=f&&f.querySelector(':scope>.vlp');if(b)f.style.setProperty('--vlh',Math.min(b.offsetHeight,Math.round(f.offsetHeight*.6))+'px')};
 // Karten erst füllen, wenn sie in der Nähe sind
 function vlFill(all){const k=UI.vl.k;document.querySelectorAll('#main .vlc').forEach(e=>{const q=+e.dataset.k;if(Math.abs(q-k)>2){if(e.firstChild&&Math.abs(q-k)>6)e.innerHTML='';return}const h=vlCard(q);if(e._h!==h||!e.firstChild){e._h=h;e.innerHTML=h}})}
@@ -21334,7 +21346,7 @@ function vlBandOn(e){let D=null;const at=x=>{let h=null,b=1e9;e.querySelectorAll
   const i=+h[0].dataset.i,d=stagesDated()[i],f=Math.max(0,Math.min(.999,(x-h[1].left)/Math.max(1,h[1].width))),t=addDays(d.from,Math.floor(f*Math.max(1,d.nights)));let k=-1,w=1e9;VL.S.forEach((s,n)=>{if(s.t==='o'||s.i!==i)return;const z=iso(t)<iso(s.a)?vlDif(t,s.a):iso(t)>iso(s.b)?vlDif(s.b,t):0;if(z<w){w=z;k=n}});return k<0?null:{i,k,t}};
  const bl=()=>{const f=e.closest('.mapfull');let b=f&&f.querySelector(':scope>.vlbb');if(f&&!b){b=document.createElement('span');b.className='rqbub vlbb';b.setAttribute('aria-hidden','true');f.appendChild(b)}return b};
  const mv=x=>{const o=at(x);if(!o||!D)return;const n=D.o;D.o=o;if(!n||n.k!==o.k||n.i!==o.i||+n.t!==+o.t){if(!n||n.i!==o.i){if(n)try{navigator.vibrate&&navigator.vibrate(8)}catch(z){}e.querySelectorAll('i[data-i]').forEach(q=>q.classList.toggle('on',+q.dataset.i===o.i))}
-   const st=S.stages[o.i],tg=D.mv?o.t:VL.S[o.k].a,B=bl(),nv=document.querySelector('#main .vln .sp'),tn=vlTgN(o.i,tg),tx=`${dl(tg)} · ${tn}`;if(B)B.innerHTML=`${stageNo()[st.id]} · ${esc(pname(st))}<small>${tx}</small>`;if(nv)nv.innerHTML=`<b>${tn}</b><small>${esc(pname(st))}</small>`;if(D.mv&&(!n||n.k!==o.k)){clearTimeout(D.z);D.z=setTimeout(()=>{if(D&&D.o&&UI.vl.k!==D.o.k)vlTo(D.o.k)},170)}}
+   const st=S.stages[o.i],tg=D.mv?o.t:VL.S[o.k].a,B=bl(),tn=vlTgN(o.i,tg),tx=`${dl(tg)} · ${tn}`;if(B)B.innerHTML=`${stageNo()[st.id]} · ${esc(pname(st))}<small>${tx}</small>`;if(D.mv&&(!n||n.k!==o.k)){clearTimeout(D.z);D.z=setTimeout(()=>{if(D&&D.o&&UI.vl.k!==D.o.k)vlTo(D.o.k)},170)}}
   const B=bl();if(B){const f=e.closest('.mapfull').getBoundingClientRect(),p=e.closest('.vlp').getBoundingClientRect(),r=e.getBoundingClientRect(),w=B.offsetWidth/2,un=p.top-f.top<70;B.classList.toggle('un',un);B.style.left=Math.max(p.left-f.left+w+6,Math.min(p.right-f.left-w-6,x-f.left))+'px';B.style.top=(un?r.bottom-f.top+10:p.top-f.top-B.offsetHeight-8)+'px';B.classList.add('on')}};
  e._b={auf:x=>{vlStop();D={x,mv:0,o:null};e.classList.add('sc');mv(x)},zug:x=>{if(!D)return;if(!D.mv&&Math.abs(x-D.x)>5){D.mv=1;D.o=null}mv(x)},zu:ok=>{if(!D)return;const q=D;D=null;clearTimeout(q.z);e.classList.remove('sc');const B=bl();if(B)B.classList.remove('on');vlZl();if(!ok||!q.o)return vlBar();if(q.mv){if(UI.vl.k!==q.o.k)vlTo(q.o.k)}else vlStage(q.o.i)}};
  // Der Browser zieht eine Berührung zum nächsten Element, das auf Tippen reagiert. Ohne eigenen Klick-Empfänger landete sie auf dem Griff darüber
@@ -21349,7 +21361,7 @@ function vlGrab(b){const g=b.querySelector('.vlg'),e=b.querySelector('.vlb');let
   if(!P.z&&Math.abs(dy)>8&&innerWidth<860&&(!VL.min||dy<0)){P.z=2;if(VL.min){VL.min=0;b.classList.remove('min');P.h=Math.min(P.h,b.offsetHeight)}}if(P.z===2){P.q.push([v.timeStamp,v.clientY]);if(P.q.length>12)P.q.shift();const M=vlMx();b.classList.add('zieh');b.style.height=Math.round(Math.max(96,Math.min(M.m,P.h-dy)))+'px'}});
  const zu=ok=>v=>{const q=P;P=null;if(!q)return;b.classList.remove('zieh');if(q.z===1){VL.ck=Date.now();e._b.zu(ok);return}const d=v.clientY-q.y;
   if(q.z===2){VL.ck=Date.now();const M=vlMx(),h=q.h-d,A=q.q.find(a=>v.timeStamp-a[0]<110),sp=A&&v.timeStamp>A[0]?(v.clientY-A[1])/(v.timeStamp-A[0]):0,kurz=Math.abs(d)>24&&(v.timeStamp-q.t<320||Math.abs(sp)>.6&&sp*d>0);if(!ok)return vlSetH(q.h,1);if(kurz)return d<0?vlStufe(q.h<M.n-40?0:1):q.h>M.n+40?vlStufe(0):vlMin(1);if(h<M.n*.62)return vlMin(1);vlSetH(h,1);return vlNeuFit()}
-  if(ok&&Math.abs(d)>24){VL.ck=Date.now();if(d>0&&VL.min)mbDown();else if(d>0)VL.h?vlStufe(0):vlMin(1);else if(VL.min)vlMin(0);else vlStufe(1)}};g.addEventListener('pointerup',zu(1));g.addEventListener('pointercancel',zu(0))}
+  if(ok&&Math.abs(d)>24){VL.ck=Date.now();if(d>0&&(VL.min||innerWidth>=860))mbDown();else if(innerWidth>=860)return;else if(d>0)VL.h?vlStufe(0):vlMin(1);else if(VL.min)vlMin(0);else vlStufe(1)}};g.addEventListener('pointerup',zu(1));g.addEventListener('pointercancel',zu(0))}
 // 0 = normale Höhe, 1 = groß
 function vlStufe(n){VL.min=0;const b=document.querySelector('#main .vlp');if(b)b.classList.remove('min');vlSetH(n?vlMx().m:null,1);vlNeuFit()}
 // ganz groß bleibt der Kartenausschnitt, wie er ist: Dahinter ist kaum noch Karte zu sehen
@@ -21429,10 +21441,10 @@ function vlGrp(){const G=MAP.__stg||[],no=stageNo(),px=o=>MAP.latLngToContainerP
   const m=L.marker(MAP.containerPointToLatLng([g.x,g.y]),{zIndexOffset:4000,icon:L.divIcon({className:'',html:`<span class="bb stg vlgr${nm?' vll':''}"><span class="c">${t}</span>${nm?`<span class="xl"><b>${esc([...new Set(is.map(i=>pname(S.stages[i])))].slice(0,2).join(', '))}</b></span>`:''}</span>`,iconSize:[0,0],iconAnchor:[0,14]})}).addTo(MAP);const e=m.getElement&&m.getElement(),c=e&&e.querySelector('.c');if(c)e.style.marginLeft=-Math.round(c.offsetWidth/2)+'px';
   if(m.on)m.on('click',()=>{vlStop();VL.usr=1;MAP.fitBounds(L.latLngBounds(g.L.map(o=>o.m.getLatLng())),Object.assign(vlPad(),{maxZoom:11}))});VL.gm.push(m);if(nm&&e)B.push(e.querySelector('.bb'))});vlSide(B.filter(Boolean))}
 // ---------- Steuern ----------
-function vlTo(k,scr){k=Math.max(0,Math.min(VL.S.length-1,k));if(!UI.vl||!VL.S[k])return;UI.vl.k=k;UI.mx=null;UI.mst=null;vlFill();const b=document.querySelector('#main .vlp');if(b){vlZl(b);b.querySelector('.vln').innerHTML=vlNavH();const c=b.querySelector(`.vlc[data-k="${k}"]`);if(c)c.scrollTop=0}if(!scr)vlScr(true);
+function vlTo(k,scr){k=Math.max(0,Math.min(VL.S.length-1,k));if(!UI.vl||!VL.S[k])return;UI.vl.k=k;UI.mx=null;UI.mst=null;vlFill();const b=document.querySelector('#main .vlp');if(b){vlZl(b);vlPlU();const c=b.querySelector(`.vlc[data-k="${k}"]`);if(c)c.scrollTop=0}if(!scr)vlScr(true);
  if(VL.vm){try{VL.vm.remove()}catch(e){}VL.vm=null}VL.wait=0;VL.usr=0;const t=VL.S[k].t==='t'&&!rqReduce();vlPaint(t?0:1);mklPaint();VL.af=t||VL.S[k].t==='d'?vlStartRun:null;vlFirst();vlFit(true)}
 const vlStage=i=>{const k=VL.S.findIndex(s=>s.i===i);if(k>0)vlTo(k)};
-function vlStop(){if(!VL.play)return;VL.play=0;clearTimeout(VL.tm);const n=document.querySelector('#main .vln');if(n)n.innerHTML=vlNavH()}
+function vlStop(){if(!VL.play)return;VL.play=0;clearTimeout(VL.tm);vlPlU()}
 function vlTick(){clearTimeout(VL.tm);if(!VL.play)return;const s=vlCur();VL.tm=setTimeout(()=>{if(!VL.play||!vlOn()||sheetOpen()||document.hidden)return vlStop();if(VL.wait||VL.an){VL.tm=setTimeout(vlTick,900);return}if(UI.vl.k>=VL.S.length-1)return vlStop();vlTo(vlNext(UI.vl.k));if(UI.vl.k>=VL.S.length-1){vlStop();return}vlTick()},s&&s.t==='t'?6200:3800)}
 function vlOpen(){const T=mstTop();if(vlOn())return mbDown();let i=UI.mst;if(UI.mx){const q=mxSt(UI.mx);if(q>=0)i=q}MKL.q='';UI.vl={sc:UI.rc||'all',k:null,i:i==null?null:i};VL.min=0;VL.h=null;VL.id=null;VL.go=1;UI.mx=null;UI.mst=null;const e=T.k==='map'&&T.et;if(e)NAV.repl=true;go(UI.tab,[...(e?UI.stack.slice(0,-1):UI.stack),{k:'map',vl:1}])}
 // ---------- Einbau in die Karte ----------
@@ -21454,7 +21466,7 @@ render=(r0=>function(){if(VL.play&&!vlOn())vlStop();if(VL.was&&mstTop().k!=='map
 drawMap=(d0=>function(){const on=vlOn();if(on)vlClear();VL.vm=null;VL.dr=on?1:0;// halbe Zoomstufen behalten, sonst springt die Karte beim Neuzeichnen
  let r;const O=on&&window.L&&L.Map?L.Map.prototype.options:null,z=O?O.zoomSnap:1;if(O)O.zoomSnap=.25;try{r=d0.apply(this,arguments)}finally{VL.dr=0;if(O){O.zoomSnap=z;if(MAP&&MAP.options)MAP.options.zoomSnap=.25}}if(!on)return r;try{vlBar();vlScr(0);const y0=document.querySelector(`#main .vlc[data-k="${UI.vl.k}"]`);if(y0&&VL.y&&!VL.go)y0.scrollTop=VL.y;VL.y=0;if(!window.L||!MAP)return r;const g=VL.go;VL.go=0;const s=vlCur(),t=g&&s&&s.t==='t'&&!rqReduce();vlPaint(t?0:1);mklPaint();VL.wait=0;if(g)VL.usr=0;VL.af=g&&s&&(t||s.t==='d')?vlStartRun:null;const M=MAP;let gn=0;const los=()=>{if(MAP!==M||!vlOn())return;if(g&&mgOn()&&gn++<16)return setTimeout(los,50);if(g)vlFit(!!UI.mapView);else{vlMark();vlMids(1)}};setTimeout(los,g?190:140);if(M.on)M.on('zoomend',()=>{if(MAP===M&&vlOn()&&!VL.fly){vlMark();vlMids(VL.now&&!VL.an?1:0)}});if(M.on)M.on('dragstart',()=>{vlStop();VL.usr=1;VL.af=null;if(VL.now&&VL.an){cancelAnimationFrame(VL.an);VL.an=0;vlProg(1)}})}catch(e){console.warn('Verlauf',e)}return r})(drawMap);
 Object.assign(window.KIA,{vlOpen:()=>vlOpen(),vlNav:el=>{vlStop();vlTo((UI.vl.k||0)+ +el.dataset.d)},vlSt:el=>{vlStop();vlStage(srIx(el.dataset.k))},vlMin:()=>{if(Date.now()-(VL.ck||0)<400)return;if(VL.h&&!VL.min)vlStufe(0);else vlMin(!VL.min)},vlId:el=>{const k=+el.dataset.k;VL.id=VL.id===k?null:k;VL.usr=0;vlFill();vlFit(true)},
- vlPlay:()=>{if(VL.play)return vlStop();if(UI.vl.k>=VL.S.length-1)vlTo(0);else if(UI.vl.k===0)vlTo(1);else vlTo(UI.vl.k);VL.play=1;const n=document.querySelector('#main .vln');if(n)n.innerHTML=vlNavH();vlTick()}});
+ vlPlay:()=>{if(VL.play)return vlStop();if(UI.vl.k>=VL.S.length-1)vlTo(0);else if(UI.vl.k===0)vlTo(1);else vlTo(UI.vl.k);VL.play=1;vlPlU();vlTick()}});
 document.addEventListener('visibilitychange',()=>{if(document.hidden)vlStop()});
 // ===================== 0.94_57 · Dokumente umbenennen mit Vorschlag · Teilen mit Auswahl · „Übernehmen“ nur bei Änderung =====================
 // ---------- Namensvorschlag: Etappe bzw. Transfer, Art, Name, Dokumentart ----------
@@ -22142,11 +22154,9 @@ function mapRelief(){}
 // Eingeklappt blättert die Leiste von Etappe zu Etappe, hochgezogen Tag für Tag (Verlauf). Tipp auf den Namen wechselt zwischen beiden,
 // der runde Knopf spielt ab. „Verlauf“ und „Ganze Reise“ brauchen keine eigenen Knöpfe mehr: Tipp auf „Alle“ (oder das aktive Land) zeigt wieder alles.
 const mbQ=()=>!!MKL.q||!!(mstTop().f&&mstTop().f.n&&UI.mst==null&&!UI.mx);
-const mbPl=(on,a)=>`<button class="mplay" data-a="${a}" aria-label="${on?'Anhalten':'Abspielen, Tag für Tag'}"><svg width="15" height="15" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="${on?'M7 5h3.600v14H7zM13.400 5H17v14h-3.600z':'M7.500 4.800v14.400l11.500-7.200z'}"/></svg></button>`;
-const mbPut=(h,b)=>{const k=h.lastIndexOf('<button class="mstb"');return k<0?h:h.slice(0,k)+b+h.slice(k)};
 // kurze Datumsspanne: 04.–07.02. · 28.02.–03.03.
 function mbDt(d){if(!d.nights)return mpDt(d);const a=d.from,b=d.to,s=a.getMonth()===b.getMonth()&&a.getFullYear()===b.getFullYear(),p=dHasPin();return `${dMk(s?fmtD(a).slice(0,3):fmtD(a),p&&dMov(d,'f'))}–${dMk(fmtD(b),p&&dMov(d,'t'))}`}
-mstH=(f0=>function(i,hm){let h=f0.apply(this,arguments);if(hm||!mklOn()||vlOn()||mbQ())return h;h=mbPut(h,mbPl(0,'mbGo')).replace(/aria-label="Liste öffnen: ([^"]*)"/,'aria-label="$1, Tage öffnen"');
+mstH=(f0=>function(i,hm){let h=f0.apply(this,arguments);if(hm||!mklOn()||vlOn()||mbQ())return h;h=h.replace(/aria-label="Liste öffnen: ([^"]*)"/,'aria-label="$1, Tage öffnen"');
  // passt die Zeile nicht, gilt die nächstkürzere Fassung
  if(!UI.mx&&i!=null&&S.stages[i]){const d=mstL().find(d=>d.i===i)||stagesDated()[i],e=exCnt(exOf(i)),n=nN(d.nights),q=[e?`${mbDt(d)} · ${e}`:'',`${d.nights?dRgH(d):mpDt(d)} · ${n}`,`${mbDt(d)} · ${n}`,mbDt(d)].filter(Boolean).join('|');h=h.replace(/<small(?: data-q="[^"]*")?>/,`<small data-q="${esc(q)}">`)}
  else if(UI.mx&&mxObj(UI.mx)){const o=mxObj(UI.mx),m=/<small[^>]*>([\s\S]*?)<\/small>/.exec(h),L=m?m[1].split(' · '):[];if(L.length>1)h=h.replace(/<small(?: data-q="[^"]*")?>/,`<small data-q="${[L.slice(0,-1).join(' · '),L.length>2?L[1]:L[0]].join('|')}">`)}return h})(mstH);
@@ -22160,10 +22170,6 @@ function mbUp(play){if(vlOn()){if(VL.min)vlMin(false);return}if(mbQ())return mkl
 function mbDown(){if(!vlOn())return;vlStop();const B=UI.stack[UI.stack.length-2];if(B&&B.k==='map'&&!B.vl&&!B.mr)return goBack();NAV.repl=true;go(UI.tab,[...UI.stack.slice(0,-1),{k:'map',et:1}])}
 KIA.mstInfo=(f0=>function(el){return !el.dataset.h&&mklOn()&&!vlOn()&&!mbQ()?mbUp():f0.apply(this,arguments)})(KIA.mstInfo);
 Object.assign(window.KIA,{mbGo:()=>mbUp(1),mbDn:()=>mbDown()});
-// Leiste im Verlauf: gleicher Aufbau an derselben Stelle
-vlNavH=function(){const s=vlCur(),k=(UI.vl||{}).k||0,n=VL.S.length;let t='Ganze Reise',u=n>1?'Tag für Tag, antippen für die Karte':'',T=mpNo(ic('route',16,2));if(s&&s.t!=='o'){const st=S.stages[s.i],n0=stagesDated()[s.i].nights;t=vlTgN(s.i,s.a);if(/^Tag/.test(t))t+=` von ${n0+1}`;u=pd(iso(s.a)).toLocaleDateString('de-DE',{day:'numeric',month:'long',year:'numeric'});T=mpNo(WD[s.a.getDay()],'on')}else if(UI.rc&&UI.rc!=='all'){t=esc(country(UI.rc).name);T=mpNo(`<span class="mklfl">${flag(UI.rc)}</span>`)}if(s&&s.t==='o'){const E=mklScope();u=`${E.length} ${E.length===1?'Etappe':'Etappen'} · ${nN(E.reduce((a,d)=>a+d.nights,0))}`}
- const b=(d,on,l)=>`<button class="mstb" data-a="vlNav" data-d="${d}" aria-label="${l}"${on?'':' disabled'}>${ic(d<0?'chevl':'chev',18,2.3)}</button>`;
- return b(-1,k>0,'Einen Schritt zurück')+`<button class="mstm" data-a="mbDn" aria-label="${t}, zur Etappenansicht">${T}<span class="sp"><b>${t}</b><small>${u}</small></span></button>`+mbPl(VL.play,'vlPlay')+b(1,k<n-1,'Einen Schritt weiter')};
 // Griff: hoch = Tage, runter = erst die große Karte mit dem Tag, dann die Etappe
 // Der Griff selbst steht in g120 (vlGrab), dort gehört seitliches Ziehen zum Zeitstrahl
 // ---------- Knöpfe rechts ----------
@@ -22343,8 +22349,11 @@ const fzPast=t=>!!t&&t<iso(today());
 // Fahrt, bei der p zusteigen kann: die letzte vor ihm in der Tagesfolge, sonst die erste
 function fzBase(p,L){const n=L.indexOf(p),F=fzUq(L).filter(R=>fzIn(p,R.l));if(!F.length)return null;return F.filter(R=>L.indexOf(R.L[0])<n).pop()||F[0]}
 const fzMg=(L,Rs)=>{const n=Rs.filter(R=>!fzBk(R)).length;return Rs.length>1&&n>=(Rs.some(fzBk)?1:2)};
+// fährt nicht mit: daneben die Glühbirne, ein Tipp und der Ausflug ist wieder Idee
+const fzId=(p,i)=>`<span class="fzid" role="button" title="wieder zur Idee" aria-label="${esc(p.name)}: wieder zur Idee" data-a="exT" data-k="${esc(p.id)}" data-i="${i}">${ic('bulb',17,2)}</span>`;
+const fzWegK=w=>(/[\d.,]+\u00a0?\s?km/.exec(w)||[w])[0];
 function fzSw(p,i){if(!p||!fzGood(p)||dwTour(p)||fzPast(p.planned))return '';const L=dwList(i,p.planned),Rs=fzUq(L);if(!Rs.length||L.filter(q=>!dwTour(q)).length<2)return '';const R=fzRd(p),B=R||fzBase(p,L);if(!B)return '';
- return `<span class="tgl lks${R?' on':''}" role="switch" aria-checked="${!!R}" aria-label="${esc(p.name)}: fährt mit ${esc(fzLab(B.t))}" data-a="fzSw" data-k="${esc(p.id)}"><i></i></span>`}
+ return (R||rgPast(i)?'':fzId(p,i))+`<span class="tgl lks${R?' on':''}" role="switch" aria-checked="${!!R}" aria-label="${esc(p.name)}: fährt mit ${esc(fzLab(B.t))}" data-a="fzSw" data-k="${esc(p.id)}"><i></i></span>`}
 // Der Schalter allein sagt nicht, was „aus“ heißt: An einem Tag mit Fahrt steht es deshalb dabei
 const fzNiM=(p,i)=>!fzRd(p)&&fzSw(p,i)?'fährt nicht mit':'';
 // Liste mit verbundenen Zielen; end: Zeilen nach dem letzten Ziel eines Tages
@@ -22361,12 +22370,12 @@ function fzEnd(i,L,x){const day=(L[0]||{}).planned;if(!day||fzPast(day))return '
  if(x&&Rs.length)h+=fzRsR(i,day);return h}
 const fzRsR=(i,day)=>vlR('unlink','Anfahrten lösen',day?'Tag, Etappe oder ganze Reise':'Etappe oder ganze Reise',`data-a="fzRs" data-k="${esc(S.stages[i].id)}" data-d="${day||''}"`,undefined,'zhi');
 dwRows=function(i,L,x,add){add=add||'';if(!L.length)return add;const day=L[0].planned,NN=x?vlNe():null;
- let h=fzLs(L,(p,n)=>p._off?exOffZ(p,i):`<div class="kcr">${kcRow(n?dwBadge(n):kcI(exI(p),'oiex'),esc(p.name),[p.time?esc(p.time):'',fzNiM(p,i),p.lat==null?'ohne Position':esc(dwWay(p,i)),srPay('P:'+p.id)].filter(Boolean).join(' · '),`data-a="place" data-k="${p.id}"`,exOn(p,i)+zgCh('P:'+p.id,zgZ(p)),'h')}</div>${NN&&!fzRd(p)&&NN.get(p.id)||''}`,null,0,x?A=>fzTop(i,A,1):null,null,NN?R=>R.L.map(q=>NN.get(q.id)||'').join(''):null);if(!x)return h;
+ let h=fzLs(L,(p,n)=>p._off?exOffZ(p,i):`<div class="kcr">${kcRow(n?dwBadge(n):kcI(exI(p),'oiex'),esc(p.name),[p.time?esc(p.time):'',fzNiM(p,i),p.lat==null?'ohne Position':esc(fzNiM(p,i)?fzWegK(dwWay(p,i)):dwWay(p,i)),srPay('P:'+p.id)].filter(Boolean).join(' · '),`data-a="place" data-k="${p.id}"`,exOn(p,i)+zgCh('P:'+p.id,zgZ(p)),'h')}</div>${NN&&!fzRd(p)&&NN.get(p.id)||''}`,null,0,x?A=>fzTop(i,A,1):null,null,NN?R=>R.L.map(q=>NN.get(q.id)||'').join(''):null);if(!x)return h;
  // erst die Ziele, dann die Ideen für den Tag, dann alles zur Fahrt
  const A=L.filter(p=>!p._off);return h+add+(A.length?fzEnd(i,A,1)+vlGmRd(A,i):'')+vlGmEx(A.filter(p=>!fzRd(p)),i)};
 // ---------- Koppeln und trennen ----------
 // Im Verlauf bleibt die Karte stehen, nur Weg, Marken und Liste ändern sich; danach fährt das Fahrzeug den neuen Weg ab
-function fzRe(){const o=sheetOpen();if(!o&&vlOn()&&MAP&&window.L&&document.querySelector('#main .vlp'))try{const N=vlMkS();if(N.length===VL.S.length){vlStop();cancelAnimationFrame(VL.an);VL.an=0;exVmOff();VL.S=N;VL.af=null;pinNeu();vlFill();vlZl();document.querySelector('#main .vln').innerHTML=vlNavH();vlPaint(1);mklPaint();vlMark();const s=vlCur();if(s&&s.t==='d'&&!VL.pend)vlDay();else vlMids(1);return}}catch(e){console.warn('Fahrt',e)}
+function fzRe(){const o=sheetOpen();if(!o&&vlOn()&&MAP&&window.L&&document.querySelector('#main .vlp'))try{const N=vlMkS();if(N.length===VL.S.length){vlStop();cancelAnimationFrame(VL.an);VL.an=0;exVmOff();VL.S=N;VL.af=null;pinNeu();vlFill();vlZl();vlPlU();vlPaint(1);mklPaint();vlMark();const s=vlCur();if(s&&s.t==='d'&&!VL.pend)vlDay();else vlMids(1);return}}catch(e){console.warn('Fahrt',e)}
  UI.keepY=true;render();if(o&&UI.shRe&&UI.shRe.f)rsReopen(UI.shRe.f,UI.shRe.a)}
 const fzUn=(u,m)=>{UI.undo=u;toast(`${m} <button class="tb" data-a="undo">Rückgängig</button>`,6000)};
 // neues Ziel dort einreihen, wo der Weg am kürzesten bleibt; die übrige Reihenfolge ändert sich nicht
@@ -25002,7 +25011,8 @@ zhRows=(f0=>function(i,j){const h=f0.apply(this,arguments);try{const l=zhLeg(...
 const vlZn=k=>{const s=VL.S[k];return s?(s.pre||[]).length+s.ex.length:0};
 const vlZe=d=>{const s=vlCur();if(!s||s.t==='o')return -1;const L=mklScope().map(x=>x.i),n=L.indexOf(s.i);return n<0||L[n+d]==null?-1:L[n+d]};
 function vlZt(){const s=vlCur();if(!s||s.t==='o')return '';const i=s.i,d=stagesDated()[i],n=d.nights,h=iso(today());let o='';for(let q=0;q<=n;q++){const x=addDays(d.from,q),t=iso(x),k=vlAt(i,q),z=vlZn(k),nm=vlTgN(i,x),on=k===UI.vl.k;o+=`<button class="vlk1${on?' on':''}${q===0||q===n?' r':''}${t<h?' pa':''}${t===h?' heu':''}" data-a="vlTg" data-k="${k}" aria-pressed="${on}" aria-label="${dl(x)}, ${nm}${z?`, ${z} ${z===1?'Ausflug':'Ausflüge'}`:''}"><small>${WD[x.getDay()]}</small><b>${x.getDate()}</b><small>${nm}</small>${z?`<em class="dzn">${z}</em>`:''}</button>`}return o}
-function vlZp(b,d){const i=vlZe(d),st=i>=0&&S.stages[i];b.disabled=!st;b.setAttribute('aria-label',st?`Etappe ${stageNo()[st.id]}, ${pname(st)}`:d<0?'Keine frühere Etappe':'Keine weitere Etappe');b.innerHTML=ic(d<0?'chevl':'chev',18,2.3)+`<small>${st?stageNo()[st.id]:''}</small>`}
+// vor der ersten Etappe steht der Überblick
+function vlZp(b,d){const i=vlZe(d),st=i>=0&&S.stages[i],u=!st&&d<0;b.disabled=!st&&!u;b.setAttribute('aria-label',st?`Etappe ${stageNo()[st.id]}, ${pname(st)}`:u?'Überblick':'Keine weitere Etappe');b.innerHTML=ic(d<0?'chevl':'chev',18,2.3)+`<small>${st?stageNo()[st.id]:u?'Alle':''}</small>`}
 // Etappe über den Tagen: Nummer, Name, Zeitraum; antippen öffnet sie
 const vlEk=s=>{const st=S.stages[s.i],d=stagesDated()[s.i];return `${mpNo(stageNo()[st.id],'on')}<b>${esc(pname(st))}</b><small>${d.nights?`${mbDt(d)} · ${nN(d.nights)}`:dl(d.from)}</small><span class="chev">${ic('chev',15)}</span>`};
 // Der Name steht immer ganz da: erst ohne Zusatz, dann ohne Nächte, zuletzt zweizeilig
@@ -25012,7 +25022,7 @@ function vlZl(b){b=b||document.querySelector('#main .vlp');if(!b||!UI.vl)return;
  let ek=b.querySelector('.vle');if(!ek){ek=document.createElement('button');ek.className='vle';ek.dataset.a='vlEt';z.before(ek)}ek.hidden=!s||s.t==='o';if(!ek.hidden){const x=vlEk(s);if(ek._h!==x){ek._h=x;ek.innerHTML=x;vlEkP(ek,s);ek.setAttribute('aria-label',`Etappe ${stageNo()[S.stages[s.i].id]}, ${pname(S.stages[s.i])}, öffnen`)}}
  const h=vlZt(),[l,r,w]=z.children;z.hidden=!h;if(!h)return;const neu=z._i!==s.i;z._i=s.i;vlZp(l,-1);vlZp(w,1);if(r._h!==h){const x=r.scrollLeft;r._h=h;r.innerHTML=h;if(!neu)r.scrollLeft=x}
  const o=r.querySelector('.on');if(o){const x=o.offsetLeft-(r.clientWidth-o.offsetWidth)/2;if(neu||rqReduce())r.scrollLeft=x;else r.scrollTo({left:x,behavior:'smooth'})}}
-const vlZg=d=>{const i=vlZe(d);if(i<0)return;vlStop();vlStage(i)};
+const vlZg=d=>{const i=vlZe(d);if(i<0&&d>0)return;vlStop();i<0?vlTo(0):vlStage(i)};
 // Wischen: Erst rollt die Etappe. Steht sie schon am Rand, geht es zur Nachbaretappe
 function vlZw(r){let P=null;r.addEventListener('touchstart',v=>{const t=v.touches[0];P=v.touches.length>1?null:{x:t.clientX,y:t.clientY,l:r.scrollLeft<2,r:r.scrollLeft>r.scrollWidth-r.clientWidth-2}},{passive:true});
  r.addEventListener('touchend',v=>{const p=P,t=v.changedTouches[0];P=null;if(!p||!t)return;const x=t.clientX-p.x;if(Math.abs(x)<44||Math.abs(x)<Math.abs(t.clientY-p.y)*1.5)return;if(x>0&&p.l)vlZg(-1);else if(x<0&&p.r)vlZg(1)},{passive:true});r.addEventListener('touchcancel',()=>{P=null},{passive:true})}
@@ -25114,6 +25124,22 @@ Object.assign(window.KIA,{bqGo:el=>{const k=el.parentElement.querySelector('.bik
 IC.kichat='<path d="M20.500 11.300a8.200 7.700 0 0 1-11.900 6.800L4 19.800l1.500-4.300a7.300 7.300 0 0 1-1.200-4.200 8.100 7.700 0 0 1 16.200 0z"/><g fill="currentColor" stroke="none"><circle cx="8.800" cy="11.400" r="1.250"/><circle cx="12.400" cy="11.400" r="1.250"/><circle cx="16" cy="11.400" r="1.250"/></g>';
 const kiCh=a=>/data-a="(kiTask|pjKi|oiStKi|tdPrA)"/.test(a||'')&&!/data-k="rate"/.test(a||'');
 apFn=(f0=>function(F){if(Array.isArray(F))F=F.map(x=>x&&x.icn==='spark'&&kiCh(x.a)?Object.assign({},x,{icn:'kichat'}):x);return f0.apply(this,[F].concat([].slice.call(arguments,1)))})(apFn);
+// 0.95_17: die Leiste unten in der Tagesansicht entfällt, Abspielen sitzt über den Ebenen
+vMapFull=(f0=>function(){const h=f0.apply(this,arguments);if(typeof h!=='string'||mrOn()||!vlOn()&&(!mklOn()||mbQ()))return h;return h.replace('<div class="mtools bot">','<div class="mtools bot">'+(vlOn()?vlPlB(!!VL.play,'vlPlay'):vlPlB(0,'mbGo')))})(vMapFull);
+// Am breiten Bildschirm gibt es keine kleine Karte: Der Griff führt dort gleich zur ganzen Etappe
+KIA.vlMin=(f0=>function(){if(innerWidth>=860){if(Date.now()-(VL.ck||0)>=400)mbDown();return}return f0.apply(this,arguments)})(KIA.vlMin);
+// ---------- Bewertung: was in der Liste steht, steht auch auf der Ortsseite ----------
+// Tipp auf „Bewertung“ zeigt die gespeicherten Sterne mit Herkunft und Stand. Neu gesucht wird nur auf Wunsch oder wenn es noch keine gibt
+const rtSrc=p=>`${esc(p.gSrc||'Google Maps')}${p.gVia==='ki'?', über Claude':''}`;
+const rtDat=t=>new Date(t).toLocaleDateString('de-DE',{day:'2-digit',month:'2-digit',year:'numeric'});
+function rtPop(id){const p=byId(id);if(!p)return;const gm=gmLk(p),R=(i,t,s,a,x)=>`<div class="kcr">${kcRow(kcI(i,x||''),t,s,a,undefined,'h')}</div>`;
+ sheet(`<div class="sht">Bewertung</div><div class="mut" style="margin:4px 0 12px">${esc(p.name)}</div><div class="card apc kcc"><div class="kcrs"><div class="kcr"><div class="kcrt h">${kcI('star')}<span class="sp"><b>★\u00a0${r1(p.gRating)}${p.gCount?` · ${Number(p.gCount).toLocaleString('de-DE')} Bewertungen`:''}</b><small>${[rtSrc(p),p.gTs?'Stand '+rtDat(p.gTs):''].filter(Boolean).join(' · ')}</small></span></div></div>${gm?`<div class="kcr"><a class="kcrt h" href="${esc(gm)}" target="_blank" rel="noopener">${kcI('ext')}<span class="sp"><b>In Google Maps ansehen</b><small>Rezensionen lesen</small></span><span class="chev">${ic('ext',15)}</span></a></div>`:''}${R(gpOn()?'refresh':'spark','Neu abfragen',p.gNone&&p.gNone>=(p.gTs||0)?`zuletzt am ${rtDat(p.gNone)}: Google nennt keine Sterne`:gpOn()?'eine Abfrage bei Google Maps':'Claude sucht die Google-Bewertung',`data-a="rtNeu" data-k="${esc(id)}"`)}</div></div>`);try{const k=document.querySelector('#sheet .shhead .pgic');if(k)k.innerHTML=ic('star',20);$('#sheet').classList.add('fpsh');shSize();shStack()}catch(e){}}
+// Suche ohne Treffer: sagen, woran es liegt, und dass die gespeicherten Sterne bleiben (Meldung aus rateOne)
+const rtLeer=p=>{const n=`„${esc(DW_NAME(p.name))}“`;return (!gpOn()?`Claude hat für ${n} keine Bewertung gefunden.`:!gmId(p)&&(p.man||gmAlt(p.gNo))?`Google Maps kennt ${n} nicht, darum gibt es keine Sterne.`:`Google nennt für ${n} keine Sterne. Bei Dörfern und Gegenden ist das normal.`)+(p.gRating!=null?` Die gespeicherten ★\u00a0${r1(p.gRating)} bleiben.`:'')};
+rateOne=(f0=>function(id,neu){const p=byId(id);return p&&p.gRating!=null&&!neu?rtPop(id):f0(id)})(rateOne);
+KIA.rtNeu=el=>{const id=el.dataset.k;if(!shBackDo())placeSheet(id);setTimeout(()=>rateOne(id,1),60)};
+// Kopf der Ortsseite: Sterne neben Art und Land
+plStd=(f0=>function(id){const r=f0.apply(this,arguments);try{const p=byId(id),m=document.querySelector('#sheet .shhead .pgh .meta');if(p&&p.gRating!=null&&m&&!m.querySelector('.rtk'))m.insertAdjacentHTML('beforeend',`<span class="rtk">★\u00a0${r1(p.gRating)}</span>`)}catch(e){}return r})(plStd);
 // ==== /MODUL ui99.js ====
 // ---------- Start ----------
 applyTheme();
