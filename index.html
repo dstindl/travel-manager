@@ -3961,6 +3961,8 @@ button.vlgh{cursor:pointer;min-height:36px}
 .fzid{position:relative;flex:none;width:34px;height:34px;margin:-6px 0;border-radius:12px;display:flex;align-items:center;justify-content:center;background:color-mix(in srgb,var(--idea) 18%,var(--card));color:var(--idea);cursor:pointer}.fzid::after{content:'';position:absolute;inset:-8px -5px -8px -8px}.fzid:active{background:color-mix(in srgb,var(--idea) 32%,var(--card))}
 /* niedrige Bildschirme: Abspielen links neben den Ebenen, damit die Spalte unter den Kopf passt */
 @media (max-height:745px) and (max-width:859px){.mapfull.vlx .mtools.bot .vlpb{position:absolute;top:0;right:calc(100% + 6px)}}
+/* 0.95_18 */
+#sheet .kcrs .kci.wn{color:var(--warn);background:color-mix(in srgb,var(--warn) 16%,var(--card))}
 /* ==== /CSS x99.css ==== */
 </style></head><body>
 <main id="main"></main>
@@ -4480,16 +4482,16 @@ function gmHtml(body){body=String(body||'').slice(0,800000);const r=gmParse(body
  let name=null,addr=null;if(og){const p=gmEnt(og[1]).replace(/ - Google Maps$/,'').split(' · ');if(p[0]&&p[0]!=='Google Maps')name=p[0].trim();if(p[1])addr=p[1].trim()}
  if(!addr){const od=/<meta[^>]+(?:property="og:description"|name="description")[^>]+content="([^"]+)"/i.exec(body);if(od&&!/Google Maps/i.test(od[1]))addr=gmEnt(od[1])}
  return {lat,lon,name,addr}}
-function gmText(raw){const lines=String(raw).split(/\r?\n/).map(x=>x.trim()).filter(x=>x&&!/^https?:\/\//.test(x));
+function gmText(raw){const lines=String(raw).split(/\r?\n/).map(x=>x.trim()).filter((x,k,A)=>x&&!/^https?:\/\//.test(x)&&A.findIndex(y=>norm(y)===norm(x))===k);
  if(lines.length>=2)return {name:lines[0],addr:lines.slice(1).join(', ')};
- const t=String(raw).replace(/https?:\/\/\S+/g,' ').replace(/\s+/g,' ').trim();if(!t)return {};
+ const t=lines.join(' ').replace(/https?:\/\/\S+/g,' ').replace(/\s+/g,' ').trim();if(!t)return {};
  const m=/^(.*?[^\d\s,])\s*,?\s*(\d.*)$/.exec(t);if(m&&m[1].length>2)return {name:m[1].trim().replace(/,$/,''),addr:m[2].trim()};
  const c=t.split(',');if(c.length>1)return {name:c[0].trim(),addr:c.slice(1).join(',').trim()};return {name:t}}
 async function gmGeocode(q,c){if(!q)return null;try{const r=await photon(q,c);const f=c?r.filter(x=>hav(c,x)<80):r;if(f[0])return f[0]}catch(e){}
  try{const x=await nomSearch(q,c?[c.lon-.8,c.lat+.8,c.lon+.8,c.lat-.8]:null);if(x[0])return {lat:+x[0].lat,lon:+x[0].lon}}catch(e){}return null}
 async function gmResolve(raw,c){raw=String(raw).trim();const u=raw.match(/https?:\/\/\S+/)?.[0]||raw;const cp=coordParse(raw);const tx=cp?{}:gmText(raw);let r=cp?{lat:cp.lat,lon:cp.lon,name:null}:gmParse(u);let name=r.name||tx.name||null,addr=tx.addr||null,how='Link',fetched=false;
  if(r.lat==null&&/^https?:/i.test(u)){try{const f=await gmFetch(u);fetched=true;const a=gmParse(f.fin);const b=gmHtml(f.body);r={lat:a.lat??b.lat,lon:a.lon??b.lon};name=name||a.name||b.name;addr=addr||b.addr}catch(e){r={lat:null,lon:null}}}
- if(r.lat==null&&name&&gplKey()){try{const g=(await gplFind(name,c,{now:true}))[0];if(g){r={lat:g.lat,lon:g.lon};addr=addr||g.addr;how='Google'}}catch(e){}}
+ if(r.lat==null&&name&&gplKey()){try{const g=(await gNam(name,addr,c)).L[0];if(g){r={lat:g.lat,lon:g.lon};addr=addr||g.addr;how='Google'}}catch(e){}}
  if(r.lat==null&&addr){const g=await gmGeocode(addr,c)||await gmGeocode(addr.split(',').slice(0,3).join(','),c);if(g){r={lat:g.lat,lon:g.lon};how='Adresse'}}
  if(r.lat==null&&name){const g=await gmGeocode(name,c);if(g){r={lat:g.lat,lon:g.lon};how='Name'}}
  if(r.lat==null){const er=new Error((name?`„${name}“ erkannt, aber die Position fehlt: Der Kurzlink ließ sich nicht auflösen und der Ort steht nicht in OpenStreetMap. `:'Der Kurzlink ließ sich nicht auflösen. ')+'Sicherer Weg: In Google Maps lange auf den Ort drücken, die Koordinaten oben kopieren (z. B. 21.0640, 105.8330) und hier einfügen.');er.gmName=name;throw er}
@@ -4871,8 +4873,9 @@ function prCands(c){const out=[];S.stages.forEach((st,i)=>{if(st.gap||st.country
    Etappen-Assistent, KI-Zentrale. Arbeitet mit denselben Reisedaten wie 0.81.
    Vor der ersten Änderung eines Tages wird eine Tagessicherung angelegt.
    ====================================================== */
-const APP_VERSION='0.95_17';
+const APP_VERSION='0.95_18';
 const CHANGELOG=[
+ {v:'0.95_18',d:'28.12.2026',items:['Geteilter Ort aus Google Maps: Die App sucht in mehreren Stufen, auch wenn das Tageslimit für Bewertungen erreicht ist. Klappt es nicht, steht da, woran es liegt, und ihr könnt den Namen ändern oder Koordinaten einfügen']},
  {v:'0.95_17',d:'28.12.2026',items:['Karte: Die Leiste unten in der Tagesansicht entfällt, die Tage bekommen den Platz. Abspielen sitzt jetzt über den Ebenen, in beiden Ansichten an derselben Stelle','Karte groß gezogen: Etappe und Tage bleiben sichtbar und antippbar','Ausflug, der nicht mitfährt: Neben dem Schalter steht eine Glühbirne, ein Tipp und er ist wieder Idee','Behoben: Die Sterne aus der Liste stehen jetzt auch auf der Ortsseite. Tippen auf „Bewertung“ zeigt sie mit Herkunft und Stand, statt „Keine Bewertung gefunden“ zu melden','Pfeil links vor der ersten Etappe führt zum Überblick der ganzen Reise']},
  {v:'0.95_16',d:'28.12.2026',items:['Bilder zu Orten: Gibt es mehrere, stehen sie direkt als Karussell da. Unter jedem Bild stehen Urheber, Lizenz und Quelle','Einstellungen zeigen, aus welchen Quellen die gespeicherten Bilder kommen','Ideen, die weiter weg sind als eure Grenze unter Orte, stehen in der Tageskarte nur noch aufgeklappt, mit demselben Warnzeichen, und nicht auf der Karte','Mehr Abstand zwischen Griff und Zeitleiste','Die Anzahl der Ausflüge an den Tagen steht in dunklem Ton','Claude: Funken heißt konkrete Vorschläge zum Übernehmen, die Sprechblase öffnet den Chat']},
  {v:'0.95_15',d:'28.12.2026',items:['Tageskarte: Ein Tipp auf Ausflug, Halt, Idee, Unterkunft, Restaurant oder Transfer zeigt und markiert ihn auf der Karte. Noch ein Tipp auf Zeile oder Marke öffnet die Seite, der Pfeil öffnet immer direkt','Karte: Über den Tagen steht jetzt die Etappe mit Nummer, Name und Zeitraum, antippen öffnet sie. Unten steht der Tag','„Noch unverplant“: Ideen und Ausflüge ohne Tag stehen an jedem Tag der Etappe, bis sie eingeplant sind','Ideen in der Nähe stehen direkt unter dem Ausflug oder der Teilstrecke, zu der sie passen, mit Entfernung','Ausflug oder Halt ausgeschaltet: Er steht sofort wieder bei den Ideen, „eben noch“ zeigt, was es war. Einschalten stellt alles wieder her']},
@@ -6120,14 +6123,14 @@ function shProgSet(t,p,sub){const box=sheetOpen()&&$('#shPg');const bar=p==null?
  if(box){box.innerHTML=h;return}sheet(`<div class="sht">Geteilte Fotos und Videos</div><div id="shPg" style="margin-top:8px">${h}</div>`)}
 function shareText(tx){if(bkLooks(tx)){UI.bkPre=null;return bkRun({text:tx,name:'Geteilter Text'})}sharePlace(tx)}
 async function sharePlace(raw){const tx=gmText(raw);const nm=tx.name||'';const q=[nm,tx.addr].filter(Boolean).join(', ');const R=UI.res={q:nm||'Geteilter Ort',load:true,share:raw};shareSheet();
- const jobs=[];if(gplKey()&&nm)jobs.push((async()=>{let r=[];try{r=await gplFind(q,null,{now:true,strict:true})}catch(e){}if(!r.length){try{r=await gplFind(q,null,{now:true})}catch(e){}}return r})());
+ let gE='';const jobs=[];if(gplKey()&&nm)jobs.push(gNam(nm,tx.addr,null).then(r=>{gE=r.err;return r.L}));
  if(nm)jobs.push(liveFind(q,null,50,{noG:true}).then(r=>Array.isArray(r)?r:[]).catch(()=>[]));
  let all=(nm?localFind(nm,null):[]).concat((await Promise.all(jobs)).flat());let err=null;
  if(!all.length){try{all=[await gmResolve(raw,null)]}catch(e){err=e.message}}
  const out=[];for(const x of all){if(!x||x.lat==null)continue;if(!out.some(o=>norm(o.name)===norm(x.name)&&hav(o,x)<2))out.push(x)}
  let res=srchRank(out,nm,null);res.forEach(x=>{x._tk=tripNearKm(x);x._ok=x._tk<=400||inTrip(x)===true});const exact=x=>norm(x.name)===norm(nm)||norm(noDia(x.name))===norm(noDia(nm));
  res=res.filter(x=>x._ok||x._tk<1500).sort((a,b)=>(b._ok-a._ok)||(exact(b)-exact(a))||((b._rel||0)-(a._rel||0))||(a._tk-b._tk)).slice(0,8);
- if(UI.res!==R)return;UI.res={q:nm,list:res,err,share:raw};shareSheet();rateResults(UI.res)}
+ if(UI.res!==R)return;UI.res={q:nm,list:res,err,gE,share:raw};shareSheet();rateResults(UI.res)}
 function shareSheet(){const R=UI.res;if(!R)return;
  sheet(`<div class="sht">Geteilter Ort</div><div class="mut" style="margin:4px 0 12px">${esc(R.q||'')}${R.rating?' · <span style="color:var(--ki)">Claude holt Bewertungen …</span>':''}</div>${R.load?`<div class="card kb"><div class="small mut"><span class="spin"></span>Suche den Ort …</div></div>`:R.list&&R.list.length?`<div class="card">${R.list.map((x,n)=>row({icn:x.saved?'pin':x.google?'star':'globe',t:esc(x.name),s:`${x.saved?'schon gespeichert · ':''}${esc(x.type||'')}${x.gRating!=null?' · '+rateTxt(x):''}`,a:`data-a="resPick" data-k="${n}"`})).join('')}</div>`:`<div class="card"><div class="empty small">Ort nicht gefunden${R.err?' ('+esc(R.err)+')':''}.</div></div>`}`)}
 
@@ -25140,6 +25143,22 @@ rateOne=(f0=>function(id,neu){const p=byId(id);return p&&p.gRating!=null&&!neu?r
 KIA.rtNeu=el=>{const id=el.dataset.k;if(!shBackDo())placeSheet(id);setTimeout(()=>rateOne(id,1),60)};
 // Kopf der Ortsseite: Sterne neben Art und Land
 plStd=(f0=>function(id){const r=f0.apply(this,arguments);try{const p=byId(id),m=document.querySelector('#sheet .shhead .pgh .meta');if(p&&p.gRating!=null&&m&&!m.querySelector('.rtk'))m.insertAdjacentHTML('beforeend',`<span class="rtk">★\u00a0${r1(p.gRating)}</span>`)}catch(e){}return r})(plStd);
+// ===================== 0.95_18 =====================
+// ---------- Geteilter Ort: Google in Stufen, Fehler werden genannt, kein Ende ohne Ausweg ----------
+// Erst mit Sternen im Reisegebiet, dann das kostenlose Verzeichnis ohne Grenze, zuletzt mit jedem Reiseland dahinter. err = woran es bei Google lag
+async function gNam(nm,ad,c){const L0=x=>Array.isArray(x)?x:[],z=(ad||'').trim(),q=[nm,z&&norm(z)!==norm(nm)?z:''].filter(Boolean).join(', ');let err='';
+ const F=async f=>{for(let k=0;k<2;k++)try{const r=L0(await f());if(r.length)err='';return r}catch(e){err=e.message||String(e);if(!/fetch|network|antwortet nicht|Zeitüberschreitung|gestört|Load failed/i.test(err))return [];if(!k)await new Promise(r=>setTimeout(r,900))}return []};
+ if(!gplKey())return {L:[],err:''};if(navigator.onLine===false)return {L:[],err:'Gerade ohne Internet'};
+ let L=gplBlocked()?[]:await F(()=>gplFind(q,c,{now:true,strict:!c}));
+ if(!L.length&&gmFrei())L=await F(()=>owGoogle(q,c,50));if(!L.length&&!err&&q!==nm&&gmFrei())L=await F(()=>owGoogle(nm,c,50));
+ if(!L.length&&!err&&gmFrei()&&!c){const C=[...new Set(S.stages.filter(s=>!s.gap).map(s=>s.country))].slice(0,5),R=await Promise.all(C.map(k=>owGoogle(`${nm}, ${country(k).name}`,null).catch(()=>[]))),ok=x=>posSim(x.name,nm)>=.6;L=R.flat().filter(ok)}
+ if(!L.length&&!err&&!gmFrei()&&gplBlocked())err=gplWarum();return {L,err}}
+// Warum der Ort fehlt, in einem Satz
+const shWarum=R=>{const g=R.gE;if(navigator.onLine===false)return 'Gerade ohne Internet. Sobald ihr wieder online seid, hier noch einmal suchen.';if(!gplKey())return 'OpenStreetMap kennt ihn nicht, und der Kurzlink ließ sich nicht öffnen. Mit einem Google-Schlüssel in den Einstellungen sucht die App auch bei Google Maps.';
+ return g?`Bei Google klappt es gerade nicht: ${esc(g.replace(/\.$/,''))}. OpenStreetMap kennt ihn nicht.`:'Weder Google Maps noch OpenStreetMap kennen diesen Namen.'};
+shareSheet=(f0=>function(){const R=UI.res;if(!R||R.load||R.list&&R.list.length||!R.share)return f0.apply(this,arguments);const u=(String(R.share).match(/https?:\/\/\S+/)||[''])[0];
+ sheet(`<div class="sht">Geteilter Ort</div><div class="mut" style="margin:4px 0 12px">${esc(R.q||'')}</div><div class="card apc kcc"><div class="kcrs"><div class="kcr"><div class="kcrt h">${kcI('alert','wn')}<span class="sp"><b>Noch nicht gefunden</b><small>${shWarum(R)}</small></span></div></div>${u?`<div class="kcr"><a class="kcrt h" href="${esc(u)}" target="_blank" rel="noopener">${kcI('ext')}<span class="sp"><b>In Google Maps öffnen</b><small>lange auf die Stelle drücken, die Zahlen oben kopieren und hier einfügen</small></span><span class="chev">${ic('ext',15)}</span></a></div>`:''}</div></div>${fld('shNm','Name oder Koordinaten',R.q||'',{ph:'z. B. 12.4632, 106.0231',attr:'maxlength="160" autocomplete="off"'})}${btns('<button class="btn p" style="flex:1" data-a="shNeu">Noch einmal suchen</button>','<button class="btn" data-a="close">Abbrechen</button>')}`);try{$('#sheet').classList.add('fpsh');shSize()}catch(e){}})(shareSheet);
+KIA.shNeu=()=>{const R=UI.res,v=(fv('shNm')||'').trim();if(!R||!v)return;const u=(String(R.share||'').match(/https?:\/\/\S+/)||[''])[0],c=coordParse(v);GPL_CACHE.clear();OW_C.clear();sharePlace(c?`${R.q&&!coordParse(R.q)?R.q+'\n':''}${v}`:[v,u].filter(Boolean).join('\n'))};
 // ==== /MODUL ui99.js ====
 // ---------- Start ----------
 applyTheme();
