@@ -4009,6 +4009,8 @@ button.vlgh{cursor:pointer;min-height:36px}
 .tgh{display:flex;align-items:center;gap:12px;padding:10px 16px}.tgh .sp{min-width:0;display:flex;flex-direction:column}.tgh b{font-size:max(8px,calc(14px - var(--fsd,0px)));font-weight:600;line-height:1.3}.tgh small{font-size:max(8px,calc(12px - var(--fsd,0px)));color:var(--ink3);line-height:1.35}
 .idlr{padding:12px 16px 14px;font-size:max(8px,calc(13px - var(--fsd,0px)));line-height:1.45;color:var(--ink3)}
 .idtg{padding-top:8px!important;margin-bottom:16px!important}
+#mapalt{position:absolute!important;inset:0;pointer-events:none;opacity:1;transition:opacity .16s}
+.pinx{border:0;background:none;padding:6px 2px;margin:-6px 0;font:inherit;color:inherit;text-decoration:underline}
 /* ==== /CSS x99.css ==== */
 </style></head><body>
 <main id="main"></main>
@@ -4862,8 +4864,9 @@ function prCands(c){const out=[];S.stages.forEach((st,i)=>{if(st.gap||st.country
    Etappen-Assistent, KI-Zentrale. Arbeitet mit denselben Reisedaten wie 0.81.
    Vor der ersten Änderung eines Tages wird eine Tagessicherung angelegt.
    ====================================================== */
-const APP_VERSION='0.95_29';
+const APP_VERSION='0.95_30';
 const CHANGELOG=[
+ {v:'0.95_30',d:'29.12.2026',items:['Karte: Beim Schließen eines Fensters bleibt das Bild stehen. Es baut nicht mehr neu auf, egal ob ihr über das Kreuz, Zurück oder daneben schließt','Karte: Beim Öffnen der Liste springt der Ausschnitt nicht mehr weg','Texte zu Orten müssen zur Lage passen: Gleichnamige Orte in einer anderen Gegend zählen nicht mehr. Steht ein falscher Text da, holt „passt nicht“ einen neuen']},
  {v:'0.95_29',d:'29.12.2026',items:['Ausflüge der Etappe: Jeder Tag trägt sein Datumssymbol. Alles ohne Tag steht jetzt überall unter „Ideen“, statt „Ohne Tag“, „Noch ohne Tag“ und „Noch unverplant“','Wird ein Ausflug wieder zur Idee, rückt er sofort zu den Ideen. Die Nadel fragt dort nach dem Tag, und Ideen lassen sich auf einen Tag ziehen']},
  {v:'0.95_28',d:'29.12.2026',items:['Tageskarte mit Tabs: „Tag“ zeigt, was eingeplant ist, daneben Fahrt, Schlafen, Ausflüge und Essen. Der gewählte Tab bleibt beim Blättern durch die Tage','Tab „Essen“: Der Kalender plant ein Restaurant für das Datum ein, „In Ausflug umwandeln“ macht daraus einen Ausflug mit Anfahrt. Die Zahl am Datum zählt dort Restaurants, sonst Ausflüge','Transfer: Die Dauer kommt aus Abfahrt und Ankunft, laut Karte oder ihr tragt sie in Stunden und Minuten selbst ein. Bei Flügen zählt die Ortszeit des Zwischenflughafens','Restaurant vom Tag genommen: Es rückt sofort zurück zu „Gemerkt“. Weite Wege zum Restaurant rechnen mit dem Auto statt dem Tuk-Tuk','Fahrzeiten stehen auf Route, Transfer und Tageskarte jetzt gleich da, über die Halte gerechnet und in einer Schreibweise wie „3 h 34“','„Heute“ zeigt am Wechsel zur nächsten Etappe die Weiterfahrt statt „Freier Tag“, wenn der Transfer fehlt oder für einen anderen Tag gebucht ist. „Buchung prüfen“ steht nur noch an den Teilfahrten, die es betrifft']},
  {v:'0.95_27',d:'28.12.2026',items:['Restaurants in der Tageskarte stehen jetzt direkt unter den Ausflügen. Das Kalender-Symbol ordnet ein Restaurant nur dem Tag zu, ohne Anfahrt. Wer navigieren will, wandelt es in einen Ausflug um','Restaurantseite: Die Zahl am Datum zählt nur Restaurants. Als Ausflug umgewandelt zählt es bei den Ausflügen','Die Zahl in der Datumsleiste ist jetzt dunkel','Karte: Abspielen steht immer über dem Ebenen-Symbol, auch wenn wenig Platz ist']},
@@ -7431,24 +7434,24 @@ const piNorm=s=>String(s||'').normalize('NFD').replace(/[̀-ͯ]/g,'').replace(/�
 function piSim(a,b){const A=new Set(piNorm(a)),B=new Set(piNorm(b));if(!A.size||!B.size){const x=String(a||'').toLowerCase(),y=String(b||'').toLowerCase();return x&&y&&(x.includes(y)||y.includes(x))?0.6:0}let n=0;A.forEach(w=>{if(B.has(w))n++});return n/Math.min(A.size,B.size)}
 async function piJson(u){const ac=new AbortController();const t=setTimeout(()=>ac.abort(),9000);try{const r=await fetch(u,{signal:ac.signal});if(!r.ok)return null;return await r.json()}catch(e){return null}finally{clearTimeout(t)}}
 async function wikiSum(lang,title){const j=await piJson(`https://${lang}.wikipedia.org/api/rest_v1/page/summary/${encodeURIComponent(String(title).replace(/ /g,'_'))}`);
- if(!j||j.type==='disambiguation'||!j.extract||j.extract.length<40)return null;return {t:j.extract.slice(0,900),url:(j.content_urls&&(j.content_urls.mobile||j.content_urls.desktop)||{}).page||`https://${lang}.wikipedia.org/wiki/${encodeURIComponent(title)}`,lang,title:j.title}}
+ if(!j||j.type==='disambiguation'||!j.extract||j.extract.length<40)return null;return {t:j.extract.slice(0,900),url:(j.content_urls&&(j.content_urls.mobile||j.content_urls.desktop)||{}).page||`https://${lang}.wikipedia.org/wiki/${encodeURIComponent(title)}`,lang,title:j.title,co:j.coordinates&&[j.coordinates.lat,j.coordinates.lon]}}
 async function wikiFind(lang,p){const cand=[];
  if(p.lat!=null){const j=await piJson(`https://${lang}.wikipedia.org/w/api.php?action=query&list=geosearch&gscoord=${(+p.lat).toFixed(5)}|${(+p.lon).toFixed(5)}&gsradius=5000&gslimit=15&format=json&origin=*`);((j&&j.query&&j.query.geosearch)||[]).forEach(x=>cand.push({t:x.title,s:piSim(p.name,x.title)+0.05}))}
  if(!cand.some(c=>c.s>=0.55)){const j=await piJson(`https://${lang}.wikipedia.org/w/api.php?action=query&list=search&srsearch=${encodeURIComponent(p.name)}&srlimit=5&format=json&origin=*`);((j&&j.query&&j.query.search)||[]).forEach(x=>cand.push({t:x.title,s:piSim(p.name,x.title)}))}
  cand.sort((a,b)=>(b.s+piJac(p.name,b.t)*.3)-(a.s+piJac(p.name,a.t)*.3));return cand[0]&&cand[0].s>=0.55?cand[0].t:null}
 const AI_INFO_SYS=`Du schreibst für eine Reise-App kurze Infotexte zu Sehenswürdigkeiten, Ausflugszielen und Orten in Asien. Nutze die Websuche, falls verfügbar.
-Antworte NUR mit JSON ohne Kommentare: {"t":"2–3 Sätze auf Deutsch: was es ist und was man dort erlebt, sachlich","src":"Quelle kurz"}
-Regeln: Nur belegte Fakten, nichts erfinden. Ist der Ort nicht eindeutig zu finden, t leer lassen.`;
+Antworte NUR mit JSON ohne Kommentare: {"t":"2–3 Sätze auf Deutsch: was es ist und was man dort erlebt, sachlich","src":"Quelle kurz","lat":Breite des beschriebenen Ortes laut Quelle,"lon":Länge}
+Regeln: Nur belegte Fakten, nichts erfinden. Beschreibe den Ort an den genannten Koordinaten und bei der genannten Etappe. Viele Orte heißen gleich oder ähnlich: Nennt eine Quelle eine andere Provinz oder Gegend, gehört sie nicht dazu. Ist der Ort nicht eindeutig zu finden, t leer lassen.`;
 async function placeInfoLoad(p,o={}){if(!p||!p.name||PI_BUSY.has(p.id))return;if(p.info&&p.info.t)return;if(p.infoNone&&Date.now()-p.infoNone<14*864e5&&!o.force)return;PI_BUSY.add(p.id);piRefresh(p.id);
  try{let r=null;const lat=p.lat!=null?p:null;
-  if(p.wikiTitle)r=await wikiSum('de',p.wikiTitle);
-  if(!r){const t=await wikiFind('de',lat?p:{name:p.name});if(t)r=await wikiSum('de',t)}
-  let en=null;if(!r){en=p.wikiEn?await wikiSum('en',p.wikiEn):null;if(!en){const t=await wikiFind('en',lat?p:{name:p.name});if(t)en=await wikiSum('en',t)}}
+  if(p.wikiTitle)r=piNah(await wikiSum('de',p.wikiTitle),p);
+  if(!r){const t=await wikiFind('de',lat?p:{name:p.name});if(t)r=piNah(await wikiSum('de',t),p)}
+  let en=null;if(!r){en=p.wikiEn?piNah(await wikiSum('en',p.wikiEn),p):null;if(!en){const t=await wikiFind('en',lat?p:{name:p.name});if(t)en=piNah(await wikiSum('en',t),p)}}
   if(r)p.info={t:r.t,src:'Wikipedia',url:r.url,ts:Date.now()};
   else if(aiKey()&&!o.noAi){const where=[p.region,(k=>k>=0?pname(S.stages[k]):'')(typeof exStageIdx==='function'?exStageIdx(p):-1),country(p.country).name].filter(Boolean).join(', ');
    const msg=en?`Ort: ${p.name} (${where}).\nEnglischer Wikipedia-Text als Grundlage – fasse ihn auf Deutsch zusammen. Handelt der Text nicht von genau diesem Ort, sondern z. B. von einem gleichnamigen Fluss, dann t leer lassen:\n${en.t}`:`Ort: ${p.name} (${where})${p.lat!=null?`, Koordinaten ${(+p.lat).toFixed(4)}, ${(+p.lon).toFixed(4)}`:''}.`;
-   const ask=m=>aiCallWeb({system:AI_INFO_SYS,max:700,timeout:80000,messages:[{role:'user',content:m}]},2);let res=en?await aiCall({system:AI_INFO_SYS,max:600,timeout:60000,messages:[{role:'user',content:msg}]}):await ask(msg);
-   let J={};try{J=aiJson(res.text)}catch(e){}let t=String(J.t||'').trim();if(en&&(t.length<=30||PI_BAD.test(t))){en=null;res=await ask(`Ort: ${p.name} (${where})${p.lat!=null?`, Koordinaten ${(+p.lat).toFixed(4)}, ${(+p.lon).toFixed(4)}`:''}.`);J={};try{J=aiJson(res.text)}catch(e){}t=String(J.t||'').trim()}
+   const ask=m=>aiCallWeb({system:AI_INFO_SYS,max:700,timeout:80000,messages:[{role:'user',content:m}]},2);let res=en?await aiCall({system:AI_INFO_SYS,max:600,timeout:60000,messages:[{role:'user',content:msg}]}):await ask(msg+piWar(p));
+   let J={};try{J=aiJson(res.text)}catch(e){}let t=!en&&!piLage(J,p)?'':String(J.t||'').trim();if(en&&(t.length<=30||PI_BAD.test(t))){en=null;res=await ask(`Ort: ${p.name} (${where})${p.lat!=null?`, Koordinaten ${(+p.lat).toFixed(4)}, ${(+p.lon).toFixed(4)}`:''}.`+piWar(p));J={};try{J=aiJson(res.text)}catch(e){}t=piLage(J,p)?String(J.t||'').trim():''}
    if(t.length>30)p.info={t:t.slice(0,700),src:en?'Wikipedia (englisch), zusammengefasst von Claude':'Claude · '+String(J.src||'Websuche').slice(0,40),url:en?en.url:'',ts:Date.now(),usd:res.usd};else p.infoNone=Date.now()}
   else if(en)p.info={t:en.t,src:'Wikipedia (englisch)',url:en.url,ts:Date.now()};
   else p.infoNone=Date.now();
@@ -18533,7 +18536,7 @@ function mklSheet(){if(!mklOn())return;const l=UI.rc&&UI.rc!=='all'?UI.rc:'',was
  const s=$('#sheet');s.classList.add('mklsh');s.classList.toggle('shmapx',!!big||MKL.big===1);MKL.big=0;UI.shRe={f:'mklSheet',a:[]};UI.mapCur=null;
  if(!was)mklShift(1);requestAnimationFrame(()=>mklShow())}
 // Karte rückt mit, damit die Auswahl über der Liste sichtbar bleibt
-function mklShift(on){if(!MAP||!MAP.panBy)return;if(UI.mst==null&&!UI.mx&&mklAt()&&!MKL.dy)return mklFit(true);const y=on?Math.round(innerHeight*.19):-MKL.dy;MKL.dy=on?y:0;if(y)try{MAP.panBy([0,y],{animate:true,duration:.25})}catch(e){}}
+function mklShift(on){if(!MAP||!MAP.panBy)return;if(vlOn()&&document.querySelector('#main .vlp')){MKL.dy=0;return}if(UI.mst==null&&!UI.mx&&mklAt()&&!MKL.dy)return mklFit(true);const y=on?Math.round(innerHeight*.19):-MKL.dy;MKL.dy=on?y:0;if(y)try{MAP.panBy([0,y],{animate:true,duration:.25})}catch(e){}}
 // Beim Öffnen steht die gewählte Zeile im Blick
 function mklShow(){const b=document.querySelector('#sheet .mklls'),r=b&&(b.querySelector('.kci.rgcu:not(.no)')||b.querySelector('.kci.rgcu'));if(!r||MKL.q)return;const c=r.closest('.kcr'),k=c.closest('.kcc');const y=(c===k.querySelector('.kcr')?k:c).getBoundingClientRect().top-b.getBoundingClientRect().top;b.scrollTop+=y-2}
 function mklList(top){const b=document.querySelector('#sheet .mklls');if(!b)return;const y=b.scrollTop;b.innerHTML=mklBody();b.scrollTop=top?0:y;const x=document.querySelector('#sheet .mklhd .lsx');if(x)x.hidden=!MKL.q}
@@ -20534,7 +20537,7 @@ sheet=(s0=>function(){if(!sheetOpen())GD.m={};const r=s0.apply(this,arguments);t
 const SV={n:0,r:0,t:0};
 save=(f0=>function(){SV.n++;return f0.apply(this,arguments)})(save);
 render=(f0=>function(){const r=f0.apply(this,arguments);SV.r=SV.n;return r})(render);
-function svSoon(){if(SV.n===SV.r)return;clearTimeout(SV.t);SV.t=setTimeout(()=>{if(SV.n===SV.r||sheetOpen())return;const a=document.activeElement;if(a&&/^(INPUT|TEXTAREA)$/.test(a.tagName)&&a.closest('#main'))return;UI.keepY=true;render()},40)}
+var svSoon;
 closeSheet=(f0=>function(){const was=sheetOpen();const r=f0.apply(this,arguments);if(was&&!sheetOpen())svSoon();return r})(closeSheet);
 // ===================== 0.94_59 · Zwischenhalte je Transfer =====================
 // Daten: leg.stops = [{n:Name, t:'HH:MM', d:Minuten Aufenthalt, s:Notiz, h:1 (schönster Abschnitt ab hier), lat, lon, web, ki:1}]
@@ -24688,6 +24691,36 @@ function exAbl(p,day,el){const s=exStageIdx(p),i=pState(p)==='Eingeplant'&&s>=0?
 // ohne Ausflug steht am An- und Abreisetag, woher es kommt und wohin es geht
 const tgWeg=(i,t)=>{const d=stagesDated()[i],k=t===iso(d.from)?rqPrev(i):t===iso(d.to)?rqNextI(i):-1,n=k>=0?esc(lgShort(pname(S.stages[k]).split(' / ')[0])):'';return n?t===iso(d.from)?`von ${n}`:`weiter nach ${n}`:t===iso(d.to)?'Heimreise':''};
 const tgKopf=(t,l,n,r,e)=>`<div class="tgh">${rgDay(t)}<span class="sp"><b>${l}</b><small>${[n?`${n} ${n===1?'Ausflug':'Ausflüge'}`:'',r?`${r} ${r===1?'Restaurant':'Restaurants'}`:''].filter(Boolean).join(' · ')||e||'nichts geplant'}</small></span></div>`;
+// ===================== g187: Kartenmodus: Ein Fenster schließen lässt die Karte stehen =====================
+// svSoon() zeichnet nach dem Schließen die Seite neu, sobald irgendetwas gespeichert wurde. Im Kartenmodus genügt es, die Tageskarte aufzufrischen
+const SM={sig:null,css:0};
+const smAn=()=>{try{return vlOn()&&!!MAP&&!!window.L&&!!document.querySelector('#main .vlp')}catch(e){return false}};
+// was die Karte zeichnet, ohne Halte, Ausflüge und Restaurants. Die tauscht fzRe() einzeln aus
+const smSig=()=>JSON.stringify([isDark(),UI.rc,mapPref(),stagesDated().map(d=>{const s=S.stages[d.i],h=s.stay||{};return [s.id,s.placeId,d.nights,gL(s),iso(d.from),stageLL(d.i),h.status,h.paid,h.name,legsOf(s).map(l=>[l.mode,l.status,l.paid,l.from,l.to,l.fromLL,l.toLL,l.date,l.dep,l.arr,l.dur])]})]);
+const smTag=R=>JSON.stringify(R.map(s=>[s.t,s.i,+s.a,s.i>=0?legsOf(S.stages[s.i]).map(l=>l.stops||0):0,...['pre','ex','rs'].map(k=>(s[k]||[]).map(p=>[p.id,p.name,p.lat,p.lon,p.planned,p.day,p.tt||0]))]));
+function smWeich(){let N;try{N=vlMkS()}catch(e){return false}if(smTag(N)!==SM.tag){fzRe();SM.tag=smTag(VL.S);return true}VL.S=N;pinNeu();vlFill();vlZl();return true}
+svSoon=function(){if(SV.n===SV.r)return;clearTimeout(SV.t);SV.t=setTimeout(()=>{if(SV.n===SV.r||sheetOpen())return;const a=document.activeElement;if(a&&/^(INPUT|TEXTAREA)$/.test(a.tagName)&&a.closest('#main'))return;
+ if(smAn()&&SM.sig&&SM.sig===smSig())try{if(smWeich()){SV.r=SV.n;return}}catch(e){console.warn('Karte',e)}UI.keepY=true;render()},40)};
+// ---------- Muss die Karte wirklich neu gezeichnet werden, bleibt das alte Bild liegen, bis das neue fertig ist ----------
+// Regeln für #map gelten auch für das Standbild
+function smCss(){if(SM.css)return;SM.css=1;const out=[],lauf=(L,v,n)=>{for(const r of L){if(r.selectorText){if(/#map\b/.test(r.selectorText))out.push(v+r.selectorText.split(',').filter(x=>/#map\b/.test(x)).join(',').replace(/#map\b/g,'#mapalt')+'{'+r.style.cssText+'}'+n)}else if(r.cssRules&&r.conditionText!=null)lauf(r.cssRules,v+(r.type===4?'@media ':'@supports ')+r.conditionText+'{',n+'}')}};
+ for(const s of document.styleSheets)try{lauf(s.cssRules,'','')}catch(e){}const t=document.createElement('style');t.textContent=out.join('\n');document.head.appendChild(t)}
+function smBild(){const m=document.getElementById('map');if(!m||!m.offsetWidth)return null;smCss();const c=m.cloneNode(true);c.id='mapalt';c.setAttribute('aria-hidden','true');c.querySelectorAll('[id]').forEach(e=>e.removeAttribute('id'));return c}
+function smAuf(c,alt){const m=document.getElementById('map');if(!m)return;document.querySelectorAll('#mapalt').forEach(e=>e.remove());m.after(c);let n=0,v='',ruhe=0;const weg=()=>{clearInterval(t);removeEventListener('pointerdown',weg,true);c.style.opacity=0;setTimeout(()=>c.remove(),180)};
+ addEventListener('pointerdown',weg,true);const t=setInterval(()=>{if(!c.isConnected)return weg();if(++n>45)return weg();if(!MAP||MAP===alt||!MAP._loaded)return;const T=[...m.querySelectorAll('.leaflet-tile')],q=MAP.getCenter(),k=[q.lat,q.lng,MAP.getZoom(),m.querySelectorAll('.leaflet-marker-icon').length].join();ruhe=k===v?ruhe+1:0;v=k;if(ruhe>=3&&T.length&&(T.every(e=>e.classList.contains('leaflet-tile-loaded'))||n>30))weg()},60)}
+render=(f0=>function(){const an=smAn(),alt=MAP;let c=null;if(an)try{c=smBild()}catch(e){}const r=f0.apply(this,arguments);try{if(vlOn()){SM.sig=smSig();SM.tag=smTag(vlMkS());if(c)smAuf(c,alt)}else SM.sig=null}catch(e){console.warn('Standbild',e)}return r})(render);
+fzRe=(f0=>function(){const r=f0.apply(this,arguments);try{if(smAn())SM.tag=smTag(VL.S)}catch(e){}return r})(fzRe);
+// ---------- Infotext zum Ort: Er muss zur Lage passen, gleichnamige Orte woanders zählen nicht ----------
+const PI_KM=60;
+const piNah=(r,p)=>!r||(p.infoX||[]).includes(r.url)||r.co&&p.lat!=null&&hav({lat:+r.co[0],lon:+r.co[1]},p)>PI_KM?null:r;
+const piLage=(J,p)=>{const a=parseFloat(J&&J.lat),b=parseFloat(J&&J.lon);return p.lat==null||!isFinite(a)||!isFinite(b)||a===0&&b===0||hav({lat:a,lon:b},p)<=PI_KM};
+const piWar=p=>p.infoF?`\nEin früherer Text war falsch, er beschrieb einen anderen Ort: „${String(p.infoF).slice(0,160)}“. Beschreibe nur den Ort an den Koordinaten.`:'';
+// Texte aus Wikipedia einmal nachträglich gegen die Lage prüfen, kostenlos beim Öffnen
+async function piPruef(p){const I=p&&p.info;if(!I||!I.t||I.ck||p.lat==null||!I.url||!/wikipedia\.org/.test(I.url)||PI_BUSY.has(p.id)||navigator.onLine===false)return;const m=/\/\/(\w+)\.(?:m\.)?wikipedia\.org\/wiki\/([^?#]+)/.exec(I.url);if(!m)return;
+ const r=await wikiSum(m[1],decodeURIComponent(m[2]));if(!r||p.info!==I)return;if(piNah(r,p)){I.ck=1;return save()}p.infoX=[...(p.infoX||[]),I.url,r.url].filter((x,n,A)=>x&&A.indexOf(x)===n);p.infoF=I.t.slice(0,160);delete p.info;delete p.wikiTitle;delete p.wikiEn;save();placeInfoLoad(p,{force:1})}
+placeSheet=(f0=>function(id){const r=f0.apply(this,arguments);try{const p=byId(id);if(p&&sheetOpen())piPruef(p).catch(()=>{})}catch(e){}return r})(placeSheet);window.placeSheet=placeSheet;
+piHtml=(f0=>function(p){const h=f0.apply(this,arguments);return p&&p.info&&p.info.t&&aiKey()?h.replace(/<\/div><\/div>$/,` · <button class="pinx" data-a="piNeu" data-k="${esc(p.id)}">passt nicht</button></div></div>`):h})(piHtml);
+Object.assign(window.KIA,{piNeu:async el=>{const p=byId(el.dataset.k);if(!p||!p.info||PI_BUSY.has(p.id))return;const u=htSnap(),I=p.info;if(I.url)p.infoX=[...new Set([...(p.infoX||[]),I.url])];p.infoF=String(I.t).slice(0,160);delete p.info;delete p.infoNone;delete p.wikiTitle;delete p.wikiEn;save();await placeInfoLoad(p,{force:1});htUndo(u,p.info&&p.info.t?`${esc(p.name)}: neuer Text.`:`${esc(p.name)}: Kein Text gefunden, der zur Lage passt.`)}});
 // ==== /MODUL ui99.js ====
 // ---------- Start ----------
 applyTheme();
