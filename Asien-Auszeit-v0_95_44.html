@@ -4080,6 +4080,9 @@ a.kcrt.kll{text-decoration:none;color:inherit}.kll .kcpr{margin-left:4px}.kll .s
 #sheet>.shfoot .fbtn.rzw.drei{grid-template-columns:repeat(3,1fr)}#sheet>.shfoot .fbtn.rzw.drei .btn:last-child{grid-column:auto}#sheet>.shfoot .fbtn.rz1 .btn{flex:1;justify-content:center}
 .rzi{display:flex;flex:none}.btn:not(.p)>.rzi.idee{color:var(--idea)}.btn:not(.p)>.rzi.plan{color:var(--acc)}.btn:not(.p)>.rzi.rs{color:var(--rsc,#E8833A)}
 #sheet>.shfoot:has(.rzw) .fbtn.mapx .btn{height:40px;background:none;box-shadow:inset 0 0 0 1px var(--line2,var(--line));color:var(--ink2);font-weight:500;font-size:max(8px,calc(14px - var(--fsd,0px)))!important}
+/* 0.95_44 Ausflüge: Reiter Ausflüge und Ideen */
+.exrt{margin:0 0 14px}.exz{font-style:normal;font-weight:600;color:var(--acc);margin-left:0}
+.exrt button{gap:7px}
 /* ==== /CSS x99.css ==== */
 </style></head><body>
 <main id="main"></main>
@@ -4933,8 +4936,9 @@ function prCands(c){const out=[];S.stages.forEach((st,i)=>{if(st.gap||st.country
    Etappen-Assistent, KI-Zentrale. Arbeitet mit denselben Reisedaten wie 0.81.
    Vor der ersten Änderung eines Tages wird eine Tagessicherung angelegt.
    ====================================================== */
-const APP_VERSION='0.95_43';
+const APP_VERSION='0.95_44';
 const CHANGELOG=[
+ {v:'0.95_44',d:'29.12.2026',items:['Ausflüge der Etappe: Zwei Reiter „Ausflüge“ und „Ideen“ mit Anzahl. Alle Ideen sind einen Tipp entfernt','Ausflüge, denen nur der Tag fehlt, stehen dort ganz oben unter „Noch ohne Tag“','Weiter entfernte Ideen kommen wie in der Tageskarte erst auf Tipp. Die Überschrift „Ideen“ in der Tageskarte öffnet gleich den passenden Reiter']},
  {v:'0.95_43',d:'29.12.2026',items:['Neuer Ort: „Als Ausflug“, „Als Idee“, „Als Restaurant“ und „Als Etappe“ stehen gleich groß in der Auswahl','Tageskarte, Reiter „Fahrt“: Gibt es an einem Tag die Anreise und eine Fahrt zum Ausflug, stehen sie in zwei Gruppen mit Überschrift']},
  {v:'0.95_42',d:'29.12.2026',items:['Tageskarte: Transfers sind mit „Anreise“ oder „Rückreise“ gekennzeichnet','„Halt hinzufügen“ steht direkt unter dem Transfer. Spots an der Strecke hängen darunter an einer feinen Linie','Reihenfolge der Reiter: Tag, Fahrt, Ausflüge, Essen, Unterkunft. „Schlafen“ heißt jetzt „Unterkunft“','„Anfahrt eintragen“ heißt jetzt „Anfahrt anlegen“']},
  {v:'0.95_41',d:'29.12.2026',items:['Route › Tage: Eine feine graue Linie verbindet eine Fahrt mit ihren Zielen','Tageskarte: Die Reiter stehen jetzt in der Reihenfolge Tag, Schlafen, Fahrt, Ausflüge, Essen']},
@@ -20396,9 +20400,9 @@ function vlCard(k){const s=VL.S[k],D=stagesDated();if(!s)return '';let sub='',t=
    let en=null;try{en=rqInfo(i).EN}catch(e){}if(en&&en.n)R+=vlR('flag',`Einreise ${esc(country(st.country).name)}`,`${en.dn} von ${en.n} erledigt`,`data-a="tdPg" data-k="${i}" data-p="e"`,vlCh('E:'+st.id));
    R+=L.length?vlGmTr(s):'';let U='';
    if(d.nights){const y=st.stay||{};U=vlR('bed',y.name?esc(y.name):rgPast(i)?'Unterkunft':'Noch keine Unterkunft',[nN(d.nights),y.name&&y.cin?'Check-in ab '+esc(y.cin):'',y.name?srPay('U:'+st.id):''].filter(Boolean).join(' · '),`data-a="tdPg" data-k="${i}" data-p="u"`,vlCh('U:'+st.id))}
-   const zw=P&&(s.exo||s.ex).length;R=vlGps([[zw?`Ausflüge in ${esc(lgShort(pname(S.stages[pv]).split(' / ')[0]))}`:'Ausflüge vor der Abfahrt',pv>=0?rgPg(pv,'a'):'',P,'p'],['Transfer',L.length?pv>=0?rgPg(pv,'t'):rgPg(i,'ta'):'',R,'t'],['Unterkunft',rgPg(i,'u'),U,'u'],[zw?`Ausflüge in ${esc(lgShort(pname(st).split(' / ')[0]))}`:'Ausflüge',rgPg(i,'a'),dwRows(i,s.exo||s.ex,1,A.leer?A.h:''),'a'],['Ideen',rgPg(i,'a'),A.leer?'':A.h,'n'],['Restaurants',rgPg(i,'r'),VL.cx?s.rs.map(vlRs).join(''):'','r']])+vlGmPl(k)}
-  else if(s.t==='d'){const n=s.ex.length;t=n===1&&!s.rs.length?esc(s.ex[0].name):n?`${n} ${n===1?'Ausflug':'Ausflüge'}${s.rs.length?' und Essen':''}`:s.rs.length?'Essen gehen':s.ab?vlAbT(s):'Freier Tag';sub=[dl(s.a),VL.cx?esc(pname(st)):'',n?dwSum(dwPlan(i,s.ex[0].planned,s.ex)):'',n?tlTag(s.ex):''].filter(Boolean).join(' · ');const A=vlAddR(s,k);R=vlGps([['Ausflüge',rgPg(i,'a'),dwRows(i,s.exo||s.ex,1,A.leer?A.h:''),'a'],['Ideen',rgPg(i,'a'),A.leer?'':A.h,'n'],['Restaurants',rgPg(i,'r'),VL.cx?s.rs.map(vlRs).join(''):'','r'],...vlAbG(s)])+vlGmPl(k)}
-  else{t=s.ab?vlAbT(s):'Freier Tag';sub=dl(s.a);const A=vlAddR(s,k);R=vlGps([['Ausflüge',rgPg(i,'a'),A.leer?A.h||(s.ab?'':vlR('cal','Ohne Programm','','')):'','a'],['Ideen',rgPg(i,'a'),A.leer?'':A.h,'n'],...vlAbG(s)])+vlGmPl(k)}}
+   const zw=P&&(s.exo||s.ex).length;R=vlGps([[zw?`Ausflüge in ${esc(lgShort(pname(S.stages[pv]).split(' / ')[0]))}`:'Ausflüge vor der Abfahrt',pv>=0?rgPg(pv,'a'):'',P,'p'],['Transfer',L.length?pv>=0?rgPg(pv,'t'):rgPg(i,'ta'):'',R,'t'],['Unterkunft',rgPg(i,'u'),U,'u'],[zw?`Ausflüge in ${esc(lgShort(pname(st).split(' / ')[0]))}`:'Ausflüge',rgPg(i,'a'),dwRows(i,s.exo||s.ex,1,A.leer?A.h:''),'a'],['Ideen',rgPg(i,'a')+' data-r="n"',A.leer?'':A.h,'n'],['Restaurants',rgPg(i,'r'),VL.cx?s.rs.map(vlRs).join(''):'','r']])+vlGmPl(k)}
+  else if(s.t==='d'){const n=s.ex.length;t=n===1&&!s.rs.length?esc(s.ex[0].name):n?`${n} ${n===1?'Ausflug':'Ausflüge'}${s.rs.length?' und Essen':''}`:s.rs.length?'Essen gehen':s.ab?vlAbT(s):'Freier Tag';sub=[dl(s.a),VL.cx?esc(pname(st)):'',n?dwSum(dwPlan(i,s.ex[0].planned,s.ex)):'',n?tlTag(s.ex):''].filter(Boolean).join(' · ');const A=vlAddR(s,k);R=vlGps([['Ausflüge',rgPg(i,'a'),dwRows(i,s.exo||s.ex,1,A.leer?A.h:''),'a'],['Ideen',rgPg(i,'a')+' data-r="n"',A.leer?'':A.h,'n'],['Restaurants',rgPg(i,'r'),VL.cx?s.rs.map(vlRs).join(''):'','r'],...vlAbG(s)])+vlGmPl(k)}
+  else{t=s.ab?vlAbT(s):'Freier Tag';sub=dl(s.a);const A=vlAddR(s,k);R=vlGps([['Ausflüge',rgPg(i,'a'),A.leer?A.h||(s.ab?'':vlR('cal','Ohne Programm','','')):'','a'],['Ideen',rgPg(i,'a')+' data-r="n"',A.leer?'':A.h,'n'],...vlAbG(s)])+vlGmPl(k)}}
  return `<div class="card apc kcc vlk"><div class="vlt"><small>${sub}</small><b>${t}</b></div><div class="kcrs vlgs">${R}</div></div>`}
 // ---------- Zeitstrahl ----------
 function vlSeg(){const D=mklScope(),c=vlCur(),t=iso(today()),L=D.length<=9;return D.map(d=>{const o=rqInfo(d.i).op,on=c&&c.i===d.i,pa=iso(d.to)<=t;return `<i data-i="${d.i}" class="${o?'o':pa?'pa':''}${on?' on':''}" style="flex:${rgW(d).toFixed(2)} 1 0"><u></u>${L?`<em>${fmtD(d.from).slice(0,3)}</em>`:''}</i>`}).join('')}
@@ -25137,6 +25141,21 @@ resSheet=(f0=>function(n){const r=f0.apply(this,arguments);try{rzWahl(n)}catch(e
 Object.assign(window.KIA=window.KIA||{},{rzRs:()=>{if(UI.rsSv)rsSaveSheet()}});
 // Reiter „Fahrt“: Gibt es An- oder Rückreise und eine Fahrt zum Ausflug, trennt eine Überschrift sie
 const vlFaG=(s,t,v,n)=>{const h=vlHe(s),i=s.t==='t'?s.i:h,a=rgPg(s.i,'a');return vlGps([['Ausflug',a,v,'f1'],[(S.stages[i]||{}).heim?'Rückreise':'Anreise',rgPg(i,'t'),t,'t2'],['Ausflug',a,n,'f2']])};
+// ===================== g201: Ausflüge der Etappe: Reiter „Ausflüge“ und „Ideen“ (J1) =====================
+// Ein Ausflug ohne Tag ist entschieden, nur der Tag fehlt. Er steht deshalb oben bei den Ausflügen und nicht bei den Ideen
+// Gewählter Reiter gilt auch beim Blättern zur nächsten Etappe. Neu geöffnet: Ausflüge, ohne Ausflug die Ideen
+const exRk=(i,a,n)=>UI.exR?UI.exR:a||!n?'a':'n';
+function exReit(i,h){const st=S.stages[i];if(!st||rgPast(i))return h;const t=document.createElement('template');t.innerHTML=h;const C=t.content,K=n=>[...C.children].find(c=>((c.querySelector('.apt')||{}).textContent||'').trim()===n),I0=K('Ideen');if(I0)I0.remove();
+ const al=UI.exA;UI.exA=st.id;let q='';try{q=idCard(i)}finally{UI.exA=al}const w=document.createElement('template');w.innerHTML=q;const R=[...w.content.querySelectorAll('.kcrs>.kcr')],u=idUn(i,idTg(i)).length,U=R.slice(0,u),N=R.slice(u),E=exOf(i).filter(p=>!isHt(p)&&!p._off).length,k=exRk(i,E,N.length);
+ U.forEach(r=>{const y=r.querySelector('small .srp');if(y&&/^noch ohne Tag$/.test(y.textContent.trim())){const n=y.nextSibling;if(n&&n.nodeType===3)n.textContent=n.textContent.replace(/^\s*·\s*/,'');y.remove()}});
+ const T=(q,n,z)=>`<button role="tab" class="${q===k?'on':''}" aria-selected="${q===k}" data-a="exR" data-i="${i}" data-k="${q}">${n}<em class="exz">${z}</em></button>`,tb=`<div class="shtabs sgtabs exrt" role="tablist" aria-label="Ausflüge und Ideen">${T('a','Ausflüge',E)}${T('n','Ideen',N.length)}</div>`,s=L=>L.map(e=>e.outerHTML).join('');
+ // Weiter entfernte erst auf Tipp, wie in der Tageskarte. Gibt es nur solche, stehen sie gleich da
+ const D=exNah(i),F=N.filter((r,j)=>D[j]&&D[j].far),zu=F.length&&F.length<N.length&&al!==st.id;
+ if(k==='n')return tb+kcCard('','',`<div class="kcrs">${s(zu?N.filter(r=>!F.includes(r)):N)+(zu?`<button class="kcall p" data-a="exNa" data-i="${i}">${F.length} weiter weg zeigen</button>`:'')||`<div class="kcr">${kcRow(kcI('bulb','vlid'),'Noch keine Ideen','oben suchen oder vorschlagen lassen','data-a="none"','')}</div>`}</div>`);
+ return tb+(U.length?kcCard('Noch ohne Tag',tdNum(U.length),`<div class="kcrs">${s(U)}</div>`):'')+(!E||!U.length||K('Geplant')||K('Freie Tage')||K('Schon auf der Anreise')?t.innerHTML:'')}
+exDays=(f0=>function(i){const h=f0.apply(this,arguments);try{return exReit(i,h)}catch(e){console.warn('Reiter',e);return h}})(exDays);
+Object.assign(window.KIA=window.KIA||{},{exR:el=>{UI.exR=el.dataset.k;fzRe()}});
+KIA.tdPg=(f0=>function(el){if(el.dataset.p==='a')UI.exR=el.dataset.r||null;return f0.apply(this,arguments)})(KIA.tdPg);
 // ==== /MODUL ui99.js ====
 // ---------- Start ----------
 applyTheme();
