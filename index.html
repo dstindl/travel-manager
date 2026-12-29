@@ -4069,6 +4069,9 @@ a.kcrt.kll{text-decoration:none;color:inherit}.kll .kcpr{margin-left:4px}.kll .s
 .mapfull.vlx #map .bb.hbm.vll .xl{font-size:max(8px,calc(12px - var(--fsd,0px)));font-weight:600}.mapfull.vlx #map .bb.hbm.vll .xl b{font-weight:600}
 /* 0.95_40 „fährt mit“ und „Halt“: Symbol, gefüllt oder nur Rand */
 .tgl.lks.fzi{width:38px;height:26px;border-radius:13px;display:flex;align-items:center;justify-content:center;background:none;color:var(--ink3);box-shadow:inset 0 0 0 1px color-mix(in srgb,var(--ink3) 60%,transparent);transition:background .15s,color .15s}.tgl.lks.fzi.on{background:var(--acc);color:var(--acct);box-shadow:none}.tgl.lks.fzi::after{inset:-12px -6px}
+/* 0.95_41 Route › Tage: feine Linie von der Fahrt zu ihren Zielen */
+.e4z{position:relative}.e4z.fm{border-top-color:transparent}.e4z.fm::after{content:'';position:absolute;left:41px;right:0;top:-1px;height:1px;background:var(--line)}
+.e4z.fm .e4i::before,.e4z.fv .e4i::after{content:'';position:absolute;left:19px;width:1.5px;background:color-mix(in srgb,var(--ink3) 65%,transparent)}.e4z.fm .e4i::before{top:-1px;bottom:calc(50% + 12px)}.e4z.fv .e4i::after{top:calc(50% + 12px);bottom:0}
 /* ==== /CSS x99.css ==== */
 </style></head><body>
 <main id="main"></main>
@@ -4922,8 +4925,9 @@ function prCands(c){const out=[];S.stages.forEach((st,i)=>{if(st.gap||st.country
    Etappen-Assistent, KI-Zentrale. Arbeitet mit denselben Reisedaten wie 0.81.
    Vor der ersten Änderung eines Tages wird eine Tagessicherung angelegt.
    ====================================================== */
-const APP_VERSION='0.95_40';
+const APP_VERSION='0.95_41';
 const CHANGELOG=[
+ {v:'0.95_41',d:'29.12.2026',items:['Route › Tage: Eine feine graue Linie verbindet eine Fahrt mit ihren Zielen','Tageskarte: Die Reiter stehen jetzt in der Reihenfolge Tag, Schlafen, Fahrt, Ausflüge, Essen']},
  {v:'0.95_40',d:'29.12.2026',items:['Ausflüge und Halte: Statt des Schalters steht dort jetzt das Symbol des Verkehrsmittels oder Halts. Gefüllt heißt dabei, nur ein Rand heißt nicht dabei','Tageskarte, Reiter „Fahrt“: Er zeigt jetzt auch die Fahrt zum Ausflug, mit Ziel und Anzahl. Fehlt sie, könnt ihr sie dort eintragen. An- und Abreise stehen nur an ihrem Tag']},
  {v:'0.95_39',d:'29.12.2026',items:['Route › Tage: Transport, Ausflüge und Restaurants stehen jetzt einzeln am Tag, jede Zeile mit Symbol. Antippen zeigt den Ort auf der Karte','Kartenmodus: Flughafen, Pier und Bahnhof eines Transfers haben ein eigenes eckiges Zeichen mit Namen','Kartenmodus: Namen liegen nicht mehr übereinander']},
  {v:'0.95_38',d:'29.12.2026',items:['Umwandeln zwischen Idee und Ausflug: Rechts steht jetzt ein kleiner Knopf mit Pfeil und Symbol. Der Pfeil zeigt, was daraus wird','Route: Die Zahl an „Planung“ zählt jede Zeile, in der noch etwas offen ist, auch die Anreise und Fahrten unter „Ausflüge“. Der Reisestrich passt dazu','Behoben: Eine Idee lässt sich über „Welcher Tag?“ jetzt auch am Anreisetag einplanen']},
@@ -24695,7 +24699,7 @@ vlCard=(f0=>function(k){const h=f0.apply(this,arguments);try{const s=VL.S[k],g=r
 // ===================== 0.95_28 =====================
 // ---------- Tageskarte mit Tabs: Tag, Fahrt, Schlafen, Ausflüge, Essen ----------
 // Die Gruppen darunter bleiben dieselben, der Tab zeigt nur seine. „Tag“ zeigt, was eingeplant ist. Der gewählte Tab bleibt beim Blättern
-const VLT=[['tag','cal','Tag'],['t','car','Fahrt'],['u','bed','Schlafen'],['a','pin','Ausflüge'],['r','food','Essen']];
+const VLT=[['tag','cal','Tag'],['u','bed','Schlafen'],['t','car','Fahrt'],['a','pin','Ausflüge'],['r','food','Essen']];
 const vlTb=()=>VL.tb||(VL.tb=window.VLTB||'tag');
 const vlRn=t=>rsL().filter(f=>f.day===t&&rsDayOk(f)).length;
 const vlTbG={p:'a',a:'a',n:'a',t:'t',u:'u',r:'r',rg:'r'};
@@ -25063,7 +25067,7 @@ rqInfo=(f0=>function(i){const I=f0.apply(this,arguments);try{if(!I.op&&rqPrev(i)
 // ---------- Tage: links das Datum, daneben je Sache eine Zeile mit grauem Symbol ----------
 const e4Rs=f=>e4J(f.time?esc(f.time):'',f.meal&&RS_MEAL[f.meal]?RS_MEAL[f.meal][1]:'',f.gR!=null?`★ ${r1(f.gR)}`:'',esc((rsCuOf(f)||'').replace(/^Restaurant$/,'')))||'Restaurant';
 // Ausflüge eines Tages mit ihrer Fahrt davor, dann die Restaurants. k: was die Karte danach hervorhebt
-function e4Pg(i,t,E,F){const Z=[],X=new Set();dwSort(E.filter(p=>p.planned===t)).forEach(p=>{const R=fzRd(p);if(R&&!X.has(R.l)){X.add(R.l);Z.push({ic:(TOUR_MODES[R.t.mode]||TOUR_MODES.car)[0],t:esc(fzLab(R.t)),s:fzTxt(R),k:'f:'+R.l.id})}Z.push({ic:'pin',t:esc(p.name),s:e4J(p.time?esc(p.time):'',esc(dwWay(p,i)||'')),k:'p:'+p.id})});
+function e4Pg(i,t,E,F){const Z=[],X=new Set(),T=dwSort(E.filter(p=>p.planned===t)),zi=(p,m)=>Z.push({ic:'pin',t:esc(p.name),s:e4J(p.time?esc(p.time):'',esc(dwWay(p,i)||'')),k:'p:'+p.id,m});T.forEach(p=>{const R=fzRd(p);if(!R)return zi(p);if(X.has(R.l))return;X.add(R.l);Z.push({ic:fzMi(R.t),t:esc(fzLab(R.t)),s:fzTxt(R),k:'f:'+R.l.id});T.filter(q=>{const o=fzRd(q);return o&&o.l===R.l}).forEach(q=>zi(q,1))});
  F.filter(f=>f.day===t).forEach(f=>Z.push({ic:'food',t:esc(f.name),s:e4Rs(f),k:'r:'+f.id}));return Z}
 function e4Fa(i,t){const L=legsOf(S.stages[i]),h=htIn(i).length;return {ic:L.length?rgIcn(L):'walk',t,s:L.length?e4J(e4Lab(i),L[0].dep?esc(L[0].dep):'',rgModes(L),h?htN(h):''):'kein Transfer nötig'}}
 e4Tage=function(i){const d=stagesDated()[i],pv=rqPrev(i),nx=rqNext(i),E=exOf(i).filter(p=>!isHt(p)&&p.planned),F=rsOf(i).filter(rsDayOk),past=rgPast(i),nah=past?0:exNah(i).filter(o=>!o.far).length,an=pv>=0||legsOf(S.stages[i]).length;let h='';
@@ -25071,7 +25075,7 @@ e4Tage=function(i){const d=stagesDated()[i],pv=rqPrev(i),nx=rqNext(i),E=exOf(i).
   if(q===0)Z.unshift(an?e4Fa(i,pv>=0?`${d.nights?'Anreise':'Durchreise'} von ${e4Ort(pv)}`:d.nights?'Anreise':'Durchreise'):{ic:'home',t:d.nights?'Anreise':'Durchreise',s:''});
   if(ab&&nx>=0)Z.push(e4Fa(nx,`${S.stages[nx].heim?'Rückreise':'Abreise'} nach ${e4Ort(nx)}`));else if(ab&&d.nights)Z.push({ic:'home',t:'Rückreise',s:past?'Ende der Reise':'noch nicht geplant',a:past?'':'data-a="heGo"'});
   if(!Z.length)Z.push({ic:'sun',t:'Frei',s:nah?`${nah} ${nah===1?'Idee':'Ideen'} in der Nähe`:'nichts geplant'});
-  h+=`<div class="e4d"><button class="e4t" ${A} aria-label="${dl(pd(t))} auf der Karte">${rgDay(t).replace('rzdy"',heu?'rzdy heu"':'rzdy"')}</button><div class="e4l">${Z.map(z=>`<button class="kcrt h e4z" ${z.a||A+(z.k?` data-q="${esc(z.k)}"`:'')}><i class="e4i">${ic(z.ic,18,1.9)}</i><span class="sp"><b>${z.t}</b>${z.s?`<small>${z.s}</small>`:''}</span></button>`).join('')}</div><button class="e4m" ${A} aria-label="${dl(pd(t))} auf der Karte">${ic('map',18,1.9)}</button></div>`}
+  h+=`<div class="e4d"><button class="e4t" ${A} aria-label="${dl(pd(t))} auf der Karte">${rgDay(t).replace('rzdy"',heu?'rzdy heu"':'rzdy"')}</button><div class="e4l">${Z.map((z,n)=>`<button class="kcrt h e4z${z.m?' fm':''}${(Z[n+1]||{}).m?' fv':''}" ${z.a||A+(z.k?` data-q="${esc(z.k)}"`:'')}><i class="e4i">${ic(z.ic,18,1.9)}</i><span class="sp"><b>${z.t}</b>${z.s?`<small>${z.s}</small>`:''}</span></button>`).join('')}</div><button class="e4m" ${A} aria-label="${dl(pd(t))} auf der Karte">${ic('map',18,1.9)}</button></div>`}
  return `<div class="card apc kcc"><div class="kcrs">${h}</div></div>`};
 KIA.e4Tg=el=>{VL.ez=el.dataset.q||null;e4Karte(+el.dataset.k,el.dataset.d)};
 // ---------- Flughafen, Pier und Bahnhof: Wo ein Transfer umsteigt, steht ein eckiges Zeichen mit Namen ----------
