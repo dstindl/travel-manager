@@ -4052,6 +4052,7 @@ button.vlgh{cursor:pointer;min-height:36px}
 a.kcrt.kll{text-decoration:none;color:inherit}.kll .kcpr{margin-left:4px}.kll .sp>b{white-space:normal}.kll .sp>small{white-space:normal;overflow-wrap:anywhere}
 .kcl .im{position:relative}.kcl .im:before{content:'';position:absolute;left:-12px;top:-4px;bottom:-22px;width:2px;border-radius:1px;background:var(--ki);opacity:.6;pointer-events:none}.kcl .kcu.im:before{bottom:-16px}.kcl .kcend>.im:last-child:before{bottom:0}.kcl .alt{opacity:.6}
 .kgm{display:flex;align-items:center;gap:8px;margin:2px 2px 10px;color:var(--ki);font-size:max(8px,calc(12px - var(--fsd,0px)));line-height:1.4}.kgm svg{flex:none}.kgm button{background:none;border:0;padding:6px 0;font:inherit;color:var(--ink2);text-align:left}.kgm .kgu{flex:none;font-weight:600;color:var(--ki);padding:6px 4px}
+.kkn{display:flex;align-items:center;gap:7px;min-width:0}.kkn b{flex:1 1 auto!important}.kkf{flex:none;font-size:max(10px,calc(15px - var(--fsd,0px)));line-height:1}
 /* ==== /CSS x99.css ==== */
 </style></head><body>
 <main id="main"></main>
@@ -4905,8 +4906,9 @@ function prCands(c){const out=[];S.stages.forEach((st,i)=>{if(st.gap||st.country
    Etappen-Assistent, KI-Zentrale. Arbeitet mit denselben Reisedaten wie 0.81.
    Vor der ersten Änderung eines Tages wird eine Tagessicherung angelegt.
    ====================================================== */
-const APP_VERSION='0.95_35';
+const APP_VERSION='0.95_36';
 const CHANGELOG=[
+ {v:'0.95_36',d:'29.12.2026',items:['Kartenmodus: Die Flagge steht vor dem Namen der Etappe, wie auf Route. Bei einem gewählten Land steht sie vor dem Land','Route: Das Kartensymbol oben ist weg. Das Symbol neben dem Etappennamen öffnet die Karte']},
  {v:'0.95_35',d:'29.12.2026',items:['Claude-Chat: Angebote, Anbieter und Quellen mit Link stehen als Karten zum Antippen im Chat, mit Preis rechts','Claude-Chat: Eine feine violette Linie zeigt, welche Beiträge Claude noch mitliest. Ältere treten zurück','Gedächtnis: Claude merkt sich Dauerhaftes aus dem Chat selbst, jeder Eintrag mit „Rückgängig“. Ansehen, ändern und abschalten unter „+“ › „Was Claude über euch weiß“','Kartenmodus: Die Tageskarte ist wieder hoch genug, wenn später eine Zeile dazukommt']},
  {v:'0.95_34',d:'29.12.2026',items:['Route: Jede Etappe hat jetzt die Reiter Planung, Tage und Kosten, genau wie auf der Etappen-Seite. Planung ist die Startansicht mit dem Status, die Zahl daneben zeigt, was noch offen ist','Tage zeigt, was wann ansteht. Ein Tipp öffnet den Tag im Kartenmodus','Die Flagge steht wieder vor dem Namen der Etappe, daneben öffnet das Kartensymbol die Etappe auf der Karte','Kartenmodus: Die Tageskarte ist je Etappe so hoch, wie ihr vollster Tag es braucht. Mit der Pinnadel oben rechts bleibt sie überall gleich hoch','Abspielen auf der Karte: Zoom und Fahrt laufen ruhiger']},
  {v:'0.95_33',d:'29.12.2026',items:['Abspielen auf der Karte: Die Kartenteile für den nächsten Tag werden geladen, bevor die Karte losfliegt. Beim Herauszoomen bleiben keine leeren Stellen mehr']},
@@ -18379,7 +18381,7 @@ rqPick=(p0=>function(i){const was=RBQ.id;const r=p0.apply(this,arguments);if(was
 head=(h0=>function(t,m){if(t!=='Route'||!Array.isArray(m))return h0.apply(this,arguments);const A=[].slice.call(arguments);
  // „offen“ kurz, damit der Text nicht unter die Symbole läuft; ••• ist jetzt die Liste aller Etappen, die Karte öffnet im Vollbild
  A[1]=gpMeta(rgPhase()==='nach'?m.filter(x=>!/rqmo/.test(x)):m).map(x=>String(x).replace(' davon offen',' offen'));
- if(typeof A[2]==='string')A[2]=A[2].replace('data-a="rqView" data-k="karte"','data-a="rgMap"').replace(/<button class="ib" data-a="rqMenu"[^>]*>[\s\S]*?<\/button>/,`<button class="ib" data-a="etAll" aria-label="Alle Etappen">${ic('list',20)}</button>`);
+ if(typeof A[2]==='string')A[2]=A[2].replace(/<button[^>]*data-a="rqView" data-k="karte"[^>]*>[\s\S]*?<\/button>/,'').replace(/<button class="ib" data-a="rqMenu"[^>]*>[\s\S]*?<\/button>/,`<button class="ib" data-a="etAll" aria-label="Alle Etappen">${ic('list',20)}</button>`);
  return h0.apply(this,A)})(head);
 // Unterwegs beginnt die Route jeden Tag bei der aktuellen Etappe
 rqView=(v0=>function(){try{const t=iso(today());if(UI.rgDay!==t){const n=rgNow();if(n>=0&&(UI.rgDay||rgPhase()==='unter')){RBQ.id=S.stages[n].id;RBQ.z=null}UI.rgDay=t}}catch(e){}const h=v0.apply(this,arguments);const m='<div id="rqtop" class="rqhtop">',p=typeof h==='string'?h.indexOf(m):-1,q=p>=0?h.indexOf('<div class="rqcw"',p):-1;
@@ -24796,9 +24798,10 @@ Object.assign(window.KIA,{piNeu:async el=>{const p=byId(el.dataset.k);if(!p||!p.
 const kkQ=q=>document.querySelector('#main .mapfull '+q);
 vMapFull=(f0=>function(){const h=f0.apply(this,arguments);if(typeof h!=='string'||!vlOn())return h;return h.replace(/<div class="chips"[\s\S]*?<\/div>/,'<button class="vle kk" data-a="vlEt" hidden></button><div class="vlb"></div>')})(vMapFull);
 // Kopf: Name der Etappe, darunter Nummer, Zeitraum und Nächte. Überblick: ganze Reise oder das gewählte Land
-const kkSp=(b,m)=>`<span class="sp"><b>${b}</b><small>${m}</small></span><span class="chev">${ic('chev',15)}</span>`;
-const kkEk=s=>{const st=S.stages[s.i],d=stagesDated()[s.i];return kkSp(esc(pname(st)),`Etappe ${stageNo()[st.id]} · ${d.nights?`${mbDt(d)} · ${nN(d.nights)}`:dl(d.from)}`)};
-function kkAll(){const L=mklScope(),all=!UI.rc||UI.rc==='all';return L.length?kkSp(all?'Ganze Reise':esc(country(UI.rc).name),`${fmtD(L[0].from)} – ${fmtD(L[L.length-1].to)} · ${nN(L.reduce((a,d)=>a+d.nights,0))} · ${L.length} ${L.length===1?'Etappe':'Etappen'}`):kkSp('Ganze Reise','')}
+// Flagge vor dem Namen, wie auf Route
+const kkSp=(b,m,c)=>`<span class="sp">${c&&flag(c)?`<span class="kkn"><span class="kkf" aria-hidden="true">${flag(c)}</span><b>${b}</b></span>`:`<b>${b}</b>`}<small>${m}</small></span><span class="chev">${ic('chev',15)}</span>`;
+const kkEk=s=>{const st=S.stages[s.i],d=stagesDated()[s.i];return kkSp(esc(pname(st)),`Etappe ${stageNo()[st.id]} · ${d.nights?`${mbDt(d)} · ${nN(d.nights)}`:dl(d.from)}`,st.country)};
+function kkAll(){const L=mklScope(),all=!UI.rc||UI.rc==='all';return L.length?kkSp(all?'Ganze Reise':esc(country(UI.rc).name),`${fmtD(L[0].from)} – ${fmtD(L[L.length-1].to)} · ${nN(L.reduce((a,d)=>a+d.nights,0))} · ${L.length} ${L.length===1?'Etappe':'Etappen'}`,all?'':UI.rc):kkSp('Ganze Reise','')}
 function kkKopf(s){const e=kkQ('.vle');if(!e)return;const o=!s||s.t==='o',x=o?kkAll():kkEk(s);e.hidden=false;e.dataset.a=o?'mklOpen':'vlEt';if(e._h!==x){e._h=x;e.innerHTML=x;if(!o)kkPass(e)}e.setAttribute('aria-label',o?'Ganze Reise, Liste der Etappen öffnen':`Etappe ${stageNo()[S.stages[s.i].id]}, ${pname(S.stages[s.i])}, öffnen`)}
 // passt der Name nicht in eine Zeile, erst kürzen, dann zweizeilig
 function kkPass(e){const b=e.querySelector('b'),x=()=>b.scrollWidth>b.clientWidth+1;e.classList.remove('tw');if(!e.offsetWidth||!x())return;const n=DW_NAME(b.textContent.split(' / ')[0]);if(n)b.textContent=n;if(x())e.classList.add('tw')}
