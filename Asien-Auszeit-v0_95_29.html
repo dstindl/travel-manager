@@ -4006,6 +4006,9 @@ button.vlgh{cursor:pointer;min-height:36px}
 .sheet.shmap:has(.dqk){max-height:68vh!important;max-height:68dvh!important}
 .qa.qa5>button span{padding:3px 1px 1px;margin:-3px 0 -1px}
 .kpg .kpb b.lg{padding-top:2px;margin-top:-1px;line-height:1.2}
+.tgh{display:flex;align-items:center;gap:12px;padding:10px 16px}.tgh .sp{min-width:0;display:flex;flex-direction:column}.tgh b{font-size:max(8px,calc(14px - var(--fsd,0px)));font-weight:600;line-height:1.3}.tgh small{font-size:max(8px,calc(12px - var(--fsd,0px)));color:var(--ink3);line-height:1.35}
+.idlr{padding:12px 16px 14px;font-size:max(8px,calc(13px - var(--fsd,0px)));line-height:1.45;color:var(--ink3)}
+.idtg{padding-top:8px!important;margin-bottom:16px!important}
 /* ==== /CSS x99.css ==== */
 </style></head><body>
 <main id="main"></main>
@@ -4859,8 +4862,9 @@ function prCands(c){const out=[];S.stages.forEach((st,i)=>{if(st.gap||st.country
    Etappen-Assistent, KI-Zentrale. Arbeitet mit denselben Reisedaten wie 0.81.
    Vor der ersten Änderung eines Tages wird eine Tagessicherung angelegt.
    ====================================================== */
-const APP_VERSION='0.95_28';
+const APP_VERSION='0.95_29';
 const CHANGELOG=[
+ {v:'0.95_29',d:'29.12.2026',items:['Ausflüge der Etappe: Jeder Tag trägt sein Datumssymbol. Alles ohne Tag steht jetzt überall unter „Ideen“, statt „Ohne Tag“, „Noch ohne Tag“ und „Noch unverplant“','Wird ein Ausflug wieder zur Idee, rückt er sofort zu den Ideen. Die Nadel fragt dort nach dem Tag, und Ideen lassen sich auf einen Tag ziehen']},
  {v:'0.95_28',d:'29.12.2026',items:['Tageskarte mit Tabs: „Tag“ zeigt, was eingeplant ist, daneben Fahrt, Schlafen, Ausflüge und Essen. Der gewählte Tab bleibt beim Blättern durch die Tage','Tab „Essen“: Der Kalender plant ein Restaurant für das Datum ein, „In Ausflug umwandeln“ macht daraus einen Ausflug mit Anfahrt. Die Zahl am Datum zählt dort Restaurants, sonst Ausflüge','Transfer: Die Dauer kommt aus Abfahrt und Ankunft, laut Karte oder ihr tragt sie in Stunden und Minuten selbst ein. Bei Flügen zählt die Ortszeit des Zwischenflughafens','Restaurant vom Tag genommen: Es rückt sofort zurück zu „Gemerkt“. Weite Wege zum Restaurant rechnen mit dem Auto statt dem Tuk-Tuk','Fahrzeiten stehen auf Route, Transfer und Tageskarte jetzt gleich da, über die Halte gerechnet und in einer Schreibweise wie „3 h 34“','„Heute“ zeigt am Wechsel zur nächsten Etappe die Weiterfahrt statt „Freier Tag“, wenn der Transfer fehlt oder für einen anderen Tag gebucht ist. „Buchung prüfen“ steht nur noch an den Teilfahrten, die es betrifft']},
  {v:'0.95_27',d:'28.12.2026',items:['Restaurants in der Tageskarte stehen jetzt direkt unter den Ausflügen. Das Kalender-Symbol ordnet ein Restaurant nur dem Tag zu, ohne Anfahrt. Wer navigieren will, wandelt es in einen Ausflug um','Restaurantseite: Die Zahl am Datum zählt nur Restaurants. Als Ausflug umgewandelt zählt es bei den Ausflügen','Die Zahl in der Datumsleiste ist jetzt dunkel','Karte: Abspielen steht immer über dem Ebenen-Symbol, auch wenn wenig Platz ist']},
  {v:'0.95_26',d:'28.12.2026',items:['Lücke in der Route: Sie hat jetzt eine eigene Seite zwischen den Etappen, mit Etappe anlegen, vorherige verlängern oder nächste früher beginnen. Sind Tage fixiert oder Unterkunft, Transfer oder Ausflüge gebucht, steht das orange dabei, und vor dem Ändern kommt ein Hinweis','Rückreise: An der letzten Etappe steht jetzt die Rückreise als eigener Transfer, mit Strecken, Buchung, Kosten und Dokumenten wie jede andere Fahrt. Eingelesene Rückflüge landen dort','Abreisetag: Am letzten Tag zeigt die Übersicht weiter „Heute“ mit dem Ablauf der Rückreise. Der Rückblick kommt erst am Tag danach und ist vorher schon zu öffnen','Tageskarte: Der Griff sitzt höher, und groß wird sie nur so weit, wie der Inhalt es braucht']},
@@ -5755,7 +5759,7 @@ function gUp(){clearTimeout(G.tm);G.tm=null;const dx=G.x-G.sx;
   if(d.dataset.drag==='stage'){const order=[...document.querySelectorAll('[data-drag=stage],.ph')].map(e=>e===G.ph?'PH':+e.dataset.k).filter(v=>v!==+d.dataset.k);const pos=order.indexOf('PH');const after=order[pos-1],before=order[pos+1];
    const i=+d.dataset.k;let j;if(before!=null&&before!=='PH'){j=before>i?before-1:before}else if(after!=null){const a=after>i?after-1:after;j=a+1}else j=i;G.ph.remove();if(j!==i)moveStage(i,j);render()}
   else{G.ph.remove();const z=document.querySelector('.dropon');document.querySelectorAll('.dropon').forEach(e=>e.classList.remove('dropon'));const p=byId(d.dataset.id);
-   if(z&&p&&(z.dataset.day||null)!==(p.planned||null)){plTag(p.id,z.dataset.day,1);return void(G.mode=null)}
+   if(z&&p&&(z.dataset.day||null)!==(p.planned||null)){exAbl(p,z.dataset.day,d);return void(G.mode=null)}
    if(UI.sheetCtx)stepSheet(UI.sheetCtx.i,'ausfluege')}
   G.mode=null;return}
  if(G.mode==='swipe'){G.suppress=true;setTimeout(()=>G.suppress=false,120);const k=G.el.dataset.swipe,key=G.el.dataset.key;G.fg.style.transition='';
@@ -18352,7 +18356,7 @@ const rgDay=t=>{const d=pd(t);return `<span class="kci rzdy"><b>${d.getDate()}</
 const rgExS=(p,i)=>{const w=document.createElement('div');w.innerHTML=exSub(p,i);w.querySelectorAll('.kif').forEach(e=>e.replaceWith(' (geschätzt)'));return w.textContent.replace(/\s+/g,' ').trim()};
 exDays=function(i){const d=stagesDated()[i];if(!d)return '';const E=exOf(i);const days=[];for(let k=0;k<=d.nights;k++)days.push(iso(addDays(d.from,k)));const on=E.filter(p=>p.planned&&days.includes(p.planned)).sort(exCmp),un=E.filter(p=>!on.includes(p));let fr=[];try{fr=rqInfo(i).free||[]}catch(e){}
  const row=(p,ic0)=>p._off?exOffZ(p,i,ic0):`<div class="kcr">${kcRow(ic0,esc(p.name),[p.bes?'besucht':'',fzNiM(p,i),fzNiM(p,i)?srExS(p,i).replace(/(≈?[^·]*·\s*)?([\d.,]+[\s\u00a0]km) ab Unterkunft/,' $2').trim():fzSw(p,i)?fzKurz(srExS(p,i)):srExS(p,i)].filter(Boolean).join(' · '),`data-a="place" data-k="${p.id}"`,`${exOn(p,i)}${zgCh('P:'+p.id,zgZ(p))}`,'h')}</div>`;const C=(t,L,m)=>kcCard(t,tdNum(L.n),`<div class="kcrs">${L.h}</div>${m||''}`).replace('card apc kcc','card apc kcc exday');let h='';
- if(on.length)h+=C('Geplant',{n:on.filter(p=>!p._off).length,h:fzLs(on,(p,nr)=>row(p,nr?dwBadge(nr):rgDay(p.planned)),null,1,L=>fzTop(i,L))+(fzList(i).length?fzRsR(i):'')});if(un.length)h+=C('Noch ohne Tag',{n:un.filter(p=>!p._off).length,h:un.map(p=>row(p,kcI('pin'))).join('')});
+ if(on.length)h+=C('Geplant',{n:on.filter(p=>!p._off).length,h:fzLs(on,(p,nr)=>row(p,nr?dwBadge(nr):rgDay(p.planned)),null,1,L=>fzTop(i,L))+(fzList(i).length?fzRsR(i):'')});
  if(fr.length){const k='f:'+S.stages[i].id,al=UI.rgO[k]||fr.length<=4;h+=C('Freie Tage',{n:fr.length,h:(al?fr:fr.slice(0,3)).map(t=>`<div class="kcr">${kcRow(rgDay(t),dl(pd(t)),'Ausflug suchen',`data-a="sgExFind" data-k="${i}"`,`<span class="chev">${ic('plus',16)}</span>`)}</div>`).join('')},al?'':`<button class="kcall p" data-a="rgFold" data-k="${k}">Alle ${fr.length} zeigen</button>`)}
  return h||kcCard('','',`<div class="kcrs"><div class="kcr">${kcRow(kcI('pin'),'Noch keine Ausflüge','oben suchen oder vorschlagen lassen','data-a="none"','')}</div></div>`)};
 // ---------- Transfer und Unterkunft: Leeres in eine Zeile ----------
@@ -20265,7 +20269,7 @@ function vlStart(i){const S0=VL.S,g=UI.vl&&UI.vl.tag;if(UI.vl)UI.vl.tag=null;con
 // ---------- Inhalt einer Karte ----------
 const vlR=(icn,t,s,a,right,cls)=>`<div class="kcr">${kcRow(kcI(icn,cls||''),t,s,a||'data-a="none"',right==null?(a?`<span class="chev">${ic('chev',16)}</span>`:''):right,'h')}</div>`;
 const vlCh=k=>`${srB(k)}<span class="chev">${ic('chev',16)}</span>`;
-const vlEx=(p,i,un)=>p._off?exOffZ(p,i):vlR('pin',esc(p.name),[un?srY(p.planned?`${dl(pd(p.planned))} passt nicht zur Etappe`:'noch ohne Tag'):p.time?esc(p.time):'',un?'':esc(dwWay(p,i)),srPay('P:'+p.id)].filter(Boolean).join(' · '),`data-a="place" data-k="${p.id}"`,(un&&!rgPast(i)?exSw(p,i,1):'')+vlCh('P:'+p.id),'oiex');
+
 let vlRs;
 var vlIdeas;
 // Gruppen wie auf der Etappe: jede mit eigener Überschrift, antippen öffnet die Seite dazu
@@ -20284,9 +20288,9 @@ function vlCard(k){const s=VL.S[k],D=stagesDated();if(!s)return '';let sub='',t=
    let en=null;try{en=rqInfo(i).EN}catch(e){}if(en&&en.n)R+=vlR('flag',`Einreise ${esc(country(st.country).name)}`,`${en.dn} von ${en.n} erledigt`,`data-a="tdPg" data-k="${i}" data-p="e"`,vlCh('E:'+st.id));
    R+=L.length?vlGmTr(s):'';let U='';
    if(d.nights){const y=st.stay||{};U=vlR('bed',y.name?esc(y.name):rgPast(i)?'Unterkunft':'Noch keine Unterkunft',[nN(d.nights),y.name&&y.cin?'Check-in ab '+esc(y.cin):'',y.name?srPay('U:'+st.id):''].filter(Boolean).join(' · '),`data-a="tdPg" data-k="${i}" data-p="u"`,vlCh('U:'+st.id))}
-   const zw=P&&(s.exo||s.ex).length;R=vlGps([[zw?`Ausflüge in ${esc(lgShort(pname(S.stages[pv]).split(' / ')[0]))}`:'Ausflüge vor der Abfahrt',pv>=0?rgPg(pv,'a'):'',P,'p'],['Transfer',L.length?pv>=0?rgPg(pv,'t'):rgPg(i,'ta'):'',R,'t'],['Unterkunft',rgPg(i,'u'),U,'u'],[zw?`Ausflüge in ${esc(lgShort(pname(st).split(' / ')[0]))}`:'Ausflüge',rgPg(i,'a'),dwRows(i,s.exo||s.ex,1,A.leer?A.h:''),'a'],['Noch unverplant',rgPg(i,'a'),A.leer?'':A.h,'n'],['Restaurants',rgPg(i,'r'),VL.cx?s.rs.map(vlRs).join(''):'','r']])+vlGmPl(k)}
-  else if(s.t==='d'){const n=s.ex.length;t=n===1&&!s.rs.length?esc(s.ex[0].name):n?`${n} ${n===1?'Ausflug':'Ausflüge'}${s.rs.length?' und Essen':''}`:s.rs.length?'Essen gehen':s.ab?vlAbT(s):'Freier Tag';sub=[dl(s.a),VL.cx?esc(pname(st)):'',n?dwSum(dwPlan(i,s.ex[0].planned,s.ex)):'',n?tlTag(s.ex):''].filter(Boolean).join(' · ');const A=vlAddR(s,k);R=vlGps([['Ausflüge',rgPg(i,'a'),dwRows(i,s.exo||s.ex,1,A.leer?A.h:''),'a'],['Noch unverplant',rgPg(i,'a'),A.leer?'':A.h,'n'],['Restaurants',rgPg(i,'r'),VL.cx?s.rs.map(vlRs).join(''):'','r'],...vlAbG(s)])+vlGmPl(k)}
-  else{t=s.ab?vlAbT(s):'Freier Tag';sub=dl(s.a);const A=vlAddR(s,k);R=vlGps([['Ausflüge',rgPg(i,'a'),A.leer?A.h||(s.ab?'':vlR('cal','Ohne Programm','','')):'','a'],['Noch unverplant',rgPg(i,'a'),A.leer?'':A.h,'n'],...vlAbG(s)])+vlGmPl(k)}}
+   const zw=P&&(s.exo||s.ex).length;R=vlGps([[zw?`Ausflüge in ${esc(lgShort(pname(S.stages[pv]).split(' / ')[0]))}`:'Ausflüge vor der Abfahrt',pv>=0?rgPg(pv,'a'):'',P,'p'],['Transfer',L.length?pv>=0?rgPg(pv,'t'):rgPg(i,'ta'):'',R,'t'],['Unterkunft',rgPg(i,'u'),U,'u'],[zw?`Ausflüge in ${esc(lgShort(pname(st).split(' / ')[0]))}`:'Ausflüge',rgPg(i,'a'),dwRows(i,s.exo||s.ex,1,A.leer?A.h:''),'a'],['Ideen',rgPg(i,'a'),A.leer?'':A.h,'n'],['Restaurants',rgPg(i,'r'),VL.cx?s.rs.map(vlRs).join(''):'','r']])+vlGmPl(k)}
+  else if(s.t==='d'){const n=s.ex.length;t=n===1&&!s.rs.length?esc(s.ex[0].name):n?`${n} ${n===1?'Ausflug':'Ausflüge'}${s.rs.length?' und Essen':''}`:s.rs.length?'Essen gehen':s.ab?vlAbT(s):'Freier Tag';sub=[dl(s.a),VL.cx?esc(pname(st)):'',n?dwSum(dwPlan(i,s.ex[0].planned,s.ex)):'',n?tlTag(s.ex):''].filter(Boolean).join(' · ');const A=vlAddR(s,k);R=vlGps([['Ausflüge',rgPg(i,'a'),dwRows(i,s.exo||s.ex,1,A.leer?A.h:''),'a'],['Ideen',rgPg(i,'a'),A.leer?'':A.h,'n'],['Restaurants',rgPg(i,'r'),VL.cx?s.rs.map(vlRs).join(''):'','r'],...vlAbG(s)])+vlGmPl(k)}
+  else{t=s.ab?vlAbT(s):'Freier Tag';sub=dl(s.a);const A=vlAddR(s,k);R=vlGps([['Ausflüge',rgPg(i,'a'),A.leer?A.h||(s.ab?'':vlR('cal','Ohne Programm','','')):'','a'],['Ideen',rgPg(i,'a'),A.leer?'':A.h,'n'],...vlAbG(s)])+vlGmPl(k)}}
  return `<div class="card apc kcc vlk"><div class="vlt"><small>${sub}</small><b>${t}</b></div><div class="kcrs vlgs">${R}</div></div>`}
 // ---------- Zeitstrahl ----------
 function vlSeg(){const D=mklScope(),c=vlCur(),t=iso(today()),L=D.length<=9;return D.map(d=>{const o=rqInfo(d.i).op,on=c&&c.i===d.i,pa=iso(d.to)<=t;return `<i data-i="${d.i}" class="${o?'o':pa?'pa':''}${on?' on':''}" style="flex:${rgW(d).toFixed(2)} 1 0"><u></u>${L?`<em>${fmtD(d.from).slice(0,3)}</em>`:''}</i>`}).join('')}
@@ -23327,7 +23331,7 @@ function exTgl(id,i){const p=byId(id),st=S.stages[i];if(!p||!st)return;const u=h
  UI._exStage=st.id;let ok;try{ok=attachTo(p,st.placeId)}finally{UI._exStage=null}if(!ok)return toast('Dieser Ort ist schon eine Etappe.');EXO.delete(id);p.planned=null;save();fzRe();htUndo(u,`${esc(p.name)} ist jetzt ein Ausflug in ${esc(pname(st))}, noch ohne Tag.`)}
 // eigene Ideen rund um die Etappe, beste zuerst
 function exNah(i){return vlIdeas(i)}
-exDays=(f0=>function(i){const h=f0.apply(this,arguments);try{if(!S.stages[i]||rgPast(i))return h;const N=exNah(i);if(!N.length)return h;const nn=N.filter(o=>!o.far).length,al=UI.exA===S.stages[i].id||N.length<=5&&nn===N.length,c=kcCard('Ausflug hinzufügen','',`<div class="kcrs">${(al?N:N.slice(0,Math.min(4,nn))).map(o=>`<div class="kcr">${kcRow(kcI('bulb','vlid'),esc(o.p.name),['Idee',o.z&&o.z.s.planned?`eben noch ${dl(pd(o.z.s.planned))}`:'',o.p.gRating!=null?`★ ${r1(o.p.gRating)}`:'',vlWeit(o)].filter(Boolean).join(' · '),`data-a="place" data-k="${esc(o.p.id)}"`,exSw(o.p,i,0)+vlFar(o)+zhCh,'h')}</div>`).join('')}${al?'':`<button class="kcall p" data-a="exNa" data-i="${i}">Alle ${N.length} Ideen zeigen</button>`}</div>`);
+exDays=(f0=>function(i){const h=f0.apply(this,arguments);try{if(!S.stages[i])return h;const c=idCard(i);if(!c)return h;
  const k=h.indexOf('<div class="card apc kcc"><div class="apl"><span class="apt">Schon auf der Anreise');return k<0?h+c:h.slice(0,k)+c+h.slice(k)}catch(e){console.warn('Ideen',e);return h}})(exDays);
 Object.assign(window.KIA,{exT:el=>exTgl(el.dataset.k,+el.dataset.i),exNa:el=>{UI.exA=S.stages[+el.dataset.i].id;fzRe()}});
 // ---------- Karte: Pins der Orte ----------
@@ -23834,9 +23838,9 @@ gMove=(f0=>function(){const r=f0.apply(this,arguments);if(G.mode==='drag'&&G.el&
 // ---------- Etappe, Reiter „Tage“: dieselben Tageskarten wie im Verlauf, nur untereinander und zum Ziehen ----------
 function tgGrp(s,P){const S0=VL.S,c0=VL.cx;VL.S=[s];VL.cx='m';try{const t=document.createElement('template');t.innerHTML=vlCard(0);return P.map(g=>{const e=t.content.querySelector(`.vlgp[data-g="${g}"]`);return e?e.outerHTML:''}).filter(Boolean)}finally{VL.S=S0;VL.cx=c0}}
 sgDayPlan=function(i){const D=stagesDated(),d=D[i],st=S.stages[i],h=st.stay||{},a=iso(d.from),b=iso(d.to),nx=rqNextI(i),past=rgPast(i);UI.sheetCtx={i,k:'ausfluege'};
- const E=exOfO(i).filter(p=>!isHt(p)),F=rsOf(i).filter(rsDayOk),days=[];for(let q=0;q<d.nights;q++)days.push(iso(addDays(d.from,q)));if(!d.nights)days.push(a);
- const ex=t=>{const L=dwSort(E.filter(p=>p.planned===t)),o={ex:L.filter(p=>!p._off)};if(o.ex.length<L.length)o.exo=L;return o},rs=t=>F.filter(f=>f.day===t),karte=(t,l,G)=>{G=G.filter(Boolean);if(!G.length)return '';let x=G.join('');if(G.length===1)x=x.replace(/<button class="vlgh"[\s\S]*?<\/button>|<div class="vlgh">[\s\S]*?<\/div>/,'');return `<div class="card apc kcc sgdz tgk" data-day="${t}"><div class="apl"><span class="apt">${l}</span></div><div class="kcrs vlgs">${x}</div></div>`};
- let o=past||!E.length?'':'<div class="sgdh">Ausflug lange drücken und auf einen anderen Tag ziehen.</div>';
+ const E=exOf(i).filter(p=>!isHt(p)),F=rsOf(i).filter(rsDayOk),days=[];for(let q=0;q<d.nights;q++)days.push(iso(addDays(d.from,q)));if(!d.nights)days.push(a);
+ const ex=t=>{const L=dwSort(E.filter(p=>p.planned===t)),o={ex:L.filter(p=>!p._off)};if(o.ex.length<L.length)o.exo=L;return o},rs=t=>F.filter(f=>f.day===t),karte=(t,l,G)=>{G=G.filter(Boolean);if(!G.length)return '';let x=G.join('');if(G.length===1)x=x.replace(/<button class="vlgh"[\s\S]*?<\/button>|<div class="vlgh">[\s\S]*?<\/div>/,'');return `<div class="card apc kcc sgdz tgk" data-day="${t}">${tgKopf(t,l,ex(t).ex.length,rs(t).length,tgWeg(i,t))}<div class="kcrs vlgs">${x}</div></div>`};
+ let o=past||!E.length&&!exNah(i).length?'':'<div class="sgdh">Ausflug oder Idee lange drücken und auf einen Tag ziehen.</div>';
  days.forEach((t,q)=>{const x=ex(t),R=rs(t),l=dl(pd(t));if(q===0){o+=karte(t,`${l} · ${d.nights?'Anreise':'Durchreise'}`,tgGrp(Object.assign({t:'t',i,a:d.from,b:d.from,pre:[],rs:R,un:[]},x),['t','u','a','r']));return}
   if(!(x.exo||x.ex).length&&!R.length){o+=past?'':`<div class="card apc sgdz rzfr" data-day="${t}"><div class="kcrs"><div class="kcr">${kcRow(rgDay(t),l+' frei','Tagesplan im Chat besprechen',`data-a="kiTask" data-k="ex" data-i="${i}"`)}</div></div></div>`;return}
   o+=karte(t,l,tgGrp(Object.assign({t:'d',i,a:pd(t),b:pd(t),rs:R},x),['a','r']))});
@@ -23845,10 +23849,9 @@ sgDayPlan=function(i){const D=stagesDated(),d=D[i],st=S.stages[i],h=st.stay||{},
   G.push(vlGrp1('Unterkunft',rgPg(i,'u'),vlR('bed',h.name?`Check-out ${esc(h.name)}`:'Check-out',h.cout?'bis '+esc(h.cout):'',rgPg(i,'u'))));
   if(nx>=0&&legsOf(S.stages[nx]).length){if(same)G.push(...tgGrp({t:'t',i:nx,a:D[nx].from,b:D[nx].from,pre:[],ex:[],rs:[],un:[]},['t']));else G.push(vlGrp1('Transfer',rgPg(i,'t'),vlR('route',`Weiter nach ${esc(pname(S.stages[nx]))}`,dl(D[nx].from),rgPg(i,'t'),vlCh('T:'+S.stages[nx].id))))}
   o+=karte(b,`${dl(d.to)} · ${nx>=0?'Abreise':'Rückreise'}`,G)}
- const al=new Set([...days,b]),un=E.filter(p=>!p.planned||!al.has(p.planned));
- if(un.length||E.length&&!past)o+=`<div class="card apc kcc sgdz tgk" data-day=""><div class="apl"><span class="apt">Ohne Tag</span>${un.length?`<span class="apn">${un.length}</span>`:''}</div><div class="kcrs vlgs">${un.map(p=>vlEx(p,i,1)).join('')||'<div class="rqemp">Hierher ziehen, um einen Ausflug ohne festen Tag zu behalten.</div>'}</div></div>`;
+ o+=idCard(i,1);
  if(exOf(i).some(p=>!isHt(p))&&!past)o+=`<div class="sgexall"><button class="exdel" data-a="exDelAll" data-k="${i}">${ic('trash',14,2.2)}Alle Ausflüge entfernen</button></div>`;
- if(past)return o;const t=document.createElement('template'),X=new Set(E.filter(p=>!p._off).map(p=>p.id));t.innerHTML=o;t.content.querySelectorAll('.kcr').forEach(r=>{const e=r.querySelector('[data-a=place]');if(!e||!X.has(e.dataset.k))return;r.dataset.drag='ex';r.dataset.id=e.dataset.k;r.dataset.sw='exMenu'});return t.innerHTML};
+ if(past)return o;const t=document.createElement('template'),X=new Set([...E,...exNah(i).map(o=>o.p)].map(p=>p.id));t.innerHTML=o;t.content.querySelectorAll('.kcr').forEach(r=>{const e=r.querySelector('[data-a=place]');if(!e||!X.has(e.dataset.k))return;r.dataset.drag='ex';r.dataset.id=e.dataset.k;r.dataset.i=i;if(pState(byId(e.dataset.k))==='Eingeplant')r.dataset.sw='exMenu'});return t.innerHTML};
 const vlGrp1=(t,a,h)=>`<div class="vlgp"><button class="vlgh" ${a}><span>${t}</span>${ic('chev',14,2.2)}</button><div class="kcrs">${h}</div></div>`;
 // ---------- Karte: Fenster mit den nächsten Schritten ----------
 const kaTag=i=>{const k=vlMkS().findIndex(s=>s.t==='t'&&s.i===i);return k>0};
@@ -24662,6 +24665,29 @@ const bmLg=(i,j)=>{const l=S.stages[i]&&legsOf(S.stages[i])[j];return !!(l&&trBo
 const hwTag=(c,t)=>!!c&&c.i!=null&&!gL(S.stages[c.i])&&rqPrev(c.i)>=0&&iso(stagesDated()[c.i].from)===t;
 function hwKart(c){const st=S.stages[c.i],pv=rqPrev(c.i),L=legsOf(st),a=l=>l.date&&l.date!==iso(stagesDated()[c.i].from),w=L.find(l=>trBooked(l)&&a(l))||L.find(a),n=esc(pname(st)),v=esc(lgShort(pname(S.stages[pv]).split(' / ')[0]));
  return `<div class="pri" style="padding:14px 16px 16px"><div class="lab">Heute</div><div style="font-size:max(8px,calc(15px - var(--fsd,0px)));font-weight:600;margin-top:4px">Weiter nach ${n}</div><div class="mut" style="margin-top:3px">${L.length?w?`von ${v} · Transfer steht für ${dl(pd(w.date))}, bitte prüfen`:`von ${v}`:`von ${v} · noch kein Transfer eingetragen`}</div><div class="act"><button class="btn p" style="flex:1" ${rgPg(pv,'t')}>${L.length?'Transfer prüfen':'Transfer eintragen'}</button></div></div>`}
+// ===================== g186: Ausflüge der Etappe: Datumssymbol an jedem Tag, alles ohne Tag steht unter „Ideen“ =====================
+// eine Liste für alles, was noch keinen Tag hat: Ausflüge, denen nur der Tag fehlt, dann die eigenen Ideen
+const idUn=(i,al)=>exOf(i).filter(p=>!isHt(p)&&!p._off&&(!p.planned||!al.has(p.planned)));
+const idTg=i=>{const d=stagesDated()[i],T=new Set();for(let q=0;q<=d.nights;q++)T.add(iso(addDays(d.from,q)));return T};
+const idB=(p,i)=>{const u=pState(p)==='Eingeplant';return n1B(p,i,u?'cal':'pin',u?'Tag wählen':'als Ausflug einplanen','data-a="idTag"','au')};
+// zg: Etappe, Reiter „Tage“. Dort nimmt die Karte auch einen Ausflug an, der von seinem Tag heruntergezogen wird
+function idCard(i,zg){const U=idUn(i,idTg(i)),past=rgPast(i),N=past?[]:exNah(i),all=U.length+N.length;if(!all&&(!zg||past))return '';
+ const nn=N.filter(o=>!o.far).length,al=UI.exA===S.stages[i].id||N.length<=5&&nn===N.length,L=al?N:N.slice(0,Math.min(4,nn));
+ const h=U.map(p=>`<div class="kcr">${kcRow(kcI('pin','oiex'),esc(p.name),[p.bes?'besucht':'',srY(p.planned?`${dl(pd(p.planned))} passt nicht zur Etappe`:'noch ohne Tag'),fzNiM(p,i),srExS(p,i)].filter(Boolean).join(' · '),`data-a="place" data-k="${esc(p.id)}"`,(past?'':idB(p,i))+zhCh,'h')}</div>`).join('')
+  +L.map(o=>`<div class="kcr">${kcRow(kcI('bulb','vlid'),esc(o.p.name),['Idee',o.z&&o.z.s.planned?`eben noch ${dl(pd(o.z.s.planned))}`:'',o.p.gRating!=null?`★ ${r1(o.p.gRating)}`:'',vlWeit(o)].filter(Boolean).join(' · '),`data-a="place" data-k="${esc(o.p.id)}"`,idB(o.p,i)+vlFar(o)+zhCh,'h')}</div>`).join('')
+  +(all?'':`<div class="idlr">Noch keine Ideen. Ein Ausflug, den ihr hierher zieht, wird wieder zur Idee.</div>`)+(al?'':`<button class="kcall p" data-a="exNa" data-i="${i}">Alle ${N.length} Ideen zeigen</button>`);
+ const c=kcCard('Ideen',all?tdNum(all):'',`<div class="kcrs">${h}</div>`);return zg?c.replace('<div class="card ','<div data-day="" class="card sgdz tgk '):c}
+// ---------- Nadel oder Kalender: nur noch der Tag fehlt ----------
+function idTag(id,i){const p=byId(id),st=S.stages[i];if(!p||!st)return;const d=stagesDated()[i],nx=rqNextI(i),z=EXO.get(id),v=z&&z.st===st.id?z.s.planned:null,C=[...idTg(i)].map((t,q)=>`<button class="chip${t===(p.planned||v)?' on':''}" data-a="idTagOk" data-k="${esc(id)}" data-i="${i}" data-d="${t}">${dl(pd(t))}${!d.nights?'':q===0&&(legsOf(st).length||rqPrev(i)>=0)?'<i class="plz">Anreise</i>':q===d.nights?`<i class="plz">${nx>=0?'Abreise':'Rückreise'}</i>`:''}${dzN(t)}</button>`);
+ sheet(`<div class="sht">Welcher Tag?</div><div class="chips wrapc idtg">${C.join('')}</div>${btns('<button class="btn" style="flex:1" data-a="shBack">Abbrechen</button>')}`);rsHdr('cal','Welcher Tag?',[esc(p.name),esc(pname(st))],'',{f:'idTag',a:[id,i]})}window.idTag=idTag;
+Object.assign(GD_A,{idTagOk:1});
+Object.assign(window.KIA,{idTag:el=>idTag(el.dataset.k,+el.dataset.i),idTagOk:el=>{const {k,i,d}=el.dataset;if(!shBackDo())closeSheet();vlEin(k,+i,d)}});
+// ---------- Ziehen: Idee auf einen Tag, Ausflug auf einen anderen Tag oder zurück zu den Ideen ----------
+function exAbl(p,day,el){const s=exStageIdx(p),i=pState(p)==='Eingeplant'&&s>=0?s:+el.dataset.i;if(pState(p)!=='Eingeplant')return day&&S.stages[i]?vlEin(p.id,i,day):0;if(!day)return exTgl(p.id,i);plTag(p.id,day,1)}
+// Kopf eines Tages: Datumssymbol, Tag und was ansteht
+// ohne Ausflug steht am An- und Abreisetag, woher es kommt und wohin es geht
+const tgWeg=(i,t)=>{const d=stagesDated()[i],k=t===iso(d.from)?rqPrev(i):t===iso(d.to)?rqNextI(i):-1,n=k>=0?esc(lgShort(pname(S.stages[k]).split(' / ')[0])):'';return n?t===iso(d.from)?`von ${n}`:`weiter nach ${n}`:t===iso(d.to)?'Heimreise':''};
+const tgKopf=(t,l,n,r,e)=>`<div class="tgh">${rgDay(t)}<span class="sp"><b>${l}</b><small>${[n?`${n} ${n===1?'Ausflug':'Ausflüge'}`:'',r?`${r} ${r===1?'Restaurant':'Restaurants'}`:''].filter(Boolean).join(' · ')||e||'nichts geplant'}</small></span></div>`;
 // ==== /MODUL ui99.js ====
 // ---------- Start ----------
 applyTheme();
