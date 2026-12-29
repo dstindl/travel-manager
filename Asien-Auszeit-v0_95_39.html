@@ -4061,6 +4061,12 @@ a.kcrt.kll{text-decoration:none;color:inherit}.kll .kcpr{margin-left:4px}.kll .s
 /* 0.95_38 Umwandeln: rechts ein Knopf mit Rand statt einer zweiten Kachel */
 .fzid{width:auto;height:26px;margin:0;padding:0 8px 0 7px;gap:4px;border-radius:13px;background:none;box-shadow:inset 0 0 0 1px color-mix(in srgb,currentColor 38%,transparent)}.fzid::after{inset:-11px -6px -11px -8px}.fzid .uwp{flex:none;display:block;color:var(--ink3)}
 .fzid.au,.fzid.rsd{background:none}.fzid.cl,.fzid.rsd{padding:0 9px}.fzid:active{background:color-mix(in srgb,currentColor 18%,transparent)}.fzid.rsd.an{background:var(--acc);box-shadow:none}
+/* 0.95_39 Route › Tage: jede Sache eine Zeile, Datum und Karte mittig zum Tag */
+.e4d{display:flex;align-items:stretch}.e4d+.e4d{border-top:1px solid var(--line)}.e4t,.e4m{flex:none;border:0;background:none;padding:0;margin:0;color:var(--ink2);font:inherit;display:flex;align-items:center;cursor:pointer}.e4t{padding:10px 2px 10px 16px}.e4m{padding:0 16px 0 10px}.e4t:active,.e4m:active{opacity:.6}
+.e4l{flex:1;min-width:0}.e4 .e4z{padding:9px 0 9px 10px;gap:11px;min-height:52px;box-sizing:border-box;width:100%}.e4z+.e4z{border-top:1px solid var(--line)}.e4i{flex:none;width:20px;display:flex;justify-content:center;color:var(--ink2)}
+/* Flughafen, Pier, Bahnhof: eckig und dunkel, damit man sie nicht mit Etappen und Orten verwechselt */
+.bb.hbm .c,.mapfull.vlx .bb.hbm .c{width:24px;height:24px;box-sizing:border-box;border-radius:8px;background:#2b2f33;color:#eef1f3;border:1.5px solid #c9ced3;box-shadow:0 1px 5px rgba(0,0,0,.45);display:flex;align-items:center;justify-content:center;transform:none}.bb.hbm.ov .c{transform:scale(.75)}
+.mapfull.vlx #map .bb.hbm.vll .xl{font-size:max(8px,calc(12px - var(--fsd,0px)));font-weight:600}.mapfull.vlx #map .bb.hbm.vll .xl b{font-weight:600}
 /* ==== /CSS x99.css ==== */
 </style></head><body>
 <main id="main"></main>
@@ -4914,8 +4920,9 @@ function prCands(c){const out=[];S.stages.forEach((st,i)=>{if(st.gap||st.country
    Etappen-Assistent, KI-Zentrale. Arbeitet mit denselben Reisedaten wie 0.81.
    Vor der ersten Änderung eines Tages wird eine Tagessicherung angelegt.
    ====================================================== */
-const APP_VERSION='0.95_38';
+const APP_VERSION='0.95_39';
 const CHANGELOG=[
+ {v:'0.95_39',d:'29.12.2026',items:['Route › Tage: Transport, Ausflüge und Restaurants stehen jetzt einzeln am Tag, jede Zeile mit Symbol. Antippen zeigt den Ort auf der Karte','Kartenmodus: Flughafen, Pier und Bahnhof eines Transfers haben ein eigenes eckiges Zeichen mit Namen','Kartenmodus: Namen liegen nicht mehr übereinander']},
  {v:'0.95_38',d:'29.12.2026',items:['Umwandeln zwischen Idee und Ausflug: Rechts steht jetzt ein kleiner Knopf mit Pfeil und Symbol. Der Pfeil zeigt, was daraus wird','Route: Die Zahl an „Planung“ zählt jede Zeile, in der noch etwas offen ist, auch die Anreise und Fahrten unter „Ausflüge“. Der Reisestrich passt dazu','Behoben: Eine Idee lässt sich über „Welcher Tag?“ jetzt auch am Anreisetag einplanen']},
  {v:'0.95_37',d:'29.12.2026',items:['Claude-Chat: Etwas ins Wissen übernehmen: das Lesezeichen an jeder Nachricht antippen oder Text markieren und „Ins Wissen“ wählen','„Merk dir …“ trägt die App sofort selbst ein, ohne Kosten','Preise in Landeswährung rechnet die App im Chat selbst in Euro um','Nach einer Korrektur liefert Claude das Ergebnis neu, statt sich zu erklären. Doppelte Quellen fallen weg']},
  {v:'0.95_36',d:'29.12.2026',items:['Kartenmodus: Die Flagge steht vor dem Namen der Etappe, wie auf Route. Bei einem gewählten Land steht sie vor dem Land','Route: Das Kartensymbol oben ist weg. Das Symbol neben dem Etappennamen öffnet die Karte']},
@@ -22296,10 +22303,11 @@ function koRun(){const m=document.getElementById('map');if(!m)return;if(!koOn())
 function koSetz(L_,Kr,V){const {C,W,H,top,bot,U}=V;L_.forEach(q=>{q.w=q.x.offsetWidth;q.h=q.x.offsetHeight;if(!q.w)return;const r=q.x.getBoundingClientRect();q.bx=r.left-C.left;q.by=r.top-C.top});
  const Ln=[],M=V.M||MAP,og=M.containerPointToLayerPoint([0,0]);M.eachLayer(l=>{if(!(l instanceof L.Polyline)||l instanceof L.Polygon||l.options.opacity<.2||!l._parts)return;l._parts.forEach(P=>{for(let i=1;i<P.length;i++){const a=P[i-1],b=P[i],d=Math.hypot(b.x-a.x,b.y-a.y),n=Math.min(400,Math.ceil(d/7));for(let k=0;k<n;k++){const x=a.x+(b.x-a.x)*k/n-og.x,y=a.y+(b.y-a.y)*k/n-og.y;if(x>-4&&x<W+4&&y>top-4&&y<bot+4)Ln.push(x,y)}}})});
  const lin=r=>{for(let i=0;i<Ln.length;i+=2)if(Ln[i]>r[0]-1&&Ln[i]<r[0]+r[2]+1&&Ln[i+1]>r[1]-1&&Ln[i+1]<r[1]+r[3]+1)return 1;return 0},Pl=[];
- L_.filter(q=>q.w).forEach(q=>{const sc=q.on?1.28:1,rw=q.cw/2*sc+(q.on?8:5),rh=q.ch/2*sc+(q.on?7:3),w=q.w,h=q.h,X=q.cx,Y=q.cy;
+ const ein=(q,zw)=>{const sc=q.on?1.28:1,rw=q.cw/2*sc+(q.on?8:5),rh=q.ch/2*sc+(q.on?7:3),w=q.w,h=q.h,X=q.cx,Y=q.cy;
   const K=[[X+rw,Y-h/2],[X-rw-w,Y-h/2,1],[X-w/2,Y+rh],[X-w/2,Y-rh-h],[X+rw*.72,Y+rh*.72],[X+rw*.72,Y-rh*.72-h],[X-rw*.72-w,Y+rh*.72,1],[X-rw*.72-w,Y-rh*.72-h,1],[X-w/2,Y+rh+15,0,.6],[X-w/2,Y-rh-h-15,0,.6],[X+rw*.6,Y+rh+13,0,.7],[X+rw*.6,Y-rh-h-13,0,.7],[X-rw*.6-w,Y+rh+13,1,.7],[X-rw*.6-w,Y-rh-h-13,1,.7]];let best=null;
   for(const [x,y,l,fern] of K){const r=[x,y,w,h],aus=x<5||x+w>W-5||y<top+2||y+h>bot-2,n=(fern||0)+(aus?9:0)+(U.some(u=>koHit(r,u))?6:0)+(Pl.some(u=>koHit(r,u))?5:0)+(lin(r)?V.lin||.5:0)+Kr.reduce((a,z)=>a+(z.b!==q.b&&koHit(r,z.r)?z.k<=q.k?3:2:0),0);if(!best||n<best.n)best={x,y,l,n};if(!n)break}
-  if(best.n>=(q.mag||1.3)&&!q.fest&&!(q.k<=1&&best.n<4)){q.x.classList.add(V.cl||'lbx');return}q.x.style.transform=`translate(${(best.x-q.bx).toFixed(1)}px,${(best.y-q.by).toFixed(1)}px)`;q.x.classList.toggle('kol',!!best.l);Pl.push([best.x-1,best.y-1,w+2,h+2])});return Pl}
+  if(q.k>0&&V.cl==='lbx'&&Pl.some(u=>koHit([best.x,best.y,w,h],u))){if(!zw&&w>104){q.x.style.width='100px';const r=q.x.getBoundingClientRect();q.w=q.x.offsetWidth;q.h=q.x.offsetHeight;q.bx=r.left-C.left;q.by=r.top-C.top;return ein(q,1)}q.x.classList.add('lbx');return}
+  if(best.n>=(q.mag||1.3)&&!q.fest&&!(q.k<=1&&best.n<4)){q.x.classList.add(V.cl||'lbx');return}q.x.style.transform=`translate(${(best.x-q.bx).toFixed(1)}px,${(best.y-q.by).toFixed(1)}px)`;q.x.classList.toggle('kol',!!best.l);Pl.push([best.x-1,best.y-1,w+2,h+2])};L_.filter(q=>q.w).forEach(q=>ein(q));return Pl}
 // Kasten eines umbrochenen Namens auf die echte Textbreite, sonst bliebe rechts oder links eine leere Fläche
 function koBreit(X){X.filter(x=>x.offsetHeight>22).map(x=>{const g=document.createRange();g.selectNodeContents(x);const R=[...g.getClientRects()].filter(r=>r.width);return [x,R.length?Math.max(...R.map(r=>r.right))-Math.min(...R.map(r=>r.left)):0]}).forEach(([x,w])=>{const s=getComputedStyle(x);if(w)x.style.width=Math.ceil(w+parseFloat(s.paddingLeft)+parseFloat(s.paddingRight)+1)+'px'})}
 // Verlauf: dieselbe Platzierung. Namen dürfen dort nur entfallen, wenn sie nicht zum Schritt gehören
@@ -24831,9 +24839,9 @@ drawMap=(f0=>function(){let c=null;const alt=MAP;try{if(smAn()&&!document.getEle
 // Der gewählte Reiter bleibt beim Wechsel der Etappe
 const E4T=[['p','Planung'],['d','Tage'],['k','Kosten']];
 const e4Tb=()=>E4T.some(x=>x[0]===UI.etb)?UI.etb:'p';
-const e4R=(ic0,t,s,a,r)=>`<div class="kcr">${kcRow(ic0,t,s,a||'data-a="none"',r||'','h')}</div>`;
+
 const e4J=(...T)=>T.filter(Boolean).join(' · ');
-const e4Nm=L=>{const N=L.map(p=>esc(p.name));return N.length<3?N.join(', '):`${N[0]}, ${N[1]} und ${N.length-2} ${N.length===3?'weiterer':'weitere'}`};
+
 const e4Ort=j=>esc(DW_NAME(pname(S.stages[j]).split(' / ')[0]));
 const e4Tag=(i,t)=>`data-a="e4Tg" data-k="${i}" data-d="${t}"`;
 const e4Lab=j=>String(trLabel(S.stages[j],0)||'').replace(/\.\d+$/,'');
@@ -24841,16 +24849,7 @@ const e4Lab=j=>String(trLabel(S.stages[j],0)||'').replace(/\.\d+$/,'');
 function e4Off(i){if(!S.stages[i]||S.stages[i].gap||rgPast(i))return 0;try{const I=rqInfo(i),t=document.createElement('template');t.innerHTML=rgCards(i);const n=[...t.content.querySelectorAll('.kcr')].filter(b=>!b.closest('.rgsub')&&(b.querySelector('.srp')||/--warnf/.test(b.innerHTML))).length;return Math.max(n,I.op?1:0)}catch(e){return 0}}
 const e4Zl=i=>(n=>n?` <em class="e4o">${n}</em>`:'')(e4Off(i));
 // ---------- Tage: die ganze Etappe auf einen Blick, ohne Status. Ein Tipp öffnet den Tag im Kartenmodus ----------
-function e4Tage(i){const rgT=t=>rgDay(t).replace('rzdy"',rgPhase()==='unter'&&t===iso(today())?'rzdy heu" aria-label="heute"':'rzdy"');const st=S.stages[i],d=stagesDated()[i],pv=rqPrev(i),nx=rqNext(i),E=exOf(i).filter(p=>!isHt(p)&&p.planned),F=rsOf(i).filter(rsDayOk),past=rgPast(i),K=`<span class="chev e4k">${ic('map',18,1.9)}</span>`;let h='';
- const an=pv>=0||legsOf(st).length,nah=past?0:exNah(i).filter(o=>!o.far).length,fahrt=j=>{const L=legsOf(S.stages[j]);return L.length?e4J(e4Lab(j),L[0].dep?esc(L[0].dep):'',rgModes(L)):'kein Transfer nötig'};
- for(let q=0;q<=d.nights;q++){const t=iso(addDays(d.from,q)),L=dwSort(E.filter(p=>p.planned===t)),R=F.filter(f=>f.day===t),was=[e4Nm(L),R.map(f=>esc(f.name)).join(', ')],ab=q===d.nights,A=e4Tag(i,t);
-  if(!d.nights)h+=e4R(rgT(t),pv>=0?`Durchreise von ${e4Ort(pv)}`:'Durchreise',e4J(an?fahrt(i):'',...was),A,K);
-  else if(q===0)h+=e4R(rgT(t),pv>=0?`Anreise von ${e4Ort(pv)}`:'Anreise',e4J(an?fahrt(i):'',...was),A,K);
-  else if(ab&&nx>=0)h+=e4R(rgT(t),`${S.stages[nx].heim?'Rückreise':'Abreise'} nach ${e4Ort(nx)}`,e4J(...was,fahrt(nx)),A,K);
-  else if(ab)h+=e4R(rgT(t),'Rückreise',e4J(...was,past?'Ende der Reise':'noch nicht geplant'),past?A:'data-a="heGo"',past?K:zhCh);
-  else if(L.length||R.length){const r=fzUq(L)[0];h+=e4R(rgT(t),L.length?was[0]:was[1],e4J(r?`${esc(fzLab(r.t))} · ${r.L.length} ${r.L.length===1?'Ziel':'Ziele'}`:L.length===1?esc(dwWay(L[0],i)):L.length?`${L.length} Ausflüge`:'Restaurant',L.length?was[1]:''),A,K)}
-  else h+=e4R(rgT(t),'Frei',nah?`${nah} ${nah===1?'Idee':'Ideen'} in der Nähe`:'nichts geplant',A,K)}
- return `<div class="card apc kcc"><div class="kcrs">${h}</div></div>`}
+var e4Tage;
 function e4Html(i){const tb=e4Tb();
  // Straßen schon jetzt laden, damit die Fahrzeiten stimmen
  try{[i,rqNext(i)].forEach(k=>k>=0&&legsOf(S.stages[k]).forEach((l,q)=>lgRd(k,q)))}catch(e){}
@@ -25056,6 +25055,38 @@ render=(f0=>function(){const r=f0.apply(this,arguments);if(UI.tab!=='ki')kmWeg()
 function uwIn(icn){return icn==='cal'?ic('cal',15,2):`<svg class="uwp" width="11" height="11" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M4 12h16M14 6l6 6-6 6"/></svg>${ic(icn,14,2)}`}
 // Eine offene Anreise steht auch in der Planung dieser Etappe: Dann ist die Etappe offen, nicht nur die davor
 rqInfo=(f0=>function(i){const I=f0.apply(this,arguments);try{if(!I.op&&rqPrev(i)>=0&&iso(I.d.to)>iso(today())&&(legsOf(I.st).some(l=>rqBk(l)==='offen'&&!dyPast(l.date||iso(I.d.from)))||htIn(i).some(o=>exOpN(o.p)))){I.op=true;I.lv=1}}catch(e){}return I})(rqInfo);
+// ===================== g197: Route › Tage zeigt jede Sache des Tages (D2), Flughafen und Pier auf der Karte (H2) =====================
+// ---------- Tage: links das Datum, daneben je Sache eine Zeile mit grauem Symbol ----------
+const e4Rs=f=>e4J(f.time?esc(f.time):'',f.meal&&RS_MEAL[f.meal]?RS_MEAL[f.meal][1]:'',f.gR!=null?`★ ${r1(f.gR)}`:'',esc((rsCuOf(f)||'').replace(/^Restaurant$/,'')))||'Restaurant';
+// Ausflüge eines Tages mit ihrer Fahrt davor, dann die Restaurants. k: was die Karte danach hervorhebt
+function e4Pg(i,t,E,F){const Z=[],X=new Set();dwSort(E.filter(p=>p.planned===t)).forEach(p=>{const R=fzRd(p);if(R&&!X.has(R.l)){X.add(R.l);Z.push({ic:(TOUR_MODES[R.t.mode]||TOUR_MODES.car)[0],t:esc(fzLab(R.t)),s:fzTxt(R),k:'f:'+R.l.id})}Z.push({ic:'pin',t:esc(p.name),s:e4J(p.time?esc(p.time):'',esc(dwWay(p,i)||'')),k:'p:'+p.id})});
+ F.filter(f=>f.day===t).forEach(f=>Z.push({ic:'food',t:esc(f.name),s:e4Rs(f),k:'r:'+f.id}));return Z}
+function e4Fa(i,t){const L=legsOf(S.stages[i]),h=htIn(i).length;return {ic:L.length?rgIcn(L):'walk',t,s:L.length?e4J(e4Lab(i),L[0].dep?esc(L[0].dep):'',rgModes(L),h?htN(h):''):'kein Transfer nötig'}}
+e4Tage=function(i){const d=stagesDated()[i],pv=rqPrev(i),nx=rqNext(i),E=exOf(i).filter(p=>!isHt(p)&&p.planned),F=rsOf(i).filter(rsDayOk),past=rgPast(i),nah=past?0:exNah(i).filter(o=>!o.far).length,an=pv>=0||legsOf(S.stages[i]).length;let h='';
+ for(let q=0;q<=d.nights;q++){const t=iso(addDays(d.from,q)),Z=e4Pg(i,t,E,F),ab=q===d.nights,A=e4Tag(i,t),heu=rgPhase()==='unter'&&t===iso(today());
+  if(q===0)Z.unshift(an?e4Fa(i,pv>=0?`${d.nights?'Anreise':'Durchreise'} von ${e4Ort(pv)}`:d.nights?'Anreise':'Durchreise'):{ic:'home',t:d.nights?'Anreise':'Durchreise',s:''});
+  if(ab&&nx>=0)Z.push(e4Fa(nx,`${S.stages[nx].heim?'Rückreise':'Abreise'} nach ${e4Ort(nx)}`));else if(ab&&d.nights)Z.push({ic:'home',t:'Rückreise',s:past?'Ende der Reise':'noch nicht geplant',a:past?'':'data-a="heGo"'});
+  if(!Z.length)Z.push({ic:'sun',t:'Frei',s:nah?`${nah} ${nah===1?'Idee':'Ideen'} in der Nähe`:'nichts geplant'});
+  h+=`<div class="e4d"><button class="e4t" ${A} aria-label="${dl(pd(t))} auf der Karte">${rgDay(t).replace('rzdy"',heu?'rzdy heu"':'rzdy"')}</button><div class="e4l">${Z.map(z=>`<button class="kcrt h e4z" ${z.a||A+(z.k?` data-q="${esc(z.k)}"`:'')}><i class="e4i">${ic(z.ic,18,1.9)}</i><span class="sp"><b>${z.t}</b>${z.s?`<small>${z.s}</small>`:''}</span></button>`).join('')}</div><button class="e4m" ${A} aria-label="${dl(pd(t))} auf der Karte">${ic('map',18,1.9)}</button></div>`}
+ return `<div class="card apc kcc"><div class="kcrs">${h}</div></div>`};
+KIA.e4Tg=el=>{VL.ez=el.dataset.q||null;e4Karte(+el.dataset.k,el.dataset.d)};
+// ---------- Flughafen, Pier und Bahnhof: Wo ein Transfer umsteigt, steht ein eckiges Zeichen mit Namen ----------
+const HB_P=/\b(pier|port|hafen|jetty|anleger|marina|ferry|fähre|bến|cảng|tha ruea)\b/i,HB_Z=/bahnhof|train|railway|station|\bga\b/i,HB_B=/bus|terminal|bến xe/i;
+const HB_A='<svg width="13" height="13" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.3" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="12" cy="5" r="2.6"/><path d="M12 22V8M5 12H2.500a9.500 9.500 0 0 0 19 0H19"/></svg>';
+function hbAir(q,n){let b=null;AIRPORTS.forEach(a=>{const k=cnKm(q,[a[3],a[4]]);if(k<9&&(!b||k<b.k))b={k,n:`Flughafen ${a[2]} (${a[0]})`}});if(b)return b.n;const m=/^(.*?)\s*\(([A-Z]{3})\)/.exec(n||'');return m?`Flughafen ${m[1].replace(/^Flughafen\s+/i,'')} (${m[2]})`:n?(/flughafen|airport/i.test(n)?n:`Flughafen ${n}`):''}
+// Umstiege einer Fahrt. Nur Stellen, die wirklich bekannt sind, keine geschätzten
+function hbL(i){const L=legsOf(S.stages[i]),R=[],add=(q,k,n,j)=>{if(!okLL(q)||!n)return;const o=R.find(o=>cnKm(o.ll,q)<.6);if(o){if(k==='air'&&o.k!=='air')Object.assign(o,{k,n,j});return}R.push({ll:[+q[0],+q[1]],k,n,j,i})};
+ vlGeo(i).forEach(g=>{const l=L[g.j],v=L[g.j-1]||{},w=L[g.j+1]||{};if(!l)return;[[g.a,l.fromLL||v.toLL,l.from||v.to],[g.b,l.toLL||w.fromLL,l.to||w.from]].forEach(([q,ex,n])=>{n=String(n||'').trim();if(g.mode==='flight'){const a=hbAir(q,ex?n:'');if(a)add(q,'air',a,g.j);return}if(!ex)return;
+  if(g.mode==='boat')add(q,'pier',n||'Pier',g.j);else if(g.mode==='train')add(q,'zug',n||'Bahnhof',g.j);else if(g.mode==='bus'&&(HB_B.test(n)||HB_Z.test(n)))add(q,'bus',n,g.j);else if(HB_P.test(n))add(q,'pier',n,g.j)})});return R}
+const hbWeg=()=>{(VL.hb||[]).forEach(m=>{try{m.remove()}catch(e){}});VL.hb=[]};
+function hbMal(){hbWeg();if(!vlOn()||!MAP||!window.L||!mapPref().tr)return;const s=vlCur();if(!s)return;const ov=s.t==='o',hz=vlHe(s),I=ov?mklScope().map(d=>d.i):s.t==='t'?[s.i]:hz>=0?[hz]:[],da=[];
+ I.forEach(i=>hbL(i).forEach(o=>{if(da.some(q=>cnKm(q,o.ll)<.6))return;da.push(o.ll);const m=L.marker(o.ll,{zIndexOffset:6800,icon:L.divIcon({className:'',html:`<span class="bb hbm${ov?' ov':''}"><span class="c" role="button" aria-label="${esc(o.n)}">${o.k==='air'?ic('plane',13,2.2):o.k==='pier'?HB_A:ic(o.k==='zug'?'train':'bus',13,2.2)}</span><span class="xl"><b>${esc(o.n)}</b></span></span>`,iconSize:[0,0],iconAnchor:[12,12]})}).addTo(MAP);m._hb=o;if(m.on)m.on('click',()=>{vlStop();mapInfo('leg',[o.i,o.j])});VL.hb.push(m)}));hbOrd()}
+// Unter einer Etappe, Unterkunft oder einem Ziel des Tages bliebe nur ein Rest zu sehen: dann erst beim Heranzoomen
+function hbOrd(){if(!VL.hb||!VL.hb.length||!MAP)return 0;const s=vlCur(),ov=!s||s.t==='o',box=document.getElementById('map');if(!box)return 0;const C=box.getBoundingClientRect(),W=[...box.querySelectorAll('.bb.stg:not(.vldm):not(.vlhid),.bb.vlho,.bb.exc.vll:not(.vlhid)')].map(b=>b.querySelector('.c')).filter(c=>c&&c.offsetWidth).map(c=>{const r=c.getBoundingClientRect();return [r.left+r.width/2-C.left,r.top+r.height/2-C.top,Math.max(r.height,Math.min(r.width,r.height*1.6))/2]}),da=[];let n=0;
+ VL.hb.forEach(m=>{const e=m.getElement&&m.getElement(),b=e&&e.querySelector('.bb');if(!b)return;const q=MAP.latLngToContainerPoint(m.getLatLng()),g=ov?9:12,weg=W.some(w=>Math.hypot(w[0]-q.x,w[1]-q.y)<w[2]+g-4)||da.some(d=>Math.hypot(d.x-q.x,d.y-q.y)<g*2);b.classList.toggle('vlhid',weg);b.classList.toggle('vll',!ov&&!weg);if(!weg){da.push(q);n++}});return n}
+vlPaint=(f0=>function(){const r=f0.apply(this,arguments);try{hbMal()}catch(e){console.warn('Umstieg',e)}return r})(vlPaint);
+vlMark=(f0=>function(){const r=f0.apply(this,arguments);try{if(hbOrd()&&(vlCur()||{}).t!=='o')koVl();if(VL.ez&&vlOn()&&(vlCur()||{}).t!=='o'){const k=VL.ez;VL.ez=null;setTimeout(()=>{if(vlOn()&&!sheetOpen())vlTip(k)},60)}}catch(e){console.warn('Umstieg',e)}return r})(vlMark);
+drawMap=(f0=>function(){const r=f0.apply(this,arguments);try{if(window.L&&MAP&&MAP.on&&!MAP._hb){MAP._hb=1;MAP.on('zoomend',()=>{try{if(vlOn())hbOrd()}catch(e){}})}}catch(e){}return r})(drawMap);
 // ==== /MODUL ui99.js ====
 // ---------- Start ----------
 applyTheme();
