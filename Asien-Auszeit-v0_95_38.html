@@ -4058,6 +4058,9 @@ a.kcrt.kll{text-decoration:none;color:inherit}.kll .kcpr{margin-left:4px}.kll .s
 .kmc{flex:none;width:22px;height:22px;border-radius:7px;border:1.5px solid var(--ink3);display:flex;align-items:center;justify-content:center;box-sizing:border-box}.kmc.on{background:var(--ki);border-color:var(--ki);color:var(--kit)}
 .kmr .sp>b{font-weight:450;white-space:normal;line-height:1.4}.kmf{padding:12px 16px}.kmf textarea{display:block;width:100%;box-sizing:border-box;border:0;background:none;color:var(--ink);font:inherit;font-size:max(16px,calc(15px - var(--fsd,0px)));line-height:1.45;padding:0;resize:none;outline:none}
 #kmp{position:fixed;left:50%;transform:translateX(-50%);z-index:900;display:flex;align-items:center;gap:7px;height:40px;padding:0 16px 0 13px;border:0;border-radius:20px;background:var(--ki);color:var(--kit);font:inherit;font-size:max(9px,calc(14px - var(--fsd,0px)));font-weight:600;box-shadow:0 4px 16px rgba(0,0,0,.35)}
+/* 0.95_38 Umwandeln: rechts ein Knopf mit Rand statt einer zweiten Kachel */
+.fzid{width:auto;height:26px;margin:0;padding:0 8px 0 7px;gap:4px;border-radius:13px;background:none;box-shadow:inset 0 0 0 1px color-mix(in srgb,currentColor 38%,transparent)}.fzid::after{inset:-11px -6px -11px -8px}.fzid .uwp{flex:none;display:block;color:var(--ink3)}
+.fzid.au,.fzid.rsd{background:none}.fzid.cl,.fzid.rsd{padding:0 9px}.fzid:active{background:color-mix(in srgb,currentColor 18%,transparent)}.fzid.rsd.an{background:var(--acc);box-shadow:none}
 /* ==== /CSS x99.css ==== */
 </style></head><body>
 <main id="main"></main>
@@ -4911,8 +4914,9 @@ function prCands(c){const out=[];S.stages.forEach((st,i)=>{if(st.gap||st.country
    Etappen-Assistent, KI-Zentrale. Arbeitet mit denselben Reisedaten wie 0.81.
    Vor der ersten Änderung eines Tages wird eine Tagessicherung angelegt.
    ====================================================== */
-const APP_VERSION='0.95_37';
+const APP_VERSION='0.95_38';
 const CHANGELOG=[
+ {v:'0.95_38',d:'29.12.2026',items:['Umwandeln zwischen Idee und Ausflug: Rechts steht jetzt ein kleiner Knopf mit Pfeil und Symbol. Der Pfeil zeigt, was daraus wird','Route: Die Zahl an „Planung“ zählt jede Zeile, in der noch etwas offen ist, auch die Anreise und Fahrten unter „Ausflüge“. Der Reisestrich passt dazu','Behoben: Eine Idee lässt sich über „Welcher Tag?“ jetzt auch am Anreisetag einplanen']},
  {v:'0.95_37',d:'29.12.2026',items:['Claude-Chat: Etwas ins Wissen übernehmen: das Lesezeichen an jeder Nachricht antippen oder Text markieren und „Ins Wissen“ wählen','„Merk dir …“ trägt die App sofort selbst ein, ohne Kosten','Preise in Landeswährung rechnet die App im Chat selbst in Euro um','Nach einer Korrektur liefert Claude das Ergebnis neu, statt sich zu erklären. Doppelte Quellen fallen weg']},
  {v:'0.95_36',d:'29.12.2026',items:['Kartenmodus: Die Flagge steht vor dem Namen der Etappe, wie auf Route. Bei einem gewählten Land steht sie vor dem Land','Route: Das Kartensymbol oben ist weg. Das Symbol neben dem Etappennamen öffnet die Karte']},
  {v:'0.95_35',d:'29.12.2026',items:['Claude-Chat: Angebote, Anbieter und Quellen mit Link stehen als Karten zum Antippen im Chat, mit Preis rechts','Claude-Chat: Eine feine violette Linie zeigt, welche Beiträge Claude noch mitliest. Ältere treten zurück','Gedächtnis: Claude merkt sich Dauerhaftes aus dem Chat selbst, jeder Eintrag mit „Rückgängig“. Ansehen, ändern und abschalten unter „+“ › „Was Claude über euch weiß“','Kartenmodus: Die Tageskarte ist wieder hoch genug, wenn später eine Zeile dazukommt']},
@@ -21399,7 +21403,7 @@ const fzPast=t=>!!t&&t<iso(today());
 function fzBase(p,L){const n=L.indexOf(p),F=fzUq(L).filter(R=>fzIn(p,R.l)&&tlPasst(p,R));if(!F.length)return null;return F.filter(R=>L.indexOf(R.L[0])<n).pop()||F[0]}
 const fzMg=(L,Rs)=>{if(Rs.some(R=>tlV(R.t).length))return false;const n=Rs.filter(R=>!fzBk(R)).length;return Rs.length>1&&n>=(Rs.some(fzBk)?1:2)};
 // fährt nicht mit: daneben die Glühbirne, ein Tipp und der Ausflug ist wieder Idee
-const fzId=(p,i)=>`<span class="fzid" role="button" title="wieder zur Idee" aria-label="${esc(p.name)}: wieder zur Idee" data-a="exT" data-k="${esc(p.id)}" data-i="${i}">${ic('bulb',17,2)}</span>`;
+const fzId=(p,i)=>`<span class="fzid" role="button" title="wieder zur Idee" aria-label="${esc(p.name)}: wieder zur Idee" data-a="exT" data-k="${esc(p.id)}" data-i="${i}">${uwIn('bulb')}</span>`;
 const fzKurz=t=>String(t).replace(/ (ab Unterkunft|weiter)(?= ·|$)/,'');
 const fzWegK=w=>(/[\d.,]+\u00a0?\s?km/.exec(w)||[w])[0];
 function fzSw(p,i){if(!p||!fzGood(p)||dwTour(p)||fzPast(p.planned))return '';const L=dwList(i,p.planned),Rs=fzUq(L);if(!Rs.length)return '';const R=fzRd(p),B=R||fzBase(p,L);if(!B)return '';
@@ -24450,7 +24454,7 @@ KIA.dpDo=(f0=>function(){return dpNur(()=>f0.apply(this,arguments))})(KIA.dpDo);
 // ===================== 0.95_22 =====================
 // ---------- Ein Symbol je Richtung: Nadel macht aus der Idee einen Ausflug, die Glühbirne aus dem Ausflug wieder eine Idee. Der Schalter gehört der Fahrt ----------
 // Kachel rechts in der Zeile. k: au = wird Ausflug (petrol), sonst zurück zur Idee
-const n1B=(p,i,icn,t,a,k)=>`<span class="fzid${k?' '+k:''}" role="button" title="${t}" aria-label="${esc(p.name)}: ${t}" ${a} data-k="${esc(p.id)}" data-i="${i}">${ic(icn,17,2)}</span>`;
+const n1B=(p,i,icn,t,a,k)=>`<span class="fzid${k?' '+k:''}${icn==='cal'?' cl':''}" role="button" title="${t}" aria-label="${esc(p.name)}: ${t}" ${a} data-k="${esc(p.id)}" data-i="${i}">${uwIn(icn)}</span>`;
 // Ortsseite: erste Kachel „Als Ausflug“ oder „Als Idee“. Aus dem Tag in der Karte geöffnet, kommt er ohne Umweg auf diesen Tag
 function plAls(id){const p=byId(id);if(!p)return;const s=typeof vlOn==='function'&&vlOn()&&vlCur(),st=s&&s.t!=='o'&&S.stages[s.i],q=st&&s.a&&stageLL(s.i),nah=q&&p.lat!=null&&cnKm(q,[+p.lat,+p.lon])<=150;
  if(!nah||dyPast(iso(s.a)))return planSheet(id);
@@ -24511,7 +24515,7 @@ async function ttNach(O,msg,mdl){const lf=o=>(o.legs||[]).some(x=>x.mode!=='walk
 function rsTage(i){const L=rsStageDays(i),d=stagesDated()[i];if(d&&d.nights)L.push(d.to);return L}
 // eben vom Tag genommen (Kennung → Tag)
 const RSO=new Map();
-const rsSym=(f,d,an)=>`<span class="fzid rsd${an?' an':''}" role="button" aria-pressed="${!!an}" title="${an?'vom Tag nehmen':`am ${dl(pd(d))} einplanen`}" aria-label="${esc(f.name)}: ${an?'vom Tag nehmen':`am ${dl(pd(d))} einplanen`}" data-a="${an?'rsTgA':'rsTgE'}" data-k="${esc(f.id)}" data-d="${d}">${ic('cal',17,2)}</span>`;
+const rsSym=(f,d,an)=>`<span class="fzid rsd${an?' an':''}" role="button" aria-pressed="${!!an}" title="${an?'vom Tag nehmen':`am ${dl(pd(d))} einplanen`}" aria-label="${esc(f.name)}: ${an?'vom Tag nehmen':`am ${dl(pd(d))} einplanen`}" data-a="${an?'rsTgA':'rsTgE'}" data-k="${esc(f.id)}" data-d="${d}">${ic('cal',15,2)}</span>`;
 // Weg zum Restaurant: von der Unterkunft oder vom Ausflug des Tages, je nachdem, was näher liegt
 function rsTgW(f,i,d){if(f.lat==null)return '';const st=S.stages[i],c=rsBase(i),B=c?[{q:c,n:''}]:[];exOf(i).forEach(p=>{if(p.planned===d&&p.lat!=null&&!isHt(p))B.push({q:p,n:DW_NAME(p.name)})});let b=null;B.forEach(o=>{const km=rsKm(f,o.q);if(km!=null&&(!b||km<b.km-(o.n?.3:0)))b={km,n:o.n}});if(!b)return '';if(b.km>60)return vlKmT(b.km);const w=rsWay(b.km,st&&st.country);return w?w.t.replace(/ Min /,' min ')+(b.n?' ab '+b.n:''):vlKmT(b.km)}
 const rsTgH=(f,d)=>esc(rsTgW(f,rsStI(f),d)).replace(/Tuk-Tuk/,'<span style="white-space:nowrap">Tuk-Tuk</span>');
@@ -24763,7 +24767,6 @@ function idCard(i,zg){const U=idUn(i,idTg(i)),past=rgPast(i),N=past?[]:exNah(i),
 // ---------- Nadel oder Kalender: nur noch der Tag fehlt ----------
 function idTag(id,i){const p=byId(id),st=S.stages[i];if(!p||!st)return;const d=stagesDated()[i],nx=rqNextI(i),z=EXO.get(id),v=z&&z.st===st.id?z.s.planned:null,C=[...idTg(i)].map((t,q)=>`<button class="chip${t===(p.planned||v)?' on':''}" data-a="idTagOk" data-k="${esc(id)}" data-i="${i}" data-d="${t}">${dl(pd(t))}${!d.nights?'':q===0&&(legsOf(st).length||rqPrev(i)>=0)?'<i class="plz">Anreise</i>':q===d.nights?`<i class="plz">${nx>=0?'Abreise':'Rückreise'}</i>`:''}${dzN(t)}</button>`);
  sheet(`<div class="sht">Welcher Tag?</div><div class="chips wrapc idtg">${C.join('')}</div>${btns('<button class="btn" style="flex:1" data-a="shBack">Abbrechen</button>')}`);rsHdr('cal','Welcher Tag?',[esc(p.name),esc(pname(st))],'',{f:'idTag',a:[id,i]})}window.idTag=idTag;
-Object.assign(GD_A,{idTagOk:1});
 Object.assign(window.KIA,{idTag:el=>idTag(el.dataset.k,+el.dataset.i),idTagOk:el=>{const {k,i,d}=el.dataset;if(!shBackDo())closeSheet();vlEin(k,+i,d)}});
 // ---------- Ziehen: Idee auf einen Tag, Ausflug auf einen anderen Tag oder zurück zu den Ideen ----------
 function exAbl(p,day,el){const s=exStageIdx(p),i=pState(p)==='Eingeplant'&&s>=0?s:+el.dataset.i;if(pState(p)!=='Eingeplant')return day&&S.stages[i]?vlEin(p.id,i,day):0;if(!day)return exTgl(p.id,i);plTag(p.id,day,1)}
@@ -24835,7 +24838,7 @@ const e4Ort=j=>esc(DW_NAME(pname(S.stages[j]).split(' / ')[0]));
 const e4Tag=(i,t)=>`data-a="e4Tg" data-k="${i}" data-d="${t}"`;
 const e4Lab=j=>String(trLabel(S.stages[j],0)||'').replace(/\.\d+$/,'');
 // Wie viele Zeilen der Planung brauchen noch etwas? Passt zur Farbe im Reisestrich
-function e4Off(i){if(!S.stages[i]||S.stages[i].gap||rgPast(i))return 0;try{const I=rqInfo(i),t=document.createElement('template');t.innerHTML=rgCards(i);const n=[...t.content.querySelectorAll('.kcr>.kcrt')].filter(b=>!b.closest('.rgsub')&&b.querySelector('.srp')).length+(I.EN&&I.EN.dn<I.EN.n?1:0);return Math.max(n,I.op?1:0)}catch(e){return 0}}
+function e4Off(i){if(!S.stages[i]||S.stages[i].gap||rgPast(i))return 0;try{const I=rqInfo(i),t=document.createElement('template');t.innerHTML=rgCards(i);const n=[...t.content.querySelectorAll('.kcr')].filter(b=>!b.closest('.rgsub')&&(b.querySelector('.srp')||/--warnf/.test(b.innerHTML))).length;return Math.max(n,I.op?1:0)}catch(e){return 0}}
 const e4Zl=i=>(n=>n?` <em class="e4o">${n}</em>`:'')(e4Off(i));
 // ---------- Tage: die ganze Etappe auf einen Blick, ohne Status. Ein Tipp öffnet den Tag im Kartenmodus ----------
 function e4Tage(i){const rgT=t=>rgDay(t).replace('rzdy"',rgPhase()==='unter'&&t===iso(today())?'rzdy heu" aria-label="heute"':'rzdy"');const st=S.stages[i],d=stagesDated()[i],pv=rqPrev(i),nx=rqNext(i),E=exOf(i).filter(p=>!isHt(p)&&p.planned),F=rsOf(i).filter(rsDayOk),past=rgPast(i),K=`<span class="chev e4k">${ic('map',18,1.9)}</span>`;let h='';
@@ -25048,6 +25051,11 @@ let KM_T=0;const kmWeg=()=>{const e=document.getElementById('kmp');if(e)e.remove
 function kmSel(){const s=getSelection(),t=s?String(s).replace(/\s+/g,' ').trim():'',n=s&&s.anchorNode,l=document.querySelector('.kcl');if(UI.tab!=='ki'||UI.stack.length||sheetOpen()||t.length<4||!l||!n||!l.contains(n))return kmWeg();UI.kmSel=t;let e=document.getElementById('kmp');if(!e){e=document.createElement('button');e.id='kmp';e.dataset.a='kmP';e.innerHTML=`${kmIc(0)}<span>Ins Wissen</span>`;e.addEventListener('pointerdown',v=>v.preventDefault());document.body.appendChild(e)}const x=document.querySelector('#kic .kcx');e.style.bottom=(x?Math.round(innerHeight-x.getBoundingClientRect().top+10):90)+'px'}
 document.addEventListener('selectionchange',()=>{clearTimeout(KM_T);KM_T=setTimeout(()=>{try{kmSel()}catch(e){}},220)});
 render=(f0=>function(){const r=f0.apply(this,arguments);if(UI.tab!=='ki')kmWeg();return r})(render);
+// ===================== g196: Umwandeln-Knopf „→ Symbol“ (U1a), offene Punkte der Etappe =====================
+// Links steht, was es ist (gefüllte Kachel). Rechts steht, was daraus wird (Knopf mit Rand). Der Kalender wandelt nichts um und hat keinen Pfeil
+function uwIn(icn){return icn==='cal'?ic('cal',15,2):`<svg class="uwp" width="11" height="11" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M4 12h16M14 6l6 6-6 6"/></svg>${ic(icn,14,2)}`}
+// Eine offene Anreise steht auch in der Planung dieser Etappe: Dann ist die Etappe offen, nicht nur die davor
+rqInfo=(f0=>function(i){const I=f0.apply(this,arguments);try{if(!I.op&&rqPrev(i)>=0&&iso(I.d.to)>iso(today())&&(legsOf(I.st).some(l=>rqBk(l)==='offen'&&!dyPast(l.date||iso(I.d.from)))||htIn(i).some(o=>exOpN(o.p)))){I.op=true;I.lv=1}}catch(e){}return I})(rqInfo);
 // ==== /MODUL ui99.js ====
 // ---------- Start ----------
 applyTheme();
