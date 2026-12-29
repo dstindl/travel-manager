@@ -4075,6 +4075,11 @@ a.kcrt.kll{text-decoration:none;color:inherit}.kll .kcpr{margin-left:4px}.kll .s
 /* 0.95_42 Spots an der Strecke hängen an „Halt hinzufügen“ und am Transfer darüber */
 .fzg.hsp>.kcr::before{left:31.25px;width:1.5px;background:color-mix(in srgb,var(--ink3) 65%,transparent)!important}.fzg.hsp.hnu>.kcr:first-child::before{top:0}.fzg.hsp.hnu{border-top:0}.fzg.hsp.hnu>.kcr:first-child::after{content:'';position:absolute;left:60px;right:0;top:0;height:1px;background:var(--line2)}
 .hnv{position:relative}.hnl{position:absolute;left:31.25px;top:calc(50% + 16px);bottom:0;width:1.5px;background:color-mix(in srgb,var(--ink3) 65%,transparent);pointer-events:none}
+/* 0.95_43 Neuer Ort: gleich große Auswahl */
+#sheet>.shfoot .fbtn.rzw{display:grid;grid-template-columns:1fr 1fr;gap:8px}#sheet>.shfoot .fbtn.rzw .btn{margin:0;min-width:0;justify-content:center;white-space:nowrap;gap:9px;padding:0 8px}#sheet>.shfoot .fbtn.rzw .btn:last-child:nth-child(odd){grid-column:1/-1}
+#sheet>.shfoot .fbtn.rzw.drei{grid-template-columns:repeat(3,1fr)}#sheet>.shfoot .fbtn.rzw.drei .btn:last-child{grid-column:auto}#sheet>.shfoot .fbtn.rz1 .btn{flex:1;justify-content:center}
+.rzi{display:flex;flex:none}.btn:not(.p)>.rzi.idee{color:var(--idea)}.btn:not(.p)>.rzi.plan{color:var(--acc)}.btn:not(.p)>.rzi.rs{color:var(--rsc,#E8833A)}
+#sheet>.shfoot:has(.rzw) .fbtn.mapx .btn{height:40px;background:none;box-shadow:inset 0 0 0 1px var(--line2,var(--line));color:var(--ink2);font-weight:500;font-size:max(8px,calc(14px - var(--fsd,0px)))!important}
 /* ==== /CSS x99.css ==== */
 </style></head><body>
 <main id="main"></main>
@@ -4928,8 +4933,9 @@ function prCands(c){const out=[];S.stages.forEach((st,i)=>{if(st.gap||st.country
    Etappen-Assistent, KI-Zentrale. Arbeitet mit denselben Reisedaten wie 0.81.
    Vor der ersten Änderung eines Tages wird eine Tagessicherung angelegt.
    ====================================================== */
-const APP_VERSION='0.95_42';
+const APP_VERSION='0.95_43';
 const CHANGELOG=[
+ {v:'0.95_43',d:'29.12.2026',items:['Neuer Ort: „Als Ausflug“, „Als Idee“, „Als Restaurant“ und „Als Etappe“ stehen gleich groß in der Auswahl','Tageskarte, Reiter „Fahrt“: Gibt es an einem Tag die Anreise und eine Fahrt zum Ausflug, stehen sie in zwei Gruppen mit Überschrift']},
  {v:'0.95_42',d:'29.12.2026',items:['Tageskarte: Transfers sind mit „Anreise“ oder „Rückreise“ gekennzeichnet','„Halt hinzufügen“ steht direkt unter dem Transfer. Spots an der Strecke hängen darunter an einer feinen Linie','Reihenfolge der Reiter: Tag, Fahrt, Ausflüge, Essen, Unterkunft. „Schlafen“ heißt jetzt „Unterkunft“','„Anfahrt eintragen“ heißt jetzt „Anfahrt anlegen“']},
  {v:'0.95_41',d:'29.12.2026',items:['Route › Tage: Eine feine graue Linie verbindet eine Fahrt mit ihren Zielen','Tageskarte: Die Reiter stehen jetzt in der Reihenfolge Tag, Schlafen, Fahrt, Ausflüge, Essen']},
  {v:'0.95_40',d:'29.12.2026',items:['Ausflüge und Halte: Statt des Schalters steht dort jetzt das Symbol des Verkehrsmittels oder Halts. Gefüllt heißt dabei, nur ein Rand heißt nicht dabei','Tageskarte, Reiter „Fahrt“: Er zeigt jetzt auch die Fahrt zum Ausflug, mit Ziel und Anzahl. Fehlt sie, könnt ihr sie dort eintragen. An- und Abreise stehen nur an ihrem Tag']},
@@ -15061,8 +15067,8 @@ function rsSvLab(){const sv=UI.rsSv;if(!sv)return 'Merken';if(sv.L.length>1)retu
 function rsSaveSheet(){const sv=UI.rsSv;if(!sv)return;const st=S.stages[sv.i];if(!st)return;const c=rsBase(sv.i);
  const items=sv.L.map((it,n)=>{const x=it.x;const km=rsKm(x,c);return `<div class="card apc rssv"><div class="rssvh"><span class="rqt">${ic('food',17)}</span><div class="sp"><div class="nm">${esc(x.name)}</div><div class="rqs">${[esc(x.cu||rsCuOf(x)),rsPl(x),km!=null?rsDistTxt(km):''].filter(Boolean).join(' · ')}</div>${rsRt(x)}</div></div><div class="rsdz"><div class="dlab">Tag <span class="mut">(optional)</span></div>${rsDayChips(sv.i,it.day,`data-a="rsSvDay" data-n="${n}"`)}${it.day?rsMealSeg(it.meal,`data-a="rsSvMeal" data-n="${n}"`):''}</div></div>`}).join('');
  sheet(`<div class="sht">${sv.L.length>1?sv.L.length+' Restaurants merken':'Merken'}</div>${rsRe('rsSaveSheet',[])}${sv.L.length===1?`<div class="card apc"><div class="apr">${sgGr('Etappe',`${stageNo()[st.id]} ${esc(pname(st))}`,'data-a="rsSvStage"')}</div></div>`:''}${items}
-  <div class="fbtn"><button class="btn p" style="flex:1" data-a="rsSvGo">${ic('food',15)}${rsSvLab()}</button></div><div class="small mut" style="margin:8px 4px 0;line-height:1.45">${sv.pid?rsMvTxt(sv.pid):'Ohne Tag sind sie nur gemerkt. Den Tag könnt ihr jederzeit im Restaurant ändern.'}</div>`);
- rsHdr('food',sv.L.length>1?sv.L.length+' Restaurants merken':sv.pid?'Als Restaurant merken':'Merken',[`${stageNo()[st.id]} ${esc(pname(st))}`,sv.L.length===1?esc(sv.L[0].x.name):({ki:'aus „Restaurants finden“',nah:'aus „In der Nähe“'}[sv.src]||'')],'',{f:'rsSaveSheet',a:[]})}
+  <div class="small mut" style="margin:10px 4px 0;line-height:1.45">${sv.pid?rsMvTxt(sv.pid):sv.L.length>1?'Ohne Tag sind sie nur gemerkt. Den Tag könnt ihr jederzeit im Restaurant ändern.':'Ohne Tag ist es nur gemerkt. Den Tag könnt ihr jederzeit im Restaurant ändern.'}</div><div class="fbtn"><button class="btn p" style="flex:1" data-a="rsSvGo">${ic('food',15)}${rsSvLab()}</button></div>`);
+ rsHdr('food',sv.L.length>1?sv.L.length+' Restaurants merken':'Als Restaurant merken',[`${stageNo()[st.id]} ${esc(pname(st))}`,sv.L.length===1?esc(sv.L[0].x.name):({ki:'aus „Restaurants finden“',nah:'aus „In der Nähe“'}[sv.src]||'')],'',{f:'rsSaveSheet',a:[]})}
 function rsMvTxt(pid){const p=byId(pid);const ex=p&&pState(p)==='Eingeplant';const E=p&&p.ex||{};const had=ex&&(numOf(E.cost)!=null||E.status==='gebucht'||E.paid===true||p.tt);
  return `${ex?'Der Ausflug':'Die Idee'} „${esc(p?p.name:'')}“ wird zum Restaurant. Notiz und Bewertung bleiben${had?', Kosten, Buchung und Anfahrt entfallen':''}. Ohne Tag ist es nur gemerkt.`}
 function rsSvRe(){const sv=UI.rsSv;if(!sv)return;if(sv.res!=null&&$('#sheet .rsres')&&!$('#sheet .rsre[data-f=rsSaveSheet]'))rsReopen('resSheet',[sv.res]);else rsReopen('rsSaveSheet',[])}
@@ -25107,17 +25113,30 @@ function siB(icn,on,lab,a){return `<span class="tgl lks fzi${on?' on':''}" role=
 const vlFaR=L=>fzUq((L||[]).filter(p=>!p._off)).filter(R=>R.t.mode!=='walk');
 const vlFaL=s=>{const h=vlHe(s),i=s.t==='t'?s.i:h;return i>=0?legsOf(S.stages[i]).length:0};
 const vlFaN=s=>vlFaL(s)+vlFaR(s.pre).length+vlFaR(s.ex).length;
-const vlFaZ=R=>`<div class="kcr fzr">${kcRow(kcI(fzMi(R.t)),esc(fzLab(R.t)),[R.t.dep?'ab '+esc(R.t.dep):'',`Ausflug: ${e4Nm(R.L)}`,fzPrc(R)].filter(Boolean).join(' · '),`data-a="dwF" data-k="${esc(R.l.id)}"`,vlCh('F:'+R.l.id),'h')}</div>`;
+const vlFaZ=(R,o)=>`<div class="kcr fzr">${kcRow(kcI(fzMi(R.t)),esc(fzLab(R.t)),[R.t.dep?'ab '+esc(R.t.dep):'',o===1?e4Nm(R.L):`Ausflug: ${e4Nm(R.L)}`,fzPrc(R)].filter(Boolean).join(' · '),`data-a="dwF" data-k="${esc(R.l.id)}"`,vlCh('F:'+R.l.id),'h')}</div>`;
 // Reiter „Fahrt“: nur, was an diesem Tag fährt. An- und Abreise stehen an ihrem Tag
-function vlFahrt(s,G){const L=s.ex.filter(p=>!p._off),R=vlFaR(L),v=vlFaR(s.pre).map(vlFaZ).join(''),off=fzPast(iso(s.a))||fzUq(L).length?[]:L.filter(p=>fzGood(p)&&!dwTour(p)&&!fzRd(p)),
- n=R.map(vlFaZ).join('')+(off.length?vlR('route','Anfahrt anlegen',`für ${e4Nm(off)}`,`data-a="dwF" data-k="${esc(off[0].id)}"`,undefined,'zhi'):'');
- if(G.t){const t=document.createElement('template');t.innerHTML=vlOhn(G.t);const k=t.content.querySelector('.kcrs');if(k&&(v||n)){k.insertAdjacentHTML('afterbegin',v);k.insertAdjacentHTML('beforeend',n)}return t.innerHTML}
+function vlFahrt(s,G){const L=s.ex.filter(p=>!p._off),R=vlFaR(L),V=vlFaR(s.pre),zw=G.t&&(R.length||V.length)?1:0,v=V.map(q=>vlFaZ(q,zw)).join(''),off=fzPast(iso(s.a))||fzUq(L).length?[]:L.filter(p=>fzGood(p)&&!dwTour(p)&&!fzRd(p)),
+ n=R.map(q=>vlFaZ(q,zw)).join('')+(off.length?vlR('route','Anfahrt anlegen',`für ${e4Nm(off)}`,`data-a="dwF" data-k="${esc(off[0].id)}"`,undefined,'zhi'):'');
+ if(G.t){const t=document.createElement('template');t.innerHTML=vlOhn(G.t);const k=t.content.querySelector('.kcrs');if(k&&zw)return vlFaG(s,k.innerHTML,v,n);if(k&&(v||n)){k.insertAdjacentHTML('afterbegin',v);k.insertAdjacentHTML('beforeend',n)}return t.innerHTML}
  return `<div class="vlgp vlg1"><div class="kcrs">${v+n||vlR('walk','Keine Fahrt an diesem Tag','','','')}</div></div>`}
 // ===================== g199: Tageskarte: Transfer mit „Anreise“, „Halt hinzufügen“ direkt darunter, Spots an der Strecke an einer Linie =====================
 // Transferzeilen sagen, wofür sie sind, so wie die Fahrten zum Ausflug
-function vlNach(C){try{C.querySelectorAll('.vlgs .kcrt[data-a=leg]').forEach(b=>{if(b.querySelector('.vlnt'))return;const w=(S.stages[+b.dataset.k]||{}).heim?'Rückreise':'Anreise',sp=b.querySelector('.sp');if(!sp)return;let s=sp.querySelector('small');if(!s){s=document.createElement('small');sp.append(s);s.textContent=w}else if(!s.textContent.startsWith(w))s.prepend(w+(s.textContent.trim()?' · ':''))});
+function vlNach(C){try{C.querySelectorAll('.vlgs .kcrt[data-a=leg]').forEach(b=>{if(b.querySelector('.vlnt')||b.closest('[data-g=t2]'))return;const w=(S.stages[+b.dataset.k]||{}).heim?'Rückreise':'Anreise',sp=b.querySelector('.sp');if(!sp)return;let s=sp.querySelector('small');if(!s){s=document.createElement('small');sp.append(s);s.textContent=w}else if(!s.textContent.startsWith(w))s.prepend(w+(s.textContent.trim()?' · ':''))});
  // Gehören die Spots eindeutig zur Zeile darüber, beginnt ihre Linie dort
  C.querySelectorAll('.fzg.hsp.an').forEach(g=>{const p=g.previousElementSibling,r=!p?null:p.matches('.fzg')?p.lastElementChild:(q=>q&&!q.querySelector('.vlnt'))(p.querySelector('.kcrt[data-a=leg]'))?p:null;if(!r)return;g.classList.add('hnu');r.classList.add('hnv');r.insertAdjacentHTML('beforeend','<i class="hnl"></i>')})}catch(e){console.warn('Tageskarte',e)}}
+// ===================== g200: Neuer Ort: vier gleichwertige Möglichkeiten in der Auswahl; Reiter „Fahrt“ mit zwei Gruppen (Z2) =====================
+// Ausflug, Idee, Restaurant und Etappe stehen gleich groß nebeneinander. Etappe und Tag fragt das Restaurant erst nach dem Antippen
+function rzWahl(n){const x=UI.res&&UI.res.list&&UI.res.list[n],s=$('#sheet');if(!x||x.saved||!sheetOpen()||!s)return;const fo=s.querySelector(':scope>.shfoot');if(!fo||!fo.querySelector('[data-a=resAdd]'))return;
+ const box=s.querySelector('.rsres'),food=!!box&&!!(UI.rsFoodHint||rsIsFood(x)),mx=fo.querySelector('.fbtn.mapx'),
+  b=(m,icn,t,c)=>`<button class="btn${c||''}" ${m==='rs'?'data-a="rzRs"':`data-a="resAdd" data-k="${n}" data-m="${m}"`}><i class="rzi ${m}">${ic(icn,17,2.1)}</i>${t}</button>`;
+ [...fo.children].forEach(e=>{if(e!==mx)e.remove()});s.querySelectorAll('.rsmore').forEach(e=>e.remove());if(box&&!food)box.remove();
+ const h=food?`<div class="fbtn rz1"><button class="btn p" data-a="rsSvGo">${ic('food',17,2.1)}Als Restaurant ${rsSvLab().replace(/^M/,'m')}</button></div><div class="fbtn rzw drei">${b('plan','pin','Ausflug')}${b('idee','bulb','Idee')}${b('etappe','route','Etappe')}</div>`
+  :`<div class="fbtn rzw">${b('plan','pin','Als Ausflug',' p')}${b('idee','bulb','Als Idee')}${box?b('rs','food','Als Restaurant'):''}${b('etappe','route','Als Etappe')}</div>`;
+ fo.insertAdjacentHTML('afterbegin',h)}
+resSheet=(f0=>function(n){const r=f0.apply(this,arguments);try{rzWahl(n)}catch(e){console.warn('Auswahl',e)}return r})(resSheet);
+Object.assign(window.KIA=window.KIA||{},{rzRs:()=>{if(UI.rsSv)rsSaveSheet()}});
+// Reiter „Fahrt“: Gibt es An- oder Rückreise und eine Fahrt zum Ausflug, trennt eine Überschrift sie
+const vlFaG=(s,t,v,n)=>{const h=vlHe(s),i=s.t==='t'?s.i:h,a=rgPg(s.i,'a');return vlGps([['Ausflug',a,v,'f1'],[(S.stages[i]||{}).heim?'Rückreise':'Anreise',rgPg(i,'t'),t,'t2'],['Ausflug',a,n,'f2']])};
 // ==== /MODUL ui99.js ====
 // ---------- Start ----------
 applyTheme();
