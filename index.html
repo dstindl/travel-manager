@@ -4098,6 +4098,9 @@ body.pgpop .hd.pgh{grid-template-columns:36px 1fr}
 .apfb[data-a="sgExFind"],.apfb[data-a="rsAdd"],.apfb[data-a="sgExFind"] svg,.apfb[data-a="rsAdd"] svg{color:var(--acc)}
 
 .exdl [data-drag=ex]{background:var(--card);margin:0}.exdl .kcr.dragging{border-radius:14px}.exdl .kcr.dragging::before,.exdl .kcr.dragging::after{display:none!important}.exdl .e4d.dropon{outline-offset:-2px}a.row,a.kcrt{color:inherit;text-decoration:none}.apmx .row .ss{white-space:normal;overflow:visible}
+/* 0.95_48: zwei Fahrten an einem Tag, Testansicht */
+.vft{display:flex;align-items:center;justify-content:space-between;gap:12px;padding:9px 16px 0;font-size:max(8px,calc(12px - var(--fsd,0px)));color:var(--ink3)}.vfs{display:inline-flex;gap:2px}.vfs button{border:0;background:none;font:inherit;color:var(--ink3);padding:6px 9px;border-radius:9px;min-height:28px;position:relative}.vfs button::after{content:'';position:absolute;inset:-8px 0}.vfs button.on{color:var(--ink);background:var(--card2,var(--bg));font-weight:600}
+.vfr{padding:8px 16px 6px}.vfr .v3t{margin:0}.vft+.vlgp{border-top:0!important;margin-top:4px}
 /* ==== /CSS x99.css ==== */
 </style></head><body>
 <main id="main"></main>
@@ -4951,8 +4954,9 @@ function prCands(c){const out=[];S.stages.forEach((st,i)=>{if(st.gap||st.country
    Etappen-Assistent, KI-Zentrale. Arbeitet mit denselben Reisedaten wie 0.81.
    Vor der ersten Änderung eines Tages wird eine Tagessicherung angelegt.
    ====================================================== */
-const APP_VERSION='0.95_47';
+const APP_VERSION='0.95_48';
 const CHANGELOG=[
+ {v:'0.95_48',d:'30.12.2026',items:['Tageskarte, Reiter „Fahrt“: Gibt es an einem Tag zwei Fahrten, stehen zwei Ansichten zum Ausprobieren bereit. „Reiter“ zeigt je eine Fahrt, „Zugeklappt“ zeigt je Fahrt eine Zeile. Umschalten oben in der Liste']},
  {v:'0.95_47',d:'30.12.2026',items:['Route: Eine Ansicht je Etappe mit den Reitern „Planen“ und „Ablauf“. „Planen“ zeigt Kacheln mit Status, jede öffnet ihre Seite. Vor der Reise startet „Planen“, unterwegs „Ablauf“','Die doppelte Etappenseite entfällt. Aus Karte und Übersicht geht dieselbe Ansicht auf','Ausflüge stehen nach Tagen, die Fahrt jeweils über ihren Zielen, freie Tage an ihrer Stelle. Lange drücken und ziehen legt einen Ausflug auf einen anderen Tag','Freier Tag: Ein Tipp öffnet die Ideen, die gewählte landet direkt an diesem Tag. Darunter steht „Weitere hinzufügen“','Unterkunft, Restaurants und Transfers haben denselben Aufbau mit zwei Reitern','Kosten der Etappe haben eine eigene Seite, die Notiz liegt unter „Mehr“']},
  {v:'0.95_46',d:'30.12.2026',items:['Karte: Play spielt die erste Anreise von zu Hause komplett ab, mit allen Teilstrecken. Vorher wartete sie auf den Straßenweg und sprang dann ohne Fahrt weiter','Karte: Die Rückreise am letzten Tag ist genauso aufgebaut. Play zeigt sie, statt von vorn zu beginnen','Per KI übernommene Orte ohne Position werden auf der Karte gefunden, z. B. Frankfurt Flughafen']},
  {v:'0.95_45',d:'30.12.2026',items:['Rückreise: Verbindungen lassen sich per KI suchen, auch wenn sie frisch angelegt ist. Die Seite heißt dort jetzt „Rückreise“','Karte: zeigt alle Ideen in der Nähe, nicht nur die ersten aus der Tageskarte','Restaurants mit Tag haben links denselben Datumsblock wie Ausflüge','Neues Projekt: Beginn im gewohnten Datumsformat. Das Budget legt ihr später in der Reise fest','Alle Seiten mit Vorschlägen haben denselben Kopf']},
@@ -25155,7 +25159,7 @@ function rzWahl(n){const x=UI.res&&UI.res.list&&UI.res.list[n],s=$('#sheet');if(
 resSheet=(f0=>function(n){const r=f0.apply(this,arguments);try{rzWahl(n)}catch(e){console.warn('Auswahl',e)}return r})(resSheet);
 Object.assign(window.KIA=window.KIA||{},{rzRs:()=>{if(UI.rsSv)rsSaveSheet()}});
 // Reiter „Fahrt“: Gibt es An- oder Rückreise und eine Fahrt zum Ausflug, trennt eine Überschrift sie
-const vlFaG=(s,t,v,n)=>{const h=vlHe(s),i=s.t==='t'?s.i:h,a=rgPg(s.i,'a');return vlGps([['Ausflug',a,v,'f1'],[(S.stages[i]||{}).heim?'Rückreise':'Anreise',rgPg(i,'t'),t,'t2'],['Ausflug',a,n,'f2']])};
+let vlFaG=(s,t,v,n)=>{const h=vlHe(s),i=s.t==='t'?s.i:h,a=rgPg(s.i,'a');return vlGps([['Ausflug',a,v,'f1'],[(S.stages[i]||{}).heim?'Rückreise':'Anreise',rgPg(i,'t'),t,'t2'],['Ausflug',a,n,'f2']])};
 // ===================== g201: Ausflüge der Etappe: Reiter „Ausflüge“ und „Ideen“ (J1) =====================
 // Ein Ausflug ohne Tag ist entschieden, nur der Tag fehlt. Er steht deshalb oben bei den Ausflügen und nicht bei den Ideen
 // Gewählter Reiter gilt auch beim Blättern zur nächsten Etappe. Neu geöffnet: Ausflüge, ohne Ausflug die Ideen
@@ -25294,6 +25298,25 @@ KIA.v3Rs=el=>{UI.rsR=el.dataset.k;rqRefresh()};
 function v3Seg(h,top,k){if(typeof h!=='string')return h;try{const T=document.createElement('div');T.innerHTML=h;const s=[...T.querySelectorAll('.seg')].find(x=>x.querySelector('[data-a=sgSw]'));if(!s)return h;const i=S.stages.findIndex(x=>x.id===top.sid),P=V3P[k],z=v3Tb([['l',P[0],`data-a="v3Li" data-k="${i}" data-p="${k}"`],['r',P[1],'data-a="none"']],'r',P[0]);s.remove();const f=T.querySelector('.apf'),q=f||T.querySelector('.pgh');if(!q)return h;q.insertAdjacentHTML('afterend',z);return T.innerHTML}catch(e){console.warn('Reiter',e);return h}}
 vConn=(f0=>function(top){return v3Seg(f0.apply(this,arguments),top,'t')})(vConn);vHotels=(f0=>function(top){return v3Seg(f0.apply(this,arguments),top,'u')})(vHotels);
 KIA.v3Li=el=>{const j=+el.dataset.k,k=el.dataset.p,V=UI.v3V;if(V&&V.n===UI.stack.length){const x=document.querySelector('#main .pgx[data-a=back]');if(x)return x.click()}const pv=rqPrev(j);UI.shBack=[];go(UI.tab,UI.stack.slice(0,-1));if(k==='u')rqPage(j,'u');else rqPage(pv>=0?pv:j,pv>=0?'t':'ta')};
+// ===================== g205: Zwei Fahrten an einem Tag: Reiter oder zugeklappt, umschaltbar zum Testen =====================
+const faMd=()=>{if(!VL.faM){try{VL.faM=pjLS.getItem('auszeit27_vlfa')==='z'?'z':'r'}catch(e){VL.faM='r'}}return VL.faM};
+const faRs=s=>vlFaR([...(s.pre||[]),...s.ex].filter(p=>!p._off));
+// Reiter: eine Fahrt ist offen. Wer eine Fahrt auf der Karte antippt, landet im passenden Reiter
+function faReit(s,an,t,f,vor){const K=iso(s.a),sk=(VL.sel&&VL.sel.key)||'',F=VL.faT||(VL.faT={});if(sk&&sk!==VL.faS&&/^[ft]/.test(sk)){VL.faS=sk;F[K]=sk[0]}
+ const on=F[K]==='f'||F[K]==='t'?F[K]:vor?'f':'t',n=faRs(s).length,L=[['t',an,'data-a="vlFx" data-k="t"'],['f','Ausflug','data-a="vlFx" data-k="f"',n>1?n:'']];if(vor)L.reverse();
+ return `<div class="vfr">${v3Tb(L,on,'Fahrten an diesem Tag')}</div><div class="vlgp vlg1" data-g="${on==='t'?'t2':'f2'}"><div class="kcrs">${on==='t'?t:f}</div></div>`}
+// Zugeklappt: je Fahrt eine Zeile. Hat sie nichts zum Aufklappen, öffnet die Zeile gleich die Fahrt
+function faZu(s,i,an,t,f,vor){const K=iso(s.a),op=k=>!!(VL.faZ&&VL.faZ.has(K+k)),st=S.stages[i],A=e4Fa(i,''),ot=op('t');
+ const T=`<div class="vlgp vlg1" data-g="t2"><div class="kcrs"><div class="kcr">${kcRow(kcI(A.ic),an,ot?'':A.s,`data-a="vlFz" data-k="t" aria-expanded="${ot}"`,(ot?'':srB('T:'+st.id))+tdCh(ot),'h')}</div>${ot?t:''}</div></div>`;
+ const c=document.createElement('template');c.innerHTML=f;const Z=[...c.content.children],R=faRs(s);let F;
+ if(Z.length===1&&Z[0].matches('.fzr')&&R.length){const b=Z[0].querySelector('b'),m=Z[0].querySelector('small'),v=b.innerHTML;b.textContent='Ausflug';if(m)m.innerHTML=`${v} · ${m.innerHTML}`;F=c.innerHTML}
+ else{const of=op('f'),q=R.map(r=>e4Nm(r.L)).join(', ');F=`<div class="kcr">${kcRow(kcI(R.length?fzMi(R[0].t):'route'),R.length>1?'Ausflüge':'Ausflug',of?'':[R.length>1?`${R.length} Fahrten`:'',q].filter(Boolean).join(' · '),`data-a="vlFz" data-k="f" aria-expanded="${of}"`,tdCh(of),'h')}</div>${of?f:''}`}
+ F=`<div class="vlgp vlg1" data-g="f2"><div class="kcrs">${F}</div></div>`;return vor?F+T:T+F}
+vlFaG=(f0=>function(s,t,v,n){try{const h=vlHe(s),i=s.t==='t'?s.i:h,st=S.stages[i];if(!st)return f0.apply(this,arguments);const an=st.heim?'Rückreise':'Anreise',m=faMd();
+ return `<div class="vft"><span>Testansicht</span><span class="vfs">${[['r','Reiter'],['z','Zugeklappt']].map(([k,x])=>`<button class="${m===k?'on':''}" aria-pressed="${m===k}" data-a="vlFm" data-k="${k}">${x}</button>`).join('')}</span></div>${m==='r'?faReit(s,an,t,v+n,!!v):faZu(s,i,an,t,v+n,!!v)}`}catch(e){console.warn('Fahrten',e);return f0.apply(this,arguments)}})(vlFaG);
+// Eine Auswahl auf der Karte endet beim Umschalten, sonst spränge die Karte in den Reiter der gewählten Fahrt
+{const neu=()=>{const v=VL.sel;if(v){vsAus();VL.faS=''}vlFill();if(v&&!v.mv){VL.usr=0;vlFit(true)}else vlMark()},tag=()=>iso(vlCur().a);
+Object.assign(window.KIA,{vlFx:el=>{(VL.faT||(VL.faT={}))[tag()]=el.dataset.k;neu()},vlFz:el=>{const q=VL.faZ||(VL.faZ=new Set()),k=tag()+el.dataset.k;q.has(k)?q.delete(k):q.add(k);neu()},vlFm:el=>{VL.faM=el.dataset.k;try{pjLS.setItem('auszeit27_vlfa',VL.faM)}catch(e){}neu()}})}
 // ==== /MODUL ui99.js ====
 // ---------- Start ----------
 applyTheme();
