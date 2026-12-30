@@ -4083,6 +4083,10 @@ a.kcrt.kll{text-decoration:none;color:inherit}.kll .kcpr{margin-left:4px}.kll .s
 /* 0.95_44 Ausflüge: Reiter Ausflüge und Ideen */
 .exrt{margin:0 0 14px}.exz{font-style:normal;font-weight:600;color:var(--acc);margin-left:0}
 .exrt button{gap:7px}
+/* 0.95_45 Restaurant mit Datumsblock, Beginn im neuen Projekt */
+.rqr.rd3>.kci.rzdy{width:34px;height:34px;flex:none;align-self:center}.pjfl.pjdt{position:relative}.pjfl.pjdt input{position:absolute;inset:0;width:100%;height:100%;opacity:0;min-height:0}
+body.pgpop .hd.pgh{grid-template-columns:36px 1fr}
+.rqr.rd3 .rqk{white-space:normal;overflow-wrap:anywhere}
 /* ==== /CSS x99.css ==== */
 </style></head><body>
 <main id="main"></main>
@@ -4936,8 +4940,9 @@ function prCands(c){const out=[];S.stages.forEach((st,i)=>{if(st.gap||st.country
    Etappen-Assistent, KI-Zentrale. Arbeitet mit denselben Reisedaten wie 0.81.
    Vor der ersten Änderung eines Tages wird eine Tagessicherung angelegt.
    ====================================================== */
-const APP_VERSION='0.95_44';
+const APP_VERSION='0.95_45';
 const CHANGELOG=[
+ {v:'0.95_45',d:'30.12.2026',items:['Rückreise: Verbindungen lassen sich per KI suchen, auch wenn sie frisch angelegt ist. Die Seite heißt dort jetzt „Rückreise“','Karte: zeigt alle Ideen in der Nähe, nicht nur die ersten aus der Tageskarte','Restaurants mit Tag haben links denselben Datumsblock wie Ausflüge','Neues Projekt: Beginn im gewohnten Datumsformat. Das Budget legt ihr später in der Reise fest','Alle Seiten mit Vorschlägen haben denselben Kopf']},
  {v:'0.95_44',d:'29.12.2026',items:['Ausflüge der Etappe: Zwei Reiter „Ausflüge“ und „Ideen“ mit Anzahl. Alle Ideen sind einen Tipp entfernt','Ausflüge, denen nur der Tag fehlt, stehen dort ganz oben unter „Noch ohne Tag“','Weiter entfernte Ideen kommen wie in der Tageskarte erst auf Tipp. Die Überschrift „Ideen“ in der Tageskarte öffnet gleich den passenden Reiter']},
  {v:'0.95_43',d:'29.12.2026',items:['Neuer Ort: „Als Ausflug“, „Als Idee“, „Als Restaurant“ und „Als Etappe“ stehen gleich groß in der Auswahl','Tageskarte, Reiter „Fahrt“: Gibt es an einem Tag die Anreise und eine Fahrt zum Ausflug, stehen sie in zwei Gruppen mit Überschrift']},
  {v:'0.95_42',d:'29.12.2026',items:['Tageskarte: Transfers sind mit „Anreise“ oder „Rückreise“ gekennzeichnet','„Halt hinzufügen“ steht direkt unter dem Transfer. Spots an der Strecke hängen darunter an einer feinen Linie','Reihenfolge der Reiter: Tag, Fahrt, Ausflüge, Essen, Unterkunft. „Schlafen“ heißt jetzt „Unterkunft“','„Anfahrt eintragen“ heißt jetzt „Anfahrt anlegen“']},
@@ -18978,7 +18983,7 @@ async function pjHomeOf(N){const t=String(N.h||'').trim(),o=N.h0;if(!t||o&&t===o
 const PJ_HERR='Den Startort hat die Suche nicht gefunden. Bitte anders schreiben, z. B. „Hannover“.';
 function pjNew(){if(!UI.pjn||UI.pjn.ed){const d=new Date(nowD());d.setMonth(d.getMonth()+6);const h0=S?pjHome0():null;UI.pjn={n:'',f:iso(d),h0,h:h0?h0.name:'',cs:[],pax:S?paxN():2,du:pjDuIds().length>0,chk:true,bud:false}}pjNewH()}
 function pjNewH(){const N=UI.pjn;const von=esc(pjNm()),B=S?(S.settings.budgetMode==='total'?S.settings.budgetTotal:S.settings.dailyBudget):null;const du=S?pjDuIds().length:0,own=S&&S.chkCustom&&S.chkCustom._g?S.chkCustom._g.length:0;
- const R=[];if(du)R.push(pjSwRow('du','doc','Reiseunterlagen',`${du} ${du===1?'Eintrag':'Einträge'} mit Dokumenten`,N.du));R.push(pjSwRow('chk','check','Checkliste',`${PJ_CHK.length} allgemeine Punkte${own?` und ${own} eigene`:''}${S?', ohne Haken':' zur Vorbereitung'}`,N.chk));if(B)R.push(pjSwRow('bud','wallet','Budget',`${eur(B)}${S.settings.budgetMode==='total'?'':' am Tag'} ${paxTxt()}`,N.bud));
+ const R=[];if(du)R.push(pjSwRow('du','doc','Reiseunterlagen',`${du} ${du===1?'Eintrag':'Einträge'} mit Dokumenten`,N.du));R.push(pjSwRow('chk','check','Checkliste',`${PJ_CHK.length} allgemeine Punkte${own?` und ${own} eigene`:''}${S?', ohne Haken':' zur Vorbereitung'}`,N.chk));
  const T=S?'Neues Projekt':'Eigene Reise';sheet(`<div class="sht">${T}</div>${pjForm(N)}${kcCard(S?`Aus „${von}“ übernehmen`:'Dazu','',`<div class="kcrs">${R.join('')}</div>`)}<div id="pjMsg" class="zwht" role="alert"></div>${btns(`<button class="btn p" style="flex:1.4" data-a="pjMake">Anlegen</button>`,...(S?[`<label class="btn" style="flex:1">${ic('ul',16)}Datei laden<input type="file" id="pjFi" hidden></label>`]:[]))}`);
  rsHdr('plus',T,['eigene Route, Orte, Kosten und Fotos'],'',{f:'pjNewH',a:[]});const f=$('#pjFi');if(f)f.onchange=e=>{const x=e.target.files[0];if(x)pjFromFile(x)}}
 function pjCtySheet(){const N=UI.pjn;if(!N)return;const q=N.q||'';sheet(`<div class="sht">Land wählen</div><label class="shq lsq">${ic('search',16,2.2)}<input id="pjQ" type="search" value="${esc(q)}" placeholder="Land suchen …" autocomplete="off" enterkeyhint="search"></label><div id="pjCl">${pjCtyL(q)}</div>${btns(`<button class="btn p" style="flex:1" data-a="pjCtyOk">Fertig</button>`)}`);
@@ -24017,7 +24022,7 @@ function vlPlan(s,k){const op=VL.id===k,ho=VL.hd===k,E={H:[],h:0,N:new Map(),U:[
 // eine Reihe: eben Ausgeschaltetes, Ausflüge ohne Tag, Ideen
 const vlRest=W=>[...W.I.filter(o=>o.z),...W.U.map(p=>({p,u:1})),...W.I.filter(o=>!o.z)];
 // auf der Karte: was in der Tageskarte zu sehen ist, ohne die zu weit entfernten; alle: auch diese, für die Liste zu Google Maps
-function vlZeig(k,alle){const s=VL.S[k];if(!s||s.t==='o')return [];const W=vlPlan(s,k),L=vlRest(W);return [...W.H.slice(0,W.h),...[...W.N.values()].flat(),...L.slice(0,W.op?alle?L.length:W.a:W.v)].map(o=>o.p)}
+var vlZeig;
 const vlEsw=(p,s,i)=>{const u=pState(p)==='Eingeplant',t=`${u?'':'als Ausflug '}am ${dl(s.a)} einplanen`;return n1B(p,i==null?s.i:i,u?'cal':'pin',t,`data-a="vlE" data-d="${iso(s.a)}"`,'au')};
 const vlFold=(icn,t,sub,a,op)=>`<div class="kcr">${kcRow(kcI(icn,'zhi'),t,sub,`${a} aria-expanded="${!!op}"`,tdCh(op),'h')}</div>`;
 const vlIdR=(p,T,sw,w)=>`<div class="kcr">${kcRow(kcI('bulb','vlid'),esc(p.name),['Idee',p.gRating!=null?`★ ${r1(p.gRating)}`:'',...T].filter(Boolean).join(' · '),`data-a="place" data-k="${esc(p.id)}"`,sw+(w||'')+zhCh,'h')}</div>`;
@@ -25156,6 +25161,25 @@ function exReit(i,h){const st=S.stages[i];if(!st||rgPast(i))return h;const t=doc
 exDays=(f0=>function(i){const h=f0.apply(this,arguments);try{return exReit(i,h)}catch(e){console.warn('Reiter',e);return h}})(exDays);
 Object.assign(window.KIA=window.KIA||{},{exR:el=>{UI.exR=el.dataset.k;fzRe()}});
 KIA.tdPg=(f0=>function(el){if(el.dataset.p==='a')UI.exR=el.dataset.r||null;return f0.apply(this,arguments)})(KIA.tdPg);
+// ===================== g202: Rückreise suchen, Köpfe der Vorschlagsseiten, Ideen auf der Karte, Datum bei Restaurants, neues Projekt =====================
+// Rückreise frisch angelegt: Solange ihre Verbindungen offen sind, bleibt sie. Gesuchte Verbindungen zählen als Inhalt
+heWeg=(f0=>function(){if(HE_N&&!sheetOpen()){if(UI.stack.length)return;const s=S.stages[heI()];if(s&&(s.legs||[]).some(l=>l&&l.conn)){HE_N=0;return}}return f0.apply(this,arguments)})(heWeg);
+render=(f0=>function(){const r=f0.apply(this,arguments);if(HE_N===1&&!UI.stack.length&&!sheetOpen())setTimeout(heWeg,1500);return r})(render);
+// Kopf der Seiten „Verbindungen“, „Unterkunft finden“ und „Restaurants finden“ wie überall: Symbol, Name, darunter die Angaben
+PG_IC['Restaurants finden']='food';
+sgSugHead=(f0=>function(i,kind){const h=f0.apply(this,arguments);try{const st=S.stages[i],d=stagesDated()[i];let k;if(kind==='ho')k=apPgh('bed','Unterkunft finden',[`${stageNo()[st.id]} ${esc(pname(st))}`,`${dl(d.from)} – ${dl(d.to)}`,d.nights?nN(d.nights):'']);else{const T=trHead(i);k=apPgh(st.heim?'home':'trf',T.t,[T.s],'w')}return h.replace(/<div class="sgst">[\s\S]*?<\/div>/,()=>k)}catch(e){console.warn('Kopf',e);return h}})(sgSugHead);
+vTrf=(f0=>function(i){const h=f0.apply(this,arguments);return S.stages[i]&&S.stages[i].heim?h.replace(/(<span class="pgic w">)<svg[\s\S]*?<\/svg>/,(m,a)=>a+ic('home',20)):h})(vTrf);
+// Karte: alle Ideen in der Nähe, nicht nur die ersten Zeilen der Tageskarte. Zu weit entfernte nur in der Liste zu Google Maps
+vlZeig=function(k,alle){const s=VL.S[k];if(!s||s.t==='o')return [];const W=vlPlan(s,k),L=vlRest(W);return [...new Set([...W.H,...[...W.N.values()].flat(),...L.slice(0,W.op&&alle?L.length:W.a)].map(o=>o.p))]};
+// Restaurant mit Tag: Datum als Block links wie bei den Ausflügen, die Mahlzeit in der Zeile darunter
+rsRow=(f0=>function(f,o={}){if(o.noday||!f||!f.day||!rsDayOk(f))return f0.apply(this,arguments);const m=f.meal&&RS_MEAL[f.meal]?RS_MEAL[f.meal][1]:'';return f0.call(this,f,Object.assign({},o,{noday:1})).replace(/<span class="rqt">[\s\S]*?<\/svg><\/span>/,()=>rgDay(f.day)).replace('<span class="rqs">',()=>`<span class="rqs">${m?esc(m)+' · ':''}`)})(rsRow);
+// Neues Projekt: Budget legt ihr in der Reise fest; Beginn als Datum wie überall
+const pjDat=t=>{const d=pd(t);return `${WD[d.getDay()]} ${String(d.getDate()).padStart(2,'0')}.${String(d.getMonth()+1).padStart(2,'0')}.${d.getFullYear()}`};
+pjForm=(f0=>function(N){return f0.apply(this,arguments).replace(/<label class="pjfl"><small>Beginn<\/small>(<input id="pjF"[^>]*>)<\/label>/,(m,x)=>`<label class="pjfl b pjdt"><span class="sp"><small>Beginn</small><b id="pjFt">${pjDat(N.f)}</b></span><span class="chev">${ic('chev',16)}</span>${x}</label>`)})(pjForm);
+document.addEventListener('input',e=>{if(e.target.id!=='pjF')return;const b=$('#pjFt');if(b&&e.target.value)b.textContent=pjDat(e.target.value)});
+document.addEventListener('click',e=>{if(e.target.id==='pjF'&&e.target.showPicker)try{e.target.showPicker()}catch(x){}});
+// Suche nach Umstiegsorten läuft noch, die Etappe gibt es aber nicht mehr (anderes Projekt, gelöscht)
+cnEnds=(f0=>function(i){return S&&S.stages[i]?f0.apply(this,arguments):{A:null,B:null}})(cnEnds);
 // ==== /MODUL ui99.js ====
 // ---------- Start ----------
 applyTheme();
